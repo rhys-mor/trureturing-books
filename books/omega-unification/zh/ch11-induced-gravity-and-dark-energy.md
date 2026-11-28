@@ -320,11 +320,11 @@ $$
 
 斜率比 $s_j=b_j/a_j$ 满足 $s_4<s_3<0<s_1<s_2$，因此中间的间隔把两对梯度分别切成等幅反号的两半。每对梯度都在同一权重部分内抵消，故两部分各自的牛顿斜率积分都为零。唯一的一阶最优速度 $v=(1,-1,1,-1)$ 在四个坐标上都触及位移上限，牛顿二阶项 $\tfrac12v^{\mathsf T}\nabla^2K(0)v$ 在 $(-0.37017,-0.37016)$ 内。总变差在 $1\,030\,993.80749$ 与 $1\,030\,993.80750$ 之间。 [消元推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2187#issuecomment-7240654018)
 
-当总变差降到 $1\,030\,993.778$ 以下或恰等于该值时，保持上述五矩、配对及权重符号 $(-,+,-,+)$ 的布局都集中在同一解支。**手工推导与区间计算。** 每对的牛顿斜率各自相消，因此可给正权对和负权对使用不同的斜率系数。令 $d=Dk$、$\ell=Dw$、$h=w-\ell/2$，取 $F_\pm=k-d+\alpha h+\beta\ell+\lambda_\pm d$。若负权绝对质量为 $N$，正权质量就是 $N+1$。以横线表示对内按绝对权重取归一平均，五矩把 $(N+1)\overline{F_+}-N\overline{F_-}$ 固定为 $1+\alpha c$，其中 $c=10^{-122}$。区间界先排除 $t_1\le-15.4$，再将四个节点到相应响应界的加权缺口总和压在 $6\times10^{-10}$ 以下。配对内的斜率相消同时约束两点的权重比例，于是即使权重较轻的节点，也不能远离使缺口最小的区域。 [全域定位的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2245#issuecomment-7241270934)
+对这一配对，固定谱采用对十九点壳的整个径向星形块作同一刚度修正的 #11661 谱，随后在每个带电层按变换后质量排序并去掉最轻三条。令 $T_{\mathrm b}=1\,030\,993.778$。当 $T\le T_{\mathrm b}$ 时，保持上述五矩、配对及权重符号 $(-,+,-,+)$ 的布局都集中在同一解支。**手工推导与区间计算。** 每对的牛顿斜率各自相消，因此可给正权对和负权对使用不同的斜率系数。令 $d=Dk$、$\ell=Dw$、$h=w-\ell/2$，取 $F_\pm=k-d+\alpha h+\beta\ell+\lambda_\pm d$。若负权绝对质量为 $N$，正权质量就是 $N+1$。以横线表示对内按绝对权重取归一平均，五矩把 $(N+1)\overline{F_+}-N\overline{F_-}$ 固定为 $1+\alpha c$，其中 $c=10^{-122}$。区间界先排除 $t_1\le-15.4$，再用 $L=-0.00000199485127795$、$U=-0.00000005497337194$ 夹住相关支撑上的 $F_->L$ 与 $F_+<U$。四个节点的加权缺口均非负，总和为 $(N+1)U-NL-(1+\alpha c)$，小于 $7\times10^{-10}$。配对内的斜率相消同时约束两点的权重比例，于是即使权重较轻的节点，也不能远离使缺口最小的区域。 [固定谱行的重建](https://github.com/the-omega-institute/trureturing-books/issues/1982#issuecomment-7239007009) · [加权缺口推导](https://github.com/the-omega-institute/trureturing-books/issues/2245#issuecomment-7241270934) · [定位与截止上限的同谱复算](https://github.com/the-omega-institute/trureturing-books/issues/2380)
 
 由此，$t_1,t_2$ 落在唯一根盒内，$t_3\in[-5.67,-5.64]$，$t_4\in[-10^{-3},0)$。沿该解支增加 $t_4$ 会严格降低总变差。闭包的边界 $t_4=0$ 上有唯一极小布局，因此这一配对及符号类的全域下确界介于 $1\,030\,993.777$ 与 $1\,030\,993.778$ 之间。所有最小化序列都趋于该布局，合法内点只在 $x_4\to1^-$ 时逼近下确界。其余配对及符号类的最优代价仍开放。 [边界极小值的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2207#issuecomment-7241039259)
 
-对这一配对及符号类，若规定最大截止 $x_4\le e^{-\rho}$，其中 $0<\rho\le10^{-7}$，最优布局在 $t_4=-\rho$ 取到，并且第三截止也向小值移动。**手工推导与区间计算。** 记 $t_3^*$ 为上限为 $1$ 时的边界极小点，$T_{\inf}=T(t_3^*,0)$。以 $T_{ij}$ 表示消去前两点及权重后的二阶偏导，以下系数均在 $(t_3^*,0)$ 计算。由 $\partial_3T(t_3(\rho),-\rho)=0$ 得
+对这一配对及符号类，若规定最大截止 $x_4\le e^{-\rho}$，其中 $0<\rho\le\rho_{\mathrm b}$，唯一的全域最优布局在 $t_4=-\rho$ 取到，并且第三截止也严格向小值移动。**手工推导与区间计算。** 记 $t_3^*$ 为上限为 $1$ 时的边界极小点，$T_{\inf}=T(t_3^*,0)$。以 $T_{ij}$ 表示消去前两点及权重后的二阶偏导，以下系数均在 $(t_3^*,0)$ 计算。由 $\partial_3T(t_3(\rho),-\rho)=0$ 得
 
 $$
 t_3(\rho)=t_3^*+\frac{T_{34}}{T_{33}}\rho+O(\rho^2),\qquad
@@ -333,6 +333,8 @@ T_{\min}(\rho)=T_{\inf}-T_4\rho+
 $$
 
 把五矩固定的节点延续写成二阶射流，逐阶解出前两点的位移，再读取代价系数。区间计算给出 $T_{34}/T_{33}\approx-0.539828$，$-T_4\approx2680.956$，二阶代价系数约为 $626.859$。其中 $T_{34}^2/(2T_{33})\approx724.305$ 是允许第三截止调整所节省的二阶代价。在整个上限区间，最小代价超过其切线 $T_{\inf}+a\rho$ 的量介于 $149\rho^2$ 与 $1091\rho^2$ 之间，其中 $a=-T_4$。 [《OMEGA 数学》§7.1.1 的射流运算](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [热响应的实系数延拓与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2380#issuecomment-7242491058)
+
+在上限端点，消元后的代价对第三个坐标严格凸，而在整个定位矩形中增加第四个坐标严格降价。驻点代价随 $\rho$ 严格上升，并在唯一的 $\rho_{\mathrm b}\in(2.0364717066,2.0364717097)\times10^{-7}$ 达到 $T_{\mathrm b}$。在此之前及交点本身，任何能与该驻点竞争的布局都满足 $T\le T_{\mathrm b}$，因而已落在唯一根支上。进一步收紧上限会排除预算内的全部布局。超预算布局的最优代价仍待确定。 [唯一根支与预算交点](https://github.com/the-omega-institute/trureturing-books/issues/2380)
 
 共同标度的驻定仍允许对单个截止的移动高度敏感。对单独检验截止敏感性的四点算例，移动最敏感的截止，相对移动不到 $8.6\times 10^{-120}$ 曲率就已转负，比上表的通用上界小 $800$ 倍以上，与 $311$ 单态实例同量级，截止之间的比值须精确到约 $120$ 位。$10^{-122}$ 的微调没有减少，只是转移并分摊到截止比值与权重上（[共同标度驻定及其代价](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/%E4%B8%A4%E7%82%B9%E6%88%AA%E6%AD%A2%E5%9C%A8%E5%8C%B9%E9%85%8D%E7%89%9B%E9%A1%BF%E9%A1%B9%E6%97%B6%E4%B8%8D%E8%83%BD%E9%A9%BB%E5%AE%9A%E7%9C%9F%E7%A9%BA%E8%AF%BB%E6%95%B0%E8%80%8C%E5%9B%9B%E7%82%B9%E6%B5%8B%E5%BA%A6%E5%AF%B9%E5%85%B1%E5%90%8C%E6%88%AA%E6%AD%A2%E6%A0%87%E5%BA%A6%E4%B8%80%E9%98%B6%E9%A9%BB%E5%AE%9A.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/ch39-cutoff-scale-stationarity.py)）。
 
