@@ -273,6 +273,8 @@ $$
 
 继续到 $1.25\le\varepsilon\le1.30$，双份锐值是 $E_2$ 与 $E_3$ 的较大值，其中 $E_k=kx_k^u+(4-k)a^u+r_k^u$、$x_k=W(B_2/k)$、$r_k=2+a-kx_k-(4-k)a$。相应谱有 $k$ 份 $x_k$、$4-k$ 份 $a$ 和余权 $r_k$。交点前由三等头取等，交点后由双等头取等，交点两谱都取等。唯一交点随指数从区间 $(1.279,1.280)$ 移至 $(1.280,1.281)$。越过换序后，双等头谱在 $1.30\le\varepsilon\le1.35$ 仍唯一取等。三份及以上的五热权公式与取等条件同样延续至 $1.35$。 [双份换序](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245658824) · [三份及以上的全谱比较](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245688043) · [双等头与五热权至 1.35](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245734758)
 
+双份的双等头谱继续取等至缺口 $1.40$。三份在 $B_3=5T((3+a)/5)$ 时，五份热权相等。更低的 $B_3$ 下，五份热权取 $W(B_3/5)$，余热权 $3+a-5W(B_3/5)$ 的暴露为零。对应缺口随 $u$ 从约 $1.38326856$ 增至 $1.38536762$。以 $B_3$ 为横轴，左右导数分别介于 $0.6372$ 与 $0.6381$、$0.1684$ 与 $0.1703$。三份在两侧都唯一取等，允许排列。四份及以上仍以截顶极限逼近三份值加 $N-3$。 [五头合流与至 1.40 的全谱比较](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245806216)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
