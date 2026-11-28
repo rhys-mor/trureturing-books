@@ -421,7 +421,7 @@ $$
 \|y_\varepsilon-y_\eta\|^2\le\|y_\varepsilon\|^2-\|y_\eta\|^2.
 $$
 
-The norm decreases strictly and varies continuously with the parameter. If it were bounded at the zero endpoint, the displayed estimate would make the solutions Cauchy along a sequence of parameters tending to zero. Its limit would solve $T^*Ty=d$. At the other endpoint, $\varepsilon\|y_\varepsilon\|\le\|d\|$ forces the norm to zero. The intermediate value theorem and strict monotonicity give exactly one parameter for every positive radius. Expanding the penalized quadratic at its minimizer yields a strictly positive energy difference at every other point of the ball.
+The norm decreases strictly and varies continuously with the parameter. If it were bounded at the zero endpoint, the displayed estimate would make the solutions Cauchy along a sequence of parameters tending to zero. Its limit would solve $T^*Ty=d$. At the other endpoint, $\varepsilon\|y_\varepsilon\|\le\|d\|$ forces the norm to zero. The intermediate value theorem and strict monotonicity give exactly one parameter for every positive radius. Expanding the penalized quadratic at its minimizer yields a strictly positive energy difference at every other point of the ball. The full proof is checked by the Lean kernel.
 :::
 
 The unbudgeted infimum is finite exactly when $d\in\operatorname{ran}T^*$. The next example computes the rate of approach to that infimum for one explicit spectrum.
