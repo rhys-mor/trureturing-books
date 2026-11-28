@@ -86,6 +86,15 @@ A single visible port illustrates the distinction between the smallest memory th
 
 Take poles $(-1/4,1/4)$ with weights $16w=(1/2,1/2)$. Independently, take poles $(-1/2,0,1/2)$ with weights $16w=(1/8,3/4,1/8)$. Both give $(m_0,m_1,m_2)=(1/16,0,1/256)$. Symmetry gives $\sum_j b_j^2=1/16$, so the full coupled matrix has operator norm at most $1/2+1/4=3/4$. One pole would require $m_0m_2=m_1^2$. Here $m_0m_2>0$ and $m_1=0$, so the minimum memory for these readings is exactly two. All three poles in the second system have positive residues and appear in its full response. At a fourth frequency, $z=-1$, the two values of $S(-1)$ are already distinct, $-257/3840$ and $-53/768$ respectively. More generally, for $r$ distinct poles of nonzero weight, the $r$-by-$r$ Hankel matrix formed from $m_0,\ldots,m_{2r-2}$ has rank $r$. [Finite-moment rank theorem](lean:D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank)
 
+The following pair has different exact readings at frequency $1$. With bounded reading error, distinguishing the two models depends on how far apart the split poles are. Fix the total residue at $a=1/16$. The first model has one pole at zero with residue $a$. The second has one pole at each of $\pm h$, each with residue $a/2$, where $0<h\le1/2$. These residues are the squared couplings $b_j^2$. Both models have zero visible block, hidden-block norm at most $h$, and coupling norm $\sqrt a=1/4$, so the full operator has norm at most $3/4$. Combining the response fractions gives
+
+$$
+S_2(z)-S_1(z)=\frac{ah^2}{z(z^2-h^2)},\qquad
+\lvert S_2(z)-S_1(z)\rvert\le\frac{ah^2}{1-h^2}\quad(\lvert z\rvert\ge1).
+$$
+
+The bound uses $\lvert z^2-h^2\rvert\ge\lvert z\rvert^2-h^2$, and equality holds at $z=1$. For any finite set of frequencies with $\lvert z\rvert\ge1$, take the midpoint of the two model responses at each frequency. These readings have pointwise error at most $ah^2/[2(1-h^2)]$ for either model. If the frequencies include $1$, the triangle inequality makes this the smallest common error tolerance. At $h=1/4$, the gap at $z=1$ is $1/240$ and the common tolerance is $1/480$. As the poles approach one another, the tolerance decreases quadratically in $h$ while each split pole retains residue $1/32$.
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
