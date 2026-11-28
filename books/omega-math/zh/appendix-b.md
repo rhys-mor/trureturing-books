@@ -45,7 +45,7 @@
 
 [第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)的预解式算例用留数记录重数 $m$。逼近论却能产生 $m^2$：同一零点处的函数值、一次导数直到 $m-1$ 次导数，是彼此相关的约束，须一起计算其格拉姆能量。下面把这一步拆成有限有理代数与需要另证的解析接口。
 
-::: {.remark #rem-om-appb-hilbert-multiplicity title="端点评估的精确代价与 Burnol 射流块（手工推导与文献结果）"}
+::: {.remark #rem-om-appb-hilbert-multiplicity title="端点评估、有限尺度误差与 Burnol 射流块（手工推导与文献结果）"}
 **有限有理计算。** 对整数 $m\ge1$，令
 
 $$
@@ -101,6 +101,63 @@ $$
 $$
 
 $K=0$ 时由非负性成立。这个证明只用一个标量见证 $W_L$，不需要求逆随 $L$ 变化的格拉姆矩阵。
+
+**把极限换成有限尺度证书（手工推导）。** 上述论证也能回答一个更实际的问题：在一个给定的 $L>0$ 上，格拉姆读数与目标相关量需要多精确？沿用有限标签集与系数，记 $a=(r,k)$、$b=(s,l)$，令 $\mathsf H_{ab}=\delta_{rs}/(k+l+1)$。仍要求实际向量 $X_a\in V_L^\perp$，但把极限假设换成已证明的非负误差界
+
+$$
+\begin{aligned}
+|\langle X_a,X_b\rangle-\mathsf H_{ab}|&\le\varepsilon_{ab},\\
+|\sqrt L\,\langle X_{r,k},g\rangle-\delta_{k0}b_r|&\le\eta_{r,k}.
+\end{aligned}
+$$
+
+把每个误差按这个见证实际使用的系数加权：
+
+$$
+\begin{aligned}
+w_{r,k}&=b_rc_{m_r,k},& C&=\sum_a|w_a|,\\
+E&=\sum_{a,b}|w_a|\,|w_b|\varepsilon_{ab},&
+T&=\sum_a|w_a|\eta_a.
+\end{aligned}
+$$
+
+取 $W=\sum_aw_aX_a$，有限矩阵恒等式与三角不等式给出
+
+$$
+\bigl|\|W\|^2-K\bigr|\le E,\qquad
+\bigl|\sqrt L\,\langle W,g\rangle-K\bigr|\le T.
+$$
+
+因此当 $K>0$ 时，有完全有限尺度的下界
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+\ge\frac{\max\{K-T,0\}^2}{K+E}.
+$$
+
+完整论证只需再用一次正交性：对任意 $v\in V_L$，上述相关量的模至多为 $\sqrt L\|W\|\|g-v\|$，又有 $\|W\|\le\sqrt{K+E}$，而其模至少为 $\max\{K-T,0\}$。平方后取下确界即可，既不除以可能为零的 $\|W\|$，也不要求扰动后格拉姆矩阵的最小特征值下界。$K=0$ 时所有 $w_a=0$，直接保留非负下界 $0$，不写 $0/0$。对固定有限族，若所有逐项误差趋零，便恢复前面的渐近下界。
+
+例如一致的逐项界 $\varepsilon_{ab}\le\varepsilon$、$\eta_a\le\eta$ 给出 $E\le\varepsilon C^2$、$T\le\eta C$。单块 $m=2$、$b_r=1$ 时，$w=(4,-6)$、$K=4$、$C=10$；若已证 $\varepsilon=1/1000$、$\eta=1/100$，则 $E,T\le1/10$，证书给出 $L\operatorname{dist}(g,V_L)^2\ge1521/410$。这是误差预算的精确分数算例，没有断言某个实际算术向量族已经满足这些数值界。较大的端点多项式系数会放大误差，免去矩阵求逆并不消除这一精度成本。
+
+**频率间距与高度从哪里进入。** 一个可手算的比较模型是在 $L^2(0,1)$ 中取 $v_{r,k}(x)=x^ke^{-i\gamma_rLx}$，其中不同标签的实频率 $\gamma_r$ 互异。按上述内积约定，其格拉姆项是 $J_{k+l}(L(\gamma_r-\gamma_s))$，其中对 $p\in\mathbb N$ 定义
+
+$$
+J_p(u)=\int_0^1x^pe^{iux}\,dx,\qquad
+J_p(0)=\frac1{p+1},\qquad
+|J_p(u)|\le\min\left\{\frac1{p+1},\frac2{|u|}\right\}\quad(u\ne0).
+$$
+
+第一界来自积分绝对值。第二界在 $p=0$ 时直接积分指数函数；在 $p\ge1$ 时分部积分，上端点项的模为 $1/|u|$，下端点项为零，余项至多为 $p\int_0^1x^{p-1}dx/|u|=1/|u|$。同频块恰为 $H_m$，异频块的误差至多为 $2/(L|\gamma_r-\gamma_s|)$。
+
+若还另已证明一个等距实现，使实际向量与这些模型向量处在同一希尔伯特空间且 $\|X_a-v_a\|\le e_a$，则展开 $X_a=v_a+(X_a-v_a)$ 给出比较误差至多为 $e_a\|v_b\|+e_b\|v_a\|+e_ae_b$。这里 $\|v_{r,k}\|=1/\sqrt{2k+1}$。至少有两个频率时，令 $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$；把这些比较界与异频界作为逐项预算，可取一个聚合上界
+
+$$
+E\le\frac{2C^2}{L\Delta}+2AD+D^2,\qquad
+A=\sum_{r,k}\frac{|w_{r,k}|}{\sqrt{2k+1}},\qquad
+D=\sum_a|w_a|e_a.
+$$
+
+只有一个频率时去掉第一项。目标相关误差 $\eta_a$ 仍须单独证明。临界线上的算术应用有 $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$；因此高度、重数、频率间距，以及实际比较与目标相关界中的常数都须保留。仅给出高度上限并不提供这些量的一致定量控制。特别地，若随 $L$ 变化的两个频率之差为 $c/L$、$c\ne0$，其模型格拉姆项就是一般不趋零的 $J_{k+l}(c)$。这一区分说明固定有限族的下界为什么不能直接升级为缩小间距或对关联结论。
 
 **算术输入的身份。** Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§2 的多项式模型与 §5 的实际零点向量），给出了这一平方重数机制的文献来源。在该文的实际应用中，$L=\log(1/\lambda)$、$\lambda\downarrow0$，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$。在临界线上，实际向量的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、使用完整 $L^2(0,\infty)$ 内积的两个标量极限及逼近空间的对应，都是解析输入；不能从有理矩阵正定或形式上的单项式射流直接省略。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 

@@ -45,7 +45,7 @@ Classical RH and GRH for all Dirichlet $L$-functions are cited separately as ext
 
 The resolvent example in [Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes) records multiplicity $m$ in a residue. Approximation theory can instead produce $m^2$: evaluation and derivatives through order $m-1$ at the same zero impose correlated constraints whose Gram energy must be computed together. We separate the finite rational calculation from the analytic interface it requires.
 
-::: {.remark #rem-om-appb-hilbert-multiplicity title="The exact cost of endpoint evaluation and Burnol's jet blocks (manual derivation and literature result)"}
+::: {.remark #rem-om-appb-hilbert-multiplicity title="Endpoint evaluation, finite-scale errors and Burnol's jet blocks (manual derivation and literature result)"}
 **The finite rational calculation.** For an integer $m\ge1$, set
 
 $$
@@ -101,6 +101,63 @@ $$
 $$
 
 the case $K=0$ follows from nonnegativity. This proof uses a single scalar witness $W_L$ and never inverts a Gram matrix varying with $L$.
+
+**Replacing limits with a finite-scale certificate (manual derivation).** The same argument answers a practical question: at a given $L>0$, how accurate must the Gram readings and target correlations be? Keep the finite label set and coefficients, write $a=(r,k)$ and $b=(s,l)$, and set $\mathsf H_{ab}=\delta_{rs}/(k+l+1)$. Still require actual vectors $X_a\in V_L^\perp$, but replace the limit assumptions with proved nonnegative error bounds
+
+$$
+\begin{aligned}
+|\langle X_a,X_b\rangle-\mathsf H_{ab}|&\le\varepsilon_{ab},\\
+|\sqrt L\,\langle X_{r,k},g\rangle-\delta_{k0}b_r|&\le\eta_{r,k}.
+\end{aligned}
+$$
+
+Weight each error by the coefficients this witness actually uses:
+
+$$
+\begin{aligned}
+w_{r,k}&=b_rc_{m_r,k},& C&=\sum_a|w_a|,\\
+E&=\sum_{a,b}|w_a|\,|w_b|\varepsilon_{ab},&
+T&=\sum_a|w_a|\eta_a.
+\end{aligned}
+$$
+
+For $W=\sum_aw_aX_a$, the finite matrix identity and triangle inequalities give
+
+$$
+\bigl|\|W\|^2-K\bigr|\le E,\qquad
+\bigl|\sqrt L\,\langle W,g\rangle-K\bigr|\le T.
+$$
+
+Thus, whenever $K>0$, the following bound holds at the given finite scale:
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+\ge\frac{\max\{K-T,0\}^2}{K+E}.
+$$
+
+The complete argument needs only one more use of orthogonality. For every $v\in V_L$, the modulus of the scaled correlation above is at most $\sqrt L\|W\|\|g-v\|$, with $\|W\|\le\sqrt{K+E}$, and at least $\max\{K-T,0\}$. Square and take the infimum. This neither divides by a possibly zero $\|W\|$ nor requires a lower bound for the smallest eigenvalue of the perturbed Gram matrix. When $K=0$, all $w_a=0$; retain the nonnegative bound $0$ without writing $0/0$. For a fixed finite family, entrywise errors tending to zero recover the preceding asymptotic lower bound.
+
+For example, uniform entrywise bounds $\varepsilon_{ab}\le\varepsilon$ and $\eta_a\le\eta$ give $E\le\varepsilon C^2$ and $T\le\eta C$. For a single block with $m=2$ and $b_r=1$, we have $w=(4,-6)$, $K=4$ and $C=10$. If $\varepsilon=1/1000$ and $\eta=1/100$ have been proved, then $E,T\le1/10$ and the certificate gives $L\operatorname{dist}(g,V_L)^2\ge1521/410$. This is an exact fraction example of error budgeting; it does not assert that any actual arithmetic vector family already satisfies these numerical bounds. Large endpoint-polynomial coefficients amplify errors even when no matrix inversion is used.
+
+**Where frequency separation and height enter.** A concrete comparison model in $L^2(0,1)$ is $v_{r,k}(x)=x^ke^{-i\gamma_rLx}$, with distinct real frequencies $\gamma_r$ for different labels. With the inner-product convention above, its Gram entry is $J_{k+l}(L(\gamma_r-\gamma_s))$, where, for $p\in\mathbb N$,
+
+$$
+J_p(u)=\int_0^1x^pe^{iux}\,dx,\qquad
+J_p(0)=\frac1{p+1},\qquad
+|J_p(u)|\le\min\left\{\frac1{p+1},\frac2{|u|}\right\}\quad(u\ne0).
+$$
+
+The first bound integrates the absolute value. For the second, integrate the exponential directly when $p=0$. When $p\ge1$, integration by parts gives an upper endpoint term of modulus $1/|u|$, a zero lower endpoint term and a remainder at most $p\int_0^1x^{p-1}dx/|u|=1/|u|$. A same-frequency block is exactly $H_m$; a different-frequency block has error at most $2/(L|\gamma_r-\gamma_s|)$.
+
+If an isometric realization has additionally been proved that places the actual vectors and these model vectors in the same Hilbert space with $\|X_a-v_a\|\le e_a$, expand $X_a=v_a+(X_a-v_a)$. The comparison error is at most $e_a\|v_b\|+e_b\|v_a\|+e_ae_b$, where $\|v_{r,k}\|=1/\sqrt{2k+1}$. For at least two frequencies, put $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$. Using these comparison and different-frequency bounds as the entrywise budgets gives an aggregate bound
+
+$$
+E\le\frac{2C^2}{L\Delta}+2AD+D^2,\qquad
+A=\sum_{r,k}\frac{|w_{r,k}|}{\sqrt{2k+1}},\qquad
+D=\sum_a|w_a|e_a.
+$$
+
+For a single frequency, omit the first term. Target-correlation errors $\eta_a$ still require a separate proof. In the critical-line arithmetic application, $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$, so height, multiplicity, frequency separation and the constants in the actual comparison and target-correlation bounds must all be retained. An upper height cutoff alone supplies no uniform quantitative control of these quantities. In particular, if two frequencies move with $L$ and their difference is $c/L$ for $c\ne0$, their model Gram entry is $J_{k+l}(c)$, which in general does not tend to zero. This explains why a lower bound for a fixed finite family cannot directly establish a shrinking-gap or pair-correlation conclusion.
 
 **The status of the arithmetic input.** Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function* (2002, [arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2), the polynomial model in §2 and actual zero vectors in §5), provides the literature source for this squared-multiplicity mechanism. In the actual application, $L=\log(1/\lambda)$, $\lambda\downarrow0$, and the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$. On the critical line, the actual target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. The actual annihilation relations, regularization, both scalar limits using the full $L^2(0,\infty)$ inner product and the identification of approximation spaces are analytic inputs. Rational matrix positivity or formal monomial jets cannot replace them. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
 
