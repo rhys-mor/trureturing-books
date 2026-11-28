@@ -574,6 +574,18 @@ $$
 
 要判断这个规范交点能否沿标量流实现，先考察四复色八重态在首道电弱阈值前的四次势。取中心输入、连续色匹配、未破色、未破电弱、零门户和零 Yukawa，将四个复场写成八个实色向量 $\phi_r$。非零色场给出迹为一的正半定矩阵 $M=\sum_r\phi_r\phi_r^{\mathsf T}/\|\phi\|^2$。味 $O(8)$ 保持 $M$，而色对称平方分解为 $\mathbf1\oplus\mathbf8\oplus\mathbf{27}$。两圈色四次流因此闭合在三个不变量上。写 $q=g_3^2$、$R=\operatorname{tr}(M^2)$、$D=\sum_e(\sum_{ij}d_{ije}M_{ij})^2$，其中 $d_{ije}$ 是按基本表示迹归一化的对称结构常数，则方向读数 $24V(\phi,0)/(q\|\phi\|^4)$ 可写成 $a+bR+cD$。单味色轴和两种双味等权方向足以恢复三个系数。《OMEGA 数学》第十一章的高斯径向分离在 $64$ 维给出球面平均 $\mathbb ER=17/66$ 与 $\mathbb ED=5/99$，从而可用同一平均比较各圈的贡献。[《OMEGA 数学》§11.1–11.2](https://github.com/the-omega-institute/trureturing-books/blob/53cacf922e000cb82ceea396013377ce6859b9bb/books/omega-math/zh/ch11-pi-free-haar-integration.md#sec-ch11-pi-cancellation-miracle) · [两圈四次方程，式 (5.14)](https://arxiv.org/pdf/1809.06797)
 
+若允许两道质量随目标能标重拟合，交点的公共逆耦合能否反过来定位这个能标？取完整中心商群的四复色八重态和中心规范输入 $(127.930,0.23129,0.1180)$。在两圈规范与连续阶跃匹配中加入一圈对角第三代汤川跑动，其他汤川为零。写 $p_t=|y_t(0)|^2\in[0,1]$、$p_b=|y_b(0)|^2\in[0,0.01]$、$q=|y_\tau(0)|^2\in[0,0.002]$，开启时刻为 $s_1=T-u$、$s_2=T-v$。每组初值和每个 $T\in[34,40]$ 仍给出唯一内部阈值对。记交点公共值为 $H=A_3(T)$。手工推导与有理区间证书给出
+
+$$
+0.32<\partial_T H<0.63,\qquad
+3\times10^{-6}<\partial_q H<0.0065,\qquad
+\partial_Ts_j>0>\partial_qs_j\quad(j=1,2).
+$$
+
+阈值在窗内恰好重合一次。重合处的两种开启次序给出同一个一阶变分，闭窗端点取单侧导数。色行的直接 $\tau$ 系数为零，不过 $\tau$ 扰动可经由顶、底汤川传到色行。先在完整状态传播变分，再用两个逆耦合差解出阈值补偿，便可将这两种回传纳入同一个读数响应。在 $T=37$、$p_t=0$ 时，$p_b=0.01$ 的整条 $q$ 切片给出 $\partial_qH\in(3.26,3.34)\times10^{-5}$，而 $p_b=0$ 时落在 $(1.03,1.07)\times10^{-5}$。[模型系数](https://doi.org/10.1007/JHEP05(2018)090) · [零底汤川切片](https://github.com/the-omega-institute/trureturing-books/issues/2888#issuecomment-7246636747) · [变分与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2888#issuecomment-7246794439)
+
+给定三个汤川初值时，闭读数区间 $[H(34),H(40)]$ 内的每个值都唯一确定 $T$ 与两道质量 $M_Ze^{s_j}$。若只知道 $p_t,p_b$，令 $a(q)=H(34,p_t,p_b,q)$、$b(q)=H(40,p_t,p_b,q)$。某个读数 $h$ 容许的 $q$ 恰满足 $a(q)\le h\le b(q)$。两个端点函数都严格递增且 $a(0.002)<b(0)$，故总读数区间 $[a(0),b(0.002)]$ 只有两个外端点给出唯一解。中间闭区间 $[a(0.002),b(0)]$ 容许整个 $q$ 窗。在同一读数下增大 $q$，所推得的能标和两道质量都严格降低。[闭区间反演](https://github.com/the-omega-institute/trureturing-books/issues/2888#issuecomment-7246794439)
+
 从色阈值右侧的径向势 $24V(\phi,0)/(q\|\phi\|^4)=3/16$ 出发，有理区间积分把有限两圈解延拓到 $t=21^-$，即最早的电弱阈值之前。由 $1/8\le R\le1$、$0\le D\le1/3$，整段上每个非零纯色方向的读数都大于 $0.187$。到 $t=17$，球面平均中纯标量两圈三次项的绝对值已超过一圈二次项，到 $t=21^-$ 其比值在 $(1.07,1.09)$。这个算例的有限解与正势因而可与逐圈排序的失效同时出现。用它判断 $T=34$ 的物理交点仍需控制高圈和其余阈值处的贡献。[张量收缩、势下界与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2983#issuecomment-7246929148)
 
 上述交汇借助两个无色电弱阈值。只添加带色物质时，可以由激活时刻给出排除交汇的条件。取本章 $M_Z$ 的中心输入，沿连续阶跃匹配的两圈跑动，考察 $S=2\pi(A_1-A_3)$。在容许以下表示的规范群（例如直积群）中，令额外狄拉克场为 $K=(\mathbf3,\mathbf1)_0$、$Q_f=(\mathbf3,\mathbf2)_{1/6}$ 和 $D=(\mathbf3,\mathbf1)_{-1/3}$，另容许零超荷弱单态的实或复色八重标量。$K$ 的色三重性非零，故它在前述 $\mathbb Z_6$ 商群上不构成表示。阈值可分别选择。下列书面估计适用于有限正解，要求从起点到所考察时刻均有 $g_i^2\le4$，且 Yukawa 对 $F_1-F_3$ 的分子贡献 $J=\sum_a(C_{3a}-C_{1a})y_a^2\le81/5$。没有新 Yukawa 时，上、下型夸克的 Yukawa 平方迹各不超过 $9$ 已足够。
