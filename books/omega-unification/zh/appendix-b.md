@@ -282,7 +282,7 @@ $$
 :::
 
 ::: {.example #ex-ou-appb-compact-schur-range title="没有核仍会发散的紧内部块"}
-[@rem-ou-appb-schur-regularization] 的有限维条件不能只凭“没有核”推广到无限维：正谱值可以无限趋近于零。以下算例与值域判据均为手工推导（`ARGUED`），不属于 [@thm-ou-appb-schur-attained-minimum] 的 Lean 验证范围。
+即使内部算子是单射，正谱值也可以无限趋近于零。设希尔伯特空间上的内部块 $C$ 有界且为正，取 $T=C^{1/2}$。固定保留系数 $x=1$ 后，能量的变动项是 $\|Ty\|^2+2\operatorname{Re}\langle b,y\rangle$。把 $-b$ 代入 Lean 判据可知，能量存在有限下界当且仅当 $b\in\operatorname{ran}C^{1/2}$，能取得下确界当且仅当 $b\in\operatorname{ran}C$。这里取算子的实际值域。下例对对角模型的正则化能量作手工计算（`ARGUED`）。 [值域判据的 Lean 证明](lean:D5/S3/HilbertOperators/SchurQuadraticRange.bounded_and_attained_iff)
 
 在 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb C)$ 上，令 $e_n$ 为标准单位向量，取
 

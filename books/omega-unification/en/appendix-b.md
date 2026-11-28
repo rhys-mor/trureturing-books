@@ -282,7 +282,7 @@ A positivity check at one fixed scale certifies only $H_\varepsilon=H+\operatorn
 :::
 
 ::: {.example #ex-ou-appb-compact-schur-range title="A Compact Internal Block Can Diverge despite Having No Kernel"}
-The finite-dimensional condition in [@rem-ou-appb-schur-regularization] does not extend to infinite dimensions merely by assuming a trivial kernel: positive spectral values may accumulate at zero. The example and range criterion below are manual derivations (`ARGUED`), outside the Lean-checked scope of [@thm-ou-appb-schur-attained-minimum].
+Positive spectral values can accumulate at zero even for an injective operator. For a bounded positive internal block $C$ on a Hilbert space, write $T=C^{1/2}$. The part of the energy that varies with $y$ at retained coefficient $x=1$ is $\|Ty\|^2+2\operatorname{Re}\langle b,y\rangle$. Apply the Lean criterion with datum $-b$. The energy has a finite lower bound exactly when $b\in\operatorname{ran}C^{1/2}$, and it has a global minimum exactly when $b\in\operatorname{ran}C$. These are actual operator ranges. The following diagonal example computes the regularized energy by hand (`ARGUED`). [Lean range criteria](lean:D5/S3/HilbertOperators/SchurQuadraticRange.bounded_and_attained_iff)
 
 On $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb C)$, let $e_n$ be the standard unit vectors and set
 
