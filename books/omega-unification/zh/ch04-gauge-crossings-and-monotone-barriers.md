@@ -590,6 +590,16 @@ $$
 
 [^octet-minimax]: 在书库根目录运行 `python3 books/omega-unification/replay/gauge-local-minimax.py`。脚本使用 Python 标准库和向外舍入的有理区间。 [推导与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2898#issuecomment-7246322573)
 
+即使固定低能输入并找到规范交点，四复色八重态的标量跑动仍须另行检验。在色阈值 $t=5$ 的右侧，取未破色、未破电弱、零 Yukawa 和零门户，纯色四次势取径向初值 $V(\phi,0)=\lambda(\phi^2)^2/4$。用《OMEGA 数学》第十一章的归一化球面矩方法，在 $64$ 个实色分量的单位球面上读取 $s=8\mathbb E V(n,0)=2\lambda$。置 $q=g_3^2$、$x=s/q$ 与 $d\tau=q\,dt/(16\pi^2)$。保留两圈纯规范背景，首个电弱阈值前在 $g_i^2\le1$ 的区间内，一圈标量方程给出 $dx/d\tau\ge P(x)=72x^2-32x+171/11$（$x\ge0$）。[《OMEGA 数学》§11.1–11.2 的归一化球面矩](https://github.com/the-omega-institute/trureturing-books/blob/461051dca4d0f2d6197e72388d69058036dcb1e9/books/omega-math/zh/ch11-pi-free-haar-integration.md#sec-ch11-pi-cancellation-miracle) · [一圈双迹比较](https://github.com/the-omega-institute/trureturing-books/issues/2923#issuecomment-7246429003)
+
+把完整两圈标量张量投影到同一球面平均，手工推导在径向初值处得到对 $dx/d\tau$ 的修正 $qQ(x)/(16\pi^2)$，其中
+
+$$
+Q(x)=-618x^3+1656x^2+\frac{17019}{11}x-\frac{1548}{11}.
+$$
+
+在 $4\pi<A_3(5^+)<14.3$ 且 $x=1/16$ 时，修正后的归一化导数低于 $P(1/16)-0.08$。同一切片上，若 $0\le x\le1/4$ 且 $0<q\le1$，修正幅度小于 $0.18P(x)$，导数仍大于 $11.09$。一圈规范源已会生成非径向色四次项。要把该正界用于从色阈值延拓到三线交点，仍需控制沿轨迹产生的非径向分量。[两圈四次张量，式 (44)–(61)](https://arxiv.org/pdf/hep-ph/0211440v3) · [双迹推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2938#issuecomment-7246589891)
+
 要判断这个规范交点能否沿标量流实现，先考察四复色八重态在首道电弱阈值前的四次势。取中心输入、连续色匹配、未破色、未破电弱、零门户和零 Yukawa，将四个复场写成八个实色向量 $\phi_r$。非零色场给出迹为一的正半定矩阵 $M=\sum_r\phi_r\phi_r^{\mathsf T}/\|\phi\|^2$。味 $O(8)$ 保持 $M$，而色对称平方分解为 $\mathbf1\oplus\mathbf8\oplus\mathbf{27}$。两圈色四次流因此闭合在三个不变量上。写 $q=g_3^2$、$R=\operatorname{tr}(M^2)$、$D=\sum_e(\sum_{ij}d_{ije}M_{ij})^2$，其中 $d_{ije}$ 是按基本表示迹归一化的对称结构常数，则方向读数 $24V(\phi,0)/(q\|\phi\|^4)$ 可写成 $a+bR+cD$。单味色轴和两种双味等权方向足以恢复三个系数。《OMEGA 数学》第十一章的高斯径向分离在 $64$ 维给出球面平均 $\mathbb ER=17/66$ 与 $\mathbb ED=5/99$，从而可用同一平均比较各圈的贡献。[《OMEGA 数学》§11.1–11.2](https://github.com/the-omega-institute/trureturing-books/blob/53cacf922e000cb82ceea396013377ce6859b9bb/books/omega-math/zh/ch11-pi-free-haar-integration.md#sec-ch11-pi-cancellation-miracle) · [两圈四次方程，式 (5.14)](https://arxiv.org/pdf/1809.06797)
 
 若允许两道质量随目标能标重拟合，交点的公共逆耦合能否反过来定位这个能标？取完整中心商群的四复色八重态和中心规范输入 $(127.930,0.23129,0.1180)$。在两圈规范与连续阶跃匹配中加入一圈对角第三代汤川跑动，其他汤川为零。写 $p_t=|y_t(0)|^2\in[0,1]$、$p_b=|y_b(0)|^2\in[0,0.01]$、$q=|y_\tau(0)|^2\in[0,0.002]$，开启时刻为 $s_1=T-u$、$s_2=T-v$。每组初值和每个 $T\in[34,40]$ 仍给出唯一内部阈值对。记交点公共值为 $H=A_3(T)$。手工推导与有理区间证书给出
