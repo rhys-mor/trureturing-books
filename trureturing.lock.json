@@ -3817,6 +3817,14 @@
       "line": 144,
       "signature": "theorem variableLabelledSwitchCount_iff {L A : Type*} [Finite L] [Mul L] [Finite A] [AddCommGroup A] [Module (ZMod 2) A] [Nontrivial A] (G : SimpleGraph L) (e p q : L) (one : ∀ x, e * x = x) (comm : ∀ x y : L, x * y = y * x) (invol : ∀ x y : L, x * (x * y) = y) (centreless : Set.center L = {e}) (different : p ≠ q) (edges : ∀ u v, G.Adj u v ↔ p * u = v ∨ q * u = v) : let attainable (count : ℕ)"
     },
+    "D5/S3/Combinatorics/Matroids/Steiner/SteinerPaschThreshold.common_maximum_of_pasch_count": {
+      "module": "D5/S3/Combinatorics/Matroids/Steiner/SteinerPaschThreshold",
+      "name": "D5.S3.Combinatorics.Matroids.Steiner.SteinerPaschThreshold.common_maximum_of_pasch_count",
+      "kind": "theorem",
+      "statement_id": "sha256:0624f6294c0a1c8947154194b7cfe0d569923880f07cf82a1bf1662b9db27180",
+      "line": 440,
+      "signature": "theorem common_maximum_of_pasch_count {L A : Type*} [Finite L] [Finite A] [Mul L] [AddCommGroup A] [Module (ZMod 2) A] (e : L) (unit : ∀ x, e * x = x) (comm : ∀ x y : L, x * y = y * x) (invol : ∀ x y : L, x * (x * y) = y) (centre : Set.center L = {e}) (hd : 3 ≤ Module.finrank (ZMod 2) A) (bound : (paschBlockSets e).card ≤ 2 ^ (Module.finrank (ZMod 2) A + 1) - 1) : let count (p q : L) (labels : Set L → A) : ℕ"
+    },
     "D5/S3/Combinatorics/Matroids/Steiner/SteinerRamseyObstruction.noCommonMaximumInSomePower": {
       "module": "D5/S3/Combinatorics/Matroids/Steiner/SteinerRamseyObstruction",
       "name": "D5.S3.Combinatorics.Matroids.Steiner.SteinerRamseyObstruction.noCommonMaximumInSomePower",
@@ -3824,6 +3832,14 @@
       "statement_id": "sha256:08fa1bcc375fe015f79c78b25868ff037a8f98c2e7313608220e8e81b713360d",
       "line": 300,
       "signature": "theorem noCommonMaximumInSomePower {L A : Type*} [Finite L] [Finite A] [Mul L] [AddCommGroup A] [Module (ZMod 2) A] [Nontrivial A] (e t : L) (different : t ≠ e) (unit : ∀ x, e * x = x) (comm : ∀ x y : L, x * y = y * x) (invol : ∀ x y : L, x * (x * y) = y) (centre : Set.center L = {e}) : ∃ n : ℕ, 0 < n ∧ ∀ labels : Set (Fin n → L) → A, ∃ p q : Fin n → L, p ≠ (fun _ => e) ∧ q ≠ (fun _ => e) ∧ p ≠ q ∧ ∃ better : Set (Fin n → L) → A, switchCount (fun _ => e) p q labels < switchCount (fun _ => e) p q better"
+    },
+    "D5/S3/Combinatorics/Matroids/Steiner/SteinerSevenPasch.result": {
+      "module": "D5/S3/Combinatorics/Matroids/Steiner/SteinerSevenPasch",
+      "name": "D5.S3.Combinatorics.Matroids.Steiner.SteinerSevenPasch.result",
+      "kind": "theorem",
+      "statement_id": "sha256:67fb9c4ee060207317f80ec9e9eb6bd37671b148eb9814f455610e33ec580bb4",
+      "line": 508,
+      "signature": "theorem result : ¬ two_dimensional_claim"
     },
     "D5/S3/Combinatorics/Matroids/SteinerAffineSwitchCount.labelledAffineSwitchCount": {
       "module": "D5/S3/Combinatorics/Matroids/SteinerAffineSwitchCount",
