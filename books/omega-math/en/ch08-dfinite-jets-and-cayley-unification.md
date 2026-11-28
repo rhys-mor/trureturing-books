@@ -190,6 +190,17 @@ $$
 $$
 
 Retain integer $(c,e)$ in the same box with $(a,b)<(c,e)$ in lexicographic order, which counts each distinct unordered pair once. The $145200$ trials give an empty list for $m<40$ and only the displayed pair at $m=40$.
+
+If each step must preserve unit norm, as the midpoint step does in Chapter 7, keep the same closed error box and the requirement that the two factors differ. The minimum shared denominator rises to $17777=29\cdot613$. The unique unordered pair comes from two opposite Cayley rotations of $P$.
+
+$$
+z=P\frac{612+35i}{613}=\frac{12152+12975i}{17777},\qquad
+w=P\frac{612-35i}{613}=\frac{13552+11505i}{17777}.
+$$
+
+Since $612^2+35^2=613^2$, both factors have unit norm and $zw=P^2$. Their largest coordinate error is $755/17777<32/725$.
+
+The unit-norm condition reduces the grid search to integer square tests. For each $1\le m\le613$ and each integer $a$ in the box, keep $(a,b)$ if $d^2-a^2$ is a perfect square whose positive square root $b$ lies in the box. Then $a^2+b^2=d^2$ and the prefactor in the partner formula reduces to $1/841$. Apply the same integrality, error and lexicographic tests. The $481793$ square tests give no pair for $m<613$ and only the displayed pair at $m=613$.
 :::
 
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
