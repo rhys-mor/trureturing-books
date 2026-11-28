@@ -132,7 +132,7 @@ $$
 
 这只给出固定 $W$ 上的正下界，并未给出随等级、秩或扭曲变化的一致常数。[附录 B 的紧 Schur 算例](appendix-b.md#ex-ou-appb-schur-norm-budget)已经说明，有限能量本身不控制所需响应的范数；这里同样不能从逐个单射直接跳到像上的一致逆范数界。
 
-从范数估计走到零点排除，还要保证目标零点不会被辅助扭曲抵消。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)给出素数余项的极点重数公式、无零扭曲的选择与单侧 Landau 引理，并解释为何经典 $\zeta$ 的余项模数取 $1$ 时，选择辅助素数仍可使用模 $8$ 的同余类。
+从范数估计走到零点排除，还要保证目标零点不会被辅助扭曲抵消。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)给出素数余项的极点重数公式、无零扭曲的选择与单侧 Landau 引理，并解释为何经典 $\zeta$ 的余项模数取 $1$ 时，选择辅助素数仍可使用模 $8$ 的同余类。坏素数计数中的严格幂次节省保证合格辅助素数不会耗尽；选择先固定离临界线的距离与高度，未给出有效的最小辅助素数界。
 
 **解析尾段与算术模数的作用。** Brox 所讨论的固定模数素数定理路线，可在可读版 [`OneSidedBound.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean) 中读到：先固定辅助素数与模数，再用素数余项在第二尺度的衰减结束归约。这与改变 theta 构造的小素数条件是两项不同的简化。Rubinstein 的 *An outline of the shortened proof of the Riemann Hypothesis*（v1.5，2026 年 11 月 27 日，§6）报告以 $1680$ 替换 $18480$ 的重编译；要把这一报告与本书所引紧凑版对接，必须核对下面仍被使用的接口。
 
@@ -162,7 +162,7 @@ $$
 
 因为模 $11$ 的非零平方为 $1,3,4,5,9$。这不是原定理的反例，而是删去因子 $11$ 后保留其结论的反例。紧凑版的 [`thetaProducts_normal_form`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/ThetaProducts.lean#L95)、[`DepthPairs`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/DepthPairs.lean#L39) 与 [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) 实际调用了这条 $13$ 下界（外部源码依据，`EXT-LEAN`）。
 
-一个足以排除该反例的选择是把几何模数与选择 $d$ 的模数分开：保留 $N_0=1680$，另要求素数 $d\equiv9239\pmod{18480}$。手工同余计算给出 $d\equiv839\pmod{1680}$ 与 $d\equiv-1\pmod{11}$，因而 $11$ 在 $K$ 中分裂。这只修补了所展示的小素数条件；其余构造与消费者仍须逐项核对，不能仅由 $\varphi(18480)=3840$ 降为 $\varphi(1680)=384$ 就宣称获得十倍代码压缩或已验收的替代证明。
+一种排除该反例的充分选择，是把几何模数与选择 $d$ 的模数分开：保留 $N_0=1680$，另要求 $d\equiv9239\pmod{18480}$。手工同余计算给出 $d\equiv839\pmod{1680}$ 与 $d\equiv-1\pmod{11}$，因此 $11$ 在 $K$ 中分裂。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)将无零扭曲选择定理用于这个单位类，并核对 $11$ 处的 Euler 因子：同一枚辅助素数兼顾分裂修补，以及指定半条带上全部模 $1680$ 特征的不抵消。这一手工组合仍需其余几何构造，以及所需余项模数上的单侧上界；仅由 $\varphi(18480)=3840$ 与 $\varphi(1680)=384$，推不出十倍代码缩减或已经验证的替代证明。
 
 在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
@@ -451,6 +451,17 @@ $$
 
 在 $|\lambda-\log(A/B)|\le1/U$ 的条带内，取窗 $[U,3U/2]$ 并除以 $U$。若 $A,B\in I$，唯一分解是 $h=k=1$。若 $U/32<A<3U/64$、$U/33\le B\le2U/65$，有贡献的格点只允许 $h=2,k=1$。原权满足 $B(1)=1$、$B(2)=2b_2=-2+O(1/\log U)$。两支的平滑权在这些格点上一致为正，窗内相位的余弦也为正。以欧拉–沃利斯渐近分数数出 $|A-XB|\le1/128$ 内的小除数见证后，第一块的归一和实部至少为常数乘 $(\log U/\log\log U)^2$，第二块的实部至多为同阶负量。$U=2^{20}$ 时，有理区间复算在完整 $1/U$ 条带的两块中分别找到 $696$ 和 $16$ 对有贡献的总指标。逐总指标取绝对值因而无法给出 $O_\lambda(1/\log U)$。全条带的带符号估计需要控制不同总指标对之间的相消。 [推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245818471)
 
+只改变窗的右端点，就能检验这两种符号能否在同一个尺度上持续相消。沿 $X$ 的渐近分数 $P/Q$ 取 $U=Q^2$，保留 $B<U/32$、$\gcd(A,B)=1$ 及同一 $1/U$ 频差带。此时只可能有 $k=1$、$h=1,2$。记 $S_Q(v)$ 为这一完整截面中两支保留原相位的贡献，窗为 $[U,vU]$，积分除以 $U$。对任意有内点的闭区间 $J\subset(1,2)$，有（手工推导，`ARGUED`）
+
+$$
+\liminf_{Q\to\infty}\sup_{v\in J}
+\frac{|\operatorname{Re}S_Q(v)|}{L_U^2}>0.
+$$
+
+《OMEGA 数学》§13.3 的单位行列式把相邻渐近向量 $(P,Q),(P',Q')$ 变成整数基。频差带给出 $QA-PB=O(Q)$，故窄带在此基下落进边长 $O(Q)$ 的盒。两列乘积 $AB$ 在盒中成为判别式为 $1$ 的二元型。互素性给出 $d_2(m)d_2(n)\le d_2(AB)$。二元型除数和上界遂把每块的完整整数权控制在 $O(UL_U^2)$，故以 $d_2(m)d_2(n)/(\sqrt{AB}L_U^2)$ 为点质量时，两块的总质量均有界。单取负块的大除数尾项时，窗权归一后仍为 $O(L_U^2)$。[《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/9b4393911ffdf26d7dab20b553e83380323d70c6/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant) · [de la Bretèche–Browning，定理 1](https://doi.org/10.4064/aa125-3-6)
+
+令 $r=mn/U^2$、$w=U(\lambda-\log(A/B))$。在归一时间 $t$ 下，两支的公共极限核含有 $F(\log(t^2/(4\pi^2r)))\cos(tw)$，其中 $F$ 为均值为零、方差为 $2$ 的高斯分布函数。按小除数分行计数，正块的每个弱极限在 $r\le 1/2500$ 都保有正质量，负块的支撑则在 $r\ge 1/2250$。若一整段端点上的窗读数在某子列趋于零，取两块测度的弱极限，再对端点求导，解析性会迫使极限读数在所有 $t>0$ 都为零。可是当 $t$ 趋近于零时，较小 $r$ 对应的高斯左尾衰减较慢，且 $\cos(tw)$ 一致趋于 $1$。正块因此必在这段解析延拓上占优。$Q=1013$ 时，正块仅取 $1/60\le B/U\le1/56$ 的 23 对，完整整数权为 1096，均满足 $2500mn<U^2$（`CERT`）。单一端点 $v=3/2$ 的相消，以及截面外的贡献，仍各有待估计。[推导与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247009707)
+
 用磨光器估计一次偏移矩时，相位加权的对数模必须处理小值。固定的深度区间可以单独估计。固定双钟差 $\lambda=\theta_{804}-\theta_{724}$ 和 $a=1/L_U$，取 $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$ 及 Baluyot 原权的长度参数 $y=U^{1/4}$。在 $U\le V\le 2U$ 上，先对深度 $0\le s\le1$ 积分 $e^{i\lambda t}\mathbf1_{H(t)<e^{-2s}/4}$，再对高度积分。把 $H$ 截在 $[A,B]=[e^{-2}/4,1/4]$，记为 $H_c$，则该带符号积分 $I$ 恰为 $\int_U^V e^{i\lambda t}\tfrac12\log(B/H_c)\,dt$。这一步也涵盖 $H=0$，此时深度积分的权为 $1$。[Baluyot，印刷页 17，式 (1.2.6)–(1.2.7)](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=183460&itemId=33320#page=26)
 
 令 $H_c=(A+B)/2+(B-A)\cos u/2$，其中 $u\in[0,\pi]$。把 $\cos u$ 作为《OMEGA 数学》§5.4 单位四元数轨道的首步内积，则 $T_n(\cos u)=\cos(nu)$ 是第 $n$ 步的读数。记 $C_n=\int_U^V e^{i\lambda t}\cos(nu(t))\,dt$、$W=\int_U^V e^{i\lambda t}\,dt$。取 $q_0=(1-e^{-1})/(1+e^{-1})$，则 $H_c/B=|1+q_0e^{iu}|^2/(1+q_0)^2$。展开对数并用 $|C_n|\le V-U$，得到手工推导（`ARGUED`）。[《OMEGA 数学》§5.4 的切比雪夫闭式](https://github.com/the-omega-institute/trureturing-books/blob/ff56d868871dc26a32772455db67e22b8358a81d/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
@@ -487,6 +498,18 @@ $$
 在实际磨光四次矩中，频差条带会收进同一既约比值的多个公共倍数。固定上述双钟差 $\lambda$，取 $a=1/L_U$、$\sigma=1/2+a$、$y=U^{1/4}$。固定 Baluyot 原权的截断指数余量，将 $|M|^4$ 乘入 Hughes–Young 的直接支和对偶支，只取 $m,n\in I=[U/64,U/32)$ 及 $|\lambda-\log(A/B)|\le1/U$，其中 $A=hm$、$B=kn$，$h,k$ 为 $M^2$ 的指标。按《OMEGA 数学》§13.3 的既约分母公式，令 $(A,B)=(gp,gq)$，其中 $g=\gcd(A,B)$。所有公共倍数共用频差 $\lambda-\log(p/q)$。对每个固定 $J>0$，在 $q\le U/L_U^{174+3J}$ 的范围内，两支各自的逐项绝对窗质量在除以 $U$ 后都为 $O(L_U^{-J})$，对 $U\le V\le2U$ 一致，并包含原截断内的全部公共倍数（手工推导，`ARGUED`）。[Baluyot，印刷页 17，(1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [Hughes–Young，命题 2.1 与 (37)–(41)](https://arxiv.org/pdf/0709.2345#page=6) · [《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/b3517680495c854f2cb34aa68953c449ae39c07f/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-reduced-den)
 
 原权系数绝对值至多为 $1$，两支的平滑核在 $I\times I$ 上一致有界。令 $d_k$ 为有序 $k$ 因子分解数，卷积给出总指标对的归一绝对权上界 $C d_4(A)d_4(B)/\sqrt{AB}$。对公共倍数求和，用 $d_4(gp)\le d_4(g)d_4(p)$、$d_4(g)^2\le d_{16}(g)$ 和 $g$ 的多项式上限，得到每个既约比值的权至多为 $C L_U^{16}d_4(p)d_4(q)/q$。在 $Q\le q<2Q$ 时，不同既约比值相隔至少 $1/(4Q^2)$，因此条带内至多有 $O_\lambda(1+Q^2/U)$ 枚。若 $Q=o(U)$，固定任一列时另一列仅有长度 $O_\lambda(Q/U)$ 的取值区间，两列各自都无重复。由 $d_4^3\le d_{64}$ 及 63 个调和和，两列的三次矩各为 $O(Q(1+\log Q)^{63})$。Hölder 不等式给出整块绝对权 $O(L_U^{58}[Q^{-1/3}+(Q/U)^{1/3}])$。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246075767)
+
+在大分母余带中，先看 $B<U/32$ 的互素点，即 $\gcd(A,B)=1$。记 $X=e^\lambda$，这里 $1.057<X<1.058$，故充分大 $U$ 时只有 $k=1$、$h=1$ 或 $2$。对两列各保留小除数权 $\tau_D(n)=\sum_{d\mid n,\ d\le D}1$。取 $D=\lfloor R^{1/32}\rfloor$，其中 $R$ 为 $X$ 的最后一个不超过 $\sqrt U$ 的渐近分母与 $|p/q-X|\le16/U$ 中最小既约分母的较小值。条带为空时只取前者。Waldschmidt 的对数线性型估计给出 $\log D\gg_\lambda L_U/\log L_U$。由《OMEGA 数学》§13.3 的欧拉—沃利斯行列式，渐近分子、分母互素，所以有理斜率在每个周期内将余数排成均匀网格。将该网格用于 $s=B/U$、$z=A-XB$ 的矩形，再以 Möbius 容斥取互素点，得到小除数加权密度（手工推导，`ARGUED`）。[《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/b80edf515419f45a57e0d93656267a5fd2f15545/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant)
+
+模数 $hd,e$ 互素时，条件 $hd\mid A$、$e\mid B$ 的密度为 $(hde\,\zeta(2))^{-1}\prod_{p\mid hde}p/(p+1)$。两模数有公因子时密度为零。对 $d,e\le D$ 求和后，$h=2$ 的密度首项带有 $1/h$，还因素数 $2$ 已固定在分子一列而多乘 $4/7$。记 $c_h$ 为 Baluyot 原磨光器 $M^2$ 的系数，则 $c_1=1$、$c_2\to-2$。把频差带换为 $|z|\le Xs$ 并对 $z$ 积分，原相位变为 $2Xs\sin t/t$，其中 $t$ 为除以 $U$ 的高度。Hughes–Young 两支在这一极限共享 $F(x)=\tfrac12\operatorname{erfc}(-x/2)$。因此，以 $U^{-1}$ 归一后，除数截断和除以 $(\log D)^2$ 的极限是一个正常数乘 $J_1-(4/7)J_2$，其中
+
+$$
+J_h=\int_{I_h}\int_1^{V/U}
+F\!\left(\log\frac{t^2 h}{4\pi^2 Xs^2}\right)\frac{\sin t}{t}\,dt\,ds,\qquad
+I_1=[1/64,1/(32X)],\quad I_2=[1/(32X),1/32].
+$$
+
+固定 $1<V/U\le2$ 时，$\sin t/t>0$ 且 $1/2<F<1$，故 $J_2/J_1\le4(X-1)/(2-X)<1/4$。原磨光系数的首次变号仍留下正的小除数主项。若同一互素条带的完整除数权要达到 $O(1/L_U)$，至少一列含大于 $D$ 的除数所产生的带符号和，必须抵消这个 $(\log D)^2$ 量级的项。这个相关和仍待估计。[两支主核与误差，Hughes–Young，命题 2.1 和式 (40)–(41)](https://arxiv.org/pdf/0709.2345v2#page=6) · [带相位密度推导与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246538413)
 
 Waldschmidt 的对数线性型下界迫使入带分母满足 $\log q\gg_\lambda L_U/\log L_U$。据此把块权按二进尺度加到 $U/L_U^{174+3J}$ 即得所述节省。例如 $U=2^{20}$ 时，$1071/1013$ 在 $I	imes I$ 内有 14 个公共倍数，两列总指标均超过 $1024$。同一尺度下，$U=2^{20}$、$2^{14}\le q<2^{15}$ 的条带含 492 枚既约比值，分子与分母均各有 492 个不同整数（`CERT`）。对 $J=1$，该高度块的带符号四次矩估计余下 $q>U/L_U^{177}$ 的相关和，仍需控制其中原磨光器系数的相消。[Waldschmidt，定理 1.1](https://doi.org/10.1017/S1446788700021443) · [整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246075767)
 

@@ -814,7 +814,7 @@ This conversion is sharp: when $0<\delta\le L^{2d}$, the matrix $\operatorname{d
 
 Write $\widetilde L_\xi=\operatorname{entireL}(\xi)$: it is $L(s,\xi)$ for a nonprincipal character, and the entire continuation of $(s-1)L(s,\xi)$ for a principal character. Put $m_\xi(s)=\operatorname{ord}_s\widetilde L_\xi\in\mathbb N$. For a prime $d$, write $\chi_d(n)=(n/d)$; $\xi\chi_d$ denotes the library's `quadTwist`, whose modulus is the original modulus times $d$. For $M\ge1$, let $R_{d,M}(x)=\operatorname{primeError}(d,M,x)$; it subtracts a logarithmic main term and the `logDerivMean` constant from a smoothed prime sum with weight $\Lambda(n)(1-\chi_d(n))$ on $n\equiv1\pmod M$. The following three interfaces control poles, select twists, and exclude poles, respectively.
 
-::: {.theorem #thm-ou-appb-twist-polar-bridge title="Prime-Remainder Poles, Zero-Free Twists, and One-Sided Landau" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
+::: {.theorem #thm-ou-appb-twist-polar-bridge title="Prime-Remainder Poles, Zero-Free Twists, and One-Sided Landau" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.zero_density_quadTwist D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
 1. Let $d$ be prime, $d\equiv7\pmod8$, $M\ge1$, and $(M,d)=1$. Then $E(v)=R_{d,M}(e^v)$ satisfies `IsPolar`. Its transform, defined for $\operatorname{Re}s>2$ by
 
    $$
@@ -829,7 +829,14 @@ Write $\widetilde L_\xi=\operatorname{entireL}(\xi)$: it is $L(s,\xi)$ for a non
 
    Subtraction takes place in $\mathbb C$. `IsPolar` also includes measurability of $E$, $|E(v)|\le Ce^v$ for $v\ge0$, and analyticity of $(s-1)\Phi_{d,M}(s)$ near $\operatorname{Re}s\ge1$. This product takes value $0$ at $s=1$, so there is no pole there; the displayed formula uses the library's convention that division by zero gives $0$.
 
-2. Let $N\ge1$, $\beta>1/2$, $y\in\mathbb R$, and $a\in(\mathbb Z/N\mathbb Z)^\times$. Suppose every prime $d\equiv a\pmod N$ satisfies $d\equiv7\pmod8$ and $(N,d)=1$. Then there is such a prime $d$ for which **every** character $\xi$ modulo $N$ and every $s\in\mathbb C$ satisfy
+2. Let $N\ge1$, $\eta>0$, $y\in\mathbb R$, and let $\xi$ be a complex character modulo $N$. Let $B_{\xi,\eta,y}(x)$ count primes $d\le x$, for natural $x$, satisfying $d\equiv7\pmod8$ and $(N,d)=1$, for which some $s\in\mathbb C$ has $\operatorname{Re}s\ge1/2+9\eta$, $|\operatorname{Im}s|\le y$, and $\widetilde L_{\xi\chi_d}(s)=0$. Then
+
+   $$
+   B_{\xi,\eta,y}(x)=O_{N,\xi,\eta,y}\bigl(x^{1-\eta/2}\bigr)
+   \qquad(x\to\infty,\ x\in\mathbb N).
+   $$
+
+   Now take $\beta>1/2$ and a unit class $a\in(\mathbb Z/N\mathbb Z)^\times$. Suppose every prime $d\equiv a\pmod N$ satisfies $d\equiv7\pmod8$ and $(N,d)=1$. Then there is such a prime $d$ for which **every** character $\xi$ modulo $N$ and every $s\in\mathbb C$ satisfy
 
    $$
    \operatorname{Re}s\ge\beta,\quad |\operatorname{Im}s|\le y
@@ -843,6 +850,32 @@ Write $\widetilde L_\xi=\operatorname{entireL}(\xi)$: it is $L(s,\xi)$ for a non
 For part 1, character orthogonality expresses the prime-sum transform as a difference of logarithmic derivatives; their residues at zeros are analytic multiplicities. Part 2 uses a three-lines argument and a quadratic-character mean-square estimate to bound the density of bad primes, then compares with primes in the unit residue class; finitely many characters can be treated at once. Part 3 turns the one-sided bound into the Laplace transform of a positive measure and uses its singularity at the real convergence boundary to exclude poles to the right. The full proof is checked by the Lean kernel.
 :::
 
+**Why can an auxiliary prime always be selected? (Manual derivation, `ARGUED`.)** Fix $N,\beta,y$ as in part 2, with $y\ge0$, and choose
+
+$$
+0<9\eta<\min\{1,\beta-1/2\},\qquad \delta=\eta/2>0.
+$$
+
+Let $\mathcal B_{\beta,y}$ be the eligible primes for which the twist of at least one character modulo $N$ has a zero in the target half-strip. Since $1/2+9\eta<\beta$, every bad prime is counted by some $B_{\xi,\eta,y}$. There are only $\varphi(N)$ complex characters modulo $N$, so a finite union bound gives
+
+$$
+\#\{d\le x:d\in\mathcal B_{\beta,y}\}
+\le\sum_{\xi\bmod N}B_{\xi,\eta,y}(x)
+\le Cx^{1-\delta}\qquad(x\ge x_0).
+$$
+
+The constants $C,x_0$ may depend on $N,\eta,y$. Density zero among integers alone would not suffice for comparison with the sparse set of primes; the strict power saving gives the stronger summability needed here. For all sufficiently large integers $k$,
+
+$$
+\sum_{\substack{2^k<d\le2^{k+1}\\d\in\mathcal B_{\beta,y}}}
+\frac{\log d}{d}
+\le C\,2^{1-\delta}(k+1)\log2\;2^{-k\delta}.
+$$
+
+The right side is summable over $k$, and the finitely many initial terms are finite. [The selection theorem's proof](lean:D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero) invokes Mathlib's `not_summable_residueClass_prime_div`: for a unit class $a$, the sum $\sum_{d\equiv a\pmod N,\ d\ \mathrm{prime}}(\log d)/d$ diverges. Every prime in that class meets the congruence and coprimality conditions in part 2, so removing the bad primes leaves a divergent sum. Thus infinitely many suitable auxiliary primes remain, allowing any prescribed finite set to be avoided; this is a manual consequence of the counting bound and divergence.
+
+The quantifiers fix $N,\beta,y$ first, then choose $d$, with that single $d$ handling every character modulo $N$ simultaneously. This estimate supplies neither one common $d$ for all heights and all $\beta>1/2$ nor an effective least-$d$ bound: as $\beta\downarrow1/2$, the chosen $\eta$ must tend to $0$, while the height $y$ enters the compact-region lower bound for the Mellin factor in the three-lines argument and its starting threshold. Existence at each fixed finite height is exactly what is needed to detect a given hypothetical off-line zero.
+
 **A scalar detector for classical $\zeta$ (manual derivation, `ARGUED`).** Part 1 allows $M=1$, leaving just one character and $\widetilde L_1(s)=(s-1)\zeta(s)$. But the selection modulus in part 2 cannot simply be set to $N=1$: its unique class contains every prime and does not force $d\equiv7\pmod8$. Take $N=8,a=7$, which meets the hypotheses. Given $\beta>1/2$ and $y\ge0$, part 2 chooses a $d$ whose twist of the principal character $\xi_0$ modulo $8$ is zero-free on the specified half-strip.
 
 The absolutely convergent Euler products, followed by analytic continuation, give
@@ -852,6 +885,35 @@ L(s,\xi_0\chi_d)=(1-2^{-s})L(s,\chi_d).
 $$
 
 Here $d\equiv7\pmod8$ gives $\chi_d(2)=1$. The twisted characters are nonprincipal, so their $L$ functions are the corresponding $\widetilde L$ functions. For $\operatorname{Re}s>0$, $|2^{-s}|<1$ and the Euler factor is nonzero. Thus the selected $d$ also makes the modulus-$d$ function $L(s,\chi_d)$ zero-free on the same half-strip. This Euler-factor comparison is a manual derivation connecting the interfaces, not an additional assertion of part 2.
+
+**One auxiliary prime for splitting and noncancellation (manual derivation, `ARGUED`).** To connect this detector to the proposed geometric modulus $N_0=1680$ in [Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), fix $\beta>1/2,y\ge0$ and use the selection modulus $S=18480$. The class $a=9239$ is a unit modulo $S$, since $S=16\cdot3\cdot5\cdot7\cdot11$, $a\equiv7\pmod{16}$ and $a\equiv-1$ modulo each odd prime factor. Every prime in this class satisfies $d\equiv7\pmod8$ and $(S,d)=1$. Part 2 therefore selects one such $d$ whose twists of all characters modulo $S$ are zero-free on the specified half-strip.
+
+Write $d=9239+18480k$ with $k\in\mathbb N$. Then $d+1=840(11+22k)$, so
+
+$$
+d\equiv839\pmod{1680},\qquad d\equiv-1\pmod{11},\qquad
+1680\mid2(d+1),\quad1680\nmid d+1.
+$$
+
+For $K=\mathbb Q(\sqrt{-d})$, the supplementary law gives $\chi_d(2)=1$. At $p=3,5,7,11$, quadratic reciprocity gives $\chi_d(p)=(-d/p)=(1/p)=1$. Thus every prime below $13$ splits, including the $11$ omitted from $N_0$. The primes dividing $N_1=N_0\,3^{\lfloor\log_3 r\rfloor+5}2^r$, for $r\in\mathbb N$, are still among $2,3,5,7$.
+
+Selection at $S$ also controls the twists needed at $N_0$. For a character $\xi$ modulo $N_0$, let $\xi^\uparrow$ be its change of level to $S$. The Euler products and analytic continuation give
+
+$$
+L(s,\xi^\uparrow\chi_d)
+=\bigl(1-\xi(11)11^{-s}\bigr)L(s,\xi\chi_d).
+$$
+
+Both twists are nonprincipal because $d\nmid S$, and $\chi_d(11)=1$ was used in the factor. For $\operatorname{Re}s>0$, $|\xi(11)11^{-s}|\le11^{-\operatorname{Re}s}<1$, so their zeros agree there. Since every $\xi^\uparrow$ is covered by the selection, the same $d$ has zero-free twists for every character modulo $1680$. For the scalar remainder $M=1$, the selected principal character modulo $S$ gives
+
+$$
+L(s,\xi_{0,S}\chi_d)
+=\prod_{p\in\{2,3,5,7,11\}}(1-p^{-s})L(s,\chi_d).
+$$
+
+All these factors are nonzero in the same right half-plane.
+
+This joins the local splitting repair to the analytic selection without assuming RH. It supplies neither the remaining theta constructions at $N_0=1680$ nor an arithmetic upper bound for $R_{d,M}$. To retain the original order of quantifiers, it suffices to prove that bound at the intended remainder modulus $M$ for every $d$ in the refined class, with its starting threshold allowed to depend on $d$, then invoke selection. The cited compact criterion uses one common modulus; changing selection to $S$ does not automatically turn a bound for $R_{d,S}$ into one for $R_{d,1680}$ or $R_{d,1}$. The congruence and Euler-factor combination here is manual, not a verified replacement proof or a measured reduction of the compact source.
 
 Now suppose $\rho$ is a zero of $\zeta$ with $1/2<\beta<\operatorname{Re}\rho<1$. Set $y=|\operatorname{Im}\rho|$, then choose $d$. If its analytic multiplicity is $m\ge1$, then
 

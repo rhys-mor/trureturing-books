@@ -861,6 +861,77 @@ $$
 
 首阶修正对这个见证的分子有正贡献；若先取各目标矩的模再作三角估计，就会把它当成损失。其余误差仍全部保留：$Q_{kl}$ 包含尾矩 $65$，$B_k$ 包含截断余项，二者仍依赖实际射流的高度常数。这个带符号的估计不提供算术逼近率上界，也不排除重零点；它改进的是给定消去假设下的下界。
 
+**混合射流深度：有限 Li 基线与导数增量（手工推导）。** 距离下界不能直接相加；所有射流必须消去同一个逼近空间。取有限非空的不同正高度 $\gamma_j\ge14$，要求每个 $1/2\pm i\gamma_j$ 均为实际零点，以 $r$ 标记全部带符号高度。选择在共轭下不变、且不超过实际重数的深度 $n_r\in\{1,2\}$。令 $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$、$D_r=1/4+\gamma_r^2$、$b_r=\widetilde b_{1/2+i\gamma_r}$、$L\ge1$，并对每个用到的射流保留 $\widetilde X_{r,k}\in V_L^\perp$。定义
+
+$$
+\begin{aligned}
+p_r(x)&=1\quad(n_r=1),\qquad p_r(x)=4-6x\quad(n_r=2),\\
+W&=\sum_{n_r=1}b_r\widetilde X_{r,0}
+ +\sum_{n_r=2}b_r(4\widetilde X_{r,0}-6\widetilde X_{r,1}),\\
+K&=\sum_r\frac{n_r^2}{D_r}=\mathcal B+\mathcal P,\qquad
+\mathcal B=\sum_r\frac{n_r}{D_r},\quad
+\mathcal P=2\sum_{n_r=2}\frac1{D_r}.
+\end{aligned}
+$$
+
+在临界线定位已知时，使用[姊妹卷的 Burnol–Li 恒等式](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)。若每个所选零点的 $n_r$ 均等于实际重数，则 $\mathcal B$ 正是该有限族对 Li 质量 $2\lambda_1=\sum_\rho m_\rho/|\rho|^2$ 的贡献，$\mathcal P$ 是其平方重数减线性重数的惩罚。否则二者只是截断射流量，不能把 $\mathcal B$ 换成完整的有限 Li 贡献。所有求和均计入两个共轭零点。
+
+先用经典的分离节点 Hilbert 不等式得到不依赖零点个数的上界（Montgomery–Vaughan，*Hilbert's Inequality*，1974，[10.1112/jlms/s2-8.1.73](https://doi.org/10.1112/jlms/s2-8.1.73)）；以下给出所需有限矩阵证明。对有限实节点 $\Omega_r$，设其最小间距至少为 $\delta>0$。定义实矩阵 $A_{rs}=1/(\Omega_r-\Omega_s)$、$B_{rs}=A_{rs}^2$（均取零对角线），以及 $a_r=\sum_sA_{rs}$、$h_r=\sum_sB_{rs}$、$R=\operatorname{diag}(a_r)$、$S=\operatorname{diag}(h_r)$。三节点部分分式给出非对角项 $(A^2)_{rs}=(a_r-a_s)/(\Omega_r-\Omega_s)-2/(\Omega_r-\Omega_s)^2$，对角项为 $-h_r$，故
+
+$$
+A^2=RA-AR-S-2B.
+$$
+
+由于 $A^*=-A$，其正交特征基上的特征值为 $i\tau$、$\tau\in\mathbb R$。在对应特征向量 $v$ 上，交换子的二次型为零，故 $\tau^2\|v\|^2=v^*Sv+2v^*Bv\le3\sum_rh_r|v_r|^2$，这里用到 $2|v_rv_s|\le|v_r|^2+|v_s|^2$。节点排序后，每侧第 $n$ 个邻点至少相距 $n\delta$，因此 $h_r\le2\delta^{-2}\sum_{n\ge1}n^{-2}=\pi^2/(3\delta^2)$。谱定理给出 $\|A\|\le\pi/\delta$，包括双线性界 $|u^*Av|\le(\pi/\delta)\|u\|\|v\|$。
+
+取 $\Omega_r=L\gamma_r$、$d(x)=(b_rp_r(x))_r$，并令 $\alpha,\beta\ge0$ 满足 $\alpha^2=\sum_{n_r=1}|b_r|^2$、$\beta^2=\sum_{n_r=2}|b_r|^2$，故 $K=\alpha^2+4\beta^2$。对每个非对角振荡项分部积分一次。相位共轭保持矩阵范数，因此两个端点的代价为 $\|d(0)\|^2+\|d(1)\|^2=2\alpha^2+20\beta^2$；求导后的轮廓代价至多为 $2\int_0^1\|d\|\|d'\|\le12\alpha\beta+20\beta^2$，因为 $\|d\|\le\alpha+|4-6x|\beta$、$\|d'\|=6\beta$，且 $\int_0^1|4-6x|dx=5/3$。因此
+
+$$
+\begin{aligned}
+\left|\int_0^1\left|\sum_rb_rp_r(x)e^{iL\gamma_rx}\right|^2dx-K\right|
+ &\le\frac\pi{L\Delta}(2\alpha^2+12\alpha\beta+40\beta^2)\\
+ &\le\frac{11\pi}{L\Delta}K,
+\end{aligned}
+$$
+
+最后一步的差为 $(3\alpha-2\beta)^2\ge0$。记 $\chi=11$；若所有深度均为 $1$ 或均为 $2$，上述估计分别允许取 $\chi=2$ 或 $\chi=10$。后者恢复共轭双零点族的结论而不弱化常数。带符号的差核避免了对逆间距取绝对行和所引入的维数损失。
+
+实际余项仍覆盖整个零点族与完整半直线。令 $C_r=C_*(|\gamma_r|)$、$D_r^{\rm tail}=D_*(|\gamma_r|)$ 为前述显式核包络，并在 $n_r=1$ 时取 $\ell_r=1$、$n_r=2$ 时取 $\ell_r=10$。于是节点 $r$ 的系数模长和为 $\ell_r|b_r|$。定义
+
+$$
+\begin{aligned}
+S_0&=\sum_r\ell_rD_r^{-1/2},\quad S_C=\sum_r\ell_rC_rD_r^{-1/2},\quad
+S_D=\sum_r\ell_rD_r^{\rm tail}D_r^{-1/2},\\
+\mathcal E&=\frac{4S_0S_C+S_C^2}{5}+65S_D^2,\qquad
+\mathcal T=C_0\left(\frac{14S_0}{25}+\frac{S_C}{5}\right).
+\end{aligned}
+$$
+
+对每个用到的 $k,l\in\{0,1\}$，两个主项—余项积分分别至多为 $2C_s/5$、$2C_r/5$，余项乘积至多为 $C_rC_s/5$，完整尾部至多为 $65D_r^{\rm tail}D_s^{\rm tail}$；归一化分母至少为 $L$。按实际系数加权即得格拉姆误差 $\mathcal E/L$。逐坐标目标截断误差至多为 $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$，总误差至多为 $\mathcal T e^{-5L/2}$。目标主配对的实部为 $K+(6/L)\sum_{n_r=2}A(\gamma_r)/D_r\ge K$。因此共同消去关系与 Cauchy–Schwarz 给出
+
+$$
+\begin{aligned}
+\|W\|^2&\le K\left(1+\frac{\chi\pi}{L\Delta}\right)+\frac{\mathcal E}{L},\qquad
+\sqrt L\operatorname{Re}\langle W,g\rangle\ge K-\mathcal T e^{-5L/2},\\
+L\operatorname{dist}(g,V_L)^2&\ge
+\frac{\max\{K-\mathcal T e^{-5L/2},0\}^2}
+ {K(1+\chi\pi/(L\Delta))+\mathcal E/L}\\
+&\ge\mathcal B+\mathcal P-
+ \frac{\chi\pi K/\Delta+\mathcal E}{L}-2\mathcal T e^{-5L/2}.
+\end{aligned}
+$$
+
+最后一步使用 $e,t\ge0$ 时的 $\max\{K-t,0\}^2/(K+e)\ge K-e-2t$：若 $t\le K$，两侧之差为 $(e+t)^2/(K+e)$；若 $t>K$，右侧为负。这用加性误差保留有限基线，避免损失其固定比例。若 $\mathcal P>0$，保留至少一半导数增量的显式充分尺度为
+
+$$
+L\ge\max\left\{1,\frac{4(\chi\pi K/\Delta+\mathcal E)}{\mathcal P},
+ \frac25\log\frac{8\mathcal T}{\mathcal P}\right\}
+\quad\Longrightarrow\quad
+L\operatorname{dist}(g,V_L)^2\ge\mathcal B+\frac{\mathcal P}{2}.
+$$
+
+此时两项损失分别至多为 $\mathcal P/4$。若 $\mathcal P=0$，保留加性下界，不除以 $\mathcal P$。对固定有限族，完整证书趋于 $K$。只有相对交叉频率常数不依赖节点个数；$\mathcal E,\mathcal T$ 仍保留整个族的高度包络。深度等于实际重数时，遗漏的 Li 质量为 $2\lambda_1-\mathcal B\ge0$。这项尾和、以及与此冲突的算术逼近率上界均未受控制，故本证书没有排除实际重零点。
+
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 
 因此迹留数中的线性重数和逼近障碍中的平方重数测量不同对象。这里没有证明达到相应下界的算术逼近率，也没有解决 [@prob-ch15-post-grh-simplicity]。有限有理恒等式、带明示假设的希尔伯特空间推导及 Burnol 的文献定理，各自保留其证据身份。
