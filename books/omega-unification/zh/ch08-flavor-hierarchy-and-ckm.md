@@ -453,13 +453,17 @@ $$
 
 若允许轻块形状随 $\varepsilon$ 变化，固定平面可以在等成本点上精确取优（手工推导）。固定共同尺度 $c$，让 $t=v/c$ 和 $r=w/c$ 独立微调，保持 $S=-c\sqrt{tr}$、$\mu=c\sqrt{1-tr}$ 及上述线性平衡。两条归一化横向梯度在 $\varepsilon=0$ 的延拓值为 $(r-t)\sqrt{tr/(1-tr)}-1$ 和 $2-4t+r$。在共同零点 $t\simeq0.783854$、$r=4t-2$，第一式沿第二式的零线严格递增，所以两梯度对形状的雅可比可逆。
 
-记此极限形状为 $(t_0,r_0)$。沿两支的实际交换曲线，两条横向梯度同时为零的条件确定了有限尺度的精确调谐。利用尺度至 $10^{-13}$ 的[全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)与[实际换支界](https://github.com/the-omega-institute/trureturing-books/issues/2316#issuecomment-7243481557)，对 $c=1$ 和每个 $0<\varepsilon\le10^{-13}$，在以 $(t_0,r_0)$ 为中心、半边长 $10^{-3}$ 的形状盒中，这个调谐根唯一，且
+记此极限形状为 $z_0=(t_0,r_0)$，两条极限梯度在 $z_0$ 处的雅可比为 $J_0$。沿两支的实际交换曲线，在 $c=1$ 且 $0<\varepsilon\le10^{-12}$ 时，以 $z_0$ 为中心、半边长 $10^{-3}$ 的形状盒内恰有一个形状 $z=(t,r)$ 使零偏转支保留法线。调谐所需的形状漂移满足
 
 $$
-\max\bigl(|t-t_0|,|r-r_0|\bigr)<1.6\times10^6\varepsilon\le1.6\times10^{-7}.
+\begin{aligned}
+z &= z_0+\varepsilon d+\mathcal R,\qquad d=-J_0^{-1}(U,V)^{\mathsf T},\\
+d &\simeq (-0.05976716,-0.02401737),\qquad
+\|\mathcal R\|_\infty<1.2\times10^5\varepsilon^2.
+\end{aligned}
 $$
 
-用凯莱闭合控制原矩阵成本的解析分子，将上、下型归一化成本的一阶射流显式分离。按《OMEGA 数学》§7.1 的截断乘积与零位移复合方法，先求等成本图的一阶系数，再代入上型射流求横向梯度的极限值；其中与 $\eta$ 有关的项正好相消。等成本图可延拓到复尺度半径 $10^{-4}$。沿实际交换曲线，两条归一化横向梯度与其极限值之差逐项小于 $3.2\times10^6\varepsilon$，形状雅可比的误差行和小于 $6.4\times10^9\varepsilon$。用极限雅可比的逆构造收缩映射，便得到此根界。实矩阵使虚方向驻定，正定二次变分使平面点成为零偏转支的极小点。全复基的极小点都落在两支的邻域内，故调谐后 $D_{\mathrm{plane}}=D_*$，反射支也达到同一最小值。[射流、误差界与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2516#issuecomment-7243669577)
+这里的 $U,V$ 是下文九阶代价公式中的同一对系数，取 $c=1$ 及极限形状。两个形状参数都向较小值偏移，且最大偏移小于 $0.061\varepsilon$。推导时，先在平面内平衡两部门成本，再利用共轭保迹平方，把横向变分写成对角差与非对角元的乘积。《OMEGA 数学》§7.1 的二阶截断乘积给出两条归一化变分的次项 $(U,V)$。在原形状盒内，用 $J_0^{-1}$ 预处理残差得到收缩，二阶余项由平面角的复尺度圆盘控制。实矩阵的共轭对称性使虚方向驻定，正定二次变分使该平面基成为零偏转支的极小点。在全复基定位覆盖的 $0<\varepsilon\le10^{-13}$ 内，平面与反射支同时达到全局最小，因此 $D_{\mathrm{plane}}=D_*$。[全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980) · [余项界与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244162964)
 
 若保持形状和 $\mu$ 固定，两支实际等成本时，可从零偏转附近的两个方向算出固定平面的代价。
 
