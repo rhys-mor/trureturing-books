@@ -315,6 +315,16 @@ $$
 
 同一指数和缺口窗口内，若 $N\ge3$，第一热迹为 $N+a$、总预算为 $N\tau-\varepsilon$ 时，第二热迹的锐上确界满足 $V_{N+a}(N\tau-\varepsilon)=N-2+\max(H_{\mathrm{c}},H_3)$。两个候选值均按双份问题的第一热迹 $2+a$ 和预算 $2\tau-\varepsilon$ 计算。在最大的 $N$ 份热权中，若至多两份未截顶，将截顶权升至极限 $1$ 可把剩余谱归入单份或双份问题。若这 $N$ 份中至少三份未截顶，多前缀比较给出严格低于上确界的界。附加 $N-2$ 份趋于 $1$ 的截顶权并补足零暴露余权，在相同预算下可逼近上确界。任一有限正质量谱的第二热迹都严格低于该值。 [任意预算份数的归约与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2459#issuecomment-7243155733)
 
+**预算进一步缩减时的三头换出（手工推导与向外区间核证，`ARGUED` / `CERT`）。** 固定临界截顶 $\tau=\tau_0(u)$、整数 $N\ge2$ 与 $1.405\le u\le1.408$。第一热迹取 $S=N+e^{-1}$，总暴露至多为 $B=N\tau-\varepsilon$。在 $0.40\le\varepsilon\le0.55$，令 $a=w_1$、$m=W(\tau-\varepsilon)$、$c=W((2\tau-\varepsilon)/3)$。任意有限正质量整数谱的第二热迹上确界为
+
+$$
+N-2+\max\!\left(3c^u+(2+a-3c)^u,\ 1+m^u+a^u+(1-m)^u\right).
+$$
+
+扣除 $N-2$ 份极限单位热权后，两个候选分别由三份等暴露权和一份零暴露余权，或由一份极限单位热权、一份独占余下暴露的权和两份零暴露权给出。缺口增大时，第一候选先占优，随后第二候选占优。唯一换序缺口随 $u$ 严格增大，从 $u=1.405$ 时的约 $0.5438148735994816$ 移至 $u=1.408$ 时的约 $0.5452575394927968$。当 $N=2$ 且三等头谱占优或打平，三份 $c$ 加一份零暴露余权是唯一取等谱，允许排列。其余情形中，每个有限正质量谱的第二热迹都严格小于上确界。趋近 $1$ 的截顶权和零暴露余权给出同预算的逼近谱。 [全谱证明与换序证书](https://github.com/the-omega-institute/trureturing-books/issues/2492#issuecomment-7243397443)
+
+在 $0.55\le\varepsilon\le0.84$，同一指数范围和任意整数 $N\ge2$ 的锐上确界延续为单份正暴露端 $N-1+m^u+a^u+(1-m)^u$。把 $N-1$ 份截顶权提高到极限 $1$ 的分支留下一份预算 $r=\tau-\varepsilon$。此处 $r_a<r<0.686$，其中 $r_a=W^{-1}(1-a)$。在 $r\le0.66$ 时沿用单份最优谱的区间证书。在 $0.66\le r\le0.686$ 上，直接比较单份问题的均分端与单份正暴露端。指数步长 $10^{-3}$、暴露步长 $10^{-4}$ 的 780 个闭区间盒给出均分端减单份正暴露端严格小于 $-0.0058$。有 $N-2$ 份截顶权且余下三份最大热权近等时，凹性把幂和压在三等权候选以下，再由直接幂和比较给出该候选的严格劣势。外部谱和最大的 $N$ 份热权中至少三份未截顶的谱由前缀证书处理。有限正质量谱均严格低于锐界，令 $N-1$ 份截顶权趋于 $1$ 并用零暴露权补足第一热迹即可逼近。 [单份双端点公式](https://github.com/the-omega-institute/trureturing-books/issues/2395#issuecomment-7242718124) · [低暴露单份证书](https://github.com/the-omega-institute/trureturing-books/issues/2511#issuecomment-7243512173) [至缺口 0.84 的全谱证明](https://github.com/the-omega-institute/trureturing-books/issues/2517#issuecomment-7243655777)
+
 **终端弦的整数锐性（`ARGUED`）。** 当 $\tau>\tau_0$ 且 $x^\dagger<b\le\tau$ 时，令 $\lambda=(b-x^\dagger)/(\tau-x^\dagger)$，并记 $y^\dagger$ 为切点层的平方质量比。整数谱可逼近实权锐界，当且仅当低于输入尺度的极限层所需重数 $n=S\lambda$ 与切点层所需重数 $k=Se^{y^\dagger}(1-\lambda)$ 都是非负整数。趋优谱的预算松弛和切线余量都趋于零，因此第一热权集中在 $y=0$ 与 $y=y^\dagger$ 的邻域。饱和预算把两处的份额固定为 $\lambda$ 与 $1-\lambda$。用 $Se^y$ 乘回第一热权，两处有界邻域内的整数计数就分别趋于 $n$ 与 $k$。
 
 若两项都是整数，就在 $y=\varepsilon$ 放 $n$ 份，在 $y=y^\dagger$ 放 $k$ 份。只要 $0<\varepsilon<e^{-2\tau}$，两层就恰好用完预算。第一热迹欠下的 $\delta=n(1-e^{-\varepsilon})$ 可由一份 $y=-\log\delta\ge1$ 的阈上状态补足，暴露仍为原值。令 $\varepsilon\downarrow0$ 即得实权锐界的极限。由于 $\lambda>0$ 且终端切线的另一处接触在 $y=0$，正质量谱无法取等。[完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1911#issuecomment-7238689688)
