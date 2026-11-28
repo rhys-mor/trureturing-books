@@ -353,7 +353,13 @@ $$
 1.5008849<v_*/(10^{15}\,\mathrm{GeV})<1.5008851 .
 $$
 
-求此阈值时，$M_X$ 和 $g_U$ 都随各自的交汇点自洽变化。破缺矢量对弱逆耦合的贡献为 $3D/2$，在电弱根上可用 $F=0$ 消去 $D$。当 $M_X\ge4\times10^{15}\,\mathrm{GeV}$ 时，十四组谱都满足 $36.34<C<37.30$ 和 $d\log V/d\log M_X>0.97$，所以每个足够大的 $v$ 对每次拟合都只给出一个质量。在下强耦合边界 $\alpha_s=0.117$ 上对两个电弱输入求导，最大的临界 $V$ 仍落在第 58214 枚谱与角点 $(127.96,0.23125)$，此处 $36.9288121<C<36.9288123$。这个结果给定了上述伴随场归一化下可行的真空尺度；从标量势选定实际的 $v$ 仍需动力学输入。[耦合与伴随场质量的自洽方程及区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f9924a6488bd786d588d1f15cbafaa58c8835ae6/experiments/ch39-omega-research/replay/ch39-gauge-adjoint-vev.md)
+求此阈值时，$M_X$ 和 $g_U$ 都随各自的交汇点自洽变化。破缺矢量对弱逆耦合的贡献为 $3D/2$，在电弱根上可用 $F=0$ 消去 $D$。当 $M_X\ge4\times10^{15}\,\mathrm{GeV}$ 时，十四组谱都满足 $36.34<C<37.30$ 和 $d\log V/d\log M_X>0.97$，所以每个足够大的 $v$ 对每次拟合都只给出一个质量。在下强耦合边界 $\alpha_s=0.117$ 上对两个电弱输入求导，最大的临界 $V$ 仍落在第 58214 枚谱与角点 $(127.96,0.23125)$，此处 $36.9288121<C<36.9288123$。这个结果给定了上述伴随场归一化下可行的真空尺度；背景场计算把标量势留作输入。[耦合与伴随场质量的自洽方程及区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f9924a6488bd786d588d1f15cbafaa58c8835ae6/experiments/ch39-omega-research/replay/ch39-gauge-adjoint-vev.md)
+
+给出具体标量势后，真空位置与新的带荷粒子要一起计算。令实的无迹厄米伴随场具有势能
+$$
+ U=-\mu^2\operatorname{tr}\Sigma^2+\lambda(\operatorname{tr}\Sigma^2)^2+\eta\operatorname{tr}\Sigma^4 .
+$$
+固定 $\operatorname{tr}\Sigma^2$ 时，$\operatorname{tr}\Sigma^4/(\operatorname{tr}\Sigma^2)^2$ 的最小值为 $7/30$，本征值与 $(-2,-2,-2,3,3)$ 成正比。极值处的本征值满足同一个三次乘子方程，至多三个互异，其他重数分配给出 $1/4$、$1/2$ 或 $13/20$。若 $\eta>0$ 且 $\lambda+7\eta/30>0$，径向极小值满足 $v^2=\mu^2/(60\lambda+14\eta)$。标量八重态与三重态的质量平方分别为 $10\eta v^2$ 和 $40\eta v^2$，它们作为实标量对贝塔函数的系数分别为 $(0,0,1/2)$ 和 $(0,1/3,0)$。取 $\lambda=\eta=1$、$v=2\times10^{15}\,\mathrm{GeV}$、$\mu^2=74v^2$，十四组谱共用同一个势。加入两种标量阈值后，电弱输入盒内每一点均有自洽交汇解，满足 $5.7<M_X/(10^{15}\,\mathrm{GeV})<6$、$36.34<C<37.26$ 和 $0.11724<\alpha_s(M_Z)<0.11782$。这里选定的势系数和有量纲尺度都是模型输入。[全局真空、涨落质量与十四个耦合包围](https://github.com/the-omega-institute/trureturing-experiments/blob/7750bae656600d2997196c16305d4fd99a3585fd/experiments/ch39-omega-research/replay/ch39-gauge-adjoint-scalars.md)
 
 在时钟环面的其他位置，三代计数能否选出这类耦合交点？固定 $R=76$、$M_X=5\times10^{15}\,\mathrm{GeV}$ 和同一圈分支 $30.21<L<30.33$。以 $(\theta_{724},\theta_{804})=(0,0)$ 为中心、角半宽 $10^{-4}$ 弧度的方格内，五种物质荷各有三个能级低于分界 $9$。对方格内每个点和整个电弱输入盒，均有唯一的电弱交点，其反推强耦合落在 $(0.11703,0.11786)$ 中。在以 $(0,23\pi/24)$ 为中心的同样大小的方格内，五种荷的代数与第一格相同，但整条匹配分支上都有 $A_1-A_2<-0.26$。计入全部十九个破缺矢量能级后，两个方格仍可这样区分。
 
