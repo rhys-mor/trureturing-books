@@ -298,6 +298,10 @@ $$
 
 若有截顶，反复提高并移去最大权，直至余谱无截顶或回到三份预算。每步使两个比较端点各减 $1$，因此可用三份预算界收束归约。若原谱至多有 $N-3$ 份截顶，最终必在至少三份预算时留下无截顶谱，幂和离上确界在前一窗口逾 $0.03$，在单位缺口窗口逾 $0.018$。因此趋优谱列最终至少有 $N-2$ 份截顶。在等暴露端，令这 $N-2$ 份热权各取 $1-\eta$，并将末份零暴露权增加 $(N-2)\eta$，就能在保持第一热迹与暴露预算的同时令 $\eta$ 趋零。无转移端亦可用趋于 $1$ 的截顶热权及零暴露余量逼近。有限正质量谱严格低于上确界。
 
+在 $1.05\le\varepsilon\le1.10$，等暴露端 $P_2$ 仍给出全部 $N\ge4$ 的锐上确界（手工推导与向外区间核证）。为约束无截顶谱，用缺口 $1.05$ 的较宽预算控制谱，以缺口 $1.10$ 的较低端点作比较。四份预算保留第四份暴露的上下界，它们同时收紧头部前缀与尾权上限。五份和六份只需前 $N$ 份的均值及余预算。七份的单权集中界已比目标低逾 $0.03$，而每增加一份预算，集中界的增量小于目标增加的 $1$。用有理指数射流与解析余项比较四至七份，即得整个窗口的无截顶亏损逾 $0.03$。 [《OMEGA 数学》第 8 章的有理射流](https://github.com/the-omega-institute/trureturing-books/blob/8295abe1a127227bbc36b4c520de903733f7a26c/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#def-ch08-dfinite-jets) · [前缀推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7244595602)
+
+归约时可只从未截顶权向最大截顶权转移热权，保留其余截顶状态。少于 $N-2$ 份截顶时，归约到至少三份预算的无截顶谱。恰有 $N-1$ 份截顶时，归约到双份预算的一份截顶支。这两类谱都距 $P_2$ 逾 $0.03$，故趋优谱列最终恰有 $N-2$ 份截顶。提高首权严格增大第二迹，因此任何有限正质量谱都低于 $P_2$。把这 $N-2$ 份截顶权同时送向 $1$，用零暴露余权补足第一热迹，就能在同一预算下逼近 $P_2$。例如 $N=u=4$、$\varepsilon=1.10$ 时，锐上确界约为 $3.409593$。前四份均分暴露、以零暴露尾权补足第一迹的谱，第二迹低约 $0.146443$。 [双份截顶支比较](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7244273951) · [三份无截顶界](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7244430973)
+
 预算趋向 $B_0$ 时，相对左极限的一阶损失系数为 $uW'(\tau)(M^{u-1}-d^{u-1})$，与 $N$ 无关。对四次热迹 $u=4$，该系数约为 $0.2144536669$（`NUM`）。[宽预算窗的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2170#issuecomment-7240449786) · [四次热迹复算](https://github.com/the-omega-institute/trureturing-books/issues/2116#issuecomment-7240080414)
 
 **小指数下双份预算的谱形换序（手工推导与向外区间核证，`ARGUED` / `CERT`）。** 取 $1.405\le u\le1.408$、$0.308\le\varepsilon\le0.40$，固定临界截顶 $\tau=\tau_0(u)$，令 $a=w_1$、$S=2+a$、$B=2\tau-\varepsilon$、$\bar w=S/3$。记未截断的逆函数为 $T(w)=-\log(-\log w)/2$，写 $h=T(\bar w)$、$x=W((B-\tau)/2)$。一份截顶权趋于 $1$，其余暴露由两份 $x$ 平分，这给出候选值 $H_{\mathrm{c}}=1+2x^u+(1+a-2x)^u$。另一个候选由三份活跃热权给出，且其谱形在 $B=3h$ 两侧不同。
