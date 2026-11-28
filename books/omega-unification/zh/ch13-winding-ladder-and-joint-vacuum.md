@@ -270,6 +270,14 @@ $$
 
 唯一极小倍率为 $k=\sqrt{B_2 A_4/(A_2 B_4)}\simeq2.10215$，低于两窗要求的下端。若改取有量纲的四阶矩 $\Lambda^4J=s^4(A_4+k^4 B_4)>0$，则 $d$ 方向处处有斜率。这里分别对两组取绝对值是一项明确的模型选择。[场表、二阶与四阶矩及倍率的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/1922a9c010424eadf6b1ec7233be9fcb00911247/experiments/ch39-omega-research/replay/ch39-mass-scale-mixed-supertrace-stationarity.py#L31-L81)
 
+即使引入固定外部标尺，只要作用通过这两个矩依赖于质量，联合驻定仍有一个可检验的限制。令 $u=s^2,\ v=k^2u$，两个读数为 $P=A_2u+B_2v$ 与 $Q=A_4u^2+B_4v^2$。设 $t=B_2v/P$ 为偶荷扇区在二阶矩中的份额，$a=A_4/A_2^2,\ b=B_4/B_2^2,\ t_0=a/(a+b)$。固定 $P>0$ 时配方得
+
+$$
+R(t)=\frac{Q}{P^2}=\frac{ab}{a+b}+(a+b)(t-t_0)^2,\qquad 0<t<1.
+$$
+
+给定 $P,Q$，取上式在开区间内的每个不同实根，再由 $u=P(1-t)/A_2,\ v=Pt/B_2$ 恢复全部正解。对可微作用 $F(P,Q)$，在独立坐标 $(P,t)$ 下，两项偏导为 $F_P+2PRF_Q$ 与 $2P^2(a+b)(t-t_0)F_Q$。因此在 $t=t_0$ 处只需第一项为零，此处正是上面的倍率 $k\simeq2.10215$。在双窗要求的倍率上，联合驻定则等价于读数本身满足 $F_P=F_Q=0$。即使作用已选出一对读数，尺度仍可能有两解。独立算例取一条奇模、两条偶模，谱形和权重均为一。在无量纲单位下，$(P-5)^2+(Q-9)^2$ 恰有两个孤立全局极小点 $(u,v)=(1,2),(7/3,4/3)$，对应 $k^2=2,4/7$。[两矩反演的手工推导与有理算例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
+
 在旗舰零点的四层模型中，可以直接检验外部牛顿标定能否使真空能量驻定。固定 $r=k/d^2>0$，令 $\ell=\log d$。偶荷质量与由其中一条质量定义的跷跷板尺度 $a=\mu^2/M_P^2$ 都固定，奇荷质量平方 $z_i=m_i^2/M_P^2$ 则正比于 $d^{-4}$。逐质量配平抵消了重层的真空能量，却给每条奇荷重层留下严格为正的牛顿权 $\alpha_i$。取单个硬固有时截止 $x=Q^2/M_P^2>0$、零裸项与四层重数 $D=4$，把 [@def-ou-ch11-four-layer-vacuum] 的真空读数记为 $V=8\pi\rho/M_P^4$。在 $K=1$ 上曲率就等于 $V$。[逐层配平的场表](https://github.com/the-omega-institute/trureturing-experiments/blob/1922a9c010424eadf6b1ec7233be9fcb00911247/experiments/ch39-omega-research/replay/ch39-joint-vacuum-scale-window.py#L20-L36)
 
 以 $O$ 表示奇荷重层，在固定 $r$ 下手算两个偏导。由 $E_2'(u)=-E_1(u)$，以及 $V=Da^2 I(a/x)/(4\pi)$ 的积分下限，有
