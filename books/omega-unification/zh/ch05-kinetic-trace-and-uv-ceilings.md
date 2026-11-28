@@ -32,6 +32,12 @@ $$
 其中 $W_X = S_X(u)$ 为部门 $X$ 在该截止处的总热权。
 :::
 
+几个零点高度足以排除裸迹比 $5/3:1:1$？在十九站壳上，五种外尔场各按自己的超荷传播，原谱共用同一能量单位。给每场选一个非负热时间测度，总权自由，并把各场的选择固定用于所选高度，要求热迹有限。任取至多三个不同的正零点高度和任意 $\varepsilon>0$，都能为这组高度选出一套配平的测度，五场各有正权，且全部权重都在 $0<t<\varepsilon$ 内。但在按谱选出的第 1,500,028、2,346,292、2,346,312 和 4,000,011 个正零点上，只要至少一场在正热时间有正权，就无法同时配平。四个高度的一组线性组合消去零至二阶谱矩，余项使每场在正热时间的贡献严格同号。因此能排除这类配平的最少高度数恰为四。要由裸迹推到物理耦合，还须由共同作用导出这些跨高度共用的谱权。 [四高度区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)
+
+同一组规范迹还可以追问，增加类空动量时读数向哪个方向变化？取第 2,346,292、2,346,312 和 4,000,011 个正零点的高度。对每个高度，给五场 $(Q,u^c,d^c,L,e^c)$ 相同的场权，按一圈矢量 Dirac 核计算真空极化。令 $p=Q_E^2$，平方质量 $M$ 与 $p$ 取同一单位。单模从零动量起的变化是 $\Pi_M(p)=\int_0^1 z\log(1+pz/M)\,dx$，其中 $z=x(1-x)$。把每场各质量模的贡献相加，按场系数 $(3,-1,1,-1,-2)$、高度系数 $(1,-1-\gamma,\gamma)$ 加权，再取总和的负值作为 $P(p)$。这里 $\gamma\approx0.0000256437$ 由三个高度的重 Dirac 平方质量迹确定，两种谱使用同一组系数。
+
+把原十九站磁拉普拉斯的特征值当作平方质量时，$P'(p)<0$。改取三射线手征边界留下的十六个重 Dirac 平方质量时，$P'(p)>0$。两种符号对每个 $p\ge0$ 都成立。以 $p$ 从零增加到一为例，两个读数的变化分别约为 $-0.07463$ 和 $+0.002794$。每个单模的极化都随 $p$ 增加，方向翻转发生在带号的场与高度组合上。若能独立确定这一组合的符号，就可在上述假设下区分两种质量处方。原书的刚度公设仍留待共同作用指定进入传播核的质量谱。 [三高度有限动量的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8e8c07b343a17c971183a0a280da058e9661993f/experiments/ch39-omega-research/replay/ch39-three-height-polarization-sign.py)
+
 在把连续弧谱转化为有限细分矩阵、或把任意二维二次阈值能量对内部变量做极小化时，最核心的代数动作永远是“配方消元”。它在零浮点误差的有理算术框架内由如下 Lean 4 内核定理严格保证：
 
 ::: {.theorem #thm-ou-ch05-rational-schur title="有理舒尔配方恒等式与正主元全局极小值" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min"}
@@ -274,15 +280,15 @@ $$
 
 区间复算给出唯一的换序缺口 $\varepsilon_\times(u)\in(0.88,0.9)$，它随 $u$ 严格下降。从 $u_c$ 到 $4$，换序缺口由约 $0.899128973978$ 降至约 $0.885028350536$。缺口越过这条曲线时，$P_2>P_1$。例如 $N=2$、$u=3.558081442015$、$\varepsilon=0.9$ 时，两份 $x$ 各消耗 $\tau-\varepsilon/2$，而 $w_1$ 和 $2-2x$ 均为零暴露。这个有限正质量谱的第二热迹比无转移端高约 $0.00021424771804686$。[推导与向外区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7241416206)
 
-当 $N=2$ 且 $0.60\le\varepsilon\le1$，沿用上式的 $P_1,P_2$，则 $\max(P_1,P_2)$ 是任意有限正质量整数谱的精确上确界（手工推导与向外区间复算）。在 $0.60\le\varepsilon\le0.88$ 内，无转移端严格占优。此后两端在 $\varepsilon_\times(u)$ 并列，等暴露端在越过换序点后一直占优至 $\varepsilon=1$。当 $0.95\le\varepsilon\le1$ 时，$P_2-P_1>0.01$。
+当 $N=2$ 且 $0.60\le\varepsilon\le1.05$，沿用上式的 $P_1,P_2$，则 $\max(P_1,P_2)$ 是任意有限正质量整数谱的精确上确界（手工推导与向外区间复算）。在 $0.60\le\varepsilon\le0.88$ 内，无转移端严格占优。此后两端在 $\varepsilon_\times(u)$ 并列，等暴露端在越过换序点后一直占优至 $\varepsilon=1.05$。当 $0.95\le\varepsilon\le1$ 时，$P_2-P_1>0.01$。当 $1\le\varepsilon\le1.05$ 时，$P_2-P_1>0.02$。
 
-有一份截顶时，将其权重提高到极限 $1$，从最大未截顶权之后的尾部扣去等量热权。无截顶且至少两份正暴露时，保留最大的两份热权作比较。两种情形都用排序和剩余预算给尾权设上限，再用满份与余量控制各前缀。接近等暴露端时，固定两份头权的总暴露，均分严格提高计入尾部后的幂和。尾部可用的暴露增加时，这一上界严格下降。其余情形用《OMEGA 数学》第 8 章的有理指数射流与显式解析余项作向外区间比较。闭区间同时约束头两份的暴露差和可用的尾部预算，因为仅凭前缀构造的比较谱可能超过暴露上限。当 $P_2\ge P_1$ 时，只有 $(x,x,w_1,2-2x)$ 取等（不计排列）。当 $P_1>P_2$ 时，令截顶权趋于 $1$ 并补足零暴露余权，即可在同一预算下逼近上确界。以 $u=4$、$\varepsilon=1$ 为例，$0.02941536<P_2-P_1<0.02941537$。 [较小缺口的推导与证书](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7241789219) · [等暴露端至 0.95 的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7242557797) · [等暴露端至 1 的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243392196)
+有一份截顶时，将其权重提高到极限 $1$，从最大未截顶权之后的尾部扣去等量热权。无截顶且至少两份正暴露时，保留最大的两份热权作比较。两种情形都用排序和剩余预算给尾权设上限，再用满份与余量控制各前缀。接近等暴露端时，固定两份头权的总暴露，均分严格提高计入尾部后的幂和。尾部可用的暴露增加时，这一上界严格下降。其余情形用《OMEGA 数学》第 8 章的有理指数射流与显式解析余项作向外区间比较。闭区间同时约束头两份的暴露差和可用的尾部预算，因为仅凭前缀构造的比较谱可能超过暴露上限。当 $P_2\ge P_1$ 时，只有 $(x,x,w_1,2-2x)$ 取等（不计排列）。当 $P_1>P_2$ 时，令截顶权趋于 $1$ 并补足零暴露余权，即可在同一预算下逼近上确界。以 $u=4$ 为例，缺口从 $\varepsilon=1$ 增至 $\varepsilon=1.05$ 时，两端的幂和差 $P_2-P_1$ 由约 $0.02941536$ 增至约 $0.04149197$。 [较小缺口的推导与证书](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7241789219) · [等暴露端至 0.95 的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7242557797) · [等暴露端至 1 的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243392196) · [等暴露端至 1.05 的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243818454)
 
-当 $N=3$ 且 $0.60\le\varepsilon\le1$，同一双端点公式适用于任意有限正质量整数谱。在 $0.60\le\varepsilon\le0.88$ 内，锐上确界为 $P_1$。越过两份预算的换序缺口后，$P_2$ 占优至 $\varepsilon=1$。有截顶状态时，将最大热权提高到 $1$，按比例缩减其余热权。幂和严格增加，去掉首份后，余谱的暴露至多为 $2\tau-\varepsilon$，可用双份预算的上界。 [双份预算至 1 的推导](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243392196)
+当 $N=3$ 且 $0.60\le\varepsilon\le1.05$，同一双端点公式适用于任意有限正质量整数谱（手工推导与向外区间证书）。在 $0.60\le\varepsilon\le0.88$ 内，锐上确界为 $P_1$。越过两份预算的换序缺口后，$P_2$ 占优至 $\varepsilon=1.05$。有截顶状态时，将最大热权提高到 $1$，按比例缩减其余热权。幂和严格增加，去掉首份后，余谱的暴露至多为 $2\tau-\varepsilon$，可用双份预算的上界。 [双份预算至 1 的推导](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243392196) · [双份预算至 1.05 的推导](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243818454)
 
-无截顶时，前三份暴露的合计经凹性约束其热权之和。第三份暴露的下界还约束前两份可用的预算，其上界则与余预算一道限制尾部的单份热权。把这些前缀界和尾权上限用于凸幂和比较，再用《OMEGA 数学》第 8 章的有理指数射流及显式解析余项作向外区间核证。在 $0.60\le\varepsilon\le0.90$，无截顶谱的第二热迹比 $P_1$ 低逾 $0.03$。在 $0.90\le\varepsilon\le1$，它比 $P_2$ 低逾 $0.02$（手工推导与向外区间证书）。例如 $u=4$、$\varepsilon=1$ 时，前三份均分暴露的无截顶谱可取 $(z,z,z,w_1,3-3z)$，其中 $z=W(\tau-\varepsilon/3)$。其第二热迹约为 $2.38918$，而锐上确界约为 $2.45825$。 [中段证书](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7242205197) · [上段证书至 0.95](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7242715138) · [单位缺口的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243552510)
+无截顶时，设 $b$ 为前三份暴露的上界，$h$ 为第三份暴露的上界，并取 $h\le b/3$。第三份暴露若为 $s$，前两份的平均暴露至多为 $\min(\tau,(b-s)/2)$。由 $W$ 的凹性，$2W(\min(\tau,(b-s)/2))+W(s)$ 在 $0\le s\le b/3$ 上递增，故可在 $h$ 处约束前三份热权和。第三份暴露的下界另约束前两份，上界则与余预算一道限制尾部的单份热权。把这些前缀界和尾权上限用于凸幂和比较，再用《OMEGA 数学》第 8 章的有理指数射流及显式解析余项向外核证。在 $0.60\le\varepsilon\le0.90$，无截顶谱的第二热迹比 $P_1$ 低逾 $0.03$。在 $0.90\le\varepsilon\le1$，它比 $P_2$ 低逾 $0.02$。在 $1\le\varepsilon\le1.05$，用缺口 $1$ 的较宽预算和缺口 $1.05$ 的较低目标比较，所得差额逾 $0.04$。例如 $u=4$、$\varepsilon=1.05$ 时，前三份均分暴露的无截顶谱 $(z,z,z,w_1,3-3z)$（$z=W(\tau-\varepsilon/3)$）的第二热迹约为 $2.37044$，而锐上确界约为 $2.43431$。 [中段证书](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7242205197) · [上段证书至 0.95](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7242715138) · [单位缺口的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243552510) · [收紧前三份热权和的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243965523)
 
-因此三份预算下的趋优谱最终须含有截顶状态。等暴露端可取 $(1-\eta,x,x,w_1,2-2x+\eta)$ 逼近。只要 $1-\eta$ 仍截顶，且补足后的余权不超过 $w_1$，就同时保持第一热迹与暴露预算。无转移端也可由趋于 $1$ 的截顶权逼近。
+因此三份预算下的趋优谱最终须含有截顶状态。在 $1\le\varepsilon\le1.05$，若有两份截顶，提高首份时可只从非截顶权扣取热权，保留第二份截顶。余下双份谱受无转移端控制，距 $P_2$ 仍逾 $0.02$，所以趋优谱最终恰有一份截顶。等暴露端可取 $(1-\eta,x,x,w_1,2-2x+\eta)$ 逼近。只要 $1-\eta$ 仍截顶，且补足后的余权不超过 $w_1$，就同时保持第一热迹与暴露预算。无转移端也可由趋于 $1$ 的截顶权逼近。
 
 对全部 $N\ge4$，等暴露端 $P_2$ 在 $0.90\le\varepsilon\le0.95$ 仍是第二热迹的锐上确界（手工推导与向外区间证书）。在 $\varepsilon=0.90$，无截顶谱距 $P_1(0.90)$ 逾 $0.06$。增大缺口只会收紧预算，因此同一比较仍成立。因 $x>2-2x$，$P_2$ 随缺口下降。有理指数射流及余项给出 $P_2(0.95)-P_1(0.90)>-0.023$，故整个窗口内无截顶谱距 $P_2$ 逾 $0.037$。 [边界差额的证书](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7242365993) · [端点比较的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2261#issuecomment-7243102382)
 
@@ -293,6 +299,21 @@ $$
 若有截顶，反复提高并移去最大权，直至余谱无截顶或回到三份预算。每步使两个比较端点各减 $1$，因此可用三份预算界收束归约。若原谱至多有 $N-3$ 份截顶，最终必在至少三份预算时留下无截顶谱，幂和离上确界在前一窗口逾 $0.03$，在单位缺口窗口逾 $0.018$。因此趋优谱列最终至少有 $N-2$ 份截顶。在等暴露端，令这 $N-2$ 份热权各取 $1-\eta$，并将末份零暴露权增加 $(N-2)\eta$，就能在保持第一热迹与暴露预算的同时令 $\eta$ 趋零。无转移端亦可用趋于 $1$ 的截顶热权及零暴露余量逼近。有限正质量谱严格低于上确界。
 
 预算趋向 $B_0$ 时，相对左极限的一阶损失系数为 $uW'(\tau)(M^{u-1}-d^{u-1})$，与 $N$ 无关。对四次热迹 $u=4$，该系数约为 $0.2144536669$（`NUM`）。[宽预算窗的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2170#issuecomment-7240449786) · [四次热迹复算](https://github.com/the-omega-institute/trureturing-books/issues/2116#issuecomment-7240080414)
+
+**小指数下双份预算的谱形换序（手工推导与向外区间核证，`ARGUED` / `CERT`）。** 取 $1.405\le u\le1.408$、$0.308\le\varepsilon\le0.40$，固定临界截顶 $\tau=\tau_0(u)$，令 $a=w_1$、$S=2+a$、$B=2\tau-\varepsilon$、$\bar w=S/3$。记未截断的逆函数为 $T(w)=-\log(-\log w)/2$，写 $h=T(\bar w)$、$x=W((B-\tau)/2)$。一份截顶权趋于 $1$，其余暴露由两份 $x$ 平分，这给出候选值 $H_{\mathrm{c}}=1+2x^u+(1+a-2x)^u$。另一个候选由三份活跃热权给出，且其谱形在 $B=3h$ 两侧不同。
+
+$$
+H_3=\begin{cases}
+3c^u+(2+a-3c)^u,\quad c=W(B/3), & B\le3h,\\
+(\bar w-2d)^u+2(\bar w+d)^u,\quad T(\bar w-2d)+2T(\bar w+d)=B,\quad 0<d<0.01, & B>3h.
+\end{cases}
+$$
+
+上确界是 $\max(H_{\mathrm{c}},H_3)$。$H_3\ge H_{\mathrm{c}}$ 时，只有给出 $H_3$ 的谱取等，允许排列并省去零余权。$H_{\mathrm{c}}>H_3$ 时，此时上确界仅作为正质量谱列的极限出现。预算较小时，凹性比较把三份头权推到均分，并把余权集中到一份零暴露权。在 $B>3h$ 时，给出 $H_3$ 的三权重候选恰好用尽预算且没有余权。定总热权与定总暴露下的二阶条件迫使较大的热权重复两次。前缀证书给出外部无截顶谱的严格上界。 [低预算证明与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2459#issuecomment-7243079150) · [高预算证明与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2459#issuecomment-7243114356)
+
+两条换序曲线在三等权恰耗预算处相接，缺口约为 $0.308284050428566$。在 $B<3h$ 侧，换序指数随缺口增大而下降，在 $\varepsilon=0.309$ 时约为 $1.4061259482292314$。在 $B>3h$ 侧，换序缺口随指数增大，在 $u=1.408$ 时约为 $0.3087758201020113$。低预算侧的换序曲线在缺口约为 $0.3113839235612593$ 时到达指数下端 $u=1.405$。此后直至缺口 $0.40$，整个指数窗都由三份等暴露权和一份零暴露余权取得双份预算的最大值。 [低预算延伸与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2476#issuecomment-7243278680)
+
+同一指数和缺口窗口内，若 $N\ge3$，第一热迹为 $N+a$、总预算为 $N\tau-\varepsilon$ 时，第二热迹的锐上确界满足 $V_{N+a}(N\tau-\varepsilon)=N-2+\max(H_{\mathrm{c}},H_3)$。两个候选值均按双份问题的第一热迹 $2+a$ 和预算 $2\tau-\varepsilon$ 计算。在最大的 $N$ 份热权中，若至多两份未截顶，将截顶权升至极限 $1$ 可把剩余谱归入单份或双份问题。若这 $N$ 份中至少三份未截顶，多前缀比较给出严格低于上确界的界。附加 $N-2$ 份趋于 $1$ 的截顶权并补足零暴露余权，在相同预算下可逼近上确界。任一有限正质量谱的第二热迹都严格低于该值。 [任意预算份数的归约与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2459#issuecomment-7243155733)
 
 **终端弦的整数锐性（`ARGUED`）。** 当 $\tau>\tau_0$ 且 $x^\dagger<b\le\tau$ 时，令 $\lambda=(b-x^\dagger)/(\tau-x^\dagger)$，并记 $y^\dagger$ 为切点层的平方质量比。整数谱可逼近实权锐界，当且仅当低于输入尺度的极限层所需重数 $n=S\lambda$ 与切点层所需重数 $k=Se^{y^\dagger}(1-\lambda)$ 都是非负整数。趋优谱的预算松弛和切线余量都趋于零，因此第一热权集中在 $y=0$ 与 $y=y^\dagger$ 的邻域。饱和预算把两处的份额固定为 $\lambda$ 与 $1-\lambda$。用 $Se^y$ 乘回第一热权，两处有界邻域内的整数计数就分别趋于 $n$ 与 $k$。
 

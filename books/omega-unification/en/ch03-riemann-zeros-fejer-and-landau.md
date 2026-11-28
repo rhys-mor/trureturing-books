@@ -319,6 +319,18 @@ M_{a_2}(U,2U)=\frac{2-4(\sqrt{2}-1)+o(1)}{P}\frac{U\log L_U}{L_U},
 $$
 The complete-period quadratic moment remains $d_j^2-2(d_j/\sqrt{2})^2=0$, so only the two boundary periods can contribute to a right-closed dyadic window, with total size $O((\log L_U/L_U)^2)$. Thus the counting, Selberg-type density with exponent $1/4$, sampling in a fixed band free of prime-power frequencies, and weighted endpoint compensation still allow a first moment of order $U\log\log U/\log U$ at $a_2$. For the actual zeta zeros, Jutila’s density bound with exponent $3/4$ gives $|M_a(U,V)|\ll U\exp(-3aL_U/4)$ by integrating the absolute zero count above $a$. This already gives $O(U/L_U^{3/2})$ at $a_2$. At $a=1/L_U$, the same argument gives $O(U)$. [Zero density, Theorem 2.4](https://arxiv.org/pdf/1404.3080#page=5) · [Parametric derivation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240636139) · [Right-closed windows inside the critical strip and the density integral](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240967665)
 
+For the mollifier approach at $a=1/L_U$, one can first isolate a fixed interval of logarithmic small values. Set $\lambda=\theta_{804}-\theta_{724}$ and $Z(t)=\zeta(1/2+a+it)M(1/2+a+it)$, using Baluyot's original mollifier with length parameter $U^{1/4}$. Clip $H=|Z|^2$ to $[A,B]=[e^{-2}/4,1/4]$ to obtain $H_c$. With $c=(A+B)/2$, $d=(B-A)/2$, and $x=(H_c-c)/d$, the value $x$ serves as the first-step inner product of the unit quaternion orbit in §5.4 of *OMEGA Math*. Its step-$n$ reading is $T_n(x)=\cos(n\arccos x)$. For $U\le V\le2U$, put $C_n=\int_U^V e^{i\lambda t}T_n(x(t))\,dt$, $W=\int_U^V e^{i\lambda t}\,dt$, and $D(s)=\int_U^V e^{i\lambda t}\mathbf1_{H(t)<Be^{-2s}}\,dt$. [Baluyot, equations (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [*OMEGA Math*, §5.4](https://github.com/the-omega-institute/trureturing-books/blob/97637c65aa6a7a9e8ff8ed3941c3e12621e06af3/books/omega-math/en/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
+
+Under the change of variables $Be^{-2s}=c+d\cos u$, $D(s)$ becomes the phase integral over $\arccos x>u$. Its odd extension has sine coefficient $2(W-C_n)/(\pi n)$ at frequency $n$. Each point contributes a threshold step of total variation at most $4$. Convolution with the normalized fourth-power Jackson kernel through degree $N$ has first absolute moment $O(1/N)$. Orthogonality of the retained sine modes then gives the following hand-derived bound (`ARGUED`).
+
+$$
+\int_0^1 |D(s)|\,ds
+\ll \frac{V-U}{N}
++\left(\sum_{n=1}^N\frac{|C_n-W|^2}{n^2}\right)^{1/2},\qquad N\ge1.
+$$
+
+The model $H=c+d\cos(\lambda t/(N+1))$ attains the order of the truncation error. Over whole periods, $W$ and the first $N$ values of $C_n$ vanish, while $D(s)=-(V-U)\sin((N+1)u)/(\pi(N+1))$ has an absolute integral of order $(V-U)/(N+1)$. With $N=\lceil L_U\rceil$, a uniform $O(U/L_U)$ bound for the square root of the weighted sum for the actual $Z$ would therefore control this part of the small-value integral. That same-frequency estimate remains open. [Derivation and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244202454)
+
 For the actual zeta zeros, retaining the real-part weights recovers the endpoint term on average over heights without using RH. Let $S(t)$ be the argument term in the Riemann–von Mangoldt formula. Away from zero ordinates, $N(t)=1+\vartheta(t)/\pi+S(t)$, with $\vartheta$ the Riemann–Siegel theta function. Subtract the smooth endpoint term from the weighted sum
 
 $$
