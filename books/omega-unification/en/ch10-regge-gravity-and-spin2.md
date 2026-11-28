@@ -67,6 +67,19 @@ $$
 
 At $t=1$, the two predicted traces have disjoint error intervals even with an absolute measurement error of $0.002$ on each. [Walk counts, tail bound, and independent replay](https://github.com/the-omega-institute/trureturing-books/issues/2460#issuecomment-7243087434)
 
+**Two squared-mass crossings when total diffusion weight increases.** For the same pair of 24-simplex spheres, let $x>0$ be dimensionless squared mass. In the final subdivision of $\{0,1,2,5,7\}$ on path A, assign weight $1+h^2+\theta h^5$ to the dual edge joining the children formed by omitting vertices $7$ and $5$, and weight $1-h^2$ to the edge joining the children formed by omitting $2$ and $1$, with $0<h<1$ and $\theta>0$. The remaining edges and all edges of path B have unit weight. Path A gains total diffusion weight $\theta h^5$ and its Laplacian trace increases by $2\theta h^5$. The constant mode stays at zero. Set $P_h(x)=\det(xI+L_B)-\det(xI+L_A(h,\theta))$. A positive $P_h(x)$ means that a single real Gaussian scalar gives path A more weight.
+
+At $h=1/100$ and $\theta=1/3$, exact rational arithmetic gives two simple roots, one in $(206.39,206.41)$ and the other in $(579.78,579.79)$. As squared mass increases, the scalar preference runs from B to A to B. Increasing $\theta$ to $2/3$ gives path B more weight at every $x>0$. After removing the common constant-mode factor $x$, the rational Sturm sequence has $(6,4)$ sign variations at $0$ and $+\infty$ for the first case, and $(5,5)$ for the second, giving two and zero positive roots. In the first case the polynomial and its derivative are coprime. Direct integer determinants also give opposite signs at the endpoints of each bracket.
+
+Put $s=1/x$. The two edges add rank-one terms to the Laplacian, so each coefficient of $P_h(x)/x^{24}$ in $s$ is affine in each weight increment separately. Matrix power traces and Newton's identities give the four evaluations with each increment set to $0$ or $1$, which recover all coefficients. Substituting the actual increments and collecting terms in the rational jet at $x=c/h$ gives
+
+$$
+\lim_{h\to0^+}\frac{c^6}{h^6}\,\frac{P_h(c/h)}{(c/h)^{24}}
+=4c^4-2c^2-42-2\theta c^5,\qquad c>0 .
+$$
+
+The sign on the right is determined by whether $2/c-1/c^3-21/c^5$ exceeds $\theta$. This function has a unique maximum, at the positive solution of $2c^4-3c^2-105=0$. Its maximum lies between $1/3$ and $2/3$. For $\theta=1/3$ and sufficiently small $h$, there are two simple crossings whose scaled values $hx$ converge to the limiting roots in $(2,3)$ and $(5,6)$. For $\theta=2/3$ and sufficiently small $h$, there are no positive roots. To control the whole axis, write the scaled polynomial as $c^{23}P_h(c/h)/(h^6(c/h)^{24})$. Near $c=0$, the coefficients from $c^0$ through $c^{17}$ are negative and the coefficient of $c^{17}$ tends to $-42$. For large $c$, the term $-2\theta c^{22}$ dominates. On the intervening compact interval, the polynomial and its derivative converge uniformly, preserving the simple crossings and their sign changes. [Sphere pair, balanced weights, and replay method](https://github.com/the-omega-institute/trureturing-books/issues/2916#issuecomment-7246408065)
+
 Beneath all simplicial gauge and curvature variations lies the pure algebraic nilpotency of simplicial coboundaries—the discrete prototype of curl-of-gradient vanishing and the Bianchi identity—verified with an empty axiom closure in `OmegaInit`:
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
