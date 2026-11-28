@@ -265,6 +265,16 @@ $r_b(u)$ 是前两支幂和在共同可行域内部唯一相等的预算，随 $
 
 从左侧趋近 $B_0$ 时，令 $s_*=s_\tau$、$b=W'(\tau-s_*)$、$c=W'(s_*)$。由 $A_r+C_r=1+w_1$ 得 $dA_r/dr=-dC_r/dr=bc/(c-b)$（在 $r=\tau$ 处）。以左极限为基准，预算每减少一单位时最优值的一阶损失为 $u(A_\tau^{u-1}-C_\tau^{u-1})bc/(c-b)$。[统一半径、取等条件与区间核证](https://github.com/the-omega-institute/trureturing-books/issues/2128#issuecomment-7240278006)
 
+**深缺口下的单份与双份换序（手工推导与向外区间核证，ARGUED）。** 固定 $1.405\le u\le1.408$、整数 $N\ge2$、临界截顶 $\tau=\tau_0(u)$ 和 $S=N+a$，其中 $a=w_1=e^{-1}$。在 $0.84\le\varepsilon\le0.890$，单份提升 $N-1+V_{1+a}(\tau-\varepsilon)$ 给出预算 $N\tau-\varepsilon$ 的锐上确界。取 $N-1$ 份趋于 $1$ 的截顶热权，再用零暴露热权补足第一热迹，可逼近这个值。 [三种余谱与全谱归约](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7243763341) · [全谱闭区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7243920105)
+
+在 $0.890\le\varepsilon\le0.95$，令 $h=\tau-\varepsilon/2$，取唯一的 $0<c<0.08$ 满足 $2W(h-c/2)+W(c)=2$。写 $p=W(h-c/2)$ 与 $C=W(c)$。四权谱 $(p,p,C,a)$ 恰有第一热迹 $2+a$ 和三份正暴露之和 $2\tau-\varepsilon$。锐公式为
+
+$$
+V_S(N\tau-\varepsilon)=N-2+\max\!\left(1+V_{1+a}(\tau-\varepsilon),\,2p^u+C^u+a^u\right).
+$$
+
+随缺口增加，两支只在 $(0.890,0.891)$ 内相交一次，随后四权支严格占优。以 $u=1.406$ 为例，交点约为 $0.890424792398554576$。当 $N=2$，交点及右侧的唯一有限极大谱是 $(p,p,C,a)$，允许排列。其余情形只能由有限正质量谱逼近锐值。证明先提高并移去截顶权。双份无截顶谱中，两大暴露等分与尾部正暴露集中给出四权候选。其余谱由暴露预算控制的前缀与尾权上限排除。 [内区归约与取等](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7244024292) · [整窗锐公式与复算](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7244042006)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
