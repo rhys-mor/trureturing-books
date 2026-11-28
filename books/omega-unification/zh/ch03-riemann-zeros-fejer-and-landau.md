@@ -132,6 +132,8 @@ $$
 
 这只给出固定 $W$ 上的正下界，并未给出随等级、秩或扭曲变化的一致常数。[附录 B 的紧 Schur 算例](appendix-b.md#ex-ou-appb-schur-norm-budget)已经说明，有限能量本身不控制所需响应的范数；这里同样不能从逐个单射直接跳到像上的一致逆范数界。
 
+从范数估计走到零点排除，还要保证目标零点不会被辅助扭曲抵消。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)给出素数余项的极点重数公式、无零扭曲的选择与单侧 Landau 引理，并解释为何经典 $\zeta$ 的余项模数取 $1$ 时，选择辅助素数仍可使用模 $8$ 的同余类。
+
 **解析尾段与算术模数的作用。** Brox 所讨论的固定模数素数定理路线，可在可读版 [`OneSidedBound.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean) 中读到：先固定辅助素数与模数，再用素数余项在第二尺度的衰减结束归约。这与改变 theta 构造的小素数条件是两项不同的简化。Rubinstein 的 *An outline of the shortened proof of the Riemann Hypothesis*（v1.5，2026 年 11 月 27 日，§6）报告以 $1680$ 替换 $18480$ 的重编译；要把这一报告与本书所引紧凑版对接，必须核对下面仍被使用的接口。
 
 ::: {.theorem #thm-ou-ch03-small-prime-splitting title="辅助模数保证的小素数分裂" lean="D5/S3/Zeros/GRH/New/Data/Different.Parameters.chiK_eq_one_of_dvd D5/S3/Zeros/GRH/New/Data/Different.Parameters.thirteen_le_of_chiK_ne_one"}
@@ -444,6 +446,10 @@ $$
 $$
 
 固定实部后，每条割线贡献的是 $\sinh(\lambda(\delta_\rho-a)_+)/\lambda$。用 Selberg 密度界控制偏移的三阶绝对矩，即得线性化余差。右边界的对数欧拉级数只有素幂频率，非共振使其积分一致有界。水平边界耗费 $O_\lambda(L_U)$，两端均取右极限以恢复 $(U,V]$。因此 $a=1/L_U$ 处的 $O_\lambda(U/L_U)$ 积分目标等价于同阶的一次矩估计。若只补充一致阈值界 $|D_\lambda(u,V)-D_\lambda(u,U)|\ll_\lambda U$，在 $u=4\log L_U/L_U$ 处切开分层积分，得到 $O_\lambda(U\log L_U/L_U)$。 [割线推导与密度估计](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
+
+在高度尺度上，即使先合并相同总指标，再对窗贡献取绝对值，四次矩的条带仍可能累积大权重（手工推导，`ARGUED`）。取上文实际双钟差，令 $y=U^{1/4}$、$\sigma=1/2+1/\log U$、$I=[U/64,U/32)$。将 Baluyot 原权写成 $M(s)=\sum_h b_h h^{-s}$。《OMEGA 数学》§8.1 的柯西乘法把相同素数幂次相加，给出 $M^2$ 的系数 $B(h)=\sum_{uv=h}b_ub_v$。在 Hughes–Young 近似函数方程的每一支中，先限制 $m,n\in I$，再按 $(A,B)=(hm,kn)$ 合并。固定 $(A,B)$ 后，所有分解共用相位 $\lambda-\log(A/B)$，平滑权仍随 $mn=AB/(hk)$ 变化。 [Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [Hughes–Young，命题 2.1 与式 (38)–(41)](https://arxiv.org/pdf/0709.2345#page=6) · [《OMEGA 数学》§8.1](https://github.com/the-omega-institute/trureturing-books/blob/811235aaaf1ceb66cd91cfa864b5ac4cd21d4a25/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#def-ch08-dfinite-jets)
+
+在 $|\lambda-\log(A/B)|\le1/U$ 的条带内，取窗 $[U,3U/2]$ 并除以 $U$。若 $A,B\in I$，唯一分解是 $h=k=1$。若 $U/32<A<3U/64$、$U/33\le B\le2U/65$，有贡献的格点只允许 $h=2,k=1$。原权满足 $B(1)=1$、$B(2)=2b_2=-2+O(1/\log U)$。两支的平滑权在这些格点上一致为正，窗内相位的余弦也为正。以欧拉–沃利斯渐近分数数出 $|A-XB|\le1/128$ 内的小除数见证后，第一块的归一和实部至少为常数乘 $(\log U/\log\log U)^2$，第二块的实部至多为同阶负量。$U=2^{20}$ 时，有理区间复算在完整 $1/U$ 条带的两块中分别找到 $696$ 和 $16$ 对有贡献的总指标。逐总指标取绝对值因而无法给出 $O_\lambda(1/\log U)$。全条带的带符号估计需要控制不同总指标对之间的相消。 [推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245818471)
 
 用磨光器估计一次偏移矩时，相位加权的对数模必须处理小值。固定的深度区间可以单独估计。固定双钟差 $\lambda=\theta_{804}-\theta_{724}$ 和 $a=1/L_U$，取 $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$ 及 Baluyot 原权的长度参数 $y=U^{1/4}$。在 $U\le V\le 2U$ 上，先对深度 $0\le s\le1$ 积分 $e^{i\lambda t}\mathbf1_{H(t)<e^{-2s}/4}$，再对高度积分。把 $H$ 截在 $[A,B]=[e^{-2}/4,1/4]$，记为 $H_c$，则该带符号积分 $I$ 恰为 $\int_U^V e^{i\lambda t}\tfrac12\log(B/H_c)\,dt$。这一步也涵盖 $H=0$，此时深度积分的权为 $1$。[Baluyot，印刷页 17，式 (1.2.6)–(1.2.7)](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=183460&itemId=33320#page=26)
 

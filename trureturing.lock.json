@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "173a6df8cd590c7feefd17c961aa14cb37a23bc2",
-  "pinned_at": "2026-11-28T20:35:02Z",
+  "commit": "72e305c69d872a8fc5c28d9bcd99f9f0290a07ee",
+  "pinned_at": "2026-11-28T22:03:28Z",
   "declarations": {
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -13071,6 +13071,19 @@
       "statement_id": "sha256:6e03a582b4de22f24c321647d76a1031fc6d1daba59f114919738fb618eef709",
       "line": 105,
       "signature": "theorem bounded_and_attained_iff (T : E →L[𝕜] F) (b : E) : let q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/SchurTikhonovBudget.exists_unique_budget_pair": {
+      "module": "D5/S3/HilbertOperators/SchurTikhonovBudget",
+      "name": "D5.S3.HilbertOperators.SchurTikhonovBudget.exists_unique_budget_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:c0f8fdd7e1c1323063bc18dea9716498bde08500e0b1f13cd95002a6eafdaccd",
+      "line": 186,
+      "signature": "theorem exists_unique_budget_pair (T : E →L[𝕜] F) (b : E) (hb : b ∉ (T.adjoint ∘L T).range) (r : ℝ) (hr : 0 < r) : let admissible",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -30504,6 +30517,32 @@
       "line": 17,
       "signature": "theorem xi_reading_endpoint_values : xiReading 0 = (1 / 2 : ℂ) ∧ xiReading 1 = (1 / 2 : ℂ)"
     },
+    "D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau": {
+      "module": "D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau",
+      "name": "IsPolar.landau",
+      "kind": "theorem",
+      "statement_id": "sha256:7eb73901f7c24f5e5ece97d053220e94c9256ed1b11a5d80c8af08ceaf38f5a6",
+      "line": 102,
+      "signature": "lemma IsPolar.landau {r} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β) (hr : ∀ x, β < x → 0 ≤ (r x).re) (hw : ∀ᶠ v in atTop, E v ≤ ((β - 1) * v).exp) {ρ} (hρ : β < ρ.re) : r ρ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero": {
+      "module": "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist",
+      "name": "exists_entireL_quadTwist_ne_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:e3672f0c1e3c16f1b8f0b2f797a98779f7e4953f570693e0385376f702867ded",
+      "line": 207,
+      "signature": "lemma exists_entireL_quadTwist_ne_zero {β} y {a : ZMod N} (hβ : 1 / 2 < β) (ha : IsUnit a) (H : ∀ d : Primes, d = a → d.1 % 8 = 7 ∧ N.Coprime d) : ∃ d : Primes, d = a ∧ ∀ ξ s, β ≤ re s → |im s| ≤ y → entireL (@quadTwist N ξ d _) s ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula": {
       "module": "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData",
       "name": "inner_product_formula",
@@ -30550,6 +30589,19 @@
       "statement_id": "sha256:c8807958f7403af148fc4394916b4da85c921d875e01f546ab9d65776ffc8cea",
       "line": 74,
       "signature": "lemma thirteen_le_of_chiK_ne_one (hp : p.Prime) : chiK P.d p ≠ 1 → 13 ≤ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError": {
+      "module": "D5/S3/Zeros/GRH/New/Endgame/PrimeError",
+      "name": "isPolar_primeError",
+      "kind": "theorem",
+      "statement_id": "sha256:0589c9c33c73deffe9ebe7f6353a3d5d82c8ff36e6f603da4ee1876960bcc698",
+      "line": 83,
+      "signature": "lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦ (∑ ξ, (analyticOrderNatAt (@entireL M _ ξ) s - analyticOrderNatAt (entireL (quadTwist ξ d)) s : ℂ)) / φ M / (s * (1 - s))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
