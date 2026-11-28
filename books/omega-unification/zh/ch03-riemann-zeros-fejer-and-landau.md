@@ -321,6 +321,18 @@ $$
 
 在 $a=1/L_U$ 的磨光器路线中，可先控制一段固定的对数小值区间。取 $\lambda=\theta_{804}-\theta_{724}$、$Z(t)=\zeta(1/2+a+it)M(1/2+a+it)$，其中 $M$ 取长度参数 $U^{1/4}$ 的 Baluyot 原权。把 $H=|Z|^2$ 截在 $[A,B]=[e^{-2}/4,1/4]$，记为 $H_c$。令 $c=(A+B)/2$、$d=(B-A)/2$、$x=(H_c-c)/d$。于是 $x$ 可以作为《OMEGA 数学》§5.4 单位四元数轨道的首步内积，其第 $n$ 步读数为 $T_n(x)=\cos(n\arccos x)$。对 $U\le V\le2U$，写 $C_n=\int_U^V e^{i\lambda t}T_n(x(t))\,dt$、$W=\int_U^V e^{i\lambda t}\,dt$，以及 $D(s)=\int_U^V e^{i\lambda t}\mathbf1_{H(t)<Be^{-2s}}\,dt$。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [《OMEGA 数学》§5.4](https://github.com/the-omega-institute/trureturing-books/blob/97637c65aa6a7a9e8ff8ed3941c3e12621e06af3/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
 
+首条截平读数 $C_1$ 可以用原信号的拉普拉斯矩来估计。取 $q=e^{-H/B}$，把 $2q-1=\cos v$ 作为单位四元数轨道的首步内积。第 $n$ 步读数 $T_n(2q-1)$ 是 $q$ 的 $n$ 次多项式，即使 $H$ 无界也仍在 $[-1,1]$ 内取值。把截平坐标写成 $v$ 的偶函数 $F(v)$。它在 $q\notin[e^{-1},e^{-A/B}]$ 时为常数，故其活跃区间远离对数在 $q=0$ 的奇点。
+
+设在 $[U,2U]$ 上，$H$ 距 $\{A,B\}$ 至多 $\varepsilon$ 的时间不超过 $KU\varepsilon$，其中 $K$ 固定。将 $F$ 与度数至多 $N$ 的归一化偶 Jackson 核 $J$ 卷积。步长 $s$ 的中心二阶差分在不跨折点处为 $O(s^2)$。跨折点时，差分为 $O(|s|)$，而对充分小的 $|s|$，$q=(1+\cos v)/2$ 的变化至多 $|s|/2$，对应的 $H$ 距截点至多 $eB|s|$。积分后的差分仍为 $O_K(U s^2)$。用核的二阶矩可得（手工推导，`ARGUED`）
+
+$$
+C_1=\sum_{j=0}^N b_{Nj}L_j
+       +O_K\!\left(\frac{U}{(N+1)^2}\right),\qquad
+L_j=\int_U^V e^{i\lambda t}e^{-jH(t)/B}\,dt .
+$$
+
+这里 $b_{Nj}$ 是 $\sum_{n=0}^N a_n\widehat J(n)T_n(2q-1)$ 的 $q^j$ 系数，$a_n$ 为 $F$ 的余弦系数，$L_0=W$。取 $N=\lceil\sqrt{L_U}\rceil$，只需将带符号的加权和估计到 $O_\lambda(U/L_U)$。误差阶可由无界的周期信号达到。令 $q=e^{-1}(1+\cos(\lambda t/m))$，其中 $m$ 是大于 $N$ 的最小偶数。此信号满足同一驻留界。整周期窗内 $L_0,\ldots,L_N$ 全部消失，上截点的导数跳跃给出 $C_1/(V-U)=B(-1)^{m/2}/(\pi d m^2)+O(m^{-3})$。实际磨光信号的驻留界和同频拉普拉斯估计仍待证明。[显式权重、证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244655409)
+
 沿 $Be^{-2s}=c+d\cos u$ 换元，$D(s)$ 成为角阈值 $\arccos x>u$ 的相位积分，其奇延拓的第 $n$ 个正弦系数为 $2(W-C_n)/(\pi n)$。每个单点的阈值阶跃总变差至多为 $4$。用归一化的四次方 Jackson 核截到 $N$ 阶，核的一阶绝对矩为 $O(1/N)$，再对保留的正弦项用正交性，得到手工推导（`ARGUED`）
 
 $$
