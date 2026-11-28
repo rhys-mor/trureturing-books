@@ -273,6 +273,16 @@ $$
 
 另一方面，整个方格 $[-\pi/128,\pi/128]^2$ 对盒中每个电弱输入都能拟合强耦合，其归一化面积为 $1/16384=0.006103515625\%$。在它的 $64^2$ 个子格上分别包围有序磁特征值，应用非线性高度映射，再把高度区间的端点排序。修正后的导数满足 $F_L>0$ 和 $G_L>5F_L/8$。在反推强耦合的最小值角点，取 $L=30.25100$ 和 $\alpha_s=0.117$，得 $F<0$、$H=G+F/2>0$。在最大值角点，取 $L=30.26780$ 和 $\alpha_s=0.119$，得 $F>0$、$H<0$。移到各自唯一的电弱根时，$H$ 在相应方向上进一步远离零，故反推的强耦合严格落在两界之间。在黎曼假设下，内方格和外覆盖也给出正零点的自然下密度下界与上密度上界。[整条分支的耦合差检验与联合面积复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d5b584e79359d5bc34adb1d59eac123341314444/experiments/ch39-omega-research/replay/ch39-gauge-joint-area.md)
 
+对实际零点序列，拟合成功的比例也有极限。假设黎曼假设成立，且按解析重数计的正零点在双时钟环面上等分布。在上述能标分支上，用 $d_{\rm all}$ 表示对盒内每个电弱输入都能拟合的零点自然密度，$d_{\rm some}$ 表示对至少一个输入能拟合的自然密度。两者都要求五荷三代计数成立，允许每个输入选取自己的匹配能标和测量区间内的强耦合，并要求共同耦合为正。于是
+
+$$
+\frac{1}{16384}\le d_{\rm all}\le d_{\rm some}\le\frac{44486}{16777216}.
+$$
+
+为什么随零点高度变化的径向电导容许取极限？记相位为 $x$，径向电导相对单位值的减量为 $r>0$。矩阵的有序谱可用实多项式的等式与不等式描述，阈值核只需代数运算、指数与对数；对输入与能标加量词后，拟合判据在实指数域中仍可定义。固定 $x$ 时，根据 o-极小性，成功的 $r$ 构成有限个点与区间，故 $r\downarrow0$ 时判据最终稳定。以 $S_+$ 表示最终成功的相位集，$B_\delta$ 表示在某个 $0<r<\delta$ 处判据偏离稳定值的相位集。两者均可定义，胞腔分解给出边界的 Haar 面积为零。$B_\delta$ 随 $\delta\downarrow0$ 递减至空集，故其面积趋零。对充分高的零点，实际判据与稳定判据的差异只可能发生在 $B_\delta$；等分布将其频率控制在该集合面积以内。由此自然密度等于 $S_+$ 的归一化面积。
+
+只考察五荷三代计数时，还可直接取单位径向电导。五种荷在三个分界端点的十五个特征行列式都是相位的实解析函数，且在原点处均非零。它们的零集面积为零，其余相位的谱与分界端点严格分隔，因而小的径向扰动保留计数。联合拟合若要直接取 $r=0$，还须检验匹配条件在端点的稳定性。[自然密度的书面推导与端点行列式](https://github.com/the-omega-institute/trureturing-experiments/blob/07f7f25b4f456ae7aeb80f67ec7b48e6eeaac7da/experiments/ch39-omega-research/replay/ch39-gauge-natural-density.md)
+
 [^pre-even-replay]: 将书库的 `gauge-global-replay.py` 放入所引实验版本的 `experiments/ch39-omega-research/replay/` 目录，与 `ch39-chiral-clock-unit-readout.py` 并列。用 Python 3.12 和 python-flint 0.9.0 运行 `python3 gauge-global-replay.py`，入口逐谱调用 `verify`。脚本的 SHA-256 为 `30746b44546961682f6385e638e154d47bd66e1e20d6ff5da79ae8573c1d4296`。[书库区间证书](https://github.com/the-omega-institute/trureturing-books/blob/149df109c2a246f204d22b5e176d90e173f795bf/books/omega-unification/replay/gauge-global-replay.py#L14) · [固定版本的谱与流输入](https://github.com/the-omega-institute/trureturing-experiments/blob/91df60d5968e4fabfc797c5660e975b9acfb3c3e/experiments/ch39-omega-research/replay/ch39-chiral-clock-unit-readout.py)
 
 更有意义的是，这并非孤立的数值巧合：将 `#11661` 处的两只钟角各扩宽 $10^{-6}\;\mathrm{rad}$，整片相位方格均保持五荷分界 $9$ 且反推 $\alpha_s(M_Z) \in (0.1183783, 0.1183874)$。结合[第三章](ch03-riemann-zeros-fejer-and-landau.md)在黎曼假设下的兰道—外尔双时钟等分布定理，完整命中集合在全体正零点中拥有严格为正的自然下密度（至少 $(10^{-6}/\pi)^2 \approx 1.013 \times 10^{-13}$）。同时，弱中心奇偶分档与共同两档质量规则之间也存在干净的可分辨指纹：在第 $11431$ 枚零点上，共同两档质量交点（$6.14424 \times 10^{14}\;\mathrm{GeV}$，分界 $7.70$ 在 $1238$ 枚零点中恰选出 $17$ 枚，补齐共轭场后两圈规范交点落于 $(1.38, 1.54) \times 10^{15}\;\mathrm{GeV}$）要求荷二与荷一十八层平方质量和之比约为 **$1.125$**，而弱中心奇偶刚度交点要求该比值约为 **$8.058$**——对照原生贝伦德壳上任何共同非负非减谱函数，该比值恒有锐上界 **$3$**（且可达到），一举将两类机制从谱几何上彻底切开。当然，必须坦诚标明证据边界：分母 $d = 724$、倍率 $32$ 以及 $16$ 重标量计数，均是在检视了拟合质量单位之后提出的模型规则，尚非原离散配分函数的无自由参数推论。
