@@ -134,7 +134,15 @@
 
 **静态相对熵与慢时钟。** 对无质量和有质量标量真空作比较时，首先要固定共同的空边界辛代数和两个态的识别映射。四维闵氏菱形已有一个独立例子。Brunetti–Moretti 用依赖质量的 Goursat 映射由同一个边界态拉回各自由标量的体真空。若采用六支柱检验中不同的协方差比较，维数 $d=4,5$ 与 $d\ge6$ 的分界以及矢量、潮汐通道的延伸仍需逐通道核对。对该比较所设的静态分解 $T=A_\pm^{1/4}M_\pm A_\pm^{1/4}$，$M_\pm$ 属 Hilbert–Schmidt 类。定量的 Araki 相对熵上界还须给出 $A_\pm$、态对与一致正强制常数，并证明相应的静态熵不等式。[Brunetti–Moretti，定理 4.2.3](https://arxiv.org/pdf/1009.4990v1#page=18)
 
-交叉积慢时钟的误差控制还需要第 12.4.1 节第一项所讨论的解析带估计。若对指定的态构造与范数一致控制余项为 $O(\varepsilon^{2a}(1+\log(1/\varepsilon)))$，且 $a>1/2$，则余项为 $o(\varepsilon)$。从拟议的半宽 $b>3/8$ 得到这样的统一估计与指数仍待证明。若在 $b=3/8$ 处只能取 $a=1/2$，同型估计允许 $\varepsilon\log(1/\varepsilon)$ 项，须给出额外的衰减或抵消。径向 Raychaudhuri 面积界也须控制仿射截面、膨胀和熵损。[§12.4.1 第一项](ch12-shared-arithmetic-clock.md#sec-ou-ch12-arithmetic-to-typeII1-clock-bridge)
+交叉积慢时钟的误差控制还需要第 12.4.1 节第一项所讨论的解析带估计。若对指定的态构造与范数一致控制余项为 $O(\varepsilon^{2a}(1+\log(1/\varepsilon)))$，且 $a>1/2$，则余项为 $o(\varepsilon)$。从拟议的半宽 $b>3/8$ 得到这样的统一估计与指数仍待证明。若在 $b=3/8$ 处只能取 $a=1/2$，同型估计允许 $\varepsilon\log(1/\varepsilon)$ 项，须给出额外的衰减或抵消。[§12.4.1 第一项](ch12-shared-arithmetic-clock.md#sec-ou-ch12-arithmetic-to-typeII1-clock-bridge)
+
+**固定仿射初值的径向面积（手工推导）。** 取四维球对称出射零测地线束，固定初截面 $A_0=4\pi r_0^2$、末截面的仿射参数 $L>0$ 与初始膨胀 $\theta_0$。在初截面指定单位类时观测者 $U$，以 $-g(k,U)=1$ 固定仿射切向量 $k$。在无焦散支上，面积半径满足 $r'(0)=\theta_0r_0/2$ 与 $r''=-R_{kk}r/2$。平直真空给出唯一解 $r(\lambda)=r_0(1+\theta_0\lambda/2)$。若整段 $R_{kk}\ge0$，凹性给出 $A(L)\le A_0(1+\theta_0L/2)^2$，且无焦散性保证平方前的因子为正。
+
+对有限多个预先固定的实采样 $f_j\in C_c^\infty((0,L))$，每条完整径向线的 ANEC 积分与这些采样读数可同时固定，末截面面积仍可发散。取光滑度规 $-\mathrm dt^2+\mathrm dx^2+r(x)^2\mathrm d\Omega^2$，使中心附近 $r=x$，初截面附近 $r=1+(x-x_0)$，并取 $t=\lambda$、$x=x_0+\lambda$。在所有采样支撑之后、末截面之前，将半径斜率从 $1$ 平滑增至 $1+N$，再于末截面之后降回 $1$。于是 $A_0=4\pi$、$\theta_0=2$，且每个 $\int f_j^2T_{kk}\,\mathrm d\lambda=0$。中心外的一对斜率下降、回升可压缩到足够小的径向尺度，以精确抵消整条径向线的曲率积分。径向测地线穿过正则中心并延伸至全实轴，球面束在中心有焦散，$[0,L]$ 上各球面保持光滑。这里 $8\pi G T_{kk}=R_{kk}=-2r''/r$ 由有效爱因斯坦应力给出，量子态实现仍待建立。[径向面积与广义熵问题 #2930](https://github.com/the-omega-institute/trureturing-books/issues/2930)
+
+若实采样 $f$ 的紧支撑位于包住两截面的共同无焦散支，且 $f=1$ 于 $[0,L]$，则一个统一的下界 $\int f^2T_{kk}\,\mathrm d\lambda\ge-B(f)$ 已足够。令 $v=r'/r$，分部积分给出 $\int f^2R_{kk}\,\mathrm d\lambda=2\|f'\|_2^2-2\|f'-fv\|_2^2$，故 $\log(r(L)/r_0)\le\sqrt{L(\|f'\|_2^2+4\pi G B(f))}$。球对称使该比值适用于整个截面。一般光束的面积须积分各生成线的局部面积密度，逐线一致的上界可直接传给总面积。若要求一支采样的所有平移都满足族内统一下界，其中支撑无焦散且非零权重合起来覆盖整个截面区间的有限子族即可给出面积界。四维无截断自由标量场已给出沿零线采样的下界失效实例。[Fewster–Roman，§II.1](https://arxiv.org/abs/gr-qc/0209036) · [Freivogel–Kontou–Krommydas，式 (3)](https://arxiv.org/abs/2012.11569)
+
+沿同一对无焦散截面，若初始广义膨胀在每条推进的生成线上非正，且量子聚焦条件在整个未来变形中保持此符号，则 $S_{\mathrm{gen}}(L)\le S_{\mathrm{gen}}(0)$。在 $S_{\mathrm{gen}}=A/(4G\hbar)+S_{\mathrm{out}}$ 的约定下，额外给定有限熵损预算 $S_{\mathrm{out}}(0)-S_{\mathrm{out}}(L)\le B$ 即得 $A(L)\le A_0+4G\hbar B$。[Bousso 等，§4.1](https://arxiv.org/html/1506.02669#S4.SS1)
 
 第 12.4.1 节的张量嵌入 $M_N\hookrightarrow M_N\overline\otimes\mathcal R$ 保持算术钟读数和态密度的各阶迹矩，目标代数却含迹趋零的非零投影。设已指认物理 Hilbert 空间上能量不超过 $R$ 的谱投影 $P$，对 $s>0$ 有 $\operatorname{Tr}(P e^{-sH/\hbar}P)\ge e^{-sR/\hbar}\operatorname{rank}P$。有限的普通扇区热迹或全空间热迹上界由此给出秩预算。只有建立到该扇区的具体映射，证明其中的辅助空间按第十四章的距离和严格收缩约定精确实现同一组三时钟响应，才能以该秩预算与 $r(D)$ 比较。[§12.4.1 第二项](ch12-shared-arithmetic-clock.md#sec-ou-ch12-arithmetic-to-typeII1-clock-bridge) · [第十四章 §14.3](ch14-624-channels-and-memory-rank.md#143-局部记忆秩随平方弦距截止-d-的精确阶梯)
 
