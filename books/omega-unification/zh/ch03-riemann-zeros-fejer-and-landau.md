@@ -523,6 +523,23 @@ $$
 
 去掉 $B\le CU$ 后，Baluyot 原权的指数衰减将全条带的归一绝对权控制在 $O_\lambda(U^{1/2}L^4)$。因此保留到 $2\lceil L/\log L\rceil$ 阶，核替换误差为 $O_\lambda(U^{-1/2}L^4)$。这一步把双支核的估计化成有限个取偶次幂的带符号算术和。整个互素条带的带符号近共振仍待估计。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [截断误差推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246377558)
 
+把余带限制到 $B<U/32$ 的互素点，便可把相消问题定位到除数乘积的尺度。记 $X=e^\lambda$，这里 $1.057<X<1.058$，所以充分大的 $U$ 只允许 $k=1$ 和 $h=1,2$。将 $m$ 的除数 $d$ 与 $m/d$ 配对，$n$ 的除数也同样处理。每对 $d\mid m,\ e\mid n$、$d\le\sqrt m,\ e\le\sqrt n$ 因而记四次，另扣除平方指标的重复计数。在条带内固定任一列时，另一列只有有界个选择，所以平方指标的归一修正为 $O_\epsilon(U^{-1/2+\epsilon})$。
+
+取 $U=Q^2$，其中 $Q$ 沿 $X$ 的渐近分母增长。对固定 $0<\kappa<1/2$，记 $S_{\le}$ 为 $de\le U^\kappa$ 的双支带相位贡献，保留上述四倍计数，取固定 $1<v=V/U\le2$。欧拉–沃利斯单位行列式让固定模数下的有理轨道成为等距网格。末尾的不足一周期只需数条带内的网格命中数，故每对模数的计数误差一致为 $O(\sqrt U)$。在这个高度子序列上，这个误差允许对 $de\le U^\kappa$ 的全部模数对求和，再用 Möbius 容斥取互素层。调和和 $\sum_{de\le U^\kappa}1/(de)$ 的首项为 $\kappa^2 L_U^2/2$。取 $s=B/U$，两支共同的 Mellin 主核为 $F(x)=\tfrac12\operatorname{erfc}(-x/2)$，条带相位积分给出 $\sin t/t$。于是 $S_{\le}/L_U^2$ 趋于 $2\kappa^2\mathcal C(v)>0$（手工推导，`ARGUED`），其中
+
+$$
+\begin{aligned}
+\mathcal C(v)&=4e^{-2}\sqrt X
+  \prod_p\frac{(p-1)^2(p^2+2p-1)}{p^4}
+  \left(J_1(v)-\frac47J_2(v)\right),\\
+J_h(v)&=\int_{\mathcal I_h}\int_1^v
+ F\!\left(\log\frac{t^2h}{4\pi^2 Xs^2}\right)\frac{\sin t}{t}\,dt\,ds,\\
+\mathcal I_1&=[1/64,1/(32X)],\qquad \mathcal I_2=[1/(32X),1/32].
+\end{aligned}
+$$
+
+第二块的变号来自 $M^2$ 的系数 $B(2)\to-2$，而 $4/7$ 来自素数 $2$ 已固定在分子一列的密度修正。由 $1/2<F<1$ 及 $\sin t/t>0$ 得 $J_2/J_1\le4(X-1)/(2-X)<1/4$。因此若同一互素截面的完整归一和达到 $O(1/L_U)$，余下 $de>U^\kappa$ 的带符号贡献就必须在 $L_U^2$ 尺度上抵消这个严格正的主项。对 $Q=1013$、截断取 $\lfloor U^{1/4}\rfloor=31$，不含四倍系数的两块整数权分别为 $2539$ 和 $141$（`CERT`）。这把需要估计的除数相关推到了乘积接近平方根尺度的区域。全条带的相消与固定半径读数仍需进一步控制。[《OMEGA 数学》§13.3 的欧拉–沃利斯行列式](https://github.com/the-omega-institute/trureturing-books/blob/da6d71273c76ad16969810f4dc907a4c55af2105/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant) · [格点密度、双支核与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246712078)
+
 即使二次矩在每个右闭窗中都很小，一次矩仍可达到 $U\log L_U/L_U$ 量级（合成谱，`ARGUED`）。令 $P=2\pi/\lambda$、$t_j=jP$、$d_j=4\log\log t_j/\log t_j$。从此后恒有 $d_j<1/2$ 的指标起，在每个周期末端放一对偏移 $\pm d_j$，两点均在临界带内。在 $t_j-P/2$ 处放两对偏移 $\pm d_j/\sqrt{2}$，相位与末端相反。完整周期的二次矩恰为零，一次矩却为 $(1-\sqrt{2})d_j+a$，只要两组正偏移都大于 $a$。于是二进窗内的二次矩只剩边界贡献，而 $M_{1/L_U}(U,2U)\sim-4(\sqrt{2}-1)U\log L_U/(P L_U)$。用带限核补偿这些偏轴点，可同时保留光滑计数、Selberg 型密度、同频带权硬窗首项和固定无素幂频带的平滑显式公式读数。[构造与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
 
 把阈值推广为 $a_\kappa=\kappa\log L_U/L_U$ 可直接检验下一目标。对每个固定的 $0<\kappa<2\sqrt{2}$ 及充分大的 $U$，二进窗内两组右侧偏移均超过 $a_\kappa$，并且每个完整周期的一次矩为
