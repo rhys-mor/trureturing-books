@@ -129,6 +129,14 @@ $$
 
 Since $q(t)^2-t^4$ also has degree at most three, $\sum_j w_j q(t_j)^2$ is the difference of the two fourth moments, $5/1024$. At $x=2$ we have $1\le x-t_j\le3$ and $-p_4(2)/q(2)^2=112/75$. The fourth-moment difference and the pole range $[-1,1]$ therefore place the response gap in $[7/2880,7/960]$. A measured gap below the lower bound is incompatible with these moment data. [Squared remainder formula, Van Assche equation (1.21)](https://arxiv.org/abs/math/0609094)
 
+A measurement at one exterior real frequency also constrains the reading at another. For the scalar port in this example, use the known two-state poles to normalize the response gap as $E(x)=(S_{\min}(x)-S(x))q(x)^2/[-p_4(x)]$. The formula above expresses $E(x)$ as a sum of $1/(x-t_j)$ with nonnegative weights $w_j q(t_j)^2$. For $1<x<y$, the ratio $(x-t)/(y-t)$ of the two resolvent weights decreases as $t$ runs from $-1$ to $1$. Multiplying the endpoint bounds by $w_j q(t_j)^2/(x-t_j)$ and summing gives
+
+$$
+\frac{x-1}{y-1}E(x)\ \le\ E(y)\ \le\ \frac{x+1}{y+1}E(x).
+$$
+
+For example, measuring the gap $7/1760$ at $x=2$ gives $E(2)=15/5632$. At $y=3$ the two factors are $1/2$ and $3/4$. Converting back to the observable puts $S_{\min}(3)-S(3)$ in $[39/21560,117/43120]$. Direct subtraction of the three-line response from the two-state prediction gives $13/5670$, inside the interval.
+
 One scalar port also admits an exact test at any imaginary frequency $z=i\eta$ with $\eta>0$. Let $\mu$ be the spectral measure of $U=p_4(H)^{-1/2}B$. If the four-clock compression has dimension two, put $Q(t)=\det(tI-T)$. The original and compressed measures have the same integral of the cubic $(Q(z)^2-Q(t)^2)/(z-t)$, and $Q$ vanishes on the compressed spectrum. Hence
 
 $$
