@@ -42,7 +42,70 @@
 
 本书对每一条定理、数值区间、模型构造与开放目标均执行严格六层划界。各层之间实行**单向不可越级原则**：Arb 高精度区间认证、上游独立 `Init` 重放或外部 RH 形式化里程碑均不会自动把 `ARGUED`、`NUM`、`MODEL` 或 `OPEN` 条目抬升为本书所钉提交上的 `LEAN ✓` 冻结定理。
 
-下面的谱例子把“计算正确”与“独立证明正性”分开：[第三章 §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的凯莱判据可以用有限维负惯性指数精确读出，但矩阵本身仍由实际零点构造。
+[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)需要另一种证据接口：复内积给出体积，有限素数处的整性把体积比变成算术高度。这里的高度不是非负范数。
+
+指标 $\iota=(\ell,\iota_\ell)$ 遍历 `PrimePadicIso`：$\ell$ 为素数，$\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ 为域同构。库中的 [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) 表示存在 $H\ne0$、$\alpha\in\mathbb R$、$e:\mathbb N\to\mathbb R$，使
+
+$$
+\begin{aligned}
+|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
+|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{每个 }\iota),\\
+\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ 充分大}).
+\end{aligned}
+$$
+
+$e_\ell$ 不要求非负。例如常值族 $z_\iota=2$ 可取 $H=1/2$、$\alpha=-\log2$、$e_\ell=0$，得到负的高度上界（手工代入，`ARGUED`）。乘积公式的非负性适用于下面的恒等族 $1$。
+
+::: {.theorem #thm-ou-appb-volume-height title="一个行列式的高度界与乘积公式" lean="D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg"}
+设 $W$ 为有限维复内积空间，$x:S\to W$ 为有限指标的基，$H_\vartheta$ 为复内积空间，$u_\vartheta:W\to H_\vartheta$ 为复线性映射，且 $u_o$ 单射。给定 $\theta:\operatorname{PrimePadicIso}\to\Theta$，记 $\nu_\vartheta=\operatorname{normDet}(u_\vartheta)$，采用库中的内积体积归一化。设 $\alpha,\delta,g\in\mathbb R$、$k\in\mathbb N$，满足：
+
+1. 对每个 $\sigma\in\operatorname{Aut}\mathbb C$，$|\sigma\det\operatorname{Gram}(u_o\circ x)|\le e^\alpha$。
+2. $\gamma_\iota\ne0$，且 $\operatorname{HeightLe}(g,(|\gamma_\iota|^{-2})_\iota)$，其中实数嵌入复数。存在 $e:\mathbb N\to\mathbb R$，对每个有限集 $U\subset\mathbb N$ 都有 $\sum_{\ell\in U}e_\ell\le\delta$。
+3. 对每个 $\iota$ 与环同态 $j:\mathbb C\to\mathbb C_\ell$（$\mathbb C_\ell$ 为 $\overline{\mathbb Q}_\ell$ 的完备化），给定集合 $\Lambda_{\iota,j}\subset H_{\theta(\iota)}$。若 $a\in\Lambda_{\iota,j\circ\mathrm{conj}}$、$b\in\Lambda_{\iota,j}$，则 $|j\langle a,b\rangle|_\ell\le1$。
+4. 对每个 $\iota,j$，存在复矩阵 $M_{\iota,j}\in\mathbb C^{S\times S}$，其每行给出的 $\sum_{s\in S}(M_{\iota,j})_{rs}u_{\theta(\iota)}x_s$ 都属于 $\Lambda_{\iota,j}$，且
+
+   $$
+   |j\det M_{\iota,j}|_\ell\ge e^{-e_\ell}|j\gamma_\iota|_\ell^k.
+   $$
+
+则
+
+$$
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,
+\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+$$
+
+此外，对任意实数 $c$，$\operatorname{HeightLe}(c,1)\Rightarrow0\le c$。
+:::
+
+::: proof
+以未扭曲 Gram 行列式作辅助数；基与单射性保证它非零。分别在 $j$ 与 $j\circ\mathrm{conj}$ 下重组向量，混合配对的整性给出重组后 Gram 行列式的局部范数至多为 $1$。两个重组矩阵的行列式下界产生 $2e_\ell$ 的代价，$\gamma$ 的归一化产生 $kg$；同一源基的体积因子在比值中抵消。最后一款把辅助数放进数域，对其范数应用有理数乘积公式。完整证明由 Lean 内核检查。
+:::
+
+**Theorem C 如何使用这个接口？** 以下追踪固定版本的外部源码，最后的代数整理是手工推导（`ARGUED`）。在 [`New/Endgame/LongForms.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean) 中，在完整 `Data` 与尺度假设下，令 $D=\operatorname{rowDim}$、$h=\operatorname{mainHeight}$、$B=\operatorname{logB}\cdot\operatorname{budget}$。取 $n\ge(1-4/b^2)D$ 个独立行，要求 `IndexLe(y,δ)`，且未扭曲提升的平方余体积对所有复共轭均不超过 $e^V$。[`IndexLe` 的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130)要求对每个素数、每个局部嵌入与每个模数和 $\ell$ 互素的允许扭曲，都有一个整矩阵把行组合的提升送入整形式，且其行列式范数至少为 $e^{-e_\ell}$；矩阵可随扭曲而变，只有复处的格子数据不够。
+
+`heightLe_volume_rows` 用粗行补成基，再调用上述行列式界；`heightLe_volume_ratio_sq` 则汇总各次提升的高度界。对满足完整 `IsFitFamily` 条件的辅助扭曲，非零体积比 $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ 满足
+
+$$
+\begin{aligned}
+\operatorname{HeightLe}(V+2\delta+Db,Z),\\
+\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
+\end{aligned}
+$$
+
+高度在乘积中相加，平方使上界加倍。由 $Z^2Z^{-2}=1$，乘积公式给出
+
+$$
+\begin{aligned}
+0&\le2(V+2\delta+Db)+2D(2B-h),\\
+D(h-2B-b)&\le V+2\delta,\\
+D(h-3B)&\le V+2\delta\qquad(b\le B).
+\end{aligned}
+$$
+
+最后一行就是 `integral_forms_long` 的“整形式必须长”。这两个高度输入与 Theorem C 的完整应用在此属于外部源码证据，不沿用上方定理盒的徽章。即使最终只取经典 $\zeta$，原证明仍构造带合适同余与分母界的辅助扭曲、控制单次提升的 Hecke 特殊值比，并支付补基与归一化代价；目标狄利克雷特征取平凡并不会自动删除它们。
+
+转回零点谱，下面的例子把“计算正确”与“独立证明正性”分开：[第三章 §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的凯莱判据可以用有限维负惯性指数精确读出，但矩阵本身仍由实际零点构造。
 
 ::: {.theorem #thm-ou-appb-mirror-gram-inertia title="有限镜像奇子空间的 Gram 惯性" lean="D5/S3/Midline/Cayley/FiniteMirrorKreinGramInertia.canonical_zeta_finite_mirror_gram_inertia"}
 取库中无外部参数的典范表示 `zetaZeroData`，记其互异非平凡零点为 $\rho_n$、解析重数为 $m_n>0$。同高镜像指标置换 $\sigma$ 保持重数并满足 $\rho_{\sigma(n)}=1-\overline{\rho_n}$。对任意 $T\in\mathbb R$，定义
@@ -282,7 +345,7 @@ $$
 :::
 
 ::: {.example #ex-ou-appb-compact-schur-range title="没有核仍会发散的紧内部块"}
-[@rem-ou-appb-schur-regularization] 的有限维条件不能只凭“没有核”推广到无限维：正谱值可以无限趋近于零。以下算例与值域判据均为手工推导（`ARGUED`），不属于 [@thm-ou-appb-schur-attained-minimum] 的 Lean 验证范围。
+即使内部算子是单射，正谱值也可以无限趋近于零。设希尔伯特空间上的内部块 $C$ 有界且为正，取 $T=C^{1/2}$。固定保留系数 $x=1$ 后，能量的变动项是 $\|Ty\|^2+2\operatorname{Re}\langle b,y\rangle$。把 $-b$ 代入 Lean 判据可知，能量存在有限下界当且仅当 $b\in\operatorname{ran}C^{1/2}$，能取得下确界当且仅当 $b\in\operatorname{ran}C$。这里取算子的实际值域。下例对对角模型的正则化能量作手工计算（`ARGUED`）。 [值域判据的 Lean 证明](lean:D5/S3/HilbertOperators/SchurQuadraticRange.bounded_and_attained_iff)
 
 在 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb C)$ 上，令 $e_n$ 为标准单位向量，取
 
@@ -339,10 +402,32 @@ $$
 这为 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的独立谱路线划出一条具体边界：不能从有限维消元直接越过无限谱尾项。作为比较基线，[`lsernau/grh-lean` 的 `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) 以约 $7.6\times10^4$ 行代码覆盖经典 RH 与狄利克雷 GRH；它不提供这里所需的独立算子构造。本例也不指定实际零点谱，不证明或否定一般戴德金、Hecke 或 Artin GRH，不涉及零点单重性的解决。
 :::
 
-消元能量有限也未必有极小点；此时应问，在有限的内部响应范数下，能把能量压低到什么程度？
+Schur 能量下确界有限时，内部响应仍可能无法取得它。给内部响应规定范数预算后，最优响应可以由正则化方程确定。在 Schur 算例中取 $T=C^{1/2}$，并以 $d=-b$ 为数据。
+
+::: {.theorem #thm-ou-appb-schur-positive-budget title="每个正范数预算的唯一最优响应" lean="D5/S3/HilbertOperators/SchurTikhonovBudget.exists_unique_budget_pair"}
+设 $T$ 是实或复希尔伯特空间之间的有界线性映射，$d$ 不在 $T^*T$ 的实际值域内。对每个 $R>0$，恰有一对 $(\varepsilon,y_\varepsilon)$ 满足 $\varepsilon>0$、$\|y_\varepsilon\|=R$ 且
+
+$$
+(T^*T+\varepsilon I)y_\varepsilon=d.
+$$
+
+闭球 $\|y\|\le R$ 内的任何其他点，其 $q(y)=\|Ty\|^2-2\operatorname{Re}\langle d,y\rangle$ 值都严格更大。
+:::
+
+::: proof
+设 $0<\varepsilon<\eta$。把两个正则化方程相减，再用 $y_\varepsilon-y_\eta$ 配对。由 $T^*T$ 的正性得到
+
+$$
+\|y_\varepsilon-y_\eta\|^2\le\|y_\varepsilon\|^2-\|y_\eta\|^2.
+$$
+
+解的范数随参数增大而严格下降，并随参数连续变化。若在零端点仍有界，上式会使一列参数趋零的解满足柯西条件，极限便解出 $T^*Ty=d$。在另一端，$\varepsilon\|y_\varepsilon\|\le\|d\|$ 使范数趋于零。介值性与严格单调性共同给出每个正半径对应的唯一参数。在正则化的极小点处展开带惩罚项的二次型，即得球内每个其他点的正能量差。完整证明由 Lean 内核检查。
+:::
+
+无预算的能量下确界有限，当且仅当 $d\in\operatorname{ran}T^*$。下例对一个具体的谱计算趋近该下确界的速率。
 
 ::: {.example #ex-ou-appb-schur-norm-budget title="逼近 Schur 下确界的最优范数代价"}
-以下是手工推导（`ARGUED`），不属于 [@thm-ou-appb-schur-attained-minimum] 的有限维 Lean 结论。在实空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上仍取 $Ce_n=n^{-2}e_n$，但改取 $b_n=n^{-2}$。记 $E=\sum_{n\ge1}n^{-2}$。固定保留系数 $x=1$ 时，二次型 $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$（$a\in\mathbb R$）距下确界 $a-E$ 的能量差为
+下文手工推导趋近速率及其首项常数（`ARGUED`）。在实空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上仍取 $Ce_n=n^{-2}e_n$，但改取 $b_n=n^{-2}$。记 $E=\sum_{n\ge1}n^{-2}$。固定保留系数 $x=1$ 时，二次型 $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$（$a\in\mathbb R$）距下确界 $a-E$ 的能量差为
 
 $$
 D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
@@ -368,7 +453,7 @@ D(y)+h^2\|y\|^2
 \end{aligned}
 $$
 
-因此若 $\|y\|^2\le N(h)$，就有 $D(y)\ge D(z_h)$，且等号只在 $y=z_h$ 时成立。函数 $N$ 连续且严格递减；连续性由任意 $h\ge h_0>0$ 上的可求和控制 $h_0^{-4}n^{-4}$ 得到。下列估计给出 $h\downarrow0$ 时 $N(h)\to\infty$，而 $N(h)\le h^{-4}\sum n^{-4}$ 给出 $h\to\infty$ 时 $N(h)\to0$。故对每个 $R>0$，恰有一个 $h_R>0$ 满足 $N(h_R)=R^2$，且 $z_{h_R}$ 是球 $\|y\|\le R$ 上的唯一极小点。
+这里 $d=-b$ 属于 $T^*$ 的值域，因为 $(-n^{-1})_{n\ge1}$ 是一个 $\ell^2$ 原像。它不属于 $T^*T$ 的值域，因为原像只能是常数序列 $-1$。由 [@thm-ou-appb-schur-positive-budget]，对每个 $R>0$，唯一满足 $N(h_R)=R^2$ 的 $h_R>0$ 给出极小点 $z_{h_R}$。
 
 常数可由积分比较精确确定。取 $[0,\infty)$ 上的递减函数 $k(t)=(1+t^2)^{-1}$、$f(t)=(1+t^2)^{-2}$；代换 $t=\tan\theta$ 给出该区间上的积分分别为 $\pi/2$ 与 $\pi/4$。在长度为 $h$ 的区间上比较面积，利用 $k(0)=f(0)=1$，得
 
@@ -649,6 +734,134 @@ $$
 :::
 
 因此，函数方程给出的镜像守恒允许正、负方向相互配平；第三章单位圆条件要求的是每个凯莱系数自身的模长等于 $1$。把前者用于独立谱证明时，还须证明额外的正定性或相应的普通酉性条件。已知外部 RH 证明可以支持临界线结论，却不会仅凭这条镜像恒等式给出独立的希尔伯特—波利亚算子构造。
+
+### B.2.2 Theta 链：首步 Gram、整体体积与最弱方向 {#sec-ou-appb-theta-chain-volume}
+
+[第三章 §3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) 的 Rallis 公式计算一次提升的内积。若连续做多次提升，每一步之间的相容性如何保留下来？紧凑证明把提升与回落排成三角形：加权方块交换律让长链的 Gram 计算递归到各行首步，归一化代价则由同一个分级谓词记录。
+
+::: {.theorem #thm-ou-appb-theta-chain-gram title="加权三角链的首步 Gram 因子化" lean="D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.inner_weightedChain_eq D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain"}
+以下取所引声明的 $U=V$、$s=\operatorname{id}$ 特例。设 $V$ 为有限维复内积空间，$F_{i,r}$ 为复内积空间，$j_i:V\to F_{i,0}$ 为线性等距嵌入，$t\in I$ 为参数，$m\in\mathbb N$。给定线性箭头
+
+$$
+\begin{aligned}
+a_{t,i,r}&:F_{i,r}\longrightarrow F_{i,r+1},\\
+b_{t,i,r}&:F_{i,r+1}\longrightarrow F_{i+1,r},
+\end{aligned}
+$$
+
+非零自然数权重 $w_{t,r}$、命题 $G$ 与谓词 $M(N,c)$（$c:I\to\mathbb C$）。假设完整的 `IsTriangle m w M a b j G` 成立，且 $G$ 成立。这里的结构要求加权方块交换律、首步伴随与回落非退化律、$G$ 下的相容伴随律，以及 $M(0,1)$ 和代价的乘积封闭律；不能只保留箭头的单射性。记
+
+$$
+A_{t,i,n}=(w_{t,n-1}a_{t,i,n-1})\circ\cdots\circ
+(w_{t,0}a_{t,i,0})\circ j_i,\qquad A_{t,i,0}=j_i.
+$$
+
+设 $S_{t,k}\in\operatorname{End}_{\mathbb C}V$ 对所有 $k<m$、$t\in I$ 与 $x,y\in V$ 满足首步公式
+
+$$
+w_{t,0}\langle a_{t,k,0}j_kx,a_{t,k,0}j_ky\rangle
+=\langle x,S_{t,k}y\rangle.
+$$
+
+则 $i+n\le m$ 时 $A_{t,i,n}$ 单射。若 $i+n=m$，存在函数 $\kappa:I\to\mathbb C$ 满足 $M(n^2,\kappa)$，且对每个 $t$ 存在 $T_{t,i,n}\in\operatorname{End}_{\mathbb C}V$，使对所有 $x,y\in V$ 有
+
+$$
+\begin{aligned}
+\det T_{t,i,n}&=\prod_{k=i}^{m-1}\det S_{t,k},\\
+\langle A_{t,i,n}x,A_{t,i,n}y\rangle
+&=\alpha_{t,i,n}\langle x,T_{t,i,n}y\rangle,\\
+\alpha_{t,i,n}&=\kappa(t)\frac{w_{t,0}w_{t,1}^{\,n}}{w_{t,n}}.
+\end{aligned}
+$$
+
+内积对第一变量共轭线性；$M(n^2,\kappa)$ 只记录所给谓词，未自行指定任何数值上界。
+:::
+
+::: proof
+链长为零时用等距嵌入与恒等算子。递归步骤用加权方块交换律将回落箭头移过链，再用相容伴随律把两端内积化为短一层的公式。首步回落的非退化性逐层给出单射性；行列式的乘法性给出首步因子乘积，代价封闭律累计为 $n^2$。完整证明由 Lean 内核检查。
+:::
+
+下面的体积与稳定性比较是手工推导（`ARGUED`）。固定 $t,i,n$ 且 $i+n=m$，令 $d=\dim_{\mathbb C}V\ge1$、$A=A_{t,i,n}$、$\alpha=\alpha_{t,i,n}$，按递增顺序记奇异值为 $0<\sigma_1\le\cdots\le\sigma_d$。内积恒等式给出 $A^*A=\alpha T_{t,i,n}$，从而
+
+$$
+\begin{aligned}
+\Delta:=\det(A^*A)
+&=\alpha^d\prod_{k=i}^{m-1}\det S_{t,k}>0,\\
+\Delta&=|\alpha|^d\prod_{k=i}^{m-1}|\det S_{t,k}|
+=\prod_{r=1}^d\sigma_r^2.
+\end{aligned}
+$$
+
+第一行右侧虽写成复数乘积，却由左侧保证是正实数；不应擅自把 $\kappa$ 当作正实数。$\sqrt\Delta$ 是 Hermitian 体积伸缩因子；转为算术格的余体积还须采用该格的实维数与测度约定。
+
+这正是紧凑证明的实际接口：[`New/Rows/RowVolume.lean` 中的 `Data.volume_iota_eq_prod_liftVolume`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37) 调用三角链公式，并结合 Hecke 限制、维数比较与层级归一化，把行空间上整条提升的 Gram 行列式分解为单次提升的体积因子和归一化代价。这个固定上游版本的消费者是外部源码依据，不另冒用本条定理的徽章。余体积进入算术行列式论证，并不要求它已经控制每个方向的响应。
+
+最弱方向需要额外的上界。若已分别证明 $\Delta\ge\delta>0$ 与 $\|A\|_{\mathrm{op}}\le L$（$L>0$），则
+
+$$
+\begin{aligned}
+\delta\le\prod_{r=1}^d\sigma_r^2
+&\le\sigma_1^2L^{2(d-1)},\\
+\|Ax\|&\ge\frac{\sqrt\delta}{L^{d-1}}\|x\|.
+\end{aligned}
+$$
+
+这个转换是锐的：在 $0<\delta\le L^{2d}$ 时，$\operatorname{diag}(\sqrt\delta/L^{d-1},L,\ldots,L)$ 取等号。若只固定行列式，二维模型 $A_\varepsilon=\operatorname{diag}(\varepsilon,\varepsilon^{-1})$（$0<\varepsilon\le1$）始终有 $\Delta=1$，但 $\sigma_1=\varepsilon\to0$。因此跨算术参数的一致恢复界还需同时控制 $\delta,L,d$。这个手算模型没有指定实际 theta 提升或黎曼零点；它说明把算术体积公式转成独立谱构造中的强制正性时，还必须提供哪一类定量输入。
+
+### B.2.3 辅助二次扭曲：让素数余项看见零点 {#sec-ou-appb-twist-noncancellation}
+
+[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)最终服务于素数余项的单侧上界。为什么以经典 $\zeta$ 为目标时仍保留二次域？关键在于余项变换所记录的是两组零点重数之差；若两组在同一点相消，单靠变换便看不见那个零点。约 $76\,000$ 行的[紧凑版证明](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md)用辅助扭曲的零密度估计解除这种抵消，未把 RH 作为输入。
+
+记 $\widetilde L_\xi=\operatorname{entireL}(\xi)$：非主特征时为 $L(s,\xi)$，主特征时为 $(s-1)L(s,\xi)$ 的整延拓。令 $m_\xi(s)=\operatorname{ord}_s\widetilde L_\xi\in\mathbb N$。对素数 $d$，写 $\chi_d(n)=(n/d)$，$\xi\chi_d$ 表示库中的 `quadTwist`，其模数为原模数乘 $d$。对 $M\ge1$，令 $R_{d,M}(x)=\operatorname{primeError}(d,M,x)$；它将权重 $\Lambda(n)(1-\chi_d(n))$ 在 $n\equiv1\pmod M$ 上的平滑素数和减去对数主项及 `logDerivMean` 给出的常数。下面三条接口分别控制极点、选择扭曲和排除极点。
+
+::: {.theorem #thm-ou-appb-twist-polar-bridge title="素数余项的极点、无零扭曲与单侧 Landau 引理" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
+1. 设 $d$ 为素数，$d\equiv7\pmod8$，$M\ge1$ 且 $(M,d)=1$。则 $E(v)=R_{d,M}(e^v)$ 满足 `IsPolar`，其在 $\operatorname{Re}s>2$ 上的变换
+
+   $$
+   \Phi_{d,M}(s)=\int_0^\infty R_{d,M}(e^v)e^{(1-s)v}\,dv
+   $$
+
+   有亚纯延拓，在 $\operatorname{Re}s>0$ 内至多有简单极点，留数函数为
+
+   $$
+   r_{d,M}(s)=\frac{\sum_{\xi\bmod M}\bigl(m_\xi(s)-m_{\xi\chi_d}(s)\bigr)}{\varphi(M)s(1-s)}.
+   $$
+
+   减法在 $\mathbb C$ 中进行。`IsPolar` 还包含 $E$ 可测、$|E(v)|\le Ce^v$（$v\ge0$）与 $(s-1)\Phi_{d,M}(s)$ 在 $\operatorname{Re}s\ge1$ 附近解析；在 $s=1$ 该乘积取值为 $0$，故此处无极点，显示公式按库中除以零得 $0$ 的约定解释。
+
+2. 设 $N\ge1$、$\beta>1/2$、$y\in\mathbb R$，$a\in(\mathbb Z/N\mathbb Z)^\times$。假设每个满足 $d\equiv a\pmod N$ 的素数 $d$ 都有 $d\equiv7\pmod8$ 与 $(N,d)=1$。则存在这样的素数 $d$，使对**所有**模 $N$ 的特征 $\xi$ 及所有 $s\in\mathbb C$，都有
+
+   $$
+   \operatorname{Re}s\ge\beta,\quad |\operatorname{Im}s|\le y
+   \quad\Longrightarrow\quad \widetilde L_{\xi\chi_d}(s)\ne0.
+   $$
+
+3. 设实函数 $E$ 与留数函数 $r$ 满足 `IsPolar`，$b>0$。若每个实数 $x>b$ 都满足 $\operatorname{Re}r(x)\ge0$，且对所有充分大的 $v$ 有 $E(v)\le e^{(b-1)v}$，则 $\operatorname{Re}\rho>b$ 时 $r(\rho)=0$。
+:::
+
+::: proof
+第一款用特征正交性将素数和的变换写为对数导数之差；对数导数在零点的留数就是解析重数。第二款先由三线论证与二次特征均方估计得到坏素数的零密度界，再与单位同余类中的素数相比较；有限多个特征可以同时处理。第三款将单侧上界转为正测度的 Laplace 变换，利用其实轴收敛边界的奇点性质排除右侧极点。完整证明由 Lean 内核检查。
+:::
+
+**经典 $\zeta$ 的标量检测器（手工推导，`ARGUED`）。** 第一款可以取 $M=1$，此时只有一个特征，$\widetilde L_1(s)=(s-1)\zeta(s)$。但不能把第二款的选择模数也直接设成 $N=1$：模 $1$ 的唯一同余类包含所有素数，并不强制 $d\equiv7\pmod8$。取 $N=8,a=7$，则假设成立。给定 $\beta>1/2$ 与 $y\ge0$，第二款选出一个 $d$，使模 $8$ 主特征 $\xi_0$ 的扭曲在指定半条带上无零点。
+
+从绝对收敛的 Euler 乘积并经解析延拓，得到
+
+$$
+L(s,\xi_0\chi_d)=(1-2^{-s})L(s,\chi_d).
+$$
+
+这里 $d\equiv7\pmod8$ 给出 $\chi_d(2)=1$；扭曲非主，故这里的 $L$ 就是相应的 $\widetilde L$。当 $\operatorname{Re}s>0$ 时，$|2^{-s}|<1$，Euler 因子不为零。因此所选 $d$ 也使模 $d$ 的 $L(s,\chi_d)$ 在同一半条带无零点。这个 Euler 因子比较是上述接口之间的手工推导，并非第二款另行陈述的结论。
+
+现在假设 $\rho$ 是 $\zeta$ 的一个零点，$1/2<\beta<\operatorname{Re}\rho<1$；取 $y=|\operatorname{Im}\rho|$，再选择 $d$。设其解析重数为 $m\ge1$，则
+
+$$
+r_{d,1}(\rho)=\frac{m}{\rho(1-\rho)}\ne0.
+$$
+
+对实数 $\beta<x<1$，同一个无零扭曲使 $r_{d,1}(x)=m_1(x)/(x(1-x))\ge0$；对 $x\ge1$，Dirichlet $L$ 函数在该半平面的经典非零性及 $s=1$ 的正则化给出留数为 $0$。若还能证明所选 $d$ 满足 $R_{d,1}(X)\le X^{\beta-1}$（所有充分大的 $X$），第三款便迫使 $r_{d,1}(\rho)=0$，产生矛盾。这里要求的是单侧上界，无须绝对值界；其起始门槛允许依赖 $d$。
+
+这个组合明确了算术估计要完成的任务；它本身没有补出新的 $M=1$ 算术上界。紧凑版的 [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28)实际在相容的共同模数下处理全部特征：无零扭曲消掉留数和中的全部负项，而任一目标零点贡献正整数重数。Brox 的固定模数余项衰减作用于估计端，并不代替这一步非抵消选择。简单的是变换的极点，$m$ 仍可大于 $1$；因此这不证明零点单重性，也不把 Dirichlet 论证扩展为一般 Dedekind、Hecke 或 Artin GRH，更不构成独立于原算术证明的人类证明。
 
 ## B.3 交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
 
