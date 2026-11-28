@@ -158,11 +158,15 @@ $$
 
 放开质量锚定后，$t$ 可以偏离锚定值 $0$。在 $10^{13}$ 至 $10^{17}$ GeV 的能窗内，区间排除可以把一折点族的比较推广到所有偏移。先用超荷逆耦合的正性和阈值核的衰减截去偏移两端，再逐箱包围两项匹配差，排除延拓区间外的低跨度正交汇。在延拓区间内，沿参数线段平均匹配雅可比，排除同一 $t$ 的第二个低跨度解。因此上面的交点是固定 $x_3$ 的一折点族唯一的全局最小点。[手工推导与 Arb 区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2062#issuecomment-7239451432) · [阈值核归一化勘误](https://github.com/the-omega-institute/trureturing-books/issues/2062#issuecomment-7239531435)
 
+若允许对数质量提前到 $x_2$ 起坡，最早三个谱秩 $0,1,2$ 仍有相同质量。这三层只带费米场，规范权重之和恰为 $(6,6,6)$。把三层的共同质量抬到第 $3$ 层的质量，费米阈值曝光随质量增加而下降，三条逆耦合因而同量增加，抬高质量时严格增加。两项匹配差和交汇能标精确不变，正交汇仍为正。 [谱秩、场权与费米核的复算](https://github.com/the-omega-institute/trureturing-books/issues/2445#issuecomment-7242975139)
+
+按《OMEGA 数学》§9.2 的有限链端点求和，抬平前三层恰好删去跨度 $d_2(x_3-x_2)$，其中 $d_2$ 是 $x_2$ 到 $x_3$ 的斜率。$x_3-x_2\in(0.01938564,0.01938565)$，故 $d_2>0$ 时跨度严格缩短。从 $x_3$ 起的质量逐层保留，所以这一步也适用于带后续折点和晚段加重的曲线。只要前三层等重，就可先抬平它们，再比较后面的质量分布。这个跨度结论是固定模型内的解析推导。 [有限链端点恒等式](https://github.com/the-omega-institute/trureturing-books/blob/461051dca4d0f2d6197e72388d69058036dcb1e9/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#thm-ch09-chain-telescope-and-nilpotency)
+
 保留谱点的排序时，还可以在相邻谱段间重新分配斜率。上述交点也是全部共同非减、对数凸质量样本与交汇能标的严格局部最小点。为检验斜率可以怎样变化，把样本间的曲线线性插值，每个非负斜率增量都可放在相应的谱点。固定 $t$，在 $x_k$ 处加入一个这样的增量，再用匹配雅可比调节原斜率和交汇能标。除原折点及末端外，跨度对增量的导数均严格大于 $0.00852$。原折点的增量可并入原斜率，末端增量对样本没有影响。其余增量都为非负，沿匹配分支的正导数与原一折点极小点的正曲率合在一起，给出严格的局部极小性。[手工推导与 Arb 区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2043#issuecomment-7239308615)
 
-从局部比较推进到全局，仍固定第 $11431$ 枚正零点的十八高模矢量状谱、低能中心输入与一圈有限动量减法，只考察 $10^{13}\le\mu\le10^{17}\,\mathrm{GeV}$ 内共同逆耦合为正的三线交汇。下文的联合比较对谱盒内每个固定的共同谱移位分别成立。记 $D_j=x_{107}-x_j$、$D=D_3$，以 $S_0(t)$ 表示同偏移的一折点跨度。已知该分支的最小跨度低于 $283.68397$，故全局比较只需覆盖跨度 $S\le283.68397$ 的候选。
+从局部比较推进到全局，仍固定第 $11431$ 枚正零点的十八高模矢量状谱、低能中心输入与一圈有限动量减法，只考察 $10^{13}\le\mu\le10^{17}\,\mathrm{GeV}$ 内共同逆耦合为正的三线交汇。以下最小跨度比较对谱盒内每个固定的共同谱移位分别成立。记 $D_j=x_{107}-x_j$、$D=D_3$，以 $S_0(t)$ 表示同偏移的一折点跨度。已知该分支的最小跨度低于 $283.68397$，故全局比较只需覆盖跨度 $S\le283.68397$ 的候选。
 
-先把第二个折点固定在偏移锚点 $x_7$。在一折点曲线上加上 $a(x-x_7)_+$（$a\ge0$），从 $x_3$ 起坡至锚点的斜率为 $s$，锚后为 $s+a$，跨度为 $S=Ds+D_7a$。跨度预算、共同逆耦合的正性和两项匹配差把竞争交汇限制在 $261\le s\le s+a\le267$、$-1.04\le t\le0$。在同一 $t$，沿候选与一折点交汇之间的参数线段平均匹配雅可比。手工推导与 Arb 区间算术给出，若 $a>0$，则 $S-S_0(t)>1.013a$。取 $a=0$ 的一折点交汇唯一达到全局最小跨度，最小值落在 $(283.68396,283.68397)$。[第 7 谱点单独增坡的推导与 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2289#issuecomment-7241591366)
+先把第二个折点固定在偏移锚点 $x_7$。在一折点曲线上加上 $a(x-x_7)_+$（$a\ge0$），从 $x_3$ 起坡至锚点的斜率为 $s$，锚后为 $s+a$，跨度为 $S=Ds+D_7a$。跨度预算、共同逆耦合的正性和两项匹配差把竞争交汇限制在 $261\le s\le s+a\le267$、$-1.04\le t\le0$。在同一 $t$，沿候选与一折点交汇之间的参数线段平均匹配雅可比，再用克拉默法则比较跨度。手工推导与 Arb 区间算术给出，若 $a>0$，则 $S-S_0(t)>1.013a$。取 $a=0$ 的一折点交汇唯一达到全局最小跨度，最小值落在 $(283.68396,283.68397)$。[第 7 谱点单独增坡的推导与 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2289#issuecomment-7241591366)
 
 要比较多个折点，可在 $x_3$ 以 $s\ge0$ 起坡，在 $x_4$、$x_5$、$x_6$、$x_7$ 分别增加斜率 $d_4,p,r,a\ge0$，并从 $x_{10}$ 起加上对数质量增量 $u_i$。令 $u_i=0$（$i<10$）、$0\le u_i\le h=u_{107}$（$i\ge10$）。总质量沿谱非减，增量 $u_i$ 本身可以下降。总跨度为 $S=Ds+D_4d_4+D_5p+D_6r+D_7a+h$。
 
@@ -184,11 +188,34 @@ $$
 
 [重根的整数证书与跨度推导](https://github.com/the-omega-institute/trureturing-books/issues/2353#issuecomment-7242234051)
 
-固定 $d_4=p=r=a=0$，只从 $x_{10}$ 起加重时，可以直接控制斜率调整所补偿的跨度。预算 $h\le283.68397-Ds$ 限制逐场曝光损失，损失按投影权重的符号计入匹配差。以费米核为参照，曝光沿有序质量非增，且受同层未加重的费米核曝光控制。阿贝尔分部求和以这一上界为权，累加投影权重前缀和每次创新高的增量，矢量核与标量核的差额则逐层另估。区间排除给出 $261\le s<261.875112$、$-1.04\le t\le0$。固定 $u_i$，沿候选 $(s_u,L_u)$ 与同偏移的一折点交汇 $(s_0,L_0)$ 之间的线段取平均匹配雅可比，行列式严格大于 $83$。当 $h>0$ 时，斜率调整满足 $D|s_u-s_0|<6.02\times10^{-7}h$。[从 $x_{10}$ 开始的独立推导与 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2217#issuecomment-7241019554)
+现在放开 $x_3$ 之前的质量。记 $\ell_i=\log(m_i/\mu)$。把前三层的对数质量抬到 $\ell_3$ 所移除的跨度恰为 $\eta=\ell_3-\ell_0$。设 $e_i$ 是原质量在第 $i$ 层的有限减法费米曝光，记 $\delta_{01}=e_0-e_1$、$\delta_{12}=e_1-e_2$。两项匹配差取 $R=2\pi(\alpha_1^{-1},\alpha_2^{-1},\alpha_3^{-1})$ 在 $q=(-115,333,-218)$ 与 $v=(0,1,-1)$ 上的投影。前三层的费米权重之和为 $(6,6,6)$，所以保留原质量相对抬平曲线产生如下残差增量。
+
+$$
+(\Delta F_q,\Delta F_v)=(276\delta_{01}+1080\delta_{12},\,2\delta_{12}).
+$$
+
+质量沿谱非减，曝光随质量增加而减少，故两项曝光差均非负。前三层等重时，两差均为零，便回到 $x_2$ 起坡的精确消去。一般情形下，若原样本交汇，抬平后第一项残差 $F_q^{\mathrm{flat}}$ 给出 $0\le 2\delta_{12}\le \min(2L,2\eta,-F_q^{\mathrm{flat}}/540)$。总跨度为 $S=\eta+(x_7-x_3)y+D_7b+h$。将前缀界与这个跨度预算合用后，区间排除仍将竞争交汇限制在 $261\le y\le b\le267$、$-1.04\le t\le0$。[有限链端点恒等式](https://github.com/the-omega-institute/trureturing-books/blob/78d30fc579b3647e5ec2b6628028631fc3bfd1a8/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#thm-ch09-chain-telescope-and-nilpotency) · [有号曝光与全局区间排除](https://github.com/the-omega-institute/trureturing-books/issues/2481#issuecomment-7243337823)
+
+固定 $t$，在后缀比较所用的平均雅可比中加入此前缀残差，得到联合下界。
+
+$$
+\begin{aligned}
+S-S_0(t)\ \ge\ {}&\eta+9.8\delta_{01}+38\delta_{12}\\
+&+0.3885d_4+0.4136p+0.443r+1.014a+0.9999997h,
+\end{aligned}
+$$
+
+其中 $S\le283.68397$，$h$ 可包括已并入的晚折点。只要某个曝光差或某个后缀扰动为正，上式即为严格不等式。仅有 $x_2$ 起坡的前缀且后缀无扰动时，跨度差恰为 $\eta$。任意共同非减、对数凸质量样本在不同谱坐标之间都可线性插值，各段斜率非负且逐段不减。上述前缀、锚前折点和尾段预算覆盖这些斜率的全部变化。因此，在固定模型的整个共同非减、对数凸样本族中，**最小跨度落在 $(283.68396,283.68397)$，且唯一的最小样本与能标由 $x_3$ 的单折点交汇取得**。Lean 验证的是有限链端点恒等式，固定模型中的交汇与跨度比较由手工推导和 Arb 严格区间算术给出。[前缀罚项、联合下界与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/2481#issuecomment-7243337823)
+
+若质量到 $x_3$ 为止保持恒定，固定 $d_4=p=r=a=0$ 并只从 $x_{10}$ 起加重，可以直接控制斜率调整所补偿的跨度。记加重候选的基底斜率为 $s_u$。预算 $h\le283.68397-Ds_u$ 限制逐场曝光损失，损失按投影权重的符号计入匹配差。以费米核为参照，曝光沿有序质量非增，且受同层未加重的费米核曝光控制。阿贝尔分部求和以这一上界为权，累加投影权重前缀和每次创新高的增量，矢量核与标量核的差额则逐层另估。区间排除给出 $261\le s_u<261.875112$、$-1.04\le t\le0$。固定 $u_i$，沿候选 $(s_u,L_u)$ 与同偏移的一折点交汇 $(s_0,L_0)$ 之间的线段取平均匹配雅可比，行列式严格大于 $83$。当 $h>0$ 时，斜率调整满足 $D|s_u-s_0|<6.02\times10^{-7}h$，因此 $Ds_u+h>Ds_0$。[从 $x_{10}$ 开始的独立推导与 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2217#issuecomment-7241019554)
 
 加重起点越靠后，阈值曝光的指数衰减使跨度补偿界更紧。在同样的质量排序、预算和同偏移比较下，若仅从 $x_{24}$、$x_{30}$、$x_{36}$ 或 $x_{42}$ 开始加重，则 $h>0$ 时 $D|s_u-s_0|$ 的严格上界分别为 $3\times10^{-64}h$、$2.2\times10^{-65}h$、$2.1\times10^{-134}h$ 和 $1.1\times10^{-135}h$。[从 $x_{24}$ 开始的预算约束与 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2195#issuecomment-7240711189) · [从 $x_{30}$ 开始的证书](https://github.com/the-omega-institute/trureturing-books/issues/2176#issuecomment-7240483585) · [从 $x_{36}$ 开始的证书](https://github.com/the-omega-institute/trureturing-books/issues/2154#issuecomment-7240354940) · [从 $x_{42}$ 开始的证书](https://github.com/the-omega-institute/trureturing-books/issues/2131#issuecomment-7240224570)
 
-若只给末三层加上 $0\le u_{105}\le u_{106}\le u_{107}=h$，第 $105$ 层的曝光损失压低两项匹配差，末两层的损失则抬高它们。逐项保留这些符号可排除中心区外的竞争解，中心区内的指数衰减给出严格补偿上界 $10^{-203}h$（$h>0$）。若只给末两层加上 $0\le u_{106}\le u_{107}=h$，该界收紧为 $10^{-226}h$。[末三层的证书](https://github.com/the-omega-institute/trureturing-books/issues/2110#issuecomment-7240043764) · [末两层的精细界](https://github.com/the-omega-institute/trureturing-books/issues/2087#issuecomment-7239777427) · [最重单层比较](https://github.com/the-omega-institute/trureturing-books/issues/2077#issuecomment-7239568050)
+仍固定 $d_4=p=r=a=0$，且只给末三层加上 $0\le u_{105}\le u_{106}\le u_{107}=h$，第 $105$ 层的曝光损失压低两项匹配差，末两层的损失则抬高它们。逐项保留这些符号可排除中心区外的竞争解，中心区内的指数衰减给出严格补偿上界 $10^{-203}h$（$h>0$）。若只给末两层加上 $0\le u_{106}\le u_{107}=h$，该界收紧为 $10^{-226}h$。[末三层的证书](https://github.com/the-omega-institute/trureturing-books/issues/2110#issuecomment-7240043764) · [末两层的精细界](https://github.com/the-omega-institute/trureturing-books/issues/2087#issuecomment-7239777427) · [最重单层比较](https://github.com/the-omega-institute/trureturing-books/issues/2077#issuecomment-7239568050)
+
+若允许从第 $8$ 层起直接加重，预算改为 $u_i=0$（$i<8$）、$0\le u_i\le h=u_{107}$（$i\ge8$），仍要求总质量非减。两个同谱的中性矢量层 $x_8=x_9$ 失去曝光时，弱支减色支的匹配差上升，消去轻场跑动的投影则下降。取 $s=29$，保持第 $7$ 层及以前的一折点质量，把第 $8$ 至第 $21$ 层的相对对数质量抬到同一高度 $P\approx-5.20683$，从第 $22$ 层起在原曲线上统一加 $h=20$。匹配根的偏移为 $t\approx-13.71537$，平台上的增量从约 $8.31467$ 降至约 $0.52773$，整个谱的质量保持非减。对两项匹配差在 $(t,P)$ 上作 Arb 区间收缩，证得在 $\mu=10^{13}e^{0.01}\,\mathrm{GeV}$ 处存在交汇，共同逆耦合在 $(1.50358,1.50360)$，总跨度 $29(x_{107}-x_3)+20$ 在 **$(51.41510,51.41512)$**。[质量构造、手工推导与 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2240#issuecomment-7241387273)
+
+平台在两个重根谱秩上已有正增量，而晚折点加入尾段预算时在这两秩上的增量都是零。若试图用上述联合族表示该平台，从 $x_7$ 到 $x_8$ 的严格上升会迫使其凸基底在 $x_{10}>x_8$ 处超过平台，尾段的非负增量只能进一步抬高质量。样本从正斜率降为零斜率，因而也无法作对数凸插值。这一更短的交汇推翻了一折点在仅要求非减的样本族中的全局最小性。该族的锐跨度仍待求。[重根的尾段预算](https://github.com/the-omega-institute/trureturing-books/issues/2353#issuecomment-7242234051) · [低位平台反例](https://github.com/the-omega-institute/trureturing-books/issues/2240#issuecomment-7241387273) · [仅要求非减时的开放范围](https://github.com/the-omega-institute/trureturing-books/issues/2481#issuecomment-7243337823)
 
 共同非减质量律保持谱点排序。接下来考察两种改变重谱排序的机制，一种按弱中心奇偶分档，另一种用正一步传递收缩归一化非单调的两步算子。
 
