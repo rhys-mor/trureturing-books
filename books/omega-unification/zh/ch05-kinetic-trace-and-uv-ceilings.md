@@ -269,6 +269,8 @@ $$
 
 在 $1.20\le\varepsilon\le1.22$，双份的四等头谱与三等头谱发生换序。后者有三份 $W(B_2/3)$，另有两份冷权 $a$ 和 $2-3W(B_2/3)$。唯一交点随 $u$ 增加，从 $(1.209,1.210)$ 移至 $(1.210,1.211)$，交点两谱均取等。对三份及以上，设 $B_3=3\tau-\varepsilon$。当 $B_3$ 低于 $4T(3/4)$ 时，三份值改由 $4p^u+C^u$ 给出，其中 $p=W((B_3-c)/4)$、$C=W(c)$、$4p+C=3+a$。第四与第五权之间的差保持为正，第五权从零暴露转为正暴露。临界缺口从约 $1.21266533$ 增至 $1.21476439$。三份在接缝两侧各有唯一极大谱，更大份数的锐值仍为三份值加 $N-3$，由截顶权趋于 $1$ 逼近。 [双份换序](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245486872) · [三份及以上的接续](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245510980)
 
+当缺口为 $1.22$ 至 $1.25$，双份的无截顶最优仍是三等头谱。一份截顶可行时，令 $m=W(\tau-\varepsilon)$，截顶支的上确界是 $1+m^u+2a^u+(1-a-m)^u$。它在约 $1.223$ 处反超三等头谱，随后只有令截顶权趋于 $1$ 才可逼近。缺口超过 $\tau$ 后，暴露预算小于一份截顶的费用，锐值跳降超过 $0.003787$，回到三等头谱。三份及以上在这一窗仍沿用第五权带正暴露的公式与取等条件。 [双份截顶换支与跳降](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245584352) · [三份及以上的全谱比较](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245592921)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
