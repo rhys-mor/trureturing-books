@@ -34,6 +34,10 @@ $$
 
 几个零点高度足以排除裸迹比 $5/3:1:1$？在十九站壳上，五种外尔场各按自己的超荷传播，原谱共用同一能量单位。给每场选一个非负热时间测度，总权自由，并把各场的选择固定用于所选高度，要求热迹有限。任取至多三个不同的正零点高度和任意 $\varepsilon>0$，都能为这组高度选出一套配平的测度，五场各有正权，且全部权重都在 $0<t<\varepsilon$ 内。但在按谱选出的第 1,500,028、2,346,292、2,346,312 和 4,000,011 个正零点上，只要至少一场在正热时间有正权，就无法同时配平。四个高度的一组线性组合消去零至二阶谱矩，余项使每场在正热时间的贡献严格同号。因此能排除这类配平的最少高度数恰为四。要由裸迹推到物理耦合，还须由共同作用导出这些跨高度共用的谱权。 [四高度区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)
 
+同一组规范迹还可以追问，增加类空动量时读数向哪个方向变化？取第 2,346,292、2,346,312 和 4,000,011 个正零点的高度。对每个高度，给五场 $(Q,u^c,d^c,L,e^c)$ 相同的场权，按一圈矢量 Dirac 核计算真空极化。令 $p=Q_E^2$，平方质量 $M$ 与 $p$ 取同一单位。单模从零动量起的变化是 $\Pi_M(p)=\int_0^1 z\log(1+pz/M)\,dx$，其中 $z=x(1-x)$。把每场各质量模的贡献相加，按场系数 $(3,-1,1,-1,-2)$、高度系数 $(1,-1-\gamma,\gamma)$ 加权，再取总和的负值作为 $P(p)$。这里 $\gamma\approx0.0000256437$ 由三个高度的重 Dirac 平方质量迹确定，两种谱使用同一组系数。
+
+把原十九站磁拉普拉斯的特征值当作平方质量时，$P'(p)<0$。改取三射线手征边界留下的十六个重 Dirac 平方质量时，$P'(p)>0$。两种符号对每个 $p\ge0$ 都成立。以 $p$ 从零增加到一为例，两个读数的变化分别约为 $-0.07463$ 和 $+0.002794$。每个单模的极化都随 $p$ 增加，方向翻转发生在带号的场与高度组合上。若能独立确定这一组合的符号，就可在上述假设下区分两种质量处方。原书的刚度公设仍留待共同作用指定进入传播核的质量谱。 [三高度有限动量的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8e8c07b343a17c971183a0a280da058e9661993f/experiments/ch39-omega-research/replay/ch39-three-height-polarization-sign.py)
+
 在把连续弧谱转化为有限细分矩阵、或把任意二维二次阈值能量对内部变量做极小化时，最核心的代数动作永远是“配方消元”。它在零浮点误差的有理算术框架内由如下 Lean 4 内核定理严格保证：
 
 ::: {.theorem #thm-ou-ch05-rational-schur title="有理舒尔配方恒等式与正主元全局极小值" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min"}
