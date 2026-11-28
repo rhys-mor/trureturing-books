@@ -58,6 +58,16 @@ $$
 
 第二对 $24$-单形四维球面尤为发人深省：因为两者的价数直方图 $(33, 21, 3, 7)$ 逐项相等，任何单面局部泛函 $\sum_h F(2\pi - q_h\theta)$、体积项与拓扑不变量都无法区分它们。但在大质量展开 $\log(p/r) = 42/x^6 + O(x^{-7})$ 中，两张 $5$-正则对偶图拉普拉斯算子的前五阶迹完全相同，第六阶迹恰好相差 $-252$——物质行列式直接读出了角亏之间的**非局域六步闭走排列**。这意味着，即使在最朴素的等边剖分上，耦合球壳物质后的有效引力作用也必然包含超越单面角亏和的高阶相邻面关联。
 
+同一对偶图的标量热迹还能读出扩散权重的空间分布。保持等边几何与扩散总权重，在路径 A 最后细分的四单形 $\{0,1,2,5,7\}$ 中，取删除 $7,5$ 得到的两个子单形，把它们之间的对偶边权增至 $1+\varepsilon$。再取删除 $2,1$ 得到的另两个子单形，把它们之间的边权减至 $1-\varepsilon$。记两个端点坐标差为 $u,v$，则路径 A 的拉普拉斯算子增量为 $\varepsilon(uu^{\mathsf T}-vv^{\mathsf T})$。两条边的端点互不重合，拉普拉斯算子的一阶迹保持不变。
+
+以路径 B 的热迹减去加权路径 A 的热迹，得到差值 $D_\varepsilon(t)$。无权差从 $(7/20)t^6$ 起步。权重重分配新增的最低时间阶为 $-4\varepsilon^2t^2$，而关于 $\varepsilon$ 的线性项从 $(\varepsilon/3)t^4$ 起步。令 $t=c\sqrt{\varepsilon}$ 后，这三项同阶，给出 $D_\varepsilon(c\sqrt{\varepsilon})/\varepsilon^3$ 的极限
+
+$$
+-4c^2+\frac13c^4+\frac7{20}c^6.
+$$
+
+对 $0<\varepsilon\le 10^{-4}$，有理区间证书给出恰好两次正时间换序，两次交点均为单根。路径 A 先领先，路径 B 随后领先，最后路径 A 再领先。早交点渐近于 $c_*\sqrt{\varepsilon}$，其中 $c_*\approx1.714001074$ 是上述多项式唯一的正根。取 $\varepsilon=10^{-4}$ 时，早交点位于 $(0.017,0.018)$。在整个权重范围内，晚交点位于 $(2.9,3)$。[有理证书与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/2654#issuecomment-7245353090)
+
 而在任何单纯形剖分上，规范与几何变分之所以不会乱作一团，最底层的代数支撑正是单纯形上边缘算子的幂零性（离散比安基与无旋恒等式的原型）。这条纯代数定理已在零公理内核 `OmegaInit` 中获完整认证：
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="单纯形上边缘算子的零公理幂零律" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}

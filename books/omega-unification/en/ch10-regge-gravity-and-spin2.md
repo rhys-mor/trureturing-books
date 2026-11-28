@@ -58,6 +58,16 @@ Once matter fields from the Behrend shell are coupled to the triangulation, howe
 
 The second pair of 24-simplex $4$-spheres is especially telling: because their valence histograms $(33, 21, 3, 7)$ coincide identically, every local single-hinge functional $\sum_h F(2\pi - q_h\theta)$, volume term, and topological invariant agrees on both geometries. Yet the large-$x$ expansion $\log(p/r) = 42/x^6 + O(x^{-7})$ reveals that the two $5$-regular dual Laplacians match through the fifth trace and differ at the sixth by $-252$—meaning the matter determinant detects **nonlocal six-step closed-walk arrangements** of curvature hinges. Even on equilateral triangulations, coupling shell matter inevitably induces multi-hinge adjacency correlations beyond linear deficit sums.
 
+The scalar heat trace of the same pair also resolves how diffusion weight is distributed. Keep the equilateral geometry and total diffusion weight. In path A, take the children of the final subdivision of $\{0,1,2,5,7\}$ obtained by deleting $7,5$, and raise the dual-edge weight between them to $1+\varepsilon$. Lower the weight between the two children obtained by deleting $2,1$ to $1-\varepsilon$. Write $u,v$ for the differences of the endpoint coordinate vectors. The increment to the path A Laplacian is $\varepsilon(uu^{\mathsf T}-vv^{\mathsf T})$. The edges have disjoint endpoints, and the first trace moment of the Laplacian is unchanged.
+
+Let $D_\varepsilon(t)$ be the heat trace of path B minus that of weighted path A. The unweighted gap starts with $(7/20)t^6$. Redistributing weight adds a lowest-order time term $-4\varepsilon^2t^2$, while the term linear in $\varepsilon$ starts with $(\varepsilon/3)t^4$. For $t=c\sqrt{\varepsilon}$, all three terms are of the same order and give the limit of $D_\varepsilon(c\sqrt{\varepsilon})/\varepsilon^3$,
+
+$$
+-4c^2+\frac13c^4+\frac7{20}c^6.
+$$
+
+For $0<\varepsilon\le 10^{-4}$, rational interval bounds give exactly two positive-time crossings, both simple. Path A leads first, then path B, then path A again. The early crossing is asymptotic to $c_*\sqrt{\varepsilon}$, where $c_*\approx1.714001074$ is the unique positive root of the polynomial above. At $\varepsilon=10^{-4}$ it lies in $(0.017,0.018)$. The later crossing lies in $(2.9,3)$ throughout the weight range. [Rational certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/2654#issuecomment-7245353090)
+
 Beneath all simplicial gauge and curvature variations lies the pure algebraic nilpotency of simplicial coboundaries—the discrete prototype of curl-of-gradient vanishing and the Bianchi identity—verified with an empty axiom closure in `OmegaInit`:
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
