@@ -53,6 +53,14 @@ The two primitives obey three indivisible intrinsic laws (`MODEL`, with Law II e
 
    The upper bound $\kappa \le 1$ need not be assumed: coefficients $(1, -1)$ on the pair $(x, y)$ give $2 - 2\kappa(x, y) \ge 0$, so the reading lies in $[0, 1]$ automatically (`manual derivation`).
 
+   The same two-point test explains what unit reading identifies. On the carrier before quotienting, suppose the kernel is symmetric, has unit diagonal, and satisfies Gram positivity. If $\kappa(x,y)=1$, fix any comparison point $z$ and put $\delta=\kappa(x,z)-\kappa(y,z)$. The coefficients $(1,-1,-\delta)$ on $(x,y,z)$ give
+
+   $$
+   0 \le 2(1-\kappa(x,y))-2\delta^2+\delta^2=-\delta^2.
+   $$
+
+   Thus $\kappa(x,z)=\kappa(y,z)$ for every $z$. Conversely, equal reading rows give $\kappa(x,y)=\kappa(y,y)=1$ by taking $z=y$. The calculation also works with rational coefficients for a rational-valued kernel. Distinct points can have equal rows, as in the two-point kernel with every entry equal to $1$ and Gram form $(c_1+c_2)^2$. Identifying equal rows on the carrier gives the point-separation clause of Law (II) for the resulting reading classes (`manual derivation`).
+
 3. **Law (III) Minimal Non-Abelian and Minimal-Rank Lock**: transport hosts nontrivial order sensitivity, and the **feature rank** $\operatorname{rk}\kappa$ of the reading—the least $r$ for which the reading is realizable as an inner product in Euclidean space $\mathbb{R}^r$ ($\operatorname{rk}\kappa = \infty$ when there is no such $r$)—is minimal among all non-commutative, chain-connected structures obeying Laws (I)–(II):
 
    $$
