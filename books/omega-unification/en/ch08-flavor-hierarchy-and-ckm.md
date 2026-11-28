@@ -398,18 +398,22 @@ $$
 The heavy-line projections first confine every minimizing complex basis to bounded scaled coordinates. Each direct rotation satisfies the Cayley closure equation $(I-K)R=I+K$ from *OMEGA Mathematics*, §5.1, with the corresponding skew-Hermitian block generator $K$. This equation bounds the analytic numerators of the squared costs so that Cauchy's estimate controls the remainders. The down-type cost bounds the real in-plane tilt. Completing the square in the up-type cost then bounds the remaining real and imaginary tilts. Each time the minimizing coordinates are confined to a smaller domain, the Cayley inverses can be bounded on a larger disk in the complex scale. The three disks have radii $1/200$, $1/24$, and $1/4$. The final completion of the square gives the stated Euclidean radius. The two real tilt centers lie more than $0.45$ apart, reducing the global minimization to a comparison within two disjoint neighborhoods. [Localization proof over complex bases and matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
 
 The leading reduced Hessian has an explicit uniform lower bound (direct derivation). On the balance surface $D_0=0$, eliminate $X$ by writing
+
 $$
-L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z).
+L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z),\quad A_0=4\mu.
 $$
+
 Substitution into the leading up-type term gives
+
 $$
-U_0=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
+U_0\big|_{X=A_0+L(Z)}=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
 $$
+
 At the two centers $Z=0$ and $Z=2\mu S$, the Hessian in the order $(\operatorname{Re}Z,\operatorname{Im}Z,I,\operatorname{Re}Y,\operatorname{Im}Y)$ is
 $$
 \operatorname{diag}(2S^2,8,2,2,2),
 $$
-because $\nabla L=(-S,0)$ or $(S,0)$ and $L=0$. The parameter box therefore gives $2S^2=2vw\ge1.7628$. In either radius-$\rho=10^{-3}$ neighborhood, set
+because $\nabla L=(-S,0)$ or $(S,0)$ and $L=0$. The parameter box therefore gives $2S^2=2vw\ge1.7628$. In the five free coordinates, take a Euclidean neighborhood of radius $\rho=10^{-3}$ about each branch center and set
 $$
 \mu_-=\sqrt{1-0.79\cdot1.14},\quad S_+=\sqrt{0.79\cdot1.14},\quad
 g_\Delta=\frac{\sqrt2\rho}{\mu_-},\quad
@@ -417,14 +421,28 @@ L_+=S_+\rho+\frac{\rho^2}{2\mu_-}.
 $$
 The perturbations of the rank-one term and of $2L\nabla^2L$ are bounded by
 $$
-2(2S_++g_\Delta)g_\Delta=0.01706762,\qquad
-\frac{2L_+}{\mu_-}=0.00603015.
+2(2S_++g_\Delta)g_\Delta<0.01706762,\qquad
+\frac{2L_+}{\mu_-}<0.00603015.
 $$
-Thus the smallest eigenvalue of the leading reduced Hessian remains above $1.7397$ throughout both neighborhoods. At finite scale, the second-derivative remainder on the equal-cost graph must also be controlled.
+Thus the smallest eigenvalue of the leading reduced Hessian exceeds $1.7397$ throughout both neighborhoods. [Leading curvature bound and endpoint calculation](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241143812)
+
+In the same parameter box, for $0<\varepsilon\le10^{-36}$ the smallest eigenvalue of the reduced Hessian on the local equal-cost graph exceeds $1.7396$ throughout both neighborhoods (direct derivation). Complexify the six real scaled coordinates independently in polydiscs of coordinate radius $1$ and extend the scale to $|\varepsilon|\le10^{-3}$, choosing the square-root branches that are positive at zero scale. This enlarges the coordinate bound from $20000$ to $20001$. At the small scales in use, the analytic remainders
+
+$$
+R_u=E_u-q-\varepsilon^4U_0,\qquad R_d=E_d-q-\varepsilon^2D_0
+$$
+
+satisfy the bounds
+
+$$
+|R_u|\le10^{30}|\varepsilon|^5,\qquad |R_d|\le10^{24}|\varepsilon|^3.
+$$
+
+Write $F_u=(E_u-q)/\varepsilon^4$ and $F_d=(E_d-q)/\varepsilon^2$. Cauchy estimates with coordinate radius $1$ bound each Hessian entry of $F_u-U_0$ and $F_d-D_0$ in absolute value by $2\times10^{30}\varepsilon$ and $2\times10^{24}\varepsilon$, respectively. The normalized equal-cost equation is $F_d-\varepsilon^2 F_u=0$. Its leading term satisfies $\partial_XD_0=-2\mu$ with $\mu\ge\mu_-$. The first-derivative remainder bounds keep the magnitude of the $X$ derivative above $0.6305$, giving an analytic graph $X=X_\varepsilon(Z,I,Y)$ extending $X=A_0+L(Z)$. After substitution into $F_u$, the chain rule bounds the operator-norm difference between the reduced Hessian and its leading value by less than $3\times10^{-5}$, yielding the stated curvature bound. [Cauchy derivative certificate and endpoint calculation](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241378323)
 
 With the linear variations balanced, set $\kappa+8\mu^2q=\eta\varepsilon$. The two branches then exchange at a shifted threshold for finite $\varepsilon$ (direct derivation). Fix $\mu$ and the down-type light block, and choose phases so that $C>0$ and $S$ is real, retaining its relative sign. Let $v,w$ be the down-type light-block diagonal entries along $e_0,e_2$, respectively, and set $c=\sqrt{\mu^2+|S|^2}$. The actual crossing satisfies $\eta_{\mathrm c}(\varepsilon)=-8\mu^2c^2w+O(\varepsilon)$. For bounded $\eta$ and sufficiently small positive $\varepsilon$, the reflected branch wins for $\eta>\eta_{\mathrm c}(\varepsilon)$, and the branch near zero tilt wins for $\eta<\eta_{\mathrm c}(\varepsilon)$.
 
-In the parameter box above with $c=1$, each of the two neighborhoods has a unique strict local minimizing basis for $0<\varepsilon\le10^{-13}$, up to column phases and permutations (direct derivation). Each of the six scaled coordinates differs from its branch center by less than $350\varepsilon$. With the other coordinates fixed, the up-type cost increases with $X$ and the down-type cost decreases, so their maximum is smallest where they meet. Cayley closure controls the analytic cost numerators on a complex scale disk of radius $1/4$. Expanding the first-order terms in the normalized costs explicitly and applying Cauchy estimates to the second- and higher-order remainders yields the equal-cost graph and the unique analytic stationary point on a complex scale disk of radius $2\times10^{-6}$. Over the real parameter and scale ranges, the smallest eigenvalue of the reduced Hessian exceeds $1.73$. The $2100\sqrt{\varepsilon}$ [localization radius over complex bases](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980) then reduces global minimization to comparing these two candidates.
+In the parameter box above with $c=1$, each of the two neighborhoods has a unique strict local minimizing basis for $0<\varepsilon\le10^{-13}$, up to column phases and permutations (direct derivation). Each of the six scaled coordinates differs from its branch center by less than $350\varepsilon$. With the other coordinates fixed, the up-type cost increases with $X$ and the down-type cost decreases, so their maximum is smallest where they meet. Cayley closure controls the analytic cost numerators on a complex scale disk of radius $1/4$. Expanding the first-order terms in the normalized costs explicitly and applying Cauchy estimates to the second- and higher-order remainders extends the same equal-cost graph to a complex scale disk of radius $2\times10^{-6}$ and gives each branch a unique analytic stationary point there. Over the real parameter box and this real scale range, the smallest eigenvalue of the reduced Hessian exceeds $1.73$ whenever each of the five free coordinates is within $10^{-3}$ of its branch center. The $2100\sqrt{\varepsilon}$ localization radius over complex bases reduces global minimization to comparing these two candidates. [Localization over complex bases](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
 
 Let $\Delta E$ be the optimized squared cost of the reflected branch minus that of the branch near zero tilt. The stationary values share a common limit in scaled coordinates. Removing that value and controlling the displacement of the stationary points and the remainder on the equal-cost graph gives a bound of $1.15\times10^8\varepsilon$ for both the error in approximating $\Delta E/\varepsilon^5$ by $-2|S|^2(\eta+8\mu^2w)$ and the first $\eta$ derivative of that error. The normalized gap is strictly decreasing on $[-2,2]$ and has opposite signs at the endpoints. The unique crossing satisfies
 

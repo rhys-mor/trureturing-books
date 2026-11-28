@@ -397,18 +397,22 @@ $$
 重线投影先把取优复基限制在有界缩放坐标内。两项直接旋转各满足《OMEGA 数学》§5.1 的凯莱闭合式 $(I-K)R=I+K$，这里 $K$ 是相应的块反厄米生成元。以此控制平方成本的解析分子，再用 Cauchy 估计控制余项。下型成本约束实平面分角，上型成本中的配方则同时限制其余的实偏转与虚偏转。每次缩小取优坐标域，都能在更大的复尺度圆盘上控制凯莱逆矩阵。三次估计所用的圆盘半径分别为 $1/200$、$1/24$ 和 $1/4$。最后一次配方给出上式的欧氏半径。两个实偏转中心相距超过 $0.45$，全局取优由此归结为两个分离邻域内的比较。[全复基定位推导与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
 
 首项的约化 Hessian 还可以给出显式下界（手工推导）。在平衡面 $D_0=0$ 上消去 $X$，令
+
 $$
-L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z).
+L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z),\quad A_0=4\mu.
 $$
+
 代回上型首项得到
+
 $$
-U_0=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
+U_0\big|_{X=A_0+L(Z)}=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
 $$
-在 $Z=0$ 与 $Z=2\mu S$ 两个中心，按 $(\operatorname{Re}Z,\operatorname{Im}Z,I,\operatorname{Re}Y,\operatorname{Im}Y)$ 排列的 Hessian 分别为
+
+在 $Z=0$ 与 $Z=2\mu S$ 两个中心，按 $(\operatorname{Re}Z,\operatorname{Im}Z,I,\operatorname{Re}Y,\operatorname{Im}Y)$ 排列的 Hessian 均为
 $$
 \operatorname{diag}(2S^2,8,2,2,2),
 $$
-因为 $\nabla L=(-S,0)$ 或 $(S,0)$ 且 $L=0$。参数盒给出 $2S^2=2vw\ge1.7628$。在半径 $\rho=10^{-3}$ 的任一中心邻域内，取
+因为 $\nabla L=(-S,0)$ 或 $(S,0)$ 且 $L=0$。参数盒给出 $2S^2=2vw\ge1.7628$。在五个自由坐标中，以两分支的中心为圆心，取欧氏半径 $\rho=10^{-3}$。令
 $$
 \mu_-=\sqrt{1-0.79\cdot1.14},\quad S_+=\sqrt{0.79\cdot1.14},\quad
 g_\Delta=\frac{\sqrt2\rho}{\mu_-},\quad
@@ -416,14 +420,28 @@ L_+=S_+\rho+\frac{\rho^2}{2\mu_-},
 $$
 则秩一项和 $2L\nabla^2L$ 的扰动分别至多
 $$
-2(2S_++g_\Delta)g_\Delta=0.01706762,\qquad
-\frac{2L_+}{\mu_-}=0.00603015.
+2(2S_++g_\Delta)g_\Delta<0.01706762,\qquad
+\frac{2L_+}{\mu_-}<0.00603015.
 $$
-所以首项约化 Hessian 在两个邻域内的最小特征值仍大于 $1.7397$。有限尺度下还要控制等成本图的二阶导数余项。
+所以首项约化 Hessian 在两个邻域内的最小特征值均大于 $1.7397$。[首项曲率界的推导与端点复算](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241143812)
+
+在同一参数盒内，对 $0<\varepsilon\le10^{-36}$，局部等成本图的约化 Hessian 在这两个邻域内的最小特征值均大于 $1.7396$（手工推导）。把六个实缩放坐标独立复化，在每个坐标的半径 $1$ 多圆盘和复尺度圆盘 $|\varepsilon|\le10^{-3}$ 上，取零尺度处为正的平方根支。坐标绝对值的上界从 $20000$ 放宽到 $20001$。对所用的小尺度，解析余项
+
+$$
+R_u=E_u-q-\varepsilon^4U_0,\qquad R_d=E_d-q-\varepsilon^2D_0
+$$
+
+满足
+
+$$
+|R_u|\le10^{30}|\varepsilon|^5,\qquad |R_d|\le10^{24}|\varepsilon|^3.
+$$
+
+令 $F_u=(E_u-q)/\varepsilon^4$、$F_d=(E_d-q)/\varepsilon^2$。半径 $1$ 的 Cauchy 估计给出 $F_u-U_0$ 和 $F_d-D_0$ 的 Hessian 逐项绝对值上界，分别为 $2\times10^{30}\varepsilon$ 和 $2\times10^{24}\varepsilon$。归一化等成本条件是 $F_d-\varepsilon^2 F_u=0$，其首项满足 $\partial_XD_0=-2\mu$、$\mu\ge\mu_-$。用一阶余项界控制等成本方程沿 $X$ 的导数，其绝对值大于 $0.6305$，从而得到从 $X=A_0+L(Z)$ 延拓的解析图 $X=X_\varepsilon(Z,I,Y)$。把该图代入 $F_u$ 后，链式法则给出的约化 Hessian 与首项约化 Hessian 的算子范数差小于 $3\times10^{-5}$，因此保有上述曲率下界。[Cauchy 导数证书与端点复算](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241378323)
 
 若保持线性平衡并取 $\kappa+8\mu^2q=\eta\varepsilon$，两处分支在有限 $\varepsilon$ 下的等成本点会偏离五阶阈值（手工推导）。固定 $\mu$ 与下型轻块，调相取 $C>0$ 和实数 $S$，保留其相对符号。令 $v,w$ 分别为下型轻块沿 $e_0,e_2$ 的对角元，$c=\sqrt{\mu^2+|S|^2}$。实际交换点满足 $\eta_{\mathrm c}(\varepsilon)=-8\mu^2c^2w+O(\varepsilon)$。对于有界的 $\eta$ 和充分小的正 $\varepsilon$，$\eta>\eta_{\mathrm c}(\varepsilon)$ 时反射支胜出，$\eta<\eta_{\mathrm c}(\varepsilon)$ 时零偏转附近的分支胜出。
 
-在上述 $c=1$ 的参数盒内，对每个 $0<\varepsilon\le10^{-13}$，两个邻域各有唯一的严格局部极小基（手工推导，模列相位与置换）。六个缩放坐标逐项偏离各自中心不到 $350\varepsilon$。固定其余坐标时，上、下型成本沿 $X$ 一升一降，最大成本在两者交点处最小。凯莱闭合控制复尺度半径 $1/4$ 内的成本分子。先显式展开归一化成本的一阶项，再对二阶及以上余项用 Cauchy 估计，便能在复尺度半径 $2\times10^{-6}$ 内求出等成本图和唯一解析驻点。在实参数与尺度范围内，约化 Hessian 的最小特征值大于 $1.73$。结合全复基的 $2100\sqrt{\varepsilon}$ [定位半径界](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)，全局取优只需比较这两个候选基。
+在上述 $c=1$ 的参数盒内，对每个 $0<\varepsilon\le10^{-13}$，两个邻域各有唯一的严格局部极小基（手工推导，模列相位与置换）。六个缩放坐标逐项偏离各自中心不到 $350\varepsilon$。固定其余坐标时，上、下型成本沿 $X$ 一升一降，最大成本在两者交点处最小。凯莱闭合控制复尺度半径 $1/4$ 内的成本分子。先显式展开归一化成本的一阶项，再对二阶及以上余项用 Cauchy 估计，便能在复尺度半径 $2\times10^{-6}$ 内延拓同一等成本图并求出各支唯一的解析驻点。在实参数与这一实尺度范围内，五个自由坐标距各自分支中心逐项至多 $10^{-3}$ 时，约化 Hessian 的最小特征值大于 $1.73$。全复基定位给出的 $2100\sqrt{\varepsilon}$ 界保证全局取优只需比较这两个候选基。[全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
 
 记反射支减去零偏转附近分支的最优平方成本差为 $\Delta E$。两支在缩放极限有相同的驻点值。除去共同值，再控制驻点的位移与等成本图的余项，可得 $\Delta E/\varepsilon^5$ 与 $-2|S|^2(\eta+8\mu^2w)$ 的误差及该误差的一阶 $\eta$ 导数均小于 $1.15\times10^8\varepsilon$。因此归一化差在 $[-2,2]$ 严格递减且两端异号，唯一交换点满足
 
