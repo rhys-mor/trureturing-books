@@ -331,6 +331,17 @@ $$
 
 The model $H=c+d\cos(\lambda t/(N+1))$ attains the order of the truncation error. Over whole periods, $W$ and the first $N$ values of $C_n$ vanish, while $D(s)=-(V-U)\sin((N+1)u)/(\pi(N+1))$ has an absolute integral of order $(V-U)/(N+1)$. With $N=\lceil L_U\rceil$, a uniform $O(U/L_U)$ bound for the square root of the weighted sum for the actual $Z$ would therefore control this part of the small-value integral. That same-frequency estimate remains open. [Derivation and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244202454)
 
+The first clipped reading $C_1$ can be approximated by finitely many moments of the raw squared modulus if the squared modulus is bounded and the time spent near either clipping level decreases linearly with the width of the neighborhood. Assume $0\le H\le2B$ and that, on $[U,2U]$, the time for which $H$ lies within $\varepsilon$ of $\{A,B\}$ is at most $KU\varepsilon$, with $K$ fixed. Write $H=B(1+\cos v)$ and set $R_n=\int_U^V e^{i\lambda t}T_n(H(t)/B-1)\,dt$. The first-step inner product in §5.4 of *OMEGA Math* is now the raw coordinate $\cos v$, so the step-$n$ inner product is a degree-$n$ polynomial of the raw squared modulus. The clipped coordinate above gives the target $C_1$.
+
+Apply the same even Jackson kernel to the clipping function in $v$. Away from a corner, its centered second difference with step $s$ is $O(s^2)$. When the difference straddles a corner, it can be $O(|s|)$. In this case $H$ lies within $B|s|$ of a clipping level, so the integrated difference is still $O(U s^2)$. The kernel's second moment is $O((N+1)^{-2})$, and the clipping function's $n$th cosine coefficient is $O(n^{-2})$. The resulting estimate holds uniformly for $U\le V\le2U$ (hand derivation, `ARGUED`).
+
+$$
+|C_1|\ll \frac{(1+K)U}{(N+1)^2}+|W|+\sum_{n=1}^N\frac{|R_n|}{n^2},
+\qquad N\ge1.
+$$
+
+Taking $N=\lceil\sqrt{L_U}\rceil$ makes an $O_\lambda(U/L_U)$ bound for the weighted sum of raw readings sufficient. Let $H=B(1+\cos(\lambda t/m)/2)$, where $m$ is the smallest even integer greater than $N$. Over whole periods the model satisfies the time bound, and $W$ and the first $N$ raw readings all vanish. Clipping at the upper level $B$ gives $C_1/(V-U)=B(-1)^{m/2}/(2\pi d(m^2-1))$ by direct integration, attaining the quadratic error order. For the actual $\zeta M$, the same-frequency second moment supplies information about $R_1$ alone. Applying the criterion still requires bounds for the part where $H$ exceeds the fixed interval, the time near the two clipping levels, and the higher raw readings. [Derivation and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244477073)
+
 For the actual zeta zeros, retaining the real-part weights recovers the endpoint term on average over heights without using RH. Let $S(t)$ be the argument term in the Riemann–von Mangoldt formula. Away from zero ordinates, $N(t)=1+\vartheta(t)/\pi+S(t)$, with $\vartheta$ the Riemann–Siegel theta function. Subtract the smooth endpoint term from the weighted sum
 
 $$
