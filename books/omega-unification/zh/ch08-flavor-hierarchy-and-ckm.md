@@ -461,15 +461,17 @@ d &=-J_0^{-1}(U,V)^{\mathsf T},\\
 d_2&\simeq(-1.13390342,-0.23206483),\qquad
 d_3\simeq(-3.77800316,-0.79278429),\\
 \|z_\varepsilon-z_0-\varepsilon d-\varepsilon^2d_2-\varepsilon^3d_3\|_\infty
-&<2.45\times10^7\varepsilon^4.
+&<2.064\times10^7\varepsilon^4.
 \end{aligned}
 $$
 
-一阶漂移的两个分量约为 $-0.0597672$ 和 $-0.0240174$，其近似误差小于 $1.143\varepsilon^2$。加入二阶修正后，误差小于 $4.27\varepsilon^3$。前两阶由轻块形状决定，三阶首次读到换支参数，且只用其在极限形状上的值 $\eta_0=-8(1-t_0r_0)r_0$。
+一阶漂移的两个分量约为 $-0.0597672$ 和 $-0.0240174$。用精确的一阶系数近似时，余项小于 $1.134\varepsilon^2$。加入二阶修正后，余项小于 $4.20\varepsilon^3$。前两阶由轻块形状决定，三阶首次读到换支参数，且只用其在极限形状上的值 $\eta_0=-8(1-t_0r_0)r_0$。
 
-按《OMEGA 数学》§5.1 的凯莱闭合，用一个平面角写出两型的相等成本。消去该角的导数后，用 §8.1–8.2 的截断乘积与凯莱射流展开两个横向残差。令 $\sin\phi=\varepsilon^3X$，其中 $\phi$ 是等成本角。第二残差的分子中含 $X$ 的二阶项相消，所以两个残差到二阶只需 $X(0)=4\mu$，三阶才用到含 $\eta$ 的一次项。逐阶用 $J_0^{-1}$ 校正形状给出三个系数。在三次形状近似上，把换支参数固定后用半径 $0.02$ 的复尺度圆盘控制解析尾项。实际换支参数与 $\eta_0$ 相差 $O(\varepsilon)$，它乘上三阶灵敏度后与解析尾项同为四阶。实形状盒上的收缩界将两项一起转成形状误差。
+按《OMEGA 数学》§5.1 的凯莱闭合，用一个平面角写出两型的相等成本。消去该角的导数后，用 §8.1–8.2 的截断乘积与凯莱射流展开两个横向残差。令 $\sin\phi=\varepsilon^3X$，其中 $\phi$ 是等成本角。第二残差的分子中含 $X$ 的二阶项相消，所以两个残差到二阶只需 $X(0)=4\mu$，三阶才用到含 $\eta$ 的一次项。逐阶用 $J_0^{-1}$ 校正形状给出三个系数。在三次形状近似上，把换支参数固定后用半径 $0.02$ 的复尺度圆盘控制解析尾项。换支参数本身的漂移由两支驻点值的二阶差给出。在固定形状 $z_0$，$\eta_{\mathrm c}(\varepsilon,z_0)=\eta_0+a_0\varepsilon+R$，其中 $a_0\simeq2.477171014$、$|R|<13\varepsilon^2$。若只改变等成本角，把横向偏转固定在两支的首阶中心，求得的斜率约为 $2.729590381$。允许横向驻点移动后，每支二阶成本还要减去相应的 Hessian 二次型的一半。
 
-调谐后的平面基在等成本图上驻定，正定二次变分使它在零偏转支取优。全复基定位把全局极小限制在两支内，因而在交换点平面基与反射支达到同一全局最小值。反过来，任何全局取优的平面基都含法线为一列，只能来自零偏转支，并须满足同一组横向条件。[形状射流与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244725555) · [实际换支证书](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
+三次形状近似离 $z_0$ 不足 $0.062\varepsilon$。在这一近邻，固定形状的换支斜率的绝对值小于 $2.4776$，二阶余项小于 $400\varepsilon^2$，而极限阈值对形状的梯度的一范数小于 $17$。因此实际换支参数在三次近似上的值与 $\eta_0$ 的差小于 $3.54\varepsilon$。把这个偏差乘上三阶灵敏度，与解析尾项合在一起，便可用实形状盒的收缩界得到上述四阶误差。
+
+调谐后的平面基在等成本图上驻定，正定二次变分使它在零偏转支取优。全复基定位把全局极小限制在两支内，因而在交换点平面基与反射支达到同一全局最小值。反过来，任何全局取优的平面基都含法线为一列，只能来自零偏转支，并须满足同一组横向条件。[换支斜率与余项证书](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244895989) · [形状射流与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244725555) · [实际换支证书](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
 
 若保持形状和 $\mu$ 固定，两支实际等成本时，可从零偏转附近的两个方向算出固定平面的代价。
 
