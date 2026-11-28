@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e36feda281c02097674adc54622621eb93415cb1",
-  "pinned_at": "2026-11-28T18:14:22Z",
+  "commit": "e8bb5ede3bf83abb44d0fe94199fb0f769d64e14",
+  "pinned_at": "2026-11-28T19:54:06Z",
   "declarations": {
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -13042,6 +13042,19 @@
       "statement_id": "sha256:045ac896fba79fc033fdf1b16b9dc2fe13bfb83bf2dc3f2814430dcdb95f7dbb",
       "line": 117,
       "signature": "theorem exists_mulEquiv_orthogonal (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : ∃ e : pointwiseStabilizer K ≃* (Kᗮ ≃ₗᵢ[𝕜] Kᗮ), (∀ (U : pointwiseStabilizer K) (y : Kᗮ), ((e U y : Kᗮ) : E) = (U : E ≃ₗᵢ[𝕜] E) y) ∧ (FiniteDimensional 𝕜 E → ∀ U : pointwiseStabilizer K, LinearMap.det ((U : E ≃ₗᵢ[𝕜] E).toLinearEquiv : E →ₗ[𝕜] E) = LinearMap.det ((e U).toLinearEquiv : Kᗮ →ₗ[𝕜] Kᗮ))"
+    },
+    "D5/S3/HilbertOperators/PrincipalMinorSpectralReadout.charpoly_delete_eval_at_simple_eigenvalue": {
+      "module": "D5/S3/HilbertOperators/PrincipalMinorSpectralReadout",
+      "name": "D5.S3.HilbertOperators.PrincipalMinorSpectralReadout.charpoly_delete_eval_at_simple_eigenvalue",
+      "kind": "theorem",
+      "statement_id": "sha256:4ed45990a22ae4717b3d970bfa28f011eccc9c2e090606600135ef898fa1bb40",
+      "line": 105,
+      "signature": "theorem charpoly_delete_eval_at_simple_eigenvalue {n : ℕ} {H : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ} (hH : H.IsHermitian) (k i : Fin (n + 1)) (hSimple : ∀ j ≠ k, hH.eigenvalues j ≠ hH.eigenvalues k) : let x : ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/HilbertOperators/RankOneProjectionCommutator.norm_rankOne_projection_commutator": {
       "module": "D5/S3/HilbertOperators/RankOneProjectionCommutator",
