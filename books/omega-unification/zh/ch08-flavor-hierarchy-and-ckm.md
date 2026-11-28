@@ -456,6 +456,16 @@ $$
 
 对固定的质量基和角度，首阶只读取最轻质量线在平面内的分量。在顶底平面内重做最优分角时，各部门的有效谱隙为 $1-a\varepsilon(1-\lambda_u)$、$1-b\varepsilon(1-\lambda_d)$，平面与法线间的矩阵元只在平方破缺的二次项中出现。任意使破缺达到最小的轮换基，在秩一极限都以顶底平面为一个坐标平面。控制偏离该平面的代价后，得到相同的首阶下界。因此在 $|V_{ud}|<1$ 时，差距的一次项系数严格为正。[首阶下界与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1902#issuecomment-7238657944)
 
+**秩一极限附近，共轭相位的轨道距离（手工推导）。** 固定顶底夹角。在实标准正交标架 $(t,v,n)$ 中取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$。记 $P_x=xx^*$，取 $A=P_t+\varepsilon P_c$、$B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C=\cos z$、$S=\sin z$，Cayley 坐标为 $\tan(z/2)=\varepsilon/2$。两对平方质量矩阵在 $\varepsilon=0$ 时重合。对 $0<\varepsilon\le1/4$，两套谱均为简单谱，且共轭使 CKM 模方全部相同、Jarlskog 不变量的符号相反。在共同酉共轭下，以两部门 Frobenius 范数的平方和开根计距离，所得最小轨道距离满足
+
+$$
+d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3).
+$$
+
+恒等对齐的代价是 $\sqrt2\,\varepsilon CS$，其首项由 Cayley 公式给出。取一个使距离达到最小的酉矩阵 $U$。此上界和 $B_+-B_-=O(\varepsilon^2)$ 给出 $[U,A],[U,B_-]=O(\varepsilon^2)$。两条重线的谱隙有正下界，所以 $[U,P_t],[U,P_b]=O(\varepsilon^2)$。在 $(t,v,n)$ 标架中，这两个交换子控制 $U$ 的全部非对角元以及对角差 $U_{tt}-U_{vv}$。再用 $[U,P_c]=O(\varepsilon)$，其 $nv$ 元读出剩余对角差，因为 $c$ 在 $v,n$ 上的分量都非零。除去整体相位后，$U=I+O(\varepsilon)$，且 $U_{sn},U_{ns}=O(\varepsilon^2)$。
+
+将 $B_+U-UB_-$ 压缩到下型轻平面 $(s,n)$，两项重投影都消失。压缩块的两个非对角元分别为 $-i\varepsilon^2+O(\varepsilon^3)$ 与 $i\varepsilon^2+O(\varepsilon^3)$。其中来自 $U_{sn},U_{ns}$ 的项还乘有 $O(\varepsilon)$ 的下型轻谱隙。将这两个矩阵元的平方模相加再开根，便得到匹配的 Frobenius 下界。[共轭算例与有限谱隙估计](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
+
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
