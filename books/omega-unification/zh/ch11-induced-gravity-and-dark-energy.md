@@ -340,7 +340,15 @@ $$
 2.0364717006\times10^{-7}<\rho_*<2.0364717126\times10^{-7}.
 $$
 
-在阈值处只有一种布局，且 $t_4=-\rho_*$、$T=B$。这是因为解支的代价随 $t_4$ 严格降低，在阈值附近只需比较 $t_4=-\rho$ 上的最小值。用《OMEGA 数学》§7.1.1 的截断乘积与有限逆计算实系数热响应射流，消去前两点后读出第三坐标的代价曲率。区间证书将极小点定位在严格凸的区间，再夹定最小代价穿过预算的位置。继续压低上限只会缩小可行集。 [射流运算](https://github.com/the-omega-institute/trureturing-books/blob/94ad6c52db61555ca7d9365a64ff9764e488bfd1/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [模型推导与阈值复算](https://github.com/the-omega-institute/trureturing-books/issues/2411#issuecomment-7242695596)
+在阈值处只有一种布局，且 $t_4=-\rho_*$、$T=B$。这是因为解支的代价随 $t_4$ 严格降低，在阈值附近只需比较 $t_4=-\rho$ 上的最小值。用《OMEGA 数学》§7.1.1 的截断乘积与有限逆计算实系数热响应射流，消去前两点后读出第三坐标的代价曲率。区间证书将极小点定位在严格凸的区间，再夹定最小代价穿过预算的位置。进一步降低第四截止的上限会继续缩小可行集。 [射流运算](https://github.com/the-omega-institute/trureturing-books/blob/94ad6c52db61555ca7d9365a64ff9764e488bfd1/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [模型推导与阈值复算](https://github.com/the-omega-institute/trureturing-books/issues/2411#issuecomment-7242695596)
+
+如果预算稍有变化，平方截止坐标下的可行区仍比它的局部二次近似更大。**手工推导与区间计算。** 对同一谱与配对，令 $B\in[1\,030\,993.7779,1\,030\,993.778]$，用各自的阈值布局 $(s_*,\rho_*)$ 和 $V(s,r)=T(s,-r)$，其中 $(s,r)=(t_3,-t_4)$。记 $a=V_r(s_*,\rho_*)$、$b=V_{ss}(s_*,\rho_*)$、$\delta=\rho_*-\rho$。以 $A_x$ 为实际面积，以 $A_{x,2}$ 为同一硬上限下将边界换成 $r=\rho_*-b(s-s_*)^2/(2a)$ 的面积。两者都用 $dx_3\,dx_4=e^{s-r}ds\,dr$。当 $0<\delta\le10^{-10}$ 时，
+
+$$
+0.197<\frac{A_x-A_{x,2}}{e^{s_*-\rho_*}\delta^{5/2}}<0.803.
+$$
+
+设深度为 $q=\rho_*-r$，用 $z=\pm\sqrt q$ 标记左右边界，第三坐标的逆位移写成 $\psi(z)=s-s_*=p_1z+p_2z^2+p_3z^3+\cdots$。用《OMEGA 数学》§8.1–8.2 的截断卷积与复合展开 $e^{z^2+\psi(z)}$，与二次边界的 $e^{z^2+p_1z}$ 比较。两端相减消去偶次项，两个切片的一次项相同。指数复合在三次项中留下 $p_3+p_1p_2$，所以深度积分的归一化面积差系数为 $4(p_3+p_1p_2)/5$。移动阈值的闭区间证书将该系数统一夹在 $(0.2,0.8)$ 内，归一化余项绝对值小于 $2.32\times10^7\delta^{7/2}$。 [全预算区间的推导和复算](https://github.com/the-omega-institute/trureturing-books/issues/2609#issuecomment-7244357932)
 
 阈值附近，第四截止的剩余移动量为 $O(\delta)$，第三截止为 $O(\sqrt{\delta})$，其中 $\delta=\rho_*-\rho$。因此在 $(s,r)=(t_3,-t_4)$ 平面中，同时满足 $r\ge\rho$ 和预算的区域迅速收缩。**手工推导与区间计算。** 写 $V(s,r)=T(s,-r)$，在阈值极小点 $(s_*,\rho_*)$ 记 $a=V_r>0$、$b=V_{ss}>0$。等预算边界 $r=g(s)$ 在该点的曲率为 $-b/a$。令 $z$ 为带 $s-s_*$ 符号的 $\sqrt{\rho_*-g(s)}$，则 $ds/dz$ 在零点为 $\sqrt{2a/b}$。沿第三坐标积分可行高度 $\delta-z^2$，其中 $ds/dz$ 的奇次项在对称积分中抵消，得到对数坐标面积
 
