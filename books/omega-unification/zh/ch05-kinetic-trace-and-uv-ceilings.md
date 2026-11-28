@@ -257,7 +257,7 @@ $$
 
 随缺口增加，两支只在 $(0.890,0.891)$ 内相交一次，随后四权支严格占优。以 $u=1.406$ 为例，交点约为 $0.890424792398554576$。当 $N=2$，交点及右侧的唯一有限极大谱是 $(p,p,C,a)$，允许排列。其余情形只能由有限正质量谱逼近锐值。证明先提高并移去截顶权。双份无截顶谱中，两大暴露等分与尾部正暴露集中给出四权候选。其余谱由暴露预算控制的前缀与尾权上限排除。 [内区归约与取等](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7244024292) · [整窗锐公式与复算](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7244042006)
 
-四权端在 $0.95\le\varepsilon\le1.03$ 仍给出任意 $N\ge2$ 的锐上确界 $N-2+2p^u+C^u+a^u$，取等条件同上（手工推导与向外区间核证，ARGUED）。此处第三份暴露的根满足 $0<c<0.17$。证明在更宽的尾暴露范围保留双头的严格凹性和尾部集中，再用全谱前缀比较排除余下布置。 [单位缺口的归约与复算](https://github.com/the-omega-institute/trureturing-books/issues/2597#issuecomment-7244165685) · [超单位缺口的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2597#issuecomment-7244265725)
+四权端在 $0.95\le\varepsilon\le1.04$ 仍给出任意 $N\ge2$ 的锐上确界 $N-2+2p^u+C^u+a^u$，取等条件同上（手工推导与向外区间核证，ARGUED）。此处第三份暴露的根满足 $0<c<0.185$。证明在更宽的尾暴露范围保留双头的严格凹性和尾部集中，再用全谱前缀比较排除余下布置。 [单位缺口的归约与复算](https://github.com/the-omega-institute/trureturing-books/issues/2597#issuecomment-7244165685) · [超单位缺口的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2597#issuecomment-7244265725) · [成对变分与 1.04 证书](https://github.com/the-omega-institute/trureturing-books/issues/2597#issuecomment-7244312142)
 
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
