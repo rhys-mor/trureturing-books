@@ -488,6 +488,18 @@ $$
 
 原权系数绝对值至多为 $1$，两支的平滑核在 $I\times I$ 上一致有界。令 $d_k$ 为有序 $k$ 因子分解数，卷积给出总指标对的归一绝对权上界 $C d_4(A)d_4(B)/\sqrt{AB}$。对公共倍数求和，用 $d_4(gp)\le d_4(g)d_4(p)$、$d_4(g)^2\le d_{16}(g)$ 和 $g$ 的多项式上限，得到每个既约比值的权至多为 $C L_U^{16}d_4(p)d_4(q)/q$。在 $Q\le q<2Q$ 时，不同既约比值相隔至少 $1/(4Q^2)$，因此条带内至多有 $O_\lambda(1+Q^2/U)$ 枚。若 $Q=o(U)$，固定任一列时另一列仅有长度 $O_\lambda(Q/U)$ 的取值区间，两列各自都无重复。由 $d_4^3\le d_{64}$ 及 63 个调和和，两列的三次矩各为 $O(Q(1+\log Q)^{63})$。Hölder 不等式给出整块绝对权 $O(L_U^{58}[Q^{-1/3}+(Q/U)^{1/3}])$。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246075767)
 
+在大分母余带中，先看 $B<U/32$ 的互素点，即 $\gcd(A,B)=1$。记 $X=e^\lambda$，这里 $1.057<X<1.058$，故充分大 $U$ 时只有 $k=1$、$h=1$ 或 $2$。对两列各保留小除数权 $\tau_D(n)=\sum_{d\mid n,\ d\le D}1$。取 $D=\lfloor R^{1/32}\rfloor$，其中 $R$ 为 $X$ 的最后一个不超过 $\sqrt U$ 的渐近分母与 $|p/q-X|\le16/U$ 中最小既约分母的较小值。条带为空时只取前者。Waldschmidt 的对数线性型估计给出 $\log D\gg_\lambda L_U/\log L_U$。由《OMEGA 数学》§13.3 的欧拉—沃利斯行列式，渐近分子、分母互素，所以有理斜率在每个周期内将余数排成均匀网格。将该网格用于 $s=B/U$、$z=A-XB$ 的矩形，再以 Möbius 容斥取互素点，得到小除数加权密度（手工推导，`ARGUED`）。[《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/b80edf515419f45a57e0d93656267a5fd2f15545/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant)
+
+模数 $hd,e$ 互素时，条件 $hd\mid A$、$e\mid B$ 的密度为 $(hde\,\zeta(2))^{-1}\prod_{p\mid hde}p/(p+1)$。两模数有公因子时密度为零。对 $d,e\le D$ 求和后，$h=2$ 的密度首项带有 $1/h$，还因素数 $2$ 已固定在分子一列而多乘 $4/7$。记 $c_h$ 为 Baluyot 原磨光器 $M^2$ 的系数，则 $c_1=1$、$c_2\to-2$。把频差带换为 $|z|\le Xs$ 并对 $z$ 积分，原相位变为 $2Xs\sin t/t$，其中 $t$ 为除以 $U$ 的高度。Hughes–Young 两支在这一极限共享 $F(x)=\tfrac12\operatorname{erfc}(-x/2)$。因此，以 $U^{-1}$ 归一后，除数截断和除以 $(\log D)^2$ 的极限是一个正常数乘 $J_1-(4/7)J_2$，其中
+
+$$
+J_h=\int_{I_h}\int_1^{V/U}
+F\!\left(\log\frac{t^2 h}{4\pi^2 Xs^2}\right)\frac{\sin t}{t}\,dt\,ds,\qquad
+I_1=[1/64,1/(32X)],\quad I_2=[1/(32X),1/32].
+$$
+
+固定 $1<V/U\le2$ 时，$\sin t/t>0$ 且 $1/2<F<1$，故 $J_2/J_1\le4(X-1)/(2-X)<1/4$。原磨光系数的首次变号仍留下正的小除数主项。若同一互素条带的完整除数权要达到 $O(1/L_U)$，至少一列含大于 $D$ 的除数所产生的带符号和，必须抵消这个 $(\log D)^2$ 量级的项。这个相关和仍待估计。[两支主核与误差，Hughes–Young，命题 2.1 和式 (40)–(41)](https://arxiv.org/pdf/0709.2345v2#page=6) · [带相位密度推导与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246538413)
+
 Waldschmidt 的对数线性型下界迫使入带分母满足 $\log q\gg_\lambda L_U/\log L_U$。据此把块权按二进尺度加到 $U/L_U^{174+3J}$ 即得所述节省。例如 $U=2^{20}$ 时，$1071/1013$ 在 $I	imes I$ 内有 14 个公共倍数，两列总指标均超过 $1024$。同一尺度下，$U=2^{20}$、$2^{14}\le q<2^{15}$ 的条带含 492 枚既约比值，分子与分母均各有 492 个不同整数（`CERT`）。对 $J=1$，该高度块的带符号四次矩估计余下 $q>U/L_U^{177}$ 的相关和，仍需控制其中原磨光器系数的相消。[Waldschmidt，定理 1.1](https://doi.org/10.1017/S1446788700021443) · [整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246075767)
 
 在同一原弧频率的四次矩中，约分比值的重复出现还可以整体控制（手工推导，`ARGUED`）。取 $a=1/\log U$、$\sigma=1/2+a$、$y=U^{1/4}$，按 Baluyot 原权写 $M(s)=\sum_j b_j j^{-s}$，并固定其截断指数余量。限制 Hughes–Young 两支中 $m,n\in I=[U/64,U/32)$，总指标为 $(A,B)=(hm,kn)$，其中 $h,k$ 来自 $M^2$。在 $|\lambda-\log(A/B)|\le1/U$ 的条带内，按《OMEGA 数学》§13.3 的既约分母公式写 $(A,B)=(gp,gq)$，其中 $g=\gcd(A,B)$。同一 $p/q$ 的所有倍数共用频差。对每个固定 $0<\delta<1$ 与 $J>0$，两支中 $q\le U^{1-\delta}$ 的逐项绝对窗质量在除以 $U$ 后均为 $O_{\lambda,\delta,J}((\log U)^{-J})$，对 $U\le V\le2U$ 一致。 [Baluyot，(1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [Hughes–Young，命题 2.1 与 (38)–(41)](https://arxiv.org/pdf/0709.2345#page=6) · [《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/23030afea595ec400b01411b89dea01d23639d21/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-reduced-den)
