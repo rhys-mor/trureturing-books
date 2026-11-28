@@ -619,6 +619,15 @@ $$
 
 The two shapes with this ratio differ by less than $0.73\varepsilon^5$, and the lifted shape differs from the original fourth-order approximation by less than $37\varepsilon^5$. The common change in the two branch costs cancels at the exchange, so the exchange parameter at fixed shape shifts at fourth order. The derivatives of the two planar transverse conditions with respect to the exchange parameter start at third order, so this shift contributes to the transverse residual only at seventh order and above. Preconditioning the two transverse conditions with the inverse Jacobian at the limiting shape gives a contraction on the shape box. [Planar elimination, remainder bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246636370)
 
+Can this near-orthogonal family accommodate the quark masses and mixing at a common scale? Normalize the heaviest mass squared in each sector to one. Each rank-one light block has a single nonzero eigenvalue equal to its trace. Lifting the original zero modes preserves the middle eigenvalues $\varepsilon(p+p_2)$ and $\varepsilon(t+r)$ and both heavy lines. Using $pp_2=q$ and the Cayley rotation in the heavy-line plane, eliminate the common scale to obtain
+
+$$
+R=\frac{m_c^2/m_t^2}{m_s^2/m_b^2}=\frac{\sqrt{4q+(p-p_2)^2}}{t+r},
+\qquad h=|V_{tb}|=\sin\!\bigl(\varepsilon\sqrt{1-tr}\bigr).
+$$
+
+In the finite-scale box above, the original tuning gives $\bigl|4q+(p-p_2)^2-4\bigr|<17\varepsilon$. Thus $1.03626<R<1.04713$ and $0<h<6.89\times10^{-9}$. At fixed $h$, substituting $\varepsilon=\arcsin(h)/\sqrt{1-tr}$ also gives the exact $R$ interval for the full input box. For comparison, form a box from the marginal intervals in Table 2 at $1\,\mathrm{TeV}$, as used below. The same-scale Yukawa ratios give $0.0329<R<0.0387$, and the standard CKM parametrization gives $0.99906<h<0.99910$. Each observable independently excludes the orthogonal-endpoint family, including its equal-cost shapes. (Hand derivation.) [Joint attainable region and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2967#issuecomment-7246765595) · [Reference inputs, Table 2](https://arxiv.org/pdf/2510.01312v2#page=14)
+
 When the angle and the two mass bases stay fixed, how quickly does the minimum defect approach $F$ as the middle mass-squared eigenvalues tend to zero? Let $D_*$ be the minimum defect of the fixed pair over all rotation eigenbases. Set the two normalized middle mass-squared eigenvalues to $a\varepsilon,b\varepsilon$, with $a,b>0$, and fix $0<\theta<\pi/2$. Write $\lambda_u=|V_{ub}|^2/\sin^2\theta$ and $\lambda_d=|V_{td}|^2/\sin^2\theta$ for the squared projection lengths of the lightest up- and down-type mass lines onto the top–bottom plane. A direct derivation gives
 
 $$
