@@ -87,7 +87,54 @@ The pairing in the first factor is the library's `dataInner`; $[U(T)]$ is the ta
 Double the two theta kernels and apply the Siegel–Weil formula. The clean condition removes boundary orbits, leaving graph orbits indexed by rational isometries of the source space; unfolding these orbits gives the matrix-coefficient integral. The strict rank inequality and rapid-decay hypotheses ensure integrability. The full proof is checked by the Lean kernel.
 :::
 
-Setting $f'=f$ and $y'=y$ makes the left side the squared norm of the lifted form (manual substitution, `ARGUED`). This makes the link between arithmetic constructions and spectral inner products explicit. The identity alone neither proves that the lift is nonzero nor bounds its norm from below, and it supplies no self-adjoint operator with the Riemann zeros as its spectrum. We now return to the zero-phase sums used in this book, whose quantitative cancellation requires its own analytic estimates.
+Taking $f'=f$ and $y'=y$ makes the left side the squared norm of the lifted form (manual substitution, `ARGUED`). The identity alone does not ensure a nonzero lift: the choice of data must make its right side both computable and capable of detecting every nonzero source form. [Section 2 of the `grh-compact` guide](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md#2-folders-and-reading-order), for the edition of about $76\,000$ lines, identifies three arithmetic inputs: short forms, enough forms, and integral forms being long. The next result supplies one mechanism used in the last of these.
+
+::: {.theorem #thm-ou-ch03-rallis-sharp-control title="Injectivity and the Gram Formula for Theta Lifts with Sharp Data" lean="D5/S3/Zeros/GRH/Lib/Weil/CompactLift/RallisFormula.rallis_inner_product_euler"}
+Retain the field and space structures above, and assume $2|n|<|m|$. Fix archimedean Fock data $v$, source and target type kernels $e,e'$, and the library's edge condition
+
+$$
+K:\operatorname{IsEdge}(\operatorname{realPairWeil}(\gamma,\gamma'),e,e',v).
+$$
+
+There exists $A\in\mathbb C\setminus\{0\}$ such that, for all automorphic characters $a,b$ with compatible weights `a.HasWeight γ ψ`, `b.HasWeight γ' ψ'`, and finite data $F$, level subgroup $J$, set of places $S_0$, and mass $c$ satisfying `IsSharp b S₀ F J c`, let
+
+$$
+L=\operatorname{formLift}(\operatorname{pairThetaKer}(S,T,a,b),e,e',\operatorname{integrated}(v,F)).
+$$
+
+For every $y\in S.\operatorname{Form}(e)$ satisfying `HasLevel y J`, we have $Ly=0\Rightarrow y=0$; for every $y'\in S.\operatorname{Form}(e)$, also
+
+$$
+\sum_{\eta} A c\,\operatorname{cosetTerm}(|m|,b,S_0^c,y',y,\eta)
+=\langle Ly',Ly\rangle_T.
+$$
+
+The sum has the library's `HasSum` meaning and is indexed by $G_f(E,n)/\operatorname{localLevel}(n,S_0^c)$. The `IsSharp` condition includes $\langle F,F\rangle\ne0$, the finite-part and vacuum conditions, and cleanliness of every $\operatorname{integrated}(v,F)$. For $g\in\operatorname{localLevel}(n,S_0^c)$, its matrix coefficient equals $\operatorname{dataInner}(F,F)$ on $J\cap K_f$ and zero elsewhere, with $c=\operatorname{dataInner}(F,F)/\operatorname{stdLevelIndex}(J)$. The constant $A$ is chosen before $a,b,F,J,c$; it is not separately normalized to $1$ here.
+:::
+
+::: proof
+Insert the finite-place matrix coefficient of the sharp datum into the doubling formula to obtain the coset sum. If the lift vanishes, the formula first forces convolution of the archimedean matrix coefficient with the source form to vanish. The edge condition makes that convolution a nonzero scalar on the specified type, so the source form vanishes too. The full proof is checked by the Lean kernel.
+:::
+
+**Which norm control does this supply?** The following is a manual derivation (`ARGUED`), with $y$ still a $J$-invariant source form as above. Write $g_\eta=\operatorname{cosetRep}(\eta)$ and $\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,g_\eta)$; the coset term is $\rho_\eta\langle y',R(g_\eta)y\rangle_S$. If we additionally know $B_\rho=\sum_\eta|\rho_\eta|<\infty$, unitarity of right translation and Cauchy–Schwarz give
+
+$$
+\|Ly\|_T^2\le |Ac|B_\rho\,\|y\|_S^2.
+$$
+
+The extra absolute-summability condition is retained: convergence of a particular matrix-coefficient sum above does not by itself justify omitting it. Conversely, fix all the data and a nonzero finite-dimensional subspace $W\subset\{y:\operatorname{HasLevel}(y,J)\}$. In an orthonormal basis $u_1,\ldots,u_d$ of $W$, the Gram matrix $G_{ij}=\langle Lu_i,Lu_j\rangle_T$ is positive definite: for $z\ne0$, $z^*Gz=\|L\sum_i z_i u_i\|_T^2>0$, where injectivity gives the strict inequality. Hence
+
+$$
+\lambda_{\min}(G)\|y\|_S^2
+\le\|Ly\|_T^2\le\lambda_{\max}(G)\|y\|_S^2
+\qquad(y\in W),\qquad\lambda_{\min}(G)>0.
+$$
+
+This gives a positive lower bound on fixed $W$, with no uniform constant as the level, rank, or twist varies. The [compact Schur example in Appendix B](appendix-b.md#ex-ou-appb-schur-norm-budget) already shows that finite energy alone does not control the required response norm; likewise, injectivity for each set of data does not establish a uniform inverse bound on the image.
+
+In the compact proof, [`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean) applies this mechanism to auxiliary adjoint lifts, retaining a constant independent of twists, an explicit level factor, and a Hecke sum. The [proof outline in `New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) explains how volumes of lift chains, twist ratios, and the product formula for heights subsequently establish the covolume lower bound for integral forms being long. Comparing it with the upper bound from short and sufficiently numerous forms leads to the prime-error estimate and the analytic reduction to Dirichlet GRH. These describe uses in the external source (`EXT-LEAN`), rather than further conclusions of the theorem box above. The [triangle-chain formula in Appendix B](appendix-b.md#sec-ou-appb-theta-chain-volume) supplies the interface from first-arrow Gram identities to the whole chain's determinant; converting total-volume control to a uniform lower bound in the weakest direction also requires quantitative control of the operator norm and dimension.
+
+In the same external module, `LValueData.inner_trivialLift_self_eq_L` expresses the squared norm of a lift from $U(1)$ through a CM-field Hecke $L$-value at an integer $k>1$ and explicit factors, under the specified character and even-target-rank conditions. Such special-value identities do not locate every zero of general Hecke $L$-functions. Theta lifts thus supply a concrete mechanism for Gram positivity and arithmetic volume control, while constructing no self-adjoint operator with the Riemann zeros as its spectrum and supplying no independent human-readable RH proof on their own. General Dedekind, Hecke, and Artin GRH and simplicity of zeros each require further arguments. We now return to the zero-phase sums used in this book: their quantitative cancellation still requires separate analytic estimates.
 
 ## 3.2 Harmonic Pair-Moment Ratios, Reciprocal-Time Deficits, and Landau Vertical Bounds {#sec-ou-3-2}
 
@@ -292,6 +339,12 @@ The same Selberg density estimate gives $\sum_{\delta_\rho>0,\,0<\gamma\le T}\de
 
 The quadratic moment equals $2\int_0^{1/2}uD_\lambda(u,T)\,du$. A uniform bound $D_\lambda(u,T)=O_\lambda(T)$ on $0<u\le a$ then gives $O_\lambda(T(\log L)^2/L^2)$. A synthetic spectrum attains this iterated-logarithm factor. Place just one off-line pair at the end of each phase period, with offsets $\pm 4\log\log t/\log t$ at the period endpoint $t$. These offsets and counts satisfy the density bound. By moving two points on the critical line slightly, one can exactly cancel the pair's contribution to the weighted sum in excess of its unit weights. The construction preserves both the smooth count and the leading term of the weighted endpoint formula at the given frequency, each up to $O_\lambda(1)$, while its quadratic moment is $(8\lambda/\pi+o(1))T(\log L)^2/L^2$. Bounding the strip integral for the actual $\zeta$ by $O_\lambda(T/L^2)$ requires the same bound for its quadratic moment. [Construction, endpoint argument, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240157206)
 
+At $a=1/\log U$, an unconditional estimate is available for the short mollified second moment at the clock difference $\lambda=\theta_{804}-\theta_{724}$ (hand derivation, `ARGUED`). Fix $0<\theta<1/2$ and $0<\delta<1/3$, and let $M$ be Baluyot’s mollifier with length parameter $U^\theta$. Average $e^{i\lambda t}|\zeta(1/2+a+it)M(1/2+a+it)|^2$ with a unit-mass Gaussian of width $\Delta=U^{1-\delta}$. Integrating that average over centers in $[U,V]$ gives $O(Ue^{-c\log U/\log\log U})$, uniformly for $U\le V\le2U$, with $c>0$ depending only on the fixed parameters. The same bound holds for a sharp interval in height. If $\theta+\delta<1/2$, the normalized average at each center is $O(e^{-c'\log U/\log\log U})$ for some $c'>0$. [Baluyot’s mollifier and smoothing weight, (1.2.6)–(1.2.7) and (3.3.5)](https://hdl.handle.net/1802/32855) · [The clock angles](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
+
+Both sums in the approximate functional equation have frequency gap $\lambda-\log(A/B)$, where $A=hm$ and $B=kn$ are the combined indices. The smooth truncation bounds comparable $A,B$ by $C\ll_\varepsilon U^{1/2+\theta+\varepsilon}$. For $X=e^\lambda$, choose the last convergent $p/q$ with $q\le2C$. The Euler–Wallis unit determinant from §13.3 of *Omega Mathematics* gives $|X-p/q|<1/(2qC)$. Thus $qA-pB=r\ne0$ implies $|A-XB|\ge |r|/(2q)$. Each $r$ confines $B$ to one residue class modulo $q$. Integration by parts and summation over the differences bound their window contribution by $O_\varepsilon(C^{1+\varepsilon}\log(2C))$. At a single center, two integrations by parts and summation over dyadic blocks of $B$ give $O_\varepsilon(C^{1+\varepsilon}\log(2C)/\Delta)$. The convergents also give frequency gaps of order at most $q^{-2}$ infinitely often, so a termwise lower bound on the full integer grid cannot supply the power saving needed for the single-center argument. [Finite recurrence in §13.3 of *Omega Mathematics*](https://github.com/the-omega-institute/trureturing-books/blob/d1913b2e462ab53900a8c07113c36f47fbcdc533/books/omega-math/en/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant)
+
+The remaining points are $(A,B)=(p\ell,q\ell)$. Their total divisor weight $\sum_\ell\tau(p\ell)\tau(q\ell)/(\sqrt{pq}\,\ell)$ is $O(q^{-1/2}(1+\log C)^4)$. For $C=10^{12}$, the strip $|A-XB|<1/(2q)$ contains only $(904311948389,855338904489)$ in $1\le A,B\le C$. Rational interval arithmetic places its absolute frequency gap in $(2.62109,2.62110)\times10^{-25}$. Apply Waldschmidt’s linear-form bound to $-i\log(e^{i\lambda})-\log(p/q)$, using the algebraic base $e^{i\lambda}$ and the branch $\log(e^{i\lambda})=i\lambda$. Together with the convergent error bound, this yields $\log q\gg_\lambda\log C/\log\log C$. The total weight of these points therefore decays faster than every fixed inverse power of the logarithm. Transferring the second-moment bound to the first moment of the offsets still requires control of the phase-weighted logarithmic linearization error and of the log modulus of the mollifier itself. [Waldschmidt, Theorem 1.1, pp. 466–467](https://doi.org/10.1017/S1446788700021443) · [Derivation and rational interval check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7243880151)
+
 The integral at a fixed real part measures the first moment of the offsets. Fix the nonresonant frequency $\lambda>0$ as above. For sufficiently large $U$, set $L_U=\log U$, take $0\le a\le 1/2$, count zeros with multiplicity, and write $M_a(U,V)=\sum_{U<\gamma\le V}(\delta_\rho-a)_+e^{i\lambda\gamma}$. The same slit calculation (`ARGUED`) gives, uniformly for $U\le V\le 2U$,
 
 $$
@@ -300,6 +353,19 @@ $$
 $$
 
 At a fixed real part, each slit contributes the weight $\sinh(\lambda(\delta_\rho-a)_+)/\lambda$. Selberg's density estimate bounds the third absolute moment of the offsets and hence the linearization error. The logarithmic Euler series on the right edge contains only prime-power frequencies, so nonresonance bounds its integral uniformly. The horizontal edges cost $O_\lambda(L_U)$, with right limits at both heights recovering $(U,V]$. Thus the $O_\lambda(U/L_U)$ target at $a=1/L_U$ is equivalent to a first-moment estimate of the same order. Given the uniform threshold bound $|D_\lambda(u,V)-D_\lambda(u,U)|\ll_\lambda U$, splitting the layer integral at $u=4\log L_U/L_U$ yields $O_\lambda(U\log L_U/L_U)$. [Slit calculation and density estimate](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
+
+Using a mollifier to estimate the first offset moment requires control of small values in the phase-weighted log modulus. A fixed range of depths can be treated separately. Fix the two-clock difference $\lambda=\theta_{804}-\theta_{724}$ and $a=1/L_U$, and set $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$, using Baluyot's original weights with length parameter $y=U^{1/4}$. For $U\le V\le 2U$, integrate $e^{i\lambda t}\mathbf1_{H(t)<e^{-2s}/4}$ first over depths $0\le s\le 1$ and then over height. If $H_c$ is $H$ clipped to $[A,B]=[e^{-2}/4,1/4]$, the resulting signed integral $I$ equals $\int_U^V e^{i\lambda t}\tfrac12\log(B/H_c)\,dt$. This also covers $H=0$, which contributes the full unit of depth. [Baluyot, p. 17, equations (1.2.6)–(1.2.7)](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=183460&itemId=33320#page=26)
+
+Write $H_c=(A+B)/2+(B-A)\cos u/2$ with $u\in[0,\pi]$. Taking $\cos u$ as the first-step inner product of the unit quaternion orbit in *Omega Mathematics* §5.4 gives $T_n(\cos u)=\cos(nu)$ as its $n$th reading. Set $C_n=\int_U^V e^{i\lambda t}\cos(nu(t))\,dt$ and $W=\int_U^V e^{i\lambda t}\,dt$. With $q_0=(1-e^{-1})/(1+e^{-1})$, we have $H_c/B=|1+q_0e^{iu}|^2/(1+q_0)^2$. The logarithmic series and $|C_n|\le V-U$ give the following direct derivation (`ARGUED`). [Chebyshev formula in *Omega Mathematics* §5.4](https://github.com/the-omega-institute/trureturing-books/blob/ff56d868871dc26a32772455db67e22b8358a81d/books/omega-math/en/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
+
+$$
+\begin{aligned}
+I &= \log(1+q_0)W-\sum_{n=1}^{N}(-1)^{n+1}\frac{q_0^n}{n}C_n+R_N,\\
+|R_N| &\le \frac{(V-U)q_0^{N+1}}{(N+1)(1-q_0)}.
+\end{aligned}
+$$
+
+With $N=\lceil\log L_U/|\log q_0|\rceil$, the $W$ term and the tail are already $O_\lambda(U/L_U)$, leaving the finite weighted sum to estimate. The clipping threshold explains why this step needs new readings. Take $\phi=\lambda t/m$ and $H=B(1+\cos\phi/2)$ for even $m\ge6$. This model crosses the upper threshold $B$ only. The raw powers $H^j$ with $j<m$ have no $m$th harmonic, so their phase-weighted integrals vanish over whole periods. The derivative of the clipped logarithm has a jump of size $1/4$ at $\phi=\pi/2$. Integration by parts gives $I/(V-U)=-\cos(m\pi/2)/(4\pi m^2)+O(m^{-3})$ over whole periods. Choosing the smallest even $m>N$ with $m\ge6$ gives a normalized error of order $N^{-2}$. The finite weighted sum for the actual $\zeta M$ still requires an estimate. [Integration by parts and numerical checks](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244339442)
 
 At $a=1/L_U$, adding a phase to the mollified second moment gives a different arithmetic reading (direct derivation, `ARGUED`). Use Baluyot's mollifier with $y=U^\theta$ and $0<\theta<4/7$. At frequency $\log(p/q)$ for coprime $p>q>1$, the total indices $m,n$ on the two sides resonate exactly when $qm=pn$. For mollifier indices $h,k$, the weight is determined by $\gcd(qh,pk)$. The Cauchy convolution from *Omega Mathematics* §8.1 records the four ways each prime can occur in $h,k$. A prime divisor on each side cancels one Mellin pole, leaving a convolution integral shared by the direct and dual terms. When $p,q$ are powers of distinct primes, this integral is a cross-correlation of positive kernels and is strictly positive.
 
@@ -330,6 +396,17 @@ $$
 $$
 
 The model $H=c+d\cos(\lambda t/(N+1))$ attains the order of the truncation error. Over whole periods, $W$ and the first $N$ values of $C_n$ vanish, while $D(s)=-(V-U)\sin((N+1)u)/(\pi(N+1))$ has an absolute integral of order $(V-U)/(N+1)$. With $N=\lceil L_U\rceil$, a uniform $O(U/L_U)$ bound for the square root of the weighted sum for the actual $Z$ would therefore control this part of the small-value integral. That same-frequency estimate remains open. [Derivation and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244202454)
+
+The first clipped reading $C_1$ can be approximated by finitely many moments of the raw squared modulus if the squared modulus is bounded and the time spent near either clipping level decreases linearly with the width of the neighborhood. Assume $0\le H\le2B$ and that, on $[U,2U]$, the time for which $H$ lies within $\varepsilon$ of $\{A,B\}$ is at most $KU\varepsilon$, with $K$ fixed. Write $H=B(1+\cos v)$ and set $R_n=\int_U^V e^{i\lambda t}T_n(H(t)/B-1)\,dt$. The first-step inner product in §5.4 of *OMEGA Math* is now the raw coordinate $\cos v$, so the step-$n$ inner product is a degree-$n$ polynomial of the raw squared modulus. The clipped coordinate above gives the target $C_1$.
+
+Apply the same even Jackson kernel to the clipping function in $v$. Away from a corner, its centered second difference with step $s$ is $O(s^2)$. When the difference straddles a corner, it can be $O(|s|)$. In this case $H$ lies within $B|s|$ of a clipping level, so the integrated difference is still $O(U s^2)$. The kernel's second moment is $O((N+1)^{-2})$, and the clipping function's $n$th cosine coefficient is $O(n^{-2})$. The resulting estimate holds uniformly for $U\le V\le2U$ (hand derivation, `ARGUED`).
+
+$$
+|C_1|\ll \frac{(1+K)U}{(N+1)^2}+|W|+\sum_{n=1}^N\frac{|R_n|}{n^2},
+\qquad N\ge1.
+$$
+
+Taking $N=\lceil\sqrt{L_U}\rceil$ makes an $O_\lambda(U/L_U)$ bound for the weighted sum of raw readings sufficient. Let $H=B(1+\cos(\lambda t/m)/2)$, where $m$ is the smallest even integer greater than $N$. Over whole periods the model satisfies the time bound, and $W$ and the first $N$ raw readings all vanish. Clipping at the upper level $B$ gives $C_1/(V-U)=B(-1)^{m/2}/(2\pi d(m^2-1))$ by direct integration, attaining the quadratic error order. For the actual $\zeta M$, the same-frequency second moment supplies information about $R_1$ alone. Applying the criterion still requires bounds for the part where $H$ exceeds the fixed interval, the time near the two clipping levels, and the higher raw readings. [Derivation and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244477073)
 
 For the actual zeta zeros, retaining the real-part weights recovers the endpoint term on average over heights without using RH. Let $S(t)$ be the argument term in the Riemann–von Mangoldt formula. Away from zero ordinates, $N(t)=1+\vartheta(t)/\pi+S(t)$, with $\vartheta$ the Riemann–Siegel theta function. Subtract the smooth endpoint term from the weighted sum
 

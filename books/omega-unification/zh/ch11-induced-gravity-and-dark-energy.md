@@ -44,6 +44,12 @@ $$
 
 连实测普朗克质量平方的百万分之 $6.69$ 都达不到！（作为对照，早期两档矢量状交汇谱的诱导牛顿倒数更是不足观测值的 $1.591\times 10^{-11}$。）
 
+在自由、最小曲率耦合的重狄拉克模型中，把表示 $R$ 的平方质量移动 $\sigma+\eta\Xi_R$，其中 $\sigma$ 是普适位移，$\Xi_R=2Y_R^2-5C_2(R)/12$ 由超荷与色二次卡西米尔决定。将 $(Q,u^c,d^c,L,e^c)$ 的规范极化按 $(-3,1,-1,1,2)$ 加权，再把三个高度的结果作带符号组合。在同一有限固有时带内，这个组合对欧氏动量平方的零动量斜率等于归一化曲率响应的 $1/30$。后者等于 $6\pi$ 乘以牛顿项在零源处对 $\sigma,\eta$ 的混合导数的加权和，两边使用相同的三高度权。十九站壳在极点有五条固定闭路，能读出这五个源值。每条闭路的相位在整个高度区间内固定。对荷 $q=6Y_R$ 的读数 $2-2\operatorname{Re}(U^q)$ 作有理加权，其中 $U$ 是荷一闭路相位。一组单位根相位的实现最长走 120 条原边，五个权的绝对值之和仅为 $23/24$。其他站沿辐边往返极点，就可把同一源逐站对角施加，每条闭路多走两步。放开单位根限制，极点处五条四步闭路也能精确实现同一源。若每条完整闭路的读数误差可在 $[-\varepsilon,\varepsilon]$ 内独立变化，则极点处任何仅用至多四步静态闭路的此类有理加权实现，其最坏输出误差都超过 $6.38\times10^{13}\varepsilon$（$\varepsilon>0$）。由原物质作用选出这些闭路耦合及其系数，仍是开放问题。 [共用质量源的曲率与规范响应](https://github.com/the-omega-institute/trureturing-experiments/blob/66bb702a7e8dbe4f567fb3fb586cd992e4d614bc/experiments/ch39-omega-research/replay/ch39-three-height-polarization-sign.py) · [五条有限阶闭路](https://github.com/the-omega-institute/trureturing-experiments/blob/3e6b9647b48f7e9fe1816c14366be08e8318b986/experiments/ch39-omega-research/replay/ch39-shell-casimir-mass-source.py) · [四步读数的误差下界](https://github.com/the-omega-institute/trureturing-experiments/blob/a935af5b4bdb45ad384c4b72795af005ab454088/experiments/ch39-omega-research/replay/ch39-four-step-casimir-source.py)
+
+这五个质量系数也可由同一对背景确定。在完整规范群的 $SU(5)$ 嵌入中，超荷生成元 $6Y=\operatorname{diag}(-2,-2,-2,3,3)$ 的基本五维平方迹为 30。取整数无迹色对角生成元的等权混合，使其平均五维平方迹同为 30。将各表示的迹除以维数后，色三重态及反三重态的色二次矩均为 10，色单态的为零。因此对这五个场，$\Xi_R=(q^2-10\,\mathbf{1}_{\rm colored})/18$。取原壳一条四步静态闭路的相位，在两种背景中对其重复绕行的归一化角色的实部作同一有理加权，便能精确读出此二次矩差。选取等平方迹背景、将角色差耦合到平方质量并确定耦合强度，仍需原物质作用给出。 [等平方迹背景与有理角色读数](https://github.com/the-omega-institute/trureturing-experiments/blob/1883bb7330e1f3b01b44d8ed1693bde990a93f04/experiments/ch39-omega-research/replay/ch39-equal-index-color-source.py)
+
+若按原十九站磁拉普拉斯 $L_q$ 逐边传播，一步取 $P_q=I-L_q/36$，在同一制备下用两绕返回减去一绕返回并合计所有起点，得到 $D_k=\operatorname{Tr}(P_2^k-P_1^k)$。荷一目标要求负号，而 $D_0=D_1=D_2=0$，从第三至第十一步即使任意选取两钟相位也始终为正。首次能取负的是第十二步，第 396 个正零点就给出一例。在证书所列的另六个零点高度上，任意非负混合高度、热时间或传播步数，即使各高度分别选权，也达不到所需负号。在其中第 2,346,228 个零点，即便按任意经典概率选择起点，仍得不到负号。若预先按选定的概率和相对正负号制备实两站叠加态的混合，一步传播即可得到五场目标方向的同一个正倍数。原作用仍须选出这些制备权。 [全相位步数界与六高度全时核验](https://github.com/the-omega-institute/trureturing-experiments/blob/6f7a975ec769527cc54aa000ce29b06d06a52102/experiments/ch39-omega-research/replay/ch39-native-winding-heat-order.py) · [单站概率与两站干涉](https://github.com/the-omega-institute/trureturing-experiments/blob/6a73fcb699e6399e04aae3333d05cbb55a9fd01c/experiments/ch39-omega-research/replay/ch39-native-winding-preparation.py)
+
 同样巨大的数量级鸿沟也出现在几何一侧。回到[第十章](ch10-regge-gravity-and-spin2.md)带有局部形状界 $\chi_\sigma \ge 1/16$ 的四维连续平方边长雷吉模型，取六个牛顿匹配零点共用的刚度区间 $\lambda \in [30484476, 30484477]$，并以宇宙学体积系数 $L_*$ 将平均四体积锚定在平直参考体积 $V_b = n/\sqrt{5}$。对整体缩放 $q \mapsto s q$ 在 $s = 1$ 求导给出精确的尺度恒等式 $2L_*\mathbb{E}V = M + \xi\lambda\tau\mathbb{E}S$（$M = 15n$ 为边数），配合大偏差下界把 $L_*/\lambda$ 严格夹在 $(1/50, 600)$ 之内。按牛顿标定 $M_P^2 a_{\mathrm{lat}}^2 = 8\pi\lambda$ 恢复物理单位后，裸宇宙学系数满足（[微观体积系数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-cosmological-volume-scale.py)）
 
 $$
@@ -312,43 +318,62 @@ $$
 
 有无零梯度时，符号归约均只需 $A<0$ 和小截止负权存在。上述两道矩界直至 $T=T_*$ 仍保证这两点，切线、割线与受限支撑上的积分界也仍给出矛盾。因此，任何满足五矩与严格半权间隔的四点内布局都须有 $T>T_*$，包括角点牛顿二阶量为零的布局。 [预算下界的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2157#issuecomment-7240392121)
 
-四点严格半权的总变差可以沿配对布局逐步降低。固定 #11661 可见谱、零裸项和无隐场，令 $t_j=\log x_j$。在 $t_1$ 近 $-14.99012$、$t_2$ 近 $-13.73850$ 的解支上，取 $(1,3),(2,4)$ 配对，使每对内部的牛顿斜率相消。**手工消元与区间计算。** 在 $t_3\in[-5.67,-5.64]$、$t_4\in[-10^{-3},0]$ 内，归一与牛顿标定确定两对的总权重，余下的两条真空矩确定前两个节点。此解支的总变差随 $t_4$ 严格下降，而 $t_4=0$ 上的代价曲线严格凸，两端导数异号。闭包的唯一极小点位于 $t_3\in(-5.65655,-5.65653)$，其总代价在 $1\,030\,993.777$ 与 $1\,030\,993.778$ 之间。记此点为 $(t_3^*,0)$，代价为 $T_{\inf}$。要求 $x_4<1$ 时，固定 $t_3=t_3^*$，令 $x_4\to1^-$ 即可逼近这一未取到的下确界。 [局部延续与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2207#issuecomment-7241039259)
-
-代价余量约束两种位移的方式不同。令 $u=t_3-t_3^*$、$v=-t_4$。区间计算夹定全矩形上的 $-\partial_4 T$ 介于 $2500$ 与 $2900$ 之间，边界 $t_4=0$ 上的 $\partial_{33}T$ 介于 $4000$ 与 $6500$ 之间。先沿第四坐标积分，再沿边界从驻点积分两次，得到
-
-$$
-2500v+2000u^2\le T-T_{\inf}\le2900v+3250u^2.
-$$
-
-沿内点路径 $(u,v)=(0,s)$ 和 $(s,s^4)$ 令 $s\to0^+$，代价余量分别与 $s$ 和 $s^2$ 同阶。因此第四截止到边界的位移至多为代价余量的线性量级，第三截止沿边界方向的位移至多为其平方根量级，两种收敛阶均为最优。 [代价界的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2344#issuecomment-7242276206)
-
 在小截止下限的延续区间 $0\le\delta\le10^{-14}$ 内，四个接触矩向量线性无关，把任一内点的矩导数添为第五列都能张成五维矩空间。可用这两个秩条件解释延续方程的雅可比为何可逆。记 $A$ 为接触矩阵，$B$ 为内点矩导数矩阵。在齐次线性化方程中，接触值固定给出 $A^{\mathsf T}y=0$，其中 $y$ 为对偶系数的增量。消去内点位移后，与 $y$ 配对得到 $\sum_i(-w_i/c_i)((B^{\mathsf T}y)_i)^2=0$，其中 $w_i$ 是内点权重，$c_i$ 是对偶函数在该点对数截止变量的二阶导数。区间证书给出 $-w_i/c_i>0$，故 $B^{\mathsf T}y=0$。联合张成迫使 $y=0$，非零曲率迫使位移为零，接触列的独立性迫使权重增量为零。 [秩与曲率的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362)
 
 固定 #11661 可见谱、零裸项和无隐场时，即使要求严格斜率间隔平分绝对牛顿斜率权重，四点布局的总变差也能低于 $1\,031\,000$。**手工消元与区间计算。** 取 $t_j=\log x_j$，固定 $t_3=-5.66$、$t_4=-10^{-7}$。记 $a_j=p_jDk(x_j)$、$b_j=p_jDw(x_j)$，其中 $D=x\,d/dx$，$k,w$ 是单点的牛顿与真空读数。令 $a_1=-a_3$、$a_2=-a_4$，由 $DW=0$ 确定两对梯度的比例。权重归一后，Arb 区间计算在 $t_1\approx-14.99011407$、$t_2\approx-13.73849598$ 附近认证精确根，同时满足 $K=1$ 和 $W=10^{-122}$。四枚截止互异且均在 $(0,1)$ 内。
 
 斜率比 $s_j=b_j/a_j$ 满足 $s_4<s_3<0<s_1<s_2$，因此中间的间隔把两对梯度分别切成等幅反号的两半。每对梯度都在同一权重部分内抵消，故两部分各自的牛顿斜率积分都为零。唯一的一阶最优速度 $v=(1,-1,1,-1)$ 在四个坐标上都触及位移上限，牛顿二阶项 $\tfrac12v^{\mathsf T}\nabla^2K(0)v$ 在 $(-0.37017,-0.37016)$ 内。总变差在 $1\,030\,993.80749$ 与 $1\,030\,993.80750$ 之间。 [消元推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2187#issuecomment-7240654018)
 
-在上述五矩下，若正负部各有两个内截止并各自牛顿驻定，则 $T\le1\,030\,993.778$ 强制权重按截止递增排成 $(-,+,-,+)$，并把布局定位到同一解支。**手工推导与区间计算。** 每对的牛顿斜率各自相消，因此可给正权对和负权对使用不同的斜率系数。令 $d=Dk$、$\ell=Dw$、$h=w-\ell/2$，取 $F_\pm=k-d+\alpha h+\beta\ell+\lambda_\pm d$。若负权绝对质量为 $N$，正权质量就是 $N+1$。以横线表示对内按绝对权重取归一平均，五矩把 $(N+1)\overline{F_+}-N\overline{F_-}$ 固定为 $1+\alpha c$，其中 $c=10^{-122}$。每对分居 $d$ 的唯一零点两侧。矩界先把负权早节点限制在 $\log x>-15.4$。若正权早节点落到 $\log x\le-18$，则 $DW=0$ 要求它的搭档位于 $\log x>-10$，此时配对的权重比例又迫使 $W<0$。排除这一端后，四个节点到相应响应界的加权缺口总和小于 $6\times10^{-10}$。配对比例约束各节点的质量，先定位两枚早节点，再定位两枚晚节点，得到上述交错次序。 [全域定位的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2245#issuecomment-7241270934) · [次序判定的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2291#issuecomment-7241661527)
+以下固定 #11661 的 16 重标量可见谱、零裸项与无隐场。谱重建对十九点壳的全部 18 条径向边施加同一刚度修正，并在每个带电层按变换后质量排序、去掉最轻三条。取四枚互异内截止 $0<x_1<x_2<x_3<x_4<1$，保留归一及 $K=1$、$W=c=10^{-122}$、$DK=DW=0$。若正负部各有两点，且各自的牛顿斜率积分为零，则预算 $T\le B=1\,030\,993.778$ 强制权重按截止递增排成 $(-,+,-,+)$，同号配对为 $(1,3),(2,4)$。 [固定谱重建](https://github.com/the-omega-institute/trureturing-books/issues/1982#issuecomment-7239007009)
 
-由此，$t_1,t_2$ 落在唯一根盒内，$t_3\in[-5.67,-5.64]$，$t_4\in[-10^{-3},0)$。沿该解支增加 $t_4$ 会严格降低总变差。闭包的边界 $t_4=0$ 上有唯一极小布局，因此正负部各有两个内截止且各自牛顿驻定这一类的全域下确界介于 $1\,030\,993.777$ 与 $1\,030\,993.778$ 之间。所有最小化序列都趋于该布局，合法内点只在 $x_4\to1^-$ 时逼近下确界。 [边界极小值的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2207#issuecomment-7241039259)
+令 $t_j=\log x_j$。因为 $d=Dk$ 在 $-\infty<t\le0$ 上只有一个零点，每个同号对分居零点两侧。记早、晚节点为 $e_\pm,l_\pm$，由斜率相消知晚节点占该对绝对质量的比例为 $d(e_\pm)/(d(e_\pm)-d(l_\pm))$。**手工推导与区间计算。** 对 $F_\pm=k-d+\alpha h+\beta\ell+\lambda_\pm d$，允许两部的斜率系数 $\lambda_\pm$ 不同。若负部质量为 $N$，正部质量 $P=N+1$，两部的绝对质量归一平均满足 $P\bar F_+-N\bar F_-=1+\alpha c$。矩界先给出 $e_->-15.4$、$l_->-10$，并夹定 $(N/P)\bar\ell_->3\times10^{-10}$、$(N/P)\bar h_->5\times10^{-13}$。若 $e_+\le-18$，正部必须把晚点放到 $l_+>-10$ 才能满足 $DW=0$，但斜率相消所给的晚点权重又使 $W/P<-3.97\times10^{-13}$，与 $W=c>0$ 矛盾。 [两条真空矩的截断论证](https://github.com/the-omega-institute/trureturing-books/issues/2291#issuecomment-7241661527)
 
-共同标度的驻定仍允许对单个截止的移动高度敏感。对单独检验截止敏感性的四点算例，移动最敏感的截止，相对移动不到 $8.6\times 10^{-120}$ 曲率就已转负，比上表的通用上界小 $800$ 倍以上，与 $311$ 单态实例同量级，截止之间的比值须精确到约 $120$ 位。$10^{-122}$ 的微调没有减少，只是转移并分摊到截止比值与权重上（[共同标度驻定及其代价](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/%E4%B8%A4%E7%82%B9%E6%88%AA%E6%AD%A2%E5%9C%A8%E5%8C%B9%E9%85%8D%E7%89%9B%E9%A1%BF%E9%A1%B9%E6%97%B6%E4%B8%8D%E8%83%BD%E9%A9%BB%E5%AE%9A%E7%9C%9F%E7%A9%BA%E8%AF%BB%E6%95%B0%E8%80%8C%E5%9B%9B%E7%82%B9%E6%B5%8B%E5%BA%A6%E5%AF%B9%E5%85%B1%E5%90%8C%E6%88%AA%E6%AD%A2%E6%A0%87%E5%BA%A6%E4%B8%80%E9%98%B6%E9%A9%BB%E5%AE%9A.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/ch39-cutoff-scale-stationarity.py)）。
+排除小截止尾部后，可在相应支撑上使用 $F_->L=-0.00000199485127795$ 和 $F_+<U=-0.00000005497337194$。固定 18 边谱上，原常数也成立，给出的缺口上界小于 $6\times10^{-10}$。只修正 3 条径向边或完全省去修正时，原负部下界会失效。使用上述宽界时，四点的带权缺口均为正，总和为 $PU-NL-(1+\alpha c)<7\times10^{-10}$。把区间外的点态缺口乘以斜率相消给出的质量下界，先将 $e_-,e_+$ 分别夹入 $[-14.99020,-14.99004]$、$[-13.73858,-13.73842]$，再将 $l_-,l_+$ 分别夹入 $[-5.67,-5.64]$、$[-10^{-3},0)$。四个区间互不相交，因而同时确定两端的次序。 [带权缺口推导](https://github.com/the-omega-institute/trureturing-books/issues/2245#issuecomment-7241270934) · [固定谱与响应界复算](https://github.com/the-omega-institute/trureturing-books/issues/2380#issuecomment-7244065182)
 
-在上述配对布局中，若给总变差设预算 $B=1\,030\,993.778$，上述配对及权重符号容许把第四截止压低多少？**手工推导与区间计算。** 规定 $x_4\le e^{-\rho}$，其中 $\rho\ge0$。满足五矩且 $T\le B$ 的布局恰在 $\rho\le\rho_*$ 时存在，其中
+这一定位把所有预算内布局送入同一解析解支。给定 $t_3,t_4$，归一与牛顿标定确定两对总权重，余下两条真空矩在共同根盒内唯一确定 $t_1,t_2$。总变差随 $t_4$ 严格下降，$t_4=0$ 的代价曲线严格凸且两端导数异号。闭包中的唯一极小布局位于 $(t_3^*,0)$，其中 $t_3^*\in(-5.65655,-5.65653)$，代价 $T_{\inf}\in(1\,030\,993.777,1\,030\,993.778)$。由于它严格低于预算，任何更低的候选和任一最小化序列的尾部都必须经过同一定位。在严格内点类中，固定 $t_3=t_3^*$ 并令 $x_4\to1^-$ 可逼近全域下确界。严格内点不取到该值，所有最小化序列都趋于这个闭包布局。解支上的严格斜率间隔平分绝对梯度权重。结合前述异号配对排除，同一下确界也适用于四个斜率贡献均非零的严格半权类。 [异号配对排除](https://github.com/the-omega-institute/trureturing-books/issues/2270#issuecomment-7241422759) · [根支与闭包极小值](https://github.com/the-omega-institute/trureturing-books/issues/2207#issuecomment-7241039259)
+
+代价余量对两种位移的约束不同。令 $u=t_3-t_3^*$、$v=-t_4$。全矩形上的 $-\partial_4T$ 介于 $2500$ 与 $2900$ 之间，$t_4=0$ 上的 $\partial_{33}T$ 介于 $4000$ 与 $6500$ 之间。先沿第四坐标积分，再沿边界从驻点积分两次，得到
 
 $$
-2.0364717006\times10^{-7}<\rho_*<2.0364717126\times10^{-7}.
+2500v+2000u^2\le T-T_{\inf}\le2900v+3250u^2.
 $$
 
-在阈值处只有一种布局，且 $t_4=-\rho_*$、$T=B$。这是因为解支的代价随 $t_4$ 严格降低，在阈值附近只需比较 $t_4=-\rho$ 上的最小值。用《OMEGA 数学》§7.1.1 的截断乘积与有限逆计算实系数热响应射流，消去前两点后读出第三坐标的代价曲率。区间证书将极小点定位在严格凸的区间，再夹定最小代价穿过预算的位置。继续压低上限只会缩小可行集。 [射流运算](https://github.com/the-omega-institute/trureturing-books/blob/94ad6c52db61555ca7d9365a64ff9764e488bfd1/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [模型推导与阈值复算](https://github.com/the-omega-institute/trureturing-books/issues/2411#issuecomment-7242695596)
+沿内点路径 $(u,v)=(0,s)$ 和 $(s,s^4)$ 令 $s\to0^+$，代价余量分别与 $s$ 和 $s^2$ 同阶。因此第四截止的位移至多为余量的线性量级，第三截止的位移至多为余量的平方根量级，两阶均为最优。 [代价界的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2344#issuecomment-7242276206)
 
-阈值附近，第四截止的剩余移动量为 $O(\delta)$，第三截止为 $O(\sqrt{\delta})$，其中 $\delta=\rho_*-\rho$。因此在 $(s,r)=(t_3,-t_4)$ 平面中，同时满足 $r\ge\rho$ 和预算的区域迅速收缩。**手工推导与区间计算。** 写 $V(s,r)=T(s,-r)$，在阈值极小点 $(s_*,\rho_*)$ 记 $a=V_r>0$、$b=V_{ss}>0$。等预算边界 $r=g(s)$ 在该点的曲率为 $-b/a$。令 $z$ 为带 $s-s_*$ 符号的 $\sqrt{\rho_*-g(s)}$，则 $ds/dz$ 在零点为 $\sqrt{2a/b}$。沿第三坐标积分可行高度 $\delta-z^2$，其中 $ds/dz$ 的奇次项在对称积分中抵消，得到对数坐标面积
+现在对同一类布局加上硬上限 $x_4\le e^{-\rho}$，其中 $\rho\ge0$。预算内布局存在，当且仅当 $\rho\le\rho_*$，其中唯一的交点满足
+
+$$
+2.0364717066\times10^{-7}<\rho_*<2.0364717097\times10^{-7}.
+$$
+
+此夹界落在 $(2.0364717006,2.0364717126)\times10^{-7}$ 内。对 $0<\rho\le\rho_*$，唯一的全域最优布局取 $t_4=-\rho$，其第三坐标 $t_3(\rho)$ 是上限切片上唯一的代价驻点。沿这条驻点曲线，最小代价 $m(\rho)=T(t_3(\rho),-\rho)$ 严格上升，在 $\rho=\rho_*$ 达到 $B$，此时预算只容许该布局。任何足以与此段驻点竞争的布局都在预算内，故已落入唯一根支。更紧的上限只会缩小可行集，排除全部预算内布局。含零斜率贡献的严格半权布局在此预算内是否可行，以及更紧上限下的超预算最优代价，仍待确定。 [阈值推导与初始夹界](https://github.com/the-omega-institute/trureturing-books/issues/2411#issuecomment-7242695596) · [交点精细夹界](https://github.com/the-omega-institute/trureturing-books/issues/2380#issuecomment-7244065182)
+
+硬上限收紧时，第三截止也严格向小值移动。把《OMEGA 数学》§7.1.1 的截断乘积与有限逆用于实系数热响应射流，逐阶消去前两点。以下记 $T_i,T_{ij}$ 为消元后代价在 $(t_3^*,0)$ 的一、二阶偏导。从 $\partial_3T(t_3(\rho),-\rho)=0$ 得
+
+$$
+t_3(\rho)=t_3^*+\frac{T_{34}}{T_{33}}\rho+O(\rho^2),\qquad
+m(\rho)=T_{\inf}-T_4\rho+\frac12\left(T_{44}-\frac{T_{34}^2}{T_{33}}\right)\rho^2+O(\rho^3).
+$$
+
+区间计算给出 $T_{34}/T_{33}\approx-0.539828$、$-T_4\approx2680.956$，二阶代价系数约为 $626.859$。允许第三截止调整所节省的二阶代价系数为 $T_{34}^2/(2T_{33})\approx724.305$。对 $0<\rho\le\rho_*$，$m(\rho)-(T_{\inf}-T_4\rho)$ 介于 $149\rho^2$ 与 $1091\rho^2$ 之间。 [射流运算](https://github.com/the-omega-institute/trureturing-books/blob/94ad6c52db61555ca7d9365a64ff9764e488bfd1/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [实热响应与灵敏度复算](https://github.com/the-omega-institute/trureturing-books/issues/2380#issuecomment-7242491058)
+
+当 $\delta=\rho_*-\rho$ 趋于零时，可行区的高度为 $O(\delta)$，宽度为 $O(\sqrt{\delta})$。在对数坐标 $(s,r)=(t_3,-t_4)$ 中写 $V(s,r)=T(s,-r)$，并在阈值极小点 $(s_*,\rho_*)$ 记 $a=V_r>0$、$b=V_{ss}>0$。等预算边界 $r=g(s)$ 在该点的曲率为 $-b/a$。令 $z$ 为带 $s-s_*$ 符号的 $\sqrt{\rho_*-g(s)}$，则 $ds/dz$ 在零点为 $\sqrt{2a/b}$。积分可行高度 $\delta-z^2$ 时，$ds/dz$ 的奇次项在对称区间上抵消，得到
 
 $$
 A(\rho)=\frac43\sqrt{\frac{2a}{b}}\,\delta^{3/2}+O(\delta^{5/2}).
 $$
 
-首项系数在 $(1.38477211,1.38477213)$ 内。用两道抛物线包住等预算边界，对 $0<\delta\le10^{-10}$ 得到 $1.383\,\delta^{3/2}<A(\rho)<1.387\,\delta^{3/2}$。这里面积以 $ds\,dr$ 计，每一对可行坐标在预算内唯一确定前两枚截止与全部权重。 [面积推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2490)
+首项系数在 $(1.38477211,1.38477213)$ 内。用两道抛物线包住等预算边界，对 $0<\delta\le10^{-10}$ 得到 $1.383\,\delta^{3/2}<A(\rho)<1.387\,\delta^{3/2}$。面积以 $ds\,dr$ 计，每对可行坐标在预算内唯一确定前两枚截止与全部权重。 [面积推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2490#issuecomment-7243446134)
+
+共同标度的驻定仍允许对单个截止的移动高度敏感。对单独检验截止敏感性的四点算例，移动最敏感的截止，相对移动不到 $8.6\times 10^{-120}$ 曲率就已转负，比上表的通用上界小 $800$ 倍以上，与 $311$ 单态实例同量级，截止之间的比值须精确到约 $120$ 位。$10^{-122}$ 的微调没有减少，只是转移并分摊到截止比值与权重上（[共同标度驻定及其代价](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/%E4%B8%A4%E7%82%B9%E6%88%AA%E6%AD%A2%E5%9C%A8%E5%8C%B9%E9%85%8D%E7%89%9B%E9%A1%BF%E9%A1%B9%E6%97%B6%E4%B8%8D%E8%83%BD%E9%A9%BB%E5%AE%9A%E7%9C%9F%E7%A9%BA%E8%AF%BB%E6%95%B0%E8%80%8C%E5%9B%9B%E7%82%B9%E6%B5%8B%E5%BA%A6%E5%AF%B9%E5%85%B1%E5%90%8C%E6%88%AA%E6%AD%A2%E6%A0%87%E5%BA%A6%E4%B8%80%E9%98%B6%E9%A9%BB%E5%AE%9A.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/ch39-cutoff-scale-stationarity.py)）。
+
+改用原来的平方截止坐标时，面积元为 $dx_3\,dx_4=e^{s-r}ds\,dr$。记实际面积为 $A_x$，并用同一面积元计算二次边界 $r=\rho_*-b(s-s_*)^2/(2a)$ 在同一硬上限下的面积 $A_{x,2}$。令 $J_*=e^{s_*-\rho_*}$。**手工推导与区间计算。** 对上述固定谱、配对与预算，当 $0<\delta\le10^{-10}$ 时，
+
+$$
+0.485<\frac{A_x-A_{x,2}}{J_*\,\delta^{5/2}}<0.491.
+$$
+
+距阈值 $q=\rho_*-r$ 的切片两端为 $s=s_*+\psi(\pm\sqrt q)$，其中 $\psi(z)=s(z)-s_*$。用《OMEGA 数学》§8.1–8.2 的截断卷积和指数复合，比较 $e^{z^2+\psi(z)}$ 与二次边界的 $e^{z^2+p_1z}$，其中 $p_j$ 为 $\psi$ 的第 $j$ 阶系数。偶次格在两端相减时消去。指数复合使 $p_2$ 贡献三次项 $p_1p_2$。积分给出 $\frac45(p_3+p_1p_2)\in(0.48803,0.48805)$，这是归一化面积差的 $\delta^{5/2}$ 项系数。五阶导数的区间包络将余项绝对值限制在 $2.4\times10^7\delta^{7/2}$ 以内。 [推导与平方截止切片复算](https://github.com/the-omega-institute/trureturing-books/issues/2583#issuecomment-7244115951)
 
 若要求移动截止时牛顿标定始终精确等于 $K=1$，真空读数还能翻负吗？固定这些驻定解的有符号权重 $p_j$，记单点牛顿、真空响应为 $k,w$，则 $K=\sum_jp_jk(x_j)$、$W=\sum_jp_jw(x_j)$，沿标定面有 $C=W$。在对数坐标 $u_j=\log(x'_j/x_j)$ 中，记 $a_j=p_jDk(x'_j)$、$b_j=p_jDw(x'_j)$，其中 $D=x\,d/dx$。在内部正规点 $a\ne0$，允许的速度满足 $a\cdot v=0$。各坐标限速 $|v_j|\le1$ 时，最大的一阶真空下降率为 $\min_\lambda\sum_j|b_j-\lambda a_j|$。任取 $\lambda$ 即给出上界。取 $b_j/a_j$ 按 $|a_j|$ 加权的中位数（仅计 $a_j\ne0$），令非零剩余量对应的速度取其符号的相反数，中位数处的速度即可补足约束并达到上界。
 
