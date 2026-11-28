@@ -402,10 +402,32 @@ $$
 这为 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的独立谱路线划出一条具体边界：不能从有限维消元直接越过无限谱尾项。作为比较基线，[`lsernau/grh-lean` 的 `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) 以约 $7.6\times10^4$ 行代码覆盖经典 RH 与狄利克雷 GRH；它不提供这里所需的独立算子构造。本例也不指定实际零点谱，不证明或否定一般戴德金、Hecke 或 Artin GRH，不涉及零点单重性的解决。
 :::
 
-消元能量有限也未必有极小点；此时应问，在有限的内部响应范数下，能把能量压低到什么程度？
+Schur 能量下确界有限时，内部响应仍可能无法取得它。给内部响应规定范数预算后，最优响应可以由正则化方程确定。在 Schur 算例中取 $T=C^{1/2}$，并以 $d=-b$ 为数据。
+
+::: {.theorem #thm-ou-appb-schur-positive-budget title="每个正范数预算的唯一最优响应" lean="D5/S3/HilbertOperators/SchurTikhonovBudget.exists_unique_budget_pair"}
+设 $T$ 是实或复希尔伯特空间之间的有界线性映射，$d$ 不在 $T^*T$ 的实际值域内。对每个 $R>0$，恰有一对 $(\varepsilon,y_\varepsilon)$ 满足 $\varepsilon>0$、$\|y_\varepsilon\|=R$ 且
+
+$$
+(T^*T+\varepsilon I)y_\varepsilon=d.
+$$
+
+闭球 $\|y\|\le R$ 内的任何其他点，其 $q(y)=\|Ty\|^2-2\operatorname{Re}\langle d,y\rangle$ 值都严格更大。
+:::
+
+::: proof
+设 $0<\varepsilon<\eta$。把两个正则化方程相减，再用 $y_\varepsilon-y_\eta$ 配对。由 $T^*T$ 的正性得到
+
+$$
+\|y_\varepsilon-y_\eta\|^2\le\|y_\varepsilon\|^2-\|y_\eta\|^2.
+$$
+
+解的范数随参数增大而严格下降，并随参数连续变化。若在零端点仍有界，上式会使一列参数趋零的解满足柯西条件，极限便解出 $T^*Ty=d$。在另一端，$\varepsilon\|y_\varepsilon\|\le\|d\|$ 使范数趋于零。介值性与严格单调性共同给出每个正半径对应的唯一参数。在正则化的极小点处展开带惩罚项的二次型，即得球内每个其他点的正能量差。完整证明由 Lean 内核检查。
+:::
+
+无预算的能量下确界有限，当且仅当 $d\in\operatorname{ran}T^*$。下例对一个具体的谱计算趋近该下确界的速率。
 
 ::: {.example #ex-ou-appb-schur-norm-budget title="逼近 Schur 下确界的最优范数代价"}
-以下是手工推导（`ARGUED`），不属于 [@thm-ou-appb-schur-attained-minimum] 的有限维 Lean 结论。在实空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上仍取 $Ce_n=n^{-2}e_n$，但改取 $b_n=n^{-2}$。记 $E=\sum_{n\ge1}n^{-2}$。固定保留系数 $x=1$ 时，二次型 $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$（$a\in\mathbb R$）距下确界 $a-E$ 的能量差为
+下文手工推导趋近速率及其首项常数（`ARGUED`）。在实空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上仍取 $Ce_n=n^{-2}e_n$，但改取 $b_n=n^{-2}$。记 $E=\sum_{n\ge1}n^{-2}$。固定保留系数 $x=1$ 时，二次型 $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$（$a\in\mathbb R$）距下确界 $a-E$ 的能量差为
 
 $$
 D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
@@ -431,7 +453,7 @@ D(y)+h^2\|y\|^2
 \end{aligned}
 $$
 
-因此若 $\|y\|^2\le N(h)$，就有 $D(y)\ge D(z_h)$，且等号只在 $y=z_h$ 时成立。函数 $N$ 连续且严格递减；连续性由任意 $h\ge h_0>0$ 上的可求和控制 $h_0^{-4}n^{-4}$ 得到。下列估计给出 $h\downarrow0$ 时 $N(h)\to\infty$，而 $N(h)\le h^{-4}\sum n^{-4}$ 给出 $h\to\infty$ 时 $N(h)\to0$。故对每个 $R>0$，恰有一个 $h_R>0$ 满足 $N(h_R)=R^2$，且 $z_{h_R}$ 是球 $\|y\|\le R$ 上的唯一极小点。
+这里 $d=-b$ 属于 $T^*$ 的值域，因为 $(-n^{-1})_{n\ge1}$ 是一个 $\ell^2$ 原像。它不属于 $T^*T$ 的值域，因为原像只能是常数序列 $-1$。由 [@thm-ou-appb-schur-positive-budget]，对每个 $R>0$，唯一满足 $N(h_R)=R^2$ 的 $h_R>0$ 给出极小点 $z_{h_R}$。
 
 常数可由积分比较精确确定。取 $[0,\infty)$ 上的递减函数 $k(t)=(1+t^2)^{-1}$、$f(t)=(1+t^2)^{-2}$；代换 $t=\tan\theta$ 给出该区间上的积分分别为 $\pi/2$ 与 $\pi/4$。在长度为 $h$ 的区间上比较面积，利用 $k(0)=f(0)=1$，得
 
@@ -785,6 +807,123 @@ $$
 $$
 
 这个转换是锐的：在 $0<\delta\le L^{2d}$ 时，$\operatorname{diag}(\sqrt\delta/L^{d-1},L,\ldots,L)$ 取等号。若只固定行列式，二维模型 $A_\varepsilon=\operatorname{diag}(\varepsilon,\varepsilon^{-1})$（$0<\varepsilon\le1$）始终有 $\Delta=1$，但 $\sigma_1=\varepsilon\to0$。因此跨算术参数的一致恢复界还需同时控制 $\delta,L,d$。这个手算模型没有指定实际 theta 提升或黎曼零点；它说明把算术体积公式转成独立谱构造中的强制正性时，还必须提供哪一类定量输入。
+
+### B.2.3 辅助二次扭曲：让素数余项看见零点 {#sec-ou-appb-twist-noncancellation}
+
+[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)最终服务于素数余项的单侧上界。为什么以经典 $\zeta$ 为目标时仍保留二次域？关键在于余项变换所记录的是两组零点重数之差；若两组在同一点相消，单靠变换便看不见那个零点。约 $76\,000$ 行的[紧凑版证明](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md)用辅助扭曲的零密度估计解除这种抵消，未把 RH 作为输入。
+
+记 $\widetilde L_\xi=\operatorname{entireL}(\xi)$：非主特征时为 $L(s,\xi)$，主特征时为 $(s-1)L(s,\xi)$ 的整延拓。令 $m_\xi(s)=\operatorname{ord}_s\widetilde L_\xi\in\mathbb N$。对素数 $d$，写 $\chi_d(n)=(n/d)$，$\xi\chi_d$ 表示库中的 `quadTwist`，其模数为原模数乘 $d$。对 $M\ge1$，令 $R_{d,M}(x)=\operatorname{primeError}(d,M,x)$；它将权重 $\Lambda(n)(1-\chi_d(n))$ 在 $n\equiv1\pmod M$ 上的平滑素数和减去对数主项及 `logDerivMean` 给出的常数。下面三条接口分别控制极点、选择扭曲和排除极点。
+
+::: {.theorem #thm-ou-appb-twist-polar-bridge title="素数余项的极点、无零扭曲与单侧 Landau 引理" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.zero_density_quadTwist D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
+1. 设 $d$ 为素数，$d\equiv7\pmod8$，$M\ge1$ 且 $(M,d)=1$。则 $E(v)=R_{d,M}(e^v)$ 满足 `IsPolar`，其在 $\operatorname{Re}s>2$ 上的变换
+
+   $$
+   \Phi_{d,M}(s)=\int_0^\infty R_{d,M}(e^v)e^{(1-s)v}\,dv
+   $$
+
+   有亚纯延拓，在 $\operatorname{Re}s>0$ 内至多有简单极点，留数函数为
+
+   $$
+   r_{d,M}(s)=\frac{\sum_{\xi\bmod M}\bigl(m_\xi(s)-m_{\xi\chi_d}(s)\bigr)}{\varphi(M)s(1-s)}.
+   $$
+
+   减法在 $\mathbb C$ 中进行。`IsPolar` 还包含 $E$ 可测、$|E(v)|\le Ce^v$（$v\ge0$）与 $(s-1)\Phi_{d,M}(s)$ 在 $\operatorname{Re}s\ge1$ 附近解析；在 $s=1$ 该乘积取值为 $0$，故此处无极点，显示公式按库中除以零得 $0$ 的约定解释。
+
+2. 设 $N\ge1$、$\eta>0$、$y\in\mathbb R$，$\xi$ 为模 $N$ 的复特征。令 $B_{\xi,\eta,y}(x)$ 计数不超过自然数 $x$、满足 $d\equiv7\pmod8$ 与 $(N,d)=1$ 的素数 $d$，其中存在 $s\in\mathbb C$ 使 $\operatorname{Re}s\ge1/2+9\eta$、$|\operatorname{Im}s|\le y$ 且 $\widetilde L_{\xi\chi_d}(s)=0$。则
+
+   $$
+   B_{\xi,\eta,y}(x)=O_{N,\xi,\eta,y}\bigl(x^{1-\eta/2}\bigr)
+   \qquad(x\to\infty,\ x\in\mathbb N).
+   $$
+
+   再取 $\beta>1/2$ 与单位类 $a\in(\mathbb Z/N\mathbb Z)^\times$。假设每个满足 $d\equiv a\pmod N$ 的素数 $d$ 都有 $d\equiv7\pmod8$ 与 $(N,d)=1$。则存在这样的素数 $d$，使对**所有**模 $N$ 的特征 $\xi$ 及所有 $s\in\mathbb C$，都有
+
+   $$
+   \operatorname{Re}s\ge\beta,\quad |\operatorname{Im}s|\le y
+   \quad\Longrightarrow\quad \widetilde L_{\xi\chi_d}(s)\ne0.
+   $$
+
+3. 设实函数 $E$ 与留数函数 $r$ 满足 `IsPolar`，$b>0$。若每个实数 $x>b$ 都满足 $\operatorname{Re}r(x)\ge0$，且对所有充分大的 $v$ 有 $E(v)\le e^{(b-1)v}$，则 $\operatorname{Re}\rho>b$ 时 $r(\rho)=0$。
+:::
+
+::: proof
+第一款用特征正交性将素数和的变换写为对数导数之差；对数导数在零点的留数就是解析重数。第二款先由三线论证与二次特征均方估计得到坏素数的零密度界，再与单位同余类中的素数相比较；有限多个特征可以同时处理。第三款将单侧上界转为正测度的 Laplace 变换，利用其实轴收敛边界的奇点性质排除右侧极点。完整证明由 Lean 内核检查。
+:::
+
+**为什么总能选到辅助素数？（手工推导，`ARGUED`）** 固定第二款的 $N,\beta,y$，其中 $y\ge0$，选取
+
+$$
+0<9\eta<\min\{1,\beta-1/2\},\qquad \delta=\eta/2>0.
+$$
+
+令 $\mathcal B_{\beta,y}$ 为某个模 $N$ 特征的二次扭曲在目标半条带有零点的合条件素数集。因为 $1/2+9\eta<\beta$，每枚坏素数都被某个 $B_{\xi,\eta,y}$ 计入。模 $N$ 只有 $\varphi(N)$ 个复特征，故有限并集界给出
+
+$$
+\#\{d\le x:d\in\mathcal B_{\beta,y}\}
+\le\sum_{\xi\bmod N}B_{\xi,\eta,y}(x)
+\le Cx^{1-\delta}\qquad(x\ge x_0).
+$$
+
+常数 $C,x_0$ 允许依赖 $N,\eta,y$。仅说坏素数在整数中密度为零，还不足以同稀疏的素数比较；这里严格的幂次节省给出更强的可求和性。对充分大的整数 $k$，
+
+$$
+\sum_{\substack{2^k<d\le2^{k+1}\\d\in\mathcal B_{\beta,y}}}
+\frac{\log d}{d}
+\le C\,2^{1-\delta}(k+1)\log2\;2^{-k\delta}.
+$$
+
+右侧对 $k$ 可求和，有限低端项也有限。[选择定理的证明](lean:D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero)调用 Mathlib 的 `not_summable_residueClass_prime_div`：对单位类 $a$，$\sum_{d\equiv a\pmod N,\ d\ \mathrm{prime}}(\log d)/d$ 发散。该类的每枚素数都满足第二款的同余与互素条件，因此扣去坏素数后仍发散。合格辅助素数遂有无穷多枚，可避开任何预先指定的有限集合；这是上述计数界与发散性之间的手工推论。
+
+量词次序是先固定 $N,\beta,y$，再选择 $d$，同一个 $d$ 同时处理全部模 $N$ 特征。该估计没有给出同一个 $d$ 对所有高度与所有 $\beta>1/2$ 的统一选择，也没有给出有效的最小 $d$ 界：$\beta\downarrow1/2$ 时所选 $\eta$ 必须趋于 $0$，而高度 $y$ 进入三线论证中紧区域上的 Mellin 因子下界及起始门槛。固定有限高度的存在性正好足以检测一枚给定的假想偏轴零点。
+
+**经典 $\zeta$ 的标量检测器（手工推导，`ARGUED`）。** 第一款可以取 $M=1$，此时只有一个特征，$\widetilde L_1(s)=(s-1)\zeta(s)$。但不能把第二款的选择模数也直接设成 $N=1$：模 $1$ 的唯一同余类包含所有素数，并不强制 $d\equiv7\pmod8$。取 $N=8,a=7$，则假设成立。给定 $\beta>1/2$ 与 $y\ge0$，第二款选出一个 $d$，使模 $8$ 主特征 $\xi_0$ 的扭曲在指定半条带上无零点。
+
+从绝对收敛的 Euler 乘积并经解析延拓，得到
+
+$$
+L(s,\xi_0\chi_d)=(1-2^{-s})L(s,\chi_d).
+$$
+
+这里 $d\equiv7\pmod8$ 给出 $\chi_d(2)=1$；扭曲非主，故这里的 $L$ 就是相应的 $\widetilde L$。当 $\operatorname{Re}s>0$ 时，$|2^{-s}|<1$，Euler 因子不为零。因此所选 $d$ 也使模 $d$ 的 $L(s,\chi_d)$ 在同一半条带无零点。这个 Euler 因子比较是上述接口之间的手工推导，并非第二款另行陈述的结论。
+
+**同一辅助素数兼顾分裂与不抵消（手工推导，`ARGUED`）。** 为使这一检测器与[第 3 章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)的候选几何模数 $N_0=1680$ 相容，固定 $\beta>1/2,y\ge0$，取选择模数 $S=18480$。同余类 $a=9239$ 是模 $S$ 的单位：$S=16\cdot3\cdot5\cdot7\cdot11$，$a\equiv7\pmod{16}$，且模每个奇素因子均为 $-1$。该类每枚素数都有 $d\equiv7\pmod8$ 与 $(S,d)=1$，因此第二款能选出一枚 $d$，使全部模 $S$ 特征的扭曲在指定半条带上同时无零点。
+
+写 $d=9239+18480k$，其中 $k\in\mathbb N$，则 $d+1=840(11+22k)$，故
+
+$$
+d\equiv839\pmod{1680},\qquad d\equiv-1\pmod{11},\qquad
+1680\mid2(d+1),\quad1680\nmid d+1.
+$$
+
+对 $K=\mathbb Q(\sqrt{-d})$，补充律给出 $\chi_d(2)=1$。在 $p=3,5,7,11$ 处，二次互反律给出 $\chi_d(p)=(-d/p)=(1/p)=1$。于是所有小于 $13$ 的素数均分裂，包含从 $N_0$ 中删去的 $11$。而 $N_1=N_0\,3^{\lfloor\log_3 r\rfloor+5}2^r$（$r\in\mathbb N$）的素因子仍只可能是 $2,3,5,7$。
+
+在 $S$ 上的选择也控制 $N_0$ 所需的扭曲。对模 $N_0$ 特征 $\xi$，记其升到模 $S$ 的特征为 $\xi^\uparrow$。由 Euler 乘积及解析延拓，
+
+$$
+L(s,\xi^\uparrow\chi_d)
+=\bigl(1-\xi(11)11^{-s}\bigr)L(s,\xi\chi_d).
+$$
+
+因 $d\nmid S$，两侧扭曲均非主特征；其中已使用 $\chi_d(11)=1$。当 $\operatorname{Re}s>0$ 时，$|\xi(11)11^{-s}|\le11^{-\operatorname{Re}s}<1$，故两者在此区域的零点一致。每个 $\xi^\uparrow$ 都在选择范围内，因此同一枚 $d$ 使所有模 $1680$ 特征的扭曲无零点。对标量余项 $M=1$，所选模 $S$ 主特征给出
+
+$$
+L(s,\xi_{0,S}\chi_d)
+=\prod_{p\in\{2,3,5,7,11\}}(1-p^{-s})L(s,\chi_d).
+$$
+
+这些因子在同一右半平面也都不为零。
+
+这不以 RH 为前提，将局部分裂修补与解析选择接在同一枚素数上。它没有给出 $N_0=1680$ 下其余 theta 构造，也没有给出 $R_{d,M}$ 的算术上界。若沿用原判据的量词次序，只需先在所需余项模数 $M$ 上，对细化同余类中的每枚 $d$ 证明该上界，再调用选择；起始门槛可以依赖 $d$。所引紧凑版判据使用同一个公共模数；把选择模数改为 $S$，不会自动把 $R_{d,S}$ 的界转为 $R_{d,1680}$ 或 $R_{d,1}$ 的界。这里的同余与 Euler 因子组合是手工推导，不是已经验证的替代证明，也未给出紧凑版源码的实测缩减。
+
+现在假设 $\rho$ 是 $\zeta$ 的一个零点，$1/2<\beta<\operatorname{Re}\rho<1$；取 $y=|\operatorname{Im}\rho|$，再选择 $d$。设其解析重数为 $m\ge1$，则
+
+$$
+r_{d,1}(\rho)=\frac{m}{\rho(1-\rho)}\ne0.
+$$
+
+对实数 $\beta<x<1$，同一个无零扭曲使 $r_{d,1}(x)=m_1(x)/(x(1-x))\ge0$；对 $x\ge1$，Dirichlet $L$ 函数在该半平面的经典非零性及 $s=1$ 的正则化给出留数为 $0$。若还能证明所选 $d$ 满足 $R_{d,1}(X)\le X^{\beta-1}$（所有充分大的 $X$），第三款便迫使 $r_{d,1}(\rho)=0$，产生矛盾。这里要求的是单侧上界，无须绝对值界；其起始门槛允许依赖 $d$。
+
+这个组合明确了算术估计要完成的任务；它本身没有补出新的 $M=1$ 算术上界。紧凑版的 [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28)实际在相容的共同模数下处理全部特征：无零扭曲消掉留数和中的全部负项，而任一目标零点贡献正整数重数。Brox 的固定模数余项衰减作用于估计端，并不代替这一步非抵消选择。简单的是变换的极点，$m$ 仍可大于 $1$；因此这不证明零点单重性，也不把 Dirichlet 论证扩展为一般 Dedekind、Hecke 或 Artin GRH，更不构成独立于原算术证明的人类证明。
 
 ## B.3 交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
 

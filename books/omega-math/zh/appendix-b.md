@@ -389,6 +389,76 @@ $$
               -v'(s)\frac{s-1}{s^2}\right).
 $$
 
+**前两阶余项的显式常数（文献核公式与手工推导）。** 数值使用还需要把存在性常数换成具体包络。以下由同一版本 Burnol 文献 §4、Theorems 4.7–4.11 的核公式给出这种包络。令 $\mathcal M f(t)=t^{-1}\int_0^tf(u)du$，并以 $\mathcal U$ 表示源文满足 $\mathcal V=(I-\mathcal M)^2\mathcal U$ 的酉算子，其标量乘子为 $U(s)=((1-s)/s)^2v(s)$。取 $s=1/2+i\gamma$、$|\gamma|\ge14$，定义
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\quad r=\sqrt D,\quad d=|s+2|=\sqrt{\gamma^2+25/4},\\
+A_+&=\log\frac r{2\pi}+\frac1D+\frac1{\gamma^2},\quad
+\nu=A_++\frac3{2D},\quad \mu=A_++\frac1{2D}.
+\end{aligned}
+$$
+
+稍后的 digamma 推导给出 $0<A\le A_+$、$v'/v=A+3/(2D)$ 和 $U'/U=A-1/(2D)$，所以 $|v'/v|\le\nu$、$|U'|\le\mu$；这里 $|U|=1$。对 $\mathcal U\psi_{s,k}$ 的点态延拓 $\varphi_{s,k}$，源文的分部积分公式在 $k=0,1$ 时为
+
+$$
+\begin{aligned}
+\varphi_{s,0}(t)&=\frac{\sin(2\pi t)}{\pi t}
+ +\frac{s}{\pi t}\int_1^\infty u^{s-2}\sin(2\pi tu)du,\\
+\varphi_{s,1}(t)&=\frac1{\pi t}\int_1^\infty
+ (1+s\log u)u^{s-2}\sin(2\pi tu)du.
+\end{aligned}
+$$
+
+零阶式保留了边界项。绝对积分 $\int_1^\infty u^{-3/2}du=2$、$\int_1^\infty u^{-3/2}\log u\,du=4$ 给出 $|\varphi_{s,k}(t)|\le b_k^{\mathrm U}/t$（$t\ge1$），其中 $b_0^{\mathrm U}=(1+2r)/\pi$、$b_1^{\mathrm U}=2b_0^{\mathrm U}$。小区间上的同一核展开为
+
+$$
+\varphi_{s,k}(t)-\frac{d^k}{ds^k}(U(s)t^{-s})
+ =2(-1)^kk!\sum_{j\ge1}
+ \frac{(-1)^j(2\pi t)^{2j}}{(2j+1)!}
+ \frac{2j}{(s+2j)^{k+1}}\quad(k=0,1).
+$$
+
+该级数绝对一致收敛于 $0\le t\le1$。由于 $2j/|s+2j|\le1$、$|s+2j|\ge d$，余项分别不超过 $c_k^{\mathrm U}t^2$，其中 $c_0^{\mathrm U}=84$、$c_1^{\mathrm U}=84/d$。常数 $84$ 可由有理数直接核对：令 $a_j=(44/7)^{2j}/(2j+1)!$、$q=(44/7)^2/(28\cdot29)<1$，用 $2\pi<44/7$ 及第 $13$ 项以后的比值界，得到
+
+$$
+2\sum_{j\ge1}\frac{(2\pi)^{2j}}{(2j+1)!}
+ <2\sum_{j=1}^{12}a_j+\frac{2a_{13}}{1-q}<84.
+$$
+
+逐项作用 $(I-\mathcal M)^2$ 时，$t^{2j}$ 的系数乘以 $(2j/(2j+1))^2\le1$，因此 $\Phi_{(s,k)}$ 相对于原主项 $P_{(s,k)}$ 的余项也满足 $c_k^{\mathrm U}t^2$ 这个界。尾部则须积分整个 $\varphi_{s,k}$。由小区间主项与上述余项，可取
+
+$$
+\begin{aligned}
+J_0&=2+c_0^{\mathrm U}/3,& K_0&=4+c_0^{\mathrm U}/9,\\
+J_1&=4+2\mu+c_1^{\mathrm U}/3,&
+K_1&=16+4\mu+c_1^{\mathrm U}/9,
+\end{aligned}
+$$
+
+分别界定 $\int_0^1|\varphi_{s,k}(t)|dt$ 和 $\int_0^1|\varphi_{s,k}(t)|\log(1/t)dt$。令 $y=\log t\ge0$，两次 Hardy 平均给出
+
+$$
+\begin{aligned}
+|\mathcal M\varphi_{s,k}(t)|&\le(J_k+b_k^{\mathrm U}y)/t,\\
+|\mathcal M^2\varphi_{s,k}(t)|&\le(K_k+J_ky+b_k^{\mathrm U}y^2/2)/t.
+\end{aligned}
+$$
+
+例如第二式在 $0<t<1$ 的积分由 Fubini 公式给出权 $\log(1/t)$，并未丢弃这段贡献。于是可取
+
+$$
+\begin{aligned}
+d_0^{\mathrm V}&=b_0^{\mathrm U}+8+7c_0^{\mathrm U}/9,\\
+d_1^{\mathrm V}&=b_1^{\mathrm U}+24+8\mu+7c_1^{\mathrm U}/9,\\
+\widetilde C_{s,0}&=84,&\widetilde C_{s,1}&=84(d^{-1}+\nu),\\
+\widetilde D_{s,0}&=d_0^{\mathrm V},&
+\widetilde D_{s,1}&=d_1^{\mathrm V}+\nu d_0^{\mathrm V}.
+\end{aligned}
+$$
+
+确实，$|(I-\mathcal M)^2\varphi_{s,k}(t)|$ 的分子不超过 $b_k^{\mathrm U}+2J_k+K_k+(2b_k^{\mathrm U}+J_k)y+b_k^{\mathrm U}y^2/2$，其各系数受 $(b_k^{\mathrm U}+2J_k+K_k)(1+y)^2$ 对应系数控制。最后两行再用 $|u|=1$、$|u'|=|v'/v|\le\nu$ 作三角换基。因此这些归一化常数同时满足小区间的更强余项界 $|\widetilde R_{s,k}(t)|\le\widetilde C_{s,k}t^2$ 与此前完整半直线的尾部界。它们对每个 $|\gamma|\ge14$ 均显式，但随高度增长；算术消去关系仍要求实际零点及相应重数。
+
 **由完整目标矩选择见证方向（手工推导）。** 首阶矩也能直接参与选择见证，而不必全被计作误差。假设 $s=1/2+i\gamma$ 确为重数至少为 $2$ 的零点，并保留上文实际逼近空间的消去假设。以下只取这个零点的前两个归一化射流。令
 
 $$
@@ -594,7 +664,118 @@ L\operatorname{dist}(g,V_L)^2
  \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
 $$
 
-主质量的包络不需要选择 $v$ 的相位，但 $E,T$ 仍须由原坐标系数和实际余项界求得，不能因主矩阵稳定就将它们置零。固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故 $M\to8/D$；在上述高度范围内 $M_\pm$ 也趋于同一值，恢复两个双零点的平方重数代价。$a\ge14$ 的稳定界不覆盖频率合流：$a\to0$ 时两个块均趋于奇异。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
+**从谱稳定性到不依赖相位的距离证书（手工推导）。** 主质量的包络还可控制同一实际见证的全部系数，从而消去 $E,T$ 中对乘子相位的需求。继续假设 $\gamma\ge14$、$L\ge1$，且共轭两点确为重数至少为 $2$ 的零点，保留上述消去关系。将实系数写为 $z=(z_{\mathrm e,0},z_{\mathrm e,1},z_{\mathrm o,0},z_{\mathrm o,1})$，还原换基即得
+
+$$
+\begin{aligned}
+w_{+,0}&=\frac{e^{-ia/2}}2
+ \left(z_{\mathrm e,0}-iz_{\mathrm o,0}
+       -\frac{z_{\mathrm o,1}-iz_{\mathrm e,1}}2\right),\\
+w_{+,1}&=\frac{e^{-ia/2}}2
+       (z_{\mathrm o,1}-iz_{\mathrm e,1}),\qquad
+w_{-,k}=\overline{w_{+,k}}.
+\end{aligned}
+$$
+
+令 $r_0=(z_{\mathrm e,0},z_{\mathrm o,0})$、$r_1=(z_{\mathrm o,1},z_{\mathrm e,1})$，并置 $\mathcal R=R\oplus R$、$h=\mathcal R^{-1}z$。以下范数均为欧氏范数；三角不等式和二维 Cauchy–Schwarz 给出
+
+$$
+\begin{aligned}
+\sum_{\sigma,k}|w_{\sigma,k}|
+ &=\|r_0-r_1/2\|+\|r_1\|\\
+ &\le\|r_0\|+\tfrac32\|r_1\|\\
+ &\le\sqrt{56}
+       \sqrt{\|r_0\|^2/2+\|r_1\|^2/24}
+ =\sqrt{56}\,\|h\|.
+\end{aligned}
+$$
+
+最后一个不等式使用 $2+(3/2)^2\,24=56$。由 $P^{-1}=\mathcal R(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal R$，有 $h=(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal Rq$，故谱界与 $N\le N_+$ 给出
+
+$$
+\sum_{\sigma,k}|w_{\sigma,k}|
+ \le\frac{\sqrt{56N}}{1-\eta(a)}
+ \le C_w:=\frac{\sqrt{56N_+}}{1-\eta(a)}.
+$$
+
+这不要求实际余项共轭对称。为得到仅用标量余项常数的预算，取 $C_*\ge\max_{\sigma,k}\widetilde C_{s_\sigma,k}$、$D_*\ge\max_{\sigma,k}\widetilde D_{s_\sigma,k}$，其中 $\sigma=\pm$、$k=0,1$。前两阶核包络在共轭高度给出相同常数，所以可显式选择 $C_*=84\max\{1,d^{-1}+\nu\}$、$D_*=\max\{d_0^{\mathrm V},d_1^{\mathrm V}+\nu d_0^{\mathrm V}\}$，这里 $d=\sqrt{\gamma^2+25/4}$。沿用上文 $C_0=8\pi^2/9$，定义
+
+$$
+\begin{aligned}
+Q_*&=\frac{8C_*+C_*^2+65D_*^2}{L},\\
+B_*&=C_0\left[
+ \left(\frac25+\frac4{25L}\right)e^{-5L/2}
+ +\frac{C_*}{3}e^{-3L}\right].
+\end{aligned}
+$$
+
+因为 $\widetilde A_{s,0}=2$、$\widetilde A_{s,1}=4$ 且 $L\ge1$，每个 $\widetilde Q_{ab}\le Q_*$。同样，$I_0=(2/5)e^{-5L/2}$、$I_1/L=(2/5+4/(25L))e^{-5L/2}$，所以每个 $\widetilde B_{(s,k)}/L^k\le B_*$。于是同一见证的实际预算满足
+
+$$
+\begin{aligned}
+E&\le E_*:=C_w^2Q_*,\qquad T\le T_*:=C_wB_*,\\
+L\operatorname{dist}(g,V_L)^2
+ &\ge\frac{\max\{M_--T_*,0\}^2}{M_-+E_*}.
+\end{aligned}
+$$
+
+最后一步先放大 $E,T$，再使用已证的主质量单调性。代入上述显式 $C_*,D_*$，右侧只依赖 $\gamma,L$，可通过平方根、对数与指数的区间包络求值，不需要 $v$ 的相位或未指定的存在性常数。尾部矩 $65$、实际奇偶交叉误差及截断余项均已计入；若 $T_*\ge M_-$，证书只给出零下界。
+
+**二次余项与保留一半代价的显式尺度（手工推导）。** 极限代价还可以转成有限尺度的充分条件。继续假设 $\gamma\ge14$、$L\ge1$，$s_\pm$ 是重数至少为 $2$ 的实际零点，并保留实际消去关系。使用上文核公式给出的 $C_*,D_*$：它们满足更强的小区间包络 $|\widetilde R_{s_\sigma,k}(t)|\le C_*t^2$（$0<t\le1$、$k=0,1$），并保留 $D_*$ 的全尾部界。定义
+
+$$
+\begin{aligned}
+H&=\frac{4C_*+C_*^2}{5}+65D_*^2,\qquad Q_2(L)=\frac HL,\\
+B_2(L)&=C_0\left[
+ \left(\frac25+\frac4{25L}\right)e^{-5L/2}
+ +\frac{C_*}{5}e^{-5L}\right].
+\end{aligned}
+$$
+
+此前统一预算中的 $Q_*,B_*$ 可分别换成 $Q_2,B_2$。确实，主项与余项的交叉积分受 $C_*\int_0^1t^{3/2}(\log(1/t))^kdt=C_*k!(2/5)^{k+1}\le2C_*/5$ 控制，余项乘积的积分至多为 $C_*^2\int_0^1t^4dt=C_*^2/5$。归一化分母为 $L^{k+l+1}\ge L$，整个外段仍贡献 $65D_*^2/L$。目标截断中的余项则受 $C_0C_*\int_0^\lambda t^4dt=C_0C_*e^{-5L}/5$ 控制；主项仍使用 $I_0,I_1/L$。因此没有删除尾部或奇偶交叉误差。
+
+为给出简洁的尺度条件，可使用固定端点方向，避免最优方向的系数放大。令 $b_+=b$、$b_-=\overline b$，取实际见证
+
+$$
+W_0=\sum_{\sigma=\pm}b_\sigma(4X_{\sigma,0}-6X_{\sigma,1}),
+\qquad \sum_{\sigma,k}|w^{(0)}_{\sigma,k}|=\frac{20}{\sqrt D}.
+$$
+
+把目标列中 $p_1$ 暂换成 $-p_0/2$ 得 $q^{(0)}$，则这个见证的奇偶系数为 $z^{(0)}=\mathcal R^2q^{(0)}$，且 $\|\mathcal Rq^{(0)}\|^2=8/D$。谱界遂将其格拉姆主项夹在 $8(1\pm\eta(a))/D$ 之间。实际目标仍保留完整首阶矩：$\widetilde\beta_{s_+,1}=-b(A+i\gamma/D)$，所以主配对的实部恰为 $(8+12A/L)/D\ge8/D$。用同一见证的系数和控制全部误差，得到
+
+$$
+\begin{aligned}
+\|W_0\|^2&\le\frac{8(1+\eta(a))+400H/L}{D},\\
+\sqrt L\operatorname{Re}\langle W_0,g\rangle
+ &\ge\frac{8+12A/L}{D}-\frac{20B_2(L)}{\sqrt D},\\
+L\operatorname{dist}(g,V_L)^2
+ &\ge\frac{\max\{8-20\sqrt D\,B_2(L),0\}^2}
+ {D\bigl(8(1+\eta(a))+400H/L\bigr)}.
+\end{aligned}
+$$
+
+最后一式使用 $W_0\in V_L^\perp$、Cauchy–Schwarz 与 $A>0$，并不声称这个方向在有限尺度上最优。置
+
+$$
+\begin{aligned}
+B_0&=C_0\left(\frac{14}{25}+\frac{C_*}{5}\right),\\
+L_{1/2}(\gamma)&=\max\left\{1,\ 100H,
+ \frac25\log\bigl(40B_0\sqrt D\bigr)\right\}.
+\end{aligned}
+$$
+
+因为 $B_2(L)\le B_0e^{-5L/2}$，每个 $L\ge L_{1/2}(\gamma)$ 均满足 $400H/L\le4$、$20\sqrt D\,B_2(L)\le1/2$，且 $\eta(\gamma L)<1/4$。因此
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{(15/2)^2}{14D}
+ =\frac{225}{56D}>\frac4D
+ =\frac12\,\frac8D.
+$$
+
+这是随高度包络变化的保守充分阈值，不是最小尺度；$L$ 是对数截断尺度，$\lambda=e^{-L}$。代入核公式给出的二次余项与尾部常数，便得到仅依赖高度的阈值。它把共轭双零点的平方重数障碍变成一个有限尺度下界，仍未提供与之矛盾的算术逼近率上界。
+
+固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故 $M\to8/D$；在上述高度范围内 $M_\pm$ 也趋于同一值，恢复两个双零点的平方重数代价。固定的余项常数给出 $E_*=O(L^{-1})$、$T_*=O(e^{-5L/2})$，故完整下界同样趋于 $8/D$；固定端点见证给出的下界也趋于这一极限。$a\ge14$ 的稳定界不覆盖频率合流：$a\to0$ 时两个块均趋于奇异。零点单重性仍是开放问题。
 
 **首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
 
@@ -679,6 +860,77 @@ L\,\operatorname{dist}(g,V_L)^2
 $$
 
 首阶修正对这个见证的分子有正贡献；若先取各目标矩的模再作三角估计，就会把它当成损失。其余误差仍全部保留：$Q_{kl}$ 包含尾矩 $65$，$B_k$ 包含截断余项，二者仍依赖实际射流的高度常数。这个带符号的估计不提供算术逼近率上界，也不排除重零点；它改进的是给定消去假设下的下界。
+
+**混合射流深度：有限 Li 基线与导数增量（手工推导）。** 距离下界不能直接相加；所有射流必须消去同一个逼近空间。取有限非空的不同正高度 $\gamma_j\ge14$，要求每个 $1/2\pm i\gamma_j$ 均为实际零点，以 $r$ 标记全部带符号高度。选择在共轭下不变、且不超过实际重数的深度 $n_r\in\{1,2\}$。令 $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$、$D_r=1/4+\gamma_r^2$、$b_r=\widetilde b_{1/2+i\gamma_r}$、$L\ge1$，并对每个用到的射流保留 $\widetilde X_{r,k}\in V_L^\perp$。定义
+
+$$
+\begin{aligned}
+p_r(x)&=1\quad(n_r=1),\qquad p_r(x)=4-6x\quad(n_r=2),\\
+W&=\sum_{n_r=1}b_r\widetilde X_{r,0}
+ +\sum_{n_r=2}b_r(4\widetilde X_{r,0}-6\widetilde X_{r,1}),\\
+K&=\sum_r\frac{n_r^2}{D_r}=\mathcal B+\mathcal P,\qquad
+\mathcal B=\sum_r\frac{n_r}{D_r},\quad
+\mathcal P=2\sum_{n_r=2}\frac1{D_r}.
+\end{aligned}
+$$
+
+在临界线定位已知时，使用[姊妹卷的 Burnol–Li 恒等式](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)。若每个所选零点的 $n_r$ 均等于实际重数，则 $\mathcal B$ 正是该有限族对 Li 质量 $2\lambda_1=\sum_\rho m_\rho/|\rho|^2$ 的贡献，$\mathcal P$ 是其平方重数减线性重数的惩罚。否则二者只是截断射流量，不能把 $\mathcal B$ 换成完整的有限 Li 贡献。所有求和均计入两个共轭零点。
+
+先用经典的分离节点 Hilbert 不等式得到不依赖零点个数的上界（Montgomery–Vaughan，*Hilbert's Inequality*，1974，[10.1112/jlms/s2-8.1.73](https://doi.org/10.1112/jlms/s2-8.1.73)）；以下给出所需有限矩阵证明。对有限实节点 $\Omega_r$，设其最小间距至少为 $\delta>0$。定义实矩阵 $A_{rs}=1/(\Omega_r-\Omega_s)$、$B_{rs}=A_{rs}^2$（均取零对角线），以及 $a_r=\sum_sA_{rs}$、$h_r=\sum_sB_{rs}$、$R=\operatorname{diag}(a_r)$、$S=\operatorname{diag}(h_r)$。三节点部分分式给出非对角项 $(A^2)_{rs}=(a_r-a_s)/(\Omega_r-\Omega_s)-2/(\Omega_r-\Omega_s)^2$，对角项为 $-h_r$，故
+
+$$
+A^2=RA-AR-S-2B.
+$$
+
+由于 $A^*=-A$，其正交特征基上的特征值为 $i\tau$、$\tau\in\mathbb R$。在对应特征向量 $v$ 上，交换子的二次型为零，故 $\tau^2\|v\|^2=v^*Sv+2v^*Bv\le3\sum_rh_r|v_r|^2$，这里用到 $2|v_rv_s|\le|v_r|^2+|v_s|^2$。节点排序后，每侧第 $n$ 个邻点至少相距 $n\delta$，因此 $h_r\le2\delta^{-2}\sum_{n\ge1}n^{-2}=\pi^2/(3\delta^2)$。谱定理给出 $\|A\|\le\pi/\delta$，包括双线性界 $|u^*Av|\le(\pi/\delta)\|u\|\|v\|$。
+
+取 $\Omega_r=L\gamma_r$、$d(x)=(b_rp_r(x))_r$，并令 $\alpha,\beta\ge0$ 满足 $\alpha^2=\sum_{n_r=1}|b_r|^2$、$\beta^2=\sum_{n_r=2}|b_r|^2$，故 $K=\alpha^2+4\beta^2$。对每个非对角振荡项分部积分一次。相位共轭保持矩阵范数，因此两个端点的代价为 $\|d(0)\|^2+\|d(1)\|^2=2\alpha^2+20\beta^2$；求导后的轮廓代价至多为 $2\int_0^1\|d\|\|d'\|\le12\alpha\beta+20\beta^2$，因为 $\|d\|\le\alpha+|4-6x|\beta$、$\|d'\|=6\beta$，且 $\int_0^1|4-6x|dx=5/3$。因此
+
+$$
+\begin{aligned}
+\left|\int_0^1\left|\sum_rb_rp_r(x)e^{iL\gamma_rx}\right|^2dx-K\right|
+ &\le\frac\pi{L\Delta}(2\alpha^2+12\alpha\beta+40\beta^2)\\
+ &\le\frac{11\pi}{L\Delta}K,
+\end{aligned}
+$$
+
+最后一步的差为 $(3\alpha-2\beta)^2\ge0$。记 $\chi=11$；若所有深度均为 $1$ 或均为 $2$，上述估计分别允许取 $\chi=2$ 或 $\chi=10$。后者恢复共轭双零点族的结论而不弱化常数。带符号的差核避免了对逆间距取绝对行和所引入的维数损失。
+
+实际余项仍覆盖整个零点族与完整半直线。令 $C_r=C_*(|\gamma_r|)$、$D_r^{\rm tail}=D_*(|\gamma_r|)$ 为前述显式核包络，并在 $n_r=1$ 时取 $\ell_r=1$、$n_r=2$ 时取 $\ell_r=10$。于是节点 $r$ 的系数模长和为 $\ell_r|b_r|$。定义
+
+$$
+\begin{aligned}
+S_0&=\sum_r\ell_rD_r^{-1/2},\quad S_C=\sum_r\ell_rC_rD_r^{-1/2},\quad
+S_D=\sum_r\ell_rD_r^{\rm tail}D_r^{-1/2},\\
+\mathcal E&=\frac{4S_0S_C+S_C^2}{5}+65S_D^2,\qquad
+\mathcal T=C_0\left(\frac{14S_0}{25}+\frac{S_C}{5}\right).
+\end{aligned}
+$$
+
+对每个用到的 $k,l\in\{0,1\}$，两个主项—余项积分分别至多为 $2C_s/5$、$2C_r/5$，余项乘积至多为 $C_rC_s/5$，完整尾部至多为 $65D_r^{\rm tail}D_s^{\rm tail}$；归一化分母至少为 $L$。按实际系数加权即得格拉姆误差 $\mathcal E/L$。逐坐标目标截断误差至多为 $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$，总误差至多为 $\mathcal T e^{-5L/2}$。目标主配对的实部为 $K+(6/L)\sum_{n_r=2}A(\gamma_r)/D_r\ge K$。因此共同消去关系与 Cauchy–Schwarz 给出
+
+$$
+\begin{aligned}
+\|W\|^2&\le K\left(1+\frac{\chi\pi}{L\Delta}\right)+\frac{\mathcal E}{L},\qquad
+\sqrt L\operatorname{Re}\langle W,g\rangle\ge K-\mathcal T e^{-5L/2},\\
+L\operatorname{dist}(g,V_L)^2&\ge
+\frac{\max\{K-\mathcal T e^{-5L/2},0\}^2}
+ {K(1+\chi\pi/(L\Delta))+\mathcal E/L}\\
+&\ge\mathcal B+\mathcal P-
+ \frac{\chi\pi K/\Delta+\mathcal E}{L}-2\mathcal T e^{-5L/2}.
+\end{aligned}
+$$
+
+最后一步使用 $e,t\ge0$ 时的 $\max\{K-t,0\}^2/(K+e)\ge K-e-2t$：若 $t\le K$，两侧之差为 $(e+t)^2/(K+e)$；若 $t>K$，右侧为负。这用加性误差保留有限基线，避免损失其固定比例。若 $\mathcal P>0$，保留至少一半导数增量的显式充分尺度为
+
+$$
+L\ge\max\left\{1,\frac{4(\chi\pi K/\Delta+\mathcal E)}{\mathcal P},
+ \frac25\log\frac{8\mathcal T}{\mathcal P}\right\}
+\quad\Longrightarrow\quad
+L\operatorname{dist}(g,V_L)^2\ge\mathcal B+\frac{\mathcal P}{2}.
+$$
+
+此时两项损失分别至多为 $\mathcal P/4$。若 $\mathcal P=0$，保留加性下界，不除以 $\mathcal P$。对固定有限族，完整证书趋于 $K$。只有相对交叉频率常数不依赖节点个数；$\mathcal E,\mathcal T$ 仍保留整个族的高度包络。深度等于实际重数时，遗漏的 Li 质量为 $2\lambda_1-\mathcal B\ge0$。这项尾和、以及与此冲突的算术逼近率上界均未受控制，故本证书没有排除实际重零点。
 
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 
