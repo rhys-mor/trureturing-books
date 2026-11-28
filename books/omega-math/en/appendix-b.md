@@ -721,7 +721,61 @@ $$
 
 The last step first enlarges $E,T$, then uses the proved monotonicity in the principal mass. Substituting the explicit $C_*,D_*$ above leaves a right-hand side depending only on $\gamma,L$, evaluable through interval enclosures for square roots, logarithms and exponentials, with no multiplier phase or unspecified existence constants. The tail moment $65$, actual mixed-parity errors and cutoff remainder are all retained. If $T_*\ge M_-$, the certificate gives only the zero lower bound.
 
-For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence $M\to8/D$; in the stated height range, $M_\pm$ tend to the same value, recovering the squared-multiplicity cost of two double zeros. Fixed remainder constants give $E_*=O(L^{-1})$ and $T_*=O(e^{-5L/2})$, so the complete lower bound also tends to $8/D$. The stability bound for $a\ge14$ does not cover coalescing frequencies: both blocks become singular as $a\to0$. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
+**Quadratic remainders and an explicit scale retaining half the cost (manual derivation).** The limiting cost also yields a sufficient finite-scale condition. Continue to assume $\gamma\ge14$, $L\ge1$, actual zeros $s_\pm$ of multiplicity at least $2$, and the actual annihilation relations. Use the kernel constants $C_*,D_*$ above: they satisfy the stronger small-interval envelope $|\widetilde R_{s_\sigma,k}(t)|\le C_*t^2$ for $0<t\le1$, $k=0,1$, while retaining the full-tail bound with $D_*$. Define
+
+$$
+\begin{aligned}
+H&=\frac{4C_*+C_*^2}{5}+65D_*^2,\qquad Q_2(L)=\frac HL,\\
+B_2(L)&=C_0\left[
+ \left(\frac25+\frac4{25L}\right)e^{-5L/2}
+ +\frac{C_*}{5}e^{-5L}\right].
+\end{aligned}
+$$
+
+The preceding uniform budgets may replace $Q_*,B_*$ by $Q_2,B_2$, respectively. Indeed, each principal/remainder cross integral is bounded by $C_*\int_0^1t^{3/2}(\log(1/t))^kdt=C_*k!(2/5)^{k+1}\le2C_*/5$, while the remainder-product integral is at most $C_*^2\int_0^1t^4dt=C_*^2/5$. The normalization denominator is $L^{k+l+1}\ge L$, and the entire outer interval still contributes $65D_*^2/L$. The target-cutoff remainder is bounded by $C_0C_*\int_0^\lambda t^4dt=C_0C_*e^{-5L}/5$; the principal terms still use $I_0,I_1/L$. No tail or mixed-parity errors are removed.
+
+A fixed endpoint direction gives a simple scale condition without the optimal direction's coefficient amplification. Set $b_+=b$, $b_-=\overline b$ and use the actual witness
+
+$$
+W_0=\sum_{\sigma=\pm}b_\sigma(4X_{\sigma,0}-6X_{\sigma,1}),
+\qquad \sum_{\sigma,k}|w^{(0)}_{\sigma,k}|=\frac{20}{\sqrt D}.
+$$
+
+Replace $p_1$ temporarily by $-p_0/2$ in the target column to obtain $q^{(0)}$. This witness then has parity coefficients $z^{(0)}=\mathcal R^2q^{(0)}$, with $\|\mathcal Rq^{(0)}\|^2=8/D$. The spectral bounds enclose its Gram principal part between $8(1\pm\eta(a))/D$. The actual target retains the complete first moment: $\widetilde\beta_{s_+,1}=-b(A+i\gamma/D)$, so the real principal pairing is exactly $(8+12A/L)/D\ge8/D$. Bounding all errors by the coefficient sum of the same witness gives
+
+$$
+\begin{aligned}
+\|W_0\|^2&\le\frac{8(1+\eta(a))+400H/L}{D},\\
+\sqrt L\operatorname{Re}\langle W_0,g\rangle
+ &\ge\frac{8+12A/L}{D}-\frac{20B_2(L)}{\sqrt D},\\
+L\operatorname{dist}(g,V_L)^2
+ &\ge\frac{\max\{8-20\sqrt D\,B_2(L),0\}^2}
+ {D\bigl(8(1+\eta(a))+400H/L\bigr)}.
+\end{aligned}
+$$
+
+The last line uses $W_0\in V_L^\perp$, Cauchy–Schwarz and $A>0$, without asserting finite-scale optimality of this direction. Set
+
+$$
+\begin{aligned}
+B_0&=C_0\left(\frac{14}{25}+\frac{C_*}{5}\right),\\
+L_{1/2}(\gamma)&=\max\left\{1,\ 100H,
+ \frac25\log\bigl(40B_0\sqrt D\bigr)\right\}.
+\end{aligned}
+$$
+
+Since $B_2(L)\le B_0e^{-5L/2}$, every $L\ge L_{1/2}(\gamma)$ satisfies $400H/L\le4$, $20\sqrt D\,B_2(L)\le1/2$ and $\eta(\gamma L)<1/4$. Therefore
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{(15/2)^2}{14D}
+ =\frac{225}{56D}>\frac4D
+ =\frac12\,\frac8D.
+$$
+
+This is a conservative sufficient threshold depending on the height envelopes, rather than the smallest scale; $L$ is the logarithmic cutoff scale, with $\lambda=e^{-L}$. Substituting the kernel's quadratic-remainder and tail constants makes the threshold depend only on height. It turns the squared-multiplicity obstruction for a conjugate double-zero pair into a finite-scale lower bound, but supplies no conflicting arithmetic approximation-rate upper bound.
+
+For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence $M\to8/D$; in the stated height range, $M_\pm$ tend to the same value, recovering the squared-multiplicity cost of two double zeros. Fixed remainder constants give $E_*=O(L^{-1})$ and $T_*=O(e^{-5L/2})$, so the complete lower bound also tends to $8/D$; the lower bound from the fixed endpoint witness has the same limit. The stability bound for $a\ge14$ does not cover coalescing frequencies: both blocks become singular as $a\to0$. Simplicity remains open.
 
 **The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
 
