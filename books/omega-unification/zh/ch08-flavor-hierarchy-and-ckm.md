@@ -504,6 +504,16 @@ $$
 
 《OMEGA 数学》§5.1 的凯莱共轭和 §8.1 的截断乘积给出这四阶的差距。最轻谱先改变平面等成本角，再使原线性平衡在第二条归一化横向条件中留下残量。因此八阶质量平方已能改写四阶形状系数。要对两个部门任意独立的小抬升保住该系数，最小的整数阶是九阶。固定形状时，两支共用的首项成本漂移相消，换支参数的首个直接变化为 $8\mu^2\rho_d\varepsilon^{k-2}/(t+r)$，余项为 $O(\varepsilon^{k-1})$。这些渐近式描述两支局部极小。抬升后全复基的有限尺度定位仍是待证条件。[临界阶推导与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245339395)
 
+若两个部门按固定比例抬升，首项可以抵消。取 $\rho_d>0$ 且 $\rho_u/\rho_d=2t_0r_0/(t_0+r_0)\simeq0.92743612$。无抬升形状随 $\varepsilon$ 移动，使首阶失配在下一阶重新出现。同一阶还读到下型重轻谱隙的变化。把这两项代回第二条横向条件，得到
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-3}w+O(\varepsilon^{k-2}),\qquad
+w\simeq(0.04109842,-0.01773144),\qquad k\ge5.
+$$
+
+七阶抬升因此已改写四阶形状系数，八阶抬升则把首个变化推到五阶。对这个固定比例，保持原形状展开至四阶的最小整数阶是八阶。[射流推导、低阶边界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245585701)
+
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 
 $$
