@@ -786,6 +786,61 @@ $$
 
 这个转换是锐的：在 $0<\delta\le L^{2d}$ 时，$\operatorname{diag}(\sqrt\delta/L^{d-1},L,\ldots,L)$ 取等号。若只固定行列式，二维模型 $A_\varepsilon=\operatorname{diag}(\varepsilon,\varepsilon^{-1})$（$0<\varepsilon\le1$）始终有 $\Delta=1$，但 $\sigma_1=\varepsilon\to0$。因此跨算术参数的一致恢复界还需同时控制 $\delta,L,d$。这个手算模型没有指定实际 theta 提升或黎曼零点；它说明把算术体积公式转成独立谱构造中的强制正性时，还必须提供哪一类定量输入。
 
+### B.2.3 辅助二次扭曲：让素数余项看见零点 {#sec-ou-appb-twist-noncancellation}
+
+[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)最终服务于素数余项的单侧上界。为什么以经典 $\zeta$ 为目标时仍保留二次域？关键在于余项变换所记录的是两组零点重数之差；若两组在同一点相消，单靠变换便看不见那个零点。约 $76\,000$ 行的[紧凑版证明](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md)用辅助扭曲的零密度估计解除这种抵消，未把 RH 作为输入。
+
+记 $\widetilde L_\xi=\operatorname{entireL}(\xi)$：非主特征时为 $L(s,\xi)$，主特征时为 $(s-1)L(s,\xi)$ 的整延拓。令 $m_\xi(s)=\operatorname{ord}_s\widetilde L_\xi\in\mathbb N$。对素数 $d$，写 $\chi_d(n)=(n/d)$，$\xi\chi_d$ 表示库中的 `quadTwist`，其模数为原模数乘 $d$。对 $M\ge1$，令 $R_{d,M}(x)=\operatorname{primeError}(d,M,x)$；它将权重 $\Lambda(n)(1-\chi_d(n))$ 在 $n\equiv1\pmod M$ 上的平滑素数和减去对数主项及 `logDerivMean` 给出的常数。下面三条接口分别控制极点、选择扭曲和排除极点。
+
+::: {.theorem #thm-ou-appb-twist-polar-bridge title="素数余项的极点、无零扭曲与单侧 Landau 引理" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
+1. 设 $d$ 为素数，$d\equiv7\pmod8$，$M\ge1$ 且 $(M,d)=1$。则 $E(v)=R_{d,M}(e^v)$ 满足 `IsPolar`，其在 $\operatorname{Re}s>2$ 上的变换
+
+   $$
+   \Phi_{d,M}(s)=\int_0^\infty R_{d,M}(e^v)e^{(1-s)v}\,dv
+   $$
+
+   有亚纯延拓，在 $\operatorname{Re}s>0$ 内至多有简单极点，留数函数为
+
+   $$
+   r_{d,M}(s)=\frac{\sum_{\xi\bmod M}\bigl(m_\xi(s)-m_{\xi\chi_d}(s)\bigr)}{\varphi(M)s(1-s)}.
+   $$
+
+   减法在 $\mathbb C$ 中进行。`IsPolar` 还包含 $E$ 可测、$|E(v)|\le Ce^v$（$v\ge0$）与 $(s-1)\Phi_{d,M}(s)$ 在 $\operatorname{Re}s\ge1$ 附近解析；在 $s=1$ 该乘积取值为 $0$，故此处无极点，显示公式按库中除以零得 $0$ 的约定解释。
+
+2. 设 $N\ge1$、$\beta>1/2$、$y\in\mathbb R$，$a\in(\mathbb Z/N\mathbb Z)^\times$。假设每个满足 $d\equiv a\pmod N$ 的素数 $d$ 都有 $d\equiv7\pmod8$ 与 $(N,d)=1$。则存在这样的素数 $d$，使对**所有**模 $N$ 的特征 $\xi$ 及所有 $s\in\mathbb C$，都有
+
+   $$
+   \operatorname{Re}s\ge\beta,\quad |\operatorname{Im}s|\le y
+   \quad\Longrightarrow\quad \widetilde L_{\xi\chi_d}(s)\ne0.
+   $$
+
+3. 设实函数 $E$ 与留数函数 $r$ 满足 `IsPolar`，$b>0$。若每个实数 $x>b$ 都满足 $\operatorname{Re}r(x)\ge0$，且对所有充分大的 $v$ 有 $E(v)\le e^{(b-1)v}$，则 $\operatorname{Re}\rho>b$ 时 $r(\rho)=0$。
+:::
+
+::: proof
+第一款用特征正交性将素数和的变换写为对数导数之差；对数导数在零点的留数就是解析重数。第二款先由三线论证与二次特征均方估计得到坏素数的零密度界，再与单位同余类中的素数相比较；有限多个特征可以同时处理。第三款将单侧上界转为正测度的 Laplace 变换，利用其实轴收敛边界的奇点性质排除右侧极点。完整证明由 Lean 内核检查。
+:::
+
+**经典 $\zeta$ 的标量检测器（手工推导，`ARGUED`）。** 第一款可以取 $M=1$，此时只有一个特征，$\widetilde L_1(s)=(s-1)\zeta(s)$。但不能把第二款的选择模数也直接设成 $N=1$：模 $1$ 的唯一同余类包含所有素数，并不强制 $d\equiv7\pmod8$。取 $N=8,a=7$，则假设成立。给定 $\beta>1/2$ 与 $y\ge0$，第二款选出一个 $d$，使模 $8$ 主特征 $\xi_0$ 的扭曲在指定半条带上无零点。
+
+从绝对收敛的 Euler 乘积并经解析延拓，得到
+
+$$
+L(s,\xi_0\chi_d)=(1-2^{-s})L(s,\chi_d).
+$$
+
+这里 $d\equiv7\pmod8$ 给出 $\chi_d(2)=1$；扭曲非主，故这里的 $L$ 就是相应的 $\widetilde L$。当 $\operatorname{Re}s>0$ 时，$|2^{-s}|<1$，Euler 因子不为零。因此所选 $d$ 也使模 $d$ 的 $L(s,\chi_d)$ 在同一半条带无零点。这个 Euler 因子比较是上述接口之间的手工推导，并非第二款另行陈述的结论。
+
+现在假设 $\rho$ 是 $\zeta$ 的一个零点，$1/2<\beta<\operatorname{Re}\rho<1$；取 $y=|\operatorname{Im}\rho|$，再选择 $d$。设其解析重数为 $m\ge1$，则
+
+$$
+r_{d,1}(\rho)=\frac{m}{\rho(1-\rho)}\ne0.
+$$
+
+对实数 $\beta<x<1$，同一个无零扭曲使 $r_{d,1}(x)=m_1(x)/(x(1-x))\ge0$；对 $x\ge1$，Dirichlet $L$ 函数在该半平面的经典非零性及 $s=1$ 的正则化给出留数为 $0$。若还能证明所选 $d$ 满足 $R_{d,1}(X)\le X^{\beta-1}$（所有充分大的 $X$），第三款便迫使 $r_{d,1}(\rho)=0$，产生矛盾。这里要求的是单侧上界，无须绝对值界；其起始门槛允许依赖 $d$。
+
+这个组合明确了算术估计要完成的任务；它本身没有补出新的 $M=1$ 算术上界。紧凑版的 [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28)实际在相容的共同模数下处理全部特征：无零扭曲消掉留数和中的全部负项，而任一目标零点贡献正整数重数。Brox 的固定模数余项衰减作用于估计端，并不代替这一步非抵消选择。简单的是变换的极点，$m$ 仍可大于 $1$；因此这不证明零点单重性，也不把 Dirichlet 论证扩展为一般 Dedekind、Hecke 或 Artin GRH，更不构成独立于原算术证明的人类证明。
+
 ## B.3 交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
 
 本书配有一座五卡联动的交互三维与数值实验室 **`OMEGA//UNIFY`**（目录标识 `behrend-unification-lab`），以及 **9 幅双语定制语义静态图**（由 `books/omega-unification/figures/` 下的脚本按主题与印刷版统一配色角色生成：绿色与蓝色保留给 Lean 核验与零公理内核、紫色标记书面证明与精确证书及已证锐障、琥珀色标记当前模型选择、红色严格保留给开放前沿）。下表先列出交互实验室全部五张实验卡的部署位置与操控对象：
