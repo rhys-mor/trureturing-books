@@ -369,8 +369,10 @@ $$
 
 当 $\delta=\rho_*-\rho$ 趋于零时，可行区的高度为 $O(\delta)$，宽度为 $O(\sqrt{\delta})$。在对数坐标 $(s,r)=(t_3,-t_4)$ 中写 $V(s,r)=T(s,-r)$，并在阈值极小点 $(s_*,\rho_*)$ 记 $a=V_r>0$、$b=V_{ss}>0$。等预算边界 $r=g(s)$ 在该点的曲率为 $-b/a$。令 $z$ 为带 $s-s_*$ 符号的 $\sqrt{\rho_*-g(s)}$，则 $ds/dz$ 在零点为 $\sqrt{2a/b}$。积分可行高度 $\delta-z^2$ 时，$ds/dz$ 的奇次项在对称区间上抵消，得到
 
+阈值附近，第四截止的剩余移动量为 $O(\delta)$，第三截止为 $O(\sqrt{\delta})$，其中 $\delta=\rho_*-\rho$。把约化代价记为 $V(s,r)=T(s,-r)$，其中 $(s,r)=(t_3,-t_4)$。在阈值极小点 $(s_*,\rho_*)$ 记 $a=V_r>0$、$b=V_{ss}>0$。等预算边界 $r=g(s)$ 在该点的曲率为 $-b/a$。用带符号的坐标 $z$ 写成 $\rho_*-g(s)=z^2$，其中 $z$ 与 $s-s_*$ 同号。于是距阈值 $q$ 的水平切片由 $z=\pm\sqrt q$ 给出两个端点。两端相减时 $s(z)$ 的偶次项抵消，积分得到满足硬上限和预算的对数坐标面积
+
 $$
-A(\rho)=\frac43\sqrt{\frac{2a}{b}}\,\delta^{3/2}+O(\delta^{5/2}).
+A(\rho)=C_0\delta^{3/2}+C_1\delta^{5/2}+R(\delta).
 $$
 
 首项系数在 $(1.38477211,1.38477213)$ 内。用两道抛物线包住等预算边界，对 $0<\delta\le10^{-10}$ 得到 $1.383\,\delta^{3/2}<A(\rho)<1.387\,\delta^{3/2}$。面积以 $ds\,dr$ 计，每对可行坐标在预算内唯一确定前两枚截止与全部权重。 [面积推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2490#issuecomment-7243446134)
@@ -410,6 +412,8 @@ $$
 $$
 
 最深切片 $q=\rho_*$ 取自 $x_4=1$ 的连续闭包。垂直代价单调性与水平强凸性使实际切片由根支上的两枚预算根确定。令 $u=s-s_*$，把等预算边界的深度写成 $q=u^2H(u)$。用 $H$ 的六次 Taylor 多项式构造逆位移，再用《OMEGA 数学》的有限复合比较逆位移两端的指数值。成对相减时偶次项消去，两个一次项也相消。归一化差的多项式逆余项由五阶导数界乘 $q$ 控制，真图的九阶余项另由逆位移的均值界传递。沿深度积分得到 $0.364<(A_x-A_{x,2})/(J_*\delta^{5/2})<0.612$，适用于 $0<\delta\le\rho_*$。预算不超过 $1\,030\,993.780$ 时，归一化切片差进一步夹在 $(1.126,1.315)$ 内。在最高预算处，阈值 $\rho_*\approx1.695651412\times10^{-6}$，直接以原热响应二分闭包切片得到归一化差 $(1.2200991853,1.2200991857)$。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [较窄预算的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7246537492) · [全域定位与切片复算](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7246887404)
+
+**手工推导与区间计算。** 二次边界给出首项 $C_0=\frac43\sqrt{2a/b}\in(1.38477211,1.38477213)$。用《OMEGA 数学》§8.2 的有限截断复合逐阶解等预算方程。若 $h_j$ 是 $\rho_*-g(s_*+u)$ 的 $u^j$ 系数，则反演 $z$ 的三次项给出 $C_1=h_3^2/(2h_2^{7/2})-2h_4/(5h_2^{5/2})$。区间计算给出 $0.06325<C_1<0.06329$。对 $0<\delta\le10^{-10}$，七阶边界射流给出 $|R(\delta)|<2.4\times10^7\delta^{7/2}$，所以实际面积比二次边界预测多出 $0.060\,\delta^{5/2}$ 到 $0.066\,\delta^{5/2}$。面积以 $ds\,dr$ 计，每对可行坐标在预算内唯一确定前两枚截止及全部权重。 [截断复合](https://github.com/the-omega-institute/trureturing-books/blob/9ab4b65e41eb42c4f01c9e43cc89cbc4c3147e7e/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-cayley-trig-unification) · [推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2559#issuecomment-7243926126)
 
 若要求移动截止时牛顿标定始终精确等于 $K=1$，真空读数还能翻负吗？固定这些驻定解的有符号权重 $p_j$，记单点牛顿、真空响应为 $k,w$，则 $K=\sum_jp_jk(x_j)$、$W=\sum_jp_jw(x_j)$，沿标定面有 $C=W$。在对数坐标 $u_j=\log(x'_j/x_j)$ 中，记 $a_j=p_jDk(x'_j)$、$b_j=p_jDw(x'_j)$，其中 $D=x\,d/dx$。在内部正规点 $a\ne0$，允许的速度满足 $a\cdot v=0$。各坐标限速 $|v_j|\le1$ 时，最大的一阶真空下降率为 $\min_\lambda\sum_j|b_j-\lambda a_j|$。任取 $\lambda$ 即给出上界。取 $b_j/a_j$ 按 $|a_j|$ 加权的中位数（仅计 $a_j\ne0$），令非零剩余量对应的速度取其符号的相反数，中位数处的速度即可补足约束并达到上界。
 
