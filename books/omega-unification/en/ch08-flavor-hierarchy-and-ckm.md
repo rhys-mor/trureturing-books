@@ -510,6 +510,66 @@ $$
 
 At this ratio $v<c$, so $U>0$. Fixing the plane still incurs a strictly positive cost, now set by the second-order transverse gradients. [Derivation over complex bases and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
 
+A mass-squared shift along the original null lines preserves both mass eigenbases. The tuned shape near orthogonality responds to the changed spectral gaps (hand derivation). In the real family with $c=1$ above, keep the heavy lines, middle eigenvalues, and original tuning parameters. Add $\rho_j\varepsilon^k P_{j,0}$ to each sector, where $P_{j,0}$ projects onto its original null line and $\rho_j$ is a small nonnegative constant. Write $z_\varepsilon^\rho$ for the tuned shape at which the two local minima have equal cost and the near-plane branch preserves the normal. Let $z_\varepsilon^0$ denote the corresponding shape for rank-one light blocks. For $k\ge5$ and sufficiently small positive scales, set $\mu_0^2=1-t_0r_0$. Then
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\varepsilon^{k-4}J_0^{-1}
+\begin{pmatrix}
+0\\
+\bigl(\rho_u-2t_0r_0\rho_d/(t_0+r_0)\bigr)/(8\mu_0^2)
+\end{pmatrix}
++O(\varepsilon^{k-3}).
+$$
+
+Cayley conjugation from *Omega Mathematics* §5.1 and the truncated product from §8.1 account for the difference of four powers. The lightest eigenvalues shift the angle that balances the costs in the plane. This leaves a residual from the original linear balance in the second normalized transverse condition. An eighth-order mass-squared eigenvalue can therefore change the fourth-order shape coefficient. The smallest integer order that preserves this coefficient for arbitrary independent small lifts in the two sectors is nine. At fixed shape, the common leading shift in branch costs cancels. The leading direct change to the exchange parameter is $8\mu^2\rho_d\varepsilon^{k-2}/(t+r)$, with an $O(\varepsilon^{k-1})$ remainder. These expansions describe the two local minima. [Derivation of the critical order and matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245339395)
+
+The leading response cancels when the two sectors are lifted in a fixed ratio. Take $\rho_d>0$ and $\rho_u/\rho_d=2t_0r_0/(t_0+r_0)\simeq0.92743612$. As the unlifted shape drifts with $\varepsilon$, the imbalance reappears one order later. The change in the down-sector heavy–light gap enters at the same order. Substituting both contributions into the second transverse condition gives
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-3}w+O(\varepsilon^{k-2}),\qquad
+w\simeq(0.04109842,-0.01773144),\qquad k\ge5.
+$$
+
+A seventh-order lift changes the fourth-order shape coefficient, and an eighth-order lift postpones the first change to fifth order. For this fixed ratio, eight is the smallest integer order that preserves the original shape expansion through fourth order. [Jet derivation, lower-order bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245585701)
+
+A scale-dependent ratio can compensate for both the shape drift and the change in spectral gaps. Put $f(t,r)=2tr/(t+r)$ and choose $\rho_u(\varepsilon)/\rho_d=f(z_0)+B\varepsilon$, where
+
+$$
+B=Df(z_0)d+\mu_0^2t_0 f(z_0)+\frac{2\mu_0^2 r_0}{t_0+r_0}\simeq0.16027023.
+$$
+
+Substituting the second-order jet of the unlifted shape into the planar equal-cost equation and retaining the spectral-gap factor that reduces both the upper-sector transverse diagonal difference and off-diagonal coupling gives
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-2}w_2+O(\varepsilon^{k-1}),\qquad
+w_2\simeq(-0.19682036,0.08491586),\qquad k\ge5.
+$$
+
+For a sufficiently small fixed positive amplitude and this affine ratio, the smallest integer order preserving the original fourth-order expansion drops to seven. A sixth-order lift still changes the fourth-order coefficient. [Second-order response, nonzero interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+
+Adding $B_2\varepsilon^2$ to the ratio cancels this term in the second transverse condition. Set $B_2=-8\mu_0^2(J_0w_2)_2\simeq-0.76753422$. For $k\ge5$, the shape shift at equal cost of the two local minima is
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-1}w_3+O(\varepsilon^k),\qquad
+w_3\simeq(-0.30467684,0.21590651).
+$$
+
+The smallest integer order that preserves the fourth-order expansion is now six. A fifth-order lift still changes the fourth-order shape. Along the original shape, the first transverse condition responds to the reduction of both the down-sector off-diagonal entry and its diagonal difference, and to the change in the up-sector off-diagonal entry in the denominator. The coefficient of $\rho_d\varepsilon^{k-1}$ is $(t_0r_0-2)/(t_0+r_0)<0$. It depends only on the constant term of the ratio, so higher-order terms in the ratio cannot cancel the fourth-order residual left by a fifth-order lift. [Jet derivation of both transverse conditions, interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245999516)
+
+Under a sixth-order lift, the two branches still account for all globally minimizing complex bases at finite scales (hand derivation). Take $t\in[0.78,0.79]$, $r\in[1.13,1.14]$, and $|\eta|\le2$. At each fixed scale, hold the amplitudes $0\le\rho_u,\rho_d\le1$ fixed as $\eta$ varies. This box includes the quadratic ratio above. Using the lifted up-sector endpoint cost as a common reference preserves the zeroth- and first-order jets of both scaled costs in the original Cayley coordinates. Adjusting the trial angle in the same branch by the first-order down-sector correction leaves a first-order term proportional to the displacement and a second-order remainder in the up-sector comparison. The leading cost grows quadratically with the displacement. For $0<\varepsilon\le2\times10^{-8}$, column permutations and phase changes bring every globally minimizing complex basis within $3600\varepsilon\le7.2\times10^{-5}$ of one of the two original centers in the six scaled coordinates. After elimination of the planar angle, each branch has one local minimum, and the smallest eigenvalue of its reduced Hessian exceeds $1.73$. At fixed shape the branches exchange once as $\eta$ varies. At that point they account for all global optima. [Within-branch comparison, curvature bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246484159)
+
+For $0<\varepsilon\le10^{-12}$ and fixed amplitudes, along the actual exchange curve there is exactly one shape $z_\varepsilon^\rho$ in the box centered at $z_0$ with half-width $10^{-3}$ where a planar basis attains the minimum over complex bases. Its distance from the rank-one shape $z_\varepsilon^0$ satisfies $\|z_\varepsilon^\rho-z_\varepsilon^0\|_\infty<2\times10^4\varepsilon^2$. For the quadratic ratio above, let $a=\rho_d$. Then
+
+$$
+\|z_\varepsilon^\rho-z_\varepsilon^0-a\varepsilon^5w_3\|_\infty<1.3\times10^{11}\varepsilon^6.
+$$
+
+The two shapes with this ratio differ by less than $0.45\varepsilon^5$, and the lifted shape differs from the original fourth-order approximation by less than $37\varepsilon^5$. A cancellation in the cost difference at the exchange delays the shift of the exchange parameter to fourth order. Propagating this error through the two transverse conditions and using the inverse Jacobian at the limiting shape gives a contraction and the stated finite-scale bound. [Planar elimination, contraction bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246334263)
+
 When the angle and the two mass bases stay fixed, how quickly does the minimum defect approach $F$ as the middle mass-squared eigenvalues tend to zero? Let $D_*$ be the minimum defect of the fixed pair over all rotation eigenbases. Set the two normalized middle mass-squared eigenvalues to $a\varepsilon,b\varepsilon$, with $a,b>0$, and fix $0<\theta<\pi/2$. Write $\lambda_u=|V_{ub}|^2/\sin^2\theta$ and $\lambda_d=|V_{td}|^2/\sin^2\theta$ for the squared projection lengths of the lightest up- and down-type mass lines onto the top–bottom plane. A direct derivation gives
 
 $$
