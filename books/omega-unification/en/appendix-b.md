@@ -147,6 +147,63 @@ The second term is nonnegative and vanishes at $y=-C^{-1}B^*x$, so $x^*Sx$ is an
 
 A manual consequence (ARGUED) is that, under $C\succ0$, we have $H\succeq0$ if and only if $S\succeq0$. One direction follows directly from the completed square; the other, for each fixed $x$, tests $H$ at the minimizer. A positive definite background therefore cannot hide a negative residual after elimination, but testing that residual requires the cross-block readings $B$.
 
+Attainment in the finite-dimensional theorem needs a separate proof for an infinite spectrum. Even when regularized Schur readings converge, the internal response may leave the original Hilbert space.
+
+::: {.example #ex-ou-appb-finite-schur-unattained title="Finite Schur Energy with an Unattained Infimum"}
+The following is a manual derivation (`ARGUED`). On the real Hilbert space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ with standard basis $e_n$, set $Ce_n=n^{-2}e_n$ and $b=(n^{-2})_{n\ge1}$. The operator $C$ is bounded, self-adjoint, and has trivial kernel. Truncation to the first $N$ coordinates gives a finite-rank operator $C_N$ with $\|C-C_N\|_{\mathrm{op}}=(N+1)^{-2}$, so $C$ is compact. For $a,x\in\mathbb R$, $y\in\mathcal H$, and $\varepsilon\ge0$, define
+
+$$
+\begin{aligned}
+q_\varepsilon(x,y)
+&=ax^2+2x\langle b,y\rangle+\langle Cy,y\rangle
++\varepsilon\|y\|^2,\\
+E&=\sum_{n=1}^\infty\frac1{n^2}<\infty.
+\end{aligned}
+$$
+
+For $\varepsilon>0$, completing the square in each coordinate gives an attained minimizer and residual:
+
+$$
+\begin{aligned}
+(y_\varepsilon)_n&=-\frac{x}{1+\varepsilon n^2},\\
+s_\varepsilon&=a-\sum_{n=1}^\infty
+\frac1{n^2(1+\varepsilon n^2)},\\
+q_\varepsilon(x,y)&=x^2s_\varepsilon+
+\langle(C+\varepsilon I)(y-y_\varepsilon),y-y_\varepsilon\rangle,\\
+\min_{y\in\mathcal H}q_\varepsilon(x,y)&=x^2s_\varepsilon.
+\end{aligned}
+$$
+
+Here $y_\varepsilon\in\mathcal H$ because its squared tail is bounded by $x^2\varepsilon^{-2}n^{-4}$. The summands converge to $n^{-2}$ and are bounded by this summable sequence, so $s_\varepsilon\to a-E$ as $\varepsilon\to0^+$.
+
+The unregularized completed square, however, is
+
+$$
+q_0(x,y)=(a-E)x^2+
+\sum_{n=1}^\infty\frac{(y_n+x)^2}{n^2}.
+$$
+
+The sum is finite because both $(y_n/n)_n$ and $(x/n)_n$ belong to $\ell^2$. If $x\ne0$, equality $q_0(x,y)=(a-E)x^2$ requires $y_n=-x$ for every $n$, which is not square summable. For an integer $N\ge1$, take the finite-support vector $y_n^{(N)}=-x$ for $n\le N$ and $y_n^{(N)}=0$ for $n>N$. Then
+
+$$
+\begin{aligned}
+\|y^{(N)}\|^2&=Nx^2,\\
+q_0(x,y^{(N)})-(a-E)x^2
+&=x^2\sum_{n>N}\frac1{n^2},\\
+\frac{x^2}{N+1}
+&\le q_0(x,y^{(N)})-(a-E)x^2\le\frac{x^2}{N}.
+\end{aligned}
+$$
+
+The last line follows by integral comparison for the decreasing function $t^{-2}$. Thus every fixed $x$ has $\inf_y q_0(x,y)=(a-E)x^2$, but the infimum is attained only when $x=0$, with unique minimizer $y=0$. In particular, for $a=E$ the full quadratic form is strictly positive at every nonzero $(x,y)$, yet its infimum with $x=1$ fixed is the unattained value $0$.
+
+This separates two ranges precisely: $b=C^{1/2}(1/n)_n\in\operatorname{ran}C^{1/2}$ gives finite elimination energy, whereas $b=Cy$ would require $y_n=1$ for every $n$, so $b\notin\operatorname{ran}C$ and the minimizer formula cannot be realized. The regularized minimizers also converge coordinatewise to $(-x)_n$ and, for $x\ne0$, have no norm limit in $\mathcal H$.
+
+The RH and Dirichlet GRH formalization in the roughly $76\,000$ lines of [`grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) does not supply the arithmetic construction and spectral identification needed by an independent spectral route. This example only shows why such a route must distinguish energy convergence from attainment when eliminating infinitely many coordinates; it specifies no actual zero spectrum. General Dedekind, Hecke, and Artin GRH and simplicity of zeros also remain beyond that Dirichlet conclusion.
+:::
+
+Returning to finitely many ports, joint adjustment can compress a negative direction of the full matrix into a single residual reading.
+
 ::: {.example #ex-ou-appb-collective-schur-residual title="One Negative Residual beyond a Positive Definite Background"}
 The matrix substitution and explicit witness below are a manual derivation (ARGUED). Take an integer $n\ge3$ and a real $1/(n-1)<a<1/(n-2)$, write $\mathbf1_k=(1,\ldots,1)^T$, and separate one port from the remaining $n-1$ ports:
 
@@ -282,7 +339,62 @@ Each term increases as $\varepsilon\downarrow0$. The limit of every finite parti
 This identifies a concrete boundary for the independent spectral route in [Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1): finite-dimensional elimination does not itself control infinite spectral tails. For comparison, [`lsernau/grh-lean`'s `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) covers classical RH and Dirichlet GRH in about $7.6\times10^4$ lines of code; it supplies no independent operator construction of the kind needed here. This example specifies no actual zero spectrum, proves or disproves no general Dedekind, Hecke, or Artin GRH, and does not resolve simplicity of zeros.
 :::
 
-Beyond the range condition for spectral tails, finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
+Finite elimination energy need not have a minimizer. In that case, how far can the energy be reduced with a finite bound on the internal response norm?
+
+::: {.example #ex-ou-appb-schur-norm-budget title="The Optimal Norm Cost of Approaching a Schur Infimum"}
+The following is a manual derivation (`ARGUED`), outside the finite-dimensional Lean conclusion of [@thm-ou-appb-schur-attained-minimum]. On the real space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$, retain $Ce_n=n^{-2}e_n$ but change the coupling to $b_n=n^{-2}$. Write $E=\sum_{n\ge1}n^{-2}$. With the retained coefficient fixed at $x=1$, the energy gap between the quadratic form $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$ ($a\in\mathbb R$) and its infimum $a-E$ is
+
+$$
+D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
+$$
+
+This sum is finite for every $y\in\mathcal H$. It cannot vanish, since that would require $y_n=-1$ for every $n$, but truncating this constant sequence makes it tend to zero. To find the best approximation under a norm budget, let $h>0$, $\varepsilon=h^2$, and define
+
+$$
+\begin{aligned}
+(z_h)_n&=-\frac1{1+h^2n^2},\\
+N(h)&=\|z_h\|^2=\sum_{n=1}^\infty\frac1{(1+h^2n^2)^2},\\
+D(z_h)&=h^4\sum_{n=1}^\infty\frac{n^2}{(1+h^2n^2)^2}.
+\end{aligned}
+$$
+
+The vector $z_h\in\mathcal H$ because its squared coordinates are bounded by $h^{-4}n^{-4}$. Completing the square in each coordinate and summing the convergent series gives
+
+$$
+\begin{aligned}
+D(y)+h^2\|y\|^2
+&=D(z_h)+h^2N(h)\\
+&\quad+\sum_{n=1}^\infty(n^{-2}+h^2)(y_n-(z_h)_n)^2.
+\end{aligned}
+$$
+
+Thus $\|y\|^2\le N(h)$ implies $D(y)\ge D(z_h)$, with equality only at $y=z_h$. The function $N$ is continuous and strictly decreasing; continuity follows from the summable bound $h_0^{-4}n^{-4}$ on every region $h\ge h_0>0$. The estimates below show that $N(h)\to\infty$ as $h\downarrow0$, while $N(h)\le h^{-4}\sum n^{-4}$ gives $N(h)\to0$ as $h\to\infty$. Hence for every $R>0$ there is exactly one $h_R>0$ with $N(h_R)=R^2$, and $z_{h_R}$ is the unique minimizer on the ball $\|y\|\le R$.
+
+Integral comparison determines the constant exactly. Take the decreasing functions $k(t)=(1+t^2)^{-1}$ and $f(t)=(1+t^2)^{-2}$ on $[0,\infty)$; the substitution $t=\tan\theta$ gives their integrals on that interval as $\pi/2$ and $\pi/4$, respectively. Comparing areas on intervals of length $h$, using $k(0)=f(0)=1$, gives
+
+$$
+\begin{aligned}
+\frac\pi2-h&\le h\sum_{n\ge1}k(hn)\le\frac\pi2,\\
+\frac\pi4-h&\le h\sum_{n\ge1}f(hn)\le\frac\pi4.
+\end{aligned}
+$$
+
+Since $hN(h)=h\sum f(hn)$ and $D(z_h)/h=h\sum(k(hn)-f(hn))$, subtraction gives $|D(z_h)/h-\pi/4|\le h$. Both quantities therefore tend to $\pi/4$ as $h\downarrow0$. In particular, the regularized minimizer $y_\varepsilon=z_{\sqrt\varepsilon}$ satisfies $\sqrt\varepsilon\,\|y_\varepsilon\|^2\to\pi/4$. Now write
+
+$$
+\begin{aligned}
+M(R)&=\min_{\|y\|\le R}D(y)=D(z_{h_R}),\\
+R^2M(R)&=\bigl(h_RN(h_R)\bigr)\frac{D(z_{h_R})}{h_R}
+\longrightarrow\frac{\pi^2}{16}\qquad(R\to\infty).
+\end{aligned}
+$$
+
+Here $R\to\infty$ forces $h_R\downarrow0$. Thus the optimal energy gap is $M(R)\sim\pi^2/(16R^2)$. Setting the first $N$ coordinates to $-1$ and the rest to zero only gives squared norm $N$ and error $\sum_{n>N}n^{-2}\sim1/N$. Regularization improves the leading constant at the same decay order from $1$ to $\pi^2/16$, and the completed square proves optimality among all feasible vectors.
+
+This quantifies the gap between finite energy and a realizable response: every finite budget has an attained optimum, but any sequence whose energy gap tends to zero must have norm tending to infinity. This operator model identifies no actual zero spectrum. It shows why an independent RH spectral route needs norm control of its responses, rather than inferring attainment from convergence of regularized energies alone.
+:::
+
+Beyond spectral tails and response budgets, finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
 
 ::: {.example #ex-ou-appb-optimal-negative-detection title="Precision Thresholds for Detecting Negativity and Testing a Prescribed Witness"}
 The following is a complete manual derivation (`ARGUED`). Take exact nodes $1,u=1+h$, where $h>0$, and fix the readout scale by
