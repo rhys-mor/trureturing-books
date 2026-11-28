@@ -808,6 +808,61 @@ $$
 
 This conversion is sharp: when $0<\delta\le L^{2d}$, the matrix $\operatorname{diag}(\sqrt\delta/L^{d-1},L,\ldots,L)$ attains equality. With only a fixed determinant, the two-dimensional model $A_\varepsilon=\operatorname{diag}(\varepsilon,\varepsilon^{-1})$ for $0<\varepsilon\le1$ always has $\Delta=1$, while $\sigma_1=\varepsilon\to0$. A recovery bound uniform across arithmetic parameters therefore also requires simultaneous control of $\delta,L,d$. This manual model specifies neither an actual theta lift nor Riemann zeros; it identifies the quantitative input still needed to turn an arithmetic volume formula into coercive positivity for an independent spectral construction.
 
+### B.2.3 Auxiliary Quadratic Twists: Making Zeros Visible to Prime Remainders {#sec-ou-appb-twist-noncancellation}
+
+[The theta lifts in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) ultimately serve a one-sided bound for a prime remainder. Why retain a quadratic field when the target is classical $\zeta$? The remainder transform records a difference of zero multiplicities; cancellation at the same point can hide a zero from the transform. The roughly $76\,000$-line [compact proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) removes this cancellation using a zero-density estimate for auxiliary twists, without taking RH as an input.
+
+Write $\widetilde L_\xi=\operatorname{entireL}(\xi)$: it is $L(s,\xi)$ for a nonprincipal character, and the entire continuation of $(s-1)L(s,\xi)$ for a principal character. Put $m_\xi(s)=\operatorname{ord}_s\widetilde L_\xi\in\mathbb N$. For a prime $d$, write $\chi_d(n)=(n/d)$; $\xi\chi_d$ denotes the library's `quadTwist`, whose modulus is the original modulus times $d$. For $M\ge1$, let $R_{d,M}(x)=\operatorname{primeError}(d,M,x)$; it subtracts a logarithmic main term and the `logDerivMean` constant from a smoothed prime sum with weight $\Lambda(n)(1-\chi_d(n))$ on $n\equiv1\pmod M$. The following three interfaces control poles, select twists, and exclude poles, respectively.
+
+::: {.theorem #thm-ou-appb-twist-polar-bridge title="Prime-Remainder Poles, Zero-Free Twists, and One-Sided Landau" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
+1. Let $d$ be prime, $d\equiv7\pmod8$, $M\ge1$, and $(M,d)=1$. Then $E(v)=R_{d,M}(e^v)$ satisfies `IsPolar`. Its transform, defined for $\operatorname{Re}s>2$ by
+
+   $$
+   \Phi_{d,M}(s)=\int_0^\infty R_{d,M}(e^v)e^{(1-s)v}\,dv
+   $$
+
+   has a meromorphic continuation with at most simple poles in $\operatorname{Re}s>0$ and residue function
+
+   $$
+   r_{d,M}(s)=\frac{\sum_{\xi\bmod M}\bigl(m_\xi(s)-m_{\xi\chi_d}(s)\bigr)}{\varphi(M)s(1-s)}.
+   $$
+
+   Subtraction takes place in $\mathbb C$. `IsPolar` also includes measurability of $E$, $|E(v)|\le Ce^v$ for $v\ge0$, and analyticity of $(s-1)\Phi_{d,M}(s)$ near $\operatorname{Re}s\ge1$. This product takes value $0$ at $s=1$, so there is no pole there; the displayed formula uses the library's convention that division by zero gives $0$.
+
+2. Let $N\ge1$, $\beta>1/2$, $y\in\mathbb R$, and $a\in(\mathbb Z/N\mathbb Z)^\times$. Suppose every prime $d\equiv a\pmod N$ satisfies $d\equiv7\pmod8$ and $(N,d)=1$. Then there is such a prime $d$ for which **every** character $\xi$ modulo $N$ and every $s\in\mathbb C$ satisfy
+
+   $$
+   \operatorname{Re}s\ge\beta,\quad |\operatorname{Im}s|\le y
+   \quad\Longrightarrow\quad \widetilde L_{\xi\chi_d}(s)\ne0.
+   $$
+
+3. Let a real function $E$ and residue function $r$ satisfy `IsPolar`, and let $b>0$. If $\operatorname{Re}r(x)\ge0$ for every real $x>b$, and $E(v)\le e^{(b-1)v}$ for all sufficiently large $v$, then $r(\rho)=0$ whenever $\operatorname{Re}\rho>b$.
+:::
+
+::: proof
+For part 1, character orthogonality expresses the prime-sum transform as a difference of logarithmic derivatives; their residues at zeros are analytic multiplicities. Part 2 uses a three-lines argument and a quadratic-character mean-square estimate to bound the density of bad primes, then compares with primes in the unit residue class; finitely many characters can be treated at once. Part 3 turns the one-sided bound into the Laplace transform of a positive measure and uses its singularity at the real convergence boundary to exclude poles to the right. The full proof is checked by the Lean kernel.
+:::
+
+**A scalar detector for classical $\zeta$ (manual derivation, `ARGUED`).** Part 1 allows $M=1$, leaving just one character and $\widetilde L_1(s)=(s-1)\zeta(s)$. But the selection modulus in part 2 cannot simply be set to $N=1$: its unique class contains every prime and does not force $d\equiv7\pmod8$. Take $N=8,a=7$, which meets the hypotheses. Given $\beta>1/2$ and $y\ge0$, part 2 chooses a $d$ whose twist of the principal character $\xi_0$ modulo $8$ is zero-free on the specified half-strip.
+
+The absolutely convergent Euler products, followed by analytic continuation, give
+
+$$
+L(s,\xi_0\chi_d)=(1-2^{-s})L(s,\chi_d).
+$$
+
+Here $d\equiv7\pmod8$ gives $\chi_d(2)=1$. The twisted characters are nonprincipal, so their $L$ functions are the corresponding $\widetilde L$ functions. For $\operatorname{Re}s>0$, $|2^{-s}|<1$ and the Euler factor is nonzero. Thus the selected $d$ also makes the modulus-$d$ function $L(s,\chi_d)$ zero-free on the same half-strip. This Euler-factor comparison is a manual derivation connecting the interfaces, not an additional assertion of part 2.
+
+Now suppose $\rho$ is a zero of $\zeta$ with $1/2<\beta<\operatorname{Re}\rho<1$. Set $y=|\operatorname{Im}\rho|$, then choose $d$. If its analytic multiplicity is $m\ge1$, then
+
+$$
+r_{d,1}(\rho)=\frac{m}{\rho(1-\rho)}\ne0.
+$$
+
+For real $\beta<x<1$, the same zero-free twist gives $r_{d,1}(x)=m_1(x)/(x(1-x))\ge0$. For $x\ge1$, classical Dirichlet nonvanishing in that half-plane and regularization at $s=1$ give zero residue. If the selected $d$ also satisfies $R_{d,1}(X)\le X^{\beta-1}$ for all sufficiently large $X$, part 3 forces $r_{d,1}(\rho)=0$, a contradiction. Only a one-sided upper bound is required; the starting threshold may depend on $d$.
+
+This combination identifies the task for an arithmetic estimate; it does not supply a new arithmetic bound at $M=1$. The compact edition's [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28) handles all characters at a compatible common modulus: the zero-free twists remove every negative term in the residue sum, while any target zero contributes a positive integer multiplicity. Brox's fixed-modulus remainder decay acts on the estimate and does not replace this noncancellation choice. The transform pole is simple even when $m>1$. This therefore does not prove simplicity of zeros, extend the Dirichlet argument to general Dedekind, Hecke, or Artin GRH, or constitute a human proof independent of the original arithmetic argument.
+
 ## B.3 Interactive Laboratory and Nine-Figure Visual Media Index {#sec-ou-appb-media-map}
 
 The monograph is paired with one five-card interactive laboratory, **`OMEGA//UNIFY`** (directory ID `behrend-unification-lab`), and **9 bespoke bilingual static figures** generated from semantic scripts under `books/omega-unification/figures/` following the repository's unified color-role contract (green and blue reserved for Lean-verified and axiom-free anchors, purple for written proofs, computational certificates, and proved sharp obstructions, amber for active model choices, and red reserved strictly for open problems). The first table indexes all five interactive experimental cards:
