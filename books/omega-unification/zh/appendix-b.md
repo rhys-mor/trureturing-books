@@ -282,7 +282,62 @@ $$
 这为 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的独立谱路线划出一条具体边界：不能从有限维消元直接越过无限谱尾项。作为比较基线，[`lsernau/grh-lean` 的 `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) 以约 $7.6\times10^4$ 行代码覆盖经典 RH 与狄利克雷 GRH；它不提供这里所需的独立算子构造。本例也不指定实际零点谱，不证明或否定一般戴德金、Hecke 或 Artin GRH，不涉及零点单重性的解决。
 :::
 
-谱尾项的值域问题之外，有限维可恢复性还留下一个观测问题：检出某个负方向，是否必须先准确重构指定的负方向？两点模型把这两种误差要求分开。
+消元能量有限也未必有极小点；此时应问，在有限的内部响应范数下，能把能量压低到什么程度？
+
+::: {.example #ex-ou-appb-schur-norm-budget title="逼近 Schur 下确界的最优范数代价"}
+以下是手工推导（`ARGUED`），不属于 [@thm-ou-appb-schur-attained-minimum] 的有限维 Lean 结论。在实空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上仍取 $Ce_n=n^{-2}e_n$，但改取 $b_n=n^{-2}$。记 $E=\sum_{n\ge1}n^{-2}$。固定保留系数 $x=1$ 时，二次型 $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$（$a\in\mathbb R$）距下确界 $a-E$ 的能量差为
+
+$$
+D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
+$$
+
+对每个 $y\in\mathcal H$ 此和式有限。它不能为零，因为那要求 $y_n=-1$ 对所有 $n$ 成立；截断该常数序列却可使它趋零。为求出范数预算下的最优逼近，令 $h>0$、$\varepsilon=h^2$，定义
+
+$$
+\begin{aligned}
+(z_h)_n&=-\frac1{1+h^2n^2},\\
+N(h)&=\|z_h\|^2=\sum_{n=1}^\infty\frac1{(1+h^2n^2)^2},\\
+D(z_h)&=h^4\sum_{n=1}^\infty\frac{n^2}{(1+h^2n^2)^2}.
+\end{aligned}
+$$
+
+向量 $z_h\in\mathcal H$，因为其坐标平方由 $h^{-4}n^{-4}$ 控制。逐坐标配方、再对收敛级数求和，得到
+
+$$
+\begin{aligned}
+D(y)+h^2\|y\|^2
+&=D(z_h)+h^2N(h)\\
+&\quad+\sum_{n=1}^\infty(n^{-2}+h^2)(y_n-(z_h)_n)^2.
+\end{aligned}
+$$
+
+因此若 $\|y\|^2\le N(h)$，就有 $D(y)\ge D(z_h)$，且等号只在 $y=z_h$ 时成立。函数 $N$ 连续且严格递减；连续性由任意 $h\ge h_0>0$ 上的可求和控制 $h_0^{-4}n^{-4}$ 得到。下列估计给出 $h\downarrow0$ 时 $N(h)\to\infty$，而 $N(h)\le h^{-4}\sum n^{-4}$ 给出 $h\to\infty$ 时 $N(h)\to0$。故对每个 $R>0$，恰有一个 $h_R>0$ 满足 $N(h_R)=R^2$，且 $z_{h_R}$ 是球 $\|y\|\le R$ 上的唯一极小点。
+
+常数可由积分比较精确确定。取 $[0,\infty)$ 上的递减函数 $k(t)=(1+t^2)^{-1}$、$f(t)=(1+t^2)^{-2}$；代换 $t=\tan\theta$ 给出该区间上的积分分别为 $\pi/2$ 与 $\pi/4$。在长度为 $h$ 的区间上比较面积，利用 $k(0)=f(0)=1$，得
+
+$$
+\begin{aligned}
+\frac\pi2-h&\le h\sum_{n\ge1}k(hn)\le\frac\pi2,\\
+\frac\pi4-h&\le h\sum_{n\ge1}f(hn)\le\frac\pi4.
+\end{aligned}
+$$
+
+由于 $hN(h)=h\sum f(hn)$、$D(z_h)/h=h\sum(k(hn)-f(hn))$，相减便得 $|D(z_h)/h-\pi/4|\le h$。因而当 $h\downarrow0$ 时，两者都趋于 $\pi/4$。特别地，正则化极小点 $y_\varepsilon=z_{\sqrt\varepsilon}$ 满足 $\sqrt\varepsilon\,\|y_\varepsilon\|^2\to\pi/4$。再记
+
+$$
+\begin{aligned}
+M(R)&=\min_{\|y\|\le R}D(y)=D(z_{h_R}),\\
+R^2M(R)&=\bigl(h_RN(h_R)\bigr)\frac{D(z_{h_R})}{h_R}
+\longrightarrow\frac{\pi^2}{16}\qquad(R\to\infty).
+\end{aligned}
+$$
+
+这里 $R\to\infty$ 强制 $h_R\downarrow0$。所以最优能量差为 $M(R)\sim\pi^2/(16R^2)$。直接取前 $N$ 个坐标为 $-1$、其余为零，只得到范数平方 $N$ 与误差 $\sum_{n>N}n^{-2}\sim1/N$；正则化把同阶误差的首项常数从 $1$ 降到 $\pi^2/16$，且上述配方证明它在全部可行向量中最优。
+
+这量出了有限能量与可实现响应之间的差距：每个有限预算都能取得最优值，但任意趋近零能量差的向量列都须有范数趋于无穷。该算子模型没有识别实际零点谱；它提示独立 RH 谱路线必须给出所用响应的范数控制，不能只凭正则化能量收敛宣称取得极小值。
+:::
+
+谱尾项与响应预算之外，有限维可恢复性还留下一个观测问题：检出某个负方向，是否必须先准确重构指定的负方向？两点模型把这两种误差要求分开。
 
 ::: {.example #ex-ou-appb-optimal-negative-detection title="检测负方向与检验指定见证的精度分界"}
 以下是完整的手工推导（`ARGUED`）。取精确节点 $1,u=1+h$，其中 $h>0$，固定读数尺度为

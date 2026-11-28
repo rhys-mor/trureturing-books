@@ -282,7 +282,62 @@ Each term increases as $\varepsilon\downarrow0$. The limit of every finite parti
 This identifies a concrete boundary for the independent spectral route in [Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1): finite-dimensional elimination does not itself control infinite spectral tails. For comparison, [`lsernau/grh-lean`'s `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) covers classical RH and Dirichlet GRH in about $7.6\times10^4$ lines of code; it supplies no independent operator construction of the kind needed here. This example specifies no actual zero spectrum, proves or disproves no general Dedekind, Hecke, or Artin GRH, and does not resolve simplicity of zeros.
 :::
 
-Beyond the range condition for spectral tails, finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
+Finite elimination energy need not have a minimizer. In that case, how far can the energy be reduced with a finite bound on the internal response norm?
+
+::: {.example #ex-ou-appb-schur-norm-budget title="The Optimal Norm Cost of Approaching a Schur Infimum"}
+The following is a manual derivation (`ARGUED`), outside the finite-dimensional Lean conclusion of [@thm-ou-appb-schur-attained-minimum]. On the real space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$, retain $Ce_n=n^{-2}e_n$ but change the coupling to $b_n=n^{-2}$. Write $E=\sum_{n\ge1}n^{-2}$. With the retained coefficient fixed at $x=1$, the energy gap between the quadratic form $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$ ($a\in\mathbb R$) and its infimum $a-E$ is
+
+$$
+D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
+$$
+
+This sum is finite for every $y\in\mathcal H$. It cannot vanish, since that would require $y_n=-1$ for every $n$, but truncating this constant sequence makes it tend to zero. To find the best approximation under a norm budget, let $h>0$, $\varepsilon=h^2$, and define
+
+$$
+\begin{aligned}
+(z_h)_n&=-\frac1{1+h^2n^2},\\
+N(h)&=\|z_h\|^2=\sum_{n=1}^\infty\frac1{(1+h^2n^2)^2},\\
+D(z_h)&=h^4\sum_{n=1}^\infty\frac{n^2}{(1+h^2n^2)^2}.
+\end{aligned}
+$$
+
+The vector $z_h\in\mathcal H$ because its squared coordinates are bounded by $h^{-4}n^{-4}$. Completing the square in each coordinate and summing the convergent series gives
+
+$$
+\begin{aligned}
+D(y)+h^2\|y\|^2
+&=D(z_h)+h^2N(h)\\
+&\quad+\sum_{n=1}^\infty(n^{-2}+h^2)(y_n-(z_h)_n)^2.
+\end{aligned}
+$$
+
+Thus $\|y\|^2\le N(h)$ implies $D(y)\ge D(z_h)$, with equality only at $y=z_h$. The function $N$ is continuous and strictly decreasing; continuity follows from the summable bound $h_0^{-4}n^{-4}$ on every region $h\ge h_0>0$. The estimates below show that $N(h)\to\infty$ as $h\downarrow0$, while $N(h)\le h^{-4}\sum n^{-4}$ gives $N(h)\to0$ as $h\to\infty$. Hence for every $R>0$ there is exactly one $h_R>0$ with $N(h_R)=R^2$, and $z_{h_R}$ is the unique minimizer on the ball $\|y\|\le R$.
+
+Integral comparison determines the constant exactly. Take the decreasing functions $k(t)=(1+t^2)^{-1}$ and $f(t)=(1+t^2)^{-2}$ on $[0,\infty)$; the substitution $t=\tan\theta$ gives their integrals on that interval as $\pi/2$ and $\pi/4$, respectively. Comparing areas on intervals of length $h$, using $k(0)=f(0)=1$, gives
+
+$$
+\begin{aligned}
+\frac\pi2-h&\le h\sum_{n\ge1}k(hn)\le\frac\pi2,\\
+\frac\pi4-h&\le h\sum_{n\ge1}f(hn)\le\frac\pi4.
+\end{aligned}
+$$
+
+Since $hN(h)=h\sum f(hn)$ and $D(z_h)/h=h\sum(k(hn)-f(hn))$, subtraction gives $|D(z_h)/h-\pi/4|\le h$. Both quantities therefore tend to $\pi/4$ as $h\downarrow0$. In particular, the regularized minimizer $y_\varepsilon=z_{\sqrt\varepsilon}$ satisfies $\sqrt\varepsilon\,\|y_\varepsilon\|^2\to\pi/4$. Now write
+
+$$
+\begin{aligned}
+M(R)&=\min_{\|y\|\le R}D(y)=D(z_{h_R}),\\
+R^2M(R)&=\bigl(h_RN(h_R)\bigr)\frac{D(z_{h_R})}{h_R}
+\longrightarrow\frac{\pi^2}{16}\qquad(R\to\infty).
+\end{aligned}
+$$
+
+Here $R\to\infty$ forces $h_R\downarrow0$. Thus the optimal energy gap is $M(R)\sim\pi^2/(16R^2)$. Setting the first $N$ coordinates to $-1$ and the rest to zero only gives squared norm $N$ and error $\sum_{n>N}n^{-2}\sim1/N$. Regularization improves the leading constant at the same decay order from $1$ to $\pi^2/16$, and the completed square proves optimality among all feasible vectors.
+
+This quantifies the gap between finite energy and a realizable response: every finite budget has an attained optimum, but any sequence whose energy gap tends to zero must have norm tending to infinity. This operator model identifies no actual zero spectrum. It shows why an independent RH spectral route needs norm control of its responses, rather than inferring attainment from convergence of regularized energies alone.
+:::
+
+Beyond spectral tails and response budgets, finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
 
 ::: {.example #ex-ou-appb-optimal-negative-detection title="Precision Thresholds for Detecting Negativity and Testing a Prescribed Witness"}
 The following is a complete manual derivation (`ARGUED`). Take exact nodes $1,u=1+h$, where $h>0$, and fix the readout scale by
