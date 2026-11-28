@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "173a6df8cd590c7feefd17c961aa14cb37a23bc2",
-  "pinned_at": "2026-11-28T20:35:02Z",
+  "commit": "72e305c69d872a8fc5c28d9bcd99f9f0290a07ee",
+  "pinned_at": "2026-11-28T22:03:28Z",
   "declarations": {
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -13071,6 +13071,19 @@
       "statement_id": "sha256:6e03a582b4de22f24c321647d76a1031fc6d1daba59f114919738fb618eef709",
       "line": 105,
       "signature": "theorem bounded_and_attained_iff (T : E →L[𝕜] F) (b : E) : let q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/SchurTikhonovBudget.exists_unique_budget_pair": {
+      "module": "D5/S3/HilbertOperators/SchurTikhonovBudget",
+      "name": "D5.S3.HilbertOperators.SchurTikhonovBudget.exists_unique_budget_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:c0f8fdd7e1c1323063bc18dea9716498bde08500e0b1f13cd95002a6eafdaccd",
+      "line": 186,
+      "signature": "theorem exists_unique_budget_pair (T : E →L[𝕜] F) (b : E) (hb : b ∉ (T.adjoint ∘L T).range) (r : ℝ) (hr : 0 < r) : let admissible",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
