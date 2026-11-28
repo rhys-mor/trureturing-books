@@ -177,6 +177,22 @@ $$
 
 The coefficient matrix has determinant $-32\sqrt3\,cs/81$. Thus the fourth exposure identifies every preparation exactly when $\theta\notin(\pi/2)\mathbb Z$. Taking uniform populations as the origin, solve for $h,k$ and restore $C$. At each exceptional angle the second row is still nonzero, leaving one blind direction. For a sufficiently small nonzero population difference $\delta$ along it, the populations $\mathbf1/3\pm\delta$ give two positive definite states with identical readings in all four exposures. [Exact matrix calculation and blind directions](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7238485270)
 
+Suppose the first three phases are $0,+\alpha,-\alpha$ with only $0<\alpha<\pi$ known. Can the same mask identify the rank-two reference state $B_{\mathrm{ref}}$? A hand derivation gives the exact condition **$\alpha=\pi/2$ or $\cos\theta=0$**. The candidates range over all trace-one positive semidefinite states, each with its own magnitude $\beta\in(0,\pi)$. Even when the state is unique, $\alpha$ and $\pi-\alpha$ give the same record.
+
+Put $\eta=1-\sin\alpha/\sin\beta$. The first three readings restrict $\eta$ to $[0,1-\sin\alpha]$ and fix the cyclic off-diagonal entries of $B-B_{\mathrm{ref}}$ at $(\eta,0,-\eta)/6$. Write its diagonal as $h(2,-1,-1)^T+j(0,1,-1)^T$. In the fourth exposure the off-diagonal change alone shifts the first two probabilities by $(10,-2)\sqrt3\,s\eta/81$. Add the first channel equation to half the second, using the population contributions above. Agreement in all four exposures requires
+
+$$
+-\frac{4c}{3}h+\frac{\sqrt3\,s}{9}\eta=0.
+$$
+
+At $c=0$ this forces $\eta=0$. At $\alpha=\pi/2$ the first three readings already force $\eta=0$. In either case positivity gives $Bu=0$ and recovers $B_{\mathrm{ref}}$. For $c\ne0$ and $\alpha\ne\pi/2$, choose
+
+$$
+h=\frac{\sqrt3\,s}{12c}\eta,\qquad j=\frac{3+c}{12c}\eta .
+$$
+
+Substitution cancels both channel differences, and normalization fixes the third. Call this completion $B_\eta$. The reference state has two eigenvalues equal to $1/2$. The expectation of the perturbed state along the unit null vector $u/\sqrt3$ rises from zero to $2\eta/9$. Expanding the determinant in an eigenbasis containing that vector gives $\det B_\eta=\eta/18+O(\eta^2)$. Thus every sufficiently small positive $\eta$ gives a positive definite state with the same record. For example, $\theta=\pi/3$, $\sin\alpha=3/5$ and $\sin\beta=2/3$ give $\eta=1/10$. The candidate's leading principal minors are $23/60,17/144,673/216000$. [Feasible phase magnitudes and all four probability triples](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7244714873)
+
 At the Fourier phases we can also count the pure states that realize a given pair. For $t=2\pi/3$, set $D=\operatorname{diag}(\omega,1,1)$. Direct multiplication gives $iDVD=F$, where $F_{jk}=\omega^{jk}/\sqrt3$ with indices starting at zero. Rephasing the basis vectors preserves probabilities. The negative phase gives $\bar F$, which produces the same attainable pairs upon conjugating the state. For a hand derivation, use $F$ and write the density matrix $\rho$ in the up basis, so $p_j=\rho_{jj}$. The down probabilities $q_k=(F^*\rho F)_{kk}$ can be encoded by one complex number,
 
 $$
