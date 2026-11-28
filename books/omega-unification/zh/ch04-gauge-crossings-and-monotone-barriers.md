@@ -470,6 +470,16 @@ $$
 
 顶汤川初值对反演有实际影响。中心规范输入下，$Q(0)=1$ 给 $H(34)\in(25.26350,25.26357)$、$H(40)\in(27.71307,27.71314)$。同样的规范输入下，$Q(0)=0$ 在 $T=37$ 的公共读数，也由 $Q(0)=1$ 在某个 $T\in(36.9,37)$ 精确给出。[标准模型顶汤川系数，附录 A 式 (A.2)、(A.4)](https://link.springer.com/article/10.1140/epjc/s10052-017-4683-2) · [四维变分推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2846#issuecomment-7245919801)
 
+如果低能强耦合与 $\tau$ 初值也待反演，可以用两道带标签的质量补足公共读数。仍取完整中心商的四复色八重态、连续阶跃和两圈规范截断。顶、底、$\tau$ 汤川在一圈共同跑动，平方初值分别取 $[0,1]$、$[0,0.01]$、$[0,0.002]$，其余汤川取零。固定低能电磁、弱混合及顶、底平方初值。令 $a=\alpha_s(M_Z)$、$q=|y_\tau(0)|^2$，并在原闭窗 $T\in[34,40]$、$L=13+(T-34)/4$、$s_j=\log(M_j/M_Z)\in[T-L,T]$ 内重拟合。每组 $(T,a,q)$ 仍有唯一内部交点，固定低能输入时仍有 $0.32<H_T<0.51$，闭像内的 $H$ 因而唯一确定能标和两道阈值。[第三代跑动的系数与阈值证书](https://github.com/the-omega-institute/trureturing-books/issues/3015#issuecomment-7247164919)
+
+若 $T,a,q$ 同时未知，则在整个闭盒上，每个可行的 $(H,s_1,s_2)$ 唯一恢复三者，且
+
+$$
+\det\frac{\partial(H,s_1,s_2)}{\partial(T,a,q)}>0.018 .
+$$
+
+两组等读数候选有相同的两道开启时刻。由于两项规范差皆为零，相同的 $H$ 固定全部末端规范分量。色行先把两个目标能标的间距压到 $0.14$ 以内，再从两条电弱行消去低能色逆耦合的变化。比较这两行时保留共同的顶汤川变分积分和 $\tau$ 变分积分，可以在候选初值线段和末端短时间段上直接认证消元后的行列式。阈值重合与闭窗端点均在证书范围内。在同谱的一圈规范截断中，三条规范方程均与 $q$ 无关，这些读数便无法识别 $q$。上述反演由手工推导与有理包络给出。 [《OMEGA 数学》的差值流群](https://github.com/the-omega-institute/trureturing-books/blob/a8cabfc9b1a903b60f80710339fdfd3593d5eff4/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#def-ch04-origin-free-heap) · [马青有理包络](https://github.com/the-omega-institute/trureturing-books/blob/a8cabfc9b1a903b60f80710339fdfd3593d5eff4/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-machin-brackets) · [全域推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3059#issuecomment-7247604185)
+
 作为对本书原生球壳谱的外部参照，将第 15.3.2 节路线 A 的乘积群旁观者模型（`3R`/`3C` 实／复色八重态配弱双重态 $Q_f$ 与 Nelson–Barr 矢量类夸克）置于两圈锐阈值重整化群与联合无反常补全（详见第 9.4.3 节）下检验，确立两条硬约束。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2463) · [两圈排除与一圈界](https://github.com/the-omega-institute/trureturing-books/pull/2628)
 
 1. **重 $D$ 单对重拟合与无反常等阈值全掩码排除（ARGUED / NUM）**：在外部锐阈值投影下，将单一动力学质量下型对 $D$ 抬高至 $3\times 10^{11}\,\mathrm{GeV}$ 或 $6.4586\times 10^{11}\,\mathrm{GeV}$ 时，弱双重态质量升至 $m_Q = 1.682/1.674\,\mathrm{TeV}$ 与 $1.866/1.855\,\mathrm{TeV}$ 且保持 $\min\lambda_H > +0.0067 > 0$（冻结 $y_D = 0.01$ 仅平移 $m_Q$ 约 $0.0024\,\mathrm{GeV}$）。但一旦为消除单对 $SU(3)^2$ 混合反常而补全无反常重块 $(D, U, E', N')$ 并令重阈值 $(D, U, E')$ 取相同激活尺度，穷举全部 $48$ 种激活掩码的外定向区间包络证明：在受护区间 $0 \le t = \log(\mu/M_Z) \le 40$ 内，固定与可变交汇尺度的双间距判据在分界点 $t = 31.06$ 处分别留出严格正裕度 $2\pi(A_1 - A_2)$ 裕度 $+0.05503$ 与 $2\pi(A_2 - A_3)$ 裕度 $+0.38484$，从而**完全排除等阈值下的任意三支交汇**。
