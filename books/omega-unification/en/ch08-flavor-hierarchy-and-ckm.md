@@ -548,7 +548,17 @@ z_\varepsilon^\rho-z_\varepsilon^0
 w_2\simeq(-0.19682036,0.08491586),\qquad k\ge5.
 $$
 
-For a sufficiently small fixed positive amplitude and this affine ratio, the smallest integer order preserving the original fourth-order expansion drops to seven. A sixth-order lift still changes the fourth-order coefficient. The linear correction to the ratio compensates for the first-order imbalance between the two sectors, and the remaining second-order imbalance measures the sensitivity of the tuned shape to the lightest spectrum. [Second-order response, nonzero interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+For a sufficiently small fixed positive amplitude and this affine ratio, the smallest integer order preserving the original fourth-order expansion drops to seven. A sixth-order lift still changes the fourth-order coefficient. [Second-order response, nonzero interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+
+Adding $B_2\varepsilon^2$ to the ratio cancels this term in the second transverse condition. Set $B_2=-8\mu_0^2(J_0w_2)_2\simeq-0.76753422$. For $k\ge5$, the shape shift at equal cost of the two local minima is
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-1}w_3+O(\varepsilon^k),\qquad
+w_3\simeq(-0.30467684,0.21590651).
+$$
+
+The smallest integer order that preserves the fourth-order expansion is now six. A fifth-order lift still changes the fourth-order shape. Along the original shape, the first transverse condition responds to the reduction of both the down-sector off-diagonal entry and its diagonal difference, and to the change in the up-sector off-diagonal entry in the denominator. The coefficient of $\rho_d\varepsilon^{k-1}$ is $(t_0r_0-2)/(t_0+r_0)<0$. It depends only on the constant term of the ratio, so higher-order terms in the ratio cannot cancel the fourth-order residual left by a fifth-order lift. [Jet derivation of both transverse conditions, interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245999516)
 
 When the angle and the two mass bases stay fixed, how quickly does the minimum defect approach $F$ as the middle mass-squared eigenvalues tend to zero? Let $D_*$ be the minimum defect of the fixed pair over all rotation eigenbases. Set the two normalized middle mass-squared eigenvalues to $a\varepsilon,b\varepsilon$, with $a,b>0$, and fix $0<\theta<\pi/2$. Write $\lambda_u=|V_{ub}|^2/\sin^2\theta$ and $\lambda_d=|V_{td}|^2/\sin^2\theta$ for the squared projection lengths of the lightest up- and down-type mass lines onto the top–bottom plane. A direct derivation gives
 
