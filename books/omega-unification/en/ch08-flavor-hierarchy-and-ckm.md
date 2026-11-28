@@ -454,17 +454,36 @@ Above the crossing, the reflected branch has the lower cost. Below it, the branc
 
 When the light-block shape may vary with $\varepsilon$, the fixed plane can attain the exact minimum at the crossing (direct derivation). Hold the common scale $c$ fixed and adjust $t=v/c$ and $r=w/c$ independently, with $S=-c\sqrt{tr}$, $\mu=c\sqrt{1-tr}$, and the linear variations balanced as above. At $\varepsilon=0$, the two normalized transverse gradients extend to $(r-t)\sqrt{tr/(1-tr)}-1$ and $2-4t+r$. At their common zero $t\simeq0.783854$, $r=4t-2$, the first expression increases strictly along the zero line of the second, so the Jacobian with respect to shape is invertible.
 
-Write $z_0=(t_0,r_0)$ for the limiting shape and $J_0$ for the Jacobian of the two limiting gradients there. For $c=1$ and $0<\varepsilon\le10^{-12}$, along the actual branch crossing, the shape box of half-width $10^{-3}$ centered at $z_0$ contains exactly one shape $z=(t,r)$ at which the branch near zero deflection preserves the plane normal. The required change in shape satisfies
+Write $z_0=(t_0,r_0)$ for the limiting shape and $J_0$ for the Jacobian of the two limiting transverse conditions there. For $c=1$ and every $0<\varepsilon\le2\times10^{-8}$, along the actual branch crossing, a basis that preserves the plane attains the minimum over complex bases at exactly one shape $z_\varepsilon$ in the box of half-width $10^{-3}$ centered at $z_0$. Evaluate the coefficients $U,V$ of the ninth-order penalty below at $z_0$. Then
 
 $$
 \begin{aligned}
-z &= z_0+\varepsilon d+\mathcal R,\qquad d=-J_0^{-1}(U,V)^{\mathsf T},\\
-d &\simeq (-0.05976716,-0.02401737),\qquad
-\|\mathcal R\|_\infty<1.2\times10^5\varepsilon^2.
+d &=-J_0^{-1}(U,V)^{\mathsf T}\simeq(-0.0597672,-0.0240174),\\
+d_2&\simeq(-1.13390342,-0.23206483),\qquad
+d_3\simeq(-3.77800316,-0.79278429),\\
+d_4&\simeq(-10.71953409,-5.08214928),\\
+\|z_\varepsilon-z_0-\varepsilon d-\varepsilon^2d_2-\varepsilon^3d_3-\varepsilon^4d_4\|_\infty
+&<36\varepsilon^5.
 \end{aligned}
 $$
 
-Here $U,V$ are the same coefficients that enter the ninth-order cost formula below, evaluated at $c=1$ and the limiting shape. Both shape parameters decrease, and the larger absolute change is less than $0.061\varepsilon$. First balance the two costs within the plane. Conjugation preserves the trace of the square, so each transverse variation can be written in terms of a diagonal difference and an off-diagonal entry. The second-order truncated product from §7.1 of *OMEGA Mathematics* yields the next coefficients $(U,V)$ of the two normalized variations. Preconditioning the residual by $J_0^{-1}$ gives a contraction in the shape box, and a complex-scale disk for the plane angle bounds the second-order remainder. Conjugation symmetry makes the imaginary directions stationary, and the positive second variation makes the plane basis a local minimizer on the branch near zero deflection. For $0<\varepsilon\le10^{-13}$, localization over all complex bases gives global optimality of both the plane basis and the reflected branch, so $D_{\mathrm{plane}}=D_*$. [Localization over all complex bases](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980) · [Remainder bound and direct matrix recomputation (hand derivation)](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244162964)
+With exact coefficients, the linear, quadratic, and cubic shape approximations have errors below $1.134\varepsilon^2$, $4.20\varepsilon^3$, and $10.721\varepsilon^4$, respectively. The first two coefficients depend only on the light-block shape. Write $\eta_0(z)=-8(1-tr)r$. The cubic term first uses the crossing parameter, through its limiting value $\eta_0(z_0)$. The quartic term also depends on how the crossing moves.
+
+Use Cayley closure from OMEGA Mathematics §5.1 to write the equal-cost planar angle as $\sin\phi=\varepsilon^3X$. Eliminate the derivative in that direction, expand the two transverse residuals using the truncated products and Cayley jets of §8.1–8.2, and correct the shape at each order with $-J_0^{-1}$. The second-order terms involving $X$ in the numerator of the second residual cancel. The residuals first use the $\eta$-dependent linear term of $X$ at third order. Let $\Lambda$ be the derivative of the cubic shape coefficient with respect to fixed $\eta$. Allowing the crossing to move from $\eta_0(z_0)$ adds $\bigl(a_0+D\eta_0(z_0)d\bigr)\Lambda$ to $d_4$, approximately $(2.21592870,0.30455685)$.
+
+At fixed shape $z_0$, the second-order difference of stationary costs gives the crossing slope $a_0\simeq2.477171014$ and the linear approximation has error below $13\varepsilon^2$. Varying only the equal-cost angle and holding the transverse tilts at their leading centers gives a slope of about $2.729590381$. Moving the transverse stationary points decreases each branch's second-order cost by half its corresponding Hessian quadratic form. Shape drift contributes $D\eta_0(z_0)d\simeq-0.766267928$, giving a crossing slope of about $1.710903086$ along the tuned shape. A jet bound on the branch cost difference controls the error in the linear crossing approximation. The transverse conditions are sensitive to that error starting at third order. A complex scale disk of radius $0.02$ controls the analytic tail in the planar residuals, and the contraction in the real shape box yields the fifth-order error above.
+
+The tuned planar basis is stationary on the equal-cost graph, and the positive second variation makes it the minimum on the branch near zero tilt. Localization over complex bases confines the global minima to the two branches, so at the crossing the planar basis and the reflected branch attain the same global value. Conversely, a globally minimizing planar basis has the normal as one column, placing it on the branch near zero tilt, where it must satisfy the same transverse conditions. [Crossing slope and remainder certificate](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244895989) · [Shape jets and direct matrix calculation (hand derivation)](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7245174335) · [Actual crossing certificate](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [Localization over complex bases](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
+
+To determine which branch minimizes the cost along the tuned curve, evaluate the limiting threshold and the crossing coefficients at the moving shape. Let $a(z),b(z)$ denote the linear and quadratic coefficients of the crossing offset at fixed shape. The drift $z_\varepsilon=z_0+\varepsilon d+O(\varepsilon^2)$ brings the directional derivative of $a(z)$ into the quadratic term, giving
+
+$$
+\left|\eta_{\mathrm c}(\varepsilon,z_\varepsilon)-\eta_0(z_\varepsilon)
+-a_0\varepsilon-B\varepsilon^2\right|<70\varepsilon^3,
+\qquad B=b(z_0)+Da(z_0)d .
+$$
+
+Substituting the linear crossing approximation, the cubic difference of the two normalized stationary costs gives $b(z_0)\simeq10.68382329$. Shape drift contributes another $2.05558761$, yielding $B\simeq12.73941090$. Substituting the cubic shape approximation into the cost-difference jet and applying a Cauchy derivative bound to the shape error gives the cubic remainder over the same scale range. Within $|\eta|\le2$, more than $70\varepsilon^3$ above the quadratic prediction, the reflected branch minimizes the cost. More than $70\varepsilon^3$ below it, the branch near zero tilt minimizes the cost. [Quadratic crossing coefficient and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7245036767)
 
 With the shape and $\mu$ fixed, relaxing two directions near zero tilt gives the cost of fixing the plane when the two branches have exactly equal cost.
 
