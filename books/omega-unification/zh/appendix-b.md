@@ -792,7 +792,7 @@ $$
 
 记 $\widetilde L_\xi=\operatorname{entireL}(\xi)$：非主特征时为 $L(s,\xi)$，主特征时为 $(s-1)L(s,\xi)$ 的整延拓。令 $m_\xi(s)=\operatorname{ord}_s\widetilde L_\xi\in\mathbb N$。对素数 $d$，写 $\chi_d(n)=(n/d)$，$\xi\chi_d$ 表示库中的 `quadTwist`，其模数为原模数乘 $d$。对 $M\ge1$，令 $R_{d,M}(x)=\operatorname{primeError}(d,M,x)$；它将权重 $\Lambda(n)(1-\chi_d(n))$ 在 $n\equiv1\pmod M$ 上的平滑素数和减去对数主项及 `logDerivMean` 给出的常数。下面三条接口分别控制极点、选择扭曲和排除极点。
 
-::: {.theorem #thm-ou-appb-twist-polar-bridge title="素数余项的极点、无零扭曲与单侧 Landau 引理" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
+::: {.theorem #thm-ou-appb-twist-polar-bridge title="素数余项的极点、无零扭曲与单侧 Landau 引理" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.zero_density_quadTwist D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
 1. 设 $d$ 为素数，$d\equiv7\pmod8$，$M\ge1$ 且 $(M,d)=1$。则 $E(v)=R_{d,M}(e^v)$ 满足 `IsPolar`，其在 $\operatorname{Re}s>2$ 上的变换
 
    $$
@@ -807,7 +807,14 @@ $$
 
    减法在 $\mathbb C$ 中进行。`IsPolar` 还包含 $E$ 可测、$|E(v)|\le Ce^v$（$v\ge0$）与 $(s-1)\Phi_{d,M}(s)$ 在 $\operatorname{Re}s\ge1$ 附近解析；在 $s=1$ 该乘积取值为 $0$，故此处无极点，显示公式按库中除以零得 $0$ 的约定解释。
 
-2. 设 $N\ge1$、$\beta>1/2$、$y\in\mathbb R$，$a\in(\mathbb Z/N\mathbb Z)^\times$。假设每个满足 $d\equiv a\pmod N$ 的素数 $d$ 都有 $d\equiv7\pmod8$ 与 $(N,d)=1$。则存在这样的素数 $d$，使对**所有**模 $N$ 的特征 $\xi$ 及所有 $s\in\mathbb C$，都有
+2. 设 $N\ge1$、$\eta>0$、$y\in\mathbb R$，$\xi$ 为模 $N$ 的复特征。令 $B_{\xi,\eta,y}(x)$ 计数不超过自然数 $x$、满足 $d\equiv7\pmod8$ 与 $(N,d)=1$ 的素数 $d$，其中存在 $s\in\mathbb C$ 使 $\operatorname{Re}s\ge1/2+9\eta$、$|\operatorname{Im}s|\le y$ 且 $\widetilde L_{\xi\chi_d}(s)=0$。则
+
+   $$
+   B_{\xi,\eta,y}(x)=O_{N,\xi,\eta,y}\bigl(x^{1-\eta/2}\bigr)
+   \qquad(x\to\infty,\ x\in\mathbb N).
+   $$
+
+   再取 $\beta>1/2$ 与单位类 $a\in(\mathbb Z/N\mathbb Z)^\times$。假设每个满足 $d\equiv a\pmod N$ 的素数 $d$ 都有 $d\equiv7\pmod8$ 与 $(N,d)=1$。则存在这样的素数 $d$，使对**所有**模 $N$ 的特征 $\xi$ 及所有 $s\in\mathbb C$，都有
 
    $$
    \operatorname{Re}s\ge\beta,\quad |\operatorname{Im}s|\le y
@@ -820,6 +827,32 @@ $$
 ::: proof
 第一款用特征正交性将素数和的变换写为对数导数之差；对数导数在零点的留数就是解析重数。第二款先由三线论证与二次特征均方估计得到坏素数的零密度界，再与单位同余类中的素数相比较；有限多个特征可以同时处理。第三款将单侧上界转为正测度的 Laplace 变换，利用其实轴收敛边界的奇点性质排除右侧极点。完整证明由 Lean 内核检查。
 :::
+
+**为什么总能选到辅助素数？（手工推导，`ARGUED`）** 固定第二款的 $N,\beta,y$，其中 $y\ge0$，选取
+
+$$
+0<9\eta<\min\{1,\beta-1/2\},\qquad \delta=\eta/2>0.
+$$
+
+令 $\mathcal B_{\beta,y}$ 为某个模 $N$ 特征的二次扭曲在目标半条带有零点的合条件素数集。因为 $1/2+9\eta<\beta$，每枚坏素数都被某个 $B_{\xi,\eta,y}$ 计入。模 $N$ 只有 $\varphi(N)$ 个复特征，故有限并集界给出
+
+$$
+\#\{d\le x:d\in\mathcal B_{\beta,y}\}
+\le\sum_{\xi\bmod N}B_{\xi,\eta,y}(x)
+\le Cx^{1-\delta}\qquad(x\ge x_0).
+$$
+
+常数 $C,x_0$ 允许依赖 $N,\eta,y$。仅说坏素数在整数中密度为零，还不足以同稀疏的素数比较；这里严格的幂次节省给出更强的可求和性。对充分大的整数 $k$，
+
+$$
+\sum_{\substack{2^k<d\le2^{k+1}\\d\in\mathcal B_{\beta,y}}}
+\frac{\log d}{d}
+\le C\,2^{1-\delta}(k+1)\log2\;2^{-k\delta}.
+$$
+
+右侧对 $k$ 可求和，有限低端项也有限。[选择定理的证明](lean:D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero)调用 Mathlib 的 `not_summable_residueClass_prime_div`：对单位类 $a$，$\sum_{d\equiv a\pmod N,\ d\ \mathrm{prime}}(\log d)/d$ 发散。该类的每枚素数都满足第二款的同余与互素条件，因此扣去坏素数后仍发散。合格辅助素数遂有无穷多枚，可避开任何预先指定的有限集合；这是上述计数界与发散性之间的手工推论。
+
+量词次序是先固定 $N,\beta,y$，再选择 $d$，同一个 $d$ 同时处理全部模 $N$ 特征。该估计没有给出同一个 $d$ 对所有高度与所有 $\beta>1/2$ 的统一选择，也没有给出有效的最小 $d$ 界：$\beta\downarrow1/2$ 时所选 $\eta$ 必须趋于 $0$，而高度 $y$ 进入三线论证中紧区域上的 Mellin 因子下界及起始门槛。固定有限高度的存在性正好足以检测一枚给定的假想偏轴零点。
 
 **经典 $\zeta$ 的标量检测器（手工推导，`ARGUED`）。** 第一款可以取 $M=1$，此时只有一个特征，$\widetilde L_1(s)=(s-1)\zeta(s)$。但不能把第二款的选择模数也直接设成 $N=1$：模 $1$ 的唯一同余类包含所有素数，并不强制 $d\equiv7\pmod8$。取 $N=8,a=7$，则假设成立。给定 $\beta>1/2$ 与 $y\ge0$，第二款选出一个 $d$，使模 $8$ 主特征 $\xi_0$ 的扭曲在指定半条带上无零点。
 
