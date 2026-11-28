@@ -249,6 +249,12 @@ $$
 
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
+**深缺口下，单份最优谱的提升有界（手工推导与向外区间核证，ARGUED）。** 固定 $1.405\le u\le1.408$、整数 $N\ge2$ 和 $S=N+a$，其中 $a=w_1=e^{-1}$。对 $0.84\le\varepsilon\le0.890$，预算 $N\tau-\varepsilon$ 的锐上确界为 $N-1+V_{1+a}(\tau-\varepsilon)$。令 $N-1$ 份截顶热权趋于 $1$，再用零暴露热权补足第一热迹，可逼近此值。有限正质量谱严格低于此值。证明先提高并移去已有的截顶热权，再按余暴露约束各前缀与尾权，经主序排除其余谱。 [三种余谱与全谱归约](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7243763341) · [全谱闭区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7243920105)
+
+到 $0.891\le\varepsilon\le0.95$，双份预算已有一个四权谱超过该提升值。令 $h=\tau-\varepsilon/2$，取唯一的 $0<c<0.08$ 满足 $2W(h-c/2)+W(c)=2$。谱 $(W(h-c/2),W(h-c/2),W(c),a)$ 恰好给出第一热迹 $2+a$，三份正暴露之和为 $2\tau-\varepsilon$。添加 $N-2$ 份接近单位的截顶权并补足其缺失热权，可在任意 $N$ 保留严格超额。
+
+在这个深缺口区间内，单份提升的首次失效因此夹在 $0.890$ 与 $0.891$ 之间。以 $u=1.406$ 为例，四权谱与提升值在约 $0.890424792398554576$ 处相交。交点前后完整的最优谱分类仍开放（OPEN）。 [四权谱的可行性、换序与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2541#issuecomment-7243900151)
+
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
 
 $$
