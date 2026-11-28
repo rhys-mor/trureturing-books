@@ -311,6 +311,10 @@ $$
 
 三枚谱各用归一化、对数、二次和压力四行构造自己的左逆，再以 Arb 区间逐段控制累计权重的导数。#11661 满足 $L<3.6$、$T_0<316388$，#11934 满足 $L<3.177$、$T_0<328913$，#12207 满足 $L<3.472$、$T_0<315974$。当 $0\le\varepsilon\le1$ 时，有界 Lipschitz 距离分别至多为 $2600\sqrt{\varepsilon}$、$2210\sqrt{\varepsilon}$ 和 $2205\sqrt{\varepsilon}$。[两枚谱的稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362) [第三枚谱的二次间隙与稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7245496040)
 
+若用有界的截止密度 $d\mu=f(x)\,dx$ 分布权重，五矩标定还要求多高的峰值？沿用零裸项、无隐场和 $c=10^{-122}$，分别标定三枚谱，$\operatorname*{ess\,sup}|f|$ 的最小值在 #11661、#11934、#12207 上依次约为 $5.0075193\times10^{10}$、$5.0709008\times10^{10}$、$5.0057400\times10^{10}$。每个最优密度依次取负、正、负、正、负五段，各段绝对值相同。以 #12207 为例，四次换号发生在 $x\approx0.037540,0.214910,0.544173,0.866803$。五个矩确定换号位置与峰值，对偶函数在每一段的符号迫使最优密度几乎处处唯一。若另要求密度连续，同一个峰值仍能任意逼近，换号跳跃使下确界无法取到。[五矩标定所需的最小峰值密度](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7246876916)
+
+对 #12207，只保留归一化和 $\ell=-1$ 时，峰值约需 $381\,068$。另加 $\Phi=0$ 或另加 $P=4c$，两种情况下都只需约 $1.010\times10^6$。将这两项同时加回，最小峰值却达到 $4.7445\times10^{10}$，已有完整五矩代价的 $94.78\%$。若进一步问连续密度的斜率最小可以多大，在两端的密度值都可自由选择时，满足五矩的 $\operatorname*{ess\,sup}|f'|$ 在 #11661、#11934、#12207 上分别约为 $9.1593\times10^{11}$、$9.2756\times10^{11}$、$9.1560\times10^{11}$。达到最小斜率的密度连续且分段线性。归一化确定它的起点，其余四个矩确定斜率幅度和三处折点。[连续截止密度的最小斜率](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7246936807)
+
 如果四项读数只有有限精度，哪些误差会真正改变最小总变差？保持总质量为一，记 $u=(K,W,DK,DW)$，$D$ 表示对共同截止尺度的对数导数，基准读数为 $u_*=(1,10^{-122},0,0)$。令四项无量纲读数各有至多 $\eta$ 的绝对误差。对上述三条谱，若布局的总变差至多为 $T_0+\varepsilon$，$\varepsilon\ge0$，同一插值给出
 $$
 d_{\mathrm{BL}}(\mu,\mu_*)\le(1+L)\sqrt{(T_0+\varepsilon)(\varepsilon+2\times10^{12}\eta)/\kappa}+1.29\times10^6\eta .
