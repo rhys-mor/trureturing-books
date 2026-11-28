@@ -509,6 +509,66 @@ $$
 
 该比例上 $v<c$，所以 $U>0$。固定平面仍有严格正的代价，首项来自横向梯度的二阶残量。[全复基推导与直接矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
 
+沿原零模抬升最轻质量平方时，两套质量本征基保持不变，正交端点的调谐形状随谱隙移动（手工推导）。在 $c=1$ 的上述实参数族中，保留重线、次重谱与原调参定义，在两部门各加 $\rho_j\varepsilon^k P_{j,0}$，其中 $P_{j,0}$ 是原零模投影，$\rho_j$ 为小的非负常数。记 $z_\varepsilon^\rho$ 为两支局部极小同成本且近平面支保留法线时的调谐形状，$z_\varepsilon^0$ 为秩一轻块的对应形状。对 $k\ge5$，在充分小的正尺度，令 $\mu_0^2=1-t_0r_0$，有
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\varepsilon^{k-4}J_0^{-1}
+\begin{pmatrix}
+0\\
+\bigl(\rho_u-2t_0r_0\rho_d/(t_0+r_0)\bigr)/(8\mu_0^2)
+\end{pmatrix}
++O(\varepsilon^{k-3}).
+$$
+
+《OMEGA 数学》§5.1 的凯莱共轭和 §8.1 的截断乘积给出这四阶的差距。最轻谱先改变平面等成本角，再使原线性平衡在第二条归一化横向条件中留下残量。因此八阶质量平方已能改写四阶形状系数。要对两个部门任意独立的小抬升保住该系数，最小的整数阶是九阶。固定形状时，两支共用的首项成本漂移相消，换支参数的首个直接变化为 $8\mu^2\rho_d\varepsilon^{k-2}/(t+r)$，余项为 $O(\varepsilon^{k-1})$。这些渐近式描述两支局部极小。[临界阶推导与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245339395)
+
+若两个部门按固定比例抬升，首项可以抵消。取 $\rho_d>0$ 且 $\rho_u/\rho_d=2t_0r_0/(t_0+r_0)\simeq0.92743612$。无抬升形状随 $\varepsilon$ 移动，使首阶失配在下一阶重新出现。同一阶还读到下型重轻谱隙的变化。把这两项代回第二条横向条件，得到
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-3}w+O(\varepsilon^{k-2}),\qquad
+w\simeq(0.04109842,-0.01773144),\qquad k\ge5.
+$$
+
+七阶抬升因此已改写四阶形状系数，八阶抬升则把首个变化推到五阶。对这个固定比例，保持原形状展开至四阶的最小整数阶是八阶。[射流推导、低阶边界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245585701)
+
+允许比例随尺度变化，就能补偿形状漂移与谱隙变化。令 $f(t,r)=2tr/(t+r)$，取 $\rho_u(\varepsilon)/\rho_d=f(z_0)+B\varepsilon$，其中
+
+$$
+B=Df(z_0)d+\mu_0^2t_0 f(z_0)+\frac{2\mu_0^2 r_0}{t_0+r_0}\simeq0.16027023.
+$$
+
+将无抬升形状的二阶射流代入平面等成本式，再保留上型横向对角差与非对角耦合共同缩小的谱隙因子，得到
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-2}w_2+O(\varepsilon^{k-1}),\qquad
+w_2\simeq(-0.19682036,0.08491586),\qquad k\ge5.
+$$
+
+在充分小的固定正振幅及这个一次比例下，保持原四阶展开的最小整数阶降为七阶，六阶仍改写四阶系数。[二阶响应推导、非零区间证书与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+
+再给比例加上 $B_2\varepsilon^2$，可以消去第二条横向条件的这一项。取 $B_2=-8\mu_0^2(J_0w_2)_2\simeq-0.76753422$，对 $k\ge5$，两支局部极小等成本时的形状差为
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-1}w_3+O(\varepsilon^k),\qquad
+w_3\simeq(-0.30467684,0.21590651).
+$$
+
+此时保持四阶展开的最小整数阶是六。五阶抬升仍会改写四阶形状。沿原形状，第一条横向条件的首个谱响应来自下型非对角元与对角差的共同缩小，以及上型非对角元在分母中的变化。其 $\rho_d\varepsilon^{k-1}$ 系数 $(t_0r_0-2)/(t_0+r_0)<0$ 只读比例的常数项，因此继续添加比例的高次项也无法消去五阶抬升留下的四阶残差。[两条横向条件的射流推导、区间证书与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245999516)
+
+六阶抬升后，两支仍覆盖有限尺度上的全部全复基取优点（手工推导）。取 $t\in[0.78,0.79]$、$r\in[1.13,1.14]$、$|\eta|\le2$，在每个固定尺度扫描 $\eta$ 时固定振幅 $0\le\rho_u,\rho_d\le1$，包括上述二次比例。以抬升后的上型端点成本为共同基准，两个缩放成本保留原凯莱坐标中的零阶与一阶射流。按下型成本的一次修正调整同一分支的试探分角，比较上型成本时只余下与偏转距离成正比的一次项和二阶余项，首项成本则以偏转距离的平方增长。对 $0<\varepsilon\le2\times10^{-8}$，任一全局取优复基经列置换和调相后，在六维缩放坐标中距两个原分支中心之一小于 $3600\varepsilon\le7.2\times10^{-5}$。消去平面分角后，两支各有一个局部极小，约化 Hessian 的最小特征值均大于 $1.73$。固定形状扫描 $\eta$ 时，两支恰交换一次，交换点上的两支给出全部全局取优基。 [分支内比较、曲率界与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246484159)
+
+在 $0<\varepsilon\le10^{-12}$ 且振幅固定时，沿实际交换曲线，$z_0$ 的半边长 $10^{-3}$ 形状盒内恰有一个使平面基达到全复基最小值的形状 $z_\varepsilon^\rho$。它与秩一形状 $z_\varepsilon^0$ 的距离满足 $\|z_\varepsilon^\rho-z_\varepsilon^0\|_\infty<2\times10^4\varepsilon^2$。对上述二次比例，令 $a=\rho_d$，则
+
+$$
+\|z_\varepsilon^\rho-z_\varepsilon^0-a\varepsilon^5w_3\|_\infty<1.3\times10^{11}\varepsilon^6.
+$$
+
+因此二次比例下两形状相距不到 $0.45\varepsilon^5$，抬升后的形状相对原四次近似的余项小于 $37\varepsilon^5$。换支处的成本差抵消把交换参数的移动推到四阶。将这一误差传入两条横向方程，再用极限形状的逆雅可比收缩，得到上述有限尺度界。 [平面消元、收缩界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246334263)
+
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 
 $$
