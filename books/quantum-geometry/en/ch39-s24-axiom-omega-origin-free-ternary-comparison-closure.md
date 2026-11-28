@@ -166,9 +166,11 @@ A **ternary comparison structure** on a set $M$ consists of a transfer $[-, -, -
 
 ::: {.example #ex-ch39-s3-trace-order title="What changes when two reflections are reversed?"}
 Label the vertices of an equilateral triangle $1,2,3$, and let $\rho(u)$ be the orthogonal matrix of a symmetry $u\in S_3$ on the plane of the triangle. Use the ternary transport $[a,b,c]=ab^{-1}c$ and compare two symmetries by
+
 $$
 \kappa(u,v)=\tfrac12+\tfrac14\operatorname{tr}(\rho(u)^{\mathsf T}\rho(v)).
 $$
+
 The trace is the Frobenius inner product of the two matrices, so multiplying both by the same orthogonal matrix on either side preserves the reading. Adjoining a constant coordinate $1/\sqrt 2$ to the four entries of $\rho(u)/2$ gives a Gram representation. The relative symmetry $u^{-1}v$ has trace $2$ for the identity, $0$ for a reflection, and $-1$ for either nontrivial rotation. The corresponding readings are $1,1/2,1/4$.
 
 Take the reflections $g=(12)$ and $h=(23)$, composing permutations from right to left. Then $gh=(123)$ sends vertex $1$ to $2$, while $hg=(132)$ sends it to $3$. Both products give the same reading $1/4$ against the identity. Comparing them directly gives $(gh)^{-1}(hg)=(123)$, so $\kappa(gh,hg)=1/4$, a difference of $3/4$ from the self-reading $1$. The reading thus distinguishes the two outcomes. Its minimum on this finite example is $1/4$, strictly above the zero-touching threshold in the next definition. [Rational calculation for the trace kernel](https://github.com/the-omega-institute/trureturing/issues/35300#issuecomment-7243228852)
