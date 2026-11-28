@@ -395,6 +395,8 @@ $$
 - **唯一三站点覆盖与零陈数**：三条射线首站恰是球壳全部钟边的**唯一最小三站点顶点覆盖**；随着两只钟绕遍整个相位环面 $\mathbb{T}^2$，三条低模循环特征标线丛的第一陈数严格为 **$(0, 0, 0)$**，意味着低模纤维丛在钟环面上整体平凡、无拓扑缠绕障碍。
 - **外端三点轨道读出与内站盲相位**：每组三条时钟边的外端轨道均能在全相位域稳定独立地读出全部三个轻态，重构矩阵的逆放大因子严格小于 $4$；相反，三条内射线首站上存在使某一轻模完全不可见的“盲相位”。
 
+原壳上有四个站各与其余十八站相连。沿极小圆弧联络绕这四点组成的四个无钟三角面各走一圈，取荷一输运的实部。唯一读数最大的面恰以三条射线的首站为顶点，与其余三面的读数相差 $g=\sqrt{3267/3268}/817$。在这三个边界站取动能权为零，在极点取 $g$，其余站取 18 减去该站的邻站数。指定这些权的正支撑为右手空间，用权的平方根乘磁拉普拉斯的对应行，得到的内部质量块恰有三个左手零模。对所有高度和物质荷，第一个正平方质量至少为 $9g>0.01101422$。若也把这个质量块用于 Grassmann 色制备，给前十四枚正黎曼零点等权并固定平均裸平方迹 30，则对每个共同裸平方质量 $M>0$，按 $1:12$ 混合 $(-1,-1,2)$ 和 $(-4,0,4)$ 的平均对数行列式都严格高于第十一章边点模型的 $46:3$ 制备。 [三角面选择与质量隙](https://github.com/the-omega-institute/trureturing-experiments/blob/d8f67671e8a888a41463082cc4ad23f7809b122b/experiments/ch39-omega-research/replay/ch39-three-step-boundary-chirality.py) · [同一手征块的行列式比较](https://github.com/the-omega-institute/trureturing-experiments/blob/1c53807259c96a58443775c448511a5f3116b582/experiments/ch39-omega-research/replay/ch39-chiral-bare-mass-witness.py) · [第十一章的边点制备](ch11-induced-gravity-and-dark-energy.md#sec-ch11-visible-spectrum-gap)
+
 ### 7.2.2 五步单纯形重叠核、十九点壳升维与有限程味匹配
 
 进入真正的四维欧氏格点时，常数通量共用的有理度量是 $g = I - J/5$（该度量将在[第十章](ch10-regge-gravity-and-spin2.md)同样充当四维单纯形雷吉引力的平直底座）。在这一度量上构造**五步单纯形威尔逊—重叠核**（[`ch39-simplex-overlap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-overlap.py)）：
