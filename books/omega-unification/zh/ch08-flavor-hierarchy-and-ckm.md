@@ -533,6 +533,22 @@ $$
 
 七阶抬升因此已改写四阶形状系数，八阶抬升则把首个变化推到五阶。对这个固定比例，保持原形状展开至四阶的最小整数阶是八阶。[射流推导、低阶边界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245585701)
 
+允许比例随尺度变化，就能补偿形状漂移与谱隙变化。令 $f(t,r)=2tr/(t+r)$，取 $\rho_u(\varepsilon)/\rho_d=f(z_0)+B\varepsilon$，其中
+
+$$
+B=Df(z_0)d+\mu_0^2t_0 f(z_0)+\frac{2\mu_0^2 r_0}{t_0+r_0}\simeq0.16027023.
+$$
+
+将无抬升形状的二阶射流代入平面等成本式，再保留上型横向对角差与非对角耦合共同缩小的谱隙因子，得到
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-2}w_2+O(\varepsilon^{k-1}),\qquad
+w_2\simeq(-0.19682036,0.08491586),\qquad k\ge5.
+$$
+
+在充分小的固定正振幅及这个一次比例下，保持原四阶展开的最小整数阶降为七阶，六阶仍改写四阶系数。比例的一次修正补偿了两部门的首阶失配，余下的二阶失配测量了调谐形状对最轻谱的敏感度。[二阶响应推导、非零区间证书与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 
 $$

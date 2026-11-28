@@ -534,6 +534,22 @@ $$
 
 A seventh-order lift changes the fourth-order shape coefficient, and an eighth-order lift postpones the first change to fifth order. For this fixed ratio, eight is the smallest integer order that preserves the original shape expansion through fourth order. [Jet derivation, lower-order bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245585701)
 
+A scale-dependent ratio can compensate for both the shape drift and the change in spectral gaps. Put $f(t,r)=2tr/(t+r)$ and choose $\rho_u(\varepsilon)/\rho_d=f(z_0)+B\varepsilon$, where
+
+$$
+B=Df(z_0)d+\mu_0^2t_0 f(z_0)+\frac{2\mu_0^2 r_0}{t_0+r_0}\simeq0.16027023.
+$$
+
+Substituting the second-order jet of the unlifted shape into the planar equal-cost equation and retaining the spectral-gap factor that reduces both the upper-sector transverse diagonal difference and off-diagonal coupling gives
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-2}w_2+O(\varepsilon^{k-1}),\qquad
+w_2\simeq(-0.19682036,0.08491586),\qquad k\ge5.
+$$
+
+For a sufficiently small fixed positive amplitude and this affine ratio, the smallest integer order preserving the original fourth-order expansion drops to seven. A sixth-order lift still changes the fourth-order coefficient. The linear correction to the ratio compensates for the first-order imbalance between the two sectors, and the remaining second-order imbalance measures the sensitivity of the tuned shape to the lightest spectrum. [Second-order response, nonzero interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+
 When the angle and the two mass bases stay fixed, how quickly does the minimum defect approach $F$ as the middle mass-squared eigenvalues tend to zero? Let $D_*$ be the minimum defect of the fixed pair over all rotation eigenbases. Set the two normalized middle mass-squared eigenvalues to $a\varepsilon,b\varepsilon$, with $a,b>0$, and fix $0<\theta<\pi/2$. Write $\lambda_u=|V_{ub}|^2/\sin^2\theta$ and $\lambda_d=|V_{td}|^2/\sin^2\theta$ for the squared projection lengths of the lightest up- and down-type mass lines onto the top–bottom plane. A direct derivation gives
 
 $$
