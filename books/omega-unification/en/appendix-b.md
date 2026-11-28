@@ -402,10 +402,32 @@ Each term increases as $\varepsilon\downarrow0$. The limit of every finite parti
 This identifies a concrete boundary for the independent spectral route in [Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1): finite-dimensional elimination does not itself control infinite spectral tails. For comparison, [`lsernau/grh-lean`'s `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) covers classical RH and Dirichlet GRH in about $7.6\times10^4$ lines of code; it supplies no independent operator construction of the kind needed here. This example specifies no actual zero spectrum, proves or disproves no general Dedekind, Hecke, or Artin GRH, and does not resolve simplicity of zeros.
 :::
 
-Finite elimination energy need not have a minimizer. In that case, how far can the energy be reduced with a finite bound on the internal response norm?
+A finite Schur infimum can fail to have a minimizer. With a fixed norm budget for the internal response, the optimal response is still well defined. For the Schur block $C$, take $T=C^{1/2}$ and use the datum $d=-b$.
+
+::: {.theorem #thm-ou-appb-schur-positive-budget title="The Unique Response at Every Positive Norm Budget" lean="D5/S3/HilbertOperators/SchurTikhonovBudget.exists_unique_budget_pair"}
+Let $T$ be a bounded linear map between real or complex Hilbert spaces and let $d$ lie outside the actual range of $T^*T$. For each $R>0$ there is exactly one pair $(\varepsilon,y_\varepsilon)$ such that $\varepsilon>0$, $\|y_\varepsilon\|=R$, and
+
+$$
+(T^*T+\varepsilon I)y_\varepsilon=d.
+$$
+
+Every other point of the closed ball $\|y\|\le R$ has strictly larger value of $q(y)=\|Ty\|^2-2\operatorname{Re}\langle d,y\rangle$.
+:::
+
+::: proof
+For $0<\varepsilon<\eta$, pair the difference of the regularized equations with $y_\varepsilon-y_\eta$. Positivity of $T^*T$ gives
+
+$$
+\|y_\varepsilon-y_\eta\|^2\le\|y_\varepsilon\|^2-\|y_\eta\|^2.
+$$
+
+The norm decreases strictly and varies continuously with the parameter. If it were bounded at the zero endpoint, the displayed estimate would make the solutions Cauchy along a sequence of parameters tending to zero. Its limit would solve $T^*Ty=d$. At the other endpoint, $\varepsilon\|y_\varepsilon\|\le\|d\|$ forces the norm to zero. The intermediate value theorem and strict monotonicity give exactly one parameter for every positive radius. Expanding the penalized quadratic at its minimizer yields a strictly positive energy difference at every other point of the ball. The full proof is checked by the Lean kernel.
+:::
+
+The unbudgeted infimum is finite exactly when $d\in\operatorname{ran}T^*$. The next example computes the rate of approach to that infimum for one explicit spectrum.
 
 ::: {.example #ex-ou-appb-schur-norm-budget title="The Optimal Norm Cost of Approaching a Schur Infimum"}
-The following is a manual derivation (`ARGUED`), outside the finite-dimensional Lean conclusion of [@thm-ou-appb-schur-attained-minimum]. On the real space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$, retain $Ce_n=n^{-2}e_n$ but change the coupling to $b_n=n^{-2}$. Write $E=\sum_{n\ge1}n^{-2}$. With the retained coefficient fixed at $x=1$, the energy gap between the quadratic form $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$ ($a\in\mathbb R$) and its infimum $a-E$ is
+The rate and its leading constant below are derived explicitly (`ARGUED`). On the real space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$, retain $Ce_n=n^{-2}e_n$ but change the coupling to $b_n=n^{-2}$. Write $E=\sum_{n\ge1}n^{-2}$. With the retained coefficient fixed at $x=1$, the energy gap between the quadratic form $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$ ($a\in\mathbb R$) and its infimum $a-E$ is
 
 $$
 D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
@@ -431,7 +453,7 @@ D(y)+h^2\|y\|^2
 \end{aligned}
 $$
 
-Thus $\|y\|^2\le N(h)$ implies $D(y)\ge D(z_h)$, with equality only at $y=z_h$. The function $N$ is continuous and strictly decreasing; continuity follows from the summable bound $h_0^{-4}n^{-4}$ on every region $h\ge h_0>0$. The estimates below show that $N(h)\to\infty$ as $h\downarrow0$, while $N(h)\le h^{-4}\sum n^{-4}$ gives $N(h)\to0$ as $h\to\infty$. Hence for every $R>0$ there is exactly one $h_R>0$ with $N(h_R)=R^2$, and $z_{h_R}$ is the unique minimizer on the ball $\|y\|\le R$.
+Here $d=-b$ belongs to the range of $T^*$, since $(-n^{-1})_{n\ge1}$ is an $\ell^2$ preimage. It lies outside the range of $T^*T$, since a preimage would be the constant sequence $-1$. By [@thm-ou-appb-schur-positive-budget], for each $R>0$ the unique $h_R>0$ with $N(h_R)=R^2$ gives the minimizer $z_{h_R}$.
 
 Integral comparison determines the constant exactly. Take the decreasing functions $k(t)=(1+t^2)^{-1}$ and $f(t)=(1+t^2)^{-2}$ on $[0,\infty)$; the substitution $t=\tan\theta$ gives their integrals on that interval as $\pi/2$ and $\pi/4$, respectively. Comparing areas on intervals of length $h$, using $k(0)=f(0)=1$, gives
 
