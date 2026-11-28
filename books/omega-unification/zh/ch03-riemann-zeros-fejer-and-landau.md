@@ -385,7 +385,35 @@ M_{a_2}(U,2U)=\frac{2-4(\sqrt{2}-1)+o(1)}{P}\frac{U\log L_U}{L_U},
 $$
 同一构造的完整周期二次矩仍为 $d_j^2-2(d_j/\sqrt{2})^2=0$，任意右闭二进窗的二次矩只有两个边界部分，大小为 $O((\log L_U/L_U)^2)$。因此，单靠计数、指数 $1/4$ 的 Selberg 型密度、固定无素幂频带复取样和带权端点补偿，仍允许 $a_2$ 处的一次矩达到 $U\log\log U/\log U$。对实际 $\zeta$ 零点，从 $a$ 起积分零点计数的绝对上界，Jutila 指数为 $3/4$ 的密度界给出 $|M_a(U,V)|\ll U\exp(-3aL_U/4)$。在 $a_2$ 处已得 $O(U/L_U^{3/2})$，在 $a=1/L_U$ 处这一步给出 $O(U)$。[零点密度，定理 2.4](https://arxiv.org/pdf/1404.3080#page=5) · [参数化推导](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240636139) · [临界带内的右闭窗复算与密度积分](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240967665)
 
+从磨光器均方过渡到小值估计时，可先检验振幅的一个平滑读数。取实际双钟差 $\lambda=\theta_{804}-\theta_{724}$、长度参数 $U^{1/4}$ 的 Baluyot 原权和 $a=1/L_U$。记 $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$、$B=1/4$、$Y=H/B$。在正阻尼点 $s_0=3/2$ 定义射流所需的积分
+
+$$
+F(s)=\int_U^V e^{i\lambda t}e^{-sY(t)}\,dt,\qquad
+E_k=\int_U^V e^{i\lambda t}e^{-s_0Y(t)}\frac{(s_0Y(t))^k}{k!}\,dt .
+$$
+
+目标是 $L_1=F(1)$。换元 $s=s_0(1+z)/(1-z)$ 将单位圆盘映到 $\operatorname{Re}s>0$，故 $F(s(z))$ 在圆盘上有界于 $V-U$。沿用《OMEGA 数学》§8.1 的逆元与指数系数展开，逐项展开 $e^{-s_0Y}\exp(-2s_0Yz/(1-z))$。所得第零阶系数为 $f_0=E_0$，第 $n\ge1$ 阶为 $f_n=\sum_{k=1}^{n}(-2)^k\binom{n-1}{k-1}E_k$。圆周平方平均给出 $\sum_{n\ge0}|f_n|^2\le(V-U)^2$。在 $s=1$ 对应的 $z=-1/5$ 处，柯西–施瓦茨不等式于是给出（手工推导，`ARGUED`）
+
+$$
+\left|L_1-\sum_{n=0}^N f_n(-1/5)^n\right|
+\le \frac{V-U}{\sqrt{1-1/25}}\,5^{-(N+1)} .
+$$
+
+将有限和按 $E_k$ 收集后，权重绝对值之和至多为 $1+\sum_{n=1}^{N}5^{-n}2\cdot3^{n-1}\le2$。因此取 $N=\lceil\log L_U/\log 5\rceil$，只需对实际磨光信号的 $E_0,\ldots,E_N$ 在所有右端点上一致给出 $O_\lambda(U/L_U)$，即可得到同阶的 $L_1$ 界。这一归约允许任意有限非负可测振幅，包含 $H=0$ 和无界的情形。实际信号上的正阻尼估计仍待证明。[《OMEGA 数学》§8.1](https://github.com/the-omega-institute/trureturing-books/blob/97e8dfe150f1f03a9f18d0ac883ee9f80b3f9cbb/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws) · [误差阶、反例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244794799)
+
 在 $a=1/L_U$ 的磨光器路线中，可先控制一段固定的对数小值区间。取 $\lambda=\theta_{804}-\theta_{724}$、$Z(t)=\zeta(1/2+a+it)M(1/2+a+it)$，其中 $M$ 取长度参数 $U^{1/4}$ 的 Baluyot 原权。把 $H=|Z|^2$ 截在 $[A,B]=[e^{-2}/4,1/4]$，记为 $H_c$。令 $c=(A+B)/2$、$d=(B-A)/2$、$x=(H_c-c)/d$。于是 $x$ 可以作为《OMEGA 数学》§5.4 单位四元数轨道的首步内积，其第 $n$ 步读数为 $T_n(x)=\cos(n\arccos x)$。对 $U\le V\le2U$，写 $C_n=\int_U^V e^{i\lambda t}T_n(x(t))\,dt$、$W=\int_U^V e^{i\lambda t}\,dt$，以及 $D(s)=\int_U^V e^{i\lambda t}\mathbf1_{H(t)<Be^{-2s}}\,dt$。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [《OMEGA 数学》§5.4](https://github.com/the-omega-institute/trureturing-books/blob/97637c65aa6a7a9e8ff8ed3941c3e12621e06af3/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
+
+首条截平读数 $C_1$ 可以用原信号的拉普拉斯矩来估计。取 $q=e^{-H/B}$，把 $2q-1=\cos v$ 作为单位四元数轨道的首步内积。第 $n$ 步读数 $T_n(2q-1)$ 是 $q$ 的 $n$ 次多项式，即使 $H$ 无界也仍在 $[-1,1]$ 内取值。把截平坐标写成 $v$ 的偶函数 $F(v)$。它在 $q\notin[e^{-1},e^{-A/B}]$ 时为常数，故其活跃区间远离对数在 $q=0$ 的奇点。
+
+设在 $[U,2U]$ 上，$H$ 距 $\{A,B\}$ 至多 $\varepsilon$ 的时间不超过 $KU\varepsilon$，其中 $K$ 固定。将 $F$ 与度数至多 $N$ 的归一化偶 Jackson 核 $J$ 卷积。步长 $s$ 的中心二阶差分在不跨折点处为 $O(s^2)$。跨折点时，差分为 $O(|s|)$，而对充分小的 $|s|$，$q=(1+\cos v)/2$ 的变化至多 $|s|/2$，对应的 $H$ 距截点至多 $eB|s|$。积分后的差分仍为 $O_K(U s^2)$。用核的二阶矩可得（手工推导，`ARGUED`）
+
+$$
+C_1=\sum_{j=0}^N b_{Nj}L_j
+       +O_K\!\left(\frac{U}{(N+1)^2}\right),\qquad
+L_j=\int_U^V e^{i\lambda t}e^{-jH(t)/B}\,dt .
+$$
+
+这里 $b_{Nj}$ 是 $\sum_{n=0}^N a_n\widehat J(n)T_n(2q-1)$ 的 $q^j$ 系数，$a_n$ 为 $F$ 的余弦系数，$L_0=W$。取 $N=\lceil\sqrt{L_U}\rceil$，只需将带符号的加权和估计到 $O_\lambda(U/L_U)$。误差阶可由无界的周期信号达到。令 $q=e^{-1}(1+\cos(\lambda t/m))$，其中 $m$ 是大于 $N$ 的最小偶数。此信号满足同一驻留界。整周期窗内 $L_0,\ldots,L_N$ 全部消失，上截点的导数跳跃给出 $C_1/(V-U)=B(-1)^{m/2}/(\pi d m^2)+O(m^{-3})$。实际磨光信号的驻留界和同频拉普拉斯估计仍待证明。[显式权重、证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244655409)
 
 沿 $Be^{-2s}=c+d\cos u$ 换元，$D(s)$ 成为角阈值 $\arccos x>u$ 的相位积分，其奇延拓的第 $n$ 个正弦系数为 $2(W-C_n)/(\pi n)$。每个单点的阈值阶跃总变差至多为 $4$。用归一化的四次方 Jackson 核截到 $N$ 阶，核的一阶绝对矩为 $O(1/N)$，再对保留的正弦项用正交性，得到手工推导（`ARGUED`）
 

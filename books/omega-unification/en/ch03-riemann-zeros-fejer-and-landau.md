@@ -385,7 +385,35 @@ M_{a_2}(U,2U)=\frac{2-4(\sqrt{2}-1)+o(1)}{P}\frac{U\log L_U}{L_U},
 $$
 The complete-period quadratic moment remains $d_j^2-2(d_j/\sqrt{2})^2=0$, so only the two boundary periods can contribute to a right-closed dyadic window, with total size $O((\log L_U/L_U)^2)$. Thus the counting, Selberg-type density with exponent $1/4$, sampling in a fixed band free of prime-power frequencies, and weighted endpoint compensation still allow a first moment of order $U\log\log U/\log U$ at $a_2$. For the actual zeta zeros, Jutila’s density bound with exponent $3/4$ gives $|M_a(U,V)|\ll U\exp(-3aL_U/4)$ by integrating the absolute zero count above $a$. This already gives $O(U/L_U^{3/2})$ at $a_2$. At $a=1/L_U$, the same argument gives $O(U)$. [Zero density, Theorem 2.4](https://arxiv.org/pdf/1404.3080#page=5) · [Parametric derivation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240636139) · [Right-closed windows inside the critical strip and the density integral](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240967665)
 
+A smooth amplitude statistic provides a first test when passing from the mollified second moment to small-value estimates. Use the actual two-clock difference $\lambda=\theta_{804}-\theta_{724}$, Baluyot's original weights with length parameter $U^{1/4}$, and $a=1/L_U$. Set $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$, $B=1/4$, and $Y=H/B$. The jet at the positive damping parameter $s_0=3/2$ uses the integrals
+
+$$
+F(s)=\int_U^V e^{i\lambda t}e^{-sY(t)}\,dt,\qquad
+E_k=\int_U^V e^{i\lambda t}e^{-s_0Y(t)}\frac{(s_0Y(t))^k}{k!}\,dt .
+$$
+
+The target is $L_1=F(1)$. The change of variables $s=s_0(1+z)/(1-z)$ maps the unit disk to $\operatorname{Re}s>0$, so $F(s(z))$ has modulus at most $V-U$ throughout the disk. Using the inverse and exponential series from §8.1 of *OMEGA Math*, expand $e^{-s_0Y}\exp(-2s_0Yz/(1-z))$ coefficient by coefficient. The constant coefficient is $f_0=E_0$, and for $n\ge1$ the coefficient is $f_n=\sum_{k=1}^{n}(-2)^k\binom{n-1}{k-1}E_k$. Taking quadratic means on circles gives $\sum_{n\ge0}|f_n|^2\le(V-U)^2$. At $z=-1/5$, which corresponds to $s=1$, Cauchy–Schwarz gives the following hand-derived bound (`ARGUED`).
+
+$$
+\left|L_1-\sum_{n=0}^N f_n(-1/5)^n\right|
+\le \frac{V-U}{\sqrt{1-1/25}}\,5^{-(N+1)} .
+$$
+
+Collecting the finite sum by $E_k$ gives weights with total absolute value at most $1+\sum_{n=1}^{N}5^{-n}2\cdot3^{n-1}\le2$. With $N=\lceil\log L_U/\log 5\rceil$, a uniform $O_\lambda(U/L_U)$ bound for $E_0,\ldots,E_N$ at every right endpoint would therefore give the same bound for $L_1$. The reduction applies to any finite, nonnegative measurable amplitude, including zeros and unbounded amplitudes. The estimates at positive damping for the actual signal remain open. [*OMEGA Math*, §8.1](https://github.com/the-omega-institute/trureturing-books/blob/97e8dfe150f1f03a9f18d0ac883ee9f80b3f9cbb/books/omega-math/en/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws) · [Error rate, counterexample, and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244794799)
+
 For the mollifier approach at $a=1/L_U$, one can first isolate a fixed interval of logarithmic small values. Set $\lambda=\theta_{804}-\theta_{724}$ and $Z(t)=\zeta(1/2+a+it)M(1/2+a+it)$, using Baluyot's original mollifier with length parameter $U^{1/4}$. Clip $H=|Z|^2$ to $[A,B]=[e^{-2}/4,1/4]$ to obtain $H_c$. With $c=(A+B)/2$, $d=(B-A)/2$, and $x=(H_c-c)/d$, the value $x$ serves as the first-step inner product of the unit quaternion orbit in §5.4 of *OMEGA Math*. Its step-$n$ reading is $T_n(x)=\cos(n\arccos x)$. For $U\le V\le2U$, put $C_n=\int_U^V e^{i\lambda t}T_n(x(t))\,dt$, $W=\int_U^V e^{i\lambda t}\,dt$, and $D(s)=\int_U^V e^{i\lambda t}\mathbf1_{H(t)<Be^{-2s}}\,dt$. [Baluyot, equations (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [*OMEGA Math*, §5.4](https://github.com/the-omega-institute/trureturing-books/blob/97637c65aa6a7a9e8ff8ed3941c3e12621e06af3/books/omega-math/en/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
+
+The first clipped reading $C_1$ can be estimated from Laplace moments of the original signal. Set $q=e^{-H/B}$ and use $2q-1=\cos v$ as the first-step inner product of a unit quaternion orbit. Its step-$n$ reading $T_n(2q-1)$ is a degree-$n$ polynomial in $q$ and takes values in $[-1,1]$ even for unbounded $H$. Express the clipped coordinate as an even function $F(v)$. It is constant where $q\notin[e^{-1},e^{-A/B}]$, so its varying part stays away from the log singularity at $q=0$.
+
+Assume that on $[U,2U]$ the time spent within $\varepsilon$ of either clipping level is at most $KU\varepsilon$ for fixed $K$. Convolve $F$ with an even, normalized Jackson kernel $J$ of degree at most $N$. A centered second difference with step $s$ is $O(s^2)$ away from a corner. Across a corner it is $O(|s|)$, but for small enough $|s|$ the change in $q=(1+\cos v)/2$ is at most $|s|/2$, putting $H$ within $eB|s|$ of a clipping level. After integration in height, the difference is still $O_K(U s^2)$. The second moment of the kernel gives the following estimate (hand derivation, `ARGUED`).
+
+$$
+C_1=\sum_{j=0}^N b_{Nj}L_j
+       +O_K\!\left(\frac{U}{(N+1)^2}\right),\qquad
+L_j=\int_U^V e^{i\lambda t}e^{-jH(t)/B}\,dt .
+$$
+
+Here $b_{Nj}$ is the coefficient of $q^j$ in $\sum_{n=0}^N a_n\widehat J(n)T_n(2q-1)$, where $a_n$ are the cosine coefficients of $F$ and $L_0=W$. With $N=\lceil\sqrt{L_U}\rceil$, it suffices to bound the signed weighted sum by $O_\lambda(U/L_U)$. An unbounded periodic signal attains the error order. Set $q=e^{-1}(1+\cos(\lambda t/m))$, where $m$ is the smallest even integer greater than $N$. The signal satisfies the same time bound. Over whole periods, $L_0,\ldots,L_N$ all vanish. The derivative jump at the upper clipping level gives $C_1/(V-U)=B(-1)^{m/2}/(\pi d m^2)+O(m^{-3})$. The time bound near the clipping levels and the same-frequency Laplace estimates for the actual mollified signal remain open. [Explicit weights, derivation, and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244655409)
 
 Under the change of variables $Be^{-2s}=c+d\cos u$, $D(s)$ becomes the phase integral over $\arccos x>u$. Its odd extension has sine coefficient $2(W-C_n)/(\pi n)$ at frequency $n$. Each point contributes a threshold step of total variation at most $4$. Convolution with the normalized fourth-power Jackson kernel through degree $N$ has first absolute moment $O(1/N)$. Orthogonality of the retained sine modes then gives the following hand-derived bound (`ARGUED`).
 
