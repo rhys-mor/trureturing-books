@@ -67,7 +67,11 @@ $$
 
 At $t=1$, the two predicted traces have disjoint error intervals even with an absolute measurement error of $0.002$ on each. [Walk counts, tail bound, and independent replay](https://github.com/the-omega-institute/trureturing-books/issues/2460#issuecomment-7243087434)
 
-Beneath all simplicial gauge and curvature variations lies the pure algebraic nilpotency of simplicial coboundaries—the discrete prototype of curl-of-gradient vanishing and the Bianchi identity—verified with an empty axiom closure in `OmegaInit`:
+The ordering of the heat traces reverses as diffusion proceeds. For the same unweighted dual Laplacians, path B's unnormalized trace is higher at dimensionless time $t=2.919$ and lower at $t=2.920$. Two rational interval calculations bracket a crossing between those times. At $t=4$, path A's trace exceeds path B's by between $0.003087501$ and $0.003087502$. The predicted intervals remain disjoint with an absolute measurement error of $0.0015$ on each trace.
+
+At late times the slowest decaying mode dominates. After cancelling one copy each of the shared eigenvalues $0$ and $6$, the smallest remaining eigenvalue lies in $(0.60802,0.60803)$ for path A and $(0.63064,0.63065)$ for path B. Bounding path B's remaining trace using its three lowest remaining eigenvalues shows that path A stays ahead for all $t\ge5$. Closed walks control the short-time separation, while the low modes determine the late-time ordering. [Eigenvalue intervals and two rational heat-trace replays](https://github.com/the-omega-institute/trureturing-books/issues/2478#issuecomment-7243266141)
+
+The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
 Let $V$ be any vertex type and let $(A, G)$ be an additive commutative group satisfying the group laws `G.Laws`. Write $C^0(V, A) = V \to A$, $C^1(V, A) = V \to V \to A$, and $C^2(V, A) = V \to V \to V \to A$, with simplicial coboundary operators
