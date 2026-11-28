@@ -406,6 +406,8 @@ $$
 
 逐分量插值与原自由核之间存在保隙的连续形变。其规范协变延拓继承足够光滑单位磁通背景上的指数 $-3$。
 
+在有限周期盒上，固定谱隙下界与轻模计数仍可得到不同的手征指数。对称排序的两链比较核有三个自由轻动量，每个磁平移扇区含一份不可约表示。固定扇区数并改变四个磁通系数 $x,y,z,w$，归一化扇区指数为 $n=yz-xw$。设系数绝对值的上界为 $B$，且 $5\le B\le16$。当 $|n|>B^2$ 时，将两个正的乘积写为 $(B-i)(B-j)$ 和 $(B-k)(B-l)$。若四个亏量之和为 $s$，则指数绝对值距最大值的亏量为 $D=2B^2-|n|=Bs-ij-kl$。令 $t$ 为满足 $\lfloor t^2/4\rfloor\ge B$ 的最小整数，$L=Bt-\lfloor t^2/4\rfloor$。在首次重叠区间 $L\le D\le B(t-1)$ 内，每个整数亏量都可取总和 $t-1$。它还能取总和 $t$，当且仅当 $D-L$ 在 $t$ 为偶数时是平方数，在 $t$ 为奇数时是两个连续非负整数的乘积。例如 $B=13$ 时，归一化指数 $249$ 与 $250$ 均容许两种总和，$247$ 与 $248$ 只容许较小的总和。[推导与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7245154697)
+
 ## 7.3 粗糙规范测度障碍、正交希格斯标架与纯弱十二费米子顶点 {#sec-ch07-rough-measure}
 
 在光滑背景上一切看似风平浪静。可是一旦进入真正的四维格点路径积分，测度由粗糙规范链主导——在六个满足规范与牛顿标定的黎曼零点上，把共同系数放进完整 $SU(5)$ 微观面权，单个坐标方格距单位不超过 $0.15$ 的条件概率仍小于 $0.184$，而满足光滑定理所需 $2^{-26}$ 小球的概率更是跌到 **$2^{-560}$ 以下**（[`ch39-amplified-smoothness.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-amplified-smoothness.py)）！更直白地说，在未放大的黎曼零点三角面权下，即便将费米子的负对角步严格锁定为四条坐标链的逆积，任意固定正谱隙阈值在足够大的有限盒内都以任意高置信度被最小奇异值击穿，且任意固定近零窗口内的期望本征值数都有正比于可容纳不交子盒数的正下界（[`ch39-closed-link-spectrum.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-closed-link-spectrum.py)）。粗糙背景不是罕见边缘，而是路径积分的压倒性主体。
