@@ -479,6 +479,16 @@ At the boundary $z_c$, the tangent also touches the heavy endpoint $a$. For $d=Z
 
 The best uniform square-root constant for $W_1$ in squared mass grows as $\delta^{-1/2}$ up to constant factors. Write $s_c=e^{-vz_c}$. Since $R_u(z_c)-v=\delta/2+O(\delta^2)$ and $R_u$ decreases, $f''$ is bounded below by a positive constant times $\delta$ for $s_c\le x<1$. The one-sided estimate above gives $W_1=O(\sqrt{\varepsilon/\delta})$. Splitting the reference at $s_c$ equally between $s_c\pm h$ keeps the heat trace exact. The vacuum error has quadratic coefficient $f''(s_c)/2$, and $W_1/h\to1/(vs_c)$. Thus as $h\downarrow0$, $W_1/\sqrt{\varepsilon}$ tends to $\sqrt{2/[I_2(z_c)(R_u(z_c)-v)]}$. This lower bound has the same growth order as the uniform upper bound. [Threshold expansion and proper-time integral check](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7241441212)
 
+**Heat readings at two cutoffs (hand derivation, `ARGUED`).** Take two finite spectra with positive real weights totaling $27$ each, zero bare vacuum term, and squared masses in $[1/2,4]$. The spectra can agree on the heat trace and its first four derivatives at inverse cutoff $1$ and on the heat trace and its first derivative at inverse cutoff $2$ while giving different $F(1)$. Distinct spectra must have nonzero weight differences at nine or more squared masses. The heat-trace difference has zeros of orders at least $1,5,2$ at $0,1,2$, respectively. An $m$-term exponential sum has at most $m-1$ real zeros counted with multiplicity. Dividing by one exponential and differentiating removes one term, and Rolle's theorem reduces the total zero count by at most one. With exactly nine masses in the difference, the zero at $2$ is double. The heat-trace difference has the same strict sign on $(1,2)$ and $(2,\infty)$, so its integral also differs.
+
+Set $q=2/3$ and $z_i=1/2+i\log(3/2)$ for $0\le i\le8$. Use the coefficients of $X^i$ in the following expression as signed weight differences, and take the two parts of opposite sign as the two positive spectra.
+
+$$
+\frac{54P(X)}{P(-1)},\qquad P(X)=(X-1)(X-q)^5(X-q^2)^2.
+$$
+
+The coefficients alternate in sign in mass order, sum to zero and have absolute sum $54$. Substituting $X=q^u$ and multiplying by $e^{-u/2}$ gives a heat-trace difference that has the required zeros. Interval arithmetic gives an $F(1)$ gap of about $9.61477809808\times10^{-6}$ and a heat-trace gap at inverse cutoff $3$ of about $2.41679646941\times10^{-5}$. A single $F(1)$ reading with absolute error at most $4.8\times10^{-6}$ distinguishes this pair. For a reading of $H(3)$, an error of up to $1.2\times10^{-5}$ still distinguishes them. [Proof and reproduction](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7244653679)
+
 **Sharp bound for fixed integer multiplicities (`ARGUED`).** The reference and comparison spectra may have any positive integer multiplicities. Order the positive reference masses. Let $h$ of these levels have at least two states. They divide the single-state levels into runs of lengths $\ell_0,\ldots,\ell_h$, allowing empty runs. The exact number of readings needed to identify the reference at any prescribed distinct positive inverse cutoffs is $r+1$. Set $\delta=1$ when the reference has a massless level and $\delta=0$ otherwise.
 
 $$
