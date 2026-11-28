@@ -38,6 +38,10 @@ Two structural obstructions drop out immediately ([cyclic-rotation and mixing no
 1. **Unbroken rotation locks CKM to permutation type**: if a single Higgs doublet transforms by a phase under $T$ and both up- and down-type Yukawa vertices respect $T$, then the Hermitian squared-mass matrices $H_u = Y_u Y_u^*$ and $H_d = Y_d Y_d^*$ acting on the shared left-handed space both commute with $T$ (right-handed flavor rotations and Higgs phases cancel identically). Both matrices therefore diagonalize simultaneously along the three eigenlines of $T$. For non-degenerate masses, **CKM is forced to be a permutation-and-phase matrix for every choice of edge phases $z_i$**.
 2. **Connected-graph universal-phase theorem**: more generally, whenever up and down quark masses are non-degenerate, any exact left unitary symmetry preserving both $H_u$ and $H_d$ is diagonal in each mass basis, say with phases $d_i, e_j$, forcing $d_i V_{ij} = V_{ij} e_j$. Whenever the bipartite graph of nonzero CKM entries $V_{ij}$ is connected, all phases coincide—so **every exact left flavor symmetry acting on mixed light quarks collapses to a generation-universal phase**. In particular, a continuous $SU(2)$ clock preserving both fixed Yukawas must act trivially on light quarks, since $SU(2)$ has only the trivial continuous one-dimensional character.
 
+A finite projection experiment compares the phases of the three generations directly. At each relative clock phase, project onto the three edge zero modes of the incidence matrix for the twelve clock edges of the nineteen-site shell. Set the clocks successively at positive zeta zeros 2,346,312 through 2,346,534, then close the path along the short arc back to the initial phase. Interval arithmetic gives a phase factor of $-1$ for the projection product in each of the three rotation sectors. This common sign cancels from every relative phase. Sampling the same turn at 29 equally spaced phases starting half a step before zero gives a positive sign in the first sector and negative signs in the other two. The phase spacing thus matters when interpreting an apparent difference between generations. [Interval replay of the edge projections and consecutive zeros](https://github.com/the-omega-institute/trureturing-experiments/blob/f8611fe22351246e440ec46fbd47195c393f3063/experiments/ch39-omega-research/replay/ch39-clock-kernel-geometric-phase.py)
+
+The fields at the three inner sites can also excite these zero modes through the original incidence matrix. Let $S$ map site fields to edge amplitudes at one clock phase and then project onto the zero modes at another. Every nonzero change in relative clock phase excites all three modes for suitable inputs. Suppose the mass matrix is $SKS^\dagger$, with any fixed positive definite matrix $K$ on the three inner sites. At positive zeta zeros 2,346,312, 2,346,344, 2,346,376 and 2,346,408, an interval calculation bounds the variation of the sum of the three masses divided by their geometric mean. Its largest value exceeds its smallest by at least 11.061%. This ratio is independent of the mass unit. The up- and down-quark mass windows used here allow variations of only about 3.293% and 2.553%, respectively. Even with a separate $K$ in each sector, the fixed site source cannot reproduce either window at all four heights. [Four-zero mass-ratio test](https://github.com/the-omega-institute/trureturing-experiments/blob/fec2df2df7390847b5a94092cdf6cc86b0d4b573/experiments/ch39-omega-research/replay/ch39-clock-jump-four-mass-shapes.py)
+
 What if the two four-dimensional operators commute with each other before compression to a common three-dimensional hyperplane $W=n^\perp$? In a joint eigenbasis of the Hermitian operators, rephase each basis vector to make every component of $n$ real. Both operators are real diagonal in this basis, and $W$ has a real orthonormal basis. Both compressed mass eigenbases can therefore be chosen real. For nondegenerate masses the signed mixing invariant $J=\operatorname{Im}(V_{11}V_{22}\overline{V_{12}V_{21}})$ vanishes. The argument works for any complex hyperplane.
 
 How much mixing can commuting parent operators produce on a larger set of sites? For any two positive definite three-generation mass matrices $A,B$, five sites suffice to realize them as compressions of two positive diagonal matrices to the same light space. Subtract a small positive scalar from each target, call the remainders $A',B'$, and put $S=A'+B'$ and $L=\|S\|_{\mathrm{op}}$. After conjugation by $S^{-1/2}$, the two matrices sum to the identity and share an eigenbasis. Pulling the three eigenvector coordinates back by $S^{1/2}/\sqrt L$ gives three site amplitudes whose squared norms sum to the quadratic form of $S/L$. Its largest eigenvalue is one, so the missing norm $I-S/L$ has rank at most two. Two more sites supply it. Adding back the scalars on every site gives the original targets. Together with the four-site hyperplane obstruction, this makes five the minimum for each target with nonzero $J$. If $A+B\le I$, both sets of parent values can lie strictly between zero and one.
@@ -384,28 +388,32 @@ $$
 
 The sixth-order coefficient is strictly positive. At the exact threshold, fixing the top–bottom plane still overestimates the minimum defect even though the fifth-order coefficient vanishes. [Cost expansions for both branches, lower bound over complex bases, and matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2126#issuecomment-7240142503)
 
-The two branches can be localized quantitatively near the threshold (direct derivation). Take the common scale $c=\sqrt{\mu^2+|S|^2}=1$, with $v\in[0.78,0.79]$, $w\in[1.13,1.14]$, and $S=-\sqrt{vw}$. Keep the linear variations balanced and set $\kappa+8\mu^2q=\eta\varepsilon$ with $|\eta|\le2$. After ordering the basis columns and fixing their phases, first use a direct rotation to carry $e_0$ to the first column, then rotate the remaining columns within the light subspace. Write the two off-diagonal entries in the first row of the first rotation as $\varepsilon^3(X+iI,Y)$ and the upper off-diagonal entry of the second as $\varepsilon^2Z$, with $X,I$ real and $Y,Z$ complex. For $0<\varepsilon\le10^{-36}$ every globally minimizing complex basis satisfies
+The two branches can be localized quantitatively near the threshold (direct derivation). Take the common scale $c=\sqrt{\mu^2+|S|^2}=1$, with $v\in[0.78,0.79]$, $w\in[1.13,1.14]$, and $S=-\sqrt{vw}$. Keep the linear variations balanced and set $\kappa+8\mu^2q=\eta\varepsilon$ with $|\eta|\le2$. After ordering the basis columns and fixing their phases, first use a direct rotation to carry $e_0$ to the first column, then rotate the remaining columns within the light subspace. Write the two off-diagonal entries in the first row of the first rotation as $\varepsilon^3(X+iI,Y)$ and the upper off-diagonal entry of the second as $\varepsilon^2Z$, with $X,I$ real and $Y,Z$ complex. For $0<\varepsilon\le10^{-13}$, the Euclidean distance in scaled coordinates from any globally minimizing complex basis to the nearest branch center satisfies
 
 $$
-\max\bigl(|X-4\mu|,\ |I|,\ |Y|,\ \min(|Z|,|Z-2\mu S|)\bigr)
-\le 10^{15}\sqrt{\varepsilon}\le10^{-3}.
+\min_{z_*\in\{0,2\mu S\}}\sqrt{(X-4\mu)^2+I^2+|Y|^2+|Z-z_*|^2}
+<2100\sqrt{\varepsilon}<10^{-3}.
 $$
 
-The heavy-line projections first confine every minimizing complex basis to bounded scaled coordinates. The down-type cost then bounds the real in-plane tilt, and the lower bound on the up-type cost contains the square of $|Z|^2-2\mu S\operatorname{Re}Z$ and the square of the imaginary tilt. With the analytic remainders bounded, the two tilt centers lie more than $0.45$ apart, so the minimum costs in the two neighborhoods can be compared separately. [Localization bound over complex bases and matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7240815849)
+The heavy-line projections first confine every minimizing complex basis to bounded scaled coordinates. Each direct rotation satisfies the Cayley closure equation $(I-K)R=I+K$ from *OMEGA Mathematics*, §5.1, with the corresponding skew-Hermitian block generator $K$. This equation bounds the analytic numerators of the squared costs so that Cauchy's estimate controls the remainders. The down-type cost bounds the real in-plane tilt. Completing the square in the up-type cost then bounds the remaining real and imaginary tilts. Each time the minimizing coordinates are confined to a smaller domain, the Cayley inverses can be bounded on a larger disk in the complex scale. The three disks have radii $1/200$, $1/24$, and $1/4$. The final completion of the square gives the stated Euclidean radius. The two real tilt centers lie more than $0.45$ apart, reducing the global minimization to a comparison within two disjoint neighborhoods. [Localization proof over complex bases and matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
 
 The leading reduced Hessian has an explicit uniform lower bound (direct derivation). On the balance surface $D_0=0$, eliminate $X$ by writing
+
 $$
-L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z).
+L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z),\quad A_0=4\mu.
 $$
+
 Substitution into the leading up-type term gives
+
 $$
-U_0=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
+U_0\big|_{X=A_0+L(Z)}=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
 $$
+
 At the two centers $Z=0$ and $Z=2\mu S$, the Hessian in the order $(\operatorname{Re}Z,\operatorname{Im}Z,I,\operatorname{Re}Y,\operatorname{Im}Y)$ is
 $$
 \operatorname{diag}(2S^2,8,2,2,2),
 $$
-because $\nabla L=(-S,0)$ or $(S,0)$ and $L=0$. The parameter box therefore gives $2S^2=2vw\ge1.7628$. In either radius-$\rho=10^{-3}$ neighborhood, set
+because $\nabla L=(-S,0)$ or $(S,0)$ and $L=0$. The parameter box therefore gives $2S^2=2vw\ge1.7628$. In the five free coordinates, take a Euclidean neighborhood of radius $\rho=10^{-3}$ about each branch center and set
 $$
 \mu_-=\sqrt{1-0.79\cdot1.14},\quad S_+=\sqrt{0.79\cdot1.14},\quad
 g_\Delta=\frac{\sqrt2\rho}{\mu_-},\quad
@@ -413,16 +421,46 @@ L_+=S_+\rho+\frac{\rho^2}{2\mu_-}.
 $$
 The perturbations of the rank-one term and of $2L\nabla^2L$ are bounded by
 $$
-2(2S_++g_\Delta)g_\Delta=0.01706762,\qquad
-\frac{2L_+}{\mu_-}=0.00603015.
+2(2S_++g_\Delta)g_\Delta<0.01706762,\qquad
+\frac{2L_+}{\mu_-}<0.00603015.
 $$
-Thus the smallest eigenvalue of the leading reduced Hessian remains above $1.7397$ throughout both neighborhoods. This proves uniform strict positivity for the scaled limiting problem. The analytic remainder certificate in #2203 currently bounds function values only, without second derivatives in the scaled coordinates, so $1.7397$ is not promoted here to a finite-$\varepsilon$ Hessian certificate. The next step is to supply that derivative remainder bound.
+Thus the smallest eigenvalue of the leading reduced Hessian exceeds $1.7397$ throughout both neighborhoods. [Leading curvature bound and endpoint calculation](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241143812)
+
+In the same parameter box, for $0<\varepsilon\le10^{-36}$ the smallest eigenvalue of the reduced Hessian on the local equal-cost graph exceeds $1.7396$ throughout both neighborhoods (direct derivation). Complexify the six real scaled coordinates independently in polydiscs of coordinate radius $1$ and extend the scale to $|\varepsilon|\le10^{-3}$, choosing the square-root branches that are positive at zero scale. This enlarges the coordinate bound from $20000$ to $20001$. At the small scales in use, the analytic remainders
+
+$$
+R_u=E_u-q-\varepsilon^4U_0,\qquad R_d=E_d-q-\varepsilon^2D_0
+$$
+
+satisfy the bounds
+
+$$
+|R_u|\le10^{30}|\varepsilon|^5,\qquad |R_d|\le10^{24}|\varepsilon|^3.
+$$
+
+Write $F_u=(E_u-q)/\varepsilon^4$ and $F_d=(E_d-q)/\varepsilon^2$. Cauchy estimates with coordinate radius $1$ bound each Hessian entry of $F_u-U_0$ and $F_d-D_0$ in absolute value by $2\times10^{30}\varepsilon$ and $2\times10^{24}\varepsilon$, respectively. The normalized equal-cost equation is $F_d-\varepsilon^2 F_u=0$. Its leading term satisfies $\partial_XD_0=-2\mu$ with $\mu\ge\mu_-$. The first-derivative remainder bounds keep the magnitude of the $X$ derivative above $0.6305$, giving an analytic graph $X=X_\varepsilon(Z,I,Y)$ extending $X=A_0+L(Z)$. After substitution into $F_u$, the chain rule bounds the operator-norm difference between the reduced Hessian and its leading value by less than $3\times10^{-5}$, yielding the stated curvature bound. [Cauchy derivative certificate and endpoint calculation](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241378323)
 
 With the linear variations balanced, set $\kappa+8\mu^2q=\eta\varepsilon$. The two branches then exchange at a shifted threshold for finite $\varepsilon$ (direct derivation). Fix $\mu$ and the down-type light block, and choose phases so that $C>0$ and $S$ is real, retaining its relative sign. Let $v,w$ be the down-type light-block diagonal entries along $e_0,e_2$, respectively, and set $c=\sqrt{\mu^2+|S|^2}$. The actual crossing satisfies $\eta_{\mathrm c}(\varepsilon)=-8\mu^2c^2w+O(\varepsilon)$. For bounded $\eta$ and sufficiently small positive $\varepsilon$, the reflected branch wins for $\eta>\eta_{\mathrm c}(\varepsilon)$, and the branch near zero tilt wins for $\eta<\eta_{\mathrm c}(\varepsilon)$.
 
+In the parameter box above with $c=1$, each of the two neighborhoods has a unique strict local minimizing basis for $0<\varepsilon\le10^{-13}$, up to column phases and permutations (direct derivation). Each of the six scaled coordinates differs from its branch center by less than $350\varepsilon$. With the other coordinates fixed, the up-type cost increases with $X$ and the down-type cost decreases, so their maximum is smallest where they meet. Cayley closure controls the analytic cost numerators on a complex scale disk of radius $1/4$. Expanding the first-order terms in the normalized costs explicitly and applying Cauchy estimates to the second- and higher-order remainders extends the same equal-cost graph to a complex scale disk of radius $2\times10^{-6}$ and gives each branch a unique analytic stationary point there. Over the real parameter box and this real scale range, the smallest eigenvalue of the reduced Hessian exceeds $1.73$ whenever each of the five free coordinates is within $10^{-3}$ of its branch center. The $2100\sqrt{\varepsilon}$ localization radius over complex bases reduces global minimization to comparing these two candidates. [Localization over complex bases](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
+
+Let $\Delta E$ be the optimized squared cost of the reflected branch minus that of the branch near zero tilt. The stationary values share a common limit in scaled coordinates. Removing that value and controlling the displacement of the stationary points and the remainder on the equal-cost graph gives a bound of $1.15\times10^8\varepsilon$ for both the error in approximating $\Delta E/\varepsilon^5$ by $-2|S|^2(\eta+8\mu^2w)$ and the first $\eta$ derivative of that error. The normalized gap is strictly decreasing on $[-2,2]$ and has opposite signs at the endpoints. The unique crossing satisfies
+
+$$
+|\eta_{\mathrm c}(\varepsilon)+8\mu^2w|<6.6\times10^7\varepsilon.
+$$
+
+Both branches minimize the cost at the crossing. Above it the reflected branch wins, and below it the branch near zero tilt wins. [First-order expansion, cost gap bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2316#issuecomment-7243481557)
+
 When the light-block shape may vary with $\varepsilon$, the fixed plane can attain the exact minimum at the crossing (direct derivation). Hold the common scale $c$ fixed and adjust $t=v/c$ and $r=w/c$ independently, with $S=-c\sqrt{tr}$, $\mu=c\sqrt{1-tr}$, and the linear variations balanced as above. At $\varepsilon=0$, the two normalized transverse gradients extend to $(r-t)\sqrt{tr/(1-tr)}-1$ and $2-4t+r$. At their common zero $t\simeq0.783854$, $r=4t-2$, the first expression increases strictly along the zero line of the second, so the Jacobian with respect to shape is invertible.
 
-The implicit function theorem gives analytic $O(\varepsilon)$ adjustments of the two shape parameters that make both transverse gradients vanish along the actual equal-cost curve. The real matrices give stationarity in the imaginary directions. The positive definite second variation makes the planar point the minimum on the branch near zero tilt. Every minimum over complex bases lies on one of these two branches. Thus, for all sufficiently small positive $\varepsilon$, tuning gives $D_{\mathrm{plane}}=D_*$, and the reflected branch attains the same value. [Analytic derivation and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2180#issuecomment-7240495038)
+Write $(t_0,r_0)$ for this limiting shape. Requiring both transverse gradients to vanish along the actual branch crossing determines the exact tuning at finite scale. Using the [localization over complex bases](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980) and the [actual crossing bound](https://github.com/the-omega-institute/trureturing-books/issues/2316#issuecomment-7243481557), both valid through scale $10^{-13}$, for $c=1$ and every $0<\varepsilon\le10^{-13}$ the shape box centered at $(t_0,r_0)$ with half-width $10^{-3}$ contains exactly one such root, and it satisfies
+
+$$
+\max\bigl(|t-t_0|,|r-r_0|\bigr)<1.6\times10^6\varepsilon\le1.6\times10^{-7}.
+$$
+
+Use Cayley closure to bound the analytic numerators of the original matrix costs and extract the first-order jets of the normalized up- and down-type costs. Following the truncated product and zero-shift composition method of OMEGA Mathematics §7.1, solve for the first-order coefficient of the equal-cost graph and substitute it into the up-type jet to obtain the limiting transverse gradients. The terms involving $\eta$ cancel. The equal-cost graph extends to a complex disk of radius $10^{-4}$ in the scale variable. Along the actual branch crossing, each normalized transverse gradient differs from its limiting value by less than $3.2\times10^6\varepsilon$, and the maximum absolute row sum of the shape Jacobian error is less than $6.4\times10^9\varepsilon$. The inverse limiting Jacobian gives a contraction and hence the root bound. Reality gives stationarity in the imaginary directions, and the positive definite second variation makes the planar basis the local minimum on the branch near zero tilt. The two neighborhoods contain all minima over complex bases, so tuning gives $D_{\mathrm{plane}}=D_*$, with the reflected branch attaining the same value. [Jets, error bounds, and direct matrix calculation (hand derivation)](https://github.com/the-omega-institute/trureturing-books/issues/2516#issuecomment-7243669577)
 
 With the shape and $\mu$ fixed, relaxing two directions near zero tilt gives the cost of fixing the plane when the two branches have exactly equal cost.
 
@@ -519,6 +557,8 @@ Every entry reflects a sharp variational mechanism (full certificates in [`ch39-
 
 - **Single light Higgs vs. heavy-mode decoupling**: without hand-fitted flavor tensors, any complex superposition of the first three light Higgs modes at a shared 19-site vertex leaves $m_c / m_t > 0.0272$, more than seven times the empirical $0.00361$. Releasing all nineteen Higgs modes to reproduce the overall up/down norm ratio forces **more than $99.858\%$** of the Higgs VEV squared norm into the sixteen heavy modes! That direction carries a bare Rayleigh scale of at least $1.279 \times 10^{14}\;\mathrm{GeV}$, requiring a Hermitian shell mass-squared shift **$> 2.015 \times 10^{28}\;\mathrm{GeV}^2$** (including a negative shift $> 1.63 \times 10^{28}\;\mathrm{GeV}^2$) to align with the $125.25\;\mathrm{GeV}$ physical Higgs. Adding any common non-increasing Laplacian smoothing on right-handed quarks still caps the up/down norm ratio below $1.557$ for the light Higgs on the two tested zeros.
 - **The phase blind spot of site-density potentials**: any potential depending only on per-site densities $|h_i|^2$—even non-convex and inter-site coupled—is blind to relative site phases. On #11431, every profile reaching the empirical top-bottom hierarchy exhibits a strictly negative-curvature phase direction ($< -0.006\|h\|^2$) at fixed site densities, ruling it out as a local minimum; every true local vacuum satisfies $m_t / m_b < 2.690$ (and $< 1.796$ for homogeneous convex potentials). Nor is #11431 special: across **all $1{,}238$ consecutive zeros in $[10855, 12092]$**, individual local certificates ($1{,}231$ zeros) and $180$ directional sector certificates ($7$ zeros) prove $m_t / m_b < 30$ at every nonzero local vacuum of charge-3 kinetic energy plus an arbitrary density potential. Even weakening the $117$ non-tree edges on #11431 by $10^{-3}$ only allows Higgs-only tuning to hit $60.80$; enforcing a common two-tier edge geometry across charges still pins density-potential vacua below $3$, while purely real-sign loops force identical up and down singular values.
+
+Does Higgs condensation suffice for mixing between generations? Take the charge-three magnetic Laplacian on the nineteen sites, a uniform negative quadratic term and a positive onsite quartic potential. Let $\mu$ be the magnitude of the quadratic coefficient in Laplacian units. An interval certificate over both clock phases gives a nonzero vacuum for $4\le\mu\le6.5$, with every stationary field invariant under cyclic coordinate rotation. At the four heights used in the preceding mass test, the global vacuum at each height remains unique up to overall phase and rotation-invariant as $\mu$ ranges from 6.5 to 100.5. Such a local Higgs field takes the same value at all three inner sites. When the other couplings respect the rotation, it cannot connect generations in different rotation sectors. [Stationarity over the clock torus](https://github.com/the-omega-institute/trureturing-experiments/blob/e9f9e7a00b977d9244e2c0c57e8fdcca04aa55ab/experiments/ch39-omega-research/replay/ch39-higgs-character-stationarity.py) · [Global vacuum at the four heights](https://github.com/the-omega-institute/trureturing-experiments/blob/e9f9e7a00b977d9244e2c0c57e8fdcca04aa55ab/experiments/ch39-omega-research/replay/ch39-higgs-vacuum-density-gap.py)
 
 ### 8.2.2 Transport Backreaction and the Minimal Site-Support Ladder
 
@@ -635,6 +675,96 @@ This rigidity table eliminates every shortcut: any zero-independent matrix that 
 ::: {.film src="folding-the-mixing-matrix"}
 **The cycle locks mixing out, certificates raise the walls, rational Cayley rotations and Gram unitary extension supply exact folding tools, and a common flavor law stays open (2 min 42 s).** Seen down the $(1, 1, 1)$ axis, the nineteen cyan integer points turn a third of a turn about the amber pole $(17, 17, 17)$ under the coordinate cycle and fall into six orbits of three (computed on screen); if $H_u$ and $H_d$ both commute with $T$, the $|V_{\mathrm{CKM}}|$ grid keeps only a permutation pattern (violet, written argument). The chord $\sqrt{3}$ between cube roots of unity and $0.035 \times 0.98 = 0.0343$ are computed on screen, and the magenta near-symmetric zone is excluded by the $0.0414$ floor ([@ex-ou-ch08-commutator-floor], hand derivation). On one shared log ruler, cyan reachable ranges and magenta gaps show the ceilings certified in Section 8.2 (`NUM`). For $s = (1/3, 2/3, 2/3)$ the Cayley rotation is a matrix of ninths whose rows have length one; the green tags refer to the orthogonality and quaternion adjoint homomorphism of [@thm-ou-ch08-cayley-orthogonal]. Two column pairs share the Gram matrix $\begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$, the violet arc $U$ turns one onto the other, and the green tag refers to [@thm-ou-ch08-gram-unitary]; the folding dimension floors, the 28-winding mirror triangle, the response $(I + T^{16})^{-1}$ calibrated on #28325 (amber), and the two-, five- and seven-zero rigidity ladder are replay certificates ([@rem-ou-ch08-rigidity-ladder]); the red closing panel is the open problem [@prob-ou-ch08-common-flavor-law].
 :::
+
+### 8.4.3 Lepton–Neutrino Witnesses, Universal 3D Nelson–Barr Strong CP Realization, and Transport Gram Heavy-Block Bounds {#sec-ou-ch08-leptons-nelsonbarr-gram-bounds}
+
+For the flavor half of Question 3 (tracking issue `#2375`), independent derivations and companion verifications pin down three structural boundaries covering the lepton sector, the Strong CP mechanism, and the origin of transport heavy-block penalties:
+
+| Audit Axis | Exact Statement or Construction | Quantitative Outcome & Scope | Epistemic Tier |
+| :--- | :--- | :--- | :--- |
+| Neutral shell spectrum, seesaw & thermal leptogenesis | Exact factorization of $\det(xI - L_0(0))$; four-component seesaw calibrated to NuFit 6.0 benchmarks | Light modes $\{0, 15.23524308, 15.23524308\}$ (one per character); unflavored ($M_1=5\times 10^{12}\,\mathrm{GeV}$) and two-flavor ($2\times 10^{11}\,\mathrm{GeV}$) benchmarks both hit $\eta_B = +6.10\times 10^{-10}$; full sterile symmetric trace $4.584\times 10^{29}\,\mathrm{GeV}^2$ | ARGUED / NUM |
+| Direct-clock Strong CP obstruction & universal 3D Nelson–Barr | Single $\mathbb{Z}_2$-odd vectorlike quark pair $(D_L,D_R)$ $+$ complex singlet $\Sigma$ in the decoupling limit | Direct-clock phases reach $(-0.125,-0.078)\,\mathrm{rad}$ (#11661 six-triangle witness leaves $3.289\times 10^{-5}\,\mathrm{rad}$); TeV witness ($M_F\approx 2.153\,\mathrm{TeV}$) gives $J=3.080\times 10^{-5}$, 1-loop $+6.407\times 10^{-12}$, 2-loop log $-8.347\times 10^{-14}$, dim-5 $\le 7.946\times 10^{-12}$, window $538.55\,\mathrm{GeV} < |\Sigma| < 11.763\,\mathrm{TeV}$ | ARGUED / NUM |
+| Sharp transport Gram heavy-block bounds vs. angle counterexample | Reciprocal Frobenius infimum $\Gamma = \|A G_B^{+1/2}\|_{\mathrm{op}}$ and hierarchy-conditioned PSD certificates | Two-site counterexample shows principal angles alone force no heavy floor; unconstrained fixed-$h$ operator ratios sit at $0.0349$ ($8$ terms) / $0.00514$ ($27$ terms), jumping to $16.637$ / $0.2977$–$0.4473$ once $r_d, r_e$ hierarchy constraints are enforced | ARGUED / NUM |
+
+1. **Neutral Shell Characteristic Polynomial, Cyclic Majorana Degeneracy, and Thermal Leptogenesis Witnesses (ARGUED / NUM).** At $\delta = 0$, the 19-site neutral Laplacian factors exactly as
+
+$$
+\det(xI - L_0(0))
+\;=\;
+x(x-19)^4(x-17)^3(x-11)^3(x^2-28x+191)(x^3-41x^2+537x-2201)^2.
+$$
+
+The cut $|\lambda(\lambda - c_0)| < 9$ ($c_0 = 15 - \delta/3$) stably retains $\{0, 15.23524308, 15.23524308\}$ across $0 \le \delta \le 10^{-8}$ (one mode in each $\mathbb{Z}_3$ character, margin $>5.416$). In the unbroken cyclic vacuum, any single-character symmetric Majorana mass matrix (both sterile $M_R$ and active $m_\nu$) is locked by character selection into two degenerate Takagi singular values $(|a|, |b|, |b|)$, while simple left Grams enforce permutation mixing—so large PMNS angles and nonresonant leptogenesis equally require breaking the shell cycle. Adopting the consistent four-component seesaw $m_\nu = -v^2 Y_\nu M_R^{-1} Y_\nu^T = U_\nu D_m U_\nu^T$ ($v = 174\,\mathrm{GeV}$, charged current $U_e^\dagger U_\nu$) calibrated to benchmark NuFit 6.0 normal-ordering inputs ($m_1 = 5\,\mathrm{meV}$, $\Delta m_{21}^2 = 7.41\times 10^{-5}\,\mathrm{eV}^2$, $\Delta m_{31}^2 = 2.51\times 10^{-3}\,\mathrm{eV}^2$, $\sin^2\theta_{12,23,13} = (0.307, 0.546, 0.0220)$, $\delta_{\mathrm{PMNS}} = -\pi/2$, giving $J_{\mathrm{PMNS}} = -0.03331273$), decay/inverse-decay kinetic integration ($z_T = 0.2 \to 45$) achieves $\eta_B = +6.10\times 10^{-10}$ in both unflavored ($M_1 = 5\times 10^{12}\,\mathrm{GeV}$) and two-flavor ($M_1 = 2\times 10^{11}\,\mathrm{GeV}$) benchmarks, both strictly below the sharp Davidson–Ibarra supremum $|m^2 - ab| \le (b-a)m$. Spectral-projector compression on the optimal station triple $(11,25,11),(23,17,7),(25,11,11)$ ($\sigma_{\min}=0.249519$) zeroes the heavy–heavy blocks identically, leaving only the physical sterile contribution to the bare Higgs quartic mass trace: for the symmetric seesaw matrix $\mathcal{M} = \left(\begin{smallmatrix}0 & hY_\nu\\ hY_\nu^T & D_M\end{smallmatrix}\right)$, the exact $h^2$ coefficient of the full trace $\operatorname{Tr}[(\mathcal{M}^\dagger \mathcal{M})^2]$ is $4\operatorname{Tr}(D_M^2 Y_\nu^\dagger Y_\nu) = 4.5839652\times 10^{29}\,\mathrm{GeV}^2$ (Weyl-normalized half-trace $2\operatorname{Tr} = 2.2919826\times 10^{29}\,\mathrm{GeV}^2$). By contrast, inside the 27-term transport dictionary at fixed Higgs vector, the neutrino heavy–heavy Frobenius minimizer still forces a spectral lower bound $5.15337 > \sqrt{4\pi}$ and a heavy–heavy trace of $1.1154\times 10^{32}\,\mathrm{GeV}^2$.
+
+2. **Direct-Clock Strong CP Obstruction and Universal 3D Single-Pair Nelson–Barr Realization (ARGUED / NUM).** At the joint zero in fixed axial frames, four representative direct-clock transport monomials yield $\arg\det(Y_u Y_d) \in (-0.1254, -0.0780)\,\mathrm{rad}$ (proving generic non-cancellation, with zero locus of measure zero), and even the six-triangle #11661 reconstruction of Section 8.4.1 retains a light determinant phase of $3.28907\times 10^{-5}\,\mathrm{rad}$. Imposing microscopic CP ($\theta = 0$, real ordinary Yukawas) and introducing one $\mathbb{Z}_2$-odd down-like vectorlike quark pair $(D_L, D_R)$ plus one complex singlet $\Sigma$ yields a **universal 3D realization theorem**: every positive-definite Hermitian target $H = G + iC$ (whitened skew part $G^{-1/2} C G^{-1/2} = \rho(xy^T - yx^T)$, $0 \le \rho < 1$, plane projector $P = xx^T + yy^T$, $a = 2\rho/(1+\rho)$) is reproduced identically in the decoupling limit $m\bigl(I - F^\dagger F/(M_D^2 + FF^\dagger)\bigr)m^T = H$ by the strictly real invertible matrix
+
+$$
+m \;=\; G^{1/2}\Bigl(I + \bigl[(1 - a/2)^{-1/2} - 1\bigr] P\Bigr),
+\qquad
+\frac{F}{M_D} \;=\; \sqrt{\frac{a}{2(1-a)}}\,(x - iy)^T,
+$$
+
+with tree-level $\bar\theta = 0$ on the positive determinant branch. In an explicit TeV witness ($M_D = |\Sigma| = 1\,\mathrm{TeV}$, physical heavy mass $2.153\,\mathrm{TeV}$), exact $4\times 4$ diagonalization yields $J_{\mathrm{CKM}} = 3.0800000\times 10^{-5}$; exact zero-momentum one-loop portal matching ($\lambda_R = \lambda_I = 0.01$) gives $\Delta\bar\theta^{(1)} = +6.4074\times 10^{-12}$, the fermion-induced two-loop portal logarithm ($\Lambda = 10^5\,\mathrm{GeV}$) gives $-8.3466\times 10^{-14}$, and all $256$ unit-cube vertices of the allowed dimension-five operators satisfy $|\Delta\bar\theta| \le 7.9462\times 10^{-12}$, leaving a perturbative specified-threshold window $538.55\,\mathrm{GeV} < |\Sigma| < 11.763\,\mathrm{TeV}$ on the fixed $M_D = 1\,\mathrm{TeV}$ slice (deriving UV CP sequestering from dynamical links and completing full finite two-loop matching remain open, OPEN).
+
+3. **Sharp Transport Gram Heavy-Block Inequalities vs. Hierarchy-Driven Penalties (ARGUED / NUM).** Fixing a Higgs vector $h$ and coefficient space $E$, let $A$ and $B$ vectorize the light–light and heavy–heavy blocks (with Gram matrices $G_A = A^\dagger A$ and $G_B = B^\dagger B$). Whenever $\ker B \subseteq \ker A$ and $A, B \ne 0$, the sharp reciprocal Frobenius infimum equals $\Gamma = \|A G_B^{+1/2}\|_{\mathrm{op}}$, yielding for every $Aw \ne 0$ the operator-norm floor
+
+$$
+\frac{\|\operatorname{mat}(Bw)\|_{\mathrm{op}}}{\|\operatorname{mat}(Aw)\|_{\mathrm{op}}}
+\;\ge\;
+\frac{1}{\sqrt{r_B}\,\Gamma}.
+$$
+
+A two-site counterexample ($P_L = |1\rangle\langle 1|$, $P_R = |2\rangle\langle 2|$, one-hop $Y = |1\rangle\langle 2|$ vs. $|2\rangle\langle 1|$) proves that principal angles and site leakage alone imply neither a positive heavy–heavy lower bound nor an upper cap. At #22027, #28325, and #2,306,888,100,085, unconstrained fixed-$h$ operator-ratio brackets stay small—$[0.0349, 0.1048]$ ($8$ terms) and $[0.00514, 0.0127]$ ($27$ terms)—whereas enforcing the required light mass-hierarchy ratios $r_d = 61.365$, $r_e = 84.981$ via positive-semidefinite Gram certificates $s G_{\mathrm{HH}} - U + \mu(D - U) \succeq 0$ lifts the floors to $16.637$–$16.687$ ($8$ terms) and $0.2977$–$0.4473$ ($27$ terms), demonstrating that the severe heavy-block penalty of Section 8.2 is driven by cross-sector hierarchy constraints rather than light-subspace angles alone.
+
+### 8.4.4 Full Functional-Calculus Covariant Flavor Selection, Single-Spoke Commutator Identity, and Native-Deficit CP Obstruction {#sec-ou-ch08-covariant-spectral-flavor-nogo}
+
+Addressing the connection-covariant spectral escape route left open by the fixed-matrix rigidity ladder of Section 8.4.2 (tracking issue `#2466`), extending cyclic character selection to the full functional calculus and testing single-spoke softening at native and free deficits establish three sharp results:
+
+| Audit Axis | Exact Statement or Construction | Quantitative Outcome & Scope | Epistemic Tier |
+| :--- | :--- | :--- | :--- |
+| Full functional-calculus covariance & selection | $Y = f(L_{q_L})\operatorname{diag}(g(L_{q_H})h)\tilde{f}(L_{q_R})$ and single-character seesaw $YM_R^{-1}Y^T$ | Gauge-covariant for all finite-spectrum functions; unbroken cycle with one light line per character forces permutation mixing ($J=0$) and seesaw character $2a-b\bmod 3$ with Takagi degeneracy | ARGUED |
+| Single-spoke identity & native-deficit CP no-go | Softened pole spoke $(17,17,17)\text{--}(1,5,29)$; width-$1$ bounded rational family ($A_f \le 512$) | Exact $\|PL_qP^\dagger - L_q\|_{\mathrm{op}} = \sqrt{3}\epsilon$ ($3\delta$ vs. native star); at native $\delta(\gamma)$, any fit keeping all six Yukawas within $2\times$ of $1\,\mathrm{TeV}$ benchmarks obeys $|J_{\mathrm{CKM}}| \le 1.3638\times 10^{-9} < 3\times 10^{-9}$ | ARGUED / NUM |
+| Seven-zero shared benchmark & exact heavy norm | Largest real root of degree-$16$ polynomial $p_f(s)$, Gaussian-rational intervals, and free-$\epsilon$ witness | Native single-spoke RMS $0.613615$, free $\epsilon \approx 0.859557$ witness RMS $0.506196$ ($|J| \le 7.062\times 10^{-10}$); max heavy-norm intervals $(14.6423,14.6543)$ and $(14.6487,14.6607)$ | ARGUED / NUM / OPEN |
+
+1. **Gauge-Covariant Functional Calculus and Complete Cyclic Character Selection (ARGUED).** Under site rephasings $u_{xy} \mapsto e^{i(\alpha_x - \alpha_y)}u_{xy}$, each magnetic Laplacian transforms as $L_q \mapsto D_q L_q D_q^\dagger$ ($D_q = \operatorname{diag}(e^{iq\alpha_x})$). Whenever $q_L = q_R + q_H$, for any functions $f, \tilde{f}, g$ defined on the corresponding finite spectra (including arbitrarily high-degree polynomials and pole-free resolvents), the spectral vertex
+
+$$
+Y \;=\; f(L_{q_L})\operatorname{diag}\bigl(g(L_{q_H})h\bigr)\tilde{f}(L_{q_R})
+$$
+
+as well as all compositions across matching intermediate charges and sums between equal endpoint charges are strictly gauge-covariant. On the unbroken $\mathbb{Z}_3$-symmetric shell ($[P, L_q]=0$, character multiplicities $(7,6,6)$), a single-character Higgs $Ph = \omega^k h$ (including $k=0$ states generated from an invariant seed) permits nonzero matrix elements only for $j_L - j_R \equiv k \pmod 3$; when the common light space carries one line of each character and squared masses are simple, CKM and Dirac PMNS remain strictly permutation-and-phase ($J = 0$). The same selection law extends the cyclic Majorana Takagi degeneracy $(|a|,|b|,|b|)$ of Section 8.4.3 to the entire single-character functional calculus and seesaw mechanism: on a multiplicity-free active space with one line per character, if $P_L Y P_R^\dagger = \omega^a Y$ and $\overline{P_R} M_R P_R^\dagger = \omega^b M_R$ with invertible $M_R$, the Schur complement obeys $P_L(Y M_R^{-1} Y^T)P_L^T = \omega^{2a-b}(Y M_R^{-1} Y^T)$, excluding three distinct active Majorana masses across all single-character spectral vertices (summing over distinct Higgs characters preserves gauge covariance while generically lifting the single-character selection rule).
+
+2. **Single-Spoke Commutator Identity and Bounded-Response Native-Deficit CP Obstruction (ARGUED / NUM).** Reducing the weight of the single pole spoke $(17,17,17)\text{--}(1,5,29)$ by $\epsilon$ adds the $q$-independent rank-one perturbation $-\epsilon E$ ($E = (e_p - e_{(1,5,29)})(e_p - e_{(1,5,29)})^\dagger$) to $L_q$ in pole gauge, giving the exact cyclic-breaking commutator norm $\|P L_q P^\dagger - L_q\|_{\mathrm{op}} = \sqrt{3}\,\epsilon$, while replacing the native three-spoke $\delta(\gamma)$-star ($\delta(\gamma) = \frac{(23/25)2^{-20}}{\gamma^2 + 30 + 1/4 + 2/15}$) with a single $\delta(\gamma)$-spoke shifts $L_q$ by norm $3\delta$. Across all seven benchmark zeros (`28325, 48067, 58214, 22027, 11661, 11934, 12207`) and the entire single-spoke range $0 \le \epsilon \le 1$, dyadic directed-interval certification confirms that the mass cut $|\lambda(\lambda - c)| < 9$ ($c = \operatorname{tr}(L_0)/18$) retains the same three simple light lines across all four charged quark sectors (raw light–heavy separation $>0.60$) and the isolated 10th $q=3$ Higgs eigenline (separation $>0.017$). Consider the width-$1$ real rational covariant response family
+
+$$
+\varphi_a(x) = \frac{1}{x - a - i} + \frac{1}{x - a + i},
+\qquad
+r_{a,b}(x) = \varphi_a(x)\varphi_b(x),
+\qquad
+Y_f = A_f\, r_{a_L,b_L}(L_1)\operatorname{diag}(h_f)\,r_{a_f,b_f}(L_{q_R(f)}),
+$$
+
+with $f \in \{u,d\}$, $q_R = (4,-2)$, $h_u = \bar{h}$, $h_d = h$, $a,b \in [0,36]$, and $0 < A_f \le 512$. At the native deficit scale $\delta(\gamma)$ (whether added on one spoke to the native star or replacing the star by one spoke), spectral perturbation bounds yield $e \le 2\delta < 14\times 10^{-15}$ and compressed light-block drift $D = 116\cdot 512\cdot 14\times 10^{-15} \approx 8.315\times 10^{-10} < 10^{-9}$; for any shared or zero-wise fit keeping all six quark Yukawas within a factor of $2$ of their $1\,\mathrm{TeV}$ benchmarks, the Hermitian dilation maintains singular-value separation at least $d_* = 3\times 10^{-6}$, proving pointwise at every one of the seven zeros
+
+$$
+|J_{\mathrm{CKM}}|
+\;\le\;
+\left(\frac{4D}{d_* - D}\right)^3
+\;\le\;
+1.3638\times 10^{-9}
+\;<\;
+3\times 10^{-9},
+$$
+
+more than four orders of magnitude below the observed $3.08\times 10^{-5}$.
+
+3. **Shared Seven-Zero Numerical Benchmark and Exact Algebraic Heavy–Heavy Norm (ARGUED / NUM / OPEN).** For any fixed parameter set, forming the exact rank-one light projectors $P_{q,\lambda} = \operatorname{adj}(\lambda I - L_q)/\chi_q'(\lambda)$ and heavy complements $Q_q = I - \sum_{\lambda\,\mathrm{light}} P_{q,\lambda}$ identifies the exact squared heavy–heavy operator norm as the largest real root of the explicit degree-$16$ scalar polynomial
+
+$$
+p_f(s) \;=\; s^{-3}\det\!\left(sI_{19} - Q_{q_R(f)} Y_f^\dagger Q_1 Y_f Q_{q_R(f)}\right)
+$$
+
+(with the global maximum across all seven zeros and both sectors given by the largest real root of the product of these fourteen polynomials). In multistart seven-zero RMS fits over $70$ real observables (six Yukawas, three CKM moduli, and signed $J$ per zero), the native single-spoke witness attains RMS $0.613615$ ($|V_{us}| \approx 1$, the other two moduli $< 9\times 10^{-13}$, $y_t \in (0.375, 0.381)$). Freeing the common spoke deficit yields a best observed witness at $\epsilon \approx 0.859557$ (RMS $0.506196$), keeping all five lighter Yukawas within a factor of $2$ at every zero ($y_t \in (0.375, 0.381)$) and lifting $|V_{us}|$ into $0.1705$–$0.1831$, while $|V_{cb}| \in [4.02\times 10^{-5}, 2.19\times 10^{-4}]$, $|V_{ub}| \in [4.16, 4.21]\times 10^{-5}$, and all seven $J$ values remain negative with maximum magnitude $7.062\times 10^{-10}$. Gaussian-rational interval certificates incorporating the full Odlyzko ordinate uncertainties enclose the seven-zero maximum heavy–heavy norm strictly inside $(14.6423, 14.6543)$ (native witness, central max $14.6483$ at #48067) and $(14.6487, 14.6607)$ (free witness, central max $14.6547$ at #11661, with down heavy norm $4.479$). Global optimality at large $\epsilon$, arbitrarily narrow poles, alternative Higgs preparation rules, and general spectral dictionaries under explicit cycle breaking remain open (OPEN).
 
 ::: {.problem #prob-ou-ch08-common-flavor-law title="Open Flavor Horizon of Question 3: Deriving Spectra and Mixing from One Common Arc Action"}
 This chapter has charted the exact flavor boundaries of the 19-point Behrend shell: the cyclic-breaking floor $\max_{X\in\{A,B\}}\|[T,X]\|_{\mathrm{HS}}>0.0428$, five families of Yukawa hierarchy obstructions, four-step rational Newton folding ($4^{-16}$ precision), the directional coupling floor $|\lambda| > 0.03010$, five- and seven-zero fixed-matrix rigidity, and the finite rational response $(I + T^{16})^{-1}$ tracking seven zeros to $10^{-11}$. Two major pillars remain open:
