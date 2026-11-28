@@ -417,11 +417,13 @@ $$
 
 在同一固定谱与交错同号配对下，取预算 $B\in[1\,030\,993.7779,1\,030\,993.782]$。把每对的点态缺口按消去牛顿斜率所需的份额加权，可以定位全部预算内布局。较大的预算需要放宽早节点的定位窗，放宽后的窗口仍在唯一根支的范围内。对各预算取各自的阈值布局。记 $D(q)$ 为固定 $r$ 处实际切片减去二次参照切片的贡献，两者都用平方截止的面积元。**手工推导与有向区间计算。** 对整个 $0<q=\rho_*-r\le\rho_*$，
 
+在同一固定谱与交错同号配对下，取预算 $B\in[1\,030\,993.7779,1\,030\,993.790]$，每个预算按各自的阈值布局归一化。把点态缺口按同号对内的斜率抵消份额加权，可把全部预算内布局定位到同一根支。代价沿 $r$ 严格递增，在可行条带内沿 $s$ 强凸，所以每条完整切片的端点都是预算根。记 $D(q)$ 为同用平方截止面积元时，实际切片减去二次参照的贡献。**手工推导与有向区间计算。** 在全部 $0<q=\rho_*-r\le\rho_*$ 上，
+
 $$
-0.910<\frac{D(q)}{J_*q^{3/2}}<1.530.
+1.152<\frac{D(q)}{J_*q^{3/2}}<1.289.
 $$
 
-最深切片 $q=\rho_*$ 取自 $x_4=1$ 的连续闭包。垂直代价单调性与水平强凸性使实际切片由根支上的两枚预算根确定。令 $u=s-s_*$，把等预算边界的深度写成 $q=u^2H(u)$。用 $H$ 的六次 Taylor 多项式构造逆位移，再用《OMEGA 数学》的有限复合比较逆位移两端的指数值。成对相减时偶次项消去，两个一次项也相消。归一化差的多项式逆余项由五阶导数界乘 $q$ 控制，真图的九阶余项另由逆位移的均值界传递。沿深度积分得到 $0.364<(A_x-A_{x,2})/(J_*\delta^{5/2})<0.612$，适用于 $0<\delta\le\rho_*$。预算不超过 $1\,030\,993.780$ 时，归一化切片差进一步夹在 $(1.126,1.315)$ 内。在最高预算处，阈值 $\rho_*\approx1.695651412\times10^{-6}$，直接以原热响应二分闭包切片得到归一化差 $(1.2200991853,1.2200991857)$。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [较窄预算的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7246537492) · [全域定位与切片复算](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7246887404)
+写等预算边界的深度为 $q=u^2H(u)$，其中 $u=s-s_*$。用《OMEGA 数学》的有限卷积与零常数项复合，逐阶消去三个剩余矩，得到边界的五阶射流。它的区间界给出 $Z(u)=u\sqrt{H(u)}$ 的逆位移 $\psi$ 满足 $\psi''>0$、$\psi'''>0$。令 $z=\sqrt q$，则 $\psi(\pm z)$ 的平均值为正，半差严格大于二次参照的 $\psi'(0)z$。因此实际切片的指数差等于较大的均值因子乘较大的双曲正弦。定量界来自这两项的导数上下界。沿深度积分给出 $0.4608<(A_x-A_{x,2})/(J_*\delta^{5/2})<0.5156$，适用于 $0<\delta\le\rho_*$。最深切片取自 $x_4=1$ 的连续闭包。在最高预算处，$\rho_*\approx4.679656772\times10^{-6}$，用原热响应直接二分得闭包切片的归一化差位于 $(1.22010471100,1.22010471106)$。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [区间证书与原矩复算](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7247111259)
 
 **手工推导与区间计算。** 二次边界给出首项 $C_0=\frac43\sqrt{2a/b}\in(1.38477211,1.38477213)$。用《OMEGA 数学》§8.2 的有限截断复合逐阶解等预算方程。若 $h_j$ 是 $\rho_*-g(s_*+u)$ 的 $u^j$ 系数，则反演 $z$ 的三次项给出 $C_1=h_3^2/(2h_2^{7/2})-2h_4/(5h_2^{5/2})$。区间计算给出 $0.06325<C_1<0.06329$。对 $0<\delta\le10^{-10}$，七阶边界射流给出 $|R(\delta)|<2.4\times10^7\delta^{7/2}$，所以实际面积比二次边界预测多出 $0.060\,\delta^{5/2}$ 到 $0.066\,\delta^{5/2}$。面积以 $ds\,dr$ 计，每对可行坐标在预算内唯一确定前两枚截止及全部权重。 [截断复合](https://github.com/the-omega-institute/trureturing-books/blob/9ab4b65e41eb42c4f01c9e43cc89cbc4c3147e7e/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-cayley-trig-unification) · [推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2559#issuecomment-7243926126)
 
