@@ -41,6 +41,445 @@
 | **第 5 层 · 精确有理、Arb 与 Lean 计算证书**（`NUM`） | 纯整数与精确分数轨迹、有理矩阵正定移位证书、Arb 严格区间与有限可判定 Lean 核验 | 零浮点舍入误差，读者可逐行复算或交由精确整数算术独立复核（核心有限见证 `phalf_qhalf_noncommutative`、`g120_spin_six_beat_orbit`、`orthogonal_triad_excess_quarter` 与 `p_omega_halts_at_22` 已升格入第 1 层零公理冻结定理） | $\mathbb{QP}^1$ 锚点表（[第 2 章](ch02-homogeneous-projective-line.md)）、五枚整三元锚手算（[第 3 章](ch03-canonical-ternion-manifold.md)）、$\eta = 1/2$ 截断对账（[第 8 章](ch08-dfinite-jets-and-cayley-unification.md)）、`QSqrt2`/`QPhi` 账本（[第 12 章](ch12-algebraic-extensions-and-schur-positivity.md)）、$\mathbf{q}=(3,1,-2,4)$ 逐点验算与 $2184$ 顶图 $X^{5,13}$ 的 $1092\times 1092$ 精确有理移位证书 $M \succeq I_{1092}$（[第 15 章](ch15-rational-hecke-ramanujan-spectrum.md)）及 18 拍康威乘法器轨迹（[第 16 章](ch16-omega-fractran-and-nonabelian-stack.md)） |
 | **第 6 层 · 结构统一模型与开放前沿**（`MODEL` 与 `OPEN`） | 明确区分建构诠释框架（`MODEL`）与真正未解问题（`OPEN`） | `MODEL` 不得冒充演绎定理；`OPEN` 严格保留未证身份，不附验证引用 | **`MODEL`**：`0 · 1/2 · 1` 因果射流诠释（[第 7 章](ch07-second-order-jet-calculus.md)）、吻合流形 $\mathcal{M}_\Omega$（[第 9 章](ch09-telescoping-stokes-and-arc-manifold.md)）、素数曲率回收核（[第 14 章](ch14-adelic-closure-and-hurwitz-primes.md)）、赫克临界谱内化（[第 15 章](ch15-rational-hecke-ramanujan-spectrum.md)）与观察者即宇宙／静止画布／TFT 框架（[第 17 章](ch17-observer-universe-and-single-gradient.md)）；**`OPEN`**：一般数域的扩展黎曼猜想与高阶自守 $L$ 函数的全广义黎曼猜想、$\mathrm{GL}_n$（$n \ge 3$）与马斯波形拉马努金猜想、零公理内核内独立重构 $\zeta(s)$ 谱理论、任意高阶实际矩阵赫克迹的零公理闭合、非各向同性外尔／里奇曲率耦合，以及从离散三元比较导出 $3+1$ 维洛伦兹爱因斯坦方程与视界幺正性 |
 
+### B.2.1 有理矩阵如何记录零点重数的平方 {#sec-om-appb-hilbert-multiplicity}
+
+[第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)的预解式算例用留数记录重数 $m$。逼近论却能产生 $m^2$：同一零点处的函数值、一次导数直到 $m-1$ 次导数，是彼此相关的约束，须一起计算其格拉姆能量。下面把这一步拆成有限有理代数与需要另证的解析接口。
+
+::: {.remark #rem-om-appb-hilbert-multiplicity title="端点评估、有限尺度误差与 Burnol 射流块（手工推导与文献结果）"}
+**有限有理计算。** 对整数 $m\ge1$，令
+
+$$
+H_m=\left[\frac1{i+j+1}\right]_{0\le i,j<m},\qquad
+P_m(t)=t^{m-1}(1-t)^m,\qquad
+q_m(t)=-\frac{P_m^{(m)}(t)}{(m-1)!}
+       =\sum_{k=0}^{m-1}c_{m,k}t^k,
+$$
+
+其中二项式展开给出
+
+$$
+c_{m,k}=m(-1)^k\binom{m-1}{k}\binom{m+k}{k+1}.
+$$
+
+任意次数小于 $m$ 的复系数多项式 $p$ 满足 $\int_0^1p(t)q_m(t)\,dt=p(0)$。完整的边界核对如下：对 $\int pP_m^{(m)}$ 分部积分 $m$ 次；$P_m$ 在 $1$ 处有 $m$ 重零点，在 $0$ 处有 $m-1$ 重零点，因而边界项中只有下端点的 $-p(0)P_m^{(m-1)}(0)=-p(0)(m-1)!$ 留下；余项因 $p^{(m)}=0$ 消失。乘上 $q_m$ 定义中的负系数便得所述恒等式。
+
+取 $p=t^j$ 得 $H_mc_m=e_0$，其中 $c_m=(c_{m,0},\ldots,c_{m,m-1})^{\mathsf T}$，$e_0=(1,0,\ldots,0)^{\mathsf T}$。矩阵可逆：对非零复向量 $a$，$a^*H_ma=\int_0^1|\sum a_kt^k|^2dt>0$，因为非零多项式不可能在整个区间消失。因此
+
+$$
+(H_m^{-1})_{00}=c_{m,0}=m^2,\qquad
+\int_0^1q_m(t)^2dt=q_m(0)=m^2.
+$$
+
+这给出的不是最小特征值，而是**端点评估** $p\mapsto p(0)$ 的范数平方。柯西—施瓦茨不等式给出锐界
+
+$$
+|p(0)|^2\le m^2\int_0^1|p(t)|^2dt,\qquad
+\min_{\deg p<m,\ p(0)=1}\int_0^1|p(t)|^2dt=\frac1{m^2},
+$$
+
+后一等号由 $p=q_m/m^2$ 达到。例如 $q_2(t)=4-6t$，直接积分有 $\int q_2=1$、$\int tq_2=0$、$\int q_2^2=4$，而不是把两个独立单位约束的代价相加得到 $2$。用于矩阵恒等式的多项式积分均可定义为有理系数泛函 $t^j\mapsto1/(j+1)$，所以矩阵恒等式本身不需要连续统；本段是手工证明，未宣称在零公理内核中形式化。
+
+**从矩阵到逼近障碍的确切条件。** 取复希尔伯特空间中的目标 $g$ 与随 $L>0$ 变化的线性逼近空间 $V_L$，内积对第一变量共轭线性。固定有限标签集 $R$、整数 $m_r\ge1$ 与复数 $b_r$。假设存在 $X_{r,k}(L)\in V_L^\perp$（$0\le k<m_r$），并且当 $L\to\infty$ 时
+
+$$
+\langle X_{r,k},X_{s,l}\rangle\longrightarrow
+\frac{\delta_{rs}}{k+l+1},\qquad
+\sqrt L\,\langle X_{r,k},g\rangle\longrightarrow\delta_{k0}b_r.
+$$
+
+令
+
+$$
+W_L=\sum_{r\in R}b_r\sum_{k<m_r}c_{m_r,k}X_{r,k}(L),\qquad
+K=\sum_{r\in R}m_r^2|b_r|^2.
+$$
+
+有限求和与 $H_mc_m=e_0$ 给出 $\|W_L\|^2\to K$ 及 $\sqrt L\langle W_L,g\rangle\to K$。对每个 $v\in V_L$，正交性给出 $|\langle W_L,g\rangle|=|\langle W_L,g-v\rangle|\le\|W_L\|\|g-v\|$。取下确界，若 $K>0$ 再除以最终为正的 $\|W_L\|^2$，得到
+
+$$
+\liminf_{L\to\infty}L\,\operatorname{dist}(g,V_L)^2\ge K;
+$$
+
+$K=0$ 时由非负性成立。这个证明只用一个标量见证 $W_L$，不需要求逆随 $L$ 变化的格拉姆矩阵。
+
+**把极限换成有限尺度证书（手工推导）。** 上述论证也能回答一个更实际的问题：在一个给定的 $L>0$ 上，格拉姆读数与目标相关量需要多精确？沿用有限标签集与系数，记 $a=(r,k)$、$b=(s,l)$，令 $\mathsf H_{ab}=\delta_{rs}/(k+l+1)$。仍要求实际向量 $X_a\in V_L^\perp$，但把极限假设换成已证明的非负误差界
+
+$$
+\begin{aligned}
+|\langle X_a,X_b\rangle-\mathsf H_{ab}|&\le\varepsilon_{ab},\\
+|\sqrt L\,\langle X_{r,k},g\rangle-\delta_{k0}b_r|&\le\eta_{r,k}.
+\end{aligned}
+$$
+
+把每个误差按这个见证实际使用的系数加权：
+
+$$
+\begin{aligned}
+w_{r,k}&=b_rc_{m_r,k},& C&=\sum_a|w_a|,\\
+E&=\sum_{a,b}|w_a|\,|w_b|\varepsilon_{ab},&
+T&=\sum_a|w_a|\eta_a.
+\end{aligned}
+$$
+
+取 $W=\sum_aw_aX_a$，有限矩阵恒等式与三角不等式给出
+
+$$
+\bigl|\|W\|^2-K\bigr|\le E,\qquad
+\bigl|\sqrt L\,\langle W,g\rangle-K\bigr|\le T.
+$$
+
+因此当 $K>0$ 时，有完全有限尺度的下界
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+\ge\frac{\max\{K-T,0\}^2}{K+E}.
+$$
+
+完整论证只需再用一次正交性：对任意 $v\in V_L$，上述相关量的模至多为 $\sqrt L\|W\|\|g-v\|$，又有 $\|W\|\le\sqrt{K+E}$，而其模至少为 $\max\{K-T,0\}$。平方后取下确界即可，既不除以可能为零的 $\|W\|$，也不要求扰动后格拉姆矩阵的最小特征值下界。$K=0$ 时所有 $w_a=0$，直接保留非负下界 $0$，不写 $0/0$。对固定有限族，若所有逐项误差趋零，便恢复前面的渐近下界。
+
+例如一致的逐项界 $\varepsilon_{ab}\le\varepsilon$、$\eta_a\le\eta$ 给出 $E\le\varepsilon C^2$、$T\le\eta C$。单块 $m=2$、$b_r=1$ 时，$w=(4,-6)$、$K=4$、$C=10$；若已证 $\varepsilon=1/1000$、$\eta=1/100$，则 $E,T\le1/10$，证书给出 $L\operatorname{dist}(g,V_L)^2\ge1521/410$。这是误差预算的精确分数算例，没有断言某个实际算术向量族已经满足这些数值界。较大的端点多项式系数会放大误差，免去矩阵求逆并不消除这一精度成本。
+
+**频率间距与高度从哪里进入。** 一个可手算的比较模型是在 $L^2(0,1)$ 中取 $v_{r,k}(x)=x^ke^{-i\gamma_rLx}$，其中不同标签的实频率 $\gamma_r$ 互异。按上述内积约定，其格拉姆项是 $J_{k+l}(L(\gamma_r-\gamma_s))$，其中对 $p\in\mathbb N$ 定义
+
+$$
+J_p(u)=\int_0^1x^pe^{iux}\,dx,\qquad
+J_p(0)=\frac1{p+1},\qquad
+|J_p(u)|\le\min\left\{\frac1{p+1},\frac2{|u|}\right\}\quad(u\ne0).
+$$
+
+第一界来自积分绝对值。第二界在 $p=0$ 时直接积分指数函数；在 $p\ge1$ 时分部积分，上端点项的模为 $1/|u|$，下端点项为零，余项至多为 $p\int_0^1x^{p-1}dx/|u|=1/|u|$。同频块恰为 $H_m$，异频块的误差至多为 $2/(L|\gamma_r-\gamma_s|)$。
+
+若还另已证明一个等距实现，使实际向量与这些模型向量处在同一希尔伯特空间且 $\|X_a-v_a\|\le e_a$，则展开 $X_a=v_a+(X_a-v_a)$ 给出比较误差至多为 $e_a\|v_b\|+e_b\|v_a\|+e_ae_b$。这里 $\|v_{r,k}\|=1/\sqrt{2k+1}$。至少有两个频率时，令 $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$；把这些比较界与异频界作为逐项预算，可取一个聚合上界
+
+$$
+E\le\frac{2C^2}{L\Delta}+2AD+D^2,\qquad
+A=\sum_{r,k}\frac{|w_{r,k}|}{\sqrt{2k+1}},\qquad
+D=\sum_a|w_a|e_a.
+$$
+
+只有一个频率时去掉第一项。目标相关误差 $\eta_a$ 仍须单独证明。临界线上的算术应用有 $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$；因此高度、重数、频率间距，以及实际比较与目标相关界中的常数都须保留。仅给出高度上限并不提供这些量的一致定量控制。特别地，若随 $L$ 变化的两个频率之差为 $c/L$、$c\ne0$，其模型格拉姆项就是一般不趋零的 $J_{k+l}(c)$。这一区分说明固定有限族的下界为什么不能直接升级为缩小间距或对关联结论。
+
+**实际射流的全空间误差预算（文献输入与手工推导）。** 不必先证明实际向量与模型在范数上接近；可以直接比较内积。以下使用 Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§4 最后的射流估计定理及 §5 的格拉姆极限定理）的向量与估计。记其酉算子为 $\mathcal V$，标量乘子用解析延拓后的表达式
+
+$$
+v(s)=\left(\frac{s}{1-s}\right)^3
+\pi^{1/2-s}\frac{\Gamma(s/2)}{\Gamma((1-s)/2)}.
+$$
+
+在 $s=1/2+i\gamma$ 上，$1-s=\overline s$，Gamma 函数在这里有限且非零，故 $|v(s)|=1$ 逐点成立。不能在 ζ 零点处直接以 $\zeta(1-s)/\zeta(s)$ 代替其中的 Gamma 比值；未经延拓的 $0/0$ 不定义这个相位。
+
+取 $L\ge1$、$\lambda=e^{-L}$，标签 $a=(s,k)$、$b=(z,l)$，其中 $s=1/2+i\gamma$、$z=1/2+i\omega$。该文的实际正则化射流由 $L^2(0,\infty)$ 中的边界极限定义：
+
+$$
+Y_{s,k}^\lambda=
+\lim_{\substack{w\to s\\\operatorname{Re}w<1/2}}
+\mathcal V^{-1}Q_\lambda\mathcal V\psi_{w,k},\qquad
+\psi_{w,k}(t)=(\log(1/t))^kt^{-w}\mathbf1_{(0,1]}(t),
+$$
+
+其中 $Q_\lambda$ 为保留 $t\ge\lambda$ 部分的正交投影，极限的存在性是原文的解析结果。令 $X_a=L^{-k-1/2}Y_a^\lambda$。原文给出与 $\lambda$ 无关的非负常数 $C_a,D_a$，使得 $F_a=\mathcal VY_a^\lambda$ 满足
+
+$$
+\begin{aligned}
+F_a(t)&=0 &&(0<t<\lambda),\\
+F_a(t)&=P_a(t)+R_a(t),\quad |R_a(t)|\le C_a
+    &&(\lambda<t\le1),\\
+|F_a(t)|&\le D_a\frac{(1+\log t)^2}{t} &&(t\ge1),\\
+P_a(t)&=t^{-s}\sum_{j=0}^k\alpha_{a,j}(\log(1/t))^{k-j},\quad
+\alpha_{a,j}=\binom{k}{j}v^{(j)}(s).
+\end{aligned}
+$$
+
+这些常数对固定射流阶数与有界高度可一致选取；原文此处没有给出全高度一致的数值常数。定义
+
+$$
+\begin{aligned}
+A_a&=\sum_{j=0}^k|\alpha_{a,j}|\,2^{k-j+1}(k-j)!,\\
+Q_{ab}(L)&=\frac{C_bA_a+C_aA_b+C_aC_b+65D_aD_b}{L^{k+l+1}},\\
+M_{ab}(L)&=\sum_{j=0}^k\sum_{h=0}^l
+\frac{\overline{\alpha_{a,j}}\alpha_{b,h}}{L^{j+h}}
+J_{k+l-j-h}(L(\omega-\gamma)).
+\end{aligned}
+$$
+
+于是完整半直线内积满足 $|\langle X_a,X_b\rangle-M_{ab}(L)|\le Q_{ab}(L)$。证明如下：酉性把内积转为 $F_a,F_b$ 的积分；在中段展开两项主项与余项交叉项和余项乘积，在外段保留整个尾积分。对非负整数 $r$，代换 $y=\log(1/t)$ 及 $y=\log t$ 分别给出
+
+$$
+\begin{aligned}
+\int_0^1t^{-1/2}(\log(1/t))^r\,dt&=2^{r+1}r!,\\
+\int_1^\infty\frac{(1+\log t)^4}{t^2}\,dt
+&=\sum_{r=0}^4\binom4r r!=65.
+\end{aligned}
+$$
+
+两式中的指数矩由分部积分递推得到。因此 $\int_\lambda^1|P_a|\le A_a$，四项误差依次不超过 $C_bA_a,C_aA_b,C_aC_b,65D_aD_b$。再除以归一化因子 $L^{k+l+1}$ 即得 $Q_{ab}$。主项积分作 $t=e^{-Lx}$ 的代换，恰得 $M_{ab}$；实际 $t^{-s}$ 对应正号指数，因此这里的频率差为 $\omega-\gamma$，与前面负号指数模型相反。
+
+把它接到上面的证书时，同一零点的目标块为 $1/(k+l+1)$。此时 $\overline{v(s)}v(s)=1$，只需预算其余低阶项；不同零点则预算全部有限项。具体可取
+
+$$
+\varepsilon_{ab}=Q_{ab}(L)+
+\begin{cases}
+\displaystyle\sum_{\substack{0\le j\le k,\ 0\le h\le l\\j+h\ge1}}
+\frac{|\alpha_{a,j}\alpha_{b,h}|}{L^{j+h}(k+l-j-h+1)},&s=z,\\
+\displaystyle\sum_{j=0}^k\sum_{h=0}^l
+\frac{|\alpha_{a,j}\alpha_{b,h}|}{L^{j+h}}
+\min\left\{\frac1{k+l-j-h+1},\frac2{L|\omega-\gamma|}\right\},&s\ne z.
+\end{cases}
+$$
+
+这里所有参数都在临界线上，故 $s\ne z$ 确保 $\omega\ne\gamma$。对固定有限零点集与固定阶数，这给出 $\varepsilon_{ab}=O(L^{-1})$，加权后便是前述 $E$ 的实际射流预算。它没有丢弃乘子相位、低阶导数或 $t\ge1$ 的尾部。下面从同一酉表示推导目标相关误差 $T$。数值证书仍须提供 $C_a,D_a,v^{(j)}(s)$ 的具体界；有界高度的存在性估计本身不是这些数值，也不控制移动高度或缩小间距。
+
+**目标相关量的显式误差（手工推导）。** 同一个酉表示也能补齐 $T$。沿用第一变量共轭线性的内积，令 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$、$h=\mathcal Vg$。Burnol 同一固定版本 §5 的目标相关定理及其证明给出
+
+$$
+h(t)=f(t)-\frac1t\int_0^tf(u)\,du,\qquad
+f(t)=\frac{\sin(2\pi t)}{\pi t}.
+$$
+
+由 $f(t)=2\int_0^1\cos(2\pi tu)\,du$ 及 $|\sin x|\le|x|$，有 $|f'(t)|\le8\pi^2t/3$。故对 $0<u<t$，$|f(t)-f(u)|\le4\pi^2(t^2-u^2)/3$；再对 $u$ 取平均便得 $|h(t)|\le C_0t^2$，其中 $C_0=8\pi^2/9$。
+
+记 $\Phi_a(t)$ 为原文逐点解析延拓后的 $\mathcal V\psi_{w,k}$ 在 $w=s$ 的值。于是 $F_a=Q_\lambda\Phi_a$，而 $0<t\le1$ 上的 $\Phi_a=P_a+R_a$ 使用前面的同一组 $\alpha_{a,j},C_a$；这里并未把临界线上的非 $L^2$ 函数 $\psi_{s,k}$ 当作酉算子的定义域元素。先在 $\operatorname{Re}w<1/2$ 使用酉性并减去被截掉的积分，再取边界极限，得到精确恒等式
+
+$$
+\begin{aligned}
+\langle Y_a^\lambda,g\rangle&=\beta_{s,k}
+ -\int_0^\lambda\overline{\Phi_a(t)}h(t)\,dt,\\
+\beta_{s,k}&=\int_0^1(1+\log t)(\log(1/t))^kt^{s-1}\,dt
+ =\frac{k!}{s^{k+1}}-\frac{(k+1)!}{s^{k+2}}.
+\end{aligned}
+$$
+
+此处用到了临界线关系 $1-\overline s=s$。第二个积分由 $t=e^{-y}$ 与指数矩分部积分直接算出；第一个恒等式中的极限交换由原文局部一致的主项／余项估计及 $h(t)=O(t^2)$ 控制。具体地，在 $w=s$ 的一个左侧邻域可取固定 $\sigma<1$，被截积分的绝对值由常数倍的 $t^{2-\sigma}(1+|\log t|^k)+t^2$ 控制，这是可积函数；左边则由定义 $Y_a^\lambda$ 的 $L^2$ 极限连续配对。完整半直线配对须同时变换向量和目标：$\langle Y_a^\lambda,g\rangle=\langle F_a,h\rangle$。外段的贡献已包含在酉性算出的 $\beta_{s,k}$ 中。
+
+对整数 $r\ge0$ 定义完全显式的截断指数矩
+
+$$
+\begin{aligned}
+I_r(L)&=\int_L^\infty y^re^{-5y/2}\,dy
+ =e^{-5L/2}\sum_{j=0}^r
+ \frac{r!}{(r-j)!}\left(\frac25\right)^{j+1}L^{r-j},\\
+B_a(L)&=C_0\left(\sum_{j=0}^k|\alpha_{a,j}|I_{k-j}(L)
+                 +\frac{C_a}{3}e^{-3L}\right).
+\end{aligned}
+$$
+
+$I_r$ 的有限和由分部积分递推得到。将 $|h(t)|\le C_0t^2$ 代入被截积分，主项的每一项产生 $\int_0^\lambda t^{3/2}(\log(1/t))^{k-j}dt=I_{k-j}(L)$，余项产生 $\int_0^\lambda t^2dt=e^{-3L}/3$。因此
+
+$$
+\left|\sqrt L\,\langle X_a,g\rangle
+       -\frac{\beta_{s,k}}{L^k}\right|
+\le\frac{B_a(L)}{L^k}.
+$$
+
+在标量见证中取 $b_s=\beta_{s,0}=(s-1)/s^2$，便可使用
+
+$$
+\eta_{s,k}=\begin{cases}
+B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\beta_{s,k}|+B_{(s,k)}(L)}{L^k},&k\ge1,
+\end{cases}
+\qquad
+|\beta_{s,k}|=\frac{k!\,|s-k-1|}{|s|^{k+2}}.
+$$
+
+这保留了全部射流阶数与高度依赖。对固定有限族，截断部分 $B_a(L)/L^k=O(e^{-5L/2})$，但高阶目标相关量还含有 $\beta_{s,k}/L^k$；例如一阶项为 $(s-2)/(Ls^3)$，不能把整个 $T$ 都算作指数小。代入 $T=\sum_a|w_a|\eta_a$，得到 $T=O(L^{-1})$（只有零阶射流时为指数小），与上述 $E=O(L^{-1})$ 一起给出固定族的 $K-O(L^{-1})$ 距离下界。该式仍要求实际消去关系；数值化仍须具体界定 $C_a,D_a,v^{(j)}(s)$，这里不声称移动高度或缩小间距下的一致估计。
+
+**把乘子移出主项（手工推导）。** 同一零点块的低阶主项来自对乘子 $v(s)$ 求导，而非新的零点约束。可以用可逆的三角换基将它们精确消去。令 $u=1/v$；在每个临界线点附近，$v$ 解析且非零。定义
+
+$$
+\begin{aligned}
+\widetilde Y_{s,k}^\lambda
+ &=\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)Y_{s,k-j}^\lambda,\\
+\widetilde X_{s,k}
+ &=L^{-k-1/2}\widetilde Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}\frac{u^{(j)}(s)}{L^j}X_{s,k-j}.
+\end{aligned}
+$$
+
+Leibniz 公式与 $uv=1$ 给出逆变换
+
+$$
+Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}v^{(j)}(s)\widetilde Y_{s,k-j}^\lambda.
+$$
+
+因此前 $m$ 个向量在每个固定的 $L$ 上的张成空间相同。若 $V_L$ 取原文 §4 的伸缩逼近空间或其子空间，$s$ 是重数为 $m_s$ 的实际零点且 $k<m_s$，该节的消去关系保证所用各个低阶射流都在 $V_L^\perp$ 中，故 $\widetilde X_{s,k}\in V_L^\perp$。这一零点条件不能由任意临界线参数代替。
+
+令 $\widetilde F_a=\mathcal V\widetilde Y_a^\lambda$。同一 Leibniz 公式把中段主项化为
+
+$$
+\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)
+ \frac{d^{k-j}}{ds^{k-j}}\bigl(v(s)t^{-s}\bigr)
+ =\frac{d^k}{ds^k}t^{-s}
+ =t^{-s}(\log(1/t))^k.
+$$
+
+所以 $\widetilde F_a$ 在 $t<\lambda$ 上仍为零，在中段等于这个单项式主项加上余项，在 $t\ge1$ 上仍保留完整尾部。相应常数可取
+
+$$
+\begin{aligned}
+\widetilde C_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|C_{(s,k-j)},\\
+\widetilde D_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|D_{(s,k-j)},\qquad
+\widetilde A_{s,k}=2^{k+1}k!.
+\end{aligned}
+$$
+
+把它们代入前面的中段与尾部积分证明，便得
+
+$$
+\begin{aligned}
+\widetilde Q_{ab}(L)
+ &=\frac{\widetilde C_b\widetilde A_a+
+          \widetilde C_a\widetilde A_b+
+          \widetilde C_a\widetilde C_b+
+          65\widetilde D_a\widetilde D_b}{L^{k+l+1}},\\
+\left|\langle\widetilde X_a,\widetilde X_b\rangle
+ -J_{k+l}(L(\omega-\gamma))\right|
+ &\le\widetilde Q_{ab}(L).
+\end{aligned}
+$$
+
+主项现在是**精确的有限尺度振荡矩阵**；同频块恰为 $H_m$，没有乘子导数的低阶修正。用于距离证书的误差可取
+
+$$
+\widetilde\varepsilon_{ab}=\widetilde Q_{ab}(L)+
+\begin{cases}
+0,&s=z,\\
+\displaystyle\min\left\{\frac1{k+l+1},\frac2{L|\omega-\gamma|}\right\},&s\ne z.
+\end{cases}
+$$
+
+**换基后的目标也须同步。** 记 $F(s)=(s-1)/s^2$，这里的标量 $F$ 与带下标的函数 $F_a(t)$ 不同。第一变量共轭线性要求把换基系数取共轭。因此
+
+$$
+\begin{aligned}
+\widetilde\beta_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}\overline{u^{(j)}(s)}\,\beta_{s,k-j}
+ =(-1)^k\frac{d^k}{ds^k}\bigl(v(s)F(s)\bigr),\\
+\widetilde b_s&=\widetilde\beta_{s,0}=v(s)F(s).
+\end{aligned}
+$$
+
+第二个等号可逐步核对：在临界线上 $\overline{u(s)}=v(s)$，沿 $s=1/2+i\gamma$ 反复求导给出 $\overline{u^{(j)}(s)}=(-1)^jv^{(j)}(s)$；又有 $\beta_{s,r}=(-1)^rF^{(r)}(s)$，再用 Leibniz 公式即可。对边界延拓函数也作相同的有限线性组合，截断恒等式与 $|h(t)|\le C_0t^2$ 给出
+
+$$
+\begin{aligned}
+\widetilde B_a(L)
+ &=C_0\left(I_k(L)+\frac{\widetilde C_a}{3}e^{-3L}\right),\\
+\left|\sqrt L\,\langle\widetilde X_a,g\rangle
+       -\frac{\widetilde\beta_{s,k}}{L^k}\right|
+ &\le\frac{\widetilde B_a(L)}{L^k},\\
+\widetilde\eta_{s,k}
+ &=\begin{cases}
+\widetilde B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\widetilde\beta_{s,k}|+\widetilde B_{(s,k)}(L)}{L^k},&k\ge1.
+\end{cases}
+\end{aligned}
+$$
+
+这里 $I_k$ 与 $C_0$ 沿用上面的显式值。取 $\widetilde w_{s,k}=\widetilde b_sc_{m_s,k}$，以 $\widetilde\varepsilon,\widetilde\eta$ 加权得到 $\widetilde E,\widetilde T$，便可原样使用有限尺度距离证书；由于 $|v(s)|=1$，其中 $K=\sum_sm_s^2|\widetilde b_s|^2=\sum_sm_s^2/|s|^2$ 不变。
+
+例如同一零点块的 $(k,l)=(0,1)$ 和 $(1,1)$ 误差界现在分别为 $O(L^{-2})$ 和 $O(L^{-3})$，而 $(0,0)$ 仍为 $O(L^{-1})$。目标的一阶主项则为
+
+$$
+\frac{\widetilde\beta_{s,1}}L
+ =\frac1L\left(v(s)\frac{s-2}{s^3}
+              -v'(s)\frac{s-1}{s^2}\right).
+$$
+
+因此消去 Gram 主项中的低阶项，并不消去高阶目标矩或异频耦合。这是同一射流空间内的换基；所得标量见证的完整误差界未必更小。固定有限族仍有 $\widetilde E,\widetilde T=O(L^{-1})$，数值使用仍须控制逆乘子导数、余项常数与频率间距，不能据此声称单重性或全高度一致性。
+
+**首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
+
+$$
+\begin{aligned}
+D&=|s|^2=1/4+\gamma^2,\qquad \psi(z)=\Gamma'(z)/\Gamma(z),\\
+A_0(\gamma)&=\log\frac{\sqrt D}{2\pi}+\frac1D,\qquad
+A_\pm(\gamma)=A_0(\gamma)\pm\frac1{\gamma^2}.
+\end{aligned}
+$$
+
+直接对乘子求对数导数，并利用两个 Gamma 参数互为共轭，得到实数恒等式
+
+$$
+\frac{v'(s)}{v(s)}
+ =\frac3D-\log\pi+\operatorname{Re}\psi(s/2).
+$$
+
+这里使用解析延拓的 $v$，无需在零点处对两个为零的 zeta 值作商。digamma 的经典级数给出 $\psi(z)=\lim_{n\to\infty}(\log n-\sum_{j=0}^{n-1}(z+j)^{-1})$，见 NIST *Digital Library of Mathematical Functions*，式 [5.7.6](https://dlmf.nist.gov/5.7.E6)。下面给出所需的显式余项，而不把渐近符号当作数值界。对 $\operatorname{Re}z>0$，在每个单位区间上对 $f(x)=(z+x)^{-1}$ 两次分部积分，梯形公式的误差为 $\int_j^{j+1}\{x\}(1-\{x\})(z+x)^{-3}dx$，其中 $\{x\}$ 是小数部分。将区间相加，再用上述级数取极限，得到主支对数下的恒等式
+
+$$
+\psi(z)=\log z-\frac1{2z}+R(z),\qquad
+R(z)=-\int_0^\infty\frac{\{x\}(1-\{x\})}{(z+x)^3}\,dx.
+$$
+
+若 $z=a+ib$、$a>0$、$b\ne0$，则 $0\le\{x\}(1-\{x\})\le1/4$，故
+
+$$
+|R(z)|\le\frac14\int_0^\infty
+ \frac{dx}{((a+x)^2+b^2)^{3/2}}
+ =\frac1{4b^2}\left(1-\frac a{\sqrt{a^2+b^2}}\right).
+$$
+
+代入 $z=s/2$，余项的模不超过 $\gamma^{-2}$。因此首阶目标矩可精确写成
+
+$$
+\begin{aligned}
+A(\gamma)&=\operatorname{Re}\psi(s/2)-\log\pi+\frac3{2D},\\
+|A(\gamma)-A_0(\gamma)|&\le\gamma^{-2},\\
+\frac{\widetilde\beta_{s,1}}{\widetilde b_s}
+ &=-A(\gamma)-i\frac\gamma D.
+\end{aligned}
+$$
+
+最后一式也可由 $-F'/F-v'/v$ 直接核对。由于 $2\pi<7$、$\log2>1/2$，在所列高度范围有 $A_-(\gamma)>1/2-1/196>0$。这既确定符号，也给出完整模长包围：
+
+$$
+\frac{\sqrt{A_-(\gamma)^2+\gamma^2/D^2}}{\sqrt D}
+ \le|\widetilde\beta_{s,1}|
+ \le\frac{\sqrt{A_+(\gamma)^2+\gamma^2/D^2}}{\sqrt D}.
+$$
+
+其大小随高度为 $\log|\gamma|/|\gamma|$ 的量级；首阶矩自身并非只含截断的指数小量。
+
+现在**假设 $s$ 确为重数至少为 $2$ 的零点**，并保留上文实际逼近空间的消去假设。只取该零点的前两个归一化射流，置 $b=\widetilde b_s$、$W=b(4\widetilde X_{s,0}-6\widetilde X_{s,1})$。简记 $B_k=\widetilde B_{(s,k)}(L)$、$Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$。由同一完整半直线误差预算，定义
+
+$$
+\begin{aligned}
+K&=\frac4D,\qquad
+E_2=\frac{16Q_{00}+48Q_{01}+36Q_{11}}D,\\
+T_{\mathrm{cut}}&=\frac{4B_0+6B_1/L}{\sqrt D}.
+\end{aligned}
+$$
+
+内积第一槽的共轭线性给出
+
+$$
+\begin{aligned}
+\|W\|^2&\le K+E_2,\\
+\left|\sqrt L\,\langle W,g\rangle
+ -\frac1D\left(4+\frac{6A(\gamma)}L
+                    +i\frac{6\gamma}{LD}\right)\right|
+ &\le T_{\mathrm{cut}}.
+\end{aligned}
+$$
+
+于是取配对的实部，再用正交性与柯西—施瓦茨不等式，即得强化的有限尺度证书
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{K+6A_-(\gamma)/(LD)-T_{\mathrm{cut}},0\}^2}{K+E_2}.
+$$
+
+首阶修正对这个见证的分子有正贡献；若先取各目标矩的模再作三角估计，就会把它当成损失。其余误差仍全部保留：$Q_{kl}$ 包含尾矩 $65$，$B_k$ 包含截断余项，二者仍依赖实际射流的高度常数。这个带符号的估计不提供算术逼近率上界，也不排除重零点；它改进的是给定消去假设下的下界。
+
+**算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
+
+因此迹留数中的线性重数和逼近障碍中的平方重数测量不同对象。这里没有证明达到相应下界的算术逼近率，也没有解决 [@prob-ch15-post-grh-simplicity]。有限有理恒等式、带明示假设的希尔伯特空间推导及 Burnol 的文献定理，各自保留其证据身份。
+:::
+
 ## B.3 交互三维实验室与全书视觉媒体索引 {#sec-om-appb-media-map}
 
 全书六卷由**四座交互三维实验室（合计 16 张独立实验卡）**、**十九幅定制语义静态图（序曲与第一至十八章每章一幅）**以及**双语全书概览演示文稿 `overview`** 构成完整视觉体系。下表先总览四座交互实验室与演示文稿的职责分工：
