@@ -40,6 +40,26 @@ Write the minimal Standard Model one-loop beta-coefficient vector as $b = (\frac
 
 A mass splitting can leave a finite threshold correction. Take a complete scalar $\mathbf{5}$ with the weak doublet mass $m_H$ below the color triplet mass $m_C$, both above the starting scale. In the one-loop step-threshold approximation, only the doublet is active between the two masses. The extra beta-coefficient projection is $(1,-3,2)\cdot(3/10,1/2,0)/3=-2/5$. Once the triplet becomes active, the slope contributions cancel and the accumulated positive shift $\log(m_C/m_H)/(5\pi)$ remains. Whether it closes the gap depends on the mass ratio and the rest of the heavy spectrum. [Scalar indices in Chapter 5](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01) · [One-loop weights](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03)
 
+How close can the three lines come if the new thresholds activate only colored matter? Add any finite collection of color Dirac fermions to the Standard Model, all weak singlets with zero hypercharge, and take a global gauge group admitting their representations. Allow arbitrary mass thresholds with continuous step matching and no new Yukawa couplings. Write $t=\log(\mu/M_Z)$ and $Y=\operatorname{tr}(Y_u^\dagger Y_u)$. The following written derivation uses the two-loop truncation and the central inputs above at $M_Z$. Fix any $t\in[0,40]$. If the solution is finite and obeys $g_1^2,g_2^2\le4$ and $Y\le9$ throughout $[0,t]$, then the spread $\max_i A_i-\min_i A_i$ at that time exceeds $2.23$. The observable is a sum of relative displacements, $H=-2\pi C=2\pi[(A_2-A_1)+2(A_2-A_3)]$. In the origin-free comparison of *OMEGA Mathematics* §4.1, a common translation of the three readings preserves both differences. A triple crossing would require $H=0$. [Origin-free comparison](https://github.com/the-omega-institute/trureturing-books/blob/6375a4a9d907a1a16ea0130e628c1f1e7c5bafb1/books/omega-math/en/ch04-heaps-and-lie-triple-curvature.md)
+
+Let $u,v$ be the active matter contributions to the one-loop color coefficient $b_3$ and the two-loop coefficient $B_{33}$. One representation $R$ contributes $u_R=4T(R)/3$ and $v_R=(4C_2(R)+20)T(R)$, giving $v\ge15u\ge0$ after summation. For the direct product gauge group, a color triplet gives $(2/3,38/3)$. For the $\mathbb Z_6$ quotient at the start of this section, a neutral weak singlet must have zero color triality, as the color octet does. Projecting the three gauge equations cancels the down-quark and charged-lepton Yukawa traces exactly and gives
+$$
+H'=-\frac25+2u+\frac{(87/25)g_1^2-(29/5)g_2^2+(2v-396/5)g_3^2-(6/5)Y}{16\pi^2}.
+$$
+While $v<198/5$, write $F_i=8\pi^2(g_i^2)'/g_i^4$. On $0<g_3^2\le3/2$ the color equation gives $F_3\le-7+u+[(11/10)g_1^2+(9/2)g_2^2+(v-26)g_3^2]/(16\pi^2)<-4$. The initial value $4\pi\alpha_s(M_Z)$ lies below $3/2$, so $1/g_3^2$ grows at a rate greater than $1/(2\pi^2)$ throughout this first interval. Once $v\ge198/5$, the color term in the projection stays nonnegative. Integrating the color coupling over the first interval, bounding the remaining negative terms over the full interval, and using $H\le6\pi(\max_i A_i-\min_i A_i)$ gives a decreasing lower bound
+$$
+\max_i A_i-\min_i A_i\ \ge\ \frac{-C(0)}3-
+\frac{(2/5+34/(16\pi^2))t+(99/10)\log(1+3t/(4\pi^2))}{6\pi}.
+$$
+Substituting $t=40$ and $-C(0)=18899166707/1475000000$ gives the bound $2.23$. Actual color representations give a stronger separation. After the first nontrivial representation turns on, $T(R)\ge1/2$ gives $u\ge2/3$ and $v\ge10$. While $v<198/5$, the barrier $g_3^2\le3/2$ gives $H'\ge-2/5+4/3-[34+(396/5-20)3/2]/(16\pi^2)>0$. At larger $v$ the color term is nonnegative and $H'>0$ still holds. Let $s$ be the part of $[0,t]$ elapsed before the first colored field becomes active. On this pure Standard Model segment, $F_3<-k$ with $k=34/5$, and $F_2<0$. Thus $g_2^2$ stays below its initial upper bound $17/40$, and $1/g_3^2$ grows at a rate of at least $k/(8\pi^2)$. Integrating the projected equation from $g_3^2(0)<1.483$ gives
+
+$$
+H(0)-H(s)\le s\left[\frac25+\frac{(29/5)(17/40)+54/5}{16\pi^2}\right]
+ +\frac{396/5}{2k}\log\left(1+\frac{k(1.483)s}{8\pi^2}\right).
+$$
+
+The right side increases with $s$, so evaluating it at $s=40$ bounds the loss on every such segment. Since $H(t)\ge H(s)$, the initial value above gives a spread greater than $2.6848$ at the chosen time. New weakly charged matter changes other rows of the projection, and finite matching requires including the jumps in $H$. [Two-loop gauge equations and representation traces, §2](https://doi.org/10.1007/JHEP05(2018)090) · [Rational replay](https://github.com/the-omega-institute/trureturing-books/issues/2636#issuecomment-7244508562)
+
 To test whether the discrete heavy tower of the 19-point Behrend shell can generate such an asymmetric hierarchy and close the $\Delta\alpha^{-1} > 3.66$ gap on its own, we first define the charged magnetic Laplacian, its two-step mass operator, and the weak-center parity decomposition.
 
 ::: {.definition #def-ou-ch04-magnetic-laplacian title="The 19-Point Behrend Magnetic Laplacian, Two-Step Mass Operator, and Weak-Center Parity Sectors"}
