@@ -147,6 +147,63 @@ The second term is nonnegative and vanishes at $y=-C^{-1}B^*x$, so $x^*Sx$ is an
 
 A manual consequence (ARGUED) is that, under $C\succ0$, we have $H\succeq0$ if and only if $S\succeq0$. One direction follows directly from the completed square; the other, for each fixed $x$, tests $H$ at the minimizer. A positive definite background therefore cannot hide a negative residual after elimination, but testing that residual requires the cross-block readings $B$.
 
+Attainment in the finite-dimensional theorem needs a separate proof for an infinite spectrum. Even when regularized Schur readings converge, the internal response may leave the original Hilbert space.
+
+::: {.example #ex-ou-appb-finite-schur-unattained title="Finite Schur Energy with an Unattained Infimum"}
+The following is a manual derivation (`ARGUED`). On the real Hilbert space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ with standard basis $e_n$, set $Ce_n=n^{-2}e_n$ and $b=(n^{-2})_{n\ge1}$. The operator $C$ is bounded, self-adjoint, and has trivial kernel. Truncation to the first $N$ coordinates gives a finite-rank operator $C_N$ with $\|C-C_N\|_{\mathrm{op}}=(N+1)^{-2}$, so $C$ is compact. For $a,x\in\mathbb R$, $y\in\mathcal H$, and $\varepsilon\ge0$, define
+
+$$
+\begin{aligned}
+q_\varepsilon(x,y)
+&=ax^2+2x\langle b,y\rangle+\langle Cy,y\rangle
++\varepsilon\|y\|^2,\\
+E&=\sum_{n=1}^\infty\frac1{n^2}<\infty.
+\end{aligned}
+$$
+
+For $\varepsilon>0$, completing the square in each coordinate gives an attained minimizer and residual:
+
+$$
+\begin{aligned}
+(y_\varepsilon)_n&=-\frac{x}{1+\varepsilon n^2},\\
+s_\varepsilon&=a-\sum_{n=1}^\infty
+\frac1{n^2(1+\varepsilon n^2)},\\
+q_\varepsilon(x,y)&=x^2s_\varepsilon+
+\langle(C+\varepsilon I)(y-y_\varepsilon),y-y_\varepsilon\rangle,\\
+\min_{y\in\mathcal H}q_\varepsilon(x,y)&=x^2s_\varepsilon.
+\end{aligned}
+$$
+
+Here $y_\varepsilon\in\mathcal H$ because its squared tail is bounded by $x^2\varepsilon^{-2}n^{-4}$. The summands converge to $n^{-2}$ and are bounded by this summable sequence, so $s_\varepsilon\to a-E$ as $\varepsilon\to0^+$.
+
+The unregularized completed square, however, is
+
+$$
+q_0(x,y)=(a-E)x^2+
+\sum_{n=1}^\infty\frac{(y_n+x)^2}{n^2}.
+$$
+
+The sum is finite because both $(y_n/n)_n$ and $(x/n)_n$ belong to $\ell^2$. If $x\ne0$, equality $q_0(x,y)=(a-E)x^2$ requires $y_n=-x$ for every $n$, which is not square summable. For an integer $N\ge1$, take the finite-support vector $y_n^{(N)}=-x$ for $n\le N$ and $y_n^{(N)}=0$ for $n>N$. Then
+
+$$
+\begin{aligned}
+\|y^{(N)}\|^2&=Nx^2,\\
+q_0(x,y^{(N)})-(a-E)x^2
+&=x^2\sum_{n>N}\frac1{n^2},\\
+\frac{x^2}{N+1}
+&\le q_0(x,y^{(N)})-(a-E)x^2\le\frac{x^2}{N}.
+\end{aligned}
+$$
+
+The last line follows by integral comparison for the decreasing function $t^{-2}$. Thus every fixed $x$ has $\inf_y q_0(x,y)=(a-E)x^2$, but the infimum is attained only when $x=0$, with unique minimizer $y=0$. In particular, for $a=E$ the full quadratic form is strictly positive at every nonzero $(x,y)$, yet its infimum with $x=1$ fixed is the unattained value $0$.
+
+This separates two ranges precisely: $b=C^{1/2}(1/n)_n\in\operatorname{ran}C^{1/2}$ gives finite elimination energy, whereas $b=Cy$ would require $y_n=1$ for every $n$, so $b\notin\operatorname{ran}C$ and the minimizer formula cannot be realized. The regularized minimizers also converge coordinatewise to $(-x)_n$ and, for $x\ne0$, have no norm limit in $\mathcal H$.
+
+The RH and Dirichlet GRH formalization in the roughly $76\,000$ lines of [`grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) does not supply the arithmetic construction and spectral identification needed by an independent spectral route. This example only shows why such a route must distinguish energy convergence from attainment when eliminating infinitely many coordinates; it specifies no actual zero spectrum. General Dedekind, Hecke, and Artin GRH and simplicity of zeros also remain beyond that Dirichlet conclusion.
+:::
+
+Returning to finitely many ports, joint adjustment can compress a negative direction of the full matrix into a single residual reading.
+
 ::: {.example #ex-ou-appb-collective-schur-residual title="One Negative Residual beyond a Positive Definite Background"}
 The matrix substitution and explicit witness below are a manual derivation (ARGUED). Take an integer $n\ge3$ and a real $1/(n-1)<a<1/(n-2)$, write $\mathbf1_k=(1,\ldots,1)^T$, and separate one port from the remaining $n-1$ ports:
 
@@ -224,7 +281,120 @@ If $P_0B^*x\ne0$, this minimum reading tends to $-\infty$; otherwise it tends to
 A positivity check at one fixed scale certifies only $H_\varepsilon=H+\operatorname{diag}(0,\varepsilon I)$. For example, $A=[1],B=[1],C=[0]$ gives $S_\dagger=[1]$ but $S_\varepsilon=[1-1/\varepsilon]$; $H_\varepsilon$ is positive semidefinite for $\varepsilon\ge1$ and fails to be so for $0<\varepsilon<1$. If $H_\varepsilon\succeq0$ can be proved along a sequence of $\varepsilon$ tending to zero, taking limits at each fixed vector does imply $H\succeq0$. These finite-dimensional conclusions provide no uniform positive spectral gap across windows and do not identify the actual zero spectrum; an independent RH spectral route still needs control of complete observation, limits, and spectral tails.
 :::
 
-Finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
+::: {.example #ex-ou-appb-compact-schur-range title="A Compact Internal Block Can Diverge despite Having No Kernel"}
+The finite-dimensional condition in [@rem-ou-appb-schur-regularization] does not extend to infinite dimensions merely by assuming a trivial kernel: positive spectral values may accumulate at zero. The example and range criterion below are manual derivations (`ARGUED`), outside the Lean-checked scope of [@thm-ou-appb-schur-attained-minimum].
+
+On $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb C)$, let $e_n$ be the standard unit vectors and set
+
+$$
+Ce_n=n^{-2}e_n,\qquad b=(n^{-1})_{n\ge1},\qquad
+By=\langle b,y\rangle,\qquad B^*x=xb.
+$$
+
+The inner product is linear in its second variable. Since $\sum_{n\ge1}n^{-2}\le2$, we have $b\in\mathcal H$, so $B:\mathcal H\to\mathbb C$ is bounded. The operator $C$ is bounded, self-adjoint, positive, and injective. Truncation to its first $N$ coordinates gives a finite-rank operator $C_N$ with $\|C-C_N\|_{\mathrm{op}}=(N+1)^{-2}\to0$, so $C$ is compact. But $\langle e_n,Ce_n\rangle=n^{-2}\to0$, ruling out a uniform positive lower bound.
+
+For any $a\in\mathbb R$, let $H=\begin{pmatrix}a&B\\B^*&C\end{pmatrix}$ act on $\mathbb C\oplus\mathcal H$, and write $q(x,y)=\langle(x,y),H(x,y)\rangle$. For every $\varepsilon>0$, the operator $C+\varepsilon I$ has a bounded inverse, and completing the square gives
+
+$$
+\begin{aligned}
+s_\varepsilon
+&=\min_{y\in\mathcal H}\bigl(q(1,y)+\varepsilon\|y\|^2\bigr)\\
+&=a-\langle b,(C+\varepsilon I)^{-1}b\rangle
+=a-\sum_{n=1}^{\infty}\frac1{1+\varepsilon n^2}.
+\end{aligned}
+$$
+
+The minimizer is $y_\varepsilon=-(C+\varepsilon I)^{-1}b\in\mathcal H$. The series is bounded by $\varepsilon^{-1}\sum n^{-2}$, so the calculation is valid at every fixed positive regularization scale. To quantify the limit, take the decreasing function $f_\varepsilon(t)=(1+\varepsilon t^2)^{-1}$. Comparing areas on successive unit intervals places the series between $\int_1^\infty f_\varepsilon(t)\,dt$ and $\int_0^\infty f_\varepsilon(t)\,dt$. Using $\int_0^1f_\varepsilon\le1$ then gives
+
+$$
+\begin{aligned}
+\int_0^\infty f_\varepsilon(t)\,dt&=\frac{\pi}{2\sqrt\varepsilon},\\
+\frac{\pi}{2\sqrt\varepsilon}-1
+&\le\sum_{n=1}^{\infty}f_\varepsilon(n)
+\le\frac{\pi}{2\sqrt\varepsilon},\\
+a-\frac{\pi}{2\sqrt\varepsilon}
+&\le s_\varepsilon\le a+1-\frac{\pi}{2\sqrt\varepsilon}.
+\end{aligned}
+$$
+
+Thus $s_\varepsilon\to-\infty$ and $\sqrt\varepsilon\,s_\varepsilon\to-\pi/2$. Here $\ker C=0$, so there is no $\varepsilon^{-1}$ pole from a kernel projection; divergence comes from the positive spectral values accumulating at zero. There are also direct witnesses with finite support: take $y_n^{(N)}=-n$ for $n\le N$ and zero otherwise. Then
+
+$$
+q(1,y^{(N)})=a+2\operatorname{Re}\langle b,y^{(N)}\rangle
++\langle y^{(N)},Cy^{(N)}\rangle=a-2N+N=a-N.
+$$
+
+For any fixed $a$, some finite truncation therefore already has a negative reading, and the infimum at fixed retained coefficient $x=1$ is $-\infty$. This is not an example in which every finite truncation is positive but the limit is negative.
+
+The missing condition has an exact expression in the same diagonal setting. More generally, if $Ce_n=\lambda_ne_n$ with $0<\lambda_n\le M<\infty$ and $b\in\mathcal H$, then
+
+$$
+\lim_{\varepsilon\downarrow0}
+\langle b,(C+\varepsilon I)^{-1}b\rangle
+=\sum_{n=1}^{\infty}\frac{|b_n|^2}{\lambda_n}\in[0,+\infty].
+$$
+
+Each term increases as $\varepsilon\downarrow0$. The limit of every finite partial sum supplies a lower bound, and the sum of all limiting terms supplies an upper bound, proving the identity also when the sum diverges. The right side is finite exactly when $(b_n/\sqrt{\lambda_n})_n\in\ell^2$, equivalently $b\in\operatorname{ran}C^{1/2}$. Every vector with finite support lies in this range, so its closure is all of $\mathcal H$; membership in the closure alone adds no information. In this example the quotient sequence is $(1,1,\ldots)\notin\ell^2$. Kernel compatibility is automatic, yet the square-root range condition needed for a finite Schur limit fails.
+
+This identifies a concrete boundary for the independent spectral route in [Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1): finite-dimensional elimination does not itself control infinite spectral tails. For comparison, [`lsernau/grh-lean`'s `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) covers classical RH and Dirichlet GRH in about $7.6\times10^4$ lines of code; it supplies no independent operator construction of the kind needed here. This example specifies no actual zero spectrum, proves or disproves no general Dedekind, Hecke, or Artin GRH, and does not resolve simplicity of zeros.
+:::
+
+Finite elimination energy need not have a minimizer. In that case, how far can the energy be reduced with a finite bound on the internal response norm?
+
+::: {.example #ex-ou-appb-schur-norm-budget title="The Optimal Norm Cost of Approaching a Schur Infimum"}
+The following is a manual derivation (`ARGUED`), outside the finite-dimensional Lean conclusion of [@thm-ou-appb-schur-attained-minimum]. On the real space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$, retain $Ce_n=n^{-2}e_n$ but change the coupling to $b_n=n^{-2}$. Write $E=\sum_{n\ge1}n^{-2}$. With the retained coefficient fixed at $x=1$, the energy gap between the quadratic form $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$ ($a\in\mathbb R$) and its infimum $a-E$ is
+
+$$
+D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
+$$
+
+This sum is finite for every $y\in\mathcal H$. It cannot vanish, since that would require $y_n=-1$ for every $n$, but truncating this constant sequence makes it tend to zero. To find the best approximation under a norm budget, let $h>0$, $\varepsilon=h^2$, and define
+
+$$
+\begin{aligned}
+(z_h)_n&=-\frac1{1+h^2n^2},\\
+N(h)&=\|z_h\|^2=\sum_{n=1}^\infty\frac1{(1+h^2n^2)^2},\\
+D(z_h)&=h^4\sum_{n=1}^\infty\frac{n^2}{(1+h^2n^2)^2}.
+\end{aligned}
+$$
+
+The vector $z_h\in\mathcal H$ because its squared coordinates are bounded by $h^{-4}n^{-4}$. Completing the square in each coordinate and summing the convergent series gives
+
+$$
+\begin{aligned}
+D(y)+h^2\|y\|^2
+&=D(z_h)+h^2N(h)\\
+&\quad+\sum_{n=1}^\infty(n^{-2}+h^2)(y_n-(z_h)_n)^2.
+\end{aligned}
+$$
+
+Thus $\|y\|^2\le N(h)$ implies $D(y)\ge D(z_h)$, with equality only at $y=z_h$. The function $N$ is continuous and strictly decreasing; continuity follows from the summable bound $h_0^{-4}n^{-4}$ on every region $h\ge h_0>0$. The estimates below show that $N(h)\to\infty$ as $h\downarrow0$, while $N(h)\le h^{-4}\sum n^{-4}$ gives $N(h)\to0$ as $h\to\infty$. Hence for every $R>0$ there is exactly one $h_R>0$ with $N(h_R)=R^2$, and $z_{h_R}$ is the unique minimizer on the ball $\|y\|\le R$.
+
+Integral comparison determines the constant exactly. Take the decreasing functions $k(t)=(1+t^2)^{-1}$ and $f(t)=(1+t^2)^{-2}$ on $[0,\infty)$; the substitution $t=\tan\theta$ gives their integrals on that interval as $\pi/2$ and $\pi/4$, respectively. Comparing areas on intervals of length $h$, using $k(0)=f(0)=1$, gives
+
+$$
+\begin{aligned}
+\frac\pi2-h&\le h\sum_{n\ge1}k(hn)\le\frac\pi2,\\
+\frac\pi4-h&\le h\sum_{n\ge1}f(hn)\le\frac\pi4.
+\end{aligned}
+$$
+
+Since $hN(h)=h\sum f(hn)$ and $D(z_h)/h=h\sum(k(hn)-f(hn))$, subtraction gives $|D(z_h)/h-\pi/4|\le h$. Both quantities therefore tend to $\pi/4$ as $h\downarrow0$. In particular, the regularized minimizer $y_\varepsilon=z_{\sqrt\varepsilon}$ satisfies $\sqrt\varepsilon\,\|y_\varepsilon\|^2\to\pi/4$. Now write
+
+$$
+\begin{aligned}
+M(R)&=\min_{\|y\|\le R}D(y)=D(z_{h_R}),\\
+R^2M(R)&=\bigl(h_RN(h_R)\bigr)\frac{D(z_{h_R})}{h_R}
+\longrightarrow\frac{\pi^2}{16}\qquad(R\to\infty).
+\end{aligned}
+$$
+
+Here $R\to\infty$ forces $h_R\downarrow0$. Thus the optimal energy gap is $M(R)\sim\pi^2/(16R^2)$. Setting the first $N$ coordinates to $-1$ and the rest to zero only gives squared norm $N$ and error $\sum_{n>N}n^{-2}\sim1/N$. Regularization improves the leading constant at the same decay order from $1$ to $\pi^2/16$, and the completed square proves optimality among all feasible vectors.
+
+This quantifies the gap between finite energy and a realizable response: every finite budget has an attained optimum, but any sequence whose energy gap tends to zero must have norm tending to infinity. This operator model identifies no actual zero spectrum. It shows why an independent RH spectral route needs norm control of its responses, rather than inferring attainment from convergence of regularized energies alone.
+:::
+
+Beyond spectral tails and response budgets, finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
 
 ::: {.example #ex-ou-appb-optimal-negative-detection title="Precision Thresholds for Detecting Negativity and Testing a Prescribed Witness"}
 The following is a complete manual derivation (`ARGUED`). Take exact nodes $1,u=1+h$, where $h>0$, and fix the readout scale by
@@ -375,6 +545,63 @@ $$
 $$
 
 The missing ingredient is therefore a test of joint port positivity, even with every source direction present. These submatrices select sublists of the fixed observation vectors; they do not test arbitrary linear combinations of those vectors. For any fixed limit $r\ge2$, choosing $n=r+1$ gives positive definite principal submatrices on every set of at most $r$ ports while the whole matrix is indefinite. Kernel positivity in a finite window requires control of the full quadratic form for arbitrary coefficients. These are algebraic models, with no claim to arise from actual zeros or to alter the external RH fact cited in Chapter 3.
+:::
+
+Complete Gram testing must also account for null directions in the block being eliminated. A positive definite block can be inverted directly; a singular positive semidefinite block can contain directions with zero self-pairing but nonzero cross-pairings with the remaining ports. Merely replacing the inverse by a pseudoinverse misses this obstruction.
+
+::: {.theorem #thm-ou-appb-singular-schur-refutation title="A Schur Counterexample at a Singular Corner" lean="D5/S3/Quantum/Completion/SingularSchurResidualRefutation.result"}
+The complex Hermitian matrix
+
+$$
+H=\begin{pmatrix}0&1\\1&1\end{pmatrix}
+$$
+
+is not positive semidefinite.
+:::
+
+::: proof
+Take $w=(1,-1)^T$. Direct calculation gives $w^*Hw=-1<0$, contradicting the requirement that every quadratic value be nonnegative. The full proof is checked by the Lean kernel.
+:::
+
+Place the internal block first, writing $H=\begin{pmatrix}C&B^*\\B&A\end{pmatrix}$. Here $C=[0]$, $B=[1]$, and $A=[1]$. The following residual calculation is manual (`ARGUED`): the Moore–Penrose inverse of $C$ is $C^\dagger=[0]$, so $A-BC^\dagger B^*=[1]$ is strictly positive, but the cross block $B$ does not annihilate $\ker C$.
+
+::: {.remark #rem-ou-appb-singular-schur-range title="Kernel Compatibility for Pseudoinverse Elimination"}
+The following general criterion and proof are manual derivations (`ARGUED`). Let $p,q\in\mathbb N$, let $C\in\mathbb C^{p\times p}$ be positive semidefinite, let $A\in\mathbb C^{q\times q}$ be Hermitian, and let $B\in\mathbb C^{q\times p}$. Define $C^\dagger$ by reciprocating the positive eigenvalues of $C$ and setting it to zero on $\ker C$, and put
+
+$$
+\begin{aligned}
+H&=\begin{pmatrix}C&B^*\\B&A\end{pmatrix},\\
+S&=A-BC^\dagger B^*.
+\end{aligned}
+$$
+
+The complete finite-dimensional criterion is
+
+$$
+H\succeq0
+\quad\Longleftrightarrow\quad
+\bigl(B(\ker C)=\{0\}\ \land\ S\succeq0\bigr).
+$$
+
+First, the kernel condition is necessary. If some $k\in\ker C$ has $u=Bk\ne0$, fix the boundary vector $x=u$ and take the internal vector $y=-tk$, where $t>0$. Then
+
+$$
+\begin{pmatrix}y\\x\end{pmatrix}^*
+H\begin{pmatrix}y\\x\end{pmatrix}
+=u^*Au-2t\|u\|^2\longrightarrow-\infty.
+$$
+
+Thus the full matrix is not positive semidefinite, and elimination has no finite minimum even at this fixed $x$.
+
+Conversely, assume $B(\ker C)=\{0\}$. Then $\operatorname{Ran}B^*\subseteq(\ker C)^\perp=\operatorname{Ran}C$. Spectral decomposition gives $CC^\dagger=C^\dagger C=P$, where $P$ is the orthogonal projection onto $\operatorname{Ran}C$, so $CC^\dagger B^*x=B^*x$. Expanding the square gives, for every $x\in\mathbb C^q$ and $y\in\mathbb C^p$,
+
+$$
+\begin{pmatrix}y\\x\end{pmatrix}^*
+H\begin{pmatrix}y\\x\end{pmatrix}
+=(y+C^\dagger B^*x)^*C(y+C^\dagger B^*x)+x^*Sx.
+$$
+
+The first term is nonnegative and vanishes exactly when $y=-C^\dagger B^*x+k$ with $k\in\ker C$. Hence, for every fixed $x$, the minimum is exactly $x^*Sx$, with all minimizers as displayed, proving both directions of the criterion. The kernel condition is equivalent to $\operatorname{Ran}B^*\subseteq\operatorname{Ran}C$ and to $B=BP$: all cross readings between null directions and the remaining ports must vanish. Deleting zero eigenvalues cannot replace this condition. These finite-dimensional algebraic conclusions do not identify the actual zero spectrum or supply an independent RH positivity construction.
 :::
 
 Detecting a negative direction also requires a precision budget: a finite observation map can be algebraically invertible while its inverse amplifies errors as two support points approach each other. The following model separates recovery of every direction from reliable certification of one negative direction. It uses the full sesquilinear Gram readings, rather than the few scalar clock readings of [Chapter 12](ch12-shared-arithmetic-clock.md).
