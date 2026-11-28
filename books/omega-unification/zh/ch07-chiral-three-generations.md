@@ -417,6 +417,8 @@ $$
 
 对上面的对称反例，五条单坐标圆周上的标量为 $B_1(\cos t)$，动能为 $w\sin t\,S_1(\cos t)$。八次的 $B_1$ 与 $(1-x^2)S_1$ 在 $\mathbb Q(\sqrt5)$ 上互素，故原始数据确有全环面有隙延拓。但在 $[0.259,0.261]$ 与 $[0.354,0.356]$ 两段，$S_1$ 在端点换号而 $B_1$ 始终为正。每段在每条单坐标圆周给出两个非中心角，合计至少二十个额外的重叠算子零点，且所有原始延拓都保留它们。[十五圆周判据、互素检验与符号证书](https://github.com/the-omega-institute/trureturing-experiments/blob/1a3cb91c13e98dba293c02c6bba413df5a0b197f/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
 
+这二十个额外零点也给出了可检验的改进方向。把成对圆周动能中的乘子改为 $Q(x)=1+k(x-a)+3(x-a)^2-(x-a)^3$，七条标量插值方程中的重值取 $b(2h)=-3$。两外质量变为 $(14+10\sqrt5)/19$，十条成对圆周仍配平至四阶。对每一类圆周，从动能因子 $S(x)$ 除去已知的外轻根后，Sturm 检验分别给出一个与三个区间内部根。标量在这些根上的符号和分别为 $-1$ 与 $-3$，且 $b(\pi)<0$。因此十五条两值圆周都只含三个指定的轻零点，并存在全环面有隙的原始延拓。任何额外轻物种都只能位于这十五条圆周以外。两外一阶射流仍相同，中间质量不同，故完整横向四阶比较仍会失配。[新乘子、插值与逐根符号证书](https://github.com/the-omega-institute/trureturing-experiments/blob/3e95adaefe3d1219de951eb8d4f240908ca0f11b/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
+
 相同的精度也约束最短作用程。在五个中心连续三轻、其余两个重中心的标量色散均为四时，任一有隙的平移不变实标量与克利福德向量核，若配平完整算子，必须有 $12r\ge 2K+7$；只配平标量色散也须有 $24r\ge 2K+10$。沿零和方向 $(2,2,2,-3,-3)$ 绕环面一周会经过所有五个中心。长度 $r$ 限制了沿此方向所见的傅里叶频率，而三轻中心的匹配要求相邻读数的差在两处出现高重数零点，两者给出上述必要界。一般阶数的最短作用程仍待确定。[插值构造、谱隙与五中心下界](https://github.com/the-omega-institute/trureturing-experiments/blob/021220d28b25ffdc2bcbe07f1ad59675b464edcb/experiments/ch39-omega-research/replay/%CE%A9%E5%A4%8D%E7%AE%97%E8%AF%B4%E6%98%8E.md#%E4%B8%89%E4%B8%AA%E8%BD%BB%E9%94%A5%E9%85%8D%E5%B9%B3%E5%88%B0%E4%BB%BB%E6%84%8F%E6%8C%87%E5%AE%9A%E6%9C%89%E9%99%90%E9%98%B6%E9%9C%80%E8%A6%81%E5%A4%9A%E8%BF%9C%E7%9A%84%E4%BD%9C%E7%94%A8)
 
 下表将这四类从球壳通往四维手征三代的显式构造并列成一张清晰的对照账：
