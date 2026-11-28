@@ -159,7 +159,7 @@ $$
 
 For a single frequency, omit the first term. Target-correlation errors $\eta_a$ still require a separate proof. In the critical-line arithmetic application, $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$, so height, multiplicity, frequency separation and the constants in the actual comparison and target-correlation bounds must all be retained. An upper height cutoff alone supplies no uniform quantitative control of these quantities. In particular, if two frequencies move with $L$ and their difference is $c/L$ for $c\ne0$, their model Gram entry is $J_{k+l}(c)$, which in general does not tend to zero. This explains why a lower bound for a fixed finite family cannot directly establish a shrinking-gap or pair-correlation conclusion.
 
-**A full-space error budget for actual jets (literature input and manual derivation).** Norm closeness between the actual vectors and a model is not a prerequisite: we can compare their inner products directly. We use the vectors and estimates in Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function* (2002, [arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2), the final jet-estimate theorem in §5 and the Gram-limit theorem in §6). Denote his unitary operator by $\mathcal V$ and use the analytically continued scalar multiplier
+**A full-space error budget for actual jets (literature input and manual derivation).** Norm closeness between the actual vectors and a model is not a prerequisite: we can compare their inner products directly. We use the vectors and estimates in Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function* (2002, [arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2), the final jet-estimate theorem in §4 and the Gram-limit theorem in §5). Denote his unitary operator by $\mathcal V$ and use the analytically continued scalar multiplier
 
 $$
 v(s)=\left(\frac{s}{1-s}\right)^3
@@ -229,7 +229,7 @@ $$
 
 All parameters here lie on the critical line, so $s\ne z$ ensures $\omega\ne\gamma$. For a fixed finite zero set and fixed orders, this gives $\varepsilon_{ab}=O(L^{-1})$; weighting these entries gives the actual-jet budget for $E$ above. It retains multiplier phases, lower derivatives and the $t\ge1$ tail. The same unitary representation supplies the target-correlation error $T$ below. A numerical certificate still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$. Existence estimates at bounded heights supply neither these numbers nor control at moving heights or shrinking gaps.
 
-**Explicit target-correlation errors (manual derivation).** The same unitary representation also supplies $T$. Retain the inner product conjugate-linear in its first slot, and set $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$ and $h=\mathcal Vg$. The target-correlation theorem and its proof in §6 of the same fixed version of Burnol's paper give
+**Explicit target-correlation errors (manual derivation).** The same unitary representation also supplies $T$. Retain the inner product conjugate-linear in its first slot, and set $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$ and $h=\mathcal Vg$. The target-correlation theorem and its proof in §5 of the same fixed version of Burnol's paper give
 
 $$
 h(t)=f(t)-\frac1t\int_0^tf(u)\,du,\qquad
@@ -283,6 +283,261 @@ B_{(s,0)}(L),&k=0,\\
 $$
 
 All jet orders and height dependence remain explicit. For a fixed finite family, the cutoff part $B_a(L)/L^k=O(e^{-5L/2})$, but higher target correlations also contain $\beta_{s,k}/L^k$. For example, the first-order term is $(s-2)/(Ls^3)$, so the entire $T$ cannot be treated as exponentially small. Substituting into $T=\sum_a|w_a|\eta_a$ gives $T=O(L^{-1})$, or exponential decay when only zeroth-order jets occur. Together with $E=O(L^{-1})$ above, this gives a $K-O(L^{-1})$ distance lower bound for the fixed family. Actual annihilation is still required; numerical use still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$. No uniform estimate for moving heights or shrinking gaps is claimed.
+
+**Removing the multiplier from the principal term (manual derivation).** The lower principal terms within a zero block come from differentiating $v(s)$, rather than from new zero constraints. An invertible triangular change of basis removes them exactly. Put $u=1/v$; near every critical-line point, $v$ is analytic and nonzero. Define
+
+$$
+\begin{aligned}
+\widetilde Y_{s,k}^\lambda
+ &=\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)Y_{s,k-j}^\lambda,\\
+\widetilde X_{s,k}
+ &=L^{-k-1/2}\widetilde Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}\frac{u^{(j)}(s)}{L^j}X_{s,k-j}.
+\end{aligned}
+$$
+
+Leibniz's rule and $uv=1$ give the inverse transformation
+
+$$
+Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}v^{(j)}(s)\widetilde Y_{s,k-j}^\lambda.
+$$
+
+Thus the first $m$ vectors span the same space at each fixed $L$. If $V_L$ is the dilation approximation space in §4 of the source or a subspace of it, $s$ is an actual zero of multiplicity $m_s$ and $k<m_s$, the annihilation relation there places every lower jet used here in $V_L^\perp$, so $\widetilde X_{s,k}\in V_L^\perp$. An arbitrary critical-line parameter cannot replace this zero condition.
+
+Set $\widetilde F_a=\mathcal V\widetilde Y_a^\lambda$. The same Leibniz rule reduces its middle-interval principal term to
+
+$$
+\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)
+ \frac{d^{k-j}}{ds^{k-j}}\bigl(v(s)t^{-s}\bigr)
+ =\frac{d^k}{ds^k}t^{-s}
+ =t^{-s}(\log(1/t))^k.
+$$
+
+Hence $\widetilde F_a$ still vanishes for $t<\lambda$, equals this monomial principal term plus a remainder on the middle interval, and retains the full tail for $t\ge1$. Admissible constants are
+
+$$
+\begin{aligned}
+\widetilde C_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|C_{(s,k-j)},\\
+\widetilde D_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|D_{(s,k-j)},\qquad
+\widetilde A_{s,k}=2^{k+1}k!.
+\end{aligned}
+$$
+
+Substituting these into the middle-interval and tail integral proof above gives
+
+$$
+\begin{aligned}
+\widetilde Q_{ab}(L)
+ &=\frac{\widetilde C_b\widetilde A_a+
+          \widetilde C_a\widetilde A_b+
+          \widetilde C_a\widetilde C_b+
+          65\widetilde D_a\widetilde D_b}{L^{k+l+1}},\\
+\left|\langle\widetilde X_a,\widetilde X_b\rangle
+ -J_{k+l}(L(\omega-\gamma))\right|
+ &\le\widetilde Q_{ab}(L).
+\end{aligned}
+$$
+
+The principal term is now an **exact finite-scale oscillatory matrix**: each equal-frequency block is $H_m$, with no lower corrections from multiplier derivatives. The distance certificate can use
+
+$$
+\widetilde\varepsilon_{ab}=\widetilde Q_{ab}(L)+
+\begin{cases}
+0,&s=z,\\
+\displaystyle\min\left\{\frac1{k+l+1},\frac2{L|\omega-\gamma|}\right\},&s\ne z.
+\end{cases}
+$$
+
+**The target must change with the basis.** Write $F(s)=(s-1)/s^2$; this scalar $F$ is distinct from the indexed functions $F_a(t)$. Conjugate-linearity in the first slot requires conjugating the change-of-basis coefficients. Thus
+
+$$
+\begin{aligned}
+\widetilde\beta_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}\overline{u^{(j)}(s)}\,\beta_{s,k-j}
+ =(-1)^k\frac{d^k}{ds^k}\bigl(v(s)F(s)\bigr),\\
+\widetilde b_s&=\widetilde\beta_{s,0}=v(s)F(s).
+\end{aligned}
+$$
+
+To check the second equality, start with $\overline{u(s)}=v(s)$ on the critical line. Repeated differentiation along $s=1/2+i\gamma$ gives $\overline{u^{(j)}(s)}=(-1)^jv^{(j)}(s)$. Combine this with $\beta_{s,r}=(-1)^rF^{(r)}(s)$ and apply Leibniz's rule. Make the same finite linear combination of the boundary-continuation functions; the cutoff identity and $|h(t)|\le C_0t^2$ then give
+
+$$
+\begin{aligned}
+\widetilde B_a(L)
+ &=C_0\left(I_k(L)+\frac{\widetilde C_a}{3}e^{-3L}\right),\\
+\left|\sqrt L\,\langle\widetilde X_a,g\rangle
+       -\frac{\widetilde\beta_{s,k}}{L^k}\right|
+ &\le\frac{\widetilde B_a(L)}{L^k},\\
+\widetilde\eta_{s,k}
+ &=\begin{cases}
+\widetilde B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\widetilde\beta_{s,k}|+\widetilde B_{(s,k)}(L)}{L^k},&k\ge1.
+\end{cases}
+\end{aligned}
+$$
+
+Here $I_k$ and $C_0$ have the explicit values given above. Take $\widetilde w_{s,k}=\widetilde b_sc_{m_s,k}$ and weight $\widetilde\varepsilon,\widetilde\eta$ to obtain $\widetilde E,\widetilde T$. The finite-scale distance certificate applies unchanged; since $|v(s)|=1$, its constant remains $K=\sum_sm_s^2|\widetilde b_s|^2=\sum_sm_s^2/|s|^2$.
+
+For example, within a single zero block the error bounds for $(k,l)=(0,1)$ and $(1,1)$ are now $O(L^{-2})$ and $O(L^{-3})$, respectively, while $(0,0)$ remains $O(L^{-1})$. The first-order target principal term is
+
+$$
+\frac{\widetilde\beta_{s,1}}L
+ =\frac1L\left(v(s)\frac{s-2}{s^3}
+              -v'(s)\frac{s-1}{s^2}\right).
+$$
+
+**Choosing the witness direction from the complete target moments (manual derivation).** The first moment can help choose the witness rather than being charged entirely as error. Assume that $s=1/2+i\gamma$ is an actual zero of multiplicity at least $2$, and retain the annihilation assumptions for the actual approximation space above. Use only the first two normalized jets at this zero. Set
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\qquad b=\widetilde b_s,\qquad h=\gamma/D,\\
+A&=\frac{v'(s)}{v(s)}-\frac3{2D},\qquad
+z=\frac{\widetilde\beta_{s,1}}{Lb}=-\frac{A+ih}{L},\qquad
+p=b\begin{pmatrix}1\\z\end{pmatrix}.
+\end{aligned}
+$$
+
+Here $A$ is real: differentiating $|v(s)|=1$ along the critical line gives $v'(s)/v(s)\in\mathbb R$. Substituting $F'/F=1/(s-1)-2/s$ into the preceding formula then gives the expression for $z$. Since $|b|^2=1/D$, the vector $p$ is nonzero. The principal Gram matrix in two dimensions and its inverse are
+
+$$
+H_2=\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad
+H_2^{-1}=\begin{pmatrix}4&-6\\-6&12\end{pmatrix}.
+$$
+
+Choose coefficients depending on $L$ by $w=H_2^{-1}p=b(4-6z,-6+12z)^{\mathsf T}$. Then
+
+$$
+\begin{aligned}
+M_L=w^*H_2w=w^*p
+ &=\frac{4-12\operatorname{Re}z+12|z|^2}{D}\\
+ &=\frac1D\left(4+\frac{12A}{L}
+                  +\frac{12(A^2+h^2)}{L^2}\right)>0.
+\end{aligned}
+$$
+
+The scope of optimality is explicit. The first leading principal minor of $H_2$ is $1$ and its determinant is $1/12$, so it is positive definite. Applying Cauchy–Schwarz in the inner product $\langle a,c\rangle_{H_2}=a^*H_2c$ gives
+
+$$
+\sup_{a\in\mathbb C^2\setminus\{0\}}
+ \frac{|a^*p|^2}{a^*H_2a}=p^*H_2^{-1}p=M_L,
+$$
+
+with equality exactly when $a$ is a nonzero complex multiple of $w$. The same ratio for the fixed direction $a=b(4,-6)^{\mathsf T}$ is $D^{-1}(4-12\operatorname{Re}z+9|z|^2)$, so using the complete target moments adds exactly $3|z|^2/D$. This comparison concerns the exact principal model.
+
+The actual certificate must retain errors on the entire half-line. Write $B_k=\widetilde B_{(s,k)}(L)$ and $Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$, and set
+
+$$
+\begin{aligned}
+E(w)&=|w_0|^2Q_{00}+2|w_0||w_1|Q_{01}+|w_1|^2Q_{11},\\
+T(w)&=|w_0|B_0+|w_1|B_1/L,\qquad
+W=w_0\widetilde X_{s,0}+w_1\widetilde X_{s,1}.
+\end{aligned}
+$$
+
+The entrywise budgets above give $|\|W\|^2-M_L|\le E(w)$ and $|\sqrt L\langle W,g\rangle-M_L|\le T(w)$. Together with $W\in V_L^\perp$, they yield
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_L-T(w),0\}^2}{M_L+E(w)}.
+$$
+
+A lower bound for the first moment also suffices to choose a direction. If $0\le a\le A$ has been proved, replace $z$ by $z_a=-(a+ih)/L$ and set $p_a=b(1,z_a)^{\mathsf T}$, $w_a=H_2^{-1}p_a$ and $M_L(a)=p_a^*H_2^{-1}p_a$. The actual principal target remains $p$, but direct expansion gives
+
+$$
+\operatorname{Re}(w_a^*p)
+ =M_L(a)+\frac{(6+12a/L)(A-a)}{DL}\ge M_L(a).
+$$
+
+Thus the preceding certificate remains valid with $M_L(a),E(w_a),T(w_a)$ replacing $M_L,E(w),T(w)$; take the real part of the target pairing in the proof. The unknown nonnegative difference $A-a$ need not be charged as another error. The tail moment $65$ in $Q_{kl}$ and the cutoff remainder in $B_k$ are retained. Choosing the optimal principal direction does not establish optimality for the perturbed arithmetic Gram matrix, nor guarantee that the complete certificate improves on the fixed direction at every finite scale.
+
+Removing lower terms from the Gram principal part therefore leaves higher target moments and couplings between distinct frequencies to control. This is a change of basis within the same jet space; the resulting scalar witness need not have a smaller complete error bound. For a fixed finite family, $\widetilde E,\widetilde T=O(L^{-1})$ still holds. Numerical use still requires bounds on inverse-multiplier derivatives, remainder constants and frequency gaps; neither simplicity nor uniformity over all heights follows.
+
+**The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
+
+$$
+\begin{aligned}
+D&=|s|^2=1/4+\gamma^2,\qquad \psi(z)=\Gamma'(z)/\Gamma(z),\\
+A_0(\gamma)&=\log\frac{\sqrt D}{2\pi}+\frac1D,\qquad
+A_\pm(\gamma)=A_0(\gamma)\pm\frac1{\gamma^2}.
+\end{aligned}
+$$
+
+Logarithmically differentiating the multiplier and using the conjugate Gamma arguments gives the real identity
+
+$$
+\frac{v'(s)}{v(s)}
+ =\frac3D-\log\pi+\operatorname{Re}\psi(s/2).
+$$
+
+This uses the analytically continued $v$, with no quotient of two vanishing zeta values at a zero. The classical digamma series gives $\psi(z)=\lim_{n\to\infty}(\log n-\sum_{j=0}^{n-1}(z+j)^{-1})$; see the NIST *Digital Library of Mathematical Functions*, equation [5.7.6](https://dlmf.nist.gov/5.7.E6). We derive an explicit remainder rather than use asymptotic notation as a numerical bound. For $\operatorname{Re}z>0$, two integrations by parts for $f(x)=(z+x)^{-1}$ on each unit interval give the trapezoidal-rule error $\int_j^{j+1}\{x\}(1-\{x\})(z+x)^{-3}dx$, where $\{x\}$ is the fractional part. Sum the intervals and pass to the limit using the series above. With the principal logarithm, this gives
+
+$$
+\psi(z)=\log z-\frac1{2z}+R(z),\qquad
+R(z)=-\int_0^\infty\frac{\{x\}(1-\{x\})}{(z+x)^3}\,dx.
+$$
+
+For $z=a+ib$, $a>0$, $b\ne0$, use $0\le\{x\}(1-\{x\})\le1/4$ to obtain
+
+$$
+|R(z)|\le\frac14\int_0^\infty
+ \frac{dx}{((a+x)^2+b^2)^{3/2}}
+ =\frac1{4b^2}\left(1-\frac a{\sqrt{a^2+b^2}}\right).
+$$
+
+At $z=s/2$, the remainder has modulus at most $\gamma^{-2}$. The first target moment therefore has the exact expression
+
+$$
+\begin{aligned}
+A(\gamma)&=\operatorname{Re}\psi(s/2)-\log\pi+\frac3{2D},\\
+|A(\gamma)-A_0(\gamma)|&\le\gamma^{-2},\\
+\frac{\widetilde\beta_{s,1}}{\widetilde b_s}
+ &=-A(\gamma)-i\frac\gamma D.
+\end{aligned}
+$$
+
+The last identity can also be checked directly from $-F'/F-v'/v$. Since $2\pi<7$ and $\log2>1/2$, the stated height range gives $A_-(\gamma)>1/2-1/196>0$. This determines the sign and encloses the full modulus:
+
+$$
+\frac{\sqrt{A_-(\gamma)^2+\gamma^2/D^2}}{\sqrt D}
+ \le|\widetilde\beta_{s,1}|
+ \le\frac{\sqrt{A_+(\gamma)^2+\gamma^2/D^2}}{\sqrt D}.
+$$
+
+Its size at large heights is of order $\log|\gamma|/|\gamma|$; the first moment itself is not merely an exponentially small cutoff term.
+
+Now **assume that $s$ is an actual zero of multiplicity at least $2$**, retaining the annihilation hypotheses for the actual approximation space above. Use only its first two normalized jets, and put $b=\widetilde b_s$, $W=b(4\widetilde X_{s,0}-6\widetilde X_{s,1})$. Abbreviate $B_k=\widetilde B_{(s,k)}(L)$ and $Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$. From the same full-half-line error budgets, define
+
+$$
+\begin{aligned}
+K&=\frac4D,\qquad
+E_2=\frac{16Q_{00}+48Q_{01}+36Q_{11}}D,\\
+T_{\mathrm{cut}}&=\frac{4B_0+6B_1/L}{\sqrt D}.
+\end{aligned}
+$$
+
+Conjugate-linearity in the first slot gives
+
+$$
+\begin{aligned}
+\|W\|^2&\le K+E_2,\\
+\left|\sqrt L\,\langle W,g\rangle
+ -\frac1D\left(4+\frac{6A(\gamma)}L
+                    +i\frac{6\gamma}{LD}\right)\right|
+ &\le T_{\mathrm{cut}}.
+\end{aligned}
+$$
+
+Taking the real part of the pairing, then using orthogonality and Cauchy–Schwarz, yields the stronger finite-scale certificate
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{K+6A_-(\gamma)/(LD)-T_{\mathrm{cut}},0\}^2}{K+E_2}.
+$$
+
+The first-order correction contributes positively to this witness's numerator; taking absolute values of each target moment before applying the triangle inequality would charge it as a loss. All other errors remain: $Q_{kl}$ includes the tail moment $65$, $B_k$ includes the cutoff remainder, and both still depend on the actual jets' height constants. This signed estimate supplies no arithmetic approximation-rate upper bound and excludes no multiple zero; it strengthens a lower bound under the stated annihilation hypotheses.
 
 **The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the source's full-space estimates and the identification of approximation spaces remain literature analytic inputs. The finite-scale integral derivations above supply $E,T$ without turning these inputs into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
 
