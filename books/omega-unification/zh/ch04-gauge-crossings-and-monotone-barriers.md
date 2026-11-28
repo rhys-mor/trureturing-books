@@ -230,6 +230,15 @@ $$
 
 各荷即使用不同倍率，只要 $M_6/M_2\le1.0115$，即可取 $r=1.121\cdot1.0115$，此时 $(3/5)/r^2>7/15$，每对能级对 $K$ 的合计贡献非负。中心偶场完全脱耦时，整个输入盒上有 $K_\infty(29.900)>0.4775$，且在 $L\ge29.900$ 时有 $dK_\infty/dL>0.5985$。因 $(3A_1+A_2)/4$ 介于 $A_1,A_2$ 之间，三线极差至少为 $|K|$。结合前两段，只要 $M_6/M_2\le1.0115$ 就可以排除交点，矢量和荷四的正倍率均可任取。在这一处方下，出现交点必须有更大的荷六与荷二倍率比。[同序能级、导数界与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/459a7463240914b03cbe4034f36418fe1e482cfe/experiments/ch39-omega-research/replay/ch39-gauge-split-center-obstruction.md)
 
+若单独调节荷二质量，这一处方确有正耦合交点。保持原生单位、所有中心奇质量和十六个重标量能级，令矢量、荷四和荷六费米子的正倍率均为 $100$，对十六个荷二重能级共用倍率 $M_2$。对十四枚谱中的每一枚、同一低能盒中的每个输入点，下表每一行都包含一个三线交点。两行分别拟合各自的 $M_2$。
+
+| $\log(Q/M_Z)$ | $M_2$ | 共同逆耦合 |
+| --- | --- | --- |
+| $(30.192,30.249)$ | $(0.1,8)$ | $(36.7,37.2)$ |
+| $(33.186,33.209)$ | $(0.0005,0.007)$ | $(23.5,23.9)$ |
+
+荷二狄拉克模的系数行 $(4/15,0,2/3)$ 在 $J=G-5F/2$ 与 $A_2$ 中都精确抵消，改变 $M_2$ 时这两者不变。整个输入盒上，$J$ 在每行的两个能标端面异号，因此每行均有零点。在这样的能标处，电弱差 $F$ 随 $M_2$ 严格递增，而且两个质量端面的 $F$ 在整个能标区间异号。于是在该能标唯一的 $M_2$ 使 $F=J=0$，三条耦合线交汇。代入 $A_2$ 即得表中的共同逆耦合界。倍率 $100$ 和可独立拟合的荷二质量均属附加质量假设，两种质量范围的微观选择仍待确定。[减法角核、输入极值与 28 项区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/b798db1afd1f7601046453040b5371b7bdc19594/experiments/ch39-omega-research/replay/ch39-gauge-charge-selective-crossings.md)
+
 [^pre-even-replay]: 将书库的 `gauge-global-replay.py` 放入所引实验版本的 `experiments/ch39-omega-research/replay/` 目录，与 `ch39-chiral-clock-unit-readout.py` 并列。用 Python 3.12 和 python-flint 0.9.0 运行 `python3 gauge-global-replay.py`，入口逐谱调用 `verify`。脚本的 SHA-256 为 `30746b44546961682f6385e638e154d47bd66e1e20d6ff5da79ae8573c1d4296`。[书库区间证书](https://github.com/the-omega-institute/trureturing-books/blob/149df109c2a246f204d22b5e176d90e173f795bf/books/omega-unification/replay/gauge-global-replay.py#L14) · [固定版本的谱与流输入](https://github.com/the-omega-institute/trureturing-experiments/blob/91df60d5968e4fabfc797c5660e975b9acfb3c3e/experiments/ch39-omega-research/replay/ch39-chiral-clock-unit-readout.py)
 
 更有意义的是，这并非孤立的数值巧合：将 `#11661` 处的两只钟角各扩宽 $10^{-6}\;\mathrm{rad}$，整片相位方格均保持五荷分界 $9$ 且反推 $\alpha_s(M_Z) \in (0.1183783, 0.1183874)$。结合[第三章](ch03-riemann-zeros-fejer-and-landau.md)在黎曼假设下的兰道—外尔双时钟等分布定理，完整命中集合在全体正零点中拥有严格为正的自然下密度（至少 $(10^{-6}/\pi)^2 \approx 1.013 \times 10^{-13}$）。同时，弱中心奇偶分档与共同两档质量规则之间也存在干净的可分辨指纹：在第 $11431$ 枚零点上，共同两档质量交点（$6.14424 \times 10^{14}\;\mathrm{GeV}$，分界 $7.70$ 在 $1238$ 枚零点中恰选出 $17$ 枚，补齐共轭场后两圈规范交点落于 $(1.38, 1.54) \times 10^{15}\;\mathrm{GeV}$）要求荷二与荷一十八层平方质量和之比约为 **$1.125$**，而弱中心奇偶刚度交点要求该比值约为 **$8.058$**——对照原生贝伦德壳上任何共同非负非减谱函数，该比值恒有锐上界 **$3$**（且可达到），一举将两类机制从谱几何上彻底切开。当然，必须坦诚标明证据边界：分母 $d = 724$、倍率 $32$ 以及 $16$ 重标量计数，均是在检视了拟合质量单位之后提出的模型规则，尚非原离散配分函数的无自由参数推论。
