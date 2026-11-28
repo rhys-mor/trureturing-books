@@ -279,6 +279,8 @@ $$
 
 在 $1.43\le\varepsilon\le1.46$，双份出现另一种取等谱 $(p,q,a,a,a)$，其中 $p=W(B_2-t)$、$q=W(t)$、$p+q=2-2a$、$0<t<0.055$。其冷尾恰由三份 $a$ 装满。此谱在唯一交点后胜过双等头，交点随指数从 $(1.448,1.449)$ 移至 $(1.449,1.450)$，交点两谱均取等。三份仍为五等头加冷余权。四份由六热权谱唯一取等，更多份数的锐值由六热权值加 $N-4$ 的截顶极限得到。 [双份冷尾接缝与全谱锐界至 1.46](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245949050)
 
+在 $1.46\le\varepsilon\le1.49$，双份仍由不等热权加三份 $a$ 唯一取等，记其值为 $J_2$。三份的锐上确界是五等头值与 $1+J_2$ 的较大者。交点随 $u$ 从 $(1.476,1.477)$ 移至 $(1.477,1.478)$。五等头谱在交点及其左侧取等。右侧由截顶权趋于 $1$ 的谱逼近。四份仍唯一取六热权谱，更多份数仍可用截顶权逼近四份提升值。 [三份截顶换序与全谱锐界至 1.49](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246015177)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
