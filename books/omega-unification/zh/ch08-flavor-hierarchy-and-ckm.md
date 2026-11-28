@@ -333,6 +333,16 @@ $$
 
 固定整对质量矩阵后，若 $0<\theta<\pi/2$，最小破缺等于 $F$ 当且仅当顶底平面的法线同时落在 $A,B$ 的核中。取等时，两条顶线各占两个轮换坐标，并且两线偏角之和恰为 $d$。若两线只共用一个坐标，最近轮换线相同会迫使 $\theta<d$，最近轮换线不同则会迫使 $\pi/2-\theta<d$。因此它们共用同一个坐标平面。对谱简单的部门，谱隙估计取等还要求最轻质量线本身是轮换本征线，只能取该平面的法线。秩一部门自动湮灭法线。两谱均简单时，等号条件化为 $|V_{ud}|=1$。若 $|V_{ud}|<1$，最小破缺严格大于 $F$。[等号判据与定量裕量的推导](https://github.com/the-omega-institute/trureturing-books/issues/1875)
 
+**秩一极限下共轭相位的最优重定相（手工推导）。** 固定顶底夹角，在实正交单位基 $(t,v,n)$ 中取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$。记单位向量 $x$ 的投影为 $P_x$，令 $c=(v+\kappa\varepsilon n)/\sqrt{1+\kappa^2\varepsilon^2}$、$A=P_t+\varepsilon P_c$、$B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $\kappa\ge0$ 固定，$C=\cos z$、$S=\sin z$ 的凯莱坐标为 $\tan(z/2)=\varepsilon/2$。在 $\varepsilon=0$ 处，两对矩阵都退化为 $(P_t,P_b)$。当 $0<\varepsilon\le1/4$ 时，两谱均简单，两套 CKM 矩阵互为共轭。九个模平方逐项相等。记 $d_{\mathrm{orb}}$ 为遍历公共酉共轭所得的最小距离，以两部门 Frobenius 范数平方和的平方根度量，并按 $J=\operatorname{Im}(V_{cs}V_{tb}\overline{V_{cb}V_{ts}})$ 取带符号的 Jarlskog 不变量。则
+
+$$
+d_{\mathrm{orb}}^2=\varepsilon^4\min(8\kappa^2,2)+O(\varepsilon^5),
+\qquad
+J_\pm=\mp\frac{36\kappa}{125}\varepsilon^2+O(\varepsilon^4).
+$$
+
+取优酉矩阵的两项残量均为 $O(\varepsilon^2)$，因为恒等对齐已有这一阶的代价。两部门的重谱隙有正下界，故该酉矩阵与 $P_t,P_b$ 的对易子均为 $O(\varepsilon^2)$。两投影控制全部非对角元及平面内两对角元之差。去掉公共相位后，取优矩阵与 $D_\lambda=\operatorname{diag}(1,1,\lambda)$ 相差 $O(\varepsilon^2)$，其中 $|\lambda|=1$。把右乘该酉矩阵后的残量分别压缩到轻平面，重项消去，以 $D_\lambda$ 代入轻项只改变 $O(\varepsilon^3)$。因此压缩残量给出与 $D_\lambda$ 试探值匹配的首阶下界。除以 $\varepsilon^4$ 后，平方代价的首项为 $4\kappa^2(1-\operatorname{Re}\lambda)+1+\operatorname{Re}\lambda$。当 $\kappa<1/2$ 时，最优法向相位趋于 $-1$。当 $\kappa>1/2$ 时趋于 $+1$。在 $\kappa=1/2$ 处，所有法向相位的首项相同。$\kappa=0$ 时翻转法线即给出精确共轭等价。
+
 **接近正交且上型轻块近等对角时（手工推导）。** 取正交端点的上、下型重线 $e_0,e_1$ 和顶底平面法线 $e_2$ 为单位基。把下型参考质量基在平面内朝上型重线转过 $\mu\varepsilon$（$\mu>0$）。除去共同因子 $\varepsilon$，记两个秩一轻块的非对角元为 $C,S$，上型对角元为 $p,p_2$，下型在 $e_0$ 上的对角元为 $v$。两轻块有界且耦合模有正下界。平方成本为非对角元模平方之和除以 $\varepsilon^2$，每对指标只计一次。令 $q=|C|^2$、$\ell=(p-p_2)/\varepsilon^{3/2}$，再用
 
 $$
