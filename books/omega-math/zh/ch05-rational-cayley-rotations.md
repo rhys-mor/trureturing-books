@@ -249,7 +249,7 @@ $$
 \operatorname{Ad}(1, 1, 0, 0) = \frac{1}{2}\begin{pmatrix} 2 & 0 & 0 \\ 0 & 0 & -2 \\ 0 & 2 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix} \in \mathrm{SO}(3, \mathbb{Z}),
 $$
 
-即绕第一轴的精确 $90^\circ$ 映射 $(x, y, z) \mapsto (x, -z, y)$！同理，体对角整态 $g_{120} = (1, 1, 1, 1)$（$N = 4$）给出精确坐标循环置换 $\operatorname{Ad}(1, 1, 1, 1)(x, y, z) = (z, x, y) \in \mathrm{SO}(3, \mathbb{Z})$；模方为 $5$（亦非平方数）的赫维茨素旋子 $(1, 2, 0, 0)$ 给出公分母仅为 $5$ 的有理旋转 $\frac{1}{5}\bigl(\begin{smallmatrix} 5 & 0 & 0 \\ 0 & -3 & -4 \\ 0 & 4 & -3 \end{smallmatrix}\bigr) \in \mathrm{SO}(3, \mathbb{Q})$。
+即绕第一轴的精确 $90^\circ$ 映射 $(x, y, z) \mapsto (x, -z, y)$！同理，体对角整态 $g_{120} = (1, 1, 1, 1)$（$N = 4$）给出精确坐标循环置换 $(x, y, z) \mapsto (z, x, y)$，其矩阵为 $\operatorname{Ad}(1, 1, 1, 1) \in \mathrm{SO}(3, \mathbb{Z})$；模方为 $5$（亦非平方数）的赫维茨素旋子 $(1, 2, 0, 0)$ 给出公分母仅为 $5$ 的有理旋转 $\frac{1}{5}\bigl(\begin{smallmatrix} 5 & 0 & 0 \\ 0 & -3 & -4 \\ 0 & 4 & -3 \end{smallmatrix}\bigr) \in \mathrm{SO}(3, \mathbb{Q})$。
 
 这枚绕第一轴的整数矩阵迹为 $1$。单位四元数 $(w,\mathbf{v})$ 的伴随矩阵对角线之和为 $4w^2-1$，因此这里必须有 $w^2=1/2$。这个方程无有理解，所以 $p_{\mathrm{Half}}$ 的伴随旋转落在普通有理凯莱图内，却没有有理 MRP 表示。双卡分母半界和闭球结论适用于有理 MRP 输入所合成的旋转。
 :::

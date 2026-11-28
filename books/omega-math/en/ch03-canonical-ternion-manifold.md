@@ -227,7 +227,7 @@ Compute every observable directly in integers:
 2. **Exact integer $90^\circ$ adjoint rotation without $\sqrt{2}$**: even though $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ is not a square, evaluating $(1 + \mathbf{i})(x\mathbf{i} + y\mathbf{j} + z\mathbf{k})(1 - \mathbf{i}) = 2x\mathbf{i} - 2z\mathbf{j} + 2y\mathbf{k}$ and dividing by $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ yields the pure integer rotation
 
    $$
-   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y) \;\in\; \mathrm{SO}(3, \mathbb{Z}),
+   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y), \qquad \operatorname{Ad}(p_{\mathrm{Half}}) = \begin{pmatrix}1&0&0\\0&0&-1\\0&1&0\end{pmatrix} \in \mathrm{SO}(3,\mathbb Z),
    $$
 
    an exact right-handed quarter-turn about the $x$-axis ($\mathbf{j} \mapsto \mathbf{k}$, $\mathbf{k} \mapsto -\mathbf{j}$). Moreover, doubling Present produces $[p_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}] = \operatorname{norm}\bigl((1 + \mathbf{i})\cdot 1 \cdot (1 + \mathbf{i})\bigr) = \operatorname{norm}(0, 2, 0, 0) = (0, 1, 0, 0) = p_{\mathrm{Inf}}$, embedding the antipodal circle closure of [Chapter 2](ch02-homogeneous-projective-line.md) directly inside three dimensions.

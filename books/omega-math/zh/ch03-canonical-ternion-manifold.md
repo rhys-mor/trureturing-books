@@ -227,7 +227,7 @@ $$
 2. **不含 $\sqrt{2}$ 的整系数 $90^\circ$ 伴随旋转**：尽管 $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ 不是平方数，直接计算 $(1 + \mathbf{i})(x\mathbf{i} + y\mathbf{j} + z\mathbf{k})(1 - \mathbf{i}) = 2x\mathbf{i} - 2z\mathbf{j} + 2y\mathbf{k}$，除以 $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ 立即得到纯整数旋转
 
    $$
-   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y) \;\in\; \mathrm{SO}(3, \mathbb{Z}),
+   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y), \qquad \operatorname{Ad}(p_{\mathrm{Half}}) = \begin{pmatrix}1&0&0\\0&0&-1\\0&1&0\end{pmatrix} \in \mathrm{SO}(3,\mathbb Z),
    $$
 
    正是绕 $x$ 轴的精确右手 $90^\circ$ 旋转（将 $\mathbf{j} \mapsto \mathbf{k}$、$\mathbf{k} \mapsto -\mathbf{j}$）！同时检查现在倍增：$[p_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}] = \operatorname{norm}\bigl((1 + \mathbf{i})\cdot 1 \cdot (1 + \mathbf{i})\bigr) = \operatorname{norm}(0, 2, 0, 0) = (0, 1, 0, 0) = p_{\mathrm{Inf}}$，把[第二章](ch02-homogeneous-projective-line.md)的一维对径闭环原封不动地嵌进了三维流形。

@@ -249,7 +249,7 @@ $$
 \operatorname{Ad}(1, 1, 0, 0) = \frac{1}{2}\begin{pmatrix} 2 & 0 & 0 \\ 0 & 0 & -2 \\ 0 & 2 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix} \in \mathrm{SO}(3, \mathbb{Z}),
 $$
 
-which acts as $(x, y, z) \mapsto (x, -z, y)$! Likewise, the body-diagonal state $g_{120} = (1, 1, 1, 1)$ ($N = 4$) induces the exact cyclic coordinate permutation $\operatorname{Ad}(1, 1, 1, 1)(x, y, z) = (z, x, y) \in \mathrm{SO}(3, \mathbb{Z})$, while the norm-$5$ Hurwitz prime spinor $(1, 2, 0, 0)$ (also non-square norm) yields the exact denominator-$5$ rational rotation $\frac{1}{5}\bigl(\begin{smallmatrix} 5 & 0 & 0 \\ 0 & -3 & -4 \\ 0 & 4 & -3 \end{smallmatrix}\bigr) \in \mathrm{SO}(3, \mathbb{Q})$.
+which acts as $(x, y, z) \mapsto (x, -z, y)$! Likewise, the body-diagonal state $g_{120} = (1, 1, 1, 1)$ ($N = 4$) induces the exact cyclic coordinate permutation $(x, y, z) \mapsto (z, x, y)$ with matrix $\operatorname{Ad}(1, 1, 1, 1) \in \mathrm{SO}(3, \mathbb{Z})$, while the norm-$5$ Hurwitz prime spinor $(1, 2, 0, 0)$ (also non-square norm) yields the exact denominator-$5$ rational rotation $\frac{1}{5}\bigl(\begin{smallmatrix} 5 & 0 & 0 \\ 0 & -3 & -4 \\ 0 & 4 & -3 \end{smallmatrix}\bigr) \in \mathrm{SO}(3, \mathbb{Q})$.
 
 The integer rotation about the first axis has trace $1$. For a unit quaternion $(w,\mathbf{v})$, the adjoint matrix has trace $4w^2-1$, so this rotation would require $w^2=1/2$. There is no rational solution. Thus $\operatorname{Ad}(p_{\mathrm{Half}})$ lies in the ordinary rational Cayley chart and has no rational MRP representation. The dual-chart denominator bound and ball containment apply to compositions of rational MRP inputs.
 :::
