@@ -265,6 +265,8 @@ $$
 
 在更深的缺口 $1.14\le\varepsilon\le1.16$，双份仍唯一取三等头谱，其值为 $P_2=3p^u+C^u$，其中 $3p+C=2+a$、$3T(p)+T(C)=B_2$、$p>C$。设 $x=W((3\tau-\varepsilon)/4)$、$r=3+a-4x$。对 $N\ge3$，锐上确界变为 $N-3+\max(1+P_2,4x^u+r^u)$。固定冷权后，驻点的热权至多取两个值，较小值至多出现一次。由此可用一维区间比较核定双份和三份的候选，再用前缀与截顶归约传到更多份数。两值只交一次，交点随 $u$ 严格增加，在 $u=1.405$ 时位于 $(1.156,1.157)$，在 $u=1.408$ 时位于 $(1.157,1.158)$。三份在交点及其右侧由 $(x,x,x,x,r)$ 唯一取等，允许排列。交点前的三份以及四份及以上仅能以正质量谱逼近。 [全谱比较与取等条件](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245310218) · [交点导数与有限反例](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245181161)
 
+当 $1.16\le\varepsilon\le1.20$ 时，三份及以上继续由四等头支给出同一锐上确界。双份则在 $B_2=4T((2+a)/4)$ 出现第二次合流。在这个余预算以下，四份热权都取 $W(B_2/4)$，再加零暴露权 $2+a-4W(B_2/4)$。合流时省去零余权，两侧均唯一取等，允许排列。相应缺口随 $u$ 从约 $1.17825848$ 增至 $1.17965786$。此时相对于 $B_2$ 的左导数介于 $0.70$ 与 $0.72$，右导数介于 $0.31$ 与 $0.33$。 [第二次合流与全谱区间比较](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7245406229)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
