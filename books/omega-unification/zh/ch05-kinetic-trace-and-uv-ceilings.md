@@ -283,7 +283,9 @@ $$
 
 至缺口 $1.52$，双份不等热权谱与三份的截顶提升保持最优。四份在 $B_4=6T((4+a)/6)$ 时由六热权合流为六等头。更低的预算下，六份热权取 $W(B_4/6)$，余热权为 $4+a-6W(B_4/6)$，暴露为零。合流缺口从约 $1.49728125$ 增至 $1.50008000$。以 $B_4$ 为横轴，左导数介于 $0.5709$ 与 $0.5720$，右导数介于 $0.1074$ 与 $0.1087$。四份两侧均唯一取等，允许排列。更多份数仍以截顶极限得到相应提升值。 [六头合流与全谱锐界至 1.52](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246078484)
 
-到缺口 $1.55$，双份、三份及四份的取等条件与公式继续成立。在 $1.55\le\varepsilon\le1.58$，双份仍由两份不等热权取等，三份上确界仍为双份锐值的截顶提升。四份的锐上确界为 $\max(E_4,2+J_2)$，其中 $E_4$ 是六份等热权加一份冷余权的值，$J_2$ 是双份锐值。唯一交点随 $u$ 增加，在 $u=1.405$ 时落于 $(1.559,1.560)$，在 $u=1.408$ 时落于 $(1.561,1.562)$。交点及其左侧由等热权支取等，右侧由两份截顶权趋于 $1$ 的谱逼近。对 $N\ge5$，锐上确界为 $N-4+\max(E_4,2+J_2)$，由另加 $N-4$ 份趋于 $1$ 的截顶权逼近。 [至 1.55 的延伸](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246134396) · [四份截顶换序至 1.58](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246172406)
+到缺口 $1.55$，双份、三份及四份的取等条件与公式继续成立。在 $1.55\le\varepsilon\le1.58$，双份仍由两份不等热权取等，三份上确界仍为双份锐值的截顶提升。四份的锐上确界为 $\max(E_4,2+J_2)$，其中 $E_4$ 是六份等热权加一份冷余权的值，$J_2$ 是双份锐值。唯一交点随 $u$ 增加，在 $u=1.405$ 时落于 $(1.559,1.560)$，在 $u=1.408$ 时落于 $(1.561,1.562)$。交点及其左侧由等热权支取等，右侧的上确界只可逼近。对 $N\ge5$，锐上确界为 $N-4+\max(E_4,2+J_2)$，整个窗口均只可逼近。 [至 1.55 的延伸](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246134396) · [四份截顶换序至 1.58](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246172406)
+
+至缺口 $1.61$，双份仍由相同的两份不等热权加三份冷权取等，锐值为 $J_2$。在 $1.58\le\varepsilon\le1.61$，对 $N\ge3$，锐上确界为 $N-2+J_2$，只在极限中逼近。加 $N-2$ 份权值为 $1-\eta$ 的截顶权及一份权值为 $(N-2)\eta$ 的冷权，以保持第一热迹和暴露预算，再令 $\eta$ 趋于零。 [至 1.61 的全谱比较](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246303867)
 
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
