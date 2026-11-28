@@ -68,7 +68,7 @@ $$
 \max_i A_i(t)-\min_i A_i(t)>2.68480173+0.3917(t-s)-D(t)/3.
 $$
 
-因此，每次匹配后的累计值若都满足 $D\le8.05440519$，全程便无精确的三线相交。若只有 $A_3$ 跳变，每个前缀的净上移限额为 $4.027202595$。在允许自由匹配的两圈模型中，第一次阈值可恰取电弱交点，把 $A_3$ 抬到共同值。较晚的阈值再撤去等量上移，最终累计值回到零，第一次匹配处的三线相交仍然存在。应用于具体谱时，须在所选的重整化方案中计算匹配量。[表示指标](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244734399) · [纯色反例与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244839969)
+因此，每次匹配后的累计值若都满足 $D\le8.05440519$，全程便无精确的三线相交。若只有 $A_3$ 跳变，上述充分条件在每个阈值 $k$ 后都要求 $\sum_{j=1}^{k}\Delta_{j3}\le4.027202595$。在允许自由匹配的两圈模型中，第一次阈值可恰取电弱交点，把 $A_3$ 抬到共同值。较晚的阈值再撤去等量上移，最终累计值回到零，第一次匹配处的三线相交仍然存在。应用于具体谱时，须在所选的重整化方案中计算匹配量。[表示指标](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244734399) · [纯色反例与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244839969)
 
 要检验十九点贝伦德球壳自身的离散质量塔能否自然制造出这种非对称层级以填补 $\Delta\alpha^{-1} > 3.66$ 的缺口，必须先精确界定球壳上的带荷磁拉普拉斯算子、局部两步质量算子与弱中心奇偶扇区。
 
