@@ -299,6 +299,22 @@ Evaluating `S5.degreeFourAction` on the five constructors of `S5.DegreeFourLine`
 
 On $V_2$ the unnormalized spherical eigenvalues are $54/25$ twice and $-74/25$ three times. Their sum $-114/25=6(-19/25)$ checks the trace calculation. For $V_3,\dots,V_6$, expand the six unscaled matrices on degree-$d$ monomials with $d=2\ell$ and sum to obtain $H_d$. The symmetric-power inner product in this basis has matrix $W_d=\operatorname{diag}_{r=0}^d(1/\binom dr)$. The spherical sum operator is $5^{-d/2}H_d$. For $d=6,8,10,12$, all leading principal minors of $20\cdot 5^dW_d-H_d^{\mathsf T}W_dH_d$ are positive by exact rational computation (`NUM`). Sylvester's criterion gives the strict bound on all four shells.
 
+::: {.example #ex-ch15-hecke-window-conjugates title="Algebraic-Integer Conjugates Across a Spectral Window"}
+An integer adjacency matrix has a monic integer characteristic polynomial. If one eigenvalue lies in the closed radius-$1/8$ window about $-2/5$, its algebraic conjugates must occur in the spectrum with the same multiplicity. The six roots of the reflected cubic factors $x^3-x^2-2x+1$ and $x^3+x^2-2x-1$ give an explicit test. With $y=x^2$, the three squared values $y_i$ are the roots of $y^3-5y^2+6y-1$. This cubic changes sign across each of $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Only the first interval lies in the squared window $[121/1600,441/1600]$. The other two lie outside it in $[0,20]$.
+
+Take $N=71644981210233326310635361499670402766$. Assign mass $1/N$ at each of $\pm6$ and mass $8/N$ at each of the six conjugate roots. The remaining mass can be placed at finitely many symmetric nodes in the Ramanujan band strictly outside both reflected closed windows, with the full measure matching the six-regular tree's root return moments through order $106$. At the same $N$, requiring both windows to be empty makes the moment conditions infeasible.
+
+Write $t_j$ for the number of root return walks of length $2j$ on the tree. On the squared variable, subtract the prescribed atoms from the pushforward measure of total mass $N$. The residual moment functional is
+
+$$
+L(y^j)=Nt_j-2\cdot36^j-16\sum_{i=1}^3 y_i^j,\qquad 0\le j\le53.
+$$
+
+Newton's identities for the cubic give integer power sums. Put $a=121/1600$, $b=441/1600$, and $g=(y-a)(y-b)$. Let $w$ run over the eight square-free products of $y$, $20-y$, and $g$. For each $w$, take the largest square matrix $L(wy^{i+j})$ with $\deg(wy^{i+j})\le53$. Every leading principal minor is positive by exact arithmetic (NUM). With the correction for the six roots omitted, the matrix for $(20-y)g$ has negative determinant.
+
+A polynomial nonnegative on $[0,a]\cup[b,20]$ is a sum of squares with these weights within the original degree bound. To see this, pair the odd-multiplicity roots in the gap and express each linear factor in a pair as a convex combination of $y-a$ and $y-b$. Exterior linear factors can be oriented as nonnegative linear combinations of $y$ and $20-y$. Even root multiplicities and positive quadratic factors supply squares. Strict positivity then places the normalized residual moment vector in the interior of the moment-curve hull, so finitely many nodes can be chosen in the two allowed interval interiors and reflected after taking square roots. The prescribed root in each window contributes exactly eight units of multiplicity. The remaining atoms still require algebraic integrality and integer multiplicities for an adjacency spectrum. Whether girth forces nine adjacency eigenvalues in the window remains open.
+:::
+
 The same six generators also give a finite test. Reduce $S_5$ modulo $13$ and use the projective matrix action to obtain the **$2184$-vertex bipartite Cayley graph $X^{5,13}$**.
 
 ::: {.example #ex-ch15-x513-certificate title="The 2184-Vertex Bipartite Ramanujan Cayley Graph $X^{5,13}$: Girth 8 and Exact Rational PSD Shift Certificate"}
