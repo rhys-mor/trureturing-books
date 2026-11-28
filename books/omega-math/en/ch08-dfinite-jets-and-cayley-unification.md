@@ -202,6 +202,25 @@ Since $612^2+35^2=613^2$, both factors have unit norm and $zw=P^2$. Their larges
 
 The unit-norm condition reduces the grid search to integer square tests. For each $1\le m\le613$ and each integer $a$ in the box, keep $(a,b)$ if $d^2-a^2$ is a perfect square whose positive square root $b$ lies in the box. Then $a^2+b^2=d^2$ and the prefactor in the partner formula reduces to $1/841$. Apply the same integrality, error and lexicographic tests. The $481793$ square tests give no pair for $m<613$ and only the displayed pair at $m=613$.
 
+**Exact error as a function of the shared denominator budget.** Under the same requirements of unit norm, distinct factors and exact product, let the integer budget $B\ge145$ constrain the shared clearing denominator to at most $B$. Set $M=\lfloor B/29\rfloor$ and take the largest positive odd integer $q$ with $(q^2+1)/2\le M$. The smallest maximum coordinate error is
+
+$$
+E_B=\frac{40+42q}{29(1+q^2)}.
+$$
+
+The unique unordered optimal pair is $PC(1/q),PC(-1/q)$, where $C(u)=(1-u^2+2iu)/(1+u^2)$, with least shared denominator $29(q^2+1)/2$. The error therefore falls only at these denominator thresholds.
+
+Elementary divisibility gives this formula. The parameters $\pm1/3$ at budget $145$ attain error $83/145<20/29$, so both coordinates of each optimal factor are positive. Unit norm and exact product allow us to interchange the factors and write $z=PC(u),w=PC(-u)$ with reduced parameter $u=p/k\in(0,1)$. Let $C(u)=(R+iS)/D$ be the primitive integer triple. Coprimality gives $D=(p^2+k^2)/g$, with $g=2$ when both $p,k$ are odd and $g=1$ otherwise, and $D$ is odd. Every shared denominator $d$ satisfies $d=29m$. Integrality of the coordinates of $d(z+w)$ and $d(z-w)$ gives $D\mid2mR$ and $D\mid2mS$. Since $\gcd(R,S,D)=1$ and $D$ is odd, $D\mid m$. Conversely $29D$ clears the four denominators, so the budget is equivalent to $D\le M$.
+
+As $q\ge3$ and $M<((q+2)^2+1)/2$, if $p\ge2$ and $p/k\le1/q$, then $k\ge pq$ and $D\ge2(q^2+1)>M$. If $p=1$ and $k$ is even, $1/k\le1/q$ implies $k\ge q+1$, so $D\ge(q+1)^2+1>M$. For the remaining case $p=1$ with odd $k$, the budget directly gives $k\le q$. Thus the least feasible positive parameter is exactly $1/q$. On $0<u<1$, set $A=2u^2/(1+u^2)$ and $L=2u/(1+u^2)$. The maximum real and imaginary deviations across the two turns are $(21A+20L)/29$ and $(20A+21L)/29$ respectively. Since $L>A$, the maximum coordinate error is $E(u)=(40u^2+42u)/(29(1+u^2))$, strictly increasing. Indeed, for $0<u<v<1$,
+
+$$
+29(1+u^2)(1+v^2)(E(v)-E(u))
+=(v-u)(40(v+u)+42(1-uv))>0.
+$$
+
+Substituting $u=1/q$ proves the stated error law and uniqueness.
+
 A shared denominator budget of $17776$ forces the smallest attainable maximum coordinate error up to $713/15805>32/725$ when the factors must remain distinct, have unit norm and multiply to $P^2$. The unique unordered pair comes from opposite Cayley rotations with parameters $\pm1/33$.
 
 $$
