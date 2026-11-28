@@ -159,7 +159,7 @@ $$
 
 只有一个频率时去掉第一项。目标相关误差 $\eta_a$ 仍须单独证明。临界线上的算术应用有 $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$；因此高度、重数、频率间距，以及实际比较与目标相关界中的常数都须保留。仅给出高度上限并不提供这些量的一致定量控制。特别地，若随 $L$ 变化的两个频率之差为 $c/L$、$c\ne0$，其模型格拉姆项就是一般不趋零的 $J_{k+l}(c)$。这一区分说明固定有限族的下界为什么不能直接升级为缩小间距或对关联结论。
 
-**实际射流的全空间误差预算（文献输入与手工推导）。** 不必先证明实际向量与模型在范数上接近；可以直接比较内积。以下使用 Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§5 最后的射流估计定理及 §6 的格拉姆极限定理）的向量与估计。记其酉算子为 $\mathcal V$，标量乘子用解析延拓后的表达式
+**实际射流的全空间误差预算（文献输入与手工推导）。** 不必先证明实际向量与模型在范数上接近；可以直接比较内积。以下使用 Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§4 最后的射流估计定理及 §5 的格拉姆极限定理）的向量与估计。记其酉算子为 $\mathcal V$，标量乘子用解析延拓后的表达式
 
 $$
 v(s)=\left(\frac{s}{1-s}\right)^3
@@ -229,7 +229,7 @@ $$
 
 这里所有参数都在临界线上，故 $s\ne z$ 确保 $\omega\ne\gamma$。对固定有限零点集与固定阶数，这给出 $\varepsilon_{ab}=O(L^{-1})$，加权后便是前述 $E$ 的实际射流预算。它没有丢弃乘子相位、低阶导数或 $t\ge1$ 的尾部。下面从同一酉表示推导目标相关误差 $T$。数值证书仍须提供 $C_a,D_a,v^{(j)}(s)$ 的具体界；有界高度的存在性估计本身不是这些数值，也不控制移动高度或缩小间距。
 
-**目标相关量的显式误差（手工推导）。** 同一个酉表示也能补齐 $T$。沿用第一变量共轭线性的内积，令 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$、$h=\mathcal Vg$。Burnol 同一固定版本 §6 的目标相关定理及其证明给出
+**目标相关量的显式误差（手工推导）。** 同一个酉表示也能补齐 $T$。沿用第一变量共轭线性的内积，令 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$、$h=\mathcal Vg$。Burnol 同一固定版本 §5 的目标相关定理及其证明给出
 
 $$
 h(t)=f(t)-\frac1t\int_0^tf(u)\,du,\qquad
@@ -283,6 +283,402 @@ B_{(s,0)}(L),&k=0,\\
 $$
 
 这保留了全部射流阶数与高度依赖。对固定有限族，截断部分 $B_a(L)/L^k=O(e^{-5L/2})$，但高阶目标相关量还含有 $\beta_{s,k}/L^k$；例如一阶项为 $(s-2)/(Ls^3)$，不能把整个 $T$ 都算作指数小。代入 $T=\sum_a|w_a|\eta_a$，得到 $T=O(L^{-1})$（只有零阶射流时为指数小），与上述 $E=O(L^{-1})$ 一起给出固定族的 $K-O(L^{-1})$ 距离下界。该式仍要求实际消去关系；数值化仍须具体界定 $C_a,D_a,v^{(j)}(s)$，这里不声称移动高度或缩小间距下的一致估计。
+
+**把乘子移出主项（手工推导）。** 同一零点块的低阶主项来自对乘子 $v(s)$ 求导，而非新的零点约束。可以用可逆的三角换基将它们精确消去。令 $u=1/v$；在每个临界线点附近，$v$ 解析且非零。定义
+
+$$
+\begin{aligned}
+\widetilde Y_{s,k}^\lambda
+ &=\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)Y_{s,k-j}^\lambda,\\
+\widetilde X_{s,k}
+ &=L^{-k-1/2}\widetilde Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}\frac{u^{(j)}(s)}{L^j}X_{s,k-j}.
+\end{aligned}
+$$
+
+Leibniz 公式与 $uv=1$ 给出逆变换
+
+$$
+Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}v^{(j)}(s)\widetilde Y_{s,k-j}^\lambda.
+$$
+
+因此前 $m$ 个向量在每个固定的 $L$ 上的张成空间相同。若 $V_L$ 取原文 §4 的伸缩逼近空间或其子空间，$s$ 是重数为 $m_s$ 的实际零点且 $k<m_s$，该节的消去关系保证所用各个低阶射流都在 $V_L^\perp$ 中，故 $\widetilde X_{s,k}\in V_L^\perp$。这一零点条件不能由任意临界线参数代替。
+
+令 $\widetilde F_a=\mathcal V\widetilde Y_a^\lambda$。同一 Leibniz 公式把中段主项化为
+
+$$
+\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)
+ \frac{d^{k-j}}{ds^{k-j}}\bigl(v(s)t^{-s}\bigr)
+ =\frac{d^k}{ds^k}t^{-s}
+ =t^{-s}(\log(1/t))^k.
+$$
+
+所以 $\widetilde F_a$ 在 $t<\lambda$ 上仍为零，在中段等于这个单项式主项加上余项，在 $t\ge1$ 上仍保留完整尾部。相应常数可取
+
+$$
+\begin{aligned}
+\widetilde C_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|C_{(s,k-j)},\\
+\widetilde D_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|D_{(s,k-j)},\qquad
+\widetilde A_{s,k}=2^{k+1}k!.
+\end{aligned}
+$$
+
+把它们代入前面的中段与尾部积分证明，便得
+
+$$
+\begin{aligned}
+\widetilde Q_{ab}(L)
+ &=\frac{\widetilde C_b\widetilde A_a+
+          \widetilde C_a\widetilde A_b+
+          \widetilde C_a\widetilde C_b+
+          65\widetilde D_a\widetilde D_b}{L^{k+l+1}},\\
+\left|\langle\widetilde X_a,\widetilde X_b\rangle
+ -J_{k+l}(L(\omega-\gamma))\right|
+ &\le\widetilde Q_{ab}(L).
+\end{aligned}
+$$
+
+主项现在是**精确的有限尺度振荡矩阵**；同频块恰为 $H_m$，没有乘子导数的低阶修正。用于距离证书的误差可取
+
+$$
+\widetilde\varepsilon_{ab}=\widetilde Q_{ab}(L)+
+\begin{cases}
+0,&s=z,\\
+\displaystyle\min\left\{\frac1{k+l+1},\frac2{L|\omega-\gamma|}\right\},&s\ne z.
+\end{cases}
+$$
+
+**换基后的目标也须同步。** 记 $F(s)=(s-1)/s^2$，这里的标量 $F$ 与带下标的函数 $F_a(t)$ 不同。第一变量共轭线性要求把换基系数取共轭。因此
+
+$$
+\begin{aligned}
+\widetilde\beta_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}\overline{u^{(j)}(s)}\,\beta_{s,k-j}
+ =(-1)^k\frac{d^k}{ds^k}\bigl(v(s)F(s)\bigr),\\
+\widetilde b_s&=\widetilde\beta_{s,0}=v(s)F(s).
+\end{aligned}
+$$
+
+第二个等号可逐步核对：在临界线上 $\overline{u(s)}=v(s)$，沿 $s=1/2+i\gamma$ 反复求导给出 $\overline{u^{(j)}(s)}=(-1)^jv^{(j)}(s)$；又有 $\beta_{s,r}=(-1)^rF^{(r)}(s)$，再用 Leibniz 公式即可。对边界延拓函数也作相同的有限线性组合，截断恒等式与 $|h(t)|\le C_0t^2$ 给出
+
+$$
+\begin{aligned}
+\widetilde B_a(L)
+ &=C_0\left(I_k(L)+\frac{\widetilde C_a}{3}e^{-3L}\right),\\
+\left|\sqrt L\,\langle\widetilde X_a,g\rangle
+       -\frac{\widetilde\beta_{s,k}}{L^k}\right|
+ &\le\frac{\widetilde B_a(L)}{L^k},\\
+\widetilde\eta_{s,k}
+ &=\begin{cases}
+\widetilde B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\widetilde\beta_{s,k}|+\widetilde B_{(s,k)}(L)}{L^k},&k\ge1.
+\end{cases}
+\end{aligned}
+$$
+
+这里 $I_k$ 与 $C_0$ 沿用上面的显式值。取 $\widetilde w_{s,k}=\widetilde b_sc_{m_s,k}$，以 $\widetilde\varepsilon,\widetilde\eta$ 加权得到 $\widetilde E,\widetilde T$，便可原样使用有限尺度距离证书；由于 $|v(s)|=1$，其中 $K=\sum_sm_s^2|\widetilde b_s|^2=\sum_sm_s^2/|s|^2$ 不变。
+
+例如同一零点块的 $(k,l)=(0,1)$ 和 $(1,1)$ 误差界现在分别为 $O(L^{-2})$ 和 $O(L^{-3})$，而 $(0,0)$ 仍为 $O(L^{-1})$。目标的一阶主项则为
+
+$$
+\frac{\widetilde\beta_{s,1}}L
+ =\frac1L\left(v(s)\frac{s-2}{s^3}
+              -v'(s)\frac{s-1}{s^2}\right).
+$$
+
+**由完整目标矩选择见证方向（手工推导）。** 首阶矩也能直接参与选择见证，而不必全被计作误差。假设 $s=1/2+i\gamma$ 确为重数至少为 $2$ 的零点，并保留上文实际逼近空间的消去假设。以下只取这个零点的前两个归一化射流。令
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\qquad b=\widetilde b_s,\qquad h=\gamma/D,\\
+A&=\frac{v'(s)}{v(s)}-\frac3{2D},\qquad
+z=\frac{\widetilde\beta_{s,1}}{Lb}=-\frac{A+ih}{L},\qquad
+p=b\begin{pmatrix}1\\z\end{pmatrix}.
+\end{aligned}
+$$
+
+这里 $A$ 是实数：沿临界线对 $|v(s)|=1$ 求导即得 $v'(s)/v(s)\in\mathbb R$；再将 $F'/F=1/(s-1)-2/s$ 代入前式，得到 $z$ 的表达式。由于 $|b|^2=1/D$，向量 $p$ 非零。两维主格拉姆矩阵及其逆为
+
+$$
+H_2=\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad
+H_2^{-1}=\begin{pmatrix}4&-6\\-6&12\end{pmatrix}.
+$$
+
+取随 $L$ 变化的系数 $w=H_2^{-1}p=b(4-6z,-6+12z)^{\mathsf T}$，则
+
+$$
+\begin{aligned}
+M_L=w^*H_2w=w^*p
+ &=\frac{4-12\operatorname{Re}z+12|z|^2}{D}\\
+ &=\frac1D\left(4+\frac{12A}{L}
+                  +\frac{12(A^2+h^2)}{L^2}\right)>0.
+\end{aligned}
+$$
+
+这一步的最优性范围可以完全说清。$H_2$ 的首个主子式为 $1$、行列式为 $1/12$，所以正定。在内积 $\langle a,c\rangle_{H_2}=a^*H_2c$ 中应用柯西—施瓦茨不等式，便有
+
+$$
+\sup_{a\in\mathbb C^2\setminus\{0\}}
+ \frac{|a^*p|^2}{a^*H_2a}=p^*H_2^{-1}p=M_L,
+$$
+
+且等号恰在 $a$ 是 $w$ 的非零复数倍时成立。固定方向 $a=b(4,-6)^{\mathsf T}$ 的同一比值为 $D^{-1}(4-12\operatorname{Re}z+9|z|^2)$，因此选用完整目标矩恰增加 $3|z|^2/D$。这是精确主模型的比较。
+
+实际证书仍须保留整个半直线上的误差。简记 $B_k=\widetilde B_{(s,k)}(L)$、$Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$，并令
+
+$$
+\begin{aligned}
+E(w)&=|w_0|^2Q_{00}+2|w_0||w_1|Q_{01}+|w_1|^2Q_{11},\\
+T(w)&=|w_0|B_0+|w_1|B_1/L,\qquad
+W=w_0\widetilde X_{s,0}+w_1\widetilde X_{s,1}.
+\end{aligned}
+$$
+
+前面的逐项预算给出 $|\|W\|^2-M_L|\le E(w)$ 与 $|\sqrt L\langle W,g\rangle-M_L|\le T(w)$。结合 $W\in V_L^\perp$，得到
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_L-T(w),0\}^2}{M_L+E(w)}.
+$$
+
+还可以只用首阶矩的下界来选方向。若已证明 $0\le a\le A$，把 $z$ 换为 $z_a=-(a+ih)/L$，并置 $p_a=b(1,z_a)^{\mathsf T}$、$w_a=H_2^{-1}p_a$、$M_L(a)=p_a^*H_2^{-1}p_a$。实际目标主项仍是 $p$，但直接展开给出
+
+$$
+\operatorname{Re}(w_a^*p)
+ =M_L(a)+\frac{(6+12a/L)(A-a)}{DL}\ge M_L(a).
+$$
+
+于是上一证书中可同时以 $M_L(a),E(w_a),T(w_a)$ 替换 $M_L,E(w),T(w)$；证明改取目标配对的实部即可。这样不需要把未知的非负差 $A-a$ 再作为误差扣除。$Q_{kl}$ 中的尾矩 $65$ 和 $B_k$ 中的截断余项均未删除。选择主模型的最优方向并不证明它对扰动后的算术格拉姆矩阵仍最优，也不保证每个有限尺度上的完整证书均强于固定方向证书。
+
+因此消去 Gram 主项中的低阶项，并不消去高阶目标矩或异频耦合。这是同一射流空间内的换基；所得标量见证的完整误差界未必更小。固定有限族仍有 $\widetilde E,\widetilde T=O(L^{-1})$，数值使用仍须控制逆乘子导数、余项常数与频率间距，不能据此声称单重性或全高度一致性。
+
+**共轭双零点的奇偶分块（手工推导）。** 对共轭零点，直接舍去异频块会丢掉可精确利用的有限尺度信息。假设 $s_\pm=1/2\pm i\gamma$、$\gamma>0$ 均为重数至少为 $2$ 的实际零点，保留上述消去关系与 $L\ge1$。令 $a=\gamma L$、$X_{\pm,k}=\widetilde X_{s_\pm,k}$，其中 $k=0,1$。其精确 Gram 主项是 $L^2(0,1)$ 中 $x^ke^{\pm iax}$ 的 Gram 矩阵。把区间中心移到 $y=x-1/2$，定义实际向量的可逆换基
+
+$$
+\begin{aligned}
+Z_{\pm,0}&=e^{\mp ia/2}X_{\pm,0},&
+Z_{\pm,1}&=e^{\mp ia/2}(X_{\pm,1}-X_{\pm,0}/2),\\
+C_k&=(Z_{+,k}+Z_{-,k})/2,&
+S_k&=(Z_{+,k}-Z_{-,k})/(2i).
+\end{aligned}
+$$
+
+相应主项是 $y^k\cos(ay)$ 与 $y^k\sin(ay)$。按 $(C_0,S_1,S_0,C_1)$ 排列，前两个为偶函数，后两个为奇函数，故**主项** Gram 矩阵精确分解为 $P=P_{\mathrm e}\oplus P_{\mathrm o}$。记
+
+$$
+\begin{aligned}
+c(a)&=\frac{\sin a}{a},\\
+d(a)&=\frac{\sin a-a\cos a}{2a^2},\\
+e(a)&=\frac{\sin a}{4a}+\frac{\cos a}{2a^2}
+                         -\frac{\sin a}{2a^3}.
+\end{aligned}
+$$
+
+两个实对称块为
+
+$$
+\begin{aligned}
+P_{\mathrm e}&=\frac12
+ \begin{pmatrix}1+c(a)&d(a)\\d(a)&1/12-e(a)\end{pmatrix},\\
+P_{\mathrm o}&=\frac12
+ \begin{pmatrix}1-c(a)&d(a)\\d(a)&1/12+e(a)\end{pmatrix}.
+\end{aligned}
+$$
+
+完整积分计算只需三项：$\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$，对 $a$ 求导给出 $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$，再求导给出 $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$。利用三角平方公式与 $\int y^2dy=1/12$ 即得各个块元；奇偶交叉积分为零。两个块对每个 $a>0$ 都正定：偶块的两个函数若线性相关，在 $y=0$ 取值及二阶导数就迫使系数为零；奇块在 $0$ 取一阶和三阶导数，所得系数矩阵行列式为 $-2a^3\ne0$。非零连续函数的模平方积分严格为正，故此函数独立性证明了正定性。
+
+正定性还可以量化为远离频率合流时的稳定界。令 $R=\operatorname{diag}(\sqrt2,\sqrt{24})$、$A_{\mathrm e}=RP_{\mathrm e}R$、$A_{\mathrm o}=RP_{\mathrm o}R$，并记 $u=\sin a$、$t=\cos a$。直接代入上式得到
+
+$$
+\begin{aligned}
+A_{\mathrm e}-I
+ &=\frac1a\begin{pmatrix}u&-\sqrt3t\\-\sqrt3t&-3u\end{pmatrix}\\
+ &\quad+\frac1{a^2}\begin{pmatrix}0&\sqrt3u\\\sqrt3u&-6t\end{pmatrix}
+  +\frac1{a^3}\begin{pmatrix}0&0\\0&6u\end{pmatrix},\\
+A_{\mathrm o}-I&=-J(A_{\mathrm e}-I)J,\qquad
+J=\operatorname{diag}(1,-1).
+\end{aligned}
+$$
+
+三个分子矩阵的欧氏算子范数分别至多为 $3,6,6$：前两者的特征值分别为 $-u\pm\sqrt{3+u^2}$ 与 $-3t\pm\sqrt{3+6t^2}$，再用 $u^2+t^2=1$ 即得。故对两个块都有
+
+$$
+\begin{aligned}
+\|A_{\mathrm e}-I\|,\ \|A_{\mathrm o}-I\|
+ &\le\eta(a):=\frac3a+\frac6{a^2}+\frac6{a^3},\\
+\eta(a)&\le\eta(14)=\frac{339}{1372}<\frac14
+ \qquad(a\ge14).
+\end{aligned}
+$$
+
+因此缩放后两个块的每个特征值都在 $[1-\eta(a),1+\eta(a)]\subset[3/4,5/4]$ 中，其逆的算子范数至多为 $(1-\eta(a))^{-1}<4/3$。这些是缩放后主矩阵的界；实际余项仍按下文预算处理。
+
+**同一换基下的目标与实际误差。** 记 $b=\widetilde\beta_{s_+,0}$，并保留完整首阶矩
+
+$$
+p_0=e^{ia/2}b,\qquad
+p_1=e^{ia/2}\left(\frac{\widetilde\beta_{s_+,1}}L-\frac b2\right).
+$$
+
+乘子满足 $v(\overline s)=\overline{v(s)}$，目标有理函数 $F$ 也有此性质，所以 $\widetilde\beta_{s_-,k}=\overline{\widetilde\beta_{s_+,k}}$。由于内积第一变量共轭线性，正弦坐标的目标主项带负号，两个实目标列向量恰为
+
+$$
+q_{\mathrm e}=
+ \begin{pmatrix}\operatorname{Re}p_0\\-\operatorname{Im}p_1\end{pmatrix},
+\qquad
+q_{\mathrm o}=
+ \begin{pmatrix}-\operatorname{Im}p_0\\\operatorname{Re}p_1\end{pmatrix}.
+$$
+
+例如 $\sqrt L\langle S_k,g\rangle$ 的主项是 $i(p_k-\overline p_k)/2=-\operatorname{Im}p_k$。这一步使用目标主项的共轭关系，无须假定实际余项具有区间反射对称性。令
+
+$$
+\begin{aligned}
+z_{\mathrm e}&=P_{\mathrm e}^{-1}q_{\mathrm e},&
+z_{\mathrm o}&=P_{\mathrm o}^{-1}q_{\mathrm o},\\
+M&=q_{\mathrm e}^{\mathsf T}P_{\mathrm e}^{-1}q_{\mathrm e}
+  +q_{\mathrm o}^{\mathsf T}P_{\mathrm o}^{-1}q_{\mathrm o}>0.
+\end{aligned}
+$$
+
+这里 $b\ne0$，故 $q_{\mathrm e},q_{\mathrm o}$ 不会同时为零；两个逆矩阵只需公式
+$\begin{pmatrix}u&v\\v&w\end{pmatrix}^{-1}
+=(uw-v^2)^{-1}\begin{pmatrix}w&-v\\-v&u\end{pmatrix}$。
+将实系数 $z=(z_{\mathrm e},z_{\mathrm o})$ 用于实际向量 $(C_0,S_1,S_0,C_1)$，得到见证 $W$，并记 $q=(q_{\mathrm e},q_{\mathrm o})$。把上述换基代回，以所得原坐标系数写成 $W=\sum_{\sigma=\pm}\sum_{k=0}^1w_{\sigma,k}X_{\sigma,k}$，然后直接用原坐标的预算
+
+$$
+\begin{aligned}
+E&=\sum_{\sigma,k,\tau,l}|w_{\sigma,k}|\,|w_{\tau,l}|\,
+       \widetilde Q_{(s_\sigma,k),(s_\tau,l)}(L),\\
+T&=\sum_{\sigma,k}|w_{\sigma,k}|\,
+       \frac{\widetilde B_{(s_\sigma,k)}(L)}{L^k}.
+\end{aligned}
+$$
+
+于是 $|\|W\|^2-M|\le E$ 且 $|\sqrt L\langle W,g\rangle-M|\le T$：主项等式分别是 $z^{\mathsf T}Pz=M$ 与 $z^{\mathsf T}q=M$，余项用三角不等式控制。每个实际向量仍属于 $V_L^\perp$，所以同一 Cauchy–Schwarz 论证给出
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M-T,0\}^2}{M+E}.
+$$
+
+对精确主项模型与任意非零复列向量 $h$，正定内积中的 Cauchy–Schwarz 给出
+$|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$，等号由 $h=P^{-1}q$ 达到。这只是**主项模型**的最优性；实际 Gram 矩阵的奇偶交叉块未必为零，所有这类误差及尾部矩 $65$ 已保留在 $E$，截断误差保留在 $T$。
+
+缩放谱界还能给出不依赖乘子相位的主质量包络。因为 $P_{\mathrm e}^{-1}=RA_{\mathrm e}^{-1}R$，奇块也有同一恒等式，逆矩阵的谱界给出
+
+$$
+\frac{N}{1+\eta(a)}\le M\le\frac{N}{1-\eta(a)},\qquad
+N=\|Rq_{\mathrm e}\|^2+\|Rq_{\mathrm o}\|^2
+ =2|p_0|^2+24|p_1|^2\quad(a\ge14).
+$$
+
+取 $\gamma\ge14$、$L\ge1$。记 $D=1/4+\gamma^2$，并使用下文 digamma 推导的 $A_\pm(\gamma)$ 与 $0<A_-\le A(\gamma)\le A_+$。由 $|b|^2=1/D$ 和 $p_1=p_0(-1/2-(A(\gamma)+i\gamma/D)/L)$，相位在 $N$ 中完全消去。于是
+
+$$
+\begin{aligned}
+N_\pm&=\frac1D\left(8+\frac{24A_\pm(\gamma)}L
+             +\frac{24(A_\pm(\gamma)^2+\gamma^2/D^2)}{L^2}\right),\\
+M_-&:=\frac{N_-}{1+\eta(\gamma L)}\le M
+ \le\frac{N_+}{1-\eta(\gamma L)}=:M_+.
+\end{aligned}
+$$
+
+这里用到 $A\mapsto8+24A/L+24(A^2+\gamma^2/D^2)/L^2$ 在 $A\ge0$ 上递增。特别地，$M_-\ge4N_-/5>0$。保持同一实际见证的 $E,T$，还可在完整证书中使用此下界：对固定非负 $E,T$，函数 $x\mapsto\max\{x-T,0\}^2/(x+E)$ 在 $x>0$ 上单调不减（$x>T$ 时导数为 $(x-T)(x+T+2E)/(x+E)^2$）。所以
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
+$$
+
+主质量的包络不需要选择 $v$ 的相位，但 $E,T$ 仍须由原坐标系数和实际余项界求得，不能因主矩阵稳定就将它们置零。固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故 $M\to8/D$；在上述高度范围内 $M_\pm$ 也趋于同一值，恢复两个双零点的平方重数代价。$a\ge14$ 的稳定界不覆盖频率合流：$a\to0$ 时两个块均趋于奇异。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
+
+**首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
+
+$$
+\begin{aligned}
+D&=|s|^2=1/4+\gamma^2,\qquad \psi(z)=\Gamma'(z)/\Gamma(z),\\
+A_0(\gamma)&=\log\frac{\sqrt D}{2\pi}+\frac1D,\qquad
+A_\pm(\gamma)=A_0(\gamma)\pm\frac1{\gamma^2}.
+\end{aligned}
+$$
+
+直接对乘子求对数导数，并利用两个 Gamma 参数互为共轭，得到实数恒等式
+
+$$
+\frac{v'(s)}{v(s)}
+ =\frac3D-\log\pi+\operatorname{Re}\psi(s/2).
+$$
+
+这里使用解析延拓的 $v$，无需在零点处对两个为零的 zeta 值作商。digamma 的经典级数给出 $\psi(z)=\lim_{n\to\infty}(\log n-\sum_{j=0}^{n-1}(z+j)^{-1})$，见 NIST *Digital Library of Mathematical Functions*，式 [5.7.6](https://dlmf.nist.gov/5.7.E6)。下面给出所需的显式余项，而不把渐近符号当作数值界。对 $\operatorname{Re}z>0$，在每个单位区间上对 $f(x)=(z+x)^{-1}$ 两次分部积分，梯形公式的误差为 $\int_j^{j+1}\{x\}(1-\{x\})(z+x)^{-3}dx$，其中 $\{x\}$ 是小数部分。将区间相加，再用上述级数取极限，得到主支对数下的恒等式
+
+$$
+\psi(z)=\log z-\frac1{2z}+R(z),\qquad
+R(z)=-\int_0^\infty\frac{\{x\}(1-\{x\})}{(z+x)^3}\,dx.
+$$
+
+若 $z=a+ib$、$a>0$、$b\ne0$，则 $0\le\{x\}(1-\{x\})\le1/4$，故
+
+$$
+|R(z)|\le\frac14\int_0^\infty
+ \frac{dx}{((a+x)^2+b^2)^{3/2}}
+ =\frac1{4b^2}\left(1-\frac a{\sqrt{a^2+b^2}}\right).
+$$
+
+代入 $z=s/2$，余项的模不超过 $\gamma^{-2}$。因此首阶目标矩可精确写成
+
+$$
+\begin{aligned}
+A(\gamma)&=\operatorname{Re}\psi(s/2)-\log\pi+\frac3{2D},\\
+|A(\gamma)-A_0(\gamma)|&\le\gamma^{-2},\\
+\frac{\widetilde\beta_{s,1}}{\widetilde b_s}
+ &=-A(\gamma)-i\frac\gamma D.
+\end{aligned}
+$$
+
+最后一式也可由 $-F'/F-v'/v$ 直接核对。由于 $2\pi<7$、$\log2>1/2$，在所列高度范围有 $A_-(\gamma)>1/2-1/196>0$。这既确定符号，也给出完整模长包围：
+
+$$
+\frac{\sqrt{A_-(\gamma)^2+\gamma^2/D^2}}{\sqrt D}
+ \le|\widetilde\beta_{s,1}|
+ \le\frac{\sqrt{A_+(\gamma)^2+\gamma^2/D^2}}{\sqrt D}.
+$$
+
+其大小随高度为 $\log|\gamma|/|\gamma|$ 的量级；首阶矩自身并非只含截断的指数小量。
+
+现在**假设 $s$ 确为重数至少为 $2$ 的零点**，并保留上文实际逼近空间的消去假设。只取该零点的前两个归一化射流，置 $b=\widetilde b_s$、$W=b(4\widetilde X_{s,0}-6\widetilde X_{s,1})$。简记 $B_k=\widetilde B_{(s,k)}(L)$、$Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$。由同一完整半直线误差预算，定义
+
+$$
+\begin{aligned}
+K&=\frac4D,\qquad
+E_2=\frac{16Q_{00}+48Q_{01}+36Q_{11}}D,\\
+T_{\mathrm{cut}}&=\frac{4B_0+6B_1/L}{\sqrt D}.
+\end{aligned}
+$$
+
+内积第一槽的共轭线性给出
+
+$$
+\begin{aligned}
+\|W\|^2&\le K+E_2,\\
+\left|\sqrt L\,\langle W,g\rangle
+ -\frac1D\left(4+\frac{6A(\gamma)}L
+                    +i\frac{6\gamma}{LD}\right)\right|
+ &\le T_{\mathrm{cut}}.
+\end{aligned}
+$$
+
+于是取配对的实部，再用正交性与柯西—施瓦茨不等式，即得强化的有限尺度证书
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{K+6A_-(\gamma)/(LD)-T_{\mathrm{cut}},0\}^2}{K+E_2}.
+$$
+
+首阶修正对这个见证的分子有正贡献；若先取各目标矩的模再作三角估计，就会把它当成损失。其余误差仍全部保留：$Q_{kl}$ 包含尾矩 $65$，$B_k$ 包含截断余项，二者仍依赖实际射流的高度常数。这个带符号的估计不提供算术逼近率上界，也不排除重零点；它改进的是给定消去假设下的下界。
 
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 
