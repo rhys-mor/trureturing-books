@@ -411,6 +411,17 @@ $$
 
 因此，即使最大指标只有 $O_\lambda(\sqrt U)$，而且振幅有一致上界，固定半径上的加权绝对积分仍可达到 $U$ 量级。这个例子的高指标系数固定为 $b$。实际 $\zeta M$ 的固定半径估计仍待建立。沿乘积展开的路线，首先需要估计实际算术权下的四次近共振，并控制更高项和幅度尾部。[四项构造、复算与充分条件](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245068745)
 
+即使把乘积比值限制为既约分数，在实际磨光器的四次矩展开中仍有需要相消的异号贡献（手工推导，`ARGUED`）。令 $L=\log U$、$a=1/L$、$X=e^\lambda$，取 Hughes–Young 近似泛函方程的四个相等移位 $a$ 与 $G(z)=e^{z^2}$，沿用上述 Baluyot 原权。限制两支的 $m,n\in I=[U/64,U/32)$，把磨光器平方的指标记作 $h,k$，总指标为 $A=hm,B=kn$。在 $|\lambda-\log(A/B)|\le1/U$、$\gcd(A,B)=1$ 的条带内，两支各自仍有实部异号的两个区块。归一窗取 $U^{-1}\int_U^{3U/2}$。正块取 $B\in[U/64,U/48]$、$|A-XB|\le1/128$，此时只有 $(h,k)=(1,1)$。负块取 $B\in[U/33,2U/65]$、$|A-XB|\le1/128$ 且 $2\mid A$，此时只有 $(h,k)=(2,1)$。前者的磨光系数为 $1$，后者为 $2b_2<0$ 且 $|b_2|\gg1$。原 Mellin 核在这两个区块一致为正，$\cos((\lambda-\log(A/B))t)\ge\cos(3/2)>0$，故每格点的归一实部绝对值至少为常数乘 $d_2(A/h)d_2(B)/U$，其中 $d_2$ 是除数函数。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [Hughes–Young，命题 2.1 与式 (40)–(41)](https://arxiv.org/pdf/0709.2345#page=6)
+
+$\gcd(A,B)=1$ 并不会压低这两个区块的除数总权。《OMEGA 数学》§13.3 的既约分母公式给出 $q=B/\gcd(A,B)$，单位行列式提供连分数网格的互素周期。对 $d\mid B,he\mid A$ 的格点，令 $J_U$ 为对应的 $B$ 区间。先用渐近分数网格计数，再用 Möbius 反演去掉公共因子。设 $\kappa=1/128$，小除数 $d,e\le K$ 的互素格点数有主项
+
+$$
+2\kappa |J_U|\sum_{g\ge1}
+\frac{\mu(g)}{\operatorname{lcm}(d,g)\operatorname{lcm}(he,g)}.
+$$
+
+若 $\gcd(d,he)=1$，主项中的级数等于 $(dhe)^{-1}\prod_{p\mid dhe}(1-1/p)\prod_{p\nmid dhe}(1-1/p^2)$，否则为零。用实际 $X$ 的对数线性型下界，既约分母在条带内至少为 $\exp(c_\lambda L/\log L)$。结合不同既约分数的整数交叉积间距，可选 $K$ 使 $\log K\gg L/\log L$，且全部小除数计数的误差和为 $o(U)$。对主项求和给出两个区块各自的除数权下界 $\gg U(L/\log L)^2$。因此，即使在互素层（$q=B\ge U/64$，充分大时超出任何固定 $U/L^C$ 截断，$C>0$）中，两支的两个异号区块的归一实部绝对值各为 $\gg_\lambda(L/\log L)^2$。在 $U=2^{20}$ 的上述窄条带，两块互素格点分别为 $54,2$ 对，整数除数权为 $3364,36$（有理区间复算）。整个互素条带的带符号和仍需跨总指标的相消估计。[《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/802355fa8a55c45c768fb095fc7f9962a6c15603/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-reduced-den) · [Waldschmidt，定理 1.1](https://doi.org/10.1017/S1446788700021443) · [互素计数、解析权下界与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246224084)
+
 即使二次矩在每个右闭窗中都很小，一次矩仍可达到 $U\log L_U/L_U$ 量级（合成谱，`ARGUED`）。令 $P=2\pi/\lambda$、$t_j=jP$、$d_j=4\log\log t_j/\log t_j$。从此后恒有 $d_j<1/2$ 的指标起，在每个周期末端放一对偏移 $\pm d_j$，两点均在临界带内。在 $t_j-P/2$ 处放两对偏移 $\pm d_j/\sqrt{2}$，相位与末端相反。完整周期的二次矩恰为零，一次矩却为 $(1-\sqrt{2})d_j+a$，只要两组正偏移都大于 $a$。于是二进窗内的二次矩只剩边界贡献，而 $M_{1/L_U}(U,2U)\sim-4(\sqrt{2}-1)U\log L_U/(P L_U)$。用带限核补偿这些偏轴点，可同时保留光滑计数、Selberg 型密度、同频带权硬窗首项和固定无素幂频带的平滑显式公式读数。[构造与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
 
 把阈值推广为 $a_\kappa=\kappa\log L_U/L_U$ 可直接检验下一目标。对每个固定的 $0<\kappa<2\sqrt{2}$ 及充分大的 $U$，二进窗内两组右侧偏移均超过 $a_\kappa$，并且每个完整周期的一次矩为
