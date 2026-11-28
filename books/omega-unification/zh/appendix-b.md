@@ -402,10 +402,32 @@ $$
 这为 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的独立谱路线划出一条具体边界：不能从有限维消元直接越过无限谱尾项。作为比较基线，[`lsernau/grh-lean` 的 `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) 以约 $7.6\times10^4$ 行代码覆盖经典 RH 与狄利克雷 GRH；它不提供这里所需的独立算子构造。本例也不指定实际零点谱，不证明或否定一般戴德金、Hecke 或 Artin GRH，不涉及零点单重性的解决。
 :::
 
-消元能量有限也未必有极小点；此时应问，在有限的内部响应范数下，能把能量压低到什么程度？
+Schur 能量下确界有限时，内部响应仍可能无法取得它。给内部响应规定范数预算后，最优响应可以由正则化方程确定。在 Schur 算例中取 $T=C^{1/2}$，并以 $d=-b$ 为数据。
+
+::: {.theorem #thm-ou-appb-schur-positive-budget title="每个正范数预算的唯一最优响应" lean="D5/S3/HilbertOperators/SchurTikhonovBudget.exists_unique_budget_pair"}
+设 $T$ 是实或复希尔伯特空间之间的有界线性映射，$d$ 不在 $T^*T$ 的实际值域内。对每个 $R>0$，恰有一对 $(\varepsilon,y_\varepsilon)$ 满足 $\varepsilon>0$、$\|y_\varepsilon\|=R$ 且
+
+$$
+(T^*T+\varepsilon I)y_\varepsilon=d.
+$$
+
+闭球 $\|y\|\le R$ 内的任何其他点，其 $q(y)=\|Ty\|^2-2\operatorname{Re}\langle d,y\rangle$ 值都严格更大。
+:::
+
+::: proof
+设 $0<\varepsilon<\eta$。把两个正则化方程相减，再用 $y_\varepsilon-y_\eta$ 配对。由 $T^*T$ 的正性得到
+
+$$
+\|y_\varepsilon-y_\eta\|^2\le\|y_\varepsilon\|^2-\|y_\eta\|^2.
+$$
+
+解的范数随参数增大而严格下降，并随参数连续变化。若在零端点仍有界，上式会使一列参数趋零的解满足柯西条件，极限便解出 $T^*Ty=d$。在另一端，$\varepsilon\|y_\varepsilon\|\le\|d\|$ 使范数趋于零。介值性与严格单调性共同给出每个正半径对应的唯一参数。在正则化的极小点处展开带惩罚项的二次型，即得球内每个其他点的正能量差。完整证明由 Lean 内核检查。
+:::
+
+无预算的能量下确界有限，当且仅当 $d\in\operatorname{ran}T^*$。下例对一个具体的谱计算趋近该下确界的速率。
 
 ::: {.example #ex-ou-appb-schur-norm-budget title="逼近 Schur 下确界的最优范数代价"}
-以下是手工推导（`ARGUED`），不属于 [@thm-ou-appb-schur-attained-minimum] 的有限维 Lean 结论。在实空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上仍取 $Ce_n=n^{-2}e_n$，但改取 $b_n=n^{-2}$。记 $E=\sum_{n\ge1}n^{-2}$。固定保留系数 $x=1$ 时，二次型 $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$（$a\in\mathbb R$）距下确界 $a-E$ 的能量差为
+下文手工推导趋近速率及其首项常数（`ARGUED`）。在实空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上仍取 $Ce_n=n^{-2}e_n$，但改取 $b_n=n^{-2}$。记 $E=\sum_{n\ge1}n^{-2}$。固定保留系数 $x=1$ 时，二次型 $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$（$a\in\mathbb R$）距下确界 $a-E$ 的能量差为
 
 $$
 D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
@@ -431,7 +453,7 @@ D(y)+h^2\|y\|^2
 \end{aligned}
 $$
 
-因此若 $\|y\|^2\le N(h)$，就有 $D(y)\ge D(z_h)$，且等号只在 $y=z_h$ 时成立。函数 $N$ 连续且严格递减；连续性由任意 $h\ge h_0>0$ 上的可求和控制 $h_0^{-4}n^{-4}$ 得到。下列估计给出 $h\downarrow0$ 时 $N(h)\to\infty$，而 $N(h)\le h^{-4}\sum n^{-4}$ 给出 $h\to\infty$ 时 $N(h)\to0$。故对每个 $R>0$，恰有一个 $h_R>0$ 满足 $N(h_R)=R^2$，且 $z_{h_R}$ 是球 $\|y\|\le R$ 上的唯一极小点。
+这里 $d=-b$ 属于 $T^*$ 的值域，因为 $(-n^{-1})_{n\ge1}$ 是一个 $\ell^2$ 原像。它不属于 $T^*T$ 的值域，因为原像只能是常数序列 $-1$。由 [@thm-ou-appb-schur-positive-budget]，对每个 $R>0$，唯一满足 $N(h_R)=R^2$ 的 $h_R>0$ 给出极小点 $z_{h_R}$。
 
 常数可由积分比较精确确定。取 $[0,\infty)$ 上的递减函数 $k(t)=(1+t^2)^{-1}$、$f(t)=(1+t^2)^{-2}$；代换 $t=\tan\theta$ 给出该区间上的积分分别为 $\pi/2$ 与 $\pi/4$。在长度为 $h$ 的区间上比较面积，利用 $k(0)=f(0)=1$，得
 
