@@ -86,6 +86,15 @@ A single visible port illustrates the distinction between the smallest memory th
 
 Take poles $(-1/4,1/4)$ with weights $16w=(1/2,1/2)$. Independently, take poles $(-1/2,0,1/2)$ with weights $16w=(1/8,3/4,1/8)$. Both give $(m_0,m_1,m_2)=(1/16,0,1/256)$. Symmetry gives $\sum_j b_j^2=1/16$, so the full coupled matrix has operator norm at most $1/2+1/4=3/4$. One pole would require $m_0m_2=m_1^2$. Here $m_0m_2>0$ and $m_1=0$, so the minimum memory for these readings is exactly two. All three poles in the second system have positive residues and appear in its full response. At a fourth frequency, $z=-1$, the two values of $S(-1)$ are already distinct, $-257/3840$ and $-53/768$ respectively. More generally, for $r$ distinct poles of nonzero weight, the $r$-by-$r$ Hankel matrix formed from $m_0,\ldots,m_{2r-2}$ has rank $r$. [Finite-moment rank theorem](lean:D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank)
 
+A frequency sweep of each port separately, followed by one full matrix reading, can leave the coupling between the ports undetermined. Take two poles $a<b$ and choose $c>b$ for the full reading. In one system, form rank-one residues along $(1,1)$ and $(1,-1)$ at the two poles, with diagonal entries $u=\lambda(c-a)$ and $v=\lambda(c-b)$, respectively, for $\lambda>0$. In the other system, use residues $uI_2$ and $vI_2$. The diagonal entries of the responses agree at every frequency off the poles. At $c$ the first system's off-diagonal entry is $\lambda-\lambda=0$, so the full matrices agree. At any real $z>b$, subtracting the second system's off-diagonal entry from the first gives
+
+$$
+\lambda\left(\frac{c-a}{z-a}-\frac{c-b}{z-b}\right)
+=\frac{\lambda(b-a)(z-c)}{(z-a)(z-b)} .
+$$
+
+The off-diagonal entry at any other exterior real frequency distinguishes the two systems. For $a=-1/2$, $b=1/2$, $c=1$ and $\lambda=1/32$, both systems give $I_2/16$ at $1$, and their off-diagonal entries differ by $1/120$ at $2$. With the visible block set to zero, both have $\|B\|^2\le 3/32$, so the full matrix norm is at most $1/2+\sqrt{3/32}<1$. To reproduce the complete matrix response, each pole requires at least as many hidden dimensions as its residue rank, since the residue is $B^*P_tB$ for the corresponding spectral projection $P_t$. Couplings of exactly these ranks attain the bound, so the two complete responses require two and four hidden states, respectively.
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
