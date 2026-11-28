@@ -383,7 +383,7 @@ $F$ 在三个轻中心取零，在两个重中心均取 $5(1+\sqrt5)/4$。傅里
 $$
  [R_s]_4+(db_0-db_s)T+(m_s-m_0)h\,Vk=0.
 $$
-在标量三次式上，乘以 $Vk$ 是单射。逐分量检查求得的 $T,h$ 是否属于六维环流空间，并检验两个外侧中心的方程。连同中心条件和至二阶的匹配，这就给出局部延拓的充要判据。质量不全相等时，给定的原始数据至多对应一个完成匹配的二步核，其全环面能隙及额外零点仍需核验。质量全相等时，给任何局部解添加不可见标量环流均保持四阶匹配。[傅里叶限制及横向延拓](https://github.com/the-omega-institute/trureturing-experiments/blob/f9f0ea3e1652dc23f2ec4f89ba47f2ecb4641c9a/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
+在标量三次式上，乘以 $Vk$ 是单射。逐分量检查求得的 $T,h$ 是否属于六维环流空间，并检验两个外侧中心的方程。连同中心条件和至二阶的匹配，这就给出局部延拓的充要判据。质量不全相等时，给定的原始数据至多对应一个完成匹配的二步核，其全环面能隙及额外零点仍需核验。质量全相等时，轻中心方程对不可见标量环流的依赖消失，而重中心符号条件已排除二步匹配。[傅里叶限制及横向延拓](https://github.com/the-omega-institute/trureturing-experiments/blob/c395bcb72b60ded4d5037b8061271af98d199fb2/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
 
 相同的精度也约束最短作用程。在五个中心连续三轻、其余两个重中心的标量色散均为四时，任一有隙的平移不变实标量与克利福德向量核，若配平完整算子，必须有 $12r\ge 2K+7$；只配平标量色散也须有 $24r\ge 2K+10$。沿零和方向 $(2,2,2,-3,-3)$ 绕环面一周会经过所有五个中心。长度 $r$ 限制了沿此方向所见的傅里叶频率，而三轻中心的匹配要求相邻读数的差在两处出现高重数零点，两者给出上述必要界。一般阶数的最短作用程仍待确定。[插值构造、谱隙与五中心下界](https://github.com/the-omega-institute/trureturing-experiments/blob/021220d28b25ffdc2bcbe07f1ad59675b464edcb/experiments/ch39-omega-research/replay/%CE%A9%E5%A4%8D%E7%AE%97%E8%AF%B4%E6%98%8E.md#%E4%B8%89%E4%B8%AA%E8%BD%BB%E9%94%A5%E9%85%8D%E5%B9%B3%E5%88%B0%E4%BB%BB%E6%84%8F%E6%8C%87%E5%AE%9A%E6%9C%89%E9%99%90%E9%98%B6%E9%9C%80%E8%A6%81%E5%A4%9A%E8%BF%9C%E7%9A%84%E4%BD%9C%E7%94%A8)
 
