@@ -249,6 +249,12 @@ Exactly the two elements $\pm1$ of the identity class commute with $u$, so the o
 
 The square, cube, and inversion relations present $S_3$. Each pair satisfying all three relations determines a unique homomorphism. The chosen representatives project to $s,r$, so the homomorphism is a unital transport section. Evaluating a section at $s,r$ recovers the corresponding pair. For $b=-1$, the table gives no representative that passes the square test, so there is no such section. [Derivation and finite replay of the inversion pairings](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7242333010)
 
+**Which representatives can serve together after passing the square and cube tests?** Take $V=\mathbb F_3^2$. Let $r$ act on $V$ by $R(x,y)=(x+y,y)$ and let $s$ act by either $S_+(x,y)=(x,-y)$ or $S_-(x,y)=(-x,y)$. Both actions satisfy $R^3=S_\pm^2=I$ and $S_\pm R S_\pm=R^{-1}$. On $V\times S_3$, multiply by $(a,g)(b,h)=(a+gb,gh)$, where $gb$ is the action of $g$ on $b$. Each group has fifty-four points. Comparing only the permutation coordinate as before gives identical readings, Gram sums of squares, and quotient transport.
+
+Write $t=(a,s)$ and $u=(b,r)$. Because $I+R+R^2=0$, all nine choices of $u$ cube to the identity. The equation $(I+S_\pm)a=0$ gives three choices of $t$ that square to the identity in each model. For $t,u$ to determine a choice of representatives preserving transport, they must also satisfy $tu=u^{-1}t$. Expanding the first coordinate on both sides and applying $R$ gives $(I-R)a=(I+RS_\pm)b$.
+
+In the $S_+$ model, write $a=(0,h)$ and $b=(x,y)$. The pairing equation is $x+y=h$. Each of the three transposition representatives has three partners, and each of the nine cycle representatives has exactly one. In the $S_-$ model, write $a=(h,0)$. The equation is $y=0$. The three transposition representatives share the same three partners. The other six cycle representatives all pass the cube test and have no partner. The separate power tests give the same counts in both models. The difference appears when we test a pair of representatives together.
+
 With a central identity class, a transposition square can also obstruct a choice. Return to the earlier permutation reading with quotient $S_3$. Choosing $(\sigma,+1)$ in each class carries ternary transport back to the original twelve points. The same readings arise on a second set of twelve points
 $$
   G'=\{(\sigma,j)\in S_3\times\mathbb{Z}/4\mathbb{Z}:j\bmod 2=\epsilon(\sigma)\},
