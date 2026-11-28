@@ -451,7 +451,19 @@ $$
 
 在 $|\lambda-\log(A/B)|\le1/U$ 的条带内，取窗 $[U,3U/2]$ 并除以 $U$。若 $A,B\in I$，唯一分解是 $h=k=1$。若 $U/32<A<3U/64$、$U/33\le B\le2U/65$，有贡献的格点只允许 $h=2,k=1$。原权满足 $B(1)=1$、$B(2)=2b_2=-2+O(1/\log U)$。两支的平滑权在这些格点上一致为正，窗内相位的余弦也为正。以欧拉–沃利斯渐近分数数出 $|A-XB|\le1/128$ 内的小除数见证后，第一块的归一和实部至少为常数乘 $(\log U/\log\log U)^2$，第二块的实部至多为同阶负量。$U=2^{20}$ 时，有理区间复算在完整 $1/U$ 条带的两块中分别找到 $696$ 和 $16$ 对有贡献的总指标。逐总指标取绝对值因而无法给出 $O_\lambda(1/\log U)$。全条带的带符号估计需要控制不同总指标对之间的相消。 [推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245818471)
 
-只改变窗的右端点，就能检验这两种符号能否在同一个尺度上持续相消。沿 $X$ 的渐近分数 $P/Q$ 取 $U=Q^2$，保留 $B<U/32$、$\gcd(A,B)=1$ 及同一 $1/U$ 频差带。此时只可能有 $k=1$、$h=1,2$。记 $S_Q(v)$ 为这一完整截面中两支保留原相位的贡献，窗为 $[U,vU]$，积分除以 $U$。对任意有内点的闭区间 $J\subset(1,2)$，有（手工推导，`ARGUED`）
+相邻的高度截面 $U/32\le B<U/16$ 内，负项的支撑始于 $B/U=1/(16X)$，因此所占区间比正项短。沿 $X$ 的渐近分母取 $U=Q^2$，保持原相位、同一频差带、$m,n\in I$ 与全部公因子，记这一截面两支在 $[U,vU]$ 的积分除以 $U$ 为 $H_Q(v)$。令 $I_{hk}=[1/32,1/16]\cap[k/64,k/32]\cap[h/(64X),h/(32X)]$。平方卷积系数 $B(h)$ 在 $h=1,2,3,4$ 的极限依次为 $c_h=1,-2,-2,1$，其中 $c_4$ 来自 $2\cdot2$。令 $F$ 为方差 $2$ 的中心高斯分布函数。一致于 $1\le v\le2$，有（手工推导，`ARGUED`）
+
+$$
+\frac{H_Q(v)}{L_U^2}\longrightarrow
+4e^{-2}\sqrt X\sum_{\lvert I_{hk}\rvert>0}\frac{c_hc_k}{hk}
+\int_{I_{hk}}\int_1^v F\!\left(\log\frac{t^2hk}{4\pi^2Xs^2}\right)\frac{\sin t}{t}\,dt\,ds .
+$$
+
+这里 $s=B/U$，$t$ 是除以 $U$ 的高度。用《OMEGA 数学》§13.3 的单位行列式换基后，小除数约束 $hd\mid A$、$ke\mid B$ 的子格指数是 $hkde$。按最短向量分行并平均计数误差，再把小除数与互补因子配对，可在 $(s,z)$ 坐标中得到完整除数权密度 $1/(hk)$（权重除以 $UL_U^2$），其中 $z=A-XB$。两支共用高斯核，而在 $|z|\le Xs$ 上积分原相位 $e^{-itz/(Xs)}$ 给出 $2Xs\sin(t)/t$。[《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/ec3a1ebc4dfbfbaa1a7710bdb7e8899e05a93403/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant) · [Hughes–Young，命题 2.1 与式 (40)–(41)](https://arxiv.org/pdf/0709.2345v2#page=6)
+
+六个非空区块对应 $h\in\{2,3,4\}$、$k\in\{2,3\}$。两个负块都占 $[1/(16X),1/16]$，系数绝对值之和为 $5/12$。由 $1<X<18/17$ 得这段长小于 $1/288$，而系数为 $1$ 的 $(2,2)$ 块长大于 $8/288$。窗内 $1/2<F<1$ 且 $\sin(t)/t>0$，仅 $(2,2)$ 的贡献就超过两负块的绝对值之和。因此对每个 $1<v\le2$，相邻截面的首项严格为正。把 $(A,B)$ 同乘 $2$ 会把低截面的 $(h,1)$ 两块分别送到相邻截面的 $(2h,2)$，保持 $m,n$ 与频差。$Q=1013$ 时，相邻截面有 $1127$ 个不同总指标对，可作 $1569$ 个分解（`CERT`）。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247587952)
+
+回到低截面并要求互素后，也可用窗端点的变化检验相消。沿 $X$ 的渐近分数 $P/Q$ 取 $U=Q^2$，保留 $B<U/32$、$\gcd(A,B)=1$ 及同一 $1/U$ 频差带。此时只可能有 $k=1$、$h=1,2$。记 $S_Q(v)$ 为这一完整截面中两支保留原相位的贡献，窗为 $[U,vU]$，积分除以 $U$。对任意有内点的闭区间 $J\subset(1,2)$，有（手工推导，`ARGUED`）
 
 $$
 \liminf_{Q\to\infty}\sup_{v\in J}
