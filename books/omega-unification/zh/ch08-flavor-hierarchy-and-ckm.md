@@ -559,7 +559,15 @@ $$
 
 此时保持四阶展开的最小整数阶是六。五阶抬升仍会改写四阶形状。沿原形状，第一条横向条件的首个谱响应来自下型非对角元与对角差的共同缩小，以及上型非对角元在分母中的变化。其 $\rho_d\varepsilon^{k-1}$ 系数 $(t_0r_0-2)/(t_0+r_0)<0$ 只读比例的常数项，因此继续添加比例的高次项也无法消去五阶抬升留下的四阶残差。[两条横向条件的射流推导、区间证书与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245999516)
 
-六阶抬升的两支还能在有限尺度上覆盖全复基的取优（手工推导）。取 $t\in[0.78,0.79]$、$r\in[1.13,1.14]$、$|\eta|\le2$，在每个固定尺度令两部门的振幅 $0\le\rho_u,\rho_d\le1$，包括上述二次比例。用抬升后的端点上型成本作为共同基准，上型成本的共同一阶漂移随之消去，原凯莱坐标中的约化成本保留零阶与一阶射流。对 $0<\varepsilon\le10^{-12}$，任一全局取优复基经列置换和调相后，在六维缩放坐标中距两个原分支中心之一小于 $75\sqrt{\varepsilon}$。消去平面分角后，两局部极小的约化 Hessian 最小特征值均大于 $1.73$。固定形状扫描 $\eta$ 时，两支恰交换一次，交换点上的两支给出全部全局取优基。若形状在该点使近平面支保留法线，平面基也达到这一全局最小值。[定位、曲率与交换点证书](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246163074)
+六阶抬升的两支还能在有限尺度上覆盖全复基的取优（手工推导）。取 $t\in[0.78,0.79]$、$r\in[1.13,1.14]$、$|\eta|\le2$，在每个固定尺度令两部门的振幅 $0\le\rho_u,\rho_d\le1$，包括上述二次比例。用抬升后的端点上型成本作为共同基准，上型成本的共同一阶漂移随之消去，原凯莱坐标中的约化成本保留零阶与一阶射流。对 $0<\varepsilon\le10^{-12}$，任一全局取优复基经列置换和调相后，在六维缩放坐标中距两个原分支中心之一小于 $75\sqrt{\varepsilon}$。消去平面分角后，两局部极小的约化 Hessian 最小特征值均大于 $1.73$。固定形状扫描 $\eta$ 时，两支恰交换一次，交换点上的两支给出全部全局取优基。[定位、曲率与交换点证书](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246163074)
+
+在每个固定尺度与固定振幅下，沿实际交换曲线，$z_0$ 的半边长 $10^{-3}$ 形状盒内恰有一个使平面基达到全复基最小值的形状 $z_\varepsilon^\rho$。它与秩一形状 $z_\varepsilon^0$ 的距离满足 $\|z_\varepsilon^\rho-z_\varepsilon^0\|_\infty<2\times10^4\varepsilon^2$。对上述二次比例，令 $a=\rho_d$，则
+
+$$
+\|z_\varepsilon^\rho-z_\varepsilon^0-a\varepsilon^5w_3\|_\infty<1.3\times10^{11}\varepsilon^6.
+$$
+
+因此二次比例下两形状相距不到 $0.45\varepsilon^5$，抬升后的形状相对原四次近似的余项小于 $37\varepsilon^5$。换支处的成本差抵消把交换参数的移动推到四阶。将这一误差传入两条横向方程，再用极限形状的逆雅可比收缩，得到上述有限尺度界。 [平面消元、收缩界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246334263)
 
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 
