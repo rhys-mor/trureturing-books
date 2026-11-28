@@ -32,6 +32,8 @@ $$
 其中 $W_X = S_X(u)$ 为部门 $X$ 在该截止处的总热权。
 :::
 
+几个零点高度足以排除裸迹比 $5/3:1:1$？在十九站壳上，五种外尔场各按自己的超荷传播，原谱共用同一能量单位。给每场选一个非负热时间测度，总权自由，并把各场的选择固定用于所选高度，要求热迹有限。任取至多三个不同的正零点高度和任意 $\varepsilon>0$，都能为这组高度选出一套配平的测度，五场各有正权，且全部权重都在 $0<t<\varepsilon$ 内。但在按谱选出的第 1,500,028、2,346,292、2,346,312 和 4,000,011 个正零点上，只要至少一场在正热时间有正权，就无法同时配平。四个高度的一组线性组合消去零至二阶谱矩，余项使每场在正热时间的贡献严格同号。因此能排除这类配平的最少高度数恰为四。要由裸迹推到物理耦合，还须由共同作用导出这些跨高度共用的谱权。 [四高度区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)
+
 在把连续弧谱转化为有限细分矩阵、或把任意二维二次阈值能量对内部变量做极小化时，最核心的代数动作永远是“配方消元”。它在零浮点误差的有理算术框架内由如下 Lean 4 内核定理严格保证：
 
 ::: {.theorem #thm-ou-ch05-rational-schur title="有理舒尔配方恒等式与正主元全局极小值" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min"}
