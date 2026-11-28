@@ -176,6 +176,22 @@ $$
 
 系数矩阵的行列式为 $-32\sqrt3\,cs/81$。因此当且仅当 $\theta\notin(\pi/2)\mathbb Z$ 时，第四次曝光能辨认每一个制备：以均匀布居为原点解出 $h,k$，再补回 $C$ 即可。在每个例外角，第二行仍非零，恰有一个盲方向。沿该方向取充分小的非零布居差 $\delta$，则 $\mathbf1/3\pm\delta$ 给出两个正定态，四次读数完全相同。[精确矩阵复算与盲方向](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7238485270)
 
+若前三次相位为 $0,+\alpha,-\alpha$，只知道 $0<\alpha<\pi$，同一掩模能否辨认前面的秩二参考态 $B_{\mathrm{ref}}$？手工推导给出的充要条件是 **$\alpha=\pi/2$ 或 $\cos\theta=0$**。这里比较全部迹一正半定制备，候选制备可取自己的幅值 $\beta\in(0,\pi)$。即使确定了制备，$\alpha$ 与 $\pi-\alpha$ 仍给出同一记录。
+
+令 $\eta=1-\sin\alpha/\sin\beta$。前三次读数使 $\eta$ 落在 $[0,1-\sin\alpha]$，并固定 $B-B_{\mathrm{ref}}$ 的三个循环非对角元为 $(\eta,0,-\eta)/6$。将它的对角线写成 $h(2,-1,-1)^T+j(0,1,-1)^T$。在第四次曝光中，仅非对角元的变化就给前两个通道带来 $(10,-2)\sqrt3\,s\eta/81$ 的概率差。代入上面的布居公式，把第一条通道方程加上第二条的一半，四组读数相等便要求
+
+$$
+-\frac{4c}{3}h+\frac{\sqrt3\,s}{9}\eta=0.
+$$
+
+当 $c=0$ 时，这条方程迫使 $\eta=0$。当 $\alpha=\pi/2$ 时，前三次读数已迫使 $\eta=0$。两种情形下，正性都给出 $Bu=0$，从而恢复 $B_{\mathrm{ref}}$。若 $c\ne0$ 且 $\alpha\ne\pi/2$，取
+
+$$
+h=\frac{\sqrt3\,s}{12c}\eta,\qquad j=\frac{3+c}{12c}\eta .
+$$
+
+代回两条通道方程，概率差都为零，第三条由归一化确定。这个补全记作 $B_\eta$。参考态的两个非零本征值均为 $1/2$，沿单位核向量 $u/\sqrt3$ 的期望从零升至 $2\eta/9$。在含此向量的本征基中展开行列式，得 $\det B_\eta=\eta/18+O(\eta^2)$。故每个充分小的正 $\eta$ 都给出同读数的正定态。例如取 $\theta=\pi/3$、$\sin\alpha=3/5$ 和 $\sin\beta=2/3$，这时 $\eta=1/10$，候选态的三个顺序主子式为 $23/60,17/144,673/216000$。 [可行幅值区间与四组概率的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7244714873)
+
 在 Fourier 相位，还可以数出实现同一对读数的纯态。先取 $t=2\pi/3$ 和 $D=\operatorname{diag}(\omega,1,1)$，直接相乘得 $iDVD=F$，其中 $F_{jk}=\omega^{jk}/\sqrt3$，指标从零起。基向量的相位不影响概率。负相位给出 $\bar F$，将态也取共轭便得到相同的可达读数。以下手工推导采用 $F$。在上型基中写密度矩阵 $\rho$，则 $p_j=\rho_{jj}$。把下型概率合成一个复数，由 $q_k=(F^*\rho F)_{kk}$ 得
 
 $$
