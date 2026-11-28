@@ -277,6 +277,17 @@ $$
 
 在上面的六点模型中，固定共同耦合 $|\beta|\le10^{-3}$，令 $x_i=5-r\xi_i$，其中 $0\le\xi_i\le1$、$\max_i\xi_i=1$，并固定概率权重 $a_i\ge0$、$\sum_i a_i=1$。每枚速率重复两次，用 Hermite–Newton 差商表示五个混合方向。记 $Z_j$ 为第 $j$ 点的配分函数，令 $X_j=(13/4)/(b_j+5)$，将读数变分的第 $j$ 行乘以 $Z_j^2 X_j^{-4}$。记 $S(r)$ 为五列消元后的曲率信号绝对值，$N(r)$ 为折回原读数坐标后的绝对余子式噪声权重之和。于是 $\mathcal A=N/S$，而 $F(r)=S(r)/S(0)-N(r)/N(0)$ 比较信号和噪声相对于合流端点的增长。对整个耦合窗口和 $0\le r\le19/20$，有 $F'(r)>0.00328$。由 $F(0)=0$，当三枚速率都在 $[81/20,5]$ 且至少一枚小于 $5$ 时，得到 $\mathcal A(\beta;x,a)<\mathcal A_5(\beta)\le\mathcal A_5(0)$。重节点和零权处取保留五个混合列的差商延拓（手工推导，`ARGUED`）。 [径向界的推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7246315219) · [合流曲线的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242521262)
 
+用同一耦合下的合流值归一化，令 $F(r)=S(r)/S(0)-N(r)/N(0)$。在整个耦合窗口内，两条有理证书给出
+
+$$
+\begin{aligned}
+F'(r)&>0.00339775>0.00339 &&(0\le r\le1/16),\\
+F'(r)&>0.00056467>0.0005 &&(0\le r\le1/4).
+\end{aligned}
+$$
+
+由 $F(0)=0$，只要三枚补偿速率都在 $[19/4,5]$ 且至少一枚小于 $5$，便有 $\mathcal A(\beta;x,a)<\mathcal A_5(\beta)\le\mathcal A_5(0)$。第二个不等式只在 $\beta=0$ 时取等（手工推导，`ARGUED`）。 [十六分之一窗口的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7243892730) · [四分之一窗口的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7244309775) · [合流曲线的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242521262)
+
 合流点的一阶亏量只依赖两个量。令 $\Sigma=\sum_i(5-x_i)$、$\mu=\sum_i a_i(5-x_i)$，则当 $r=\max_i(5-x_i)\to0$ 时，一致地有
 
 $$
@@ -287,6 +298,10 @@ $$
 《OMEGA 数学》§8.1 的射流给出补偿形状因子与速率平移的系数。在差商基中，前四个混合列的一阶变动各可由下一列消去。在整个耦合窗口，有 $p_1\in(0.15979612,0.15979728)$、$q_1\in(-0.15639491,-0.15639469)$，且 $p_1+q_1>0.0034$。由 $0\le\mu\le r\le\Sigma$，一阶项严格大于 $0.0034r$（$r>0$）。 [一阶系数的推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242909893)
 
 加入附加速率列后，信号行列式在每枚速率上带有平方因子。在其中一枚速率处求二阶导数，仍留下与另外两枚速率的平方差，可控制一次耦合项。二次耦合项用平移积分估计，平方因子消去常数与线性扣减项，二次扣减使平移量趋于零时的积分保持可积。零耦合径向展开的前二十八阶由伯恩斯坦系数验证为正。将方向排为 $(1,s,t)$，其中 $s\le t$。一、二阶系数的下界都随 $s+t$ 增长。按 $s$ 分段后，分段上端收紧差商矩，分段下端通过 $s+t\ge2s$ 保证低阶导数的余量。从这一余量与正的径向多项式中扣除耦合误差和径向尾项，即得严格下界。平方 Cauchy 分解与耦合矩界同时保证六个噪声余子式保号。
+
+成对方向节点的完全齐次对称多项式给出速率平移的指数射流。平方 Cauchy 行列式将零耦合的五行余子式拆成正的永久式和配分函数的有理因子。每个余子式的归一化值至少为一，形状射流的耦合修正从三阶开始，其有理上界保证余子式在整个窗口内保持符号。在 $r=1/16$，径向二阶项的导数贡献大于 $0.0011117625$，四至十阶与复圆 $|r|=3/10$ 所控制的尾项造成的总损失小于 $0.00076864$。移向合流点时，损失至少按同样的比例缩小，故一阶项的下界适用于整个近端区间。 [十六分之一窗口的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7243892730)
+
+在四分之一窗口上，展开行列式时，普通列若取到相同的采样幂，该项便为零。用伯恩斯坦系数控制零耦合径向展开的四至十二阶项。积分矩界控制耦合扰动及十三至二十二阶项，复圆 $|r|=4/5$ 控制二十三阶起的尾项。把这些损失与径向二、三阶项的正导数贡献合并，所得导数下界在区间两端均大于 $0.00056467$，并随 $(4r)^2$ 仿射变化。有号的归一化信噪差从零严格递增，噪声保号，因此信号也保持合流处的正号，导数估计适用于按绝对值定义的 $F$。 [四分之一窗口的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7244309775)
 
 对整个速率盒 $x_i\in[15/8,5]$，零耦合的平方 Cauchy 比较给出 $\log(\mathcal A_5(0)/\mathcal A(0;x,a))\ge r/(2000+25/8)$。差商延拓使亏量在整个速率盒的统一零点邻域内光滑。由紧性，亏量对耦合与速率亏量的混合偏导一致有界，因此耦合从零移到 $\beta$ 只造成 $O(|\beta|r)$ 的变动。故存在对速率与权重一致的 $\epsilon>0$，使 $\mathcal A(\beta;x,a)<\mathcal A_5(\beta)$ 在整个速率盒内的 $r>0$、$|\beta|\le\epsilon$ 上成立（手工推导，`ARGUED`）。整个速率盒与整个耦合窗口的联合比较，以及两组独立混合在该窗口内的最优全局常数，仍待判定。 [零耦合的严格比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242364436) · [近零耦合的一致比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242909893)
 
