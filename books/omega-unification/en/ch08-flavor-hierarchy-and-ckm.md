@@ -474,6 +474,16 @@ The cubic shape approximation stays within $0.062\varepsilon$ of $z_0$. In this 
 
 The tuned planar basis is stationary on the equal-cost graph, and the positive second variation makes it the minimum on the branch near zero tilt. Localization over complex bases confines the global minima to the two branches, so at the crossing the planar basis and the reflected branch attain the same global value. Conversely, a globally minimizing planar basis has the normal as one column, placing it on the branch near zero tilt, where it must satisfy the same transverse conditions. [Crossing slope and remainder certificate](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244895989) · [Shape jets and direct matrix calculation (hand derivation)](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244725555) · [Actual crossing certificate](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [Localization over complex bases](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
 
+To determine which branch minimizes the cost along the tuned curve, evaluate the limiting threshold and the crossing coefficients at the moving shape. Write $\eta_0(z)=-8(1-tr)r$ and let $a(z),b(z)$ denote the linear and quadratic coefficients of the crossing offset at fixed shape. The drift $z_\varepsilon=z_0+\varepsilon d+O(\varepsilon^2)$ brings the directional derivative of $a(z)$ into the quadratic term, giving
+
+$$
+\left|\eta_{\mathrm c}(\varepsilon,z_\varepsilon)-\eta_0(z_\varepsilon)
+-a_0\varepsilon-B\varepsilon^2\right|<70\varepsilon^3,
+\qquad B=b(z_0)+Da(z_0)d .
+$$
+
+Substituting the linear crossing approximation, the cubic difference of the two normalized stationary costs gives $b(z_0)\simeq10.68382329$. Shape drift contributes another $2.05558761$, yielding $B\simeq12.73941090$. Substituting the cubic shape approximation into the cost-difference jet and applying a Cauchy derivative bound to the shape error gives the cubic remainder over the same scale range. Within $|\eta|\le2$, more than $70\varepsilon^3$ above the quadratic prediction, the reflected branch minimizes the cost. More than $70\varepsilon^3$ below it, the branch near zero tilt minimizes the cost. [Quadratic crossing coefficient and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7245036767)
+
 With the shape and $\mu$ fixed, relaxing two directions near zero tilt gives the cost of fixing the plane when the two branches have exactly equal cost.
 
 $$

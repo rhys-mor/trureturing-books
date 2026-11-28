@@ -473,6 +473,16 @@ $$
 
 调谐后的平面基在等成本图上驻定，正定二次变分使它在零偏转支取优。全复基定位把全局极小限制在两支内，因而在交换点平面基与反射支达到同一全局最小值。反过来，任何全局取优的平面基都含法线为一列，只能来自零偏转支，并须满足同一组横向条件。[换支斜率与余项证书](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244895989) · [形状射流与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244725555) · [实际换支证书](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
 
+要在调谐形状上判断哪一支取优，须把阈值和换支系数都在移动的形状上求值。令 $\eta_0(z)=-8(1-tr)r$，以 $a(z),b(z)$ 表示固定形状时换支偏移的一、二阶系数。形变 $z_\varepsilon=z_0+\varepsilon d+O(\varepsilon^2)$ 将 $a(z)$ 的方向导数带入二阶项，故
+
+$$
+\left|\eta_{\mathrm c}(\varepsilon,z_\varepsilon)-\eta_0(z_\varepsilon)
+-a_0\varepsilon-B\varepsilon^2\right|<70\varepsilon^3,
+\qquad B=b(z_0)+Da(z_0)d .
+$$
+
+代入一次换支近似后，两支归一化驻点成本的三阶差给出 $b(z_0)\simeq10.68382329$，形状漂移再贡献 $2.05558761$，合成 $B\simeq12.73941090$。用三次形状近似代入成本差的射流，再以 Cauchy 导数界控制形状误差，便得到同一尺度内的三阶余项。在 $|\eta|\le2$ 内，参数比上述二次近似高出 $70\varepsilon^3$ 时反射支取优，低出 $70\varepsilon^3$ 时零偏转附近的分支取优。 [二阶换支系数与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7245036767)
+
 若保持形状和 $\mu$ 固定，两支实际等成本时，可从零偏转附近的两个方向算出固定平面的代价。
 
 $$
