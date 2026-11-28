@@ -134,7 +134,7 @@
 
 **静态相对熵与慢时钟。** 对无质量和有质量标量真空作比较时，首先要固定共同的空边界辛代数和两个态的识别映射。四维闵氏菱形已有一个独立例子。Brunetti–Moretti 用依赖质量的 Goursat 映射由同一个边界态拉回各自由标量的体真空。若采用六支柱检验中不同的协方差比较，维数 $d=4,5$ 与 $d\ge6$ 的分界以及矢量、潮汐通道的延伸仍需逐通道核对。对该比较所设的静态分解 $T=A_\pm^{1/4}M_\pm A_\pm^{1/4}$，$M_\pm$ 属 Hilbert–Schmidt 类。定量的 Araki 相对熵上界还须给出 $A_\pm$、态对与一致正强制常数，并证明相应的静态熵不等式。[Brunetti–Moretti，定理 4.2.3](https://arxiv.org/pdf/1009.4990v1#page=18)
 
-第 12.4.2 节在平移协变的共同 CCR 高斯比较中，假定协方差 $V\pm C\ge0$、$V\ge cI>0$、中心化时钟方差有限，并对角向 Hilbert–Schmidt 缺陷核施以半宽 $b=3/8$ 的指数界。在此域内，交叉积慢时钟的余项为 $O(\varepsilon^{4/3}(1+\log(1/\varepsilon))^{5/3})=o(\varepsilon)$。六支柱检验中其他态和通道仍须分别验证这些条件。径向 Raychaudhuri 面积界也须控制仿射截面、膨胀和熵损。[§12.4.2 端点余项估计](ch12-shared-arithmetic-clock.md#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+交叉积慢时钟的误差控制还需要第 12.4.1 节第一项所讨论的解析带估计。若对指定的态构造与范数一致控制余项为 $O(\varepsilon^{2a}(1+\log(1/\varepsilon)))$，且 $a>1/2$，则余项为 $o(\varepsilon)$。从拟议的半宽 $b>3/8$ 得到这样的统一估计与指数仍待证明。若在 $b=3/8$ 处只能取 $a=1/2$，同型估计允许 $\varepsilon\log(1/\varepsilon)$ 项，须给出额外的衰减或抵消。径向 Raychaudhuri 面积界也须控制仿射截面、膨胀和熵损。[§12.4.1 第一项](ch12-shared-arithmetic-clock.md#sec-ou-ch12-arithmetic-to-typeII1-clock-bridge)
 
 第 12.4.1 节的张量嵌入 $M_N\hookrightarrow M_N\overline\otimes\mathcal R$ 保持算术钟读数和态密度的各阶迹矩，目标代数却含迹趋零的非零投影。设已指认物理 Hilbert 空间上能量不超过 $R$ 的谱投影 $P$，对 $s>0$ 有 $\operatorname{Tr}(P e^{-sH/\hbar}P)\ge e^{-sR/\hbar}\operatorname{rank}P$。有限的普通扇区热迹或全空间热迹上界由此给出秩预算。只有建立到该扇区的具体映射，证明其中的辅助空间按第十四章的距离和严格收缩约定精确实现同一组三时钟响应，才能以该秩预算与 $r(D)$ 比较。[§12.4.1 第二项](ch12-shared-arithmetic-clock.md#sec-ou-ch12-arithmetic-to-typeII1-clock-bridge) · [第十四章 §14.3](ch14-624-channels-and-memory-rank.md#143-局部记忆秩随平方弦距截止-d-的精确阶梯)
 
