@@ -824,7 +824,7 @@ SCENES.b01_axiom = S => {
     ['I', '[x, x, z] = z      [x, z, z] = x', 'a step to yourself'],
     ['', '[[x, y, z], u, v] = [x, y, [z, u, v]]', 'steps regroup freely'],
     ['II', 'κ([x, u, v], [y, u, v]) = κ(x, y)', 'carrying keeps every reading'],
-    ['III', '[x, y, z] ≠ [z, y, x]  for some x, y, z', 'outer-slot order matters for some triple']
+    ['III', '[x, y, z] ≠ [z, y, x]  for some x, y, z', 'some triple changes when its outer slots swap']
   ];
   laws.forEach(([n, f, ph], i) => {
     const y = 330 + i * 78, aa = a3 * out * Q(S, 3, ph, 0.5);

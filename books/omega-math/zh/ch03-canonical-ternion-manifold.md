@@ -108,7 +108,7 @@ $$
    \kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) \;:=\; \frac{\langle\mathbf{a}, \mathbf{b}\rangle^2}{\lVert\mathbf{a}\rVert^2\,\lVert\mathbf{b}\rVert^2} \;\in\; \mathbb{Q} \cap [0, 1].
    $$
 
-4. **无根号三维有理伴随旋转**：对任意纯虚向量 $\mathbf{v} = (0, v_x, v_y, v_z) \in \mathbb{Q}^3$，
+4. **无根号三维有理伴随旋转**：取非零有理四元数 $\mathbf{p}$。将 $\mathbf{v}=(v_x,v_y,v_z)\in\mathbb{Q}^3$ 与纯四元数 $(0,v_x,v_y,v_z)$ 对应，则
 
    $$
    \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathbb{Q}^3, \qquad \operatorname{Ad}(\mathbf{p}) \in \mathrm{SO}(3,\mathbb{Q}).

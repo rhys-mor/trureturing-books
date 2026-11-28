@@ -108,7 +108,7 @@ Define the **canonical homogeneous integer ternion manifold** $\mathbb{T}_3(\mat
    \kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) \;:=\; \frac{\langle\mathbf{a}, \mathbf{b}\rangle^2}{\lVert\mathbf{a}\rVert^2\,\lVert\mathbf{b}\rVert^2} \;\in\; \mathbb{Q} \cap [0, 1].
    $$
 
-4. **Radical-free three-dimensional rational adjoint rotation**: for any pure vector $\mathbf{v} = (0, v_x, v_y, v_z) \in \mathbb{Q}^3$,
+4. **Radical-free three-dimensional rational adjoint rotation**: take a nonzero rational quaternion $\mathbf{p}$ and identify each vector $\mathbf{v}=(v_x,v_y,v_z)\in\mathbb{Q}^3$ with the pure quaternion $(0,v_x,v_y,v_z)$. Then
 
    $$
    \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathbb{Q}^3, \qquad \operatorname{Ad}(\mathbf{p}) \in \mathrm{SO}(3,\mathbb{Q}).
