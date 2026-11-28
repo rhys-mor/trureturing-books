@@ -86,6 +86,16 @@ A single visible port illustrates the distinction between the smallest memory th
 
 Take poles $(-1/4,1/4)$ with weights $16w=(1/2,1/2)$. Independently, take poles $(-1/2,0,1/2)$ with weights $16w=(1/8,3/4,1/8)$. Both give $(m_0,m_1,m_2)=(1/16,0,1/256)$. Symmetry gives $\sum_j b_j^2=1/16$, so the full coupled matrix has operator norm at most $1/2+1/4=3/4$. One pole would require $m_0m_2=m_1^2$. Here $m_0m_2>0$ and $m_1=0$, so the minimum memory for these readings is exactly two. All three poles in the second system have positive residues and appear in its full response. At a fourth frequency, $z=-1$, the two values of $S(-1)$ are already distinct, $-257/3840$ and $-53/768$ respectively. More generally, for $r$ distinct poles of nonzero weight, the $r$-by-$r$ Hankel matrix formed from $m_0,\ldots,m_{2r-2}$ has rank $r$. [Finite-moment rank theorem](lean:D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank)
 
+If the visible block can vary, two exact readings can leave the residues ambiguous even when both poles are known. Write the term subtracted from $z$ in the visible inverse resolvent as $A+u/(z-p)+v/(z-q)$. Two models share poles $p,q$ and agree at distinct nonpole frequencies $s,t$. Let $c$ be the change in the visible diagonal entry. Multiplying the response difference by $(z-p)(z-q)$ gives a polynomial of degree at most two with quadratic coefficient $c$ and zeros $s,t$. The observed difference in the subtracted term is therefore
+
+$$
+\Delta(z)=\frac{c(z-s)(z-t)}{(z-p)(z-q)}.
+$$
+
+Evaluating the numerator at $p$ and $q$ gives the unique residue shifts that compensate for $c$, namely $c(p-s)(p-t)/(p-q)$ and $c(q-s)(q-t)/(q-p)$. With the visible entry fixed, two readings determine both residues. With the entry adjustable, any third distinct nonpole reading detects a nonzero change.
+
+For example, keep the poles $-1/2,1/2$ and take $(A,u,v)=(0,1/32,1/32)$ and $(1/240,1/64,11/320)$. Both give $1/12,1/30$ at frequencies $1,2$. At frequency $3$ the second reading exceeds the first by $1/1050$. In each model the diagonal part has norm $1/2$ and the coupling part has norm $\sqrt{u+v}\le 1/4$, so the full matrix has norm at most $3/4$.
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
