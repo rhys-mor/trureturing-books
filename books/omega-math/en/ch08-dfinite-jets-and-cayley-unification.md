@@ -180,6 +180,18 @@ At $\eta = \frac{1}{2}$, the untruncated zero-axiom rational Cayley map ([@thm-c
 Increasing $N$ by $2$ multiplies each truncation error by $-\frac{1}{4}$. If one instead nests the truncated polynomials directly without re-truncating modulo $\eta^{N+1}$, $\bigl(\mathrm{Cos}_N(2\,\mathrm{Atan}_N(\frac{1}{2})),\; \mathrm{Sin}_N(2\,\mathrm{Atan}_N(\frac{1}{2}))\bigr)$ at $N = 12$ still carries signed errors $+1.235579 \times 10^{-5}$ and $-9.267049 \times 10^{-6}$, whereas the native rational Cayley ratio hits $(\frac{3}{5}, \frac{4}{5})$ exactly in one step.
 :::
 
+::: {.example #ex-ch08-cayley-first-exact-grid title="First shared denominator for two distinct exact-product factors"}
+At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$. The cubic truncation $(1-2t^2)+i(2t-2t^3)$ has maximum coordinate error $32/725$. Allow two distinct rational complex factors $z,w$ whose coordinate errors from $P$ are each at most $32/725$. The least positive integer $d$ that can clear all four coordinates while $zw=P^2$ is $1160$. The unique unordered pair is $(800+800i)/1160$ and $(881+799i)/1160$. Their signed coordinate errors are $(-40,0)/1160$ and $(41,-1)/1160$. The individual squared norms are $800/841$ and $841/800$, and their product is the exact unit-norm step $P^2=(41+840i)/841$.
+
+To check minimality, write $z=(a+bi)/d$ and $w=(c+ei)/d$. The reduced denominator $841$ of $\operatorname{Im}(P^2)$ must divide $d^2$, so $d=29m$. For each $1\le m\le40$, take the integer pairs $(a,b)$ in $493m\le25a\le557m$ and $468m\le25b\le532m$. Solving $(a+bi)(c+ei)=(41+840i)m^2$ gives the only possible partner.
+
+$$
+(c,e)=\frac{m^2}{a^2+b^2}(41a+840b,\ 840a-41b).
+$$
+
+Retain integer $(c,e)$ in the same box with $(a,b)<(c,e)$ in lexicographic order, which counts each distinct unordered pair once. The $145200$ trials give an empty list for $m<40$ and only the displayed pair at $m=40$.
+:::
+
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
 
 ::: {.theorem #thm-ch08-dottie-rational-inverse-endpoint title="Rational formal inverse series endpoint convergence to the cosine fixed point" lean="D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
