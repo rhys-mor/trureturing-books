@@ -373,6 +373,10 @@ $F$ 在三个轻中心取零，在两个重中心均取 $5(1+\sqrt5)/4$。傅里
 
 只要某一条圆周上的 $r_+$、$r_-$ 到三阶都为常数，对应矩阵的元素便化为 $j^d(\xi_s^{j-1}-r_s(0))$，其中 $0\le d\le3$、$0\le j\le7$。对不全相等的三个正轻质量，行列式严格为正。将其乘以 $b_0(0)^4/90000$，再把从小到大排列的质量写成 $a,a+b,a+b+c$。对每种质量次序，所得四次式的十二个非零系数均为正，其中包括 $a^2b^2$ 和 $a^2c^2$ 的系数。故轻质量不全相等时，每条圆周上都须至少有一个相对振幅的方向三阶喷射含非常数项。被排除的标量轮廓仍允许任意横向梯度。其余标量轮廓能否与某个二步动能场完成匹配，仍待解决。[方向行列式与精确质量不等式](https://github.com/the-omega-institute/trureturing-experiments/blob/4772204deec723877aafdf9bf951eba50ec30bcf/experiments/ch39-omega-research/replay/ch39-two-step-directional-curves.md)
 
+各条圆周上的相对振幅离常数至少有多远？归一化 $b_0(0)=1$，记 $\delta=((m_+-1)^2+(m_--1)^2)^{1/2}$，令 $J$ 为 $r_+,r_-$ 在零处一至三阶导数绝对值的最大值。在任意紧致的正质量比范围内，存在常数 $c>0$，使十条圆周上逐条都有 $J\ge c\delta$。等质量时，$\sin(5t)$、$\cos(5t)-1$ 给出常数比矩阵 $M_0$ 的两个线性无关核向量，因此其伴随矩阵为 $O(\delta)$。行列式关于两个质量差的二次首项正定，在其余点严格为正。故在该紧集上，质量不全相等时有 $\|M_0^{-1}\|\le C/\delta$。完整矩阵与 $M_0$ 相差 $O(J)$ 且有非零核，由此即得下界。
+
+在任一条圆周上，这个线性阶可以达到。对预先给定的任意一对充分小的质量差，取 $G(t)=1+p(\cos t-1)+q\sin t$，使 $G(\pm6\pi/5)=m_\pm$ 且 $p,q=O(\delta)$。令 $Y=\sin(5t)G$，从 $G$ 减去 $\prod_{s=0,\pm1}(1-\cos(t-6\pi s/5))^2$ 的充分大正倍数得到 $b$。两轮廓的频率均可由二步词实现。其余七个动能零点的 $b<0$，圆周核有隙。三个轻中心的 $Y_s/b_s$ 匹配至四阶，且 $J=O(\delta)$。同时满足全部横向匹配仍待解决。[线性下界与圆周构造](https://github.com/the-omega-institute/trureturing-experiments/blob/58b7a54d7cab9b71156149c3644e8bd6ba487d79/experiments/ch39-omega-research/replay/ch39-two-step-directional-curves.md)
+
 相同的精度也约束最短作用程。在五个中心连续三轻、其余两个重中心的标量色散均为四时，任一有隙的平移不变实标量与克利福德向量核，若配平完整算子，必须有 $12r\ge 2K+7$；只配平标量色散也须有 $24r\ge 2K+10$。沿零和方向 $(2,2,2,-3,-3)$ 绕环面一周会经过所有五个中心。长度 $r$ 限制了沿此方向所见的傅里叶频率，而三轻中心的匹配要求相邻读数的差在两处出现高重数零点，两者给出上述必要界。一般阶数的最短作用程仍待确定。[插值构造、谱隙与五中心下界](https://github.com/the-omega-institute/trureturing-experiments/blob/021220d28b25ffdc2bcbe07f1ad59675b464edcb/experiments/ch39-omega-research/replay/%CE%A9%E5%A4%8D%E7%AE%97%E8%AF%B4%E6%98%8E.md#%E4%B8%89%E4%B8%AA%E8%BD%BB%E9%94%A5%E9%85%8D%E5%B9%B3%E5%88%B0%E4%BB%BB%E6%84%8F%E6%8C%87%E5%AE%9A%E6%9C%89%E9%99%90%E9%98%B6%E9%9C%80%E8%A6%81%E5%A4%9A%E8%BF%9C%E7%9A%84%E4%BD%9C%E7%94%A8)
 
 下表将这四类从球壳通往四维手征三代的显式构造并列成一张清晰的对照账：
