@@ -121,7 +121,25 @@ $$
 
 Since $p_4(x)<0$ and $xI-H\succ0$, the traces agree exactly when $Z=0$. Then $(I-P)H$ annihilates both $U$ and $X$. Their columns span $K$ because the invertible map $xI_K-T$ sends them to $xU-HU$ and $U$. Thus $H$ preserves $K$ and its orthogonal complement, and the physical coupling $p_4(H)^{1/2}U$ lies in $K$. The compression gives the visible response at every frequency, even with arbitrarily many decoupled states. For example, assign four-clock weight $1/32$ to each pole $\pm1/2$, or assign weights $(1/72,5/144,1/72)$ to $(-3/4,0,3/4)$. With $A=0$ and residues $p_4(t)w$, both have four-clock moments $(1/16,0,1/64,0)$, $S(1)=3/32$ and $S(-1)=-1/16$, satisfying both strict contraction tests. The Gram rank is two. At $x=2$ the three spectral lines give a reading $7/1760$ below the two-state prediction. [Residual identity and exact rational calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7239022824)
 
-One extra moment bounds the response gap in this example. Let $q(t)=t^2-1/4$, which vanishes at the two poles of the minimum realization. For fixed $x>1$, the quotient $(q(x)^2-q(t)^2)/(x-t)$ is cubic in $t$, so both families have the same weighted sum of that quotient. Writing $t_j,w_j$ for the three-state poles and four-clock weights gives
+With exact four-clock readings, even an upper bound on the exterior trace gap $\delta_x=\operatorname{Tr}(S_{\min}(x)-S(x))$ gives quantitative control of the compression error. Suppose $\|H\|\le\rho\le1$ is known. At each spectral point $t$, the resolvent weight $1/(x-t)$ lies between $1/(x+\rho)$ and $1/(x-\rho)$. Taking the trace of the residual identity gives
+
+$$
+(x-\rho)\frac{\delta_x}{-p_4(x)}
+\le \|Z\|_{\mathrm{HS}}^2
+\le (x+\rho)\frac{\delta_x}{-p_4(x)} ,
+$$
+
+Here $\|Z\|_{\mathrm{HS}}^2$ is the sum of the squared port residual norms. Write $L=(I-P)H|_K$ and let $E=K\ominus\operatorname{ran}U$ be the subspace of $K$ orthogonal to the port columns. Since $LU=0$, only the projection $Y_x=P_E X$ contributes to $Z=LY_x$. The columns of $[U,X]$ span $K$, so $Y_x$ maps onto $E$. If $E\ne\{0\}$, let $m_x$ and $M_x$ be the smallest and largest eigenvalues of $Y_xY_x^*$ on $E$. Both are positive and can be computed from the four-clock compression $(T,U)$. Thus $\|Z\|_{\mathrm{HS}}^2$ lies between $m_x\|L\|_{\mathrm{HS}}^2$ and $M_x\|L\|_{\mathrm{HS}}^2$, giving
+
+$$
+\frac{x-\rho}{M_x}\frac{\delta_x}{-p_4(x)}
+\le \|L\|_{\mathrm{HS}}^2
+\le \frac{x+\rho}{m_x}\frac{\delta_x}{-p_4(x)} .
+$$
+
+If $E=\{0\}$, then $L=0$. If the estimated trace gap is $\widehat{\delta}_x$ with absolute measurement error at most $\eta$, intersect the error interval with the nonnegative half-line. When the intersection is nonempty, substitute its lower and upper endpoints into the respective bounds. A small $m_x$ amplifies the uncertainty when port readings are used to infer the coupling out of the compression space. In a family of strictly contractive three-state models, the trace gap can tend to zero while the coupling norm stays at $1/4$. [Exact rational calculations for the three-state chain](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7247324811)
+
+One extra moment also bounds the response gap in the scalar example above. Let $q(t)=t^2-1/4$, which vanishes at the two poles of the minimum realization. For fixed $x>1$, the quotient $(q(x)^2-q(t)^2)/(x-t)$ is cubic in $t$, so both families have the same weighted sum of that quotient. Writing $t_j,w_j$ for the three-state poles and four-clock weights gives
 
 $$
 S_{\min}(x)-S(x)=\frac{-p_4(x)}{q(x)^2}\sum_j\frac{w_j q(t_j)^2}{x-t_j}.
