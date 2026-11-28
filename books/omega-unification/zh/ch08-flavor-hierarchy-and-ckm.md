@@ -569,6 +569,15 @@ $$
 
 因此二次比例下两形状相距不到 $0.45\varepsilon^5$，抬升后的形状相对原四次近似的余项小于 $37\varepsilon^5$。换支处的成本差抵消把交换参数的移动推到四阶。将这一误差传入两条横向方程，再用极限形状的逆雅可比收缩，得到上述有限尺度界。 [平面消元、收缩界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246334263)
 
+这个近正交的参数族能否容纳同一尺度的夸克质量与混合？将两部门的最重质量平方各归一为一，秩一轻块的非零特征值等于其迹。沿原零模抬升仍保留次重谱 $\varepsilon(p+p_2)$ 与 $\varepsilon(t+r)$，以及两条重线。由 $pp_2=q$ 和重线平面的凯莱旋转，消去共同尺度得到
+
+$$
+R=\frac{m_c^2/m_t^2}{m_s^2/m_b^2}=\frac{\sqrt{4q+(p-p_2)^2}}{t+r},
+\qquad h=|V_{tb}|=\sin\!\bigl(\varepsilon\sqrt{1-tr}\bigr).
+$$
+
+在上述有限尺度盒内，原调参式给出 $\bigl|4q+(p-p_2)^2-4\bigr|<17\varepsilon$，故 $1.03626<R<1.04713$，且 $0<h<6.89\times10^{-9}$。固定 $h$ 还可用 $\varepsilon=\arcsin(h)/\sqrt{1-tr}$ 求出整个输入盒的精确 $R$ 区间。作为比较，取下文 $1\,\mathrm{TeV}$ 表 2 的边际区间组成输入盒。同尺度汤川比给出 $0.0329<R<0.0387$，标准 CKM 参数化给出 $0.99906<h<0.99910$。两个读数各自已排除该正交端点族，包括其中的同成本形状。（手工推导。）[联合可达域与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2967#issuecomment-7246765595) · [参考输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14)
+
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 
 $$
