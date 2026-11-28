@@ -285,7 +285,7 @@ $$
 
 到缺口 $1.55$，双份、三份及四份的取等条件与公式继续成立。在 $1.55\le\varepsilon\le1.58$，双份仍由两份不等热权取等，三份上确界仍为双份锐值的截顶提升。四份的锐上确界为 $\max(E_4,2+J_2)$，其中 $E_4$ 是六份等热权加一份冷余权的值，$J_2$ 是双份锐值。唯一交点随 $u$ 增加，在 $u=1.405$ 时落于 $(1.559,1.560)$，在 $u=1.408$ 时落于 $(1.561,1.562)$。交点及其左侧由等热权支取等，右侧的上确界只可逼近。对 $N\ge5$，锐上确界为 $N-4+\max(E_4,2+J_2)$，整个窗口均只可逼近。 [至 1.55 的延伸](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246134396) · [四份截顶换序至 1.58](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246172406)
 
-至缺口 $1.61$，双份仍由相同的两份不等热权加三份冷权取等，锐值为 $J_2$。在 $1.58\le\varepsilon\le1.61$，对 $N\ge3$，锐上确界为 $N-2+J_2$，只在极限中逼近。加 $N-2$ 份权值为 $1-\eta$ 的截顶权及一份权值为 $(N-2)\eta$ 的冷权，以保持第一热迹和暴露预算，再令 $\eta$ 趋于零。 [至 1.61 的全谱比较](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246303867)
+至缺口 $1.64$，双份仍由两份不等热权 $p,q$ 加三份冷权 $a$ 取等，锐值为 $J_2$。在 $1.58\le\varepsilon\le1.64$，对 $N\ge3$，锐上确界为 $N-2+J_2$，只在极限中逼近。加 $N-2$ 份权值为 $1-\eta$ 的截顶权及一份权值为 $(N-2)\eta$ 的冷权，以保持第一热迹和暴露预算，再令 $\eta$ 趋于零。固定参数时，可行谱列趋优当且仅当降序热权补零后在 $\ell^1$ 中收敛到 $N-2$ 个单位权接上 $(p,q,a,a,a,0,\ldots)$。 [至 1.61 的全谱比较](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246303867) · [至 1.64 的延伸与趋优谱的稳定性](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246381595)
 
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
