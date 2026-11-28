@@ -378,6 +378,16 @@ $$
 
 [^octet-minimax]: 在书库根目录运行 `python3 books/omega-unification/replay/gauge-local-minimax.py`。脚本使用 Python 标准库和向外舍入的有理区间。 [推导与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2898#issuecomment-7246322573)
 
+即使固定低能输入并找到规范交点，四复色八重态的标量跑动仍须另行检验。在色阈值 $t=5$ 的右侧，取未破色、未破电弱、零 Yukawa 和零门户，纯色四次势取径向初值 $V(\phi,0)=\lambda(\phi^2)^2/4$。用《OMEGA 数学》第十一章的归一化球面矩方法，在 $64$ 个实色分量的单位球面上读取 $s=8\mathbb E V(n,0)=2\lambda$。置 $q=g_3^2$、$x=s/q$ 与 $d\tau=q\,dt/(16\pi^2)$。保留两圈纯规范背景，首个电弱阈值前在 $g_i^2\le1$ 的区间内，一圈标量方程给出 $dx/d\tau\ge P(x)=72x^2-32x+171/11$（$x\ge0$）。[《OMEGA 数学》§11.1–11.2 的归一化球面矩](https://github.com/the-omega-institute/trureturing-books/blob/461051dca4d0f2d6197e72388d69058036dcb1e9/books/omega-math/zh/ch11-pi-free-haar-integration.md#sec-ch11-pi-cancellation-miracle) · [一圈双迹比较](https://github.com/the-omega-institute/trureturing-books/issues/2923#issuecomment-7246429003)
+
+把完整两圈标量张量投影到同一球面平均，手工推导在径向初值处得到对 $dx/d\tau$ 的修正 $qQ(x)/(16\pi^2)$，其中
+
+$$
+Q(x)=-618x^3+1656x^2+\frac{17019}{11}x-\frac{1548}{11}.
+$$
+
+在 $4\pi<A_3(5^+)<14.3$ 且 $x=1/16$ 时，修正后的归一化导数低于 $P(1/16)-0.08$。同一切片上，若 $0\le x\le1/4$ 且 $0<q\le1$，修正幅度小于 $0.18P(x)$，导数仍大于 $11.09$。一圈规范源已会生成非径向色四次项。要把该正界用于从色阈值延拓到三线交点，仍需控制沿轨迹产生的非径向分量。[两圈四次张量，式 (44)–(61)](https://arxiv.org/pdf/hep-ph/0211440v3) · [双迹推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2938#issuecomment-7246589891)
+
 带色物质在何时激活，已经能决定某些旁观谱是否还有相交的机会。取本章 $M_Z$ 的中心输入，沿连续阶跃匹配的两圈跑动，考察 $S=2\pi(A_1-A_3)$。在容许以下表示的规范群（例如直积群）中，令额外狄拉克场为 $K=(\mathbf3,\mathbf1)_0$、$Q_f=(\mathbf3,\mathbf2)_{1/6}$ 和 $D=(\mathbf3,\mathbf1)_{-1/3}$，另容许零超荷弱单态的实或复色八重标量。$K$ 的色三重性非零，故它在前述 $\mathbb Z_6$ 商群上不构成表示。阈值可分别选择。下列书面估计适用于有限正解，要求从起点到所考察时刻均有 $g_i^2\le4$，且 Yukawa 对 $F_1-F_3$ 的分子贡献 $J=\sum_a(C_{3a}-C_{1a})y_a^2\le81/5$。没有新 Yukawa 时，上、下型夸克的 Yukawa 平方迹各不超过 $9$ 已足够。
 
 写 $S'=-(F_1-F_3)$。标准模型的一圈系数差为 $111/10$，两圈规范行差为 $(72/25,-9/5,174/5)$。每个 $K$ 使一圈差减少 $2/3$、两圈色列减少 $38/3$。$Q_f$、$D$ 和八重标量对这些差的各列贡献均非正。置 $E=111/10+[4(72/25)+81/5]/(16\pi^2)$。早段有 $F_1-F_3\le U_0=E+4(174/5)/(16\pi^2)$。至少 $n\ge3$ 个 $K$ 激活后，色列变为非正，后段可用 $U_n=\max(0,E-2n/3)$。若第 $n$ 个 $K$ 场最迟在 $s=\log(M_*/M_Z)\in[0,40]$ 激活，则在任何 $0\le t\le40$都有 $S(0)-S(t)\le U_0s+U_n(40-s)$。对 $(n,M_*/\mathrm{GeV})=(11,10^9),(15,10^{10}),(19,10^{13})$，三种情形分别得到 $A_1-A_3>4.23,10.34,1.34$，从而各自排除三线相交。保留早段色耦合的衰减还能提高这些数值。令 $V=\sum\Delta B_{33}$。当 $V<174/5$ 时，色行给 $F_3\le-34/5+V/15<-4$。用 $1/g_3^2$ 的增长估计积分，并用同批带电场的一圈贡献控制两圈混合项 $\Delta B_{13}g_3^2$，三组全程下界分别提高到 $6.05353$、$12.44811$、$4.31867$。反过来，若将 $19$ 对共同推迟至 $t=30$，零 Yukawa 的一条受控轨迹在此前就已有 $A_1=A_3$。[强化积分界与推迟阈值的算例](https://github.com/the-omega-institute/trureturing-books/issues/2701#issuecomment-7244978809)。把此界用于具体轴子谱，还须由模型确定激活质量并核对其余带电场及 Yukawa 贡献。[两圈系数与表示迹，§2](https://doi.org/10.1007/JHEP05(2018)090) · [逐阈值推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/2701#issuecomment-7244860244)
