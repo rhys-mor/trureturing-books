@@ -82,7 +82,29 @@ $$
 
 若纯态判据无解，混合态只须检验一个半径 $U=\min_j(\sqrt{p_j}+\sqrt{q_j})$。事实上，每个根号都要求 $|\sqrt{p_j}-\sqrt{q_j}|\le r\le\sqrt{p_j}+\sqrt{q_j}$。若有正的可行半径，取其中最大者，正端点处的条件闭合。若它小于 $U$，稍增 $r$ 仍在根号的共同定义域内，因此四边中必有一边等于另三边之和，否则严格不等式会保持。这种共线闭合已经给出纯态。因此，排除纯态后，恰在 $U>0$ 且 $U$ 通过上述四边检验时最小秩为二，其余读数不可达。[六次式、端点判据与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7235260192)
 
-哪些相位能迫使制备混合？在 $t\equiv\pi\pmod{2\pi}$ 处，$K=0$。在正端点 $U$ 又有一条 $\ell_j=0$。若四边能闭合，余下两边必等长，仍可沿直线闭合。故此相位的每对可达读数都能由纯态实现。每个满足 $\sin t\ne0$ 的相位都能强制秩二。取 $\rho=\operatorname{diag}(1/2,1/2,0)$，记 $b=(e^{it}-1)/3$，则 $q_2=|b|^2$，$q_0=q_1=(1-|b|^2)/2$。正性使第三行列为零，唯一待定元是 $z=\rho_{01}$ 及其共轭。保持 $q_2$ 强制 $\operatorname{Re}z=0$，保持 $q_0$ 又要求 $\operatorname{Re}((b+|b|^2)z)=0$。由 $\operatorname{Im} b=\sin(t)/3\ne0$ 即得 $z=0$。例如 $t=\pi/2$ 给出 $q=(7,7,4)/18$，这两组读数唯一确定上述混合态。
+哪些相位能迫使制备混合？在 $t\equiv\pi\pmod{2\pi}$ 处，$K=0$。在正端点 $U$ 又有一条 $\ell_j=0$。若四边能闭合，余下两边必等长，仍可沿直线闭合。故此相位的每对可达读数都能由纯态实现。每个满足 $\sin t\ne0$ 的相位都能强制秩二。取 $\rho=\operatorname{diag}(1/2,1/2,0)$，记 $b=(e^{it}-1)/3$，则 $q_2=|b|^2$，$q_0=q_1=(1-|b|^2)/2$。例如在 $t=\pi/2$，$q=(7,7,4)/18$。上型读数中的零排除了第三行列，下型读数便能辨认余下的相干元。
+
+这个零读数何时是唯一辨认混合态所必需的？固定任意两个带标号的三维质量基，设换基矩阵为 $V$，两套概率来自同一秩二态。以下是双基读数的手工推导。若 Jarlskog 不变量 $J\ne0$，六个读数中只要有一个为零，便唯一确定制备。设 $p_a=0$，余下两个指标为 $r,s$。正性给出 $\rho_{ai}=0$，唯一待定元是 $z=\rho_{rs}$ 及其共轭。令 $\gamma_j=\overline{V_{rj}}V_{sj}$，则
+
+$$
+q_j-\sum_i p_i|V_{ij}|^2=2\operatorname{Re}(\gamma_j z).
+$$
+
+任取两个不同的下型指标，去掉因子 $2$ 后，关于 $\operatorname{Re}z,\operatorname{Im}z$ 的实行列式绝对值就是 $|J|$。解得的 $z$ 也给出了归一化零概率读数的可达性判据：$|z|^2\le p_rp_s$，其中等号给秩一，严格不等给秩二。若零在 $q$ 中，交换两基即可。[三维酉矩阵的带符号四元组恒等式](lean:D5/S3/Quantum/Gauge/CKMFlavorJarlskog4D.jarlskogQuartet_unitary_universal)
+
+反过来，若六个读数皆正，取单位向量 $w$ 张成 $\ker\rho$，令 $d=V^*w$。没有一个测量基向量落在核中，故 $w,d$ 各至少有两个非零坐标。取这样的坐标 $w_r,w_s,d_j,d_k$，写 $h_{ij}=\bar w_i V_{ij}d_j$。乘积 $h_{rj}h_{sk}\overline{h_{rk}h_{sj}}$ 的虚部为 $\pm |w_rw_sd_jd_k|^2J$，故至少有一个 $h_{i\ell}$ 非实。令 $P_i,Q_\ell$ 为相应的两个基投影。$H=i[P_i,Q_\ell]$ 在两基中的对角线均为零，而 $w^*Hw=-2\operatorname{Im}h_{i\ell}$。选取 $H$ 的正负号使此量为正。$\det(\rho+\varepsilon H)$ 在零点的导数是 $\rho$ 的两个正特征值之积乘以 $w^*Hw$。这两个特征值由连续性保持为正，故充分小的 $\varepsilon>0$ 给出同读数的正定态。
+
+当 $J=0$ 时，每对可达读数都有纯态实现。此时可将 $V$ 的行列调相为实。若有一行全非零，先把它调为实，再利用所有四元组的虚部为零，将其余各行分别调为实。若无此行，两个不同的二元支撑只交于一点，不可能对应正交行，故有一行只含一项，余下的二维酉块也能调为实。在这对实基中，任一实现态的实部都是实对称正半定见证。六维实对称矩阵空间中，两组对角线因共迹至多给五个独立约束。正定见证可沿一个非零的零读数方向移动至迹一正半定集的边界。于是总有秩至多二的实见证 $xx^T+yy^T$，而单位向量 $x+iy$ 在两基中给出相同概率。四站族的 $J=2(1-\cos t)\sin t/27$，所以在这个算例里，唯一辨认秩二态恰需 $\sin t\ne0$ 且至少一个读数为零。[双基推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7241337261)
+
+若一个通道的概率很小，两套精确读数还能隐藏多大的制备差异？在四站模型中固定 $t=2\pi/3$ 或 $t=-2\pi/3$。令 $D(\delta)$ 为两态在六个通道中逐项读数相同、且指定上型通道的共同概率 $p_0\le\delta$ 时，迹距离 $\|\rho-\sigma\|_1/2$ 的最大值。平方根尺度来自正性：二阶主子式给出 $|\rho_{10}|^2+|\rho_{20}|^2\le p_0(1-p_0)$。在这两个相位，调节基向量的相位可将换基矩阵化成傅里叶矩阵或其共轭。两态之差的对角为零，三个循环元之和也为零，故首行列中两个小相干元的差还约束了第三个。对这组基，手算得到近零区间的精确直径
+
+$$
+D(\delta)=\frac{\sqrt2+\sqrt6}{2}
+\left(2\sqrt{\delta(1-\delta)}-\sqrt2\,\delta\right),
+\qquad 0\le\delta\le\frac{1}{15+8\sqrt3}.
+$$
+
+例如，$\delta=1/51$ 时最大距离为 $3(1+\sqrt3)/17$，由一个纯态和一个秩二态达到。随着上限增大，距离首次达到一是在 $\delta=1/6$。可在上述傅里叶约定下取零对角厄米阵 $G$，置 $(G_{01},G_{12},G_{20})=(i,-2i,i)$。由 $G^3=6G$，其两个非零本征值对应的正交纯态投影为 $(G^2\pm\sqrt6\,G)/12$。它们的差与 $G$ 成正比，在两基中的对角均为零；首个概率都是 $(G^2)_{00}/12=1/6$。[各概率区间的锐界证明与等号态](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7241613512)
 
 若转动下型质量基时保持制备不变，能把分开取得的读数拼在一起吗？在上述四站算例中固定上型基，令 $\mathbf1=(1,1,1)^T$。给定该基中的概率 $p$，再在两个已知的相位读出 $q(t_1),q(t_2)$，其中 $0,t_1,t_2$ 模 $2\pi$ 两两不同。以下是这个有限模型的手工推导。设 $\lambda=\mathbf1^*\rho\mathbf1/3$ 为态在方向 $\mathbf1/\sqrt3$ 上的概率，$z=\rho\mathbf1-\lambda\mathbf1$。展开 $V(t)^*\rho V(t)$ 的对角线，利用 $|e^{it}-1|^2=2(1-\cos t)$，得到
 
@@ -508,6 +530,66 @@ D_{\mathrm{plane}}-D_*&=8\sqrt6\,\mu^2c^3(U^2+V^2)\varepsilon^9
 $$
 
 该比例上 $v<c$，所以 $U>0$。固定平面仍有严格正的代价，首项来自横向梯度的二阶残量。[全复基推导与直接矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
+
+沿原零模抬升最轻质量平方时，两套质量本征基保持不变，正交端点的调谐形状随谱隙移动（手工推导）。在 $c=1$ 的上述实参数族中，保留重线、次重谱与原调参定义，在两部门各加 $\rho_j\varepsilon^k P_{j,0}$，其中 $P_{j,0}$ 是原零模投影，$\rho_j$ 为小的非负常数。记 $z_\varepsilon^\rho$ 为两支局部极小同成本且近平面支保留法线时的调谐形状，$z_\varepsilon^0$ 为秩一轻块的对应形状。对 $k\ge5$，在充分小的正尺度，令 $\mu_0^2=1-t_0r_0$，有
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\varepsilon^{k-4}J_0^{-1}
+\begin{pmatrix}
+0\\
+\bigl(\rho_u-2t_0r_0\rho_d/(t_0+r_0)\bigr)/(8\mu_0^2)
+\end{pmatrix}
++O(\varepsilon^{k-3}).
+$$
+
+《OMEGA 数学》§5.1 的凯莱共轭和 §8.1 的截断乘积给出这四阶的差距。最轻谱先改变平面等成本角，再使原线性平衡在第二条归一化横向条件中留下残量。因此八阶质量平方已能改写四阶形状系数。要对两个部门任意独立的小抬升保住该系数，最小的整数阶是九阶。固定形状时，两支共用的首项成本漂移相消，换支参数的首个直接变化为 $8\mu^2\rho_d\varepsilon^{k-2}/(t+r)$，余项为 $O(\varepsilon^{k-1})$。这些渐近式描述两支局部极小。[临界阶推导与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245339395)
+
+若两个部门按固定比例抬升，首项可以抵消。取 $\rho_d>0$ 且 $\rho_u/\rho_d=2t_0r_0/(t_0+r_0)\simeq0.92743612$。无抬升形状随 $\varepsilon$ 移动，使首阶失配在下一阶重新出现。同一阶还读到下型重轻谱隙的变化。把这两项代回第二条横向条件，得到
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-3}w+O(\varepsilon^{k-2}),\qquad
+w\simeq(0.04109842,-0.01773144),\qquad k\ge5.
+$$
+
+七阶抬升因此已改写四阶形状系数，八阶抬升则把首个变化推到五阶。对这个固定比例，保持原形状展开至四阶的最小整数阶是八阶。[射流推导、低阶边界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245585701)
+
+允许比例随尺度变化，就能补偿形状漂移与谱隙变化。令 $f(t,r)=2tr/(t+r)$，取 $\rho_u(\varepsilon)/\rho_d=f(z_0)+B\varepsilon$，其中
+
+$$
+B=Df(z_0)d+\mu_0^2t_0 f(z_0)+\frac{2\mu_0^2 r_0}{t_0+r_0}\simeq0.16027023.
+$$
+
+将无抬升形状的二阶射流代入平面等成本式，再保留上型横向对角差与非对角耦合共同缩小的谱隙因子，得到
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-2}w_2+O(\varepsilon^{k-1}),\qquad
+w_2\simeq(-0.19682036,0.08491586),\qquad k\ge5.
+$$
+
+在充分小的固定正振幅及这个一次比例下，保持原四阶展开的最小整数阶降为七阶，六阶仍改写四阶系数。[二阶响应推导、非零区间证书与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+
+再给比例加上 $B_2\varepsilon^2$，可以消去第二条横向条件的这一项。取 $B_2=-8\mu_0^2(J_0w_2)_2\simeq-0.76753422$，对 $k\ge5$，两支局部极小等成本时的形状差为
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-1}w_3+O(\varepsilon^k),\qquad
+w_3\simeq(-0.30467684,0.21590651).
+$$
+
+此时保持四阶展开的最小整数阶是六。五阶抬升仍会改写四阶形状。沿原形状，第一条横向条件的首个谱响应来自下型非对角元与对角差的共同缩小，以及上型非对角元在分母中的变化。其 $\rho_d\varepsilon^{k-1}$ 系数 $(t_0r_0-2)/(t_0+r_0)<0$ 只读比例的常数项，因此继续添加比例的高次项也无法消去五阶抬升留下的四阶残差。[两条横向条件的射流推导、区间证书与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245999516)
+
+六阶抬升后，两支仍覆盖有限尺度上的全部全复基取优点（手工推导）。取 $t\in[0.78,0.79]$、$r\in[1.13,1.14]$、$|\eta|\le2$，在每个固定尺度扫描 $\eta$ 时固定振幅 $0\le\rho_u,\rho_d\le1$，包括上述二次比例。以抬升后的上型端点成本为共同基准，两个缩放成本保留原凯莱坐标中的零阶与一阶射流。按下型成本的一次修正调整同一分支的试探分角，比较上型成本时只余下与偏转距离成正比的一次项和二阶余项，首项成本则以偏转距离的平方增长。对 $0<\varepsilon\le2\times10^{-8}$，任一全局取优复基经列置换和调相后，在六维缩放坐标中距两个原分支中心之一小于 $3600\varepsilon\le7.2\times10^{-5}$。消去平面分角后，两支各有一个局部极小，约化 Hessian 的最小特征值均大于 $1.73$。固定形状扫描 $\eta$ 时，两支恰交换一次，交换点上的两支给出全部全局取优基。 [分支内比较、曲率界与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246484159)
+
+在 $0<\varepsilon\le10^{-12}$ 且振幅固定时，沿实际交换曲线，$z_0$ 的半边长 $10^{-3}$ 形状盒内恰有一个使平面基达到全复基最小值的形状 $z_\varepsilon^\rho$。它与秩一形状 $z_\varepsilon^0$ 的距离满足 $\|z_\varepsilon^\rho-z_\varepsilon^0\|_\infty<2\times10^4\varepsilon^2$。对上述二次比例，令 $a=\rho_d$，则
+
+$$
+\|z_\varepsilon^\rho-z_\varepsilon^0-a\varepsilon^5w_3\|_\infty<1.3\times10^{11}\varepsilon^6.
+$$
+
+因此二次比例下两形状相距不到 $0.45\varepsilon^5$，抬升后的形状相对原四次近似的余项小于 $37\varepsilon^5$。换支处的成本差抵消把交换参数的移动推到四阶。将这一误差传入两条横向方程，再用极限形状的逆雅可比收缩，得到上述有限尺度界。 [平面消元、收缩界与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246334263)
 
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 

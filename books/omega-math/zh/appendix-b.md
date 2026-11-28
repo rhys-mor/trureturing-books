@@ -389,6 +389,76 @@ $$
               -v'(s)\frac{s-1}{s^2}\right).
 $$
 
+**前两阶余项的显式常数（文献核公式与手工推导）。** 数值使用还需要把存在性常数换成具体包络。以下由同一版本 Burnol 文献 §4、Theorems 4.7–4.11 的核公式给出这种包络。令 $\mathcal M f(t)=t^{-1}\int_0^tf(u)du$，并以 $\mathcal U$ 表示源文满足 $\mathcal V=(I-\mathcal M)^2\mathcal U$ 的酉算子，其标量乘子为 $U(s)=((1-s)/s)^2v(s)$。取 $s=1/2+i\gamma$、$|\gamma|\ge14$，定义
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\quad r=\sqrt D,\quad d=|s+2|=\sqrt{\gamma^2+25/4},\\
+A_+&=\log\frac r{2\pi}+\frac1D+\frac1{\gamma^2},\quad
+\nu=A_++\frac3{2D},\quad \mu=A_++\frac1{2D}.
+\end{aligned}
+$$
+
+稍后的 digamma 推导给出 $0<A\le A_+$、$v'/v=A+3/(2D)$ 和 $U'/U=A-1/(2D)$，所以 $|v'/v|\le\nu$、$|U'|\le\mu$；这里 $|U|=1$。对 $\mathcal U\psi_{s,k}$ 的点态延拓 $\varphi_{s,k}$，源文的分部积分公式在 $k=0,1$ 时为
+
+$$
+\begin{aligned}
+\varphi_{s,0}(t)&=\frac{\sin(2\pi t)}{\pi t}
+ +\frac{s}{\pi t}\int_1^\infty u^{s-2}\sin(2\pi tu)du,\\
+\varphi_{s,1}(t)&=\frac1{\pi t}\int_1^\infty
+ (1+s\log u)u^{s-2}\sin(2\pi tu)du.
+\end{aligned}
+$$
+
+零阶式保留了边界项。绝对积分 $\int_1^\infty u^{-3/2}du=2$、$\int_1^\infty u^{-3/2}\log u\,du=4$ 给出 $|\varphi_{s,k}(t)|\le b_k^{\mathrm U}/t$（$t\ge1$），其中 $b_0^{\mathrm U}=(1+2r)/\pi$、$b_1^{\mathrm U}=2b_0^{\mathrm U}$。小区间上的同一核展开为
+
+$$
+\varphi_{s,k}(t)-\frac{d^k}{ds^k}(U(s)t^{-s})
+ =2(-1)^kk!\sum_{j\ge1}
+ \frac{(-1)^j(2\pi t)^{2j}}{(2j+1)!}
+ \frac{2j}{(s+2j)^{k+1}}\quad(k=0,1).
+$$
+
+该级数绝对一致收敛于 $0\le t\le1$。由于 $2j/|s+2j|\le1$、$|s+2j|\ge d$，余项分别不超过 $c_k^{\mathrm U}t^2$，其中 $c_0^{\mathrm U}=84$、$c_1^{\mathrm U}=84/d$。常数 $84$ 可由有理数直接核对：令 $a_j=(44/7)^{2j}/(2j+1)!$、$q=(44/7)^2/(28\cdot29)<1$，用 $2\pi<44/7$ 及第 $13$ 项以后的比值界，得到
+
+$$
+2\sum_{j\ge1}\frac{(2\pi)^{2j}}{(2j+1)!}
+ <2\sum_{j=1}^{12}a_j+\frac{2a_{13}}{1-q}<84.
+$$
+
+逐项作用 $(I-\mathcal M)^2$ 时，$t^{2j}$ 的系数乘以 $(2j/(2j+1))^2\le1$，因此 $\Phi_{(s,k)}$ 相对于原主项 $P_{(s,k)}$ 的余项也满足 $c_k^{\mathrm U}t^2$ 这个界。尾部则须积分整个 $\varphi_{s,k}$。由小区间主项与上述余项，可取
+
+$$
+\begin{aligned}
+J_0&=2+c_0^{\mathrm U}/3,& K_0&=4+c_0^{\mathrm U}/9,\\
+J_1&=4+2\mu+c_1^{\mathrm U}/3,&
+K_1&=16+4\mu+c_1^{\mathrm U}/9,
+\end{aligned}
+$$
+
+分别界定 $\int_0^1|\varphi_{s,k}(t)|dt$ 和 $\int_0^1|\varphi_{s,k}(t)|\log(1/t)dt$。令 $y=\log t\ge0$，两次 Hardy 平均给出
+
+$$
+\begin{aligned}
+|\mathcal M\varphi_{s,k}(t)|&\le(J_k+b_k^{\mathrm U}y)/t,\\
+|\mathcal M^2\varphi_{s,k}(t)|&\le(K_k+J_ky+b_k^{\mathrm U}y^2/2)/t.
+\end{aligned}
+$$
+
+例如第二式在 $0<t<1$ 的积分由 Fubini 公式给出权 $\log(1/t)$，并未丢弃这段贡献。于是可取
+
+$$
+\begin{aligned}
+d_0^{\mathrm V}&=b_0^{\mathrm U}+8+7c_0^{\mathrm U}/9,\\
+d_1^{\mathrm V}&=b_1^{\mathrm U}+24+8\mu+7c_1^{\mathrm U}/9,\\
+\widetilde C_{s,0}&=84,&\widetilde C_{s,1}&=84(d^{-1}+\nu),\\
+\widetilde D_{s,0}&=d_0^{\mathrm V},&
+\widetilde D_{s,1}&=d_1^{\mathrm V}+\nu d_0^{\mathrm V}.
+\end{aligned}
+$$
+
+确实，$|(I-\mathcal M)^2\varphi_{s,k}(t)|$ 的分子不超过 $b_k^{\mathrm U}+2J_k+K_k+(2b_k^{\mathrm U}+J_k)y+b_k^{\mathrm U}y^2/2$，其各系数受 $(b_k^{\mathrm U}+2J_k+K_k)(1+y)^2$ 对应系数控制。最后两行再用 $|u|=1$、$|u'|=|v'/v|\le\nu$ 作三角换基。因此这些归一化常数同时满足小区间的更强余项界 $|\widetilde R_{s,k}(t)|\le\widetilde C_{s,k}t^2$ 与此前完整半直线的尾部界。它们对每个 $|\gamma|\ge14$ 均显式，但随高度增长；算术消去关系仍要求实际零点及相应重数。
+
 **由完整目标矩选择见证方向（手工推导）。** 首阶矩也能直接参与选择见证，而不必全被计作误差。假设 $s=1/2+i\gamma$ 确为重数至少为 $2$ 的零点，并保留上文实际逼近空间的消去假设。以下只取这个零点的前两个归一化射流。令
 
 $$
@@ -490,6 +560,32 @@ $$
 
 完整积分计算只需三项：$\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$，对 $a$ 求导给出 $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$，再求导给出 $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$。利用三角平方公式与 $\int y^2dy=1/12$ 即得各个块元；奇偶交叉积分为零。两个块对每个 $a>0$ 都正定：偶块的两个函数若线性相关，在 $y=0$ 取值及二阶导数就迫使系数为零；奇块在 $0$ 取一阶和三阶导数，所得系数矩阵行列式为 $-2a^3\ne0$。非零连续函数的模平方积分严格为正，故此函数独立性证明了正定性。
 
+正定性还可以量化为远离频率合流时的稳定界。令 $R=\operatorname{diag}(\sqrt2,\sqrt{24})$、$A_{\mathrm e}=RP_{\mathrm e}R$、$A_{\mathrm o}=RP_{\mathrm o}R$，并记 $u=\sin a$、$t=\cos a$。直接代入上式得到
+
+$$
+\begin{aligned}
+A_{\mathrm e}-I
+ &=\frac1a\begin{pmatrix}u&-\sqrt3t\\-\sqrt3t&-3u\end{pmatrix}\\
+ &\quad+\frac1{a^2}\begin{pmatrix}0&\sqrt3u\\\sqrt3u&-6t\end{pmatrix}
+  +\frac1{a^3}\begin{pmatrix}0&0\\0&6u\end{pmatrix},\\
+A_{\mathrm o}-I&=-J(A_{\mathrm e}-I)J,\qquad
+J=\operatorname{diag}(1,-1).
+\end{aligned}
+$$
+
+三个分子矩阵的欧氏算子范数分别至多为 $3,6,6$：前两者的特征值分别为 $-u\pm\sqrt{3+u^2}$ 与 $-3t\pm\sqrt{3+6t^2}$，再用 $u^2+t^2=1$ 即得。故对两个块都有
+
+$$
+\begin{aligned}
+\|A_{\mathrm e}-I\|,\ \|A_{\mathrm o}-I\|
+ &\le\eta(a):=\frac3a+\frac6{a^2}+\frac6{a^3},\\
+\eta(a)&\le\eta(14)=\frac{339}{1372}<\frac14
+ \qquad(a\ge14).
+\end{aligned}
+$$
+
+因此缩放后两个块的每个特征值都在 $[1-\eta(a),1+\eta(a)]\subset[3/4,5/4]$ 中，其逆的算子范数至多为 $(1-\eta(a))^{-1}<4/3$。这些是缩放后主矩阵的界；实际余项仍按下文预算处理。
+
 **同一换基下的目标与实际误差。** 记 $b=\widetilde\beta_{s_+,0}$，并保留完整首阶矩
 
 $$
@@ -541,8 +637,91 @@ $$
 
 对精确主项模型与任意非零复列向量 $h$，正定内积中的 Cauchy–Schwarz 给出
 $|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$，等号由 $h=P^{-1}q$ 达到。这只是**主项模型**的最优性；实际 Gram 矩阵的奇偶交叉块未必为零，所有这类误差及尾部矩 $65$ 已保留在 $E$，截断误差保留在 $T$。
-固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故
-$M=2|p_0|^2+24|p_1|^2+o(1)\to8/(1/4+\gamma^2)$，恢复两个双零点的平方重数代价。在 $a\to0$ 时两个块均趋于奇异，不能从逐点可逆性推断一致稳定性。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
+
+缩放谱界还能给出不依赖乘子相位的主质量包络。因为 $P_{\mathrm e}^{-1}=RA_{\mathrm e}^{-1}R$，奇块也有同一恒等式，逆矩阵的谱界给出
+
+$$
+\frac{N}{1+\eta(a)}\le M\le\frac{N}{1-\eta(a)},\qquad
+N=\|Rq_{\mathrm e}\|^2+\|Rq_{\mathrm o}\|^2
+ =2|p_0|^2+24|p_1|^2\quad(a\ge14).
+$$
+
+取 $\gamma\ge14$、$L\ge1$。记 $D=1/4+\gamma^2$，并使用下文 digamma 推导的 $A_\pm(\gamma)$ 与 $0<A_-\le A(\gamma)\le A_+$。由 $|b|^2=1/D$ 和 $p_1=p_0(-1/2-(A(\gamma)+i\gamma/D)/L)$，相位在 $N$ 中完全消去。于是
+
+$$
+\begin{aligned}
+N_\pm&=\frac1D\left(8+\frac{24A_\pm(\gamma)}L
+             +\frac{24(A_\pm(\gamma)^2+\gamma^2/D^2)}{L^2}\right),\\
+M_-&:=\frac{N_-}{1+\eta(\gamma L)}\le M
+ \le\frac{N_+}{1-\eta(\gamma L)}=:M_+.
+\end{aligned}
+$$
+
+这里用到 $A\mapsto8+24A/L+24(A^2+\gamma^2/D^2)/L^2$ 在 $A\ge0$ 上递增。特别地，$M_-\ge4N_-/5>0$。保持同一实际见证的 $E,T$，还可在完整证书中使用此下界：对固定非负 $E,T$，函数 $x\mapsto\max\{x-T,0\}^2/(x+E)$ 在 $x>0$ 上单调不减（$x>T$ 时导数为 $(x-T)(x+T+2E)/(x+E)^2$）。所以
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
+$$
+
+**从谱稳定性到不依赖相位的距离证书（手工推导）。** 主质量的包络还可控制同一实际见证的全部系数，从而消去 $E,T$ 中对乘子相位的需求。继续假设 $\gamma\ge14$、$L\ge1$，且共轭两点确为重数至少为 $2$ 的零点，保留上述消去关系。将实系数写为 $z=(z_{\mathrm e,0},z_{\mathrm e,1},z_{\mathrm o,0},z_{\mathrm o,1})$，还原换基即得
+
+$$
+\begin{aligned}
+w_{+,0}&=\frac{e^{-ia/2}}2
+ \left(z_{\mathrm e,0}-iz_{\mathrm o,0}
+       -\frac{z_{\mathrm o,1}-iz_{\mathrm e,1}}2\right),\\
+w_{+,1}&=\frac{e^{-ia/2}}2
+       (z_{\mathrm o,1}-iz_{\mathrm e,1}),\qquad
+w_{-,k}=\overline{w_{+,k}}.
+\end{aligned}
+$$
+
+令 $r_0=(z_{\mathrm e,0},z_{\mathrm o,0})$、$r_1=(z_{\mathrm o,1},z_{\mathrm e,1})$，并置 $\mathcal R=R\oplus R$、$h=\mathcal R^{-1}z$。以下范数均为欧氏范数；三角不等式和二维 Cauchy–Schwarz 给出
+
+$$
+\begin{aligned}
+\sum_{\sigma,k}|w_{\sigma,k}|
+ &=\|r_0-r_1/2\|+\|r_1\|\\
+ &\le\|r_0\|+\tfrac32\|r_1\|\\
+ &\le\sqrt{56}
+       \sqrt{\|r_0\|^2/2+\|r_1\|^2/24}
+ =\sqrt{56}\,\|h\|.
+\end{aligned}
+$$
+
+最后一个不等式使用 $2+(3/2)^2\,24=56$。由 $P^{-1}=\mathcal R(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal R$，有 $h=(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal Rq$，故谱界与 $N\le N_+$ 给出
+
+$$
+\sum_{\sigma,k}|w_{\sigma,k}|
+ \le\frac{\sqrt{56N}}{1-\eta(a)}
+ \le C_w:=\frac{\sqrt{56N_+}}{1-\eta(a)}.
+$$
+
+这不要求实际余项共轭对称。为得到仅用标量余项常数的预算，取 $C_*\ge\max_{\sigma,k}\widetilde C_{s_\sigma,k}$、$D_*\ge\max_{\sigma,k}\widetilde D_{s_\sigma,k}$，其中 $\sigma=\pm$、$k=0,1$。前两阶核包络在共轭高度给出相同常数，所以可显式选择 $C_*=84\max\{1,d^{-1}+\nu\}$、$D_*=\max\{d_0^{\mathrm V},d_1^{\mathrm V}+\nu d_0^{\mathrm V}\}$，这里 $d=\sqrt{\gamma^2+25/4}$。沿用上文 $C_0=8\pi^2/9$，定义
+
+$$
+\begin{aligned}
+Q_*&=\frac{8C_*+C_*^2+65D_*^2}{L},\\
+B_*&=C_0\left[
+ \left(\frac25+\frac4{25L}\right)e^{-5L/2}
+ +\frac{C_*}{3}e^{-3L}\right].
+\end{aligned}
+$$
+
+因为 $\widetilde A_{s,0}=2$、$\widetilde A_{s,1}=4$ 且 $L\ge1$，每个 $\widetilde Q_{ab}\le Q_*$。同样，$I_0=(2/5)e^{-5L/2}$、$I_1/L=(2/5+4/(25L))e^{-5L/2}$，所以每个 $\widetilde B_{(s,k)}/L^k\le B_*$。于是同一见证的实际预算满足
+
+$$
+\begin{aligned}
+E&\le E_*:=C_w^2Q_*,\qquad T\le T_*:=C_wB_*,\\
+L\operatorname{dist}(g,V_L)^2
+ &\ge\frac{\max\{M_--T_*,0\}^2}{M_-+E_*}.
+\end{aligned}
+$$
+
+最后一步先放大 $E,T$，再使用已证的主质量单调性。代入上述显式 $C_*,D_*$，右侧只依赖 $\gamma,L$，可通过平方根、对数与指数的区间包络求值，不需要 $v$ 的相位或未指定的存在性常数。尾部矩 $65$、实际奇偶交叉误差及截断余项均已计入；若 $T_*\ge M_-$，证书只给出零下界。
+
+固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故 $M\to8/D$；在上述高度范围内 $M_\pm$ 也趋于同一值，恢复两个双零点的平方重数代价。固定的余项常数给出 $E_*=O(L^{-1})$、$T_*=O(e^{-5L/2})$，故完整下界同样趋于 $8/D$。$a\ge14$ 的稳定界不覆盖频率合流：$a\to0$ 时两个块均趋于奇异。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
 
 **首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
 

@@ -82,7 +82,29 @@ The numerator is the product of the eight signed sums $\sqrt{D_0}\pm\sqrt{D_1}\p
 
 If the pure-state test fails, only one radius needs testing for a mixed state. Put $U=\min_j(\sqrt{p_j}+\sqrt{q_j})$. Each radicand requires $|\sqrt{p_j}-\sqrt{q_j}|\le r\le\sqrt{p_j}+\sqrt{q_j}$. If any positive radius is feasible, there is a largest one because the conditions are closed at a positive endpoint. If this maximum lies below $U$, a small increase stays within all three intervals. Hence one side must equal the sum of the other three, since strict inequalities would persist under that increase. Such collinear sides already give a pure state. Once pure states have been excluded, the minimum rank is therefore two exactly when $U>0$ and the four lengths pass the test at $U$. All remaining pairs are infeasible. [Sextic, endpoint test and exact examples](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7235260192)
 
-Which phases can force a mixed preparation? At $t\equiv\pi\pmod{2\pi}$, $K=0$. At a positive endpoint $U$, one also has $\ell_j=0$ for at least one row. Closure forces the remaining two lengths to agree, so these sides too can close on a line. Every feasible pair at this phase thus admits a pure state. Every phase with $\sin t\ne0$ can force rank two. Take $\rho=\operatorname{diag}(1/2,1/2,0)$ and write $b=(e^{it}-1)/3$. Then $q_2=|b|^2$ and $q_0=q_1=(1-|b|^2)/2$. Positivity forces the third row and column to vanish, leaving only $z=\rho_{01}$ and its conjugate undetermined. Preserving $q_2$ forces $\operatorname{Re}z=0$, and preserving $q_0$ requires $\operatorname{Re}((b+|b|^2)z)=0$. Since $\operatorname{Im} b=\sin(t)/3\ne0$, this gives $z=0$. For instance, at $t=\pi/2$, the pair with $q=(7,7,4)/18$ uniquely determines this mixed state.
+Which phases can force a mixed preparation? At $t\equiv\pi\pmod{2\pi}$, $K=0$. At a positive endpoint $U$, one also has $\ell_j=0$ for at least one row. Closure forces the remaining two lengths to agree, so these sides too can close on a line. Every feasible pair at this phase thus admits a pure state. Every phase with $\sin t\ne0$ can force rank two. Take $\rho=\operatorname{diag}(1/2,1/2,0)$ and write $b=(e^{it}-1)/3$. Then $q_2=|b|^2$ and $q_0=q_1=(1-|b|^2)/2$. For instance, $t=\pi/2$ gives $q=(7,7,4)/18$. The zero in the up reading removes the third row and column, leaving one coherence for the down reading to determine.
+
+When does identifying a mixed state require a zero reading? Fix any two labeled three-dimensional mass bases with change of basis $V$, and suppose their readings come from a common rank-two state. The following hand derivation starts with a nonzero Jarlskog invariant $J$. A zero among the six probabilities then determines the preparation uniquely. If $p_a=0$, let $r,s$ be the two remaining indices. Positivity gives $\rho_{ai}=0$, leaving only $z=\rho_{rs}$ and its conjugate undetermined. With $\gamma_j=\overline{V_{rj}}V_{sj}$ we have
+
+$$
+q_j-\sum_i p_i|V_{ij}|^2=2\operatorname{Re}(\gamma_j z).
+$$
+
+Choose any two distinct down indices. After removing the factor of $2$, the real system for $\operatorname{Re}z,\operatorname{Im}z$ has determinant of magnitude $|J|$. Its solution also tests feasibility for normalized readings with a zero entry. The condition is $|z|^2\le p_rp_s$, with rank one at equality and rank two under strict inequality. A zero in $q$ exchanges the roles of the bases. [Signed quartet identity for three-dimensional unitaries](lean:D5/S3/Quantum/Gauge/CKMFlavorJarlskog4D.jarlskogQuartet_unitary_universal)
+
+Conversely, suppose all six probabilities are positive. Let the unit vector $w$ span $\ker\rho$ and put $d=V^*w$. Each measured basis vector lies outside the kernel, so $w$ and $d$ each have at least two nonzero coordinates. Choose such coordinates $w_r,w_s,d_j,d_k$ and put $h_{ij}=\bar w_i V_{ij}d_j$. The imaginary part of $h_{rj}h_{sk}\overline{h_{rk}h_{sj}}$ is $\pm |w_rw_sd_jd_k|^2J$, so some $h_{i\ell}$ has nonzero imaginary part. For the corresponding basis projectors $P_i,Q_\ell$, the matrix $H=i[P_i,Q_\ell]$ has zero diagonal in both bases and $w^*Hw=-2\operatorname{Im}h_{i\ell}$. Choose the sign of $H$ to make this expectation positive. The derivative of $\det(\rho+\varepsilon H)$ at zero is the product of the two positive eigenvalues of $\rho$ times $w^*Hw$. Both eigenvalues stay positive by continuity, so every sufficiently small $\varepsilon>0$ gives a positive-definite state with the same readings.
+
+When $J=0$, every feasible pair of readings admits a pure state. First rephase the rows and columns of $V$ to make it real. If one row has full support, make it real by column phases. The vanishing imaginary quartets then let one phase per remaining row make its entries real. Otherwise two distinct two-element supports intersect in one position and cannot belong to orthogonal rows. Hence some row has only one entry, leaving a two-dimensional unitary block that can also be rephased to be real. In these real bases the real part of any witness is real symmetric and positive semidefinite. The two diagonals have a common trace and impose at most five independent conditions on the six-dimensional space of real symmetric matrices. From a positive-definite witness, move in a nonzero direction preserving the readings until reaching the boundary of the trace-one positive semidefinite set. This gives a real witness $xx^T+yy^T$ of rank at most two. The unit vector $x+iy$ has the same probabilities in both bases. In the four-site family $J=2(1-\cos t)\sin t/27$, so a rank-two preparation is unique precisely when $\sin t\ne0$ and some reading vanishes. [Two-basis derivation and exact matrix checks](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7241337261)
+
+How far apart can two preparations be if one channel has a small probability? Fix either $t=2\pi/3$ or $t=-2\pi/3$ in the four-site model. Let $D(\delta)$ be the largest trace distance $\|\rho-\sigma\|_1/2$ between states that agree on all six readings and assign probability $p_0\le\delta$ to a specified up channel. Positivity explains the square-root scale. The two-by-two principal minors give $|\rho_{10}|^2+|\rho_{20}|^2\le p_0(1-p_0)$. At either phase we can rephase the bases to put the mixer in Fourier form or its complex conjugate. The state difference has zero diagonal and its three cyclic entries sum to zero. Bounding the differences in the two coherences touching channel zero therefore bounds the third. For these bases a hand calculation gives the exact diameter near zero,
+
+$$
+D(\delta)=\frac{\sqrt2+\sqrt6}{2}
+\left(2\sqrt{\delta(1-\delta)}-\sqrt2\,\delta\right),
+\qquad 0\le\delta\le\frac{1}{15+8\sqrt3}.
+$$
+
+For example, at $\delta=1/51$ a pure state and a rank-two state attain the maximum distance $3(1+\sqrt3)/17$. As the cap increases, the distance first reaches one at $\delta=1/6$. To see the pair at this threshold, take the zero-diagonal Hermitian matrix $G$ with $(G_{01},G_{12},G_{20})=(i,-2i,i)$ in the Fourier convention above. Since $G^3=6G$, the orthogonal pure-state projectors onto its two nonzero eigenspaces are $(G^2\pm\sqrt6\,G)/12$. Their difference is proportional to $G$, whose diagonal vanishes in both bases. Each gives first-channel probability $(G^2)_{00}/12=1/6$. [Sharp bounds for all caps and states attaining them](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7241613512)
 
 What if the down-sector mass basis rotates while the preparation stays fixed? Keep the up basis of the four-site example and write $\mathbf1=(1,1,1)^T$. Suppose we know its probability triple $p$ and the down-sector triples $q(t_1),q(t_2)$ at two calibrated phases, with $0,t_1,t_2$ distinct modulo $2\pi$. For a hand derivation in this finite model, let $\lambda=\mathbf1^*\rho\mathbf1/3$ be the probability along $\mathbf1/\sqrt3$ and put $z=\rho\mathbf1-\lambda\mathbf1$. Expanding the diagonal of $V(t)^*\rho V(t)$ and using $|e^{it}-1|^2=2(1-\cos t)$ gives
 
@@ -509,6 +531,66 @@ D_{\mathrm{plane}}-D_*&=8\sqrt6\,\mu^2c^3(U^2+V^2)\varepsilon^9
 $$
 
 At this ratio $v<c$, so $U>0$. Fixing the plane still incurs a strictly positive cost, now set by the second-order transverse gradients. [Derivation over complex bases and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
+
+A mass-squared shift along the original null lines preserves both mass eigenbases. The tuned shape near orthogonality responds to the changed spectral gaps (hand derivation). In the real family with $c=1$ above, keep the heavy lines, middle eigenvalues, and original tuning parameters. Add $\rho_j\varepsilon^k P_{j,0}$ to each sector, where $P_{j,0}$ projects onto its original null line and $\rho_j$ is a small nonnegative constant. Write $z_\varepsilon^\rho$ for the tuned shape at which the two local minima have equal cost and the near-plane branch preserves the normal. Let $z_\varepsilon^0$ denote the corresponding shape for rank-one light blocks. For $k\ge5$ and sufficiently small positive scales, set $\mu_0^2=1-t_0r_0$. Then
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\varepsilon^{k-4}J_0^{-1}
+\begin{pmatrix}
+0\\
+\bigl(\rho_u-2t_0r_0\rho_d/(t_0+r_0)\bigr)/(8\mu_0^2)
+\end{pmatrix}
++O(\varepsilon^{k-3}).
+$$
+
+Cayley conjugation from *Omega Mathematics* §5.1 and the truncated product from §8.1 account for the difference of four powers. The lightest eigenvalues shift the angle that balances the costs in the plane. This leaves a residual from the original linear balance in the second normalized transverse condition. An eighth-order mass-squared eigenvalue can therefore change the fourth-order shape coefficient. The smallest integer order that preserves this coefficient for arbitrary independent small lifts in the two sectors is nine. At fixed shape, the common leading shift in branch costs cancels. The leading direct change to the exchange parameter is $8\mu^2\rho_d\varepsilon^{k-2}/(t+r)$, with an $O(\varepsilon^{k-1})$ remainder. These expansions describe the two local minima. [Derivation of the critical order and matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245339395)
+
+The leading response cancels when the two sectors are lifted in a fixed ratio. Take $\rho_d>0$ and $\rho_u/\rho_d=2t_0r_0/(t_0+r_0)\simeq0.92743612$. As the unlifted shape drifts with $\varepsilon$, the imbalance reappears one order later. The change in the down-sector heavy–light gap enters at the same order. Substituting both contributions into the second transverse condition gives
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-3}w+O(\varepsilon^{k-2}),\qquad
+w\simeq(0.04109842,-0.01773144),\qquad k\ge5.
+$$
+
+A seventh-order lift changes the fourth-order shape coefficient, and an eighth-order lift postpones the first change to fifth order. For this fixed ratio, eight is the smallest integer order that preserves the original shape expansion through fourth order. [Jet derivation, lower-order bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245585701)
+
+A scale-dependent ratio can compensate for both the shape drift and the change in spectral gaps. Put $f(t,r)=2tr/(t+r)$ and choose $\rho_u(\varepsilon)/\rho_d=f(z_0)+B\varepsilon$, where
+
+$$
+B=Df(z_0)d+\mu_0^2t_0 f(z_0)+\frac{2\mu_0^2 r_0}{t_0+r_0}\simeq0.16027023.
+$$
+
+Substituting the second-order jet of the unlifted shape into the planar equal-cost equation and retaining the spectral-gap factor that reduces both the upper-sector transverse diagonal difference and off-diagonal coupling gives
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-2}w_2+O(\varepsilon^{k-1}),\qquad
+w_2\simeq(-0.19682036,0.08491586),\qquad k\ge5.
+$$
+
+For a sufficiently small fixed positive amplitude and this affine ratio, the smallest integer order preserving the original fourth-order expansion drops to seven. A sixth-order lift still changes the fourth-order coefficient. [Second-order response, nonzero interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245873559)
+
+Adding $B_2\varepsilon^2$ to the ratio cancels this term in the second transverse condition. Set $B_2=-8\mu_0^2(J_0w_2)_2\simeq-0.76753422$. For $k\ge5$, the shape shift at equal cost of the two local minima is
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\rho_d\varepsilon^{k-1}w_3+O(\varepsilon^k),\qquad
+w_3\simeq(-0.30467684,0.21590651).
+$$
+
+The smallest integer order that preserves the fourth-order expansion is now six. A fifth-order lift still changes the fourth-order shape. Along the original shape, the first transverse condition responds to the reduction of both the down-sector off-diagonal entry and its diagonal difference, and to the change in the up-sector off-diagonal entry in the denominator. The coefficient of $\rho_d\varepsilon^{k-1}$ is $(t_0r_0-2)/(t_0+r_0)<0$. It depends only on the constant term of the ratio, so higher-order terms in the ratio cannot cancel the fourth-order residual left by a fifth-order lift. [Jet derivation of both transverse conditions, interval certificate, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245999516)
+
+Under a sixth-order lift, the two branches still account for all globally minimizing complex bases at finite scales (hand derivation). Take $t\in[0.78,0.79]$, $r\in[1.13,1.14]$, and $|\eta|\le2$. At each fixed scale, hold the amplitudes $0\le\rho_u,\rho_d\le1$ fixed as $\eta$ varies. This box includes the quadratic ratio above. Using the lifted up-sector endpoint cost as a common reference preserves the zeroth- and first-order jets of both scaled costs in the original Cayley coordinates. Adjusting the trial angle in the same branch by the first-order down-sector correction leaves a first-order term proportional to the displacement and a second-order remainder in the up-sector comparison. The leading cost grows quadratically with the displacement. For $0<\varepsilon\le2\times10^{-8}$, column permutations and phase changes bring every globally minimizing complex basis within $3600\varepsilon\le7.2\times10^{-5}$ of one of the two original centers in the six scaled coordinates. After elimination of the planar angle, each branch has one local minimum, and the smallest eigenvalue of its reduced Hessian exceeds $1.73$. At fixed shape the branches exchange once as $\eta$ varies. At that point they account for all global optima. [Within-branch comparison, curvature bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246484159)
+
+For $0<\varepsilon\le10^{-12}$ and fixed amplitudes, along the actual exchange curve there is exactly one shape $z_\varepsilon^\rho$ in the box centered at $z_0$ with half-width $10^{-3}$ where a planar basis attains the minimum over complex bases. Its distance from the rank-one shape $z_\varepsilon^0$ satisfies $\|z_\varepsilon^\rho-z_\varepsilon^0\|_\infty<2\times10^4\varepsilon^2$. For the quadratic ratio above, let $a=\rho_d$. Then
+
+$$
+\|z_\varepsilon^\rho-z_\varepsilon^0-a\varepsilon^5w_3\|_\infty<1.3\times10^{11}\varepsilon^6.
+$$
+
+The two shapes with this ratio differ by less than $0.45\varepsilon^5$, and the lifted shape differs from the original fourth-order approximation by less than $37\varepsilon^5$. A cancellation in the cost difference at the exchange delays the shift of the exchange parameter to fourth order. Propagating this error through the two transverse conditions and using the inverse Jacobian at the limiting shape gives a contraction and the stated finite-scale bound. [Planar elimination, contraction bounds, and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7246334263)
 
 When the angle and the two mass bases stay fixed, how quickly does the minimum defect approach $F$ as the middle mass-squared eigenvalues tend to zero? Let $D_*$ be the minimum defect of the fixed pair over all rotation eigenbases. Set the two normalized middle mass-squared eigenvalues to $a\varepsilon,b\varepsilon$, with $a,b>0$, and fix $0<\theta<\pi/2$. Write $\lambda_u=|V_{ub}|^2/\sin^2\theta$ and $\lambda_d=|V_{td}|^2/\sin^2\theta$ for the squared projection lengths of the lightest up- and down-type mass lines onto the top–bottom plane. A direct derivation gives
 

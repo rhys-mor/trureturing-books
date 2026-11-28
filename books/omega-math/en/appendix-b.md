@@ -389,6 +389,76 @@ $$
               -v'(s)\frac{s-1}{s^2}\right).
 $$
 
+**Explicit constants for the first two remainders (literature kernel formulas and manual derivation).** Numerical use requires concrete envelopes in place of existence constants. We derive them from the kernel formulas in §4, Theorems 4.7–4.11 of the same version of Burnol's paper. Write $\mathcal M f(t)=t^{-1}\int_0^tf(u)du$ and let $\mathcal U$ be the source's unitary operator satisfying $\mathcal V=(I-\mathcal M)^2\mathcal U$, with scalar multiplier $U(s)=((1-s)/s)^2v(s)$. For $s=1/2+i\gamma$, $|\gamma|\ge14$, define
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\quad r=\sqrt D,\quad d=|s+2|=\sqrt{\gamma^2+25/4},\\
+A_+&=\log\frac r{2\pi}+\frac1D+\frac1{\gamma^2},\quad
+\nu=A_++\frac3{2D},\quad \mu=A_++\frac1{2D}.
+\end{aligned}
+$$
+
+The digamma derivation below gives $0<A\le A_+$, $v'/v=A+3/(2D)$ and $U'/U=A-1/(2D)$, hence $|v'/v|\le\nu$ and $|U'|\le\mu$; here $|U|=1$. For the pointwise continuation $\varphi_{s,k}$ of $\mathcal U\psi_{s,k}$, the source's integration by parts gives, for $k=0,1$,
+
+$$
+\begin{aligned}
+\varphi_{s,0}(t)&=\frac{\sin(2\pi t)}{\pi t}
+ +\frac{s}{\pi t}\int_1^\infty u^{s-2}\sin(2\pi tu)du,\\
+\varphi_{s,1}(t)&=\frac1{\pi t}\int_1^\infty
+ (1+s\log u)u^{s-2}\sin(2\pi tu)du.
+\end{aligned}
+$$
+
+The zeroth-order formula retains its boundary term. Absolute integration using $\int_1^\infty u^{-3/2}du=2$ and $\int_1^\infty u^{-3/2}\log u\,du=4$ gives $|\varphi_{s,k}(t)|\le b_k^{\mathrm U}/t$ for $t\ge1$, where $b_0^{\mathrm U}=(1+2r)/\pi$ and $b_1^{\mathrm U}=2b_0^{\mathrm U}$. On the small interval the same kernel expands as
+
+$$
+\varphi_{s,k}(t)-\frac{d^k}{ds^k}(U(s)t^{-s})
+ =2(-1)^kk!\sum_{j\ge1}
+ \frac{(-1)^j(2\pi t)^{2j}}{(2j+1)!}
+ \frac{2j}{(s+2j)^{k+1}}\quad(k=0,1).
+$$
+
+The series converges absolutely and uniformly on $0\le t\le1$. Since $2j/|s+2j|\le1$ and $|s+2j|\ge d$, the respective remainders are at most $c_k^{\mathrm U}t^2$, where $c_0^{\mathrm U}=84$ and $c_1^{\mathrm U}=84/d$. The constant $84$ has a direct rational check: put $a_j=(44/7)^{2j}/(2j+1)!$ and $q=(44/7)^2/(28\cdot29)<1$. Using $2\pi<44/7$ and the ratio bound after term $13$ gives
+
+$$
+2\sum_{j\ge1}\frac{(2\pi)^{2j}}{(2j+1)!}
+ <2\sum_{j=1}^{12}a_j+\frac{2a_{13}}{1-q}<84.
+$$
+
+Applying $(I-\mathcal M)^2$ termwise multiplies each $t^{2j}$ coefficient by $(2j/(2j+1))^2\le1$, so the remainder of $\Phi_{(s,k)}$ relative to its original principal term $P_{(s,k)}$ also satisfies the bound $c_k^{\mathrm U}t^2$. For the tail we must integrate the whole $\varphi_{s,k}$. Its small-interval principal term and remainder give the bounds
+
+$$
+\begin{aligned}
+J_0&=2+c_0^{\mathrm U}/3,& K_0&=4+c_0^{\mathrm U}/9,\\
+J_1&=4+2\mu+c_1^{\mathrm U}/3,&
+K_1&=16+4\mu+c_1^{\mathrm U}/9,
+\end{aligned}
+$$
+
+for $\int_0^1|\varphi_{s,k}(t)|dt$ and $\int_0^1|\varphi_{s,k}(t)|\log(1/t)dt$, respectively. With $y=\log t\ge0$, two Hardy averages give
+
+$$
+\begin{aligned}
+|\mathcal M\varphi_{s,k}(t)|&\le(J_k+b_k^{\mathrm U}y)/t,\\
+|\mathcal M^2\varphi_{s,k}(t)|&\le(K_k+J_ky+b_k^{\mathrm U}y^2/2)/t.
+\end{aligned}
+$$
+
+In particular, Fubini's formula supplies the weight $\log(1/t)$ in the second average's integral over $0<t<1$; that contribution is retained. Thus admissible constants are
+
+$$
+\begin{aligned}
+d_0^{\mathrm V}&=b_0^{\mathrm U}+8+7c_0^{\mathrm U}/9,\\
+d_1^{\mathrm V}&=b_1^{\mathrm U}+24+8\mu+7c_1^{\mathrm U}/9,\\
+\widetilde C_{s,0}&=84,&\widetilde C_{s,1}&=84(d^{-1}+\nu),\\
+\widetilde D_{s,0}&=d_0^{\mathrm V},&
+\widetilde D_{s,1}&=d_1^{\mathrm V}+\nu d_0^{\mathrm V}.
+\end{aligned}
+$$
+
+Indeed, the numerator bounding $|(I-\mathcal M)^2\varphi_{s,k}(t)|$ is $b_k^{\mathrm U}+2J_k+K_k+(2b_k^{\mathrm U}+J_k)y+b_k^{\mathrm U}y^2/2$; each coefficient is bounded by the corresponding coefficient of $(b_k^{\mathrm U}+2J_k+K_k)(1+y)^2$. The last two lines also apply the triangular change of basis with $|u|=1$ and $|u'|=|v'/v|\le\nu$. These normalized constants therefore satisfy both the stronger small-interval remainder bound $|\widetilde R_{s,k}(t)|\le\widetilde C_{s,k}t^2$ and the preceding full-half-line tail bound. They are explicit at every $|\gamma|\ge14$ and grow with height; arithmetic annihilation still requires actual zeros and the corresponding multiplicities.
+
 **Choosing the witness direction from the complete target moments (manual derivation).** The first moment can help choose the witness rather than being charged entirely as error. Assume that $s=1/2+i\gamma$ is an actual zero of multiplicity at least $2$, and retain the annihilation assumptions for the actual approximation space above. Use only the first two normalized jets at this zero. Set
 
 $$
@@ -490,6 +560,32 @@ $$
 
 The full integration needs only three moments: $\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$, differentiation in $a$ gives $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$, and a second derivative gives $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$. The trigonometric square identities and $\int y^2dy=1/12$ give every block entry; mixed even-odd integrals vanish. Both blocks are positive definite for every $a>0$. A linear dependence between the two even functions has zero coefficients by evaluating the function and its second derivative at $y=0$. For the odd pair, the first and third derivatives at $0$ give a coefficient matrix of determinant $-2a^3\ne0$. A nonzero continuous function has strictly positive squared integral, so this function independence proves positive definiteness.
 
+Positive definiteness can also be quantified away from coalescing frequencies. Set $R=\operatorname{diag}(\sqrt2,\sqrt{24})$, $A_{\mathrm e}=RP_{\mathrm e}R$, $A_{\mathrm o}=RP_{\mathrm o}R$, and write $u=\sin a$, $t=\cos a$. Direct substitution gives
+
+$$
+\begin{aligned}
+A_{\mathrm e}-I
+ &=\frac1a\begin{pmatrix}u&-\sqrt3t\\-\sqrt3t&-3u\end{pmatrix}\\
+ &\quad+\frac1{a^2}\begin{pmatrix}0&\sqrt3u\\\sqrt3u&-6t\end{pmatrix}
+  +\frac1{a^3}\begin{pmatrix}0&0\\0&6u\end{pmatrix},\\
+A_{\mathrm o}-I&=-J(A_{\mathrm e}-I)J,\qquad
+J=\operatorname{diag}(1,-1).
+\end{aligned}
+$$
+
+The three numerator matrices have Euclidean operator norms at most $3,6,6$: the first two have eigenvalues $-u\pm\sqrt{3+u^2}$ and $-3t\pm\sqrt{3+6t^2}$, respectively, and $u^2+t^2=1$. Thus both blocks satisfy
+
+$$
+\begin{aligned}
+\|A_{\mathrm e}-I\|,\ \|A_{\mathrm o}-I\|
+ &\le\eta(a):=\frac3a+\frac6{a^2}+\frac6{a^3},\\
+\eta(a)&\le\eta(14)=\frac{339}{1372}<\frac14
+ \qquad(a\ge14).
+\end{aligned}
+$$
+
+Every eigenvalue of either scaled block therefore lies in $[1-\eta(a),1+\eta(a)]\subset[3/4,5/4]$, and its inverse has operator norm at most $(1-\eta(a))^{-1}<4/3$. These bounds concern the scaled principal matrices; actual remainders retain the budgets below.
+
 **Targets and actual errors in the same coordinates.** Put $b=\widetilde\beta_{s_+,0}$ and retain the complete first target moment:
 
 $$
@@ -541,8 +637,91 @@ $$
 
 For the exact principal model and every nonzero complex column $h$, Cauchy–Schwarz in the positive definite inner product gives
 $|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$, with equality at $h=P^{-1}q$. This is optimality for the **principal model** only: the actual Gram matrix's mixed parity blocks need not vanish. All such errors and the tail moment $65$ remain in $E$, and the cutoff errors remain in $T$.
-For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence
-$M=2|p_0|^2+24|p_1|^2+o(1)\to8/(1/4+\gamma^2)$, recovering the squared-multiplicity cost of two double zeros. Both blocks become singular as $a\to0$, so pointwise invertibility supplies no uniform stability. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
+
+The scaled spectral bounds also enclose the principal mass without knowing the multiplier's phase. Since $P_{\mathrm e}^{-1}=RA_{\mathrm e}^{-1}R$, with the same identity for the odd block, the inverse spectral bounds give
+
+$$
+\frac{N}{1+\eta(a)}\le M\le\frac{N}{1-\eta(a)},\qquad
+N=\|Rq_{\mathrm e}\|^2+\|Rq_{\mathrm o}\|^2
+ =2|p_0|^2+24|p_1|^2\quad(a\ge14).
+$$
+
+Take $\gamma\ge14$, $L\ge1$. Write $D=1/4+\gamma^2$ and use $A_\pm(\gamma)$ and $0<A_-\le A(\gamma)\le A_+$ from the digamma derivation below. Since $|b|^2=1/D$ and $p_1=p_0(-1/2-(A(\gamma)+i\gamma/D)/L)$, the phase cancels completely from $N$. Consequently,
+
+$$
+\begin{aligned}
+N_\pm&=\frac1D\left(8+\frac{24A_\pm(\gamma)}L
+             +\frac{24(A_\pm(\gamma)^2+\gamma^2/D^2)}{L^2}\right),\\
+M_-&:=\frac{N_-}{1+\eta(\gamma L)}\le M
+ \le\frac{N_+}{1-\eta(\gamma L)}=:M_+.
+\end{aligned}
+$$
+
+Here $A\mapsto8+24A/L+24(A^2+\gamma^2/D^2)/L^2$ is increasing for $A\ge0$. In particular, $M_-\ge4N_-/5>0$. Retaining $E,T$ for the same actual witness, this lower bound also enters the complete certificate: for fixed nonnegative $E,T$, the function $x\mapsto\max\{x-T,0\}^2/(x+E)$ is nondecreasing on $x>0$ (its derivative for $x>T$ is $(x-T)(x+T+2E)/(x+E)^2$). Therefore
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
+$$
+
+**From spectral stability to a phase-independent distance certificate (manual derivation).** The principal-mass enclosure also controls every coefficient of the same actual witness, removing the need for the multiplier's phase in $E,T$. Continue to assume $\gamma\ge14$, $L\ge1$ and actual conjugate zeros of multiplicity at least $2$, retaining the annihilation relations above. Write the real coefficients as $z=(z_{\mathrm e,0},z_{\mathrm e,1},z_{\mathrm o,0},z_{\mathrm o,1})$. Undoing the change of basis gives
+
+$$
+\begin{aligned}
+w_{+,0}&=\frac{e^{-ia/2}}2
+ \left(z_{\mathrm e,0}-iz_{\mathrm o,0}
+       -\frac{z_{\mathrm o,1}-iz_{\mathrm e,1}}2\right),\\
+w_{+,1}&=\frac{e^{-ia/2}}2
+       (z_{\mathrm o,1}-iz_{\mathrm e,1}),\qquad
+w_{-,k}=\overline{w_{+,k}}.
+\end{aligned}
+$$
+
+Put $r_0=(z_{\mathrm e,0},z_{\mathrm o,0})$, $r_1=(z_{\mathrm o,1},z_{\mathrm e,1})$, $\mathcal R=R\oplus R$ and $h=\mathcal R^{-1}z$. All norms below are Euclidean. The triangle inequality and two-dimensional Cauchy–Schwarz give
+
+$$
+\begin{aligned}
+\sum_{\sigma,k}|w_{\sigma,k}|
+ &=\|r_0-r_1/2\|+\|r_1\|\\
+ &\le\|r_0\|+\tfrac32\|r_1\|\\
+ &\le\sqrt{56}
+       \sqrt{\|r_0\|^2/2+\|r_1\|^2/24}
+ =\sqrt{56}\,\|h\|.
+\end{aligned}
+$$
+
+The last inequality uses $2+(3/2)^2\,24=56$. Since $P^{-1}=\mathcal R(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal R$, we have $h=(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal Rq$. The spectral bounds and $N\le N_+$ therefore give
+
+$$
+\sum_{\sigma,k}|w_{\sigma,k}|
+ \le\frac{\sqrt{56N}}{1-\eta(a)}
+ \le C_w:=\frac{\sqrt{56N_+}}{1-\eta(a)}.
+$$
+
+This requires no conjugate symmetry of the actual remainders. To obtain budgets using only scalar remainder constants, take $C_*\ge\max_{\sigma,k}\widetilde C_{s_\sigma,k}$ and $D_*\ge\max_{\sigma,k}\widetilde D_{s_\sigma,k}$, where $\sigma=\pm$ and $k=0,1$. The first two kernel envelopes give the same constants at conjugate heights, so an explicit choice is $C_*=84\max\{1,d^{-1}+\nu\}$ and $D_*=\max\{d_0^{\mathrm V},d_1^{\mathrm V}+\nu d_0^{\mathrm V}\}$, with $d=\sqrt{\gamma^2+25/4}$. Retaining $C_0=8\pi^2/9$ from above, define
+
+$$
+\begin{aligned}
+Q_*&=\frac{8C_*+C_*^2+65D_*^2}{L},\\
+B_*&=C_0\left[
+ \left(\frac25+\frac4{25L}\right)e^{-5L/2}
+ +\frac{C_*}{3}e^{-3L}\right].
+\end{aligned}
+$$
+
+Since $\widetilde A_{s,0}=2$, $\widetilde A_{s,1}=4$ and $L\ge1$, every $\widetilde Q_{ab}\le Q_*$. Likewise, $I_0=(2/5)e^{-5L/2}$ and $I_1/L=(2/5+4/(25L))e^{-5L/2}$, so every $\widetilde B_{(s,k)}/L^k\le B_*$. Thus the actual budgets for the same witness satisfy
+
+$$
+\begin{aligned}
+E&\le E_*:=C_w^2Q_*,\qquad T\le T_*:=C_wB_*,\\
+L\operatorname{dist}(g,V_L)^2
+ &\ge\frac{\max\{M_--T_*,0\}^2}{M_-+E_*}.
+\end{aligned}
+$$
+
+The last step first enlarges $E,T$, then uses the proved monotonicity in the principal mass. Substituting the explicit $C_*,D_*$ above leaves a right-hand side depending only on $\gamma,L$, evaluable through interval enclosures for square roots, logarithms and exponentials, with no multiplier phase or unspecified existence constants. The tail moment $65$, actual mixed-parity errors and cutoff remainder are all retained. If $T_*\ge M_-$, the certificate gives only the zero lower bound.
+
+For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence $M\to8/D$; in the stated height range, $M_\pm$ tend to the same value, recovering the squared-multiplicity cost of two double zeros. Fixed remainder constants give $E_*=O(L^{-1})$ and $T_*=O(e^{-5L/2})$, so the complete lower bound also tends to $8/D$. The stability bound for $a\ge14$ does not cover coalescing frequencies: both blocks become singular as $a\to0$. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
 
 **The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
 
