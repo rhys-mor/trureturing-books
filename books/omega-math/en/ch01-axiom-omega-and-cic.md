@@ -172,6 +172,26 @@ $$
 Exchanging $x,y$ and $w,v$ simultaneously reverses the sign of $d$, so take $a\ge b$. First omit $v$. Split the four weights into their symmetric and antisymmetric parts under the simultaneous exchange of $x,z$ and $y,w$. This gives two binary quadratic forms whose determinant bounds yield the three cases. Conversely, in each case one can choose rational four-point readings with $c=0$ and $b<1$. To give the fifth point readings $a,t$ against $y,z$, take its projection onto their span with coefficients $(a-bt)/(1-b^2)$ and $(t-ba)/(1-b^2)$. The four-point form guarantees that the slack needed to bring the fifth diagonal entry up to $1$ is nonnegative. The full proof is checked by the Lean kernel.
 :::
 
+Start with the two differences $p=e_0-e_1$ and $r=e_2-e_3$. For any four-point table $G$, assigning opposite weights within each pair gives the vector $up+vr$. Its quadratic form retains three coefficients, $a=p^{\mathsf T}Gp$, $b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$ and $c=r^{\mathsf T}Gr$. Even for a nonsymmetric table, adding both mixed readings gives the coefficient of $uv$.
+
+::: {.theorem #thm-ch01-binary-difference-discriminant title="A positive leading coefficient and a nonpositive discriminant" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}
+Let $R$ be a linearly ordered commutative ring and $a,b,c\in R$. If $a>0$ and $b^2-4ac\le0$, then $q(u,v)=au^2+buv+cv^2\ge0$ for every $u,v\in R$.
+:::
+
+::: {.proof}
+Completing the square gives $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$. Both terms on the right are nonnegative. Since $4a>0$, it follows that $q(u,v)\ge0$. The full proof is checked by the Lean kernel.
+:::
+
+**The rational criterion (hand derivation).** Testing the axes shows that $a,c\ge0$ are necessary. For $a>0$, the choice $(u,v)=(-b,2a)$ gives $a(4ac-b^2)\ge0$. For $a=0$, any $b\ne0$ would give $q=-1$ at $v=1$, $u=-(c+1)/b$. Thus $b^2\le4ac$ is necessary as well. Conversely, these three inequalities imply nonnegativity everywhere by the theorem when $a>0$. When $a=0$ they force $b=0$, leaving $cv^2\ge0$.
+
+The five-point table allows $d=13/20$ at $t=3/5$. If the readings come from a common transport space, take the reflected point $w'=[x,z,y]$. Left translation by $[x,z,\cdot]$ sends $(z,y)$ to $(x,w')$, and right translation by $[\cdot,z,y]$ sends $(z,x)$ to $(y,w')$. By cancellation in Law I, invariance in Law II and symmetry of the readings, $\kappa(x,w')=\kappa(y,z)$ and $\kappa(y,w')=\kappa(x,z)$. In the order $(x,y,z,w')$, the reflection identities express the three coefficients in terms of differences of readings.
+
+::: {.remark #rem-ch01-reflected-four-point-contrast title="Two differences in a reflected four-point table (hand derivation)"}
+Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diagonal entries one, $G_{03}=G_{12}$ and $G_{13}=G_{02}$. Write $A=1-G_{01}$, $C=1-G_{23}$ and $d=G_{02}-G_{12}$. At the weight vector $(u,-u,v,-v)^{\mathsf T}$ the quadratic form expands to $2Au^2+4duv+2Cv^2$. The rational discriminant criterion shows that it is nonnegative for every $u,v\in\mathbb Q$ exactly when $A,C\ge0$ and $d^2\le AC$.
+:::
+
+In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
+
 **Five-point feasibility and global extension (hand derivation).** Take $t=4/5$, $a=b=c=e=0$, and $r=7/25$. Then $G$ splits into two orthogonal Gram blocks. The first two points have vectors $(1,0),(4/5,3/5)$ and the last three have vectors $(1,0),(4/5,3/5),(4/5,-3/5)$, so $G$ is positive semidefinite.
 
 Suppose these data came from a global model satisfying Laws I and II. The map $T(u)=[x,y,u]$ has inverse $T^{-1}(u)=[y,x,u]$ and preserves the reading. Write $u_j$ for the Gram vectors at $T^jz$. The squared norm of $u_{-1}-2t u_0+u_1$ is $2(1+r-2t^2)=0$. Positive semidefiniteness makes this combination orthogonal to $u_2$, so
