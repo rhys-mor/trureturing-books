@@ -91,3 +91,14 @@ $$
 $$
 
 First-order terms cancel between symmetric zeros at each height. The inner strip contributes at most a quarter of the real-axis sum of $B$. Integrating $u^2e^{Cnu}$ against the outer tail and multiplying by $n^2$ gives $O(TLw_0)$. Apply this comparison to $B$ first to absorb the inner-strip error, then to the brackets $P^\pm$. The $O(N(T)r/n)$ error in their means and the error from the return to the real axis give the stated bound. [Weighted second moment and Green's identity](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234629760) · [Dyadic height cutoff](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234728563)
+
+**Rotated ellipse windows (ARGUED).** Linearization at a simple blind point selects two principal axes whose directions depend on the layout. In radians let the closed ellipse $E$ have semiaxes $r/2\le s\le r\le r_0$ for a sufficiently small fixed $r_0$. Put $h=2\pi/n$ and take $s\ge C/L$ with $C$ fixed and large enough that $h\le s/2$. Mark the perimeter, of length at most $2\pi r$, at arclength intervals of at most $h/2$. Its $h$-neighborhood is covered by $O(r/h)$ balls of radius $2h$. Each ball is covered by a fixed number of balls of radius $h/2$. Through the center of each smaller ball draw the boundary of an auxiliary disc of radius $2h$. Its boundary tube of width $h$ contains the smaller ball. Projection to the torus preserves the cover. Convolving the indicator inequality with the same nonnegative slow kernel bounds the ellipse boundary weight pointwise by the sum of the disc boundary weights. Each disc weight has mean $O(h^2)$, so summing the weighted tail bounds above costs total mass $O((r/h)h^2)=O(rh)$.
+
+Use the fast kernel on the fixed coordinate axes for every orientation. A displacement crossing the ellipse boundary must reach at least the distance to the nearest boundary point, and the ball of radius $h/2$ about that point lies in the tube. These two distance bounds give the same brackets and complex second-derivative estimate uniformly under rotation. Applying the modewise Landau estimate and the disc-weighted tail above, absorb the inner-strip error for the boundary weight first and then bracket the closed window. This gives
+
+$$
+\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\}
+=N(T)\frac{rs}{4\pi}+O(Tr).
+$$
+
+The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.
