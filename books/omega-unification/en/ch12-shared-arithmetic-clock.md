@@ -153,6 +153,20 @@ A three-band mass close to its lower bound also constrains the later readings jo
 
 A seven-point radial clock tests the converse. Use the six certified contact points and one point at height $2\times10^{17}$. The clock matches all six input cells and has $p(B)-W\approx9.26656\times10^{-11}$. The other five readings take their higher codes while reading 11 takes its lower code. Attaining all six higher codes in the radial relaxation requires a maximum height above a threshold of about $8.68908\times10^{17}$. Whether the original selector admits a zero above that threshold remains open. [Finite witness](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244293318) · [Height threshold certificate](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
 
+A single set of weights gives all six higher codes over a height interval. Order the six certified contact points by decreasing height and prepend a point at height $H$. Divide the seven numerators below by $2^{100}$ to obtain positive weights summing to one. For every $H$ in the closed interval $[2\times10^{18}-5\times10^9,\,2\times10^{18}+5\times10^9]$, all six inputs stay in their 44-bit cells and readings 7 through 12 all take their higher codes. [Six contact brackets](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7241561192) · [Higher codes and height thresholds](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
+
+| Support point (decreasing height) | Weight numerator |
+| --- | ---: |
+| Highest point $H$ | 493226662935656816640977096466 |
+| Contact 1 | 3185924747830737335925830144 |
+| Contact 2 | 70896424975952774426527067490 |
+| Contact 3 | 403192688875434022960704606359 |
+| Contact 4 | 44446720166282533301362016038 |
+| Contact 5 | 252702178467971881536219641600 |
+| Contact 6 | 59100635294986947279 |
+
+The kernel $\gamma^2/(\gamma^2+j^2A^2)$ increases with height $\gamma>0$. Exact rational evaluation at the endpoints of the height brackets gives clearance exceeding $4.65\times10^{-25}$ from either boundary of every input cell and $3.54\times10^{-19}$ from either boundary of every higher held-out cell. The highest point and contacts 2 through 5 belong to $B$, so $p(B)-W$ is constant in $H$ and leaves more than $1.59\times10^{-13}$ of the $10^{-10}$ budget unused. Two earlier eligible-zero clocks with their highest point near $6.3\times10^{16}$ also meet the mass budget and give all six lower codes. If the original cut-9 selector accepts any zero in the displayed interval, the tabulated weights give a clock on actual zeros with all six higher codes. Existence of an eligible zero in that interval remains open. [Actual-zero witnesses for the lower codes](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244847832)
+
 With the six exact inputs, over $99.931\%$ of the total mass splits into three peaks of roughly $23.44\%$, $37.4\%$, and $39.1\%$. No single zero can hold more than $39.1568\%$ of $p$ or $39.0755\%$ of $\nu$ (nearly halving the $68.6803\%$ cap from two flavor probabilities alone). At or below this scale, the top band forces support on zeros of index at least $106{,}969{,}920{,}543{,}671$ and puts over $23.893\%$ of mass above $\gamma = 1.5 \times 10^{13}$, while a strictly positive residual weight $p(\gamma < 2 \times 10^8) > 2.44066534 \times 10^{-11}$ remains forced at the bottom.
 
 ::: {.remark #rem-ou-ch12-stiffness-sensitivity title="Neutral-Shell Stiffness Sensitivity and Unmaskable Response Drops"}
