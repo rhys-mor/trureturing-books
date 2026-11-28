@@ -379,6 +379,16 @@ $$
 
 因而当 $0<\delta\le10^{-8}$ 时，实际面积比同测度下的二次参照多 $0.216J_*\delta^{5/2}$ 至 $0.760J_*\delta^{5/2}$。强凸性和垂直方向的代价界把每条完整切片夹在两枚预算根之间。写逆位移为 $\psi(z)=s(z)-s_*$，则切片差来自在 $z=\pm\sqrt q$ 处相减的 $\Delta(z)=e^{z^2+\psi(z)}-e^{z^2+\sqrt{2a/b}\,z}$。两个指数的一次格相同，成对取差又消去偶次格。因此归一化切片差是 $\Delta'''/3$ 的非负加权平均。以阈值为中心，借《OMEGA 数学》§8.1–8.2 的有限卷积与复合包住三阶导数，便可在整个条带上判正。进一步夹定阈值处的三次格与五阶余项，得到上面的双侧界。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [完整切片的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2682#issuecomment-7244827839)
 
+给这类配对布局加入硬上限 $t_4\le-\rho$，且固定总变差预算 $B=1\,030\,993.778$，第三截止还能在多大的区间内移动？**手工推导与区间计算。** 记 $\rho_*$ 为预算允许的最大收紧量，$s=t_3$，$V(s,\rho)=T(s,-\rho)$ 为消去前两点及权重后在上限处的代价。取阈值附近的正收紧量 $0<\rho\le\rho_*$。此时上限 $t_4=-\rho$ 满足严格符号条件。提高 $t_4$ 会降低代价，所以第三坐标的可行集为闭区间 $V(s,\rho)\le B$，两端的布局均用尽预算且达到第四截止上限。若 $\rho=0$，严格条件 $t_4<0$ 排除了上限处的布局，可行集相应为严格子水平集 $V(s,0)<B$。
+
+令 $\delta=\rho_*-\rho>0$。在阈值极小点，记 $a=V_\rho>0$、$b=V_{ss}>0$。等预算曲线以第三坐标为横轴时有二阶极大值，曲率为 $-b/a$。将第三坐标的位移乘以一个正的解析因子，等预算方程就化为该乘积的平方等于 $\delta$。两端对应同一个解析逆在 $\pm\sqrt{\delta}$ 处的值，相减消去偶次项，故区间宽度为
+
+$$
+2\sqrt{2a/b}\,\sqrt{\delta}+O(\delta^{3/2}).
+$$
+
+用《OMEGA 数学》第 7 章的截断乘积与有限逆处理实系数热响应，得到首项系数 $2.07715817<2\sqrt{2a/b}<2.07715819$。在 $0<\delta\le10^{-10}$ 内，实际宽度介于 $2.075\sqrt{\delta}$ 与 $2.080\sqrt{\delta}$。 [二阶射流](https://github.com/the-omega-institute/trureturing-books/blob/1ff32194d87412533d2c0f09f368323188a5f23e/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [投影推导与端点复算](https://github.com/the-omega-institute/trureturing-books/issues/2438#issuecomment-7243033023)
+
 共同标度的驻定仍允许对单个截止的移动高度敏感。对单独检验截止敏感性的四点算例，移动最敏感的截止，相对移动不到 $8.6\times 10^{-120}$ 曲率就已转负，比上表的通用上界小 $800$ 倍以上，与 $311$ 单态实例同量级，截止之间的比值须精确到约 $120$ 位。$10^{-122}$ 的微调没有减少，只是转移并分摊到截止比值与权重上（[共同标度驻定及其代价](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/%E4%B8%A4%E7%82%B9%E6%88%AA%E6%AD%A2%E5%9C%A8%E5%8C%B9%E9%85%8D%E7%89%9B%E9%A1%BF%E9%A1%B9%E6%97%B6%E4%B8%8D%E8%83%BD%E9%A9%BB%E5%AE%9A%E7%9C%9F%E7%A9%BA%E8%AF%BB%E6%95%B0%E8%80%8C%E5%9B%9B%E7%82%B9%E6%B5%8B%E5%BA%A6%E5%AF%B9%E5%85%B1%E5%90%8C%E6%88%AA%E6%AD%A2%E6%A0%87%E5%BA%A6%E4%B8%80%E9%98%B6%E9%A9%BB%E5%AE%9A.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/ch39-cutoff-scale-stationarity.py)）。
 
 改用原来的平方截止坐标时，面积元为 $dx_3\,dx_4=e^{s-r}ds\,dr$。记实际面积为 $A_x$，并用同一面积元计算二次边界 $r=\rho_*-b(s-s_*)^2/(2a)$ 在同一硬上限下的面积 $A_{x,2}$。令 $J_*=e^{s_*-\rho_*}$。**手工推导与区间计算。** 对上述固定谱、配对与预算，当 $0<\delta\le10^{-10}$ 时，
