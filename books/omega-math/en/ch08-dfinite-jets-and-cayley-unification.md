@@ -178,6 +178,10 @@ At $\eta = \frac{1}{2}$, the untruncated zero-axiom rational Cayley map ([@thm-c
 | $12$ | $1229/2048$ | $+1/10240$ | $819/1024$ | $-1/5120$ |
 
 Increasing $N$ by $2$ multiplies each truncation error by $-\frac{1}{4}$. If one instead nests the truncated polynomials directly without re-truncating modulo $\eta^{N+1}$, $\bigl(\mathrm{Cos}_N(2\,\mathrm{Atan}_N(\frac{1}{2})),\; \mathrm{Sin}_N(2\,\mathrm{Atan}_N(\frac{1}{2}))\bigr)$ at $N = 12$ still carries signed errors $+1.235579 \times 10^{-5}$ and $-9.267049 \times 10^{-6}$, whereas the native rational Cayley ratio hits $(\frac{3}{5}, \frac{4}{5})$ exactly in one step.
+
+The truncation error can also serve as a tolerance for choosing a rational approximation at each step. At $t=2/5$, the exact step is $P=(21+20i)/29$ and the largest coordinate error of the degree-3 polynomial evaluation is $32/725$. Require each of two steps to meet this tolerance and to have a positive common clearing denominator at most $28$. The bound applies to the two factors, and their product may have a larger denominator.
+
+Both $z_1=(5+5i)/7$ and $z_2=(7+7i)/10$ meet these per-step conditions, with maximum coordinate errors of $5/203$ and $7/290$, respectively. Their squared norms are $50/49$ and $49/50$, which multiply to $1$, and $z_1z_2=i$. The real coordinate of the exact two-step value $P^2=(41+840i)/841$ differs from the product by $41/841$, exceeding the per-step tolerance $32/725$. The product can preserve unit norm exactly while exceeding the coordinate tolerance.
 :::
 
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
@@ -195,6 +199,15 @@ Inverting $z \mapsto z + \sin z$ on the complex disk $\lvert w\rvert < \frac{7}{
 :::
 
 Notice the sharp epistemological distinction between [@thm-ch08-cayley-circle-unit] and [@thm-ch08-dottie-rational-inverse-endpoint]. The former lives inside the zero-axiom `OmegaMath` kernel without ever mentioning $\pi$ or $\mathbb{R}$. The latter bridges into the classical analytic shadow layer: it reveals that the rational coefficient DNA of $\theta^*$ already resides in $\mathbb{Q}[[X]]$, while inside native rational fidelity coordinates $\kappa \in [0, 1]$, the self-dual midpoint anchor simplifies immediately to the linear rational equation $\kappa = 1 - \kappa \iff \kappa^* = \frac{1}{2}$.
+
+
+::: {.example #ex-ch08-cayley-product-tolerance title="Coordinate tolerance and squared-norm defect for two Cayley steps"}
+At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$, and the largest coordinate error of the cubic truncation is $\epsilon=32/725$. Choose two rational complex factors $z,w$, each with least common denominator at most $28$ and both coordinates within $\epsilon$ of $P$. Require both coordinates of the product to lie within $\epsilon$ of $P^2=(41+840i)/841$ as well.
+
+The least squared-norm defect $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ is $1/419904$. The unique unordered pair attaining it is $(18+17i)/24$ and $(19+18i)/27$. Their product is $(36+647i)/648$, with signed coordinate errors $103/15138$ and $-193/544968$.
+
+The calculation uses integers. Write a factor as $(a+bi)/d$ with $1\le d\le28$ and $\gcd(a,b,d)=1$. The numerator ranges are $493d\le725a\le557d$ and $468d\le725b\le532d$. For factors $(a+bi)/d$ and $(c+ei)/f$, the defect has numerator $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$ and denominator $(df)^2$. A positive defect at most $1/648^2$ requires $648\le df\le784$, so that integer must equal $1$. The eleven unordered denominator pairs in this range yield just the factor pair above with numerator $1$. Of the seven unordered pairs with squared norm exactly $1$, six give $i$ and one gives $(36+323i)/325$. These products have largest coordinate errors $41/841$ and $16951/273325$, respectively. Thus with the same factor bounds, $41/841$ is the first output tolerance that allows exact unit norm. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243061281)
+:::
 
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
