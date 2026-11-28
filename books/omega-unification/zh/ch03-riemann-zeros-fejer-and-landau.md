@@ -563,6 +563,16 @@ $$
 
 这里令 $s=B/U$，$J_h$ 是双支的 Gaussian Mellin 主核 $\tfrac12\operatorname{erfc}(-\tfrac12\log(t^2h/(4\pi^2 Xs^2)))$ 乘条带相位因子 $\sin t/t$ 的积分。变量 $t$ 从 $1$ 到 $v$，$s$ 在两块中分别取 $[1/64,1/(32X)]$ 与 $[1/(32X),1/32]$。第二块的负号来自 $B(2)\to-2$，$4/7$ 来自分子列模 $2$ 的互素密度修正。两块长度及核的上下界给出 $J_2/J_1<1/4$。因此若完整互素截面的归一和为 $o(L_U^2)$，则 $de>T$ 的余项必须在 $L_U^2$ 尺度上抵消这个正主项。对 $Q=1013$，仅取 $Q<de\le2Q$ 时两块的单位除数对数为 $267$、$13$（`CERT`）。这个截面以外的四次矩和固定半径读数还需要各自的估计。[行计数、原权与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246855322)
 
+在 $a=1/L_U$，令 $M$ 为长度参数 $U^{1/4}$ 的 Baluyot 磨光器，$Z(t)=\zeta(1/2+a+it)M(1/2+a+it)$。用 $Z$ 估计一次偏移矩时，需要从同频均方过渡到同频对数模。即使振幅始终远离零，取对数也可产生新的同频项（手工推导，`ARGUED`）。取 $\lambda=\theta_{804}-\theta_{724}$，令周期模型的模平方为 $H_K(t)=1-g(\lambda t)$，其中 $g(\phi)=(\cos 2\phi+\cos((2K+1)\phi))/8$，$K\ge1$ 为固定整数。两条谐波是《OMEGA 数学》§5.4 的切比雪夫读数 $T_j(\cos\phi)$。模平方在 $[3/4,5/4]$ 内，周期平均为 $1$。从频率 $2$ 和 $2K+1$ 合成基频至少要 $K+1$ 个因子，所以 $H_K^j$ 在前 $K$ 个正整数幂上都没有同频项。对数级数则从 $g^{K+1}$ 起产生同频项。各阶对应的傅里叶系数同号，所以 $\tfrac12(\log H_K-H_K+1)$ 的硬窗积分乘上 $e^{i\lambda t}$ 后，在 $[U,2U]$ 上有非零的 $U$ 阶主项。[《OMEGA 数学》§5.4 的切比雪夫闭式](https://github.com/the-omega-institute/trureturing-books/blob/bf8b92778338ee67bd16929fecca9a70090cd4c9/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence) · [周期构造与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244028521)
+
+对实际 $Z$，孤立零点的对数奇性可积。把 $\log|Z|$ 的下限抬到 $\log(1/2)$，原积分减去截平后的积分恰为
+
+$$
+-\int_0^\infty\left(\int_U^V e^{i\lambda t}\mathbf1_{\{|Z(t)|<e^{-s}/2\}}\,dt\right)ds .
+$$
+
+内层是小值集合的相位读数。若它对 $U\le V\le2U$ 一致满足 $O((U/L_U)(1+s)^{-1-\eta})$，其中 $\eta>0$ 固定，则这一项为 $O(U/L_U)$。周期模型表明小值项即使为零，截平后的对数线性化余差也需要独立估计。要读回上式的一次偏移矩，还要控制磨光器自身的同频对数模。[下尾公式与截平项的充分条件](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244028521)
+
 即使二次矩在每个右闭窗中都很小，一次矩仍可达到 $U\log L_U/L_U$ 量级（合成谱，`ARGUED`）。令 $P=2\pi/\lambda$、$t_j=jP$、$d_j=4\log\log t_j/\log t_j$。从此后恒有 $d_j<1/2$ 的指标起，在每个周期末端放一对偏移 $\pm d_j$，两点均在临界带内。在 $t_j-P/2$ 处放两对偏移 $\pm d_j/\sqrt{2}$，相位与末端相反。完整周期的二次矩恰为零，一次矩却为 $(1-\sqrt{2})d_j+a$，只要两组正偏移都大于 $a$。于是二进窗内的二次矩只剩边界贡献，而 $M_{1/L_U}(U,2U)\sim-4(\sqrt{2}-1)U\log L_U/(P L_U)$。用带限核补偿这些偏轴点，可同时保留光滑计数、Selberg 型密度、同频带权硬窗首项和固定无素幂频带的平滑显式公式读数。[构造与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
 
 把阈值推广为 $a_\kappa=\kappa\log L_U/L_U$ 可直接检验下一目标。对每个固定的 $0<\kappa<2\sqrt{2}$ 及充分大的 $U$，二进窗内两组右侧偏移均超过 $a_\kappa$，并且每个完整周期的一次矩为
