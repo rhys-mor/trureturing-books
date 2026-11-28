@@ -453,13 +453,36 @@ $$
 
 若允许轻块形状随 $\varepsilon$ 变化，固定平面可以在等成本点上精确取优（手工推导）。固定共同尺度 $c$，让 $t=v/c$ 和 $r=w/c$ 独立微调，保持 $S=-c\sqrt{tr}$、$\mu=c\sqrt{1-tr}$ 及上述线性平衡。两条归一化横向梯度在 $\varepsilon=0$ 的延拓值为 $(r-t)\sqrt{tr/(1-tr)}-1$ 和 $2-4t+r$。在共同零点 $t\simeq0.783854$、$r=4t-2$，第一式沿第二式的零线严格递增，所以两梯度对形状的雅可比可逆。
 
-记此极限形状为 $(t_0,r_0)$。沿两支的实际交换曲线，两条横向梯度同时为零的条件确定了有限尺度的精确调谐。利用尺度至 $10^{-13}$ 的[全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)与[实际换支界](https://github.com/the-omega-institute/trureturing-books/issues/2316#issuecomment-7243481557)，对 $c=1$ 和每个 $0<\varepsilon\le10^{-13}$，在以 $(t_0,r_0)$ 为中心、半边长 $10^{-3}$ 的形状盒中，这个调谐根唯一，且
+令 $z_0=(t_0,r_0)$ 为此极限形状，$J_0$ 为两条极限横向条件在 $z_0$ 的雅可比。对 $c=1$ 和每个 $0<\varepsilon\le2\times10^{-8}$，沿两支的实际交换曲线，固定平面恰在以 $z_0$ 为中心、半边长 $10^{-3}$ 的形状盒内的唯一形状 $z_\varepsilon$ 达到全复基最小值。记下文九阶代价中的系数 $U,V$ 取在 $z_0$，则
 
 $$
-\max\bigl(|t-t_0|,|r-r_0|\bigr)<1.6\times10^6\varepsilon\le1.6\times10^{-7}.
+\begin{aligned}
+d &=-J_0^{-1}(U,V)^{\mathsf T}\simeq(-0.0597672,-0.0240174),\\
+d_2&\simeq(-1.13390342,-0.23206483),\qquad
+d_3\simeq(-3.77800316,-0.79278429),\\
+d_4&\simeq(-10.71953409,-5.08214928),\\
+\|z_\varepsilon-z_0-\varepsilon d-\varepsilon^2d_2-\varepsilon^3d_3-\varepsilon^4d_4\|_\infty
+&<36\varepsilon^5.
+\end{aligned}
 $$
 
-用凯莱闭合控制原矩阵成本的解析分子，将上、下型归一化成本的一阶射流显式分离。按《OMEGA 数学》§7.1 的截断乘积与零位移复合方法，先求等成本图的一阶系数，再代入上型射流求横向梯度的极限值；其中与 $\eta$ 有关的项正好相消。等成本图可延拓到复尺度半径 $10^{-4}$。沿实际交换曲线，两条归一化横向梯度与其极限值之差逐项小于 $3.2\times10^6\varepsilon$，形状雅可比的误差行和小于 $6.4\times10^9\varepsilon$。用极限雅可比的逆构造收缩映射，便得到此根界。实矩阵使虚方向驻定，正定二次变分使平面点成为零偏转支的极小点。全复基的极小点都落在两支的邻域内，故调谐后 $D_{\mathrm{plane}}=D_*$，反射支也达到同一最小值。[射流、误差界与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2516#issuecomment-7243669577)
+使用精确系数时，一次、二次与三次形状近似的误差分别小于 $1.134\varepsilon^2$、$4.20\varepsilon^3$ 与 $10.721\varepsilon^4$。前两阶由轻块形状决定。记 $\eta_0(z)=-8(1-tr)r$，第三阶首次读到换支参数，只用极限值 $\eta_0(z_0)$。第四阶开始需要知道换支参数怎样移动。
+
+按《OMEGA 数学》§5.1 的凯莱闭合写出平面内的等成本角 $\sin\phi=\varepsilon^3X$。消去该角的导数后，用 §8.1–8.2 的截断乘积与凯莱射流展开两个横向残差，再逐阶用 $-J_0^{-1}$ 校正形状。第二残差的分子中含 $X$ 的二阶项相消，两条残差直到三阶才用到含 $\eta$ 的 $X$ 一次项。设 $\Lambda$ 为三阶形状系数对固定 $\eta$ 的导数，则实际换支相对于冻结 $\eta_0(z_0)$ 对 $d_4$ 的修正为 $\bigl(a_0+D\eta_0(z_0)d\bigr)\Lambda$，约为 $(2.21592870,0.30455685)$。
+
+固定形状 $z_0$ 的换支斜率 $a_0\simeq2.477171014$ 来自两支的二阶驻点成本差，固定形状的一次近似误差小于 $13\varepsilon^2$。若只让等成本角移动，把横向偏转固定在两支首阶中心，斜率约为 $2.729590381$。横向驻点移动后，各支的二阶成本减去相应 Hessian 二次型的一半。形状漂移又贡献 $D\eta_0(z_0)d\simeq-0.766267928$，所以沿调谐形状的换支斜率约为 $1.710903086$。控制两支成本差的射流余项可将一次换支近似的误差传到横向条件，两条横向残差对换支参数的导数从三阶开始。再用半径 $0.02$ 的复尺度盘控制平面残差的解析尾项，实形状盒的收缩界便给出上述五阶误差。
+
+调谐后的平面基在等成本图上驻定，正定二次变分使它在零偏转支取优。全复基定位把全局极小限制在两支内，因而在交换点平面基与反射支达到同一全局最小值。反过来，任何全局取优的平面基都含法线为一列，只能来自零偏转支，并须满足同一组横向条件。[换支斜率与余项证书](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244895989) · [形状射流与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7245174335) · [实际换支证书](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
+
+要在调谐形状上判断哪一支取优，须把阈值和换支系数都在移动的形状上求值。以 $a(z),b(z)$ 表示固定形状时换支偏移的一、二阶系数。形变 $z_\varepsilon=z_0+\varepsilon d+O(\varepsilon^2)$ 将 $a(z)$ 的方向导数带入二阶项，故
+
+$$
+\left|\eta_{\mathrm c}(\varepsilon,z_\varepsilon)-\eta_0(z_\varepsilon)
+-a_0\varepsilon-B\varepsilon^2\right|<70\varepsilon^3,
+\qquad B=b(z_0)+Da(z_0)d .
+$$
+
+代入一次换支近似后，两支归一化驻点成本的三阶差给出 $b(z_0)\simeq10.68382329$，形状漂移再贡献 $2.05558761$，合成 $B\simeq12.73941090$。用三次形状近似代入成本差的射流，再以 Cauchy 导数界控制形状误差，便得到同一尺度内的三阶余项。在 $|\eta|\le2$ 内，参数比上述二次近似高出 $70\varepsilon^3$ 时反射支取优，低出 $70\varepsilon^3$ 时零偏转附近的分支取优。 [二阶换支系数与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7245036767)
 
 若保持形状和 $\mu$ 固定，两支实际等成本时，可从零偏转附近的两个方向算出固定平面的代价。
 
