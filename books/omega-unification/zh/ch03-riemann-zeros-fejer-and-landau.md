@@ -401,6 +401,16 @@ $$
 
 例如 $p/q=3/2$、$\theta=1/2$ 时，取宽度 $\Delta=U^{1-\delta}$（固定 $0<\delta<1/3$），对 Gaussian 高度中心在 $[U,2U]$ 上积分，精确共振项等于 $cU/L_U+O(U/L_U^2)$，其中 $c\approx0.09277$（`NUM`）。这给出了完整均方中需要扣除的有理频率首项。对原弧模态，$e^\lambda$ 为超越数，剩余的是非对角误差。从均方通向上式的对数模积分还需要控制相位加权的对数误差及磨光器自身的对数模。 [Baluyot，(1.2.6)–(1.2.7)、(3.3.6)–(3.3.12) 与 §3.5](https://hdl.handle.net/1802/32855) · [留数推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7243570123) · [原弧频率的超越性](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
 
+有理频率的例子表明，一次配对的算术权重能够决定同频均方的量级。幅度的非线性读数还会把更多指标配在一起。取 $Z(t)=\zeta(1/2+1/\log U+it)M(1/2+1/\log U+it)$，其中 $M$ 取长度参数 $U^{1/4}$ 的 Baluyot 原权。用《OMEGA 数学》§8.1 的指数射流乘积做归一化圆周平均，定义 $\Phi_Z(r;U,V)=\int_U^V e^{i\lambda t}J_0(r|Z(t)|)\,dt$。贝塞尔展开的 $r^2$ 项来自同频均方，$r^4$ 项则读出同频四次矩。对狄利克雷多项式，四次矩的频率由两个指标的乘积比值决定。一次配对的分离无法单独将 $\int_1^2(r/12)e^{-r^2/24}|\Phi_Z(r;U,V)|\,dr$ 控制到 $O_\lambda(U/\log U)$。[《OMEGA 数学》§8.1](https://github.com/the-omega-institute/trureturing-books/blob/a6eb7b490095b784755b2272a6c63ddcf63d053a/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws) · [Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855)
+
+取 $e^\lambda$ 的渐近分数 $p/q$，令 $U=q^2/8$、$b=1/32$，并用四项狄利克雷多项式 $P(t)=b\sum_{n\in\{1,2,q,2p\}}n^{-it}$ 作对照（手工推导，`ARGUED`）。当 $q$ 增长时，单指标比值的对数与 $\lambda$ 保持固定正距离。由此 $P$ 的同频均方对所有右端点为 $O_\lambda(1)$。到了 $|P|^4$，乘积比值 $(2p\cdot1)/(2\cdot q)$ 出现四次。欧拉–沃利斯行列式给出的相邻渐近分数夹逼使 $|\lambda-\log(p/q)|<1/q^2$，所以这个相位在 $[U,2U]$ 上的实部至少为 $31/32$。其余比值的频差保持固定正距离。由于 $|P|\le1/8$，贝塞尔级数从六次项起的余差小于上述四次近共振项的九分之一（以未乘相位的系数计）。于是对充分大的 $q$ 及全部 $1\le r\le2$，有
+
+$$
+\operatorname{Re}\Phi_P(r;U,2U)\ge \frac{r^4b^4}{32}U.
+$$
+
+因此，即使最大指标只有 $O_\lambda(\sqrt U)$，而且振幅有一致上界，固定半径上的加权绝对积分仍可达到 $U$ 量级。这个例子的高指标系数固定为 $b$。实际 $\zeta M$ 的固定半径估计仍待建立。沿乘积展开的路线，首先需要估计实际算术权下的四次近共振，并控制更高项和幅度尾部。[四项构造、复算与充分条件](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245068745)
+
 即使二次矩在每个右闭窗中都很小，一次矩仍可达到 $U\log L_U/L_U$ 量级（合成谱，`ARGUED`）。令 $P=2\pi/\lambda$、$t_j=jP$、$d_j=4\log\log t_j/\log t_j$。从此后恒有 $d_j<1/2$ 的指标起，在每个周期末端放一对偏移 $\pm d_j$，两点均在临界带内。在 $t_j-P/2$ 处放两对偏移 $\pm d_j/\sqrt{2}$，相位与末端相反。完整周期的二次矩恰为零，一次矩却为 $(1-\sqrt{2})d_j+a$，只要两组正偏移都大于 $a$。于是二进窗内的二次矩只剩边界贡献，而 $M_{1/L_U}(U,2U)\sim-4(\sqrt{2}-1)U\log L_U/(P L_U)$。用带限核补偿这些偏轴点，可同时保留光滑计数、Selberg 型密度、同频带权硬窗首项和固定无素幂频带的平滑显式公式读数。[构造与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
 
 把阈值推广为 $a_\kappa=\kappa\log L_U/L_U$ 可直接检验下一目标。对每个固定的 $0<\kappa<2\sqrt{2}$ 及充分大的 $U$，二进窗内两组右侧偏移均超过 $a_\kappa$，并且每个完整周期的一次矩为
