@@ -240,7 +240,9 @@ $$
 
 若 $C_d(\cos t)=\cos(dt)$ 且 $d$ 为奇数，$C_d$ 在 $[-1,1]$ 上至多为一，在 $x>1$ 上等于 $\cosh(d\operatorname{arcosh}x)$。以 $p$ 表示宽盒证书给出的概率下界，便有 $\mathbb E[C_d(T/a)]<1-p[1+C_d(b/a)]$。取 $d=15565$ 时右端为负，因此至多这一阶便有非零奇矩。取对数保留 $M$ 首个非零奇次项的阶数与系数，所以已知形状律时，$\log H(w)$ 至多到这一阶就有能确定带号耦合的系数。一阶矩与三阶矩是否为零仍待确定。对任一奇数 $d$ 满足 $p[1+C_d(b/a)]<1$，切比雪夫极值节点上的插值可构造满足同一尾部约束、且至 $d$ 阶奇矩均为零的绝对连续分布。
 
-负尾也能在有限耦合下区分作用量的两个符号。在同一 $V\le1$ 的归一化测度下取 $Z_\pm(s)=\mathbb E[e^{\pm s S_R}]$。尺度齐次性使 $R=\sqrt V$ 与 $T$ 独立，且 $R$ 在 $[0,1]$ 上的密度为 $3840r^{3839}$。积分这一径向密度可得 $Z_-(s)/Z_+(s)>p(a/b)e^{s(b-a)}$，故在 $s\ge360.730$ 时负耦合的配分函数超过正耦合的两倍。[盒中平均、有限响应与尾部信息界](https://github.com/the-omega-institute/trureturing-experiments/blob/feedc5df869f72b9cba5b51a3383f87f64a2c0b9/experiments/ch39-omega-research/replay/ch39-regge-first-odd-moment.md)
+同时控制作用量和体积可进一步将阶数上界降至 $15277$。令 $v_0=67.624$，在另一个按步数和起点奇偶性划分的乘积盒上取 $W=S_R+126.101(V-v_0)/(2\sqrt{v_0})$。逐坐标中点积分及其二阶余项包住均值，将每条边在全格的带符号导数相加可得 $\operatorname{Var}W<4.41831$、$\operatorname{Var}V<0.006661$。单侧方差不等式给出，盒内超过 $0.03144$ 的体积同时满足 $W<-126.101\sqrt{v_0}$ 与 $V\le68.015$。平方根的切线上界使该事件落在 $T<-126.101$ 内。平方边长缩放到物理截断后，雅可比为 $68.015^{-1920}$；用投影归一化上界计算得到 $\Pr(T<-126.101)>10^{-4913.315}$。于是 $\mathbb E[C_{15277}(T/97.98)]<-0.072$，但首个非零奇矩的确切阶数仍待确定。[精确盒端点、联合事件与区间积分](https://github.com/the-omega-institute/trureturing-experiments/blob/8803143b3a65aa93cff4e022683a08bf443786df/experiments/ch39-omega-research/replay/ch39-regge-first-odd-moment.md)
+
+负尾也能在有限耦合下区分作用量的两个符号。在同一 $V\le1$ 的归一化测度下取 $Z_\pm(s)=\mathbb E[e^{\pm s S_R}]$。尺度齐次性使 $R=\sqrt V$ 与 $T$ 独立，且 $R$ 在 $[0,1]$ 上的密度为 $3840r^{3839}$。用 $b=133.867$ 及其尾部概率下界 $p$ 积分这一径向密度可得 $Z_-(s)/Z_+(s)>p(a/b)e^{s(b-a)}$，故在 $s\ge360.730$ 时负耦合的配分函数超过正耦合的两倍。[盒中平均、有限响应与尾部信息界](https://github.com/the-omega-institute/trureturing-experiments/blob/feedc5df869f72b9cba5b51a3383f87f64a2c0b9/experiments/ch39-omega-research/replay/ch39-regge-first-odd-moment.md)
 
 这个比值还能确定充分大的耦合强度。其对数导数在 $s\ge360.52$ 时大于 $0.001$，在 $s\ge400$ 时大于 $3.54$。负尾为何能控制斜率？令 $Y=-S_R$，对所求斜率下界 $\eta$ 取 $c=a+\eta$，并在起始耦合 $s_0$ 取 $r_0=1-1/(s_0b)$。以大于 $p(1-r_0^{3840})$ 的概率，差值 $Y-c$ 超过 $g=br_0-c>0$。函数 $u e^{su}$ 在整条实线上的最小值为 $-1/(es)$，所以 $\mathbb E[(Y-c)e^{s(Y-c)}]>p(1-r_0^{3840})g e^{sg}-1/(es)$。对上述两组起点和斜率，右端在起点为正，此后递增。故负号配分函数的对数导数超过 $c$，正号的对数导数则是 $S_R<a$ 的倾斜平均。若对数比的测量误差至多为 $\epsilon$，则 $[400,\infty)$ 上任意两个与读数相容的耦合至多相差 $2\epsilon/3.54$。[斜率与反演误差界](https://github.com/the-omega-institute/trureturing-experiments/blob/987679bc030d58a7480312f150ddfc7cac368a99/experiments/ch39-omega-research/replay/ch39-regge-response-slope.md)
 
@@ -325,7 +327,7 @@ $$
 
 例如取 $k=\ell_0=1$，形状 $1,-2,3$ 的概率依次为 $1/2,2/5,1/10$，平移取 $3,8,15$。此时 $j=4$，$m=5$，$A_5=15\sqrt\pi/32$。向量 $N=(112,-2187,5120)$ 消去速率和四次项，给出 $D(h)/h^5\to15\sqrt\pi/633088$，仅为固定速率下 $+h,-h$ 首项差距的 $8/2473$。[最近负候选、临界噪声与原体积积分复算](https://github.com/the-omega-institute/trureturing-books/issues/1785#issuecomment-7240353917)
 
-对应上面的周期 $4^4$ 格点，已有负尾估计给出 $m\le15565$，故单速率时平移 $1,2,3$ 足以在零点附近辨号。精确指数取决于该格点首个非零奇矩的实际阶数。[手工推导与五阶形状律的积分验算](https://github.com/the-omega-institute/trureturing-books/issues/1785#issuecomment-7240131710)
+对应上面的周期 $4^4$ 格点，已有负尾估计给出 $m\le15277$，故单速率时平移 $1,2,3$ 足以在零点附近辨号。精确指数取决于该格点首个非零奇矩的实际阶数。[手工推导与五阶形状律的积分验算](https://github.com/the-omega-institute/trureturing-books/issues/1785#issuecomment-7240131710)
 
 ::: {.problem #prob-ou-ch10-zero-coupling-sampling title="有限格在零曲率耦合下的局部采样"}
 计算此处形状受限格的相关形状矩，判定零耦合时哪种局部采样门槛适用。
