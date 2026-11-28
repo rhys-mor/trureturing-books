@@ -655,6 +655,8 @@ $$
 
 这个比较从每组输入的平面等成本轴出发。用使加权平面成本驻定的权重构造补平面的布洛赫二次型。其非零谱与两列加权布洛赫向量的格拉姆矩阵相同，顶本征值和原法线方向的读数之差给出加权收益。按《OMEGA 数学》§12.3 的舒尔消元夹定该收益，再计入两部门重新等成本所需的分角与共同轴可移动的余量，即得整盒双侧界。[推导与有理区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247349101)
 
+二阶项对趋零轻谱的误差也有确定的方向。令 $K$ 为 $D_{\mathrm{plane}}-D_*$ 的二阶系数。在同一 $1\,\mathrm{TeV}$ 边际直积盒内，沿固定 CKM 的谱路径，三阶展开 $D_{\mathrm{plane}}-D_*=K\varepsilon^2+C_3\varepsilon^3+O(\varepsilon^4)$ 中的 $C_3$ 严格介于 $2.72\times10^{-8}$ 与 $8.39\times10^{-8}$ 之间。用《OMEGA 数学》§8.1 的射流卷积，取两条首阶取优路径上的三阶成本，再用两部门等成本条件校正平面分角。切向的二阶偏转因首阶驻定而从三阶成本中消去。手工推导和有理区间复算由此说明，二阶项在全盒上对充分小的正 $\varepsilon$ 一致低估解除平面约束的收益。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247629516)
+
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
