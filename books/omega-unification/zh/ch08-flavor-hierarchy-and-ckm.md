@@ -453,13 +453,19 @@ $$
 
 若允许轻块形状随 $\varepsilon$ 变化，固定平面可以在等成本点上精确取优（手工推导）。固定共同尺度 $c$，让 $t=v/c$ 和 $r=w/c$ 独立微调，保持 $S=-c\sqrt{tr}$、$\mu=c\sqrt{1-tr}$ 及上述线性平衡。两条归一化横向梯度在 $\varepsilon=0$ 的延拓值为 $(r-t)\sqrt{tr/(1-tr)}-1$ 和 $2-4t+r$。在共同零点 $t\simeq0.783854$、$r=4t-2$，第一式沿第二式的零线严格递增，所以两梯度对形状的雅可比可逆。
 
-记此极限形状为 $(t_0,r_0)$。沿两支的实际交换曲线，两条横向梯度同时为零的条件确定了有限尺度的精确调谐。利用尺度至 $10^{-13}$ 的[全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)与[实际换支界](https://github.com/the-omega-institute/trureturing-books/issues/2316#issuecomment-7243481557)，对 $c=1$ 和每个 $0<\varepsilon\le10^{-13}$，在以 $(t_0,r_0)$ 为中心、半边长 $10^{-3}$ 的形状盒中，这个调谐根唯一，且
+令 $z_0=(t_0,r_0)$ 为此极限形状，$J_0$ 为两条极限横向条件在 $z_0$ 的雅可比。对 $c=1$ 和每个 $0<\varepsilon\le2\times10^{-8}$，沿两支的实际交换曲线，固定平面恰在以 $z_0$ 为中心、半边长 $10^{-3}$ 的形状盒内的唯一形状 $z_\varepsilon$ 达到全复基最小值。记下文九阶代价中的系数 $U,V$ 取在 $z_0$，则
 
 $$
-\max\bigl(|t-t_0|,|r-r_0|\bigr)<1.6\times10^6\varepsilon\le1.6\times10^{-7}.
+\begin{aligned}
+d &=-J_0^{-1}(U,V)^{\mathsf T},\\
+\|z_\varepsilon-z_0-\varepsilon d\|_\infty &<8500\varepsilon^2,\qquad
+\|z_\varepsilon-z_0\|_\infty<0.061\varepsilon .
+\end{aligned}
 $$
 
-用凯莱闭合控制原矩阵成本的解析分子，将上、下型归一化成本的一阶射流显式分离。按《OMEGA 数学》§7.1 的截断乘积与零位移复合方法，先求等成本图的一阶系数，再代入上型射流求横向梯度的极限值；其中与 $\eta$ 有关的项正好相消。等成本图可延拓到复尺度半径 $10^{-4}$。沿实际交换曲线，两条归一化横向梯度与其极限值之差逐项小于 $3.2\times10^6\varepsilon$，形状雅可比的误差行和小于 $6.4\times10^9\varepsilon$。用极限雅可比的逆构造收缩映射，便得到此根界。实矩阵使虚方向驻定，正定二次变分使平面点成为零偏转支的极小点。全复基的极小点都落在两支的邻域内，故调谐后 $D_{\mathrm{plane}}=D_*$，反射支也达到同一最小值。[射流、误差界与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2516#issuecomment-7243669577)
+漂移的两个分量约为 $-0.0597672$ 和 $-0.0240174$，因此精确调谐使两个形状参数都低于各自的极限值。
+
+按《OMEGA 数学》§5.1 的凯莱闭合，在平面内用一个角写出上、下型平方成本，并令两者相等。将横向角导数代入等成本关系，可以消去归一化残差中共同的低阶项。再用 §7.1 的截断乘积与有限求逆读取射流，得到极限条件及其一次修正 $(U,V)^{\mathsf T}$（在 $z_0$ 处）。这两个系数向量均与交换参数 $\eta$ 无关。平面图在复尺度半径 $0.02$ 内解析，沿实际交换曲线的形状雅可比误差行和小于 $6002\varepsilon$，故用 $J_0^{-1}$ 校正形状得到收缩。调谐后的平面基在等成本图上驻定，正定二次变分使它在零偏转支取优。全复基定位把全局极小限制在两支内，因而在交换点平面基与反射支达到同一全局最小值。反过来，任何全局取优的平面基都含法线为一列，只能来自零偏转支，并须满足同一组横向条件。[形状射流与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244441220) · [实际换支证书](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
 
 若保持形状和 $\mu$ 固定，两支实际等成本时，可从零偏转附近的两个方向算出固定平面的代价。
 
