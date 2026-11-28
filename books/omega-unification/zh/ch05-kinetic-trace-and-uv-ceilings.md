@@ -293,6 +293,8 @@ $$
 
 在 $1.78\le\varepsilon\le1.92$，双份从两等热权换序到单热权谱 $(y,a,a,a,a,2-3a-y)$，其中 $y=W(B_2)$。在交点两谱同时取等，交点在 $u=1.405$ 时约为 $1.82633212$，在 $u=1.408$ 时约为 $1.82721929$。三份的冷余权在 $B_3=3T(1-2a/3)$ 时达到 $a$，对应缺口在指数区间上约为 $1.80235$ 至 $1.80445$。此前三等热权最优，此后由 $(p,p,p,c,a,a)$ 取等，其中 $3p+c=3-a$、$3T(p)+T(c)=B_3$。两套公式在分界处给出同一个谱。若三份锐值为 $J_3$，则整个窗口内 $N\ge4$ 的锐上确界为 $N-3+J_3$，由截顶权和补偿冷权逼近。 [双份与三份至 1.85 的换序](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246706532) · [延伸至 1.92](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246774865)
 
+至缺口 $2.00$，双份仍由单热权取等。三份的四份热权在 $B_3=4T((3-a)/4)$ 合流，合流缺口随指数从约 $1.96233$ 移至 $1.96443$。之后由五热权谱 $(p,p,p,p,q,a)$ 取等，其中 $4p+q=3$、$4T(p)+T(q)=B_3$。缺口接近 $2$ 时，四份从三份的截顶提升 $1+J_3$ 换序到五份等热权 $x=W(B_4/5)$、一份 $a$ 加冷余权 $4-5x$。交点在 $u=1.405$ 时约为 $1.99787513$，在 $u=1.408$ 时约为 $1.99971661$。交点及以后由五等热权谱取等。对 $N\ge5$，锐上确界是四份锐值加 $N-4$，只在截顶极限中达到。 [三份与四份至 2.00 的换序](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7246913610)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
