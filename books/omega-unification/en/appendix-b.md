@@ -42,7 +42,70 @@ For rapid equation lookup across volumes, the table below summarizes recurring m
 
 Every theorem, interval bound, effective construction, and open target across the monograph is strictly assigned to one of six epistemic tiers governed by a **strict non-escalation rule**: neither Arb ball enclosures, nor standalone upstream `Init` replays, nor external RH formalizations automatically elevate an `ARGUED`, `NUM`, `MODEL`, or `OPEN` claim into a pinned `LEAN ✓` frozen theorem.
 
-The following spectral example separates an exact calculation from an independent positivity proof: the Cayley criterion in [Chapter 3, Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) admits a finite negative-index test, but the matrix itself is still built from the actual zeros.
+[The theta lifts in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) need another evidence interface: complex inner products give volumes, and integrality at finite primes turns volume ratios into arithmetic heights. This height is not a nonnegative norm.
+
+The index $\iota=(\ell,\iota_\ell)$ ranges over `PrimePadicIso`: $\ell$ is prime and $\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ is a field isomorphism. The library's [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) means that some $H\ne0$, $\alpha\in\mathbb R$, and $e:\mathbb N\to\mathbb R$ satisfy
+
+$$
+\begin{aligned}
+|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
+|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{every }\iota),\\
+\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ sufficiently large}).
+\end{aligned}
+$$
+
+The $e_\ell$ need not be nonnegative. For example, the constant family $z_\iota=2$ admits $H=1/2$, $\alpha=-\log2$, and $e_\ell=0$, giving a negative height bound (manual substitution, `ARGUED`). The product formula's nonnegativity applies to the constant family $1$ below.
+
+::: {.theorem #thm-ou-appb-volume-height title="One-Determinant Height Bound and the Product Formula" lean="D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg"}
+Let $W$ be a finite-dimensional complex inner-product space, $x:S\to W$ a basis indexed by a finite set, $H_\vartheta$ complex inner-product spaces, and $u_\vartheta:W\to H_\vartheta$ complex-linear maps, with $u_o$ injective. Given $\theta:\operatorname{PrimePadicIso}\to\Theta$, write $\nu_\vartheta=\operatorname{normDet}(u_\vartheta)$ with the library's inner-product volume normalization. Let $\alpha,\delta,g\in\mathbb R$ and $k\in\mathbb N$, and assume:
+
+1. For every $\sigma\in\operatorname{Aut}\mathbb C$, $|\sigma\det\operatorname{Gram}(u_o\circ x)|\le e^\alpha$.
+2. $\gamma_\iota\ne0$ and $\operatorname{HeightLe}(g,(|\gamma_\iota|^{-2})_\iota)$, with real numbers embedded in $\mathbb C$. There is $e:\mathbb N\to\mathbb R$ such that $\sum_{\ell\in U}e_\ell\le\delta$ for every finite $U\subset\mathbb N$.
+3. For every $\iota$ and ring homomorphism $j:\mathbb C\to\mathbb C_\ell$, where $\mathbb C_\ell$ is the completion of $\overline{\mathbb Q}_\ell$, take sets $\Lambda_{\iota,j}\subset H_{\theta(\iota)}$. Whenever $a\in\Lambda_{\iota,j\circ\mathrm{conj}}$ and $b\in\Lambda_{\iota,j}$, require $|j\langle a,b\rangle|_\ell\le1$.
+4. For every $\iota,j$, there is a complex matrix $M_{\iota,j}\in\mathbb C^{S\times S}$ whose row combinations $\sum_{s\in S}(M_{\iota,j})_{rs}u_{\theta(\iota)}x_s$ all belong to $\Lambda_{\iota,j}$, and
+
+   $$
+   |j\det M_{\iota,j}|_\ell\ge e^{-e_\ell}|j\gamma_\iota|_\ell^k.
+   $$
+
+Then
+
+$$
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,
+\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+$$
+
+Also, for every real $c$, $\operatorname{HeightLe}(c,1)\Rightarrow0\le c$.
+:::
+
+::: proof
+Use the untwisted Gram determinant as the auxiliary number; the basis and injectivity make it nonzero. Recombine vectors separately at $j$ and $j\circ\mathrm{conj}$. Integrality of the mixed pairings bounds the local norm of the recombined Gram determinant by $1$. The two determinant lower bounds cost $2e_\ell$, and the normalization by $\gamma$ costs $kg$; the source-basis volume cancels in the ratio. For the last assertion, place the auxiliary number in a number field and apply the rational product formula to its norm. The full proof is checked by the Lean kernel.
+:::
+
+**How does Theorem C use this interface?** The following traces the external source at a fixed revision; the final algebra is a manual derivation (`ARGUED`). In [`New/Endgame/LongForms.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean), under the full `Data` and scale assumptions, put $D=\operatorname{rowDim}$, $h=\operatorname{mainHeight}$, and $B=\operatorname{logB}\cdot\operatorname{budget}$. Take $n\ge(1-4/b^2)D$ independent rows, require `IndexLe(y,δ)`, and bound the squared covolume of their untwisted lifts by $e^V$ at every complex conjugate. [The definition of `IndexLe`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130) requires, for every prime, local embedding, and allowed twist of modulus coprime to $\ell$, an integral matrix making the lifts of the row combinations integral, with determinant norm at least $e^{-e_\ell}$. The matrix may depend on the twist; complex lattice data alone do not suffice.
+
+`heightLe_volume_rows` completes the family to a basis with crude rows and invokes the determinant bound above; `heightLe_volume_ratio_sq` combines the single-lift height bounds. For auxiliary twists satisfying the full `IsFitFamily` conditions, the nonzero volume ratios $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ satisfy
+
+$$
+\begin{aligned}
+\operatorname{HeightLe}(V+2\delta+Db,Z),\\
+\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
+\end{aligned}
+$$
+
+Height bounds add in products, and squaring doubles the bound. Since $Z^2Z^{-2}=1$, the product formula gives
+
+$$
+\begin{aligned}
+0&\le2(V+2\delta+Db)+2D(2B-h),\\
+D(h-2B-b)&\le V+2\delta,\\
+D(h-3B)&\le V+2\delta\qquad(b\le B).
+\end{aligned}
+$$
+
+The last line is `integral_forms_long`: integral forms are long. The two height inputs and the full application of Theorem C are external source evidence here; they do not inherit the theorem box's badge. Even when the final target is classical $\zeta$, the existing proof still constructs auxiliary twists with suitable congruence and denominator bounds, controls single-lift Hecke special-value ratios, and pays basis-completion and normalization costs. Taking the target Dirichlet character to be trivial does not automatically remove these inputs.
+
+Returning to the zero spectrum, the following example separates an exact calculation from an independent positivity proof: the Cayley criterion in [Chapter 3, Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) admits a finite negative-index test, but the matrix itself is still built from the actual zeros.
 
 ::: {.theorem #thm-ou-appb-mirror-gram-inertia title="Gram Inertia of the Finite Mirror-Odd Sector" lean="D5/S3/Midline/Cayley/FiniteMirrorKreinGramInertia.canonical_zeta_finite_mirror_gram_inertia"}
 Use the library's parameter-free canonical presentation `zetaZeroData`, with distinct nontrivial zeros $\rho_n$ and analytic multiplicities $m_n>0$. The same-height mirror permutation $\sigma$ preserves multiplicities and satisfies $\rho_{\sigma(n)}=1-\overline{\rho_n}$. For every $T\in\mathbb R$, define
@@ -339,10 +402,32 @@ Each term increases as $\varepsilon\downarrow0$. The limit of every finite parti
 This identifies a concrete boundary for the independent spectral route in [Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1): finite-dimensional elimination does not itself control infinite spectral tails. For comparison, [`lsernau/grh-lean`'s `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) covers classical RH and Dirichlet GRH in about $7.6\times10^4$ lines of code; it supplies no independent operator construction of the kind needed here. This example specifies no actual zero spectrum, proves or disproves no general Dedekind, Hecke, or Artin GRH, and does not resolve simplicity of zeros.
 :::
 
-Finite elimination energy need not have a minimizer. In that case, how far can the energy be reduced with a finite bound on the internal response norm?
+A finite Schur infimum can fail to have a minimizer. With a fixed norm budget for the internal response, the optimal response is still well defined. For the Schur block $C$, take $T=C^{1/2}$ and use the datum $d=-b$.
+
+::: {.theorem #thm-ou-appb-schur-positive-budget title="The Unique Response at Every Positive Norm Budget" lean="D5/S3/HilbertOperators/SchurTikhonovBudget.exists_unique_budget_pair"}
+Let $T$ be a bounded linear map between real or complex Hilbert spaces and let $d$ lie outside the actual range of $T^*T$. For each $R>0$ there is exactly one pair $(\varepsilon,y_\varepsilon)$ such that $\varepsilon>0$, $\|y_\varepsilon\|=R$, and
+
+$$
+(T^*T+\varepsilon I)y_\varepsilon=d.
+$$
+
+Every other point of the closed ball $\|y\|\le R$ has strictly larger value of $q(y)=\|Ty\|^2-2\operatorname{Re}\langle d,y\rangle$.
+:::
+
+::: proof
+For $0<\varepsilon<\eta$, pair the difference of the regularized equations with $y_\varepsilon-y_\eta$. Positivity of $T^*T$ gives
+
+$$
+\|y_\varepsilon-y_\eta\|^2\le\|y_\varepsilon\|^2-\|y_\eta\|^2.
+$$
+
+The norm decreases strictly and varies continuously with the parameter. If it were bounded at the zero endpoint, the displayed estimate would make the solutions Cauchy along a sequence of parameters tending to zero. Its limit would solve $T^*Ty=d$. At the other endpoint, $\varepsilon\|y_\varepsilon\|\le\|d\|$ forces the norm to zero. The intermediate value theorem and strict monotonicity give exactly one parameter for every positive radius. Expanding the penalized quadratic at its minimizer yields a strictly positive energy difference at every other point of the ball. The full proof is checked by the Lean kernel.
+:::
+
+The unbudgeted infimum is finite exactly when $d\in\operatorname{ran}T^*$. The next example computes the rate of approach to that infimum for one explicit spectrum.
 
 ::: {.example #ex-ou-appb-schur-norm-budget title="The Optimal Norm Cost of Approaching a Schur Infimum"}
-The following is a manual derivation (`ARGUED`), outside the finite-dimensional Lean conclusion of [@thm-ou-appb-schur-attained-minimum]. On the real space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$, retain $Ce_n=n^{-2}e_n$ but change the coupling to $b_n=n^{-2}$. Write $E=\sum_{n\ge1}n^{-2}$. With the retained coefficient fixed at $x=1$, the energy gap between the quadratic form $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$ ($a\in\mathbb R$) and its infimum $a-E$ is
+The rate and its leading constant below are derived explicitly (`ARGUED`). On the real space $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$, retain $Ce_n=n^{-2}e_n$ but change the coupling to $b_n=n^{-2}$. Write $E=\sum_{n\ge1}n^{-2}$. With the retained coefficient fixed at $x=1$, the energy gap between the quadratic form $q(1,y)=a+2\langle b,y\rangle+\langle Cy,y\rangle$ ($a\in\mathbb R$) and its infimum $a-E$ is
 
 $$
 D(y)=q(1,y)-(a-E)=\sum_{n=1}^\infty\frac{(y_n+1)^2}{n^2}.
@@ -368,7 +453,7 @@ D(y)+h^2\|y\|^2
 \end{aligned}
 $$
 
-Thus $\|y\|^2\le N(h)$ implies $D(y)\ge D(z_h)$, with equality only at $y=z_h$. The function $N$ is continuous and strictly decreasing; continuity follows from the summable bound $h_0^{-4}n^{-4}$ on every region $h\ge h_0>0$. The estimates below show that $N(h)\to\infty$ as $h\downarrow0$, while $N(h)\le h^{-4}\sum n^{-4}$ gives $N(h)\to0$ as $h\to\infty$. Hence for every $R>0$ there is exactly one $h_R>0$ with $N(h_R)=R^2$, and $z_{h_R}$ is the unique minimizer on the ball $\|y\|\le R$.
+Here $d=-b$ belongs to the range of $T^*$, since $(-n^{-1})_{n\ge1}$ is an $\ell^2$ preimage. It lies outside the range of $T^*T$, since a preimage would be the constant sequence $-1$. By [@thm-ou-appb-schur-positive-budget], for each $R>0$ the unique $h_R>0$ with $N(h_R)=R^2$ gives the minimizer $z_{h_R}$.
 
 Integral comparison determines the constant exactly. Take the decreasing functions $k(t)=(1+t^2)^{-1}$ and $f(t)=(1+t^2)^{-2}$ on $[0,\infty)$; the substitution $t=\tan\theta$ gives their integrals on that interval as $\pi/2$ and $\pi/4$, respectively. Comparing areas on intervals of length $h$, using $k(0)=f(0)=1$, gives
 
@@ -722,6 +807,146 @@ $$
 $$
 
 This conversion is sharp: when $0<\delta\le L^{2d}$, the matrix $\operatorname{diag}(\sqrt\delta/L^{d-1},L,\ldots,L)$ attains equality. With only a fixed determinant, the two-dimensional model $A_\varepsilon=\operatorname{diag}(\varepsilon,\varepsilon^{-1})$ for $0<\varepsilon\le1$ always has $\Delta=1$, while $\sigma_1=\varepsilon\to0$. A recovery bound uniform across arithmetic parameters therefore also requires simultaneous control of $\delta,L,d$. This manual model specifies neither an actual theta lift nor Riemann zeros; it identifies the quantitative input still needed to turn an arithmetic volume formula into coercive positivity for an independent spectral construction.
+
+### B.2.3 Auxiliary Quadratic Twists: Making Zeros Visible to Prime Remainders {#sec-ou-appb-twist-noncancellation}
+
+[The theta lifts in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) ultimately serve a one-sided bound for a prime remainder. Why retain a quadratic field when the target is classical $\zeta$? The remainder transform records a difference of zero multiplicities; cancellation at the same point can hide a zero from the transform. The roughly $76\,000$-line [compact proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) removes this cancellation using a zero-density estimate for auxiliary twists, without taking RH as an input.
+
+Write $\widetilde L_\xi=\operatorname{entireL}(\xi)$: it is $L(s,\xi)$ for a nonprincipal character, and the entire continuation of $(s-1)L(s,\xi)$ for a principal character. Put $m_\xi(s)=\operatorname{ord}_s\widetilde L_\xi\in\mathbb N$. For a prime $d$, write $\chi_d(n)=(n/d)$; $\xi\chi_d$ denotes the library's `quadTwist`, whose modulus is the original modulus times $d$. For $M\ge1$, let $R_{d,M}(x)=\operatorname{primeError}(d,M,x)$; it subtracts a logarithmic main term and the `logDerivMean` constant from a smoothed prime sum with weight $\Lambda(n)(1-\chi_d(n))$ on $n\equiv1\pmod M$. The following three interfaces control poles, select twists, and exclude poles, respectively.
+
+::: {.theorem #thm-ou-appb-twist-polar-bridge title="Prime-Remainder Poles, Zero-Free Twists, and One-Sided Landau" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.zero_density_quadTwist D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau"}
+1. Let $d$ be prime, $d\equiv7\pmod8$, $M\ge1$, and $(M,d)=1$. Then $E(v)=R_{d,M}(e^v)$ satisfies `IsPolar`. Its transform, defined for $\operatorname{Re}s>2$ by
+
+   $$
+   \Phi_{d,M}(s)=\int_0^\infty R_{d,M}(e^v)e^{(1-s)v}\,dv
+   $$
+
+   has a meromorphic continuation with at most simple poles in $\operatorname{Re}s>0$ and residue function
+
+   $$
+   r_{d,M}(s)=\frac{\sum_{\xi\bmod M}\bigl(m_\xi(s)-m_{\xi\chi_d}(s)\bigr)}{\varphi(M)s(1-s)}.
+   $$
+
+   Subtraction takes place in $\mathbb C$. `IsPolar` also includes measurability of $E$, $|E(v)|\le Ce^v$ for $v\ge0$, and analyticity of $(s-1)\Phi_{d,M}(s)$ near $\operatorname{Re}s\ge1$. This product takes value $0$ at $s=1$, so there is no pole there; the displayed formula uses the library's convention that division by zero gives $0$.
+
+2. Let $N\ge1$, $\eta>0$, $y\in\mathbb R$, and let $\xi$ be a complex character modulo $N$. Let $B_{\xi,\eta,y}(x)$ count primes $d\le x$, for natural $x$, satisfying $d\equiv7\pmod8$ and $(N,d)=1$, for which some $s\in\mathbb C$ has $\operatorname{Re}s\ge1/2+9\eta$, $|\operatorname{Im}s|\le y$, and $\widetilde L_{\xi\chi_d}(s)=0$. Then
+
+   $$
+   B_{\xi,\eta,y}(x)=O_{N,\xi,\eta,y}\bigl(x^{1-\eta/2}\bigr)
+   \qquad(x\to\infty,\ x\in\mathbb N).
+   $$
+
+   Now take $\beta>1/2$ and a unit class $a\in(\mathbb Z/N\mathbb Z)^\times$. Suppose every prime $d\equiv a\pmod N$ satisfies $d\equiv7\pmod8$ and $(N,d)=1$. Then there is such a prime $d$ for which **every** character $\xi$ modulo $N$ and every $s\in\mathbb C$ satisfy
+
+   $$
+   \operatorname{Re}s\ge\beta,\quad |\operatorname{Im}s|\le y
+   \quad\Longrightarrow\quad \widetilde L_{\xi\chi_d}(s)\ne0.
+   $$
+
+3. Let a real function $E$ and residue function $r$ satisfy `IsPolar`, and let $b>0$. If $\operatorname{Re}r(x)\ge0$ for every real $x>b$, and $E(v)\le e^{(b-1)v}$ for all sufficiently large $v$, then $r(\rho)=0$ whenever $\operatorname{Re}\rho>b$.
+:::
+
+::: proof
+For part 1, character orthogonality expresses the prime-sum transform as a difference of logarithmic derivatives; their residues at zeros are analytic multiplicities. Part 2 uses a three-lines argument and a quadratic-character mean-square estimate to bound the density of bad primes, then compares with primes in the unit residue class; finitely many characters can be treated at once. Part 3 turns the one-sided bound into the Laplace transform of a positive measure and uses its singularity at the real convergence boundary to exclude poles to the right. The full proof is checked by the Lean kernel.
+:::
+
+**Why can an auxiliary prime always be selected? (Manual derivation, `ARGUED`.)** Fix $N,\beta,y$ as in part 2, with $y\ge0$, and choose
+
+$$
+0<9\eta<\min\{1,\beta-1/2\},\qquad \delta=\eta/2>0.
+$$
+
+Let $\mathcal B_{\beta,y}$ be the eligible primes for which the twist of at least one character modulo $N$ has a zero in the target half-strip. Since $1/2+9\eta<\beta$, every bad prime is counted by some $B_{\xi,\eta,y}$. There are only $\varphi(N)$ complex characters modulo $N$, so a finite union bound gives
+
+$$
+\#\{d\le x:d\in\mathcal B_{\beta,y}\}
+\le\sum_{\xi\bmod N}B_{\xi,\eta,y}(x)
+\le Cx^{1-\delta}\qquad(x\ge x_0).
+$$
+
+The constants $C,x_0$ may depend on $N,\eta,y$. Density zero among integers alone would not suffice for comparison with the sparse set of primes; the strict power saving gives the stronger summability needed here. For all sufficiently large integers $k$,
+
+$$
+\sum_{\substack{2^k<d\le2^{k+1}\\d\in\mathcal B_{\beta,y}}}
+\frac{\log d}{d}
+\le C\,2^{1-\delta}(k+1)\log2\;2^{-k\delta}.
+$$
+
+The right side is summable over $k$, and the finitely many initial terms are finite. [The selection theorem's proof](lean:D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero) invokes Mathlib's `not_summable_residueClass_prime_div`: for a unit class $a$, the sum $\sum_{d\equiv a\pmod N,\ d\ \mathrm{prime}}(\log d)/d$ diverges. Every prime in that class meets the congruence and coprimality conditions in part 2, so removing the bad primes leaves a divergent sum. Thus infinitely many suitable auxiliary primes remain, allowing any prescribed finite set to be avoided; this is a manual consequence of the counting bound and divergence.
+
+The quantifiers fix $N,\beta,y$ first, then choose $d$, with that single $d$ handling every character modulo $N$ simultaneously. This estimate supplies neither one common $d$ for all heights and all $\beta>1/2$ nor an effective least-$d$ bound: as $\beta\downarrow1/2$, the chosen $\eta$ must tend to $0$, while the height $y$ enters the compact-region lower bound for the Mellin factor in the three-lines argument and its starting threshold. Existence at each fixed finite height is exactly what is needed to detect a given hypothetical off-line zero.
+
+**A scalar detector for classical $\zeta$ (manual derivation, `ARGUED`).** Part 1 allows $M=1$, leaving just one character and $\widetilde L_1(s)=(s-1)\zeta(s)$. But the selection modulus in part 2 cannot simply be set to $N=1$: its unique class contains every prime and does not force $d\equiv7\pmod8$. Take $N=8,a=7$, which meets the hypotheses. Given $\beta>1/2$ and $y\ge0$, part 2 chooses a $d$ whose twist of the principal character $\xi_0$ modulo $8$ is zero-free on the specified half-strip.
+
+The absolutely convergent Euler products, followed by analytic continuation, give
+
+$$
+L(s,\xi_0\chi_d)=(1-2^{-s})L(s,\chi_d).
+$$
+
+Here $d\equiv7\pmod8$ gives $\chi_d(2)=1$. The twisted characters are nonprincipal, so their $L$ functions are the corresponding $\widetilde L$ functions. For $\operatorname{Re}s>0$, $|2^{-s}|<1$ and the Euler factor is nonzero. Thus the selected $d$ also makes the modulus-$d$ function $L(s,\chi_d)$ zero-free on the same half-strip. This Euler-factor comparison is a manual derivation connecting the interfaces, not an additional assertion of part 2.
+
+**One auxiliary prime for splitting and noncancellation (manual derivation, `ARGUED`).** To connect this detector to the proposed geometric modulus $N_0=1680$ in [Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), fix $\beta>1/2,y\ge0$ and use the selection modulus $S=18480$. The class $a=9239$ is a unit modulo $S$, since $S=16\cdot3\cdot5\cdot7\cdot11$, $a\equiv7\pmod{16}$ and $a\equiv-1$ modulo each odd prime factor. Every prime in this class satisfies $d\equiv7\pmod8$ and $(S,d)=1$. Part 2 therefore selects one such $d$ whose twists of all characters modulo $S$ are zero-free on the specified half-strip.
+
+Write $d=9239+18480k$ with $k\in\mathbb N$. Then $d+1=840(11+22k)$, so
+
+$$
+d\equiv839\pmod{1680},\qquad d\equiv-1\pmod{11},\qquad
+1680\mid2(d+1),\quad1680\nmid d+1.
+$$
+
+For $K=\mathbb Q(\sqrt{-d})$, the supplementary law gives $\chi_d(2)=1$. At $p=3,5,7,11$, quadratic reciprocity gives $\chi_d(p)=(-d/p)=(1/p)=1$. Thus every prime below $13$ splits, including the $11$ omitted from $N_0$. The primes dividing $N_1=N_0\,3^{\lfloor\log_3 r\rfloor+5}2^r$, for $r\in\mathbb N$, are still among $2,3,5,7$.
+
+Selection at $S$ also controls the twists needed at $N_0$. For a character $\xi$ modulo $N_0$, let $\xi^\uparrow$ be its change of level to $S$. The Euler products and analytic continuation give
+
+$$
+L(s,\xi^\uparrow\chi_d)
+=\bigl(1-\xi(11)11^{-s}\bigr)L(s,\xi\chi_d).
+$$
+
+Both twists are nonprincipal because $d\nmid S$, and $\chi_d(11)=1$ was used in the factor. For $\operatorname{Re}s>0$, $|\xi(11)11^{-s}|\le11^{-\operatorname{Re}s}<1$, so their zeros agree there. Since every $\xi^\uparrow$ is covered by the selection, the same $d$ has zero-free twists for every character modulo $1680$. For the scalar remainder $M=1$, the selected principal character modulo $S$ gives
+
+$$
+L(s,\xi_{0,S}\chi_d)
+=\prod_{p\in\{2,3,5,7,11\}}(1-p^{-s})L(s,\chi_d).
+$$
+
+All these factors are nonzero in the same right half-plane.
+
+This joins the local splitting repair to the analytic selection without assuming RH. It supplies neither the remaining theta constructions at $N_0=1680$ nor an arithmetic upper bound for $R_{d,M}$. To retain the original order of quantifiers, it suffices to prove that bound at the intended remainder modulus $M$ for every $d$ in the refined class, with its starting threshold allowed to depend on $d$, then invoke selection. The cited compact criterion uses one common modulus; changing selection to $S$ does not automatically turn a bound for $R_{d,S}$ into one for $R_{d,1680}$ or $R_{d,1}$. The congruence and Euler-factor combination here is manual, not a verified replacement proof or a measured reduction of the compact source.
+
+**The geometric estimate protected by splitting.** Return to the original full `Parameters`, still requiring $18480\mid N_0$. At nonsplit primes, [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form) uses $|\varpi|_p=p^{-\rho_p}$. In the inert case $\chi_d(p)=-1$ at scale $r=1$, it gives the formal power series identity $\Theta(\varpi Z)=\exp(\kappa\Psi(Z))V(Z)$ with $\Psi,V$ integral, $\Psi(0)=0$, and $|\kappa|_p=p^{1-1/(p-1)}$; the derivatives of $\Psi$ modulo the maximal ideal record exactly the odd Frobenius pairings. Here $\rho_p=1/(p^2-1)$ in the inert case and $1/(2(p-1))$ in the ramified case. The proof passes $p\ge13$ to the formal-parameter coefficient estimate; requiring the exponential parameter to satisfy $|\kappa|_p>1$ is only part of this argument.
+
+::: {.theorem #thm-ou-appb-frobenius-depth title="A Six-Copy Coefficient Bound from Frobenius Pairings" lean="D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs"}
+Let $P$ satisfy the library's original full parameter conditions. Fix a layer $s$, a prime $p$, and a local embedding into $\mathbb C_p$, with $\chi_d(p)\ne1$. The index set is $X=\Phi_s\times\{*\}$; write $|\alpha|=\sum_x\alpha_x$. Take $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ with $\Theta(0)=1$, and a nonnegative function $N$ on multi-indices over $X$. Assume `IsCarriedBy(N,1,Θ)` and `IsCarriedBy(N,5,Θ⁻¹)`: for every coefficient $H_\alpha$ of $H=\Theta$ or $\Theta^{-1}$, respectively, $\alpha$ splits into $1$ or $5$ parts whose $N$ values have product at least $|H_\alpha|_p$. Given a multi-index $n$ and $i,y:\Phi_s\to\mathbb N$, assume the library's full `IsFrobPacking(p,n,i,y)` conditions, identifying $n_\sigma=n_{(\sigma,*)}$. Then there are $b,\tau\le n$ and six multi-indices $\alpha_1,\ldots,\alpha_6$ such that
+
+$$
+\begin{aligned}
+|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
+|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
+\prod_{j=1}^6N(\alpha_j)&\ge
+p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
+\end{aligned}
+$$
+:::
+
+::: proof
+The unit derivative coefficients in the normal form permit successive jets along the chosen pairs. The exclusion conditions prevent earlier odd Frobenius terms from cancelling the lowest term, while the capacity conditions keep the required multi-indices within $n$. Each exponential step contributes $p^{1-1/(p-1)}$, undoing the variable scaling contributes $p^{\rho_p|b|}$, and the factorials relating ordinary derivatives to Taylor coefficients give the last term. Multiplying the resulting coefficient by $\Theta^{-1}$ and using the non-Archimedean triangle inequality selects a product term; the $1+5$ carrying assumptions provide the six-part split. The full proof is checked by the Lean kernel.
+:::
+
+The pairs require a construction. Write $w_\sigma=\operatorname{nominalWeight}(\sigma)$ and $F(p)=\operatorname{forcedPart}(p)$. Under full `Data` and $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$, [`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) supplies them with loss at most $F(p)+\sum_\sigma v_p(\operatorname{depthLossInt}(n_\sigma))$. The first alternative also requires $\chi_d(p)=-1$ and every $i_\sigma=1$; the two bounds compare $\sum_\sigma(v_p(n_\sigma!)-y_\sigma)$ or $\sum_\sigma((1/(p-1)-\rho_p)n_\sigma+4b_2-y_\sigma)$ with that loss. This step also uses $p\ge13$. The theorem above permits ramified primes, but their packing has $y_\sigma=0$ throughout; the inert normal form cannot simply be applied to that case.
+
+In the external compact source, [`Data.depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33) augments the six-copy bound to a twelve-copy jet and absorbs `depthLossInt` and other losses. Under its full hypotheses, one $t\ne0$ has all complex conjugates bounded by $|\sigma(t)|\le e^{fm_0b/k}$, where $m_0=\operatorname{Data.m}$. For every prime, local embedding, and allowed modulus, some scaled Taylor coefficient $a_\alpha$ specified in the source, of total order $m_\sigma$ at each $\sigma$, satisfies $|\iota_p(\kappa_0^{12}(\prod_\sigma m_\sigma!)a_\alpha/t)|_p\ge p^{-F(p)}$, where $\kappa_0=\operatorname{vacuumScale}$ and $F=\operatorname{forcedPart}$. This is an external source interface (`EXT-LEAN`), outside the theorem box's badge. A modulus-$1680$ parameterization must preserve or reprove these constants, factorials, and uniform $t$. Restoring small-prime splitting supplies one input; it does not instantiate the original parameter structure, which still contains $18480\mid N_0$.
+
+Now suppose $\rho$ is a zero of $\zeta$ with $1/2<\beta<\operatorname{Re}\rho<1$. Set $y=|\operatorname{Im}\rho|$, then choose $d$. If its analytic multiplicity is $m\ge1$, then
+
+$$
+r_{d,1}(\rho)=\frac{m}{\rho(1-\rho)}\ne0.
+$$
+
+For real $\beta<x<1$, the same zero-free twist gives $r_{d,1}(x)=m_1(x)/(x(1-x))\ge0$. For $x\ge1$, classical Dirichlet nonvanishing in that half-plane and regularization at $s=1$ give zero residue. If the selected $d$ also satisfies $R_{d,1}(X)\le X^{\beta-1}$ for all sufficiently large $X$, part 3 forces $r_{d,1}(\rho)=0$, a contradiction. Only a one-sided upper bound is required; the starting threshold may depend on $d$.
+
+This combination identifies the task for an arithmetic estimate; it does not supply a new arithmetic bound at $M=1$. The compact edition's [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28) handles all characters at a compatible common modulus: the zero-free twists remove every negative term in the residue sum, while any target zero contributes a positive integer multiplicity. Brox's fixed-modulus remainder decay acts on the estimate and does not replace this noncancellation choice. The transform pole is simple even when $m>1$. This therefore does not prove simplicity of zeros, extend the Dirichlet argument to general Dedekind, Hecke, or Artin GRH, or constitute a human proof independent of the original arithmetic argument.
 
 ## B.3 Interactive Laboratory and Nine-Figure Visual Media Index {#sec-ou-appb-media-map}
 
