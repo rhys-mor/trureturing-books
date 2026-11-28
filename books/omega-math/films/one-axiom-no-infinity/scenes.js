@@ -841,8 +841,8 @@ SCENES.b01_axiom = S => {
   txt('axiom kappa_refl : ∀ x, kappa x x = 1', 930, 330, { size: 24, fam: F.mono, w: 700, c: C.white, a: a5 });
   txt('trusted, never built: one bad edge case gives False', 930, 380, { size: 21, fam: F.mono, c: C.dim, a: a5 });
   B01.strike(925, 336, 560, Q(S, 5, 'sample class', 0.4) * a5);
-  txt('an assumed equation', 930, 440, { size: 22, fam: F.mono, c: C.argued, a: Q(S, 5, 'six equations', 0.5) * a5 });
-  const a6 = Q(S, 5, 'six equations', 0.5);
+  txt('an assumed equation', 930, 440, { size: 22, fam: F.mono, c: C.argued, a: Q(S, 5, 'seven equations', 0.5) * a5 });
+  const a6 = Q(S, 5, 'seven equations', 0.5);
   panel(900, 520, 860, 280, a6, C.cyan, 'SCHEMATIC CLASS · 类型类示意');
   ['class OmegaSpace (M : Type) where', '  triad : M → M → M → M', '  kappa : M → M → QRat', '  idemp_left : ∀ x z, triad x x z = z  …'].forEach((s, i) =>
     txt(s, 930, 600 + i * 40, { size: 24, fam: F.mono, w: 700, c: i ? C.white : C.cyan, a: a6 }));
@@ -3580,9 +3580,10 @@ SCENES.b05_mix = S => {
   const ta = a * Q(S, 1, 'two root five', 0.6);
   txt('|λ̂| ≤ 2√5   (complex Satake parameters · 复数参数)', 620, 265, { size: 30, fam: F.math, w: 700, c: C.white, a: ta * (1 - 0.5 * Q(S, 1, 'Square it', 0.6)) });
   const sa = a * Q(S, 1, 'the roots vanish', 0.6);
-  B05.rich([['λ̂² ≤ 20', C.now], ['   ⟺   Q(f) = 20⟨f, f⟩ − ⟨T̂f, T̂f⟩ ≥ 0', C.white], ['   (f ∈ L²₀(SO(3)))', C.dim]], 620, 335, { size: 30, a: sa });
+  B05.rich([['∀ λ̂ ∈ spec(T̂|L²₀), λ̂² ≤ 20', C.now], ['   ⟺   ∀ f ∈ L²₀(SO(3)), Q(f) ≥ 0', C.white]], 620, 315, { size: 26, a: sa });
+  txt('Q(f) = 20⟨f, f⟩ − ⟨T̂f, T̂f⟩', 620, 357, { size: 25, fam: F.math, w: 700, c: C.white, a: sa });
   const ra = a * at(S, 2, 0.6);
-  txt('only whole numbers and fractions · 只用整数和分数', 620, 390, { size: 22, fam: F.zh, w: 700, c: C.cyan, a: ra });
+  txt('finite rational harmonic sums · 有限有理谐波和可用分数计算', 620, 390, { size: 22, fam: F.zh, w: 700, c: C.cyan, a: ra });
   B05.tag(620, 450, 'nonconstant SO(3) shells · 非常值 SO(3) 壳层 · Eichler–Deligne–LPS', C.argued, ra, { size: 15 });
 
   /* the spectrum line: the band λ̂² ≤ 20, χ₁ inside, the constant outside */

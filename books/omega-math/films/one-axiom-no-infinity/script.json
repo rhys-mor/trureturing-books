@@ -316,8 +316,8 @@
      "任选一点临时当零，乘法就在它周围长回来；没有哪一点是王室。"
     ],
     [
-     "The sample class lists six equations. The prototype checks examples. A full model needs proofs of all the laws.",
-     "示意类型类列出六条等式。原型核验具体算例。完整模型还须证明所有定律。"
+     "The sample class lists seven equations. The prototype checks examples. A full model needs proofs of all the laws.",
+     "示意类型类列出七条等式。原型核验具体算例。完整模型还须证明所有定律。"
     ]
    ],
    "cues": [
@@ -1618,8 +1618,8 @@
      "教科书用 2√5 和复数来给出这个界。两边一平方，根号就消失了。"
     ],
     [
-     "The test becomes: twenty minus lambda squared is never negative.",
-     "判据变成：20 − λ̂² 永不为负。"
+     "On the mean-zero space every spectral value obeys the bound exactly when the quadratic form is nonnegative for every pattern.",
+     "在零均值空间上，每个谱值都满足这个界，等价于二次型在每个花纹上都非负。"
     ],
     [
      "The simplest swirl, chi one, comes back as minus two fifths of itself, at every point. Lean checks it.",

@@ -111,7 +111,7 @@ $$
 4. **无根号三维有理伴随旋转**：对任意纯虚向量 $\mathbf{v} = (0, v_x, v_y, v_z) \in \mathbb{Q}^3$，
 
    $$
-   \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathrm{SO}(3, \mathbb{Q}).
+   \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathbb{Q}^3, \qquad \operatorname{Ad}(\mathbf{p}) \in \mathrm{SO}(3,\mathbb{Q}).
    $$
 :::
 
