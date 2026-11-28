@@ -30596,6 +30596,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.zero_density_quadTwist": {
+      "module": "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist",
+      "name": "zero_density_quadTwist",
+      "kind": "theorem",
+      "statement_id": "sha256:e3672f0c1e3c16f1b8f0b2f797a98779f7e4953f570693e0385376f702867ded",
+      "line": 161,
+      "signature": "lemma zero_density_quadTwist (hη : 0 < η) (y : ℝ) : (fun x : ℕ ↦ (#{d ∈ Ioc 0 x | ∃ _ : Fact d.Prime, d % 8 = 7 ∧ N.Coprime d ∧ ∃ s, 1 / 2 + 9 * η ≤ re s ∧ |im s| ≤ y ∧ entireL (quadTwist ξ d) s = 0} : ℝ)) =O[atTop] fun x ↦ (x : ℝ) ^ (1 - η / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula": {
       "module": "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData",
       "name": "inner_product_formula",
