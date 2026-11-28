@@ -180,6 +180,61 @@ In $\mathbb R^3$ the perpendicular components lie on one line. Pointing in the s
 Suppose the instrument reports $s=19/20$. All four three-point tables are positive definite. Two determinants equal $11/16$, two equal $9/400$, and every two-by-two principal minor is positive. Order the points as $(x,y,z,w)$ and use the weights $(-1,1,4,-4)$. The full table gives $-2/5$ for the squared norm $\|-x+y+4z-4w\|^2$. A test of every triple would accept this reading. The joint four-point test rules it out.
 :::
 
+::: {.example #ex-ch29-global-commutator-check title="Can a reading from five points pass a second check on four?"}
+Let $g,h$ be two operations in the same group, with identity $1$. Suppose a real Gram kernel $K$ on the whole group satisfies $K(x,x)=1$ and $K(x,y)\ge0$. A reading stays the same when both arguments are multiplied on the left by a common element, or both on the right. Write
+
+$$
+\begin{aligned}
+t&=K(1,g), & d&=K(1,h)-K(g,h),\\
+k&=K(gh,hg), & J&=1-k .
+\end{aligned}
+$$
+
+In the five-point window ordered as $(h,h^2,g,hg,gh)$, the table below gives $t=3/4$, $d=0$, and $k=1/8$, so the order discrepancy is $J=7/8$.
+
+$$
+M=\begin{pmatrix}
+1&0&0&3/4&3/4\\
+0&1&0&0&0\\
+0&0&1&0&0\\
+3/4&0&0&1&1/8\\
+3/4&0&0&1/8&1
+\end{pmatrix}.
+$$
+
+Take an orthonormal basis $e_1,\ldots,e_7$ and set $u=(2e_4+e_5+e_6+e_7)/4$. Within this window the five points can be represented by $e_1,e_2,e_3,\tfrac34e_1+u,\tfrac34e_1-u$. The last two vectors each have squared norm $9/16+7/16=1$, and their inner product is $9/16-7/16=1/8$. Thus the local table is positive semidefinite.
+
+If the readings come from a single kernel on the group, set $q=h^{-1}gh$. Left multiplication by $h$ shows $K(q,g)=k$. Also $K(1,q)=K(h,gh)=t$ by left multiplication by $h$ and right cancellation of $h$. On $(g,g^2,q,qg)$, left translation gives $K(g,g^2)=K(q,qg)=t$. Cancelling a trailing $g$ from both arguments gives $K(g,qg)=t$ and $K(g^2,qg)=k$. One new reading remains, $m=K(q,g^2)\ge0$.
+
+$$
+A=\begin{pmatrix}
+1&t&k&t\\
+t&1&m&k\\
+k&m&1&t\\
+t&k&t&1
+\end{pmatrix}.
+$$
+
+Use the weights $w=(2,-1,1,-2)^{\mathsf T}$. The diagonal contributes $10$, the three pairs with reading $t$ contribute $-16t$, the two with reading $k$ contribute $8k$, and the pair with reading $m$ contributes $-2m$. Substituting the five-point readings gives
+
+$$
+\begin{aligned}
+w^{\mathsf T}Aw &= 10-16t+8k-2m\\
+&=10-16\cdot\tfrac34+8\cdot\tfrac18-2m=-1-2m.
+\end{aligned}
+$$
+
+Since $m\ge0$, the proposed squared norm is at most $-1$. With $t=3/4$ fixed, the four-point expression can be nonnegative only if $k\ge1/4$.
+
+For comparison, take the twelve-element dihedral group of a regular hexagon. Let $g$ be the $60^\circ$ rotation of order $6$, let $h$ be a reflection of order $2$, and let $\rho(x)$ be the orthogonal matrix for the symmetry $x$ in the plane. A constant coordinate $1/\sqrt2$ and the entries of $\rho(x)/2$ give Gram vectors for the trace kernel
+
+$$
+K(x,y)=\frac12+\frac14\operatorname{tr}\bigl(\rho(x)^{\mathsf T}\rho(y)\bigr).
+$$
+
+Common left or right multiplication by an orthogonal matrix preserves the matrix inner product. A relative rotation by $\theta$ gives $K(x,y)=(1+\cos\theta)/2$. A reflection has trace zero and gives $1/2$. The kernel is therefore normalized and entrywise nonnegative. Both $K(1,h)$ and $K(g,h)$ read a reflection, so $d=0$. The relation $h^{-1}gh=g^{-1}$ gives $k=K(g^{-1},g)=K(1,g^2)=1/4$, since $g^2$ turns through $120^\circ$. Here $t=3/4$ and $m=K(1,g^3)=0$, so the four-point expression is zero and the actual order discrepancy is $J=3/4$.
+:::
+
 ::: {.remark #rem-ch29-local-windows-common-history title="Local memory windows and a common history: a conditional model and its literature boundary"}
 **Conditional model (`MODEL`) and the application boundary of the general theorem.** The pictures above start with actual vectors in one space and read their Gram entries; those data already have a common realization. A different question arises when only local memory tables are supplied, with no vectors given: can they be assembled into one history? Fix a finite horizon $N\ge0$ and memory width $M\ge0$, with indices $0,\ldots,N$. Let one real symmetric table $A$ have $A_{ii}=1$, retaining only entries with $|i-j|\le M$; more distant overlaps are free to be completed. For each $k=0,\ldots,N$, set
 
