@@ -138,6 +138,112 @@ The open boundary allows $U=B(h)$ in the second case. The first case, including 
 For example, $\delta=h=\tfrac14$, $T=2$ gives $B=\tfrac{16}{289}<K=\tfrac{520}{5329}$, so $U\le\tfrac{16}{289}$ already excludes this rectangle. This is only a threshold example; no trial error reaching it has been computed here. Taking $h=1$ gives $y_+=\tfrac12$ and hence always $K<B$, recovering the upper-height endpoint threshold. Conversely, $B(h)\to0$ as $h\downarrow0$, so removing the positive lower height does not preserve a uniform positive threshold.
 :::
 
+A concrete rational trial now reaches an exclusion threshold, making the connection between a residual certificate and zero geometry accessible by hand.
+
+::: {.example #ex-appm-nyman-rational-trial title="A Three-Term Rational Trial Certificate (Manual derivation)"}
+With $\chi,\rho_k,d_N$ as in [@prop-ch34-nyman-beurling-frozen-facts], take
+
+$$
+\begin{aligned}
+q&=(-1,1,\tfrac32),& v&=-\rho_1+\rho_2+\tfrac32\rho_3,\\
+S&=\sum_{k=1}^3\frac{q_k}{k}=-1+\tfrac12+\tfrac12=0,&
+R&=\int_0^\infty|\chi(x)-v(x)|^2\,dx.
+\end{aligned}
+$$
+
+The integrals, finite sums, and exclusion steps below are **manual derivations, not separately checked in Lean**. For $x>1$, $v(x)=S/x=0$, so that tail vanishes exactly. On $1/(j+1)<x<1/j$ with $j\ge1$, we have $\lfloor1/(kx)\rfloor=\lfloor j/k\rfloor$, giving
+
+$$
+\begin{aligned}
+\chi(x)-v(x)&=1-S/x+\sum_{k=1}^3q_k\lfloor j/k\rfloor=A_j,\\
+A_j&=1-j+\lfloor j/2\rfloor+\tfrac32\lfloor j/3\rfloor,\\
+A_{j+6}&=A_j,\qquad (A_0,A_1,A_2,A_3,A_4,A_5)=(1,0,0,\tfrac12,\tfrac12,-\tfrac12).
+\end{aligned}
+$$
+
+The breakpoints form a null set. Take $M=256$ and use $|\chi-v|\le1+\sum_k|q_k|=\tfrac92$ to bound the part $0<x<1/M$. This gives a certificate involving rational numbers alone:
+
+$$
+\begin{aligned}
+I_{256}&=\sum_{j=1}^{255}\frac{A_j^2}{j(j+1)},\\
+d_3^2&\le R\le U_{256}:=I_{256}+\frac{81}{1024}.
+\end{aligned}
+$$
+
+The threshold comparison needs no large denominator for the finite sum. Put $w_j=1/(j(j+1))$. The first six terms sum to $11/168$. Every full block of six starting at $j=6m+1$ has the increasing square sequence $(0,0,\tfrac14,\tfrac14,\tfrac14,1)$, whose mean is $7/24$, while $w_j$ decreases. For the block entries $a_i=A_{6m+i}^2$ and $w_{6m+i}$,
+
+$$
+\sum_{i=1}^6a_iw_{6m+i}-\frac7{24}\sum_{i=1}^6w_{6m+i}
+=\frac16\sum_{1\le i<k\le6}(a_i-a_k)(w_{6m+i}-w_{6m+k})\le0.
+$$
+
+The indices $j=7$ through $252$ form full blocks. The final three squares, at $j=253,254,255$, are $0,0,\tfrac14$, each at most $7/24$. Using $w_j=1/j-1/(j+1)$ gives
+
+$$
+\begin{aligned}
+I_{256}&\le\frac{11}{168}+\frac7{24}\left(\frac17-\frac1{256}\right)<\frac3{28},\\
+U_{256}&<\frac3{28}+\frac{81}{1024}=\frac{1335}{7168}<\frac3{16}.
+\end{aligned}
+$$
+
+Item 4 of [@prop-ch34-nyman-beurling-frozen-facts] therefore excludes zeros with $\tfrac12<\operatorname{Re}\rho<1$ and $\tfrac14\le|1-1/\rho|^2\le\tfrac34$: that annulus would force $d_3^2\ge\tfrac3{16}$. For the rectangle interpretation take $\delta=\tfrac14$, $h=\tfrac34$, $T=1$. Then $K=\tfrac{136}{625}<B=\tfrac{144}{625}$ and $U_{256}<\tfrac3{16}<K$, so [@rem-appm-nyman-rectangle-infimum] excludes nontrivial zeros with $\tfrac34\le\operatorname{Re}\rho<1$ and $\tfrac34\le|\operatorname{Im}\rho|\le1$, including the stated closed boundaries. This is a teaching example at low height, showing how a finite rational residual invokes a zero-induced floor. Its evidence covers the stated regions; a single finite certificate provides local exclusion.
+:::
+
+Finite error certificates constrain the locations of zeros. As the dimension tends to infinity, the leading error rate also constrains the multiplicity at each location. This connects Nyman approximation and Li mass to the simplicity problem that remains open after RH.
+
+::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="The Burnol–Li Multiple-Zero Penalty and Subsequence Rates (Literature and manual derivation)"}
+Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. We use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
+
+$$
+C_{\mathrm{Li}}:=2\lambda_1
+=2+\gamma_{\mathrm{EM}}-\log(4\pi)
+=\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2}.
+$$
+
+**The literature input.** J.-F. Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function*, *Adv. Math.* **170**(1), 56–70, 2002, Theorem 1.3 ([fixed preprint math/0103058v2](https://arxiv.org/abs/math/0103058v2), DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)), treats the continuous-dilation space $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ and distance $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$. Since $V_N\subseteq\mathcal B_{1/N}$, we have $d_N\ge D(1/N)$. Squaring his nonnegative lower bound and taking the lower limit along $a=1/N$ gives
+
+$$
+L:=\liminf_{N\to\infty}d_N^2\log N
+\ \ge\ \sum_{\rho\in\mathcal Z}\frac{m_\rho^2}{|\rho|^2}.
+$$
+
+This is a **manual application of a literature result, not separately checked in Lean**. The distance is always in $L^2(0,\infty)$. For real trial coefficients, the error $|\sum_{k\le N}q_k/k|^2$ on $x>1$ must be retained, as in [@rem-appm-nyman-breakpoint-certificate]; the smaller error integrated only over $(0,1)$ cannot replace it.
+
+**The exact additional cost of multiplicity (manual derivation).** Define the nonnegative extended real number
+
+$$
+E:=\sum_{\rho\in\mathcal Z}\frac{m_\rho(m_\rho-1)}{|\rho|^2}.
+$$
+
+Then $L\ge C_{\mathrm{Li}}+E$, and $E=0$ if and only if every zero is simple. No prior convergence assumption on the squared-multiplicity sum is needed. Fix a finite set $F\subset\mathcal Z$. For any finite $G$ containing $F$,
+
+$$
+L\ge\sum_{\rho\in G}\frac{m_\rho^2}{|\rho|^2}
+\ge\sum_{\rho\in G}\frac{m_\rho}{|\rho|^2}
++\sum_{\rho\in F}\frac{m_\rho(m_\rho-1)}{|\rho|^2}.
+$$
+
+First let $G$ exhaust the zeros, so the first term tends to the finite number $C_{\mathrm{Li}}$, then take the supremum over $F$. All summands are nonnegative and their denominators are strictly positive; hence $E=0$ forces precisely $m_\rho=1$ for every zero.
+
+**Trial sequences and simplicity up to finite height (manual consequence).** Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+
+$$
+\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
+$$
+
+then $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$, so $E\le\varepsilon$. A zero of multiplicity $m$ at height $\tau>0$ and its distinct conjugate have the same multiplicity, whence
+
+$$
+E\ge\frac{2m(m-1)}{1/4+\tau^2}.
+$$
+
+Thus, for $T>0$, if $\varepsilon<4/(1/4+T^2)$, every nontrivial zero with $|\operatorname{Im}\rho|\le T$ is simple; if $\varepsilon=0$, all nontrivial zeros are simple. The constant $4$ includes both contributions of a conjugate pair of double zeros. This requires asymptotic control of a sequence of unbounded dimensions: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, simplicity only makes $E=0$; Burnol's lower bound itself supplies no upper bound attaining $C_{\mathrm{Li}}$.
+:::
+
+::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="A Trial Subsequence Attaining the First Li Mass"}
+Without assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
+:::
+
 The remaining window and spectral-perturbation proofs are organized by their arithmetic objects:
 
 - [M.1 Power sampling, window mass, and auxiliary primes](ch34-s28-s03-s01-sampling-windows.md)
