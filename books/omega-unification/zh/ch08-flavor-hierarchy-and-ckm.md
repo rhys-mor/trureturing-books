@@ -457,15 +457,16 @@ $$
 
 $$
 \begin{aligned}
-d &=-J_0^{-1}(U,V)^{\mathsf T},\\
-\|z_\varepsilon-z_0-\varepsilon d\|_\infty &<8500\varepsilon^2,\qquad
-\|z_\varepsilon-z_0\|_\infty<0.061\varepsilon .
+d &=-J_0^{-1}(U,V)^{\mathsf T},\qquad d_2\simeq(-1.13390342,-0.23206483),\\
+\|z_\varepsilon-z_0-\varepsilon d-\varepsilon^2d_2\|_\infty &<4.2\times10^5\varepsilon^3.
 \end{aligned}
 $$
 
-漂移的两个分量约为 $-0.0597672$ 和 $-0.0240174$，因此精确调谐使两个形状参数都低于各自的极限值。
+一阶漂移的两个分量约为 $-0.0597672$ 和 $-0.0240174$，其近似误差小于 $1.143\varepsilon^2$。二阶修正使两个参数进一步下移，而且只由轻块形状决定。调谐形状在三阶才读到换支参数的极限值。
 
-按《OMEGA 数学》§5.1 的凯莱闭合，在平面内用一个角写出上、下型平方成本，并令两者相等。将横向角导数代入等成本关系，可以消去归一化残差中共同的低阶项。再用 §7.1 的截断乘积与有限求逆读取射流，得到极限条件及其一次修正 $(U,V)^{\mathsf T}$（在 $z_0$ 处）。这两个系数向量均与交换参数 $\eta$ 无关。平面图在复尺度半径 $0.02$ 内解析，沿实际交换曲线的形状雅可比误差行和小于 $6002\varepsilon$，故用 $J_0^{-1}$ 校正形状得到收缩。调谐后的平面基在等成本图上驻定，正定二次变分使它在零偏转支取优。全复基定位把全局极小限制在两支内，因而在交换点平面基与反射支达到同一全局最小值。反过来，任何全局取优的平面基都含法线为一列，只能来自零偏转支，并须满足同一组横向条件。[形状射流与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244441220) · [实际换支证书](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
+按《OMEGA 数学》§5.1 的凯莱闭合，用一个平面角写出两型的相等成本。消去该角的导数后，用 §8.1–8.2 的截断乘积与凯莱射流展开两个横向残差。令 $\sin\phi=\varepsilon^3X$，其中 $\phi$ 是等成本角。第二残差的分子中含 $X$ 的二阶项相消，剩下的三阶项只读取 $X(0)=4\mu$。因此两个归一化残差到二阶均与 $\eta$ 无关。逐阶用 $J_0^{-1}$ 校正形状给出 $d$ 和 $d_2$。将二次形状近似代回平面图，在复尺度半径 $0.02$ 上估计残差，再用实形状盒上的收缩界控制三阶余项。
+
+调谐后的平面基在等成本图上驻定，正定二次变分使它在零偏转支取优。全复基定位把全局极小限制在两支内，因而在交换点平面基与反射支达到同一全局最小值。反过来，任何全局取优的平面基都含法线为一列，只能来自零偏转支，并须满足同一组横向条件。[形状射流与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2592#issuecomment-7244597912) · [实际换支证书](https://github.com/the-omega-institute/trureturing-books/issues/2566#issuecomment-7244001035) · [全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2613#issuecomment-7244299353)
 
 若保持形状和 $\mu$ 固定，两支实际等成本时，可从零偏转附近的两个方向算出固定平面的代价。
 
