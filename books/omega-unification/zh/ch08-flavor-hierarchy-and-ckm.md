@@ -490,6 +490,20 @@ $$
 
 该比例上 $v<c$，所以 $U>0$。固定平面仍有严格正的代价，首项来自横向梯度的二阶残量。[全复基推导与直接矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
 
+沿原零模抬升最轻质量平方时，两套质量本征基保持不变，正交端点的调谐形状随谱隙移动（手工推导）。在 $c=1$ 的上述实参数族中，保留重线、次重谱与原调参定义，在两部门各加 $\rho_j\varepsilon^k P_{j,0}$，其中 $P_{j,0}$ 是原零模投影，$\rho_j$ 为小的非负常数。记 $z_\varepsilon^\rho$ 为两支局部极小同成本且近平面支保留法线时的调谐形状，$z_\varepsilon^0$ 为秩一轻块的对应形状。对 $k\ge5$，在充分小的正尺度，令 $\mu_0^2=1-t_0r_0$，有
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\varepsilon^{k-4}J_0^{-1}
+\begin{pmatrix}
+0\\
+\bigl(\rho_u-2t_0r_0\rho_d/(t_0+r_0)\bigr)/(8\mu_0^2)
+\end{pmatrix}
++O(\varepsilon^{k-3}).
+$$
+
+《OMEGA 数学》§5.1 的凯莱共轭和 §8.1 的截断乘积给出这四阶的差距。最轻谱先改变平面等成本角，再使原线性平衡在第二条归一化横向条件中留下残量。因此八阶质量平方已能改写四阶形状系数。要对两个部门任意独立的小抬升保住该系数，最小的整数阶是九阶。固定形状时，两支共用的首项成本漂移相消，换支参数的首个直接变化为 $8\mu^2\rho_d\varepsilon^{k-2}/(t+r)$，余项为 $O(\varepsilon^{k-1})$。这些渐近式描述两支局部极小。抬升后全复基的有限尺度定位仍是待证条件。[临界阶推导与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245339395)
+
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 
 $$

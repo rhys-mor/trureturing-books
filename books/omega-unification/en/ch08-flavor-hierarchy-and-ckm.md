@@ -491,6 +491,20 @@ $$
 
 At this ratio $v<c$, so $U>0$. Fixing the plane still incurs a strictly positive cost, now set by the second-order transverse gradients. [Derivation over complex bases and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
 
+A mass-squared shift along the original null lines preserves both mass eigenbases. The tuned shape near orthogonality responds to the changed spectral gaps (hand derivation). In the real family with $c=1$ above, keep the heavy lines, middle eigenvalues, and original tuning parameters. Add $\rho_j\varepsilon^k P_{j,0}$ to each sector, where $P_{j,0}$ projects onto its original null line and $\rho_j$ is a small nonnegative constant. Write $z_\varepsilon^\rho$ for the tuned shape at which the two local minima have equal cost and the near-plane branch preserves the normal. Let $z_\varepsilon^0$ denote the corresponding shape for rank-one light blocks. For $k\ge5$ and sufficiently small positive scales, set $\mu_0^2=1-t_0r_0$. Then
+
+$$
+z_\varepsilon^\rho-z_\varepsilon^0
+=\varepsilon^{k-4}J_0^{-1}
+\begin{pmatrix}
+0\\
+\bigl(\rho_u-2t_0r_0\rho_d/(t_0+r_0)\bigr)/(8\mu_0^2)
+\end{pmatrix}
++O(\varepsilon^{k-3}).
+$$
+
+Cayley conjugation from *Omega Mathematics* §5.1 and the truncated product from §8.1 account for the difference of four powers. The lightest eigenvalues shift the angle that balances the costs in the plane. This leaves a residual from the original linear balance in the second normalized transverse condition. An eighth-order mass-squared eigenvalue can therefore change the fourth-order shape coefficient. The smallest integer order that preserves this coefficient for arbitrary independent small lifts in the two sectors is nine. At fixed shape, the common leading shift in branch costs cancels. The leading direct change to the exchange parameter is $8\mu^2\rho_d\varepsilon^{k-2}/(t+r)$, with an $O(\varepsilon^{k-1})$ remainder. These expansions describe the two local minima. Finite-scale localization over all complex bases with the lifted spectrum remains open. [Derivation of the critical order and matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2758#issuecomment-7245339395)
+
 When the angle and the two mass bases stay fixed, how quickly does the minimum defect approach $F$ as the middle mass-squared eigenvalues tend to zero? Let $D_*$ be the minimum defect of the fixed pair over all rotation eigenbases. Set the two normalized middle mass-squared eigenvalues to $a\varepsilon,b\varepsilon$, with $a,b>0$, and fix $0<\theta<\pi/2$. Write $\lambda_u=|V_{ub}|^2/\sin^2\theta$ and $\lambda_d=|V_{td}|^2/\sin^2\theta$ for the squared projection lengths of the lightest up- and down-type mass lines onto the top–bottom plane. A direct derivation gives
 
 $$
