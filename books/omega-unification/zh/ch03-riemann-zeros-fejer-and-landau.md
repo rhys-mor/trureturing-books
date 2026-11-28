@@ -451,6 +451,17 @@ $$
 
 在 $|\lambda-\log(A/B)|\le1/U$ 的条带内，取窗 $[U,3U/2]$ 并除以 $U$。若 $A,B\in I$，唯一分解是 $h=k=1$。若 $U/32<A<3U/64$、$U/33\le B\le2U/65$，有贡献的格点只允许 $h=2,k=1$。原权满足 $B(1)=1$、$B(2)=2b_2=-2+O(1/\log U)$。两支的平滑权在这些格点上一致为正，窗内相位的余弦也为正。以欧拉–沃利斯渐近分数数出 $|A-XB|\le1/128$ 内的小除数见证后，第一块的归一和实部至少为常数乘 $(\log U/\log\log U)^2$，第二块的实部至多为同阶负量。$U=2^{20}$ 时，有理区间复算在完整 $1/U$ 条带的两块中分别找到 $696$ 和 $16$ 对有贡献的总指标。逐总指标取绝对值因而无法给出 $O_\lambda(1/\log U)$。全条带的带符号估计需要控制不同总指标对之间的相消。 [推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245818471)
 
+只改变窗的右端点，就能检验这两种符号能否在同一个尺度上持续相消。沿 $X$ 的渐近分数 $P/Q$ 取 $U=Q^2$，保留 $B<U/32$、$\gcd(A,B)=1$ 及同一 $1/U$ 频差带。此时只可能有 $k=1$、$h=1,2$。记 $S_Q(v)$ 为这一完整截面中两支保留原相位的贡献，窗为 $[U,vU]$，积分除以 $U$。对任意有内点的闭区间 $J\subset(1,2)$，有（手工推导，`ARGUED`）
+
+$$
+\liminf_{Q\to\infty}\sup_{v\in J}
+\frac{|\operatorname{Re}S_Q(v)|}{L_U^2}>0.
+$$
+
+《OMEGA 数学》§13.3 的单位行列式把相邻渐近向量 $(P,Q),(P',Q')$ 变成整数基。频差带给出 $QA-PB=O(Q)$，故窄带在此基下落进边长 $O(Q)$ 的盒。两列乘积 $AB$ 在盒中成为判别式为 $1$ 的二元型。互素性给出 $d_2(m)d_2(n)\le d_2(AB)$。二元型除数和上界遂把每块的完整整数权控制在 $O(UL_U^2)$，故以 $d_2(m)d_2(n)/(\sqrt{AB}L_U^2)$ 为点质量时，两块的总质量均有界。单取负块的大除数尾项时，窗权归一后仍为 $O(L_U^2)$。[《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/9b4393911ffdf26d7dab20b553e83380323d70c6/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant) · [de la Bretèche–Browning，定理 1](https://doi.org/10.4064/aa125-3-6)
+
+令 $r=mn/U^2$、$w=U(\lambda-\log(A/B))$。在归一时间 $t$ 下，两支的公共极限核含有 $F(\log(t^2/(4\pi^2r)))\cos(tw)$，其中 $F$ 为均值为零、方差为 $2$ 的高斯分布函数。按小除数分行计数，正块的每个弱极限在 $r\le 1/2500$ 都保有正质量，负块的支撑则在 $r\ge 1/2250$。若一整段端点上的窗读数在某子列趋于零，取两块测度的弱极限，再对端点求导，解析性会迫使极限读数在所有 $t>0$ 都为零。可是当 $t$ 趋近于零时，较小 $r$ 对应的高斯左尾衰减较慢，且 $\cos(tw)$ 一致趋于 $1$。正块因此必在这段解析延拓上占优。$Q=1013$ 时，正块仅取 $1/60\le B/U\le1/56$ 的 23 对，完整整数权为 1096，均满足 $2500mn<U^2$（`CERT`）。单一端点 $v=3/2$ 的相消，以及截面外的贡献，仍各有待估计。[推导与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247009707)
+
 用磨光器估计一次偏移矩时，相位加权的对数模必须处理小值。固定的深度区间可以单独估计。固定双钟差 $\lambda=\theta_{804}-\theta_{724}$ 和 $a=1/L_U$，取 $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$ 及 Baluyot 原权的长度参数 $y=U^{1/4}$。在 $U\le V\le 2U$ 上，先对深度 $0\le s\le1$ 积分 $e^{i\lambda t}\mathbf1_{H(t)<e^{-2s}/4}$，再对高度积分。把 $H$ 截在 $[A,B]=[e^{-2}/4,1/4]$，记为 $H_c$，则该带符号积分 $I$ 恰为 $\int_U^V e^{i\lambda t}\tfrac12\log(B/H_c)\,dt$。这一步也涵盖 $H=0$，此时深度积分的权为 $1$。[Baluyot，印刷页 17，式 (1.2.6)–(1.2.7)](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=183460&itemId=33320#page=26)
 
 令 $H_c=(A+B)/2+(B-A)\cos u/2$，其中 $u\in[0,\pi]$。把 $\cos u$ 作为《OMEGA 数学》§5.4 单位四元数轨道的首步内积，则 $T_n(\cos u)=\cos(nu)$ 是第 $n$ 步的读数。记 $C_n=\int_U^V e^{i\lambda t}\cos(nu(t))\,dt$、$W=\int_U^V e^{i\lambda t}\,dt$。取 $q_0=(1-e^{-1})/(1+e^{-1})$，则 $H_c/B=|1+q_0e^{iu}|^2/(1+q_0)^2$。展开对数并用 $|C_n|\le V-U$，得到手工推导（`ARGUED`）。[《OMEGA 数学》§5.4 的切比雪夫闭式](https://github.com/the-omega-institute/trureturing-books/blob/ff56d868871dc26a32772455db67e22b8358a81d/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
