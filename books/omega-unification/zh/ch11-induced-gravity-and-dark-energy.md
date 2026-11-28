@@ -377,13 +377,13 @@ $$
 
 距阈值 $q=\rho_*-r$ 的切片两端为 $s=s_*+\psi(\pm\sqrt q)$，其中 $\psi(z)=s(z)-s_*$。用《OMEGA 数学》§8.1–8.2 的截断卷积和指数复合，比较 $e^{z^2+\psi(z)}$ 与二次边界的 $e^{z^2+p_1z}$，其中 $p_j$ 为 $\psi$ 的第 $j$ 阶系数。偶次格在两端相减时消去。指数复合使 $p_2$ 贡献三次项 $p_1p_2$。积分给出 $\frac45(p_3+p_1p_2)\in(0.48803,0.48805)$，这是归一化面积差的 $\delta^{5/2}$ 项系数。五阶导数的区间包络将余项绝对值限制在 $2.4\times10^7\delta^{7/2}$ 以内。 [推导与平方截止切片复算](https://github.com/the-omega-institute/trureturing-books/issues/2583#issuecomment-7244115951)
 
-同一谱与配对在预算 $B\in[1\,030\,993.7779,1\,030\,993.778]$ 内还允许逐切片比较。**手工推导与区间计算。** 对各预算取各自的阈值布局。令 $q=\rho_*-r$、$J_*=e^{s_*-\rho_*}$，以 $D(q)$ 表示实际边界与局部二次边界在固定 $r$ 处的切片贡献之差，两者均用平方截止面积元 $dx_3\,dx_4=e^{s-r}ds\,dr$。二次边界为 $r=\rho_*-b(s-s_*)^2/(2a)$。当 $0<q\le10^{-9}$ 时，
+在同一固定谱与交错同号配对下，预算可扩至 $B\in[1\,030\,993.7779,1\,030\,993.779]$。晚节点的点态缺口与其斜率相联系，故即使总缺口增大，四枚截止仍落在原来的共同根支。对各预算取各自的阈值布局。记 $D(q)$ 为固定 $r$ 处实际切片减去二次参照切片的贡献，两者都用平方截止的面积元。**手工推导与区间计算。** 对整个 $0<q=\rho_*-r\le\rho_*$，
 
 $$
-0.444<\frac{D(q)}{J_*q^{3/2}}<2.056.
+0.211<\frac{D(q)}{J_*q^{3/2}}<2.234.
 $$
 
-强凸性使完整切片落在认证条带内。用《OMEGA 数学》§8.1–8.2 的卷积与复合，将逆位移 $\psi(z)=s(z)-s_*$ 代入指数，对比 $e^{z^2+\psi(z)}$ 与 $e^{z^2+\sqrt{2a/b}\,z}$。两端 $z=\pm\sqrt q$ 相减消去偶次格，两个指数的一次格相同，故差从三次格开始。闭格上的五阶余项界保证每条正深度切片的贡献都更大。沿深度积分，实际面积比同测度的二次参照面积多出 $0.184J_*\delta^{5/2}$ 至 $0.816J_*\delta^{5/2}$，适用于 $0<\delta\le10^{-9}$。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [条带覆盖、推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2655#issuecomment-7244628919)
+最深切片 $q=\rho_*$ 取自 $x_4=1$ 的连续闭包。垂直代价单调性与水平强凸性使实际切片由同一根支上的两枚预算根确定。两端的指数差消去偶次项，一次项也相消。三阶积分余项将归一化差写成三阶导数的正权平均，中心射流给出全深度的界。因此对 $0<\delta\le\rho_*$，归一化面积差 $(A_x-A_{x,2})/(J_*\delta^{5/2})$ 介于 0.0844 与 0.8936 之间。在预算上端直接用原矩二分闭包切片，归一化差落在 $(1.2200970,1.2200973)$ 内。在较窄预算窗 $[1\,030\,993.7779,1\,030\,993.778]$ 内，更紧的全深度切片界为 $(0.909,1.533)$。 [较窄预算复算](https://github.com/the-omega-institute/trureturing-books/issues/2753#issuecomment-7245528056) · [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [全域定位与切片复算](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7245939984)
 
 若要求移动截止时牛顿标定始终精确等于 $K=1$，真空读数还能翻负吗？固定这些驻定解的有符号权重 $p_j$，记单点牛顿、真空响应为 $k,w$，则 $K=\sum_jp_jk(x_j)$、$W=\sum_jp_jw(x_j)$，沿标定面有 $C=W$。在对数坐标 $u_j=\log(x'_j/x_j)$ 中，记 $a_j=p_jDk(x'_j)$、$b_j=p_jDw(x'_j)$，其中 $D=x\,d/dx$。在内部正规点 $a\ne0$，允许的速度满足 $a\cdot v=0$。各坐标限速 $|v_j|\le1$ 时，最大的一阶真空下降率为 $\min_\lambda\sum_j|b_j-\lambda a_j|$。任取 $\lambda$ 即给出上界。取 $b_j/a_j$ 按 $|a_j|$ 加权的中位数（仅计 $a_j\ne0$），令非零剩余量对应的速度取其符号的相反数，中位数处的速度即可补足约束并达到上界。
 
