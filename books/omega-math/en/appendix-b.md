@@ -159,7 +159,7 @@ $$
 
 For a single frequency, omit the first term. Target-correlation errors $\eta_a$ still require a separate proof. In the critical-line arithmetic application, $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$, so height, multiplicity, frequency separation and the constants in the actual comparison and target-correlation bounds must all be retained. An upper height cutoff alone supplies no uniform quantitative control of these quantities. In particular, if two frequencies move with $L$ and their difference is $c/L$ for $c\ne0$, their model Gram entry is $J_{k+l}(c)$, which in general does not tend to zero. This explains why a lower bound for a fixed finite family cannot directly establish a shrinking-gap or pair-correlation conclusion.
 
-**A full-space error budget for actual jets (literature input and manual derivation).** Norm closeness between the actual vectors and a model is not a prerequisite: we can compare their inner products directly. We use the vectors and estimates in Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function* (2002, [arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2), the final jet-estimate theorem in §5 and the Gram-limit theorem in §6). Denote his unitary operator by $\mathcal V$ and use the analytically continued scalar multiplier
+**A full-space error budget for actual jets (literature input and manual derivation).** Norm closeness between the actual vectors and a model is not a prerequisite: we can compare their inner products directly. We use the vectors and estimates in Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function* (2002, [arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2), the final jet-estimate theorem in §4 and the Gram-limit theorem in §5). Denote his unitary operator by $\mathcal V$ and use the analytically continued scalar multiplier
 
 $$
 v(s)=\left(\frac{s}{1-s}\right)^3
@@ -227,9 +227,171 @@ $$
 \end{cases}
 $$
 
-All parameters here lie on the critical line, so $s\ne z$ ensures $\omega\ne\gamma$. For a fixed finite zero set and fixed orders, this gives $\varepsilon_{ab}=O(L^{-1})$; weighting these entries gives the actual-jet budget for $E$ above. It retains multiplier phases, lower derivatives and the $t\ge1$ tail. A numerical certificate still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$ and an independent target-correlation error $T$. Existence estimates at bounded heights supply neither these numbers nor control at moving heights or shrinking gaps.
+All parameters here lie on the critical line, so $s\ne z$ ensures $\omega\ne\gamma$. For a fixed finite zero set and fixed orders, this gives $\varepsilon_{ab}=O(L^{-1})$; weighting these entries gives the actual-jet budget for $E$ above. It retains multiplier phases, lower derivatives and the $t\ge1$ tail. The same unitary representation supplies the target-correlation error $T$ below. A numerical certificate still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$. Existence estimates at bounded heights supply neither these numbers nor control at moving heights or shrinking gaps.
 
-**The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the full-space estimates above, target-correlation limits and the identification of approximation spaces remain literature analytic inputs; the integral error derivation here does not turn them into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
+**Explicit target-correlation errors (manual derivation).** The same unitary representation also supplies $T$. Retain the inner product conjugate-linear in its first slot, and set $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$ and $h=\mathcal Vg$. The target-correlation theorem and its proof in §5 of the same fixed version of Burnol's paper give
+
+$$
+h(t)=f(t)-\frac1t\int_0^tf(u)\,du,\qquad
+f(t)=\frac{\sin(2\pi t)}{\pi t}.
+$$
+
+Since $f(t)=2\int_0^1\cos(2\pi tu)\,du$ and $|\sin x|\le|x|$, we have $|f'(t)|\le8\pi^2t/3$. Thus, for $0<u<t$, we have $|f(t)-f(u)|\le4\pi^2(t^2-u^2)/3$. Averaging over $u$ gives $|h(t)|\le C_0t^2$, where $C_0=8\pi^2/9$.
+
+Let $\Phi_a(t)$ be the source's pointwise analytic continuation of $\mathcal V\psi_{w,k}$, evaluated at $w=s$. Then $F_a=Q_\lambda\Phi_a$, and on $0<t\le1$ the expansion $\Phi_a=P_a+R_a$ uses the same $\alpha_{a,j},C_a$ as above. This construction does not place a non-$L^2$ critical-line function $\psi_{s,k}$ in the unitary operator's domain. Apply unitarity first for $\operatorname{Re}w<1/2$, subtract the removed integral, and then take the boundary limit to obtain the exact identity
+
+$$
+\begin{aligned}
+\langle Y_a^\lambda,g\rangle&=\beta_{s,k}
+ -\int_0^\lambda\overline{\Phi_a(t)}h(t)\,dt,\\
+\beta_{s,k}&=\int_0^1(1+\log t)(\log(1/t))^kt^{s-1}\,dt
+ =\frac{k!}{s^{k+1}}-\frac{(k+1)!}{s^{k+2}}.
+\end{aligned}
+$$
+
+Here the critical-line relation is $1-\overline s=s$. The second integral follows by $t=e^{-y}$ and integration by parts for exponential moments. For the first identity, the source's locally uniform principal-term and remainder estimates, together with $h(t)=O(t^2)$, justify passage to the limit. More explicitly, in a left neighborhood of $w=s$ choose a fixed $\sigma<1$: the integrand of the removed integral is bounded by a constant times $t^{2-\sigma}(1+|\log t|^k)+t^2$, an integrable function. On the left, the defining limit for $Y_a^\lambda$ converges in $L^2$, so pairing is continuous. The full half-line pairing transforms both the vector and the target: $\langle Y_a^\lambda,g\rangle=\langle F_a,h\rangle$. The outer contribution is already included in $\beta_{s,k}$ through unitarity.
+
+For an integer $r\ge0$, define the explicit truncated exponential moment
+
+$$
+\begin{aligned}
+I_r(L)&=\int_L^\infty y^re^{-5y/2}\,dy
+ =e^{-5L/2}\sum_{j=0}^r
+ \frac{r!}{(r-j)!}\left(\frac25\right)^{j+1}L^{r-j},\\
+B_a(L)&=C_0\left(\sum_{j=0}^k|\alpha_{a,j}|I_{k-j}(L)
+                 +\frac{C_a}{3}e^{-3L}\right).
+\end{aligned}
+$$
+
+Integration by parts gives the finite sum for $I_r$. Insert $|h(t)|\le C_0t^2$ into the removed integral. Each principal term contributes $\int_0^\lambda t^{3/2}(\log(1/t))^{k-j}dt=I_{k-j}(L)$, and the remainder contributes $\int_0^\lambda t^2dt=e^{-3L}/3$. Hence
+
+$$
+\left|\sqrt L\,\langle X_a,g\rangle
+       -\frac{\beta_{s,k}}{L^k}\right|
+\le\frac{B_a(L)}{L^k}.
+$$
+
+For the scalar witness take $b_s=\beta_{s,0}=(s-1)/s^2$. Admissible bounds are then
+
+$$
+\eta_{s,k}=\begin{cases}
+B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\beta_{s,k}|+B_{(s,k)}(L)}{L^k},&k\ge1,
+\end{cases}
+\qquad
+|\beta_{s,k}|=\frac{k!\,|s-k-1|}{|s|^{k+2}}.
+$$
+
+All jet orders and height dependence remain explicit. For a fixed finite family, the cutoff part $B_a(L)/L^k=O(e^{-5L/2})$, but higher target correlations also contain $\beta_{s,k}/L^k$. For example, the first-order term is $(s-2)/(Ls^3)$, so the entire $T$ cannot be treated as exponentially small. Substituting into $T=\sum_a|w_a|\eta_a$ gives $T=O(L^{-1})$, or exponential decay when only zeroth-order jets occur. Together with $E=O(L^{-1})$ above, this gives a $K-O(L^{-1})$ distance lower bound for the fixed family. Actual annihilation is still required; numerical use still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$. No uniform estimate for moving heights or shrinking gaps is claimed.
+
+**Removing the multiplier from the principal term (manual derivation).** The lower principal terms within a zero block come from differentiating $v(s)$, rather than from new zero constraints. An invertible triangular change of basis removes them exactly. Put $u=1/v$; near every critical-line point, $v$ is analytic and nonzero. Define
+
+$$
+\begin{aligned}
+\widetilde Y_{s,k}^\lambda
+ &=\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)Y_{s,k-j}^\lambda,\\
+\widetilde X_{s,k}
+ &=L^{-k-1/2}\widetilde Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}\frac{u^{(j)}(s)}{L^j}X_{s,k-j}.
+\end{aligned}
+$$
+
+Leibniz's rule and $uv=1$ give the inverse transformation
+
+$$
+Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}v^{(j)}(s)\widetilde Y_{s,k-j}^\lambda.
+$$
+
+Thus the first $m$ vectors span the same space at each fixed $L$. If $V_L$ is the dilation approximation space in §4 of the source or a subspace of it, $s$ is an actual zero of multiplicity $m_s$ and $k<m_s$, the annihilation relation there places every lower jet used here in $V_L^\perp$, so $\widetilde X_{s,k}\in V_L^\perp$. An arbitrary critical-line parameter cannot replace this zero condition.
+
+Set $\widetilde F_a=\mathcal V\widetilde Y_a^\lambda$. The same Leibniz rule reduces its middle-interval principal term to
+
+$$
+\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)
+ \frac{d^{k-j}}{ds^{k-j}}\bigl(v(s)t^{-s}\bigr)
+ =\frac{d^k}{ds^k}t^{-s}
+ =t^{-s}(\log(1/t))^k.
+$$
+
+Hence $\widetilde F_a$ still vanishes for $t<\lambda$, equals this monomial principal term plus a remainder on the middle interval, and retains the full tail for $t\ge1$. Admissible constants are
+
+$$
+\begin{aligned}
+\widetilde C_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|C_{(s,k-j)},\\
+\widetilde D_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|D_{(s,k-j)},\qquad
+\widetilde A_{s,k}=2^{k+1}k!.
+\end{aligned}
+$$
+
+Substituting these into the middle-interval and tail integral proof above gives
+
+$$
+\begin{aligned}
+\widetilde Q_{ab}(L)
+ &=\frac{\widetilde C_b\widetilde A_a+
+          \widetilde C_a\widetilde A_b+
+          \widetilde C_a\widetilde C_b+
+          65\widetilde D_a\widetilde D_b}{L^{k+l+1}},\\
+\left|\langle\widetilde X_a,\widetilde X_b\rangle
+ -J_{k+l}(L(\omega-\gamma))\right|
+ &\le\widetilde Q_{ab}(L).
+\end{aligned}
+$$
+
+The principal term is now an **exact finite-scale oscillatory matrix**: each equal-frequency block is $H_m$, with no lower corrections from multiplier derivatives. The distance certificate can use
+
+$$
+\widetilde\varepsilon_{ab}=\widetilde Q_{ab}(L)+
+\begin{cases}
+0,&s=z,\\
+\displaystyle\min\left\{\frac1{k+l+1},\frac2{L|\omega-\gamma|}\right\},&s\ne z.
+\end{cases}
+$$
+
+**The target must change with the basis.** Write $F(s)=(s-1)/s^2$; this scalar $F$ is distinct from the indexed functions $F_a(t)$. Conjugate-linearity in the first slot requires conjugating the change-of-basis coefficients. Thus
+
+$$
+\begin{aligned}
+\widetilde\beta_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}\overline{u^{(j)}(s)}\,\beta_{s,k-j}
+ =(-1)^k\frac{d^k}{ds^k}\bigl(v(s)F(s)\bigr),\\
+\widetilde b_s&=\widetilde\beta_{s,0}=v(s)F(s).
+\end{aligned}
+$$
+
+To check the second equality, start with $\overline{u(s)}=v(s)$ on the critical line. Repeated differentiation along $s=1/2+i\gamma$ gives $\overline{u^{(j)}(s)}=(-1)^jv^{(j)}(s)$. Combine this with $\beta_{s,r}=(-1)^rF^{(r)}(s)$ and apply Leibniz's rule. Make the same finite linear combination of the boundary-continuation functions; the cutoff identity and $|h(t)|\le C_0t^2$ then give
+
+$$
+\begin{aligned}
+\widetilde B_a(L)
+ &=C_0\left(I_k(L)+\frac{\widetilde C_a}{3}e^{-3L}\right),\\
+\left|\sqrt L\,\langle\widetilde X_a,g\rangle
+       -\frac{\widetilde\beta_{s,k}}{L^k}\right|
+ &\le\frac{\widetilde B_a(L)}{L^k},\\
+\widetilde\eta_{s,k}
+ &=\begin{cases}
+\widetilde B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\widetilde\beta_{s,k}|+\widetilde B_{(s,k)}(L)}{L^k},&k\ge1.
+\end{cases}
+\end{aligned}
+$$
+
+Here $I_k$ and $C_0$ have the explicit values given above. Take $\widetilde w_{s,k}=\widetilde b_sc_{m_s,k}$ and weight $\widetilde\varepsilon,\widetilde\eta$ to obtain $\widetilde E,\widetilde T$. The finite-scale distance certificate applies unchanged; since $|v(s)|=1$, its constant remains $K=\sum_sm_s^2|\widetilde b_s|^2=\sum_sm_s^2/|s|^2$.
+
+For example, within a single zero block the error bounds for $(k,l)=(0,1)$ and $(1,1)$ are now $O(L^{-2})$ and $O(L^{-3})$, respectively, while $(0,0)$ remains $O(L^{-1})$. The first-order target principal term is
+
+$$
+\frac{\widetilde\beta_{s,1}}L
+ =\frac1L\left(v(s)\frac{s-2}{s^3}
+              -v'(s)\frac{s-1}{s^2}\right).
+$$
+
+Removing lower terms from the Gram principal part therefore leaves higher target moments and couplings between distinct frequencies to control. This is a change of basis within the same jet space; the resulting scalar witness need not have a smaller complete error bound. For a fixed finite family, $\widetilde E,\widetilde T=O(L^{-1})$ still holds. Numerical use still requires bounds on inverse-multiplier derivatives, remainder constants and frequency gaps; neither simplicity nor uniformity over all heights follows.
+
+**The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the source's full-space estimates and the identification of approximation spaces remain literature analytic inputs. The finite-scale integral derivations above supply $E,T$ without turning these inputs into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
 
 Thus linear multiplicity in a trace residue and squared multiplicity in an approximation obstruction measure different objects. No arithmetic approximation rate attaining the lower bound has been proved here, and [@prob-ch15-post-grh-simplicity] remains open. The finite rational identity, the Hilbert-space derivation with explicit hypotheses and Burnol's literature theorem retain their separate evidence status.
 :::
