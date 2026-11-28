@@ -397,6 +397,10 @@ $$
 
 质量不全相等时，两个数 $d_\pm=G'(\pm h)-\lambda_\pm G'(0)$ 至少有一个非零。如果动能在某个方向偏离了切线，两项梯度在该方向的取值便分别固定为 $d_+$、$d_-$。十个方向中最多六个能出现偏离。若至少五个方向出现偏离，两个相对梯度必须分别等于 $d_+$、$d_-$ 乘同一个协向量。这个协向量只有十五种选择，分别由五种单坐标和十种成对坐标的中心化指标给出，比例由单位读数固定。这些限制同样适用于例外质量平面。[横向分量的完整圆周形状与十五种梯度](https://github.com/the-omega-institute/trureturing-experiments/blob/e5a1ffa496d69042c7137252534dd2f424892c40/experiments/ch39-omega-research/replay/ch39-two-step-heavy-velocities.md)
 
+对给定的轻质量和相对梯度，还能直接缩小两个相对 Hessian 的候选范围。把 $m_0$ 归一到一。在双标量重速度情形，对每条圆周用一个在 $Vw$ 上取值为一的线性泛函读取动能，得到 $y_w(t)$。它在五个中心为零，一阶导数在三个轻中心分别为 $1,\lambda_+,\lambda_-$，在两个重中心则是十条圆周共用的两个数。设 $u_w=y_w''(0)$、$g_z=R_z'(0)$。匹配要求 $y_w''(zh)=\lambda_z u_w+2g_z$。五个值、五个一阶导数与三个二阶导数唯一确定六阶三角多项式，因为齐次方程按重数给出十三个零点，超过十二次多项式所能容纳的数目。
+
+于是 $3R_z''(0)=y_w'''(zh)-\lambda_z y_w'''(0)-3g_z u_w$ 是两个共同重速度和十个 $u_w$ 的仿射函数。二十个相对曲率读数至多占十二维。在质量比 $(2,3)$ 的一个算例中，允许各圆周独立插值时达到十二维。若 $\lambda_++\lambda_-\ne\sqrt5-2$，此前非标量重速度的结果至多留下十维。因此无论重速度怎样，给定质量与梯度后，四阶解允许的两个相对 Hessian 都落在若干个至多十二维的仿射子空间内。二步标量本身能提供二十个独立曲率读数，所以这个限制也能用于通过三阶秩检验的梯度。[十三项插值、曲率空间与秩十二的算例](https://github.com/the-omega-institute/trureturing-experiments/blob/0aaaeb86da55a5ecb8f6a59c191ad4e1df35ba5d/experiments/ch39-omega-research/replay/ch39-two-step-heavy-velocities.md)
+
 相同的精度也约束最短作用程。在五个中心连续三轻、其余两个重中心的标量色散均为四时，任一有隙的平移不变实标量与克利福德向量核，若配平完整算子，必须有 $12r\ge 2K+7$；只配平标量色散也须有 $24r\ge 2K+10$。沿零和方向 $(2,2,2,-3,-3)$ 绕环面一周会经过所有五个中心。长度 $r$ 限制了沿此方向所见的傅里叶频率，而三轻中心的匹配要求相邻读数的差在两处出现高重数零点，两者给出上述必要界。一般阶数的最短作用程仍待确定。[插值构造、谱隙与五中心下界](https://github.com/the-omega-institute/trureturing-experiments/blob/021220d28b25ffdc2bcbe07f1ad59675b464edcb/experiments/ch39-omega-research/replay/%CE%A9%E5%A4%8D%E7%AE%97%E8%AF%B4%E6%98%8E.md#%E4%B8%89%E4%B8%AA%E8%BD%BB%E9%94%A5%E9%85%8D%E5%B9%B3%E5%88%B0%E4%BB%BB%E6%84%8F%E6%8C%87%E5%AE%9A%E6%9C%89%E9%99%90%E9%98%B6%E9%9C%80%E8%A6%81%E5%A4%9A%E8%BF%9C%E7%9A%84%E4%BD%9C%E7%94%A8)
 
 下表将这四类从球壳通往四维手征三代的显式构造并列成一张清晰的对照账：
