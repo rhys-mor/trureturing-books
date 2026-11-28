@@ -451,6 +451,18 @@ $$
 
 在 $|\lambda-\log(A/B)|\le1/U$ 的条带内，取窗 $[U,3U/2]$ 并除以 $U$。若 $A,B\in I$，唯一分解是 $h=k=1$。若 $U/32<A<3U/64$、$U/33\le B\le2U/65$，有贡献的格点只允许 $h=2,k=1$。原权满足 $B(1)=1$、$B(2)=2b_2=-2+O(1/\log U)$。两支的平滑权在这些格点上一致为正，窗内相位的余弦也为正。以欧拉–沃利斯渐近分数数出 $|A-XB|\le1/128$ 内的小除数见证后，第一块的归一和实部至少为常数乘 $(\log U/\log\log U)^2$，第二块的实部至多为同阶负量。$U=2^{20}$ 时，有理区间复算在完整 $1/U$ 条带的两块中分别找到 $696$ 和 $16$ 对有贡献的总指标。逐总指标取绝对值因而无法给出 $O_\lambda(1/\log U)$。全条带的带符号估计需要控制不同总指标对之间的相消。 [推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245818471)
 
+在互素截面上，可以直接比较这两种符号的完整权（手工推导，`ARGUED`）。沿 $X=e^\lambda$ 的渐近分母 $Q$ 取 $U=Q^2$、$L_U=\log U$，保留 $B<U/32$ 和 $\gcd(A,B)=1$，并用 Hughes–Young 的四个相同移位 $1/L_U$ 与 $G(z)=e^{z^2}$。该截面只有 $k=1,h=1,2$。《OMEGA 数学》§13.3 的欧拉–沃利斯行列式将 $(A,B)$ 写成相邻渐近向量的整数线性组合。系数平面中的窄带落在半径 $O(Q)$ 的圆内。对每对小除数 $d\mid m,e\mid n$，整除条件给出一个秩二子格。格点数与面积主项的误差为 $O(Q/\ell)$，其中 $\ell$ 是该格的最短非零向量长度。长于外接圆半径的最短向量对应空格点集，面积主项本身已有这个界。 [《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/f37bda103b6df440e9c136fb976279818059f076/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant)
+
+每条短向量的两列值限制了它所能见证的除数对。两列值的乘积是判别式为 $1$ 的二元型。先把向量除以其公因子，再用二元型除数和上界计短向量，就能对 $Q/\ell$ 求平均。加入互素容斥后，计数总误差仍为 $o(UL_U^2)$。于是可保留两列的完整除数权。在 $(s,z)=(B/U,A-XB)$ 平面上，以 $UL_U^2$ 归一的极限密度在正块为 $\mathfrak S$，在负块为 $2\mathfrak S/7$，其中 $\mathfrak S=\prod_p(1-1/p)^2(1+2/p-1/p^2)$。把每列的小除数与互补因子配对后，$de\le\lfloor QL_U/(\log L_U)^2\rfloor$ 及其补集各占对应密度的一半。$Q=1013$ 时，负块有 $23$ 对，完整整数权为 $1244$，其中补集给出 $44$（`CERT`）。 [de la Bretèche–Browning，定理 1](https://doi.org/10.4064/aa125-3-6) · [误差求和与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247150829)
+
+令 $s_0=1/(32X)$、$I_1=[1/64,s_0]$、$I_2=[s_0,1/32]$，并记 $F$ 为均值为零、方差为 $2$ 的高斯分布函数。两支在尺度 $t\in[1,v]$ 上共用极限核 $F(\log(t^2h/(4\pi^2 Xs^2)))$。原相位在 $|z|\le Xs$ 上的积分为 $2Xs\sin(t)/t$。写 $J_h(v)$ 为该高斯核乘 $\sin(t)/t$ 后在 $s\in I_h$、$t\in[1,v]$ 上的积分，则完整截面两支之和在窗 $[U,vU]$ 积分并除以 $U$ 后具有主项
+
+$$
+4e^{-2}\sqrt X\,\mathfrak S\bigl(J_1(v)-4J_2(v)/7\bigr)L_U^2 .
+$$
+
+余项在 $1\le v\le2$ 上一致为 $o(L_U^2)$。因为 $1/2<F<1$、$\sin(t)/t>0$，且负块的 $s$ 区间长度小于正块的八分之一，括号内对每个固定 $1<v\le2$ 严格为正，包含 $v=3/2$。要把这个量级传到固定半径的读数，还须估计截面外的四次矩与更高次项。 [Hughes–Young，命题 2.1 与式 (40)–(41)](https://arxiv.org/pdf/0709.2345v2#page=6) · [主项与固定窗的推导](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247150829)
+
 用磨光器估计一次偏移矩时，相位加权的对数模必须处理小值。固定的深度区间可以单独估计。固定双钟差 $\lambda=\theta_{804}-\theta_{724}$ 和 $a=1/L_U$，取 $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$ 及 Baluyot 原权的长度参数 $y=U^{1/4}$。在 $U\le V\le 2U$ 上，先对深度 $0\le s\le1$ 积分 $e^{i\lambda t}\mathbf1_{H(t)<e^{-2s}/4}$，再对高度积分。把 $H$ 截在 $[A,B]=[e^{-2}/4,1/4]$，记为 $H_c$，则该带符号积分 $I$ 恰为 $\int_U^V e^{i\lambda t}\tfrac12\log(B/H_c)\,dt$。这一步也涵盖 $H=0$，此时深度积分的权为 $1$。[Baluyot，印刷页 17，式 (1.2.6)–(1.2.7)](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=183460&itemId=33320#page=26)
 
 令 $H_c=(A+B)/2+(B-A)\cos u/2$，其中 $u\in[0,\pi]$。把 $\cos u$ 作为《OMEGA 数学》§5.4 单位四元数轨道的首步内积，则 $T_n(\cos u)=\cos(nu)$ 是第 $n$ 步的读数。记 $C_n=\int_U^V e^{i\lambda t}\cos(nu(t))\,dt$、$W=\int_U^V e^{i\lambda t}\,dt$。取 $q_0=(1-e^{-1})/(1+e^{-1})$，则 $H_c/B=|1+q_0e^{iu}|^2/(1+q_0)^2$。展开对数并用 $|C_n|\le V-U$，得到手工推导（`ARGUED`）。[《OMEGA 数学》§5.4 的切比雪夫闭式](https://github.com/the-omega-institute/trureturing-books/blob/ff56d868871dc26a32772455db67e22b8358a81d/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
