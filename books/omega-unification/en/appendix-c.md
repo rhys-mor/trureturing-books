@@ -3,7 +3,7 @@
 Let $W$ be the fixed four-phase acceptance region of Chapter 2. Let $A_W(T)$ count its positive zero ordinates through height $T$, with multiplicity. Under RH, the calculation below (`ARGUED`) gives
 
 $$
-\left|A_W(T)-\frac{T}{4\pi^2}\left(\log\frac{T}{2\pi}-1\right)\right|\le 10^9T\qquad(T\ge1).
+\left|A_W(T)-\frac{T}{4\pi^2}\left(\log\frac{T}{2\pi}-1\right)\right|\le 5400T\qquad(T\ge1).
 $$
 
 This bound applies to the [partial summation in Chapter 12](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate) at every starting height $H\ge1$. The size of the constant determines the height at which the resulting readout estimate becomes informative.
@@ -52,9 +52,9 @@ Write $y=\log T\ge24000$ and $K=\lfloor y/12000\rfloor$. The field norm bound in
 
 Each prime power matches at most one positive frequency close to resonance. In the shell $M=2^r$ there are at most $S=(5M)^4$ matching integers. Since $\log^2 n/n$ decreases for $n\ge S$, splitting at $S$ gives $\sum_q\Lambda(q)^2/q\le\log^2 S(2+\log S)$. Near resonance $1/x\le e/q$. Cauchy–Schwarz and the shell norm bound give a positive-frequency contribution divided by $T$ of at most $10^6(r+1)^2\,2^{-r/2}$ per shell. Negative frequencies contribute the conjugate. Since $\sum_{r\ge0}(r+1)^2\,2^{-r/2}<100$, the near-resonance terms cost at most $2\cdot10^8T$.
 
-Here $K\ge y/24000$ and $N(T)\le Ty$, so the error in the constant term is at most $96\cdot10^6T$. Substituting $\mu(W)=1/(2\pi)$ and the explicit total-zero count adds less than $T$. For $1\le T\le e^{24000}$ the same count and $0\le A_W(T)\le N(T)$ already bound the error by $10^5T$, using $N(e)$ for $T<e$. These two ranges give the stated constant.
+Here $K\ge y/24000$ and $N(T)\le Ty$, so the error in the constant term is at most $96\cdot10^6T$. Substituting $\mu(W)=1/(2\pi)$ and the explicit total-zero count adds less than $T$. For $1\le T\le e^{24000}$ the same count and $0\le A_W(T)\le N(T)$ already bound the error by $10^5T$, using $N(e)$ for $T<e$. Together these ranges give the coarse bound $10^9T$.
 
-**Sharpened explicit constants $1.2\times 10^7 T$ and $22{,}000\,T$ (`ARGUED / CERT`, tracking issues `#2732`, `#2894`).** Retaining the exact factors already proved in the argument above—namely the bracket mean error $32\cdot 42/n \le 2688/K$, the sharpened high-height total count $N(T) \le Ty/(2\pi)$ for $y \ge 24000$, and the $1/(2\pi)$ factor in the near-resonance Landau term—first reduces the global remainder from $10^9 T$ by more than $83\times$ to $11{,}547{,}406\,T < 1.2\times 10^7 T$ ($T \ge 1$). Sharpening all three inputs simultaneously pushes the RH global bound down by a further $545\times$ to
+**Frequency separation and bandlimited brackets.** The window count depends on the spacing of the arithmetic frequencies and on the mean volume added or lost by each bracket. The mean bound $32\cdot42/n\le2688/K$, the count $N(T)\le Ty/(2\pi)$ and the factor $1/(2\pi)$ in the Landau term already give $1.2\times10^7T$. The following three estimates give
 
 $$
 \left|A_W(T)-\frac{T}{4\pi^2}\left(\log\frac{T}{2\pi}-1\right)\right|
@@ -63,8 +63,55 @@ $$
 $$
 
 1. *Unconditional Landau constant $5{,}000$ ($T \ge 2$):* Using Hasanalizade–Shen–Wong Corollary 1.2 gives at most $24\log(3+|u|)$ signed ordinates per unit interval and cuts the Appendix C.1 Landau prefactor $10^6$ by $200\times$ to $5{,}000$ unconditionally.
-2. *Prime-valuation separation and expanded bandwidth:* Maximizing the $32$-embedding local prime exponents at $p = 3, 17$ over the $16$ unit-cube vertices gives exact maxima $32$ and $72$ ($A = 32\log 3 + 72\log 17 < 240$), proving $|\lambda_k| \ge 2^{-31} e^{-A\|k\|_\infty}$ ($k \ne 0$) and expanding the high-height bandwidth for $y = \log T \ge 10{,}000$ to $K = \lfloor y/500\rfloor$ (with near-resonance radius $h = e^{-0.975 y}$).
-3. *Exact Lipschitz constant and sharpened torus brackets:* The exact supremum-metric Lipschitz constant of $F$ is $32\pi/(5\sqrt{5})$ (attained at $a=b=4/5, c_v = 2/\sqrt{5}$), and averaged 1D variations tighten the radius-$r$ boundary tube measure from $42r$ to strictly $< 14r$ for $0 < r \le 1/8$ (weak equality at $r = 0$). Using $P_K^\pm = J*\mathbf{1}_W \pm \frac{400}{27}J*(5/3 + n\,d(\cdot,\partial W))^{-2}$ yields $\|P_K^\pm - \mathbf{1}_W\|_1 \le 2240/(9K)$, $\|P_K^\pm\|_\infty < 7$, and shell $\ell^2$ norm $\le 40/\sqrt{M}$. Summing the constant-term error ($< 20{,}849\,T$), the dyadic near-resonance sum ($< 994\,T$), and non-resonant/substitution terms ($< 2T$) gives $< 21{,}845\,T < 22{,}000\,T$ on $y \ge 10{,}000$ (with $1 \le T < e$ and $e \le T \le e^{10000}$ checked directly), certifying every starting height with $\log(H/(2\pi)) > 264{,}000\pi^2 - 1 \simeq 2{,}605{,}574.5619$ (sufficient decimal threshold $2{,}605{,}574.57$; the literal $H = 100$ all-height inequality remains `OPEN`).
+2. *Prime-valuation separation and expanded bandwidth:* Maximizing the $32$-embedding local prime exponents at $p = 3, 17$ over the $16$ unit-cube vertices gives exact maxima $32$ and $72$ ($A = 32\log 3 + 72\log 17 < 240$), proving $|\lambda_k| \ge 2^{-31} e^{-A\|k\|_\infty}$ ($k \ne 0$) and expanding the high-height bandwidth for $y = \log T \ge 10{,}000$ to $K = \lfloor y/500\rfloor$ (with near-resonance radius $h = e^{-0.975 y}$). Indeed, applying the bound to the difference of two modes gives spacing $\ge2^{-31}e^{-480K}>2h$.
+3. *Exact Lipschitz constant and sharpened torus brackets:* The exact supremum-metric Lipschitz constant of $F$ is $32\pi/(5\sqrt{5})$ (attained at $a=b=4/5, c_v = 2/\sqrt{5}$), and averaged 1D variations tighten the radius-$r$ boundary tube measure from $42r$ to strictly $< 14r$ for $0 < r \le 1/8$ (weak equality at $r = 0$). Using $P_K^\pm = J*\mathbf{1}_W \pm \frac{400}{27}J*(5/3 + n\,d(\cdot,\partial W))^{-2}$ yields $\|P_K^\pm - \mathbf{1}_W\|_1 \le 2240/(9K)$, $\|P_K^\pm\|_\infty < 7$, and shell $\ell^2$ norm $\le 40/\sqrt{M}$. Summing the constant-term error ($< 20{,}849\,T$), the dyadic near-resonance sum ($< 994\,T$), and non-resonant/substitution terms ($< 2T$) gives $< 21{,}845\,T < 22{,}000\,T$ on $y \ge 10{,}000$ (with $1 \le T < e$ and $e \le T \le e^{10000}$ checked directly).
+
+**Sharp boundary-tube bound for the fixed window (hand derivation).** In unit-period coordinates write $F=f(x)f(y)g(z)$, where $f(x)=\sin^2(2\pi x)$ and $g(z)=|\sin(2\pi z)|$. Let $V(r)$ be the normalized volume within supremum distance $r$ of $\partial W$. At each base point let $F_-,F_+$ be the extrema of $F$ on the box of radius $r$. In the vertical fiber the seam contributes the arc $[-r,r]$, and the graph contributes the arc from $F_--r$ to $F_++r$. For $0\le r\le1/2$ their union has length
+
+$$
+1-(F_--2r)_+-(1-F_+-2r)_+,\qquad t_+=\max(t,0).
+$$
+
+Both one-dimensional factors have total variation $4$. Taking the maximum over a radius-$r$ interval increases the mean by at most $4r$. Indeed, a move to the right gains at most the positive variation on the right half, and a move to the left gains at most the negative variation on the left half. Integrate over the center. The same estimate holds for the loss on taking minima. The factor means are $1/2$ and $2/\pi$, and the extrema of the product on a box factorize. For $r\le1/10$, at least one of $x,y$ lies within $r$ of a zero of $f$ on a fraction $1-(1-4r)^2$ of the base. There $F_-=0$ and the two arcs overlap by at least $2r$. Thus, with $C=6+16/\pi$,
+
+$$
+\begin{aligned}
+V(r)&\le 4r+(1/2+4r)^2(2/\pi+4r)\\
+&\quad -(1/2-4r)^2(2/\pi-4r)-2r[1-(1-4r)^2]\\
+&=Cr-16r^2(1-10r)\le Cr .
+\end{aligned}
+$$
+
+For $r\ge1/10$ use $V(r)\le1$. At almost every base point $0<F<1$ and $F$ is differentiable. For sufficiently small $r$ the arcs are disjoint and their total length divided by $r$ tends to $4+2\|\nabla F\|_1$. The Lipschitz bound dominates these quotients. Since $\int\|\nabla F\|_1=1+8/\pi$, dominated convergence gives $\lim_{r\downarrow0}V(r)/r=C$. Thus $C$ is the smallest coefficient valid at every radius.
+
+**From the tube to the zero count (hand derivation).** Use the product kernel $J$ above with $n=\lfloor K/2\rfloor+1$. Write $\chi=\mathbf1_W$, $d=d(\cdot,\partial W)$ and $a=4^{-1/3}$. Set $E(0)=1$ and $E(t)=\min(1,1/(4t^3))$ for $t>0$. Only a shift across the boundary can change the indicator, so $|J*\chi-\chi|\le E(nd)$. Put $G=E((nd-1)_+)$. Shifts of size at most $1/n$ carry at least $3/4$ of the kernel mass. The triangle inequality gives $G\ge E(nd)$ after each such shift, with $d$ on the right evaluated at the original point. Hence
+
+$$
+P^\pm=J*\chi\ \pm\frac43 J*G
+$$
+
+bracket $\chi$ pointwise, including on the boundary. Integrating $V(r)\le Cr$ over the superlevel sets of $G$ and using $\int_0^\infty E(t)\,dt=3a/2$ bounds the one-sided mean error by
+
+$$
+\|P^\pm-\chi\|_1=\tfrac43\int G\le D/n,\qquad D=\tfrac43 C(1+3a/2)<28.77 .
+$$
+
+The absolute bracket error is at most $7/3$. On a shell $M\le\|k\|_\infty<2M$ with $M=2^j\le K$, subtract the convolution $J_{M-1}*\chi$ of degree at most $M-1$ (the subscript specifies its bandwidth). Its integrated squared error against $\chi$ is at most $(2C/M)\int_0^\infty E^2=12Ca/(5M)$. Parseval and the triangle inequality therefore bound the shell coefficient norm of $P^\pm$ by $(\sqrt{14D/3}+\sqrt{12Ca/5})/\sqrt M<16/\sqrt M$.
+
+Take $y=\log T\ge10{,}000$, $K=\lfloor y/500\rfloor$ and $h=e^{-0.975y}$. Since $n>y/1000$ and $N(T)\le Ty/(2\pi)$, the mean contributes less than $4579T$ in error. The prime-valuation separation above lets each prime power $q$ match at most one positive frequency with $|\lambda_k-\log q|<h$. There are at most $S=(5M)^4$ matches per shell and $1/e^{\lambda_k}\le e^h/q$. For a real polynomial the positive and negative frequencies each carry half the squared shell norm. Cauchy–Schwarz bounds the near-resonant Landau terms of both signs together, divided by $T$, by
+
+$$
+\frac{16e^{h/2}}{\pi\sqrt2}
+\sum_{j\ge0}2^{-j/2}\log S\,\sqrt{2+\log S}<795 .
+$$
+
+Here we used the bound on $\sum_q\Lambda(q)^2/q$ above. The numerical bound follows by summing a geometric series with $\log S\le6.44+2.78j$, $\sqrt{2+\log S}\le2.91+0.48j$ and $e^{h/2}<1.001$. For the other terms the $10^6$ estimate in C.1 suffices. Each component of the angular frequency vector has absolute value at most $\pi$, so $|\lambda_k|\le4\pi K$. Prime-valuation separation gives $1/|\lambda_k|\le e^{0.483y}$ for $k\ne0$, and away from resonance $|J_T|\le2/h$. Since $\|P^\pm\|_\infty\le7/3$, the absolute coefficient sum is at most $(7/3)(2K+1)^2<y^2$. Under RH, after division by $\sqrt{x}$ these terms cost at most
+
+$$
+y^2\big[10^6(4y^2e^{0.013y}+2ye^{0.483y})+2e^{0.975y}\big]<T .
+$$
+
+Replacing $\mu(W)N(T)$ by the main term at the start of the appendix costs less than $T$. For $1\le T\le e^{10000}$, use $0\le A_W(T)\le N(T)$ and the explicit total count in Chapter 12, using $N(e)$ for $T<e$, for an error below $2000T$. The two height ranges give $5400T$. [Replay of the valuations and error constants](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7247398648)
 
 ## C.3 Shrinking Windows for the Two Clocks {#sec-ou-appc-shrinking-windows}
 
