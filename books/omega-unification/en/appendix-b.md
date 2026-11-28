@@ -82,6 +82,12 @@ Also, for every real $c$, $\operatorname{HeightLe}(c,1)\Rightarrow0\le c$.
 Use the untwisted Gram determinant as the auxiliary number; the basis and injectivity make it nonzero. Recombine vectors separately at $j$ and $j\circ\mathrm{conj}$. Integrality of the mixed pairings bounds the local norm of the recombined Gram determinant by $1$. The two determinant lower bounds cost $2e_\ell$, and the normalization by $\gamma$ costs $kg$; the source-basis volume cancels in the ratio. For the last assertion, place the auxiliary number in a number field and apply the rational product formula to its norm. The full proof is checked by the Lean kernel.
 :::
 
+**Where does one common auxiliary number come from?** The following interfaces belong to the compact edition's external source (`EXT-LEAN`). [`depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33) first fixes the full data $D$ and orders $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$, where $w=D.\operatorname{nominalWeight}$, then chooses $t\ne0$ with $|\sigma t|\le\exp(fmb/k)$ at every complex conjugate. This same $t$ works for every allowed modulus with ideal $(\overline\pi_G)$, every prime $p$ and every local embedding: a coefficient of a twelve-copy jet can be chosen with $|\iota_p(J/t)|_p\ge p^{-F(p)}$. Here $J$ retains $\kappa_0^{12}$ and $\prod_\sigma n_\sigma!$, and $F(p)=D.\operatorname{forcedPart}(p)$ is the predicted forced divisibility. The coefficient may vary with the local choice; $t$ cannot be chosen afresh at each prime. It is also distinct from the guide's integer rank-spacing parameter $t=5r$.
+
+[`heightLe_inv_ratio`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean#L154) multiplies this $t$ by finitely many integral algebraic parts and takes a root to obtain another nonzero common auxiliary number $V_{\rm aux}$, with every complex conjugate bounded by $e^{B_0}$, where $B_0=D.B_0$. Integral test forms turn the jet's local lower bound into $\operatorname{HeightLe}(6B_0-\mathcal U,(\rho_\iota^{-1})_\iota)$: here $\mathcal U=D.\operatorname{dirCost}$, $j\in D.\operatorname{LiftIndex}$, $q$ satisfies `IsRankOne j`, $\theta$ satisfies `IsFitFamily`, and $\rho_\iota=q.\operatorname{ratio}((\theta_\iota)^j)$. This conversion still pays the class-group averaging factors and squared denominators. For $q=(\nu,z)$, [`denomBound`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean#L235) is $g^{4fz}(gd)^{\sum_\tau(c_\tau-z)}$, with $g=g_0g_1$. Thus $F(p)$, factorials and denominator control are parts of the same local-to-global estimate.
+
+[`exists_comparison_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean#L200) separately constructs a surjection $A$ and comparison maps $G_\vartheta$. Writing $u_\vartheta=\operatorname{goodLift}(\vartheta,j)$, they satisfy $u_\vartheta^*G_\vartheta=\gamma_\vartheta A$, $\gamma_\vartheta\ne0$ and $|\gamma_\vartheta/\gamma_1|^2=\Gamma(\vartheta)/\Gamma(1)$, where $\Gamma$ is `heckeValueProd`. These $\gamma$ have a different role from the jet's $t$. Bounds at every complex conjugate of the untwisted comparison forms, integrality away from the twist conductor, the testing condition and the congruence denominator bound in `IsFitFamily` join the inverse Hecke value ratios in [`heightLe_liftVolume_ratio`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L103). The result is $\operatorname{HeightLe}(d_{\rm row}k(\log b\,B_0-\mathcal U),(\lambda_j(1)/\lambda_j(\theta_\iota))_\iota)$, where $d_{\rm row}=D.\operatorname{rowDim}$, $\lambda_j=\operatorname{liftVolume}(\cdot,j)$, $j\in D.\operatorname{LiftIndex}$ and $\theta$ must satisfy the full `IsFitFamily` conditions. Restoring small-prime splitting alone does not supply these uniform controls.
+
 **How does Theorem C use this interface?** The following traces the external source at a fixed revision; the final algebra is a manual derivation (`ARGUED`). In [`New/Endgame/LongForms.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean), under the full `Data` and scale assumptions, put $D=\operatorname{rowDim}$, $h=\operatorname{mainHeight}$, and $B=\operatorname{logB}\cdot\operatorname{budget}$. Take $n\ge(1-4/b^2)D$ independent rows, require `IndexLe(y,δ)`, and bound the squared covolume of their untwisted lifts by $e^V$ at every complex conjugate. [The definition of `IndexLe`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130) requires, for every prime, local embedding, and allowed twist of modulus coprime to $\ell$, an integral matrix making the lifts of the row combinations integral, with determinant norm at least $e^{-e_\ell}$. The matrix may depend on the twist; complex lattice data alone do not suffice.
 
 `heightLe_volume_rows` completes the family to a basis with crude rows and invokes the determinant bound above; `heightLe_volume_ratio_sq` combines the single-lift height bounds. For auxiliary twists satisfying the full `IsFitFamily` conditions, the nonzero volume ratios $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ satisfy
@@ -93,7 +99,7 @@ $$
 \end{aligned}
 $$
 
-Height bounds add in products, and squaring doubles the bound. Since $Z^2Z^{-2}=1$, the product formula gives
+[Height bounds add in products](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul), and [squaring doubles the bound](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow). Since $Z^2Z^{-2}=1$, the product formula gives
 
 $$
 \begin{aligned}
@@ -885,6 +891,58 @@ L(s,\xi_0\chi_d)=(1-2^{-s})L(s,\chi_d).
 $$
 
 Here $d\equiv7\pmod8$ gives $\chi_d(2)=1$. The twisted characters are nonprincipal, so their $L$ functions are the corresponding $\widetilde L$ functions. For $\operatorname{Re}s>0$, $|2^{-s}|<1$ and the Euler factor is nonzero. Thus the selected $d$ also makes the modulus-$d$ function $L(s,\chi_d)$ zero-free on the same half-strip. This Euler-factor comparison is a manual derivation connecting the interfaces, not an additional assertion of part 2.
+
+**One auxiliary prime for splitting and noncancellation (manual derivation, `ARGUED`).** To connect this detector to the proposed geometric modulus $N_0=1680$ in [Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), fix $\beta>1/2,y\ge0$ and use the selection modulus $S=18480$. The class $a=9239$ is a unit modulo $S$, since $S=16\cdot3\cdot5\cdot7\cdot11$, $a\equiv7\pmod{16}$ and $a\equiv-1$ modulo each odd prime factor. Every prime in this class satisfies $d\equiv7\pmod8$ and $(S,d)=1$. Part 2 therefore selects one such $d$ whose twists of all characters modulo $S$ are zero-free on the specified half-strip.
+
+Write $d=9239+18480k$ with $k\in\mathbb N$. Then $d+1=840(11+22k)$, so
+
+$$
+d\equiv839\pmod{1680},\qquad d\equiv-1\pmod{11},\qquad
+1680\mid2(d+1),\quad1680\nmid d+1.
+$$
+
+For $K=\mathbb Q(\sqrt{-d})$, the supplementary law gives $\chi_d(2)=1$. At $p=3,5,7,11$, quadratic reciprocity gives $\chi_d(p)=(-d/p)=(1/p)=1$. Thus every prime below $13$ splits, including the $11$ omitted from $N_0$. The primes dividing $N_1=N_0\,3^{\lfloor\log_3 r\rfloor+5}2^r$, for $r\in\mathbb N$, are still among $2,3,5,7$.
+
+Selection at $S$ also controls the twists needed at $N_0$. For a character $\xi$ modulo $N_0$, let $\xi^\uparrow$ be its change of level to $S$. The Euler products and analytic continuation give
+
+$$
+L(s,\xi^\uparrow\chi_d)
+=\bigl(1-\xi(11)11^{-s}\bigr)L(s,\xi\chi_d).
+$$
+
+Both twists are nonprincipal because $d\nmid S$, and $\chi_d(11)=1$ was used in the factor. For $\operatorname{Re}s>0$, $|\xi(11)11^{-s}|\le11^{-\operatorname{Re}s}<1$, so their zeros agree there. Since every $\xi^\uparrow$ is covered by the selection, the same $d$ has zero-free twists for every character modulo $1680$. For the scalar remainder $M=1$, the selected principal character modulo $S$ gives
+
+$$
+L(s,\xi_{0,S}\chi_d)
+=\prod_{p\in\{2,3,5,7,11\}}(1-p^{-s})L(s,\chi_d).
+$$
+
+All these factors are nonzero in the same right half-plane.
+
+This joins the local splitting repair to the analytic selection without assuming RH. It supplies neither the remaining theta constructions at $N_0=1680$ nor an arithmetic upper bound for $R_{d,M}$. To retain the original order of quantifiers, it suffices to prove that bound at the intended remainder modulus $M$ for every $d$ in the refined class, with its starting threshold allowed to depend on $d$, then invoke selection. The cited compact criterion uses one common modulus; changing selection to $S$ does not automatically turn a bound for $R_{d,S}$ into one for $R_{d,1680}$ or $R_{d,1}$. The congruence and Euler-factor combination here is manual, not a verified replacement proof or a measured reduction of the compact source.
+
+**The geometric estimate protected by splitting.** Return to the original full `Parameters`, still requiring $18480\mid N_0$. At nonsplit primes, [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form) uses $|\varpi|_p=p^{-\rho_p}$. In the inert case $\chi_d(p)=-1$ at scale $r=1$, it gives the formal power series identity $\Theta(\varpi Z)=\exp(\kappa\Psi(Z))V(Z)$ with $\Psi,V$ integral, $\Psi(0)=0$, and $|\kappa|_p=p^{1-1/(p-1)}$; the derivatives of $\Psi$ modulo the maximal ideal record exactly the odd Frobenius pairings. Here $\rho_p=1/(p^2-1)$ in the inert case and $1/(2(p-1))$ in the ramified case. The proof passes $p\ge13$ to the formal-parameter coefficient estimate; requiring the exponential parameter to satisfy $|\kappa|_p>1$ is only part of this argument.
+
+::: {.theorem #thm-ou-appb-frobenius-depth title="A Six-Copy Coefficient Bound from Frobenius Pairings" lean="D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs"}
+Let $P$ satisfy the library's original full parameter conditions. Fix a layer $s$, a prime $p$, and a local embedding into $\mathbb C_p$, with $\chi_d(p)\ne1$. The index set is $X=\Phi_s\times\{*\}$; write $|\alpha|=\sum_x\alpha_x$. Take $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ with $\Theta(0)=1$, and a nonnegative function $N$ on multi-indices over $X$. Assume `IsCarriedBy(N,1,Θ)` and `IsCarriedBy(N,5,Θ⁻¹)`: for every coefficient $H_\alpha$ of $H=\Theta$ or $\Theta^{-1}$, respectively, $\alpha$ splits into $1$ or $5$ parts whose $N$ values have product at least $|H_\alpha|_p$. Given a multi-index $n$ and $i,y:\Phi_s\to\mathbb N$, assume the library's full `IsFrobPacking(p,n,i,y)` conditions, identifying $n_\sigma=n_{(\sigma,*)}$. Then there are $b,\tau\le n$ and six multi-indices $\alpha_1,\ldots,\alpha_6$ such that
+
+$$
+\begin{aligned}
+|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
+|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
+\prod_{j=1}^6N(\alpha_j)&\ge
+p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
+\end{aligned}
+$$
+:::
+
+::: proof
+The unit derivative coefficients in the normal form permit successive jets along the chosen pairs. The exclusion conditions prevent earlier odd Frobenius terms from cancelling the lowest term, while the capacity conditions keep the required multi-indices within $n$. Each exponential step contributes $p^{1-1/(p-1)}$, undoing the variable scaling contributes $p^{\rho_p|b|}$, and the factorials relating ordinary derivatives to Taylor coefficients give the last term. Multiplying the resulting coefficient by $\Theta^{-1}$ and using the non-Archimedean triangle inequality selects a product term; the $1+5$ carrying assumptions provide the six-part split. The full proof is checked by the Lean kernel.
+:::
+
+The pairs require a construction. Write $w_\sigma=\operatorname{nominalWeight}(\sigma)$ and $F(p)=\operatorname{forcedPart}(p)$. Under full `Data` and $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$, [`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) supplies them with loss at most $F(p)+\sum_\sigma v_p(\operatorname{depthLossInt}(n_\sigma))$. The first alternative also requires $\chi_d(p)=-1$ and every $i_\sigma=1$; the two bounds compare $\sum_\sigma(v_p(n_\sigma!)-y_\sigma)$ or $\sum_\sigma((1/(p-1)-\rho_p)n_\sigma+4b_2-y_\sigma)$ with that loss. This step also uses $p\ge13$. The theorem above permits ramified primes, but their packing has $y_\sigma=0$ throughout; the inert normal form cannot simply be applied to that case.
+
+In the external compact source, [`Data.depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33) augments the six-copy bound to a twelve-copy jet and absorbs `depthLossInt` and other losses. Under its full hypotheses, one $t\ne0$ has all complex conjugates bounded by $|\sigma(t)|\le e^{fm_0b/k}$, where $m_0=\operatorname{Data.m}$. For every prime, local embedding, and allowed modulus, some scaled Taylor coefficient $a_\alpha$ specified in the source, of total order $m_\sigma$ at each $\sigma$, satisfies $|\iota_p(\kappa_0^{12}(\prod_\sigma m_\sigma!)a_\alpha/t)|_p\ge p^{-F(p)}$, where $\kappa_0=\operatorname{vacuumScale}$ and $F=\operatorname{forcedPart}$. This is an external source interface (`EXT-LEAN`), outside the theorem box's badge. A modulus-$1680$ parameterization must preserve or reprove these constants, factorials, and uniform $t$. Restoring small-prime splitting supplies one input; it does not instantiate the original parameter structure, which still contains $18480\mid N_0$.
 
 Now suppose $\rho$ is a zero of $\zeta$ with $1/2<\beta<\operatorname{Re}\rho<1$. Set $y=|\operatorname{Im}\rho|$, then choose $d$. If its analytic multiplicity is $m\ge1$, then
 

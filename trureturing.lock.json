@@ -3864,6 +3864,14 @@
       "line": 144,
       "signature": "theorem variableLabelledSwitchCount_iff {L A : Type*} [Finite L] [Mul L] [Finite A] [AddCommGroup A] [Module (ZMod 2) A] [Nontrivial A] (G : SimpleGraph L) (e p q : L) (one : ∀ x, e * x = x) (comm : ∀ x y : L, x * y = y * x) (invol : ∀ x y : L, x * (x * y) = y) (centreless : Set.center L = {e}) (different : p ≠ q) (edges : ∀ u v, G.Adj u v ↔ p * u = v ∨ q * u = v) : let attainable (count : ℕ)"
     },
+    "D5/S3/Combinatorics/Matroids/Steiner/SteinerPaschThreshold.common_maximum_of_pasch_count": {
+      "module": "D5/S3/Combinatorics/Matroids/Steiner/SteinerPaschThreshold",
+      "name": "D5.S3.Combinatorics.Matroids.Steiner.SteinerPaschThreshold.common_maximum_of_pasch_count",
+      "kind": "theorem",
+      "statement_id": "sha256:0624f6294c0a1c8947154194b7cfe0d569923880f07cf82a1bf1662b9db27180",
+      "line": 440,
+      "signature": "theorem common_maximum_of_pasch_count {L A : Type*} [Finite L] [Finite A] [Mul L] [AddCommGroup A] [Module (ZMod 2) A] (e : L) (unit : ∀ x, e * x = x) (comm : ∀ x y : L, x * y = y * x) (invol : ∀ x y : L, x * (x * y) = y) (centre : Set.center L = {e}) (hd : 3 ≤ Module.finrank (ZMod 2) A) (bound : (paschBlockSets e).card ≤ 2 ^ (Module.finrank (ZMod 2) A + 1) - 1) : let count (p q : L) (labels : Set L → A) : ℕ"
+    },
     "D5/S3/Combinatorics/Matroids/Steiner/SteinerRamseyObstruction.noCommonMaximumInSomePower": {
       "module": "D5/S3/Combinatorics/Matroids/Steiner/SteinerRamseyObstruction",
       "name": "D5.S3.Combinatorics.Matroids.Steiner.SteinerRamseyObstruction.noCommonMaximumInSomePower",
@@ -3871,6 +3879,14 @@
       "statement_id": "sha256:08fa1bcc375fe015f79c78b25868ff037a8f98c2e7313608220e8e81b713360d",
       "line": 300,
       "signature": "theorem noCommonMaximumInSomePower {L A : Type*} [Finite L] [Finite A] [Mul L] [AddCommGroup A] [Module (ZMod 2) A] [Nontrivial A] (e t : L) (different : t ≠ e) (unit : ∀ x, e * x = x) (comm : ∀ x y : L, x * y = y * x) (invol : ∀ x y : L, x * (x * y) = y) (centre : Set.center L = {e}) : ∃ n : ℕ, 0 < n ∧ ∀ labels : Set (Fin n → L) → A, ∃ p q : Fin n → L, p ≠ (fun _ => e) ∧ q ≠ (fun _ => e) ∧ p ≠ q ∧ ∃ better : Set (Fin n → L) → A, switchCount (fun _ => e) p q labels < switchCount (fun _ => e) p q better"
+    },
+    "D5/S3/Combinatorics/Matroids/Steiner/SteinerSevenPasch.result": {
+      "module": "D5/S3/Combinatorics/Matroids/Steiner/SteinerSevenPasch",
+      "name": "D5.S3.Combinatorics.Matroids.Steiner.SteinerSevenPasch.result",
+      "kind": "theorem",
+      "statement_id": "sha256:67fb9c4ee060207317f80ec9e9eb6bd37671b148eb9814f455610e33ec580bb4",
+      "line": 508,
+      "signature": "theorem result : ¬ two_dimensional_claim"
     },
     "D5/S3/Combinatorics/Matroids/SteinerAffineSwitchCount.labelledAffineSwitchCount": {
       "module": "D5/S3/Combinatorics/Matroids/SteinerAffineSwitchCount",
@@ -13513,6 +13529,14 @@
       "statement_id": "sha256:1f03573f26ffc97bee9217cd4164f7e0941cb73ba680130d6cfd2e970fc3554a",
       "line": 22,
       "signature": "noncomputable def windowRoot (M : ℕ) : ℂ"
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity",
+      "kind": "theorem",
+      "statement_id": "sha256:f105396b6723a1cc9537b85c3e90803ce9cfe57e871837e47614aeb08b60eb28",
+      "line": 120,
+      "signature": "theorem archive_clock_recovery_and_finite_ambiguity {X A Y : Type*} [Fintype X] [Fintype A] [Fintype Y] (n : Nat) (hcard : Fintype.card X = n) (X0 : Set X) (_hX0 : X0.Nonempty) (S : System X A Y) : List.TFAE [ ArchiveRecoverable S X0, forall x, x ∈ X0 -> forall x', x' ∈ X0 -> forall word, SynchronizedPath S x x' word -> deltaSum S x x' word = 0, forall pair, SynchronouslyReachable S X0 pair -> forall a, SynchronizedEdge S pair a -> S.cost a pair.1 - S.cost a pair.2 = 0] ∧ (Not (ArchiveRecoverable S X0) -> exists x, x ∈ X0 ∧ exists x', x' ∈ X0 ∧ exists word, Legal S x word ∧ Legal S x' word ∧ v"
     },
     "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound": {
       "module": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound",
@@ -30635,6 +30659,45 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/DepthPairs",
+      "name": "exists_hasLargeSplit_of_pairs",
+      "kind": "theorem",
+      "statement_id": "sha256:1c213b74a781d946fe79b6b4b2c3478f5dfbeec368cda042fafce785769e637b",
+      "line": 115,
+      "signature": "lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (l : chiK (Parameters.d P) p ≠ 1) {N Θ i y} {n : _ →₀ ℕ} (A : IsFrobPacking p (fun σ ↦ n (σ, ())) i y) (h0 : IsCarriedBy N 1 Θ) (h1 : constantCoeff Θ = 1) (r : IsCarriedBy N 5 Θ⁻¹) (H : Θ ∈ P.thetaProducts s 1 1 _) : ∃ b ≤ n, ∃ τ ≤ n, b.degree = ∑ σ, y σ * (p ^ i σ + 1) ∧ τ.degree = ∑ σ, y σ ∧ HasLargeSplit N 6 b (p ^ ((1 - 1 / (p - 1)) * τ.degree + nonsplitWeight P.d p * b.degree + ∑ x, ↑(padicValNat p (τ x)!)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/DepthPairs",
+      "name": "Data.exists_isFrobPacking",
+      "kind": "theorem",
+      "statement_id": "sha256:1c213b74a781d946fe79b6b4b2c3478f5dfbeec368cda042fafce785769e637b",
+      "line": 48,
+      "signature": "lemma Data.exists_isFrobPacking {n : _ → ℕ} (hn : ∀ σ, D.nominalWeight σ ≤ n σ ∧ n σ ≤ D.nominalWeight σ + D.x ^ 42) (hp : p.Prime) (h : chiK P.d p ≠ 1) : ∃ i y, IsFrobPacking p n i y ∧ let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/ThetaProducts",
+      "name": "Parameters.thetaProducts_normal_form",
+      "kind": "theorem",
+      "statement_id": "sha256:2b3897a19fddacdb049e19f0a0dc0de3c6b59b048dabe7879b867291fe6a9977",
+      "line": 100,
+      "signature": "lemma thetaProducts_normal_form (hp : chiK P.d p ≠ 1) : ∃ ϖ π, ‖ϖ‖ = p ^ (-nonsplitWeight P.d p) ∧ ‖π.1‖ = p ^ ((chiK P.d p - 1) / 2 : ℝ) ∧ ∀ {I} [Fintype I], ∀ r ≤ 1, ∀ Θ ∈ P.thetaProducts s 1 r I, (∀ B, IsIntegralOnNullCone (fun j v ↦ P.placeOfInt s (-p ^ j) * v) {j ≤ p.log B | Odd j ∨ p = P.d} ϖ π B Θ) ∧ (chiK P.d p = -1 → r = 1 → ∃ (κ : ℂ_[p]) (Ψ V : MvPowerSeries _ (valRingCp p)), ‖κ‖ = p ^ (1 - 1 / (p - 1) : ℝ) ∧ constantCoeff Ψ = 0 ∧ Θ.rescale (fun _ ↦ ϖ) = expSubst (κ • seriesToCp Ψ) * seriesToCp V ∧ ∀ x d, (pderiv x (Ψ.map (residue _))).coeff d ≠ 0 ↔ ∃ j y, Odd j ∧ (P.placeOfInt s (-p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Data/Different.Parameters.chiK_eq_one_of_dvd": {
       "module": "D5/S3/Zeros/GRH/New/Data/Different",
       "name": "Parameters.chiK_eq_one_of_dvd",
@@ -30739,6 +30802,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul": {
+      "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
+      "name": "HeightLe.mul",
+      "kind": "theorem",
+      "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
+      "line": 61,
+      "signature": "lemma HeightLe.mul : HeightLe c y → HeightLe c' y' → HeightLe (c + c') (y * y')",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg": {
       "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
       "name": "HeightLe.nonneg",
@@ -30746,6 +30822,19 @@
       "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
       "line": 79,
       "signature": "lemma HeightLe.nonneg (h : HeightLe c 1) : 0 ≤ c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow": {
+      "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
+      "name": "HeightLe.pow",
+      "kind": "theorem",
+      "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
+      "line": 73,
+      "signature": "lemma HeightLe.pow (h : HeightLe c y) (n : ℕ) : HeightLe (n * c) (y ^ n)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
