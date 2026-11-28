@@ -251,6 +251,15 @@ $$
 
    这四个坐标对所有 $x>1$ 同时有效。令 $E$ 由 $B$ 的这四列组成，$C$ 由 $[B,HB,H^2B]$ 的一组基列组成。因 $(I-H^8)^{-1/2}$ 可逆且与 $H$ 可交换，检验这四列能否补足 $N$，等价于检验 $D(x)=[(xI-H)C,E]$ 是否可逆。有理证书给出一组 $C$，使 $\det D(1+h)/\det D(1)$ 从常数项至 $41$ 次项系数全正，更高项全零。反之，若选定的权遗漏一个方向，取单位向量 $n\in N$ 垂直于 $XW^{1/2}$ 的各列。添一隐藏态，以小非零耦合 $\epsilon n$ 接至 $T$，将 $U$ 补零，并按新隐藏块重算物理耦合。因 $n\perp K_3$，$Y^*Y,Y^*HY$ 及八钟全都保持；$S(1),S(-1)$ 保持又保证全矩阵仍严格收缩。新实现通过所选迹检验，但 $n^*X\ne0$，故在同一 $x$ 已有不同的完整响应。这给出恰需 $58$ 个隐藏态的竞争者。[四端口有理证书、扩张证明与独立路径算例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
 
+   八钟精确时，四端口之和的小误差允许同一频率 $x$ 上的完整矩阵偏离多少？记 $\Delta=S_0(x)-S(x)$，$\Delta_4$ 为所选四端口的主子矩阵，$R$ 为参考壳上 $D(x)^{-1}B$ 的末四行。令 $J=P_NX$，$J_4$ 为其四个选定列。按 $D(x)$ 的两组列展开 $B$，左乘 $(I-H^8)^{-1/2}(xI-H)^{-1}$ 再投影到 $N$，含 $C$ 的项落在 $K_3$ 中，故 $J=J_4R$。前式的残差平方随即给出
+
+   $$
+   \Delta=R^*\Delta_4 R,\qquad
+   \|\Delta\|_{\mathrm{op}}\le\lambda_{\max}(RR^*)\operatorname{tr}\Delta_4 .
+   $$
+
+   这个系数可以达到。取 $RR^*$ 的单位最大特征向量 $w$，在上一扩张中让 $n$ 沿 $(J_4^*)^{-1}w$，则 $\Delta_4$ 是 $ww^*$ 的正倍数。在 $x=2$ 处，有理矩阵的主子式把最优系数夹在 $115.35151$ 与 $115.35152$ 之间。若再精确测得 $\Delta_4$，相容完整九读数所需的最小隐藏维数恰为 $57+\operatorname{rank}\Delta_4$。事实上，以 $(x-t)(1-t^8)$ 在 $H$ 处的逆平方根变换耦合，九处读数确定至八阶矩，故最小维数为前五块克雷洛夫列的 Gram 秩，正交压到这五块列的张成空间即达界。变换与 $H$ 可交换且可逆，第五块新增的维数为 $\operatorname{rank}L$。由 $J_4$ 可逆及残差平方可得 $\operatorname{rank}L=\operatorname{rank}\Delta_4$。任意微弱的新增耦合已能改变这个整数。[最优误差常数的有理证书、秩推导与双端口路径例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245732039)
+
 3. **三类维数计数的界分与条件观测者秩比较（ARGUED / OPEN）**：本章 $624$ 条有序带符号比较通道承载的 $C_9$ 表示为 $160\,\mathbb{C}[C_3] \oplus 16\,\mathbb{C}[C_9]$（与第 9.3.2 节 $85\times 3 + 41\times 9$ 笛卡尔对作用不同构，仅基数相等）；第 9.4.1 节的 $1801 = 5(19^2-1)+1$ 李闭包由五种互异荷平方 $\{1, 4, 9, 16, 36\}$ 上的实拉格朗日插值确立。将 $r(D)$ 与第 12.4.1 节引力观测者秩上限——$r(D) \le \operatorname{rank} E_I \le \lfloor B_I/[w_I(g_{\mathrm{gap}} - D_I(\eta))]\rfloor$（当 $g_{\mathrm{gap}} > D_I(\eta)$）或热半群普通迹上限 $\lfloor e^{s_0 R/\hbar}\operatorname{Tr}_{\mathcal{H}} C(s_0)\rfloor$——对接，明确依赖“整个隐藏空间嵌入有限秩物理扇区 $E_I\mathcal{H}$ 并排除弥散因子放大”这一尚未闭合的物理前提（OPEN）。
 
 ::: {.viz src="behrend-unification-lab" preset="memory-rank" height="500"}
