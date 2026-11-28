@@ -577,6 +577,18 @@ $$
 
 对固定的质量基和角度，首阶只读取最轻质量线在平面内的分量。在顶底平面内重做最优分角时，各部门的有效谱隙为 $1-a\varepsilon(1-\lambda_u)$、$1-b\varepsilon(1-\lambda_d)$，平面与法线间的矩阵元只在平方破缺的二次项中出现。任意使破缺达到最小的轮换基，在秩一极限都以顶底平面为一个坐标平面。控制偏离该平面的代价后，得到相同的首阶下界。因此在 $|V_{ud}|<1$ 时，差距的一次项系数严格为正。[首阶下界与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1902#issuecomment-7238657944)
 
+固定夹角满足 $0<\theta<\pi/4$ 时，还可以算出让轮换基离开平面后节省的二阶代价。先把两部门的最重质量平方各归一为一，将原谱写成 $(\varepsilon\ell_i,\varepsilon m_i,1)$，其中 $i=u,d$，$0\le\ell_i<m_i$，且 $\varepsilon m_i<1$。减去最轻质量平方并除以谱直径后，矩阵为 $P_i+\delta_i M_i$，其中 $P_i,M_i$ 是重、次重质量投影，$\delta_i=\varepsilon(m_i-\ell_i)/(1-\varepsilon\ell_i)$。在顶底平面内取标架，使重向量为 $(c,\sigma_i s,0)$，其中 $c=\cos(\theta/2)$、$s=\sin(\theta/2)$、$\sigma_u=1$、$\sigma_d=-1$。记平面内与重向量垂直的单位向量为 $q_i=(-\sigma_i s,c,0)$，公共单位法线为 $n$，并取 $r_i=(m_i-\ell_i)\langle q_i,M_i n\rangle$。若 $D_{\mathrm{plane}}$ 为保留法线时的最小破缺，则手工推导给出
+
+$$
+D_{\mathrm{plane}}^2-D_*^2
+=\frac{3}{2}\varepsilon^2\left(s^2|r_d-r_u|^2+c^2|r_d+r_u|^2\right)
++O(\varepsilon^3).
+$$
+
+按《OMEGA 数学》§5.1 与 §7.1 的凯莱坐标和二阶射流，在折半基附近先调平面分角，让两部门的平方成本相等。法线的两个复偏转方向分别具有 $c^4$ 与 $s^4$ 的二次成本系数（平方破缺除以 $6$）。完成平方后便读出上式的收益，二阶系数恰在两部门的平面—法线耦合均为零时消失。余项在固定内点闭角窗及有界谱斜率下对充分小的 $\varepsilon$ 一致。
+
+用同尺度 $1\,\mathrm{TeV}$ 表 2 的边际输入盒可直接检查有限尺度。严格的横向下降在整个盒内延续至 $\varepsilon=1$。盒内一组有理 CKM 输入的矩阵证书给出 $D_{\mathrm{plane}}-D_*>1.083\times10^{-7}$，而该点的二阶近似在 $\varepsilon=1$ 小于 $8\times10^{-8}$。小顶底夹角使第二个法线方向的曲率较弱，实际质量比处的收益须用有限尺度控制来估计。[二阶推导与有理矩阵证书](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14)
+
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
