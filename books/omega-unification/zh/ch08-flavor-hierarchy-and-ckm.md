@@ -651,7 +651,9 @@ $$
 
 按《OMEGA 数学》§5.1 与 §7.1 的凯莱坐标和二阶射流，在折半基附近先调平面分角，让两部门的平方成本相等。法线的两个复偏转方向分别具有 $c^4$ 与 $s^4$ 的二次成本系数（平方破缺除以 $6$）。完成平方后便读出上式的收益，二阶系数恰在两部门的平面—法线耦合均为零时消失。余项在固定内点闭角窗及有界谱斜率下对充分小的 $\varepsilon$ 一致。
 
-用同尺度 $1\,\mathrm{TeV}$ 表 2 的边际输入盒可直接检查有限尺度。严格的横向下降在整个盒内延续至 $\varepsilon=1$。盒内一组有理 CKM 输入的矩阵证书给出 $D_{\mathrm{plane}}-D_*>1.083\times10^{-7}$，而该点的二阶近似在 $\varepsilon=1$ 小于 $8\times10^{-8}$。小顶底夹角使第二个法线方向的曲率较弱，实际质量比处的收益须用有限尺度控制来估计。[二阶推导与有理矩阵证书](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14)
+在表 2 的 $1\,\mathrm{TeV}$ 边际直积盒内，二阶近似在 $\varepsilon=1$ 时始终低估解除平面约束的收益（手工推导与有理区间复算）。记 $K$ 为上式换算到破缺差 $D_{\mathrm{plane}}-D_*$ 的二阶系数。对六个汤川耦合与四个 CKM 参数的印刷边际区间逐点构造完整 CKM，得到 $1.30\times10^{-8}<D_{\mathrm{plane}}-D_*-K<6.61\times10^{-8}$。表中中心值的原矩阵证书将余项夹在 $3.690385\times10^{-8}$ 与 $3.690390\times10^{-8}$ 之间。[同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [二阶系数推导](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [中心值证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247212092)
+
+这个比较从每组输入的平面等成本轴出发。用使加权平面成本驻定的权重构造补平面的布洛赫二次型。其非零谱与两列加权布洛赫向量的格拉姆矩阵相同，顶本征值和原法线方向的读数之差给出加权收益。按《OMEGA 数学》§12.3 的舒尔消元夹定该收益，再计入两部门重新等成本所需的分角与共同轴可移动的余量，即得整盒双侧界。[推导与有理区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247349101)
 
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
