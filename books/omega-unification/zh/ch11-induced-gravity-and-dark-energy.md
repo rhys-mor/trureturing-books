@@ -361,6 +361,14 @@ $$
 
 首项系数在 $(1.38477211,1.38477213)$ 内。用两道抛物线包住等预算边界，对 $0<\delta\le10^{-10}$ 得到 $1.383\,\delta^{3/2}<A(\rho)<1.387\,\delta^{3/2}$。面积以 $ds\,dr$ 计，每对可行坐标在预算内唯一确定前两枚截止与全部权重。 [面积推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2490#issuecomment-7243446134)
 
+如果在平方截止坐标中读出面积，靠近阈值的形状误差也有确定方向。对同一谱与配对，取预算 $B\in[1\,030\,993.7779,1\,030\,993.778]$，并用各自阈值的 $(s_*,\rho_*,a,b)$。实际边界和二次参照 $r=\rho_*-b(s-s_*)^2/(2a)$ 都用 $dx_3\,dx_4=e^{s-r}ds\,dr$。令 $D(q)$ 为深度 $q=\rho_*-r$ 处实际切片减去参照切片的带权贡献，$J_*=e^{s_*-\rho_*}$。**手工推导与区间计算。** 对每条 $0<q\le10^{-8}$ 的完整切片，
+
+$$
+0.54<\frac{D(q)}{J_*q^{3/2}}<1.90.
+$$
+
+因而当 $0<\delta\le10^{-8}$ 时，实际面积比同测度下的二次参照多 $0.216J_*\delta^{5/2}$ 至 $0.760J_*\delta^{5/2}$。强凸性和垂直方向的代价界把每条完整切片夹在两枚预算根之间。写逆位移为 $\psi(z)=s(z)-s_*$，则切片差来自在 $z=\pm\sqrt q$ 处相减的 $\Delta(z)=e^{z^2+\psi(z)}-e^{z^2+\sqrt{2a/b}\,z}$。两个指数的一次格相同，成对取差又消去偶次格。因此归一化切片差是 $\Delta'''/3$ 的非负加权平均。以阈值为中心，借《OMEGA 数学》§8.1–8.2 的有限卷积与复合包住三阶导数，便可在整个条带上判正。进一步夹定阈值处的三次格与五阶余项，得到上面的双侧界。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [完整切片的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2682#issuecomment-7244827839)
+
 共同标度的驻定仍允许对单个截止的移动高度敏感。对单独检验截止敏感性的四点算例，移动最敏感的截止，相对移动不到 $8.6\times 10^{-120}$ 曲率就已转负，比上表的通用上界小 $800$ 倍以上，与 $311$ 单态实例同量级，截止之间的比值须精确到约 $120$ 位。$10^{-122}$ 的微调没有减少，只是转移并分摊到截止比值与权重上（[共同标度驻定及其代价](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/%E4%B8%A4%E7%82%B9%E6%88%AA%E6%AD%A2%E5%9C%A8%E5%8C%B9%E9%85%8D%E7%89%9B%E9%A1%BF%E9%A1%B9%E6%97%B6%E4%B8%8D%E8%83%BD%E9%A9%BB%E5%AE%9A%E7%9C%9F%E7%A9%BA%E8%AF%BB%E6%95%B0%E8%80%8C%E5%9B%9B%E7%82%B9%E6%B5%8B%E5%BA%A6%E5%AF%B9%E5%85%B1%E5%90%8C%E6%88%AA%E6%AD%A2%E6%A0%87%E5%BA%A6%E4%B8%80%E9%98%B6%E9%A9%BB%E5%AE%9A.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/ch39-cutoff-scale-stationarity.py)）。
 
 若要求移动截止时牛顿标定始终精确等于 $K=1$，真空读数还能翻负吗？固定这些驻定解的有符号权重 $p_j$，记单点牛顿、真空响应为 $k,w$，则 $K=\sum_jp_jk(x_j)$、$W=\sum_jp_jw(x_j)$，沿标定面有 $C=W$。在对数坐标 $u_j=\log(x'_j/x_j)$ 中，记 $a_j=p_jDk(x'_j)$、$b_j=p_jDw(x'_j)$，其中 $D=x\,d/dx$。在内部正规点 $a\ne0$，允许的速度满足 $a\cdot v=0$。各坐标限速 $|v_j|\le1$ 时，最大的一阶真空下降率为 $\min_\lambda\sum_j|b_j-\lambda a_j|$。任取 $\lambda$ 即给出上界。取 $b_j/a_j$ 按 $|a_j|$ 加权的中位数（仅计 $a_j\ne0$），令非零剩余量对应的速度取其符号的相反数，中位数处的速度即可补足约束并达到上界。
