@@ -61,6 +61,18 @@ Whenever algebraic composition exceeds height $M$, the contract raises the bound
 Take resolution $M = 12$, corresponding to the precision contract $\varepsilon_{\mathrm{self}} = \frac{1}{12}$. Any two distinct reduced fractions $a/b \neq c/d$ with denominators $b, d \le 12$ are separated by at least $\lvert ad - bc\rvert / (bd) \ge \frac{1}{12 \times 11} = \frac{1}{132}$: the entire horizon has a strictly positive rational gap, with zero ambiguity about arbitrarily close distinct states. Now compose two rational circle points lying inside the tiny horizon $M = 3$: $[1 : 2]$ (squared norm $1^2 + 2^2 = 5$) and $[1 : 3]$ (squared norm $1^2 + 3^2 = 10$). Their unreduced product momentarily reaches height $5$, yet cancelling the common factor $5$ drops it right back to the height-$1$ anchor $[1 : 1]$. Composing $[1 : 2]$ with $[2 : 5]$ (squared norms $5$ and $29$) yields $[9 : 8]$, raising the active horizon on demand to $M' = 9$. Every single transition moves purely among finite integers.
 :::
 
+::: {.example #ex-ch01-capped-fidelity-ambiguity title="Ambiguity in Fidelity Readings at Small Error (NUM)"}
+Consider fidelity readings relative to $[0:1]$. State slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. By [@def-ch02-qp1-kappa-spread], a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading.
+
+Take $M=\lceil(2^{25}+7/16)^4\rceil$ and let $\rho_M$ be the first radius at which ambiguity occurs. Integer constraints and exhaustive exact search give the lower bound. Two explicit slopes and a shared reading give the upper bound.
+
+$$
+\frac{29}{20} < M^{1/4}\bigl(M^{5/2}\rho_M-1\bigr) < 1.8197.
+$$
+
+At this finite horizon, ambiguity can occur at an error radius far below the precision contract $1/M$. [Finite calculation and witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
+:::
+
 From mathematical logic, finite horizons offer a second deep safeguard. Over the unbounded integer ring $(\mathbb{Z}, +, \times)$, arbitrary existentially quantified Diophantine equations are undecidable by the negative solution to Hilbert's tenth problem (Yu. Matiyasevich, 1970, `ARGUED`). Inside any bounded finite horizon $M$, every boundedly quantified arithmetic claim is constructively decidable in finitely many steps. The observer precision contract is simultaneously a statement of physical honesty and a natural boundary of algorithmic decidability.
 
 ## 1.3 The Three Mother Laws of AXIOM-Ω {#sec-ch01-mother-laws}
