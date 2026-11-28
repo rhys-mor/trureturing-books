@@ -488,6 +488,18 @@ $$
 
 Waldschmidt 的对数线性型下界迫使入带分母满足 $\log q\gg_\lambda L_U/\log L_U$。据此把块权按二进尺度加到 $U/L_U^{174+3J}$ 即得所述节省。例如 $U=2^{20}$ 时，$1071/1013$ 在 $I	imes I$ 内有 14 个公共倍数，两列总指标均超过 $1024$。同一尺度下，$U=2^{20}$、$2^{14}\le q<2^{15}$ 的条带含 492 枚既约比值，分子与分母均各有 492 个不同整数（`CERT`）。对 $J=1$，该高度块的带符号四次矩估计余下 $q>U/L_U^{177}$ 的相关和，仍需控制其中原磨光器系数的相消。[Waldschmidt，定理 1.1](https://doi.org/10.1017/S1446788700021443) · [整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246075767)
 
+在 $B<U/32$ 的互素截面，除数对的乘积给出了进一步划分带符号和的尺度。此处只可能有 $k=1$、$h=1,2$。取 $U=Q^2$，其中 $P/Q$ 是 $X=e^\lambda$ 的渐近分数。将 $m$ 和 $n$ 的除数分别与互补因子配对，于是 $d\le\sqrt m$、$e\le\sqrt n$ 的每一对计四次，另扣除平方指标的重复计数。按《OMEGA 数学》§13.3 的单位行列式，把格点排在整数差 $QA-PB$ 的各行。若两列的整除模数均含公因子 $g$，行数与每行等差数列的误差给出统一的 $O(1+Q/g)$ 盒计数余项。这个 $1/g$ 使互素容斥的累计误差只多出一个调和和。[《OMEGA 数学》§13.3 的欧拉–沃利斯行列式](https://github.com/the-omega-institute/trureturing-books/blob/a73eeb26b3a3725c796f85251f91682e829951f1/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant)
+
+取 $T=\lfloor QL_U/(\log L_U)^2\rfloor$，保留 $de\le T$、原磨光器系数及两支的原相位。记 $S_{\le T}$ 为这部分在固定窗 $[U,vU]$ 上除以 $U$ 后的贡献，其中 $1<v\le2$。由行计数、除数矩控制的容斥尾及调和主项 $\tfrac12(\log T)^2$，得到（手工推导，`ARGUED`）
+
+$$
+\frac{S_{\le T}}{L_U^2}\longrightarrow
+2e^{-2}\sqrt X\,\mathfrak S\bigl(J_1(v)-\tfrac47 J_2(v)\bigr)>0,\qquad
+\mathfrak S=\prod_p\frac{(p-1)^2(p^2+2p-1)}{p^4}.
+$$
+
+这里令 $s=B/U$，$J_h$ 是双支的 Gaussian Mellin 主核 $\tfrac12\operatorname{erfc}(-\tfrac12\log(t^2h/(4\pi^2 Xs^2)))$ 乘条带相位因子 $\sin t/t$ 的积分。变量 $t$ 从 $1$ 到 $v$，$s$ 在两块中分别取 $[1/64,1/(32X)]$ 与 $[1/(32X),1/32]$。第二块的负号来自 $B(2)\to-2$，$4/7$ 来自分子列模 $2$ 的互素密度修正。两块长度及核的上下界给出 $J_2/J_1<1/4$。因此若完整互素截面的归一和为 $o(L_U^2)$，则 $de>T$ 的余项必须在 $L_U^2$ 尺度上抵消这个正主项。对 $Q=1013$，仅取 $Q<de\le2Q$ 时两块的单位除数对数为 $267$、$13$（`CERT`）。这个截面以外的四次矩和固定半径读数还需要各自的估计。[行计数、原权与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246855322)
+
 即使二次矩在每个右闭窗中都很小，一次矩仍可达到 $U\log L_U/L_U$ 量级（合成谱，`ARGUED`）。令 $P=2\pi/\lambda$、$t_j=jP$、$d_j=4\log\log t_j/\log t_j$。从此后恒有 $d_j<1/2$ 的指标起，在每个周期末端放一对偏移 $\pm d_j$，两点均在临界带内。在 $t_j-P/2$ 处放两对偏移 $\pm d_j/\sqrt{2}$，相位与末端相反。完整周期的二次矩恰为零，一次矩却为 $(1-\sqrt{2})d_j+a$，只要两组正偏移都大于 $a$。于是二进窗内的二次矩只剩边界贡献，而 $M_{1/L_U}(U,2U)\sim-4(\sqrt{2}-1)U\log L_U/(P L_U)$。用带限核补偿这些偏轴点，可同时保留光滑计数、Selberg 型密度、同频带权硬窗首项和固定无素幂频带的平滑显式公式读数。[构造与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
 
 把阈值推广为 $a_\kappa=\kappa\log L_U/L_U$ 可直接检验下一目标。对每个固定的 $0<\kappa<2\sqrt{2}$ 及充分大的 $U$，二进窗内两组右侧偏移均超过 $a_\kappa$，并且每个完整周期的一次矩为
