@@ -448,6 +448,14 @@ $$
 
 该比例上 $v<c$，所以 $U>0$。固定平面仍有严格正的代价，首项来自横向梯度的二阶残量。[全复基推导与直接矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
 
+**秩一极限附近的共轭相位（手工推导）。** 固定顶底夹角，在实正交单位基 $(t,v,n)$ 中取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$。记 $P_x=xx^*$，取 $A=P_t+\varepsilon P_c$ 和 $B_\pm=P_b+(\varepsilon/2)P_{\cos z\,s\pm i\sin z\,n}$，其中 $\tan(z/2)=\varepsilon/2$。当 $\varepsilon=0$ 时两对矩阵重合。对 $0<\varepsilon\le1/4$，两套质量平方谱均为单谱，两对矩阵的九个 CKM 模平方相同，带符号的 Jarlskog 不变量互为相反数。记 $d_{\mathrm{orb}}$ 为两对矩阵在共同酉共轭下的最小距离，距离取两个 Frobenius 范数的平方和再开方。则
+
+$$
+\frac{\varepsilon^2}{270}\le d_{\mathrm{orb}}\le\sqrt2\,\varepsilon^2.
+$$
+
+恒等变换给出上界。下界来自 $W(A,B)=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$。其在秩一端点的一阶导数为零，因为端点的对易子平方正比于顶底平面投影，而该投影与两个端点矩阵对易。沿最优对齐后两对矩阵的连线，$W$ 的导数范数至多为 $45\varepsilon/2$，两端的迹量绝对差至少为 $\varepsilon^3/12$。这就给出了遍历全部共同酉变换后仍成立的二次下界。[全局界与有理凯莱坐标复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
+
 若固定夹角与两套质量基，只让次重质量平方趋于零，最小破缺又以什么速度趋近锐界 $F$？记 $D_*$ 为这对矩阵在全部轮换本征基上的最小破缺。令两套归一次重质量平方分别为 $a\varepsilon,b\varepsilon$，其中 $a,b>0$，并固定 $0<\theta<\pi/2$。记 $\lambda_u=|V_{ub}|^2/\sin^2\theta$、$\lambda_d=|V_{td}|^2/\sin^2\theta$，它们分别是上、下型最轻质量线在顶底平面内的投影长度平方。手工推导给出
 
 $$

@@ -449,6 +449,14 @@ $$
 
 At this ratio $v<c$, so $U>0$. Fixing the plane still incurs a strictly positive cost, now set by the second-order transverse gradients. [Derivation over complex bases and direct matrix calculation](https://github.com/the-omega-institute/trureturing-books/issues/2162#issuecomment-7240373923)
 
+**Conjugate phases near the rank-one limit (hand derivation).** Fix the top–bottom angle and take $b=(4t+3v)/5$, $s=(-3t+4v)/5$, and $c=(4v+3n)/5$ in a real orthonormal frame $(t,v,n)$. Write $P_x=xx^*$ and set $A=P_t+\varepsilon P_c$ and $B_\pm=P_b+(\varepsilon/2)P_{\cos z\,s\pm i\sin z\,n}$ with $\tan(z/2)=\varepsilon/2$. The pairs coincide at $\varepsilon=0$. For $0<\varepsilon\le1/4$, both squared-mass spectra are simple, and the pairs have identical squared CKM moduli and opposite signed Jarlskog invariants. Let $d_{\mathrm{orb}}$ be the minimum distance between the pairs under common unitary conjugation, using the square root of the sum of the two squared Frobenius norms. Then
+
+$$
+\frac{\varepsilon^2}{270}\le d_{\mathrm{orb}}\le\sqrt2\,\varepsilon^2.
+$$
+
+The identity alignment gives the upper bound. For the lower bound, the differential of $W(A,B)=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$ vanishes at the rank-one endpoint. The squared endpoint commutator is proportional to the projection onto the top–bottom plane, which commutes with both endpoint matrices. Along the segment between optimally aligned pairs, the derivative of $W$ has norm at most $45\varepsilon/2$, and the absolute trace contrast between the endpoints is at least $\varepsilon^3/12$. This gives the quadratic lower bound over all common unitary alignments. [Global bounds and exact replay in rational Cayley coordinates](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
+
 When the angle and the two mass bases stay fixed, how quickly does the minimum defect approach $F$ as the middle mass-squared eigenvalues tend to zero? Let $D_*$ be the minimum defect of the fixed pair over all rotation eigenbases. Set the two normalized middle mass-squared eigenvalues to $a\varepsilon,b\varepsilon$, with $a,b>0$, and fix $0<\theta<\pi/2$. Write $\lambda_u=|V_{ub}|^2/\sin^2\theta$ and $\lambda_d=|V_{td}|^2/\sin^2\theta$ for the squared projection lengths of the lightest up- and down-type mass lines onto the top–bottom plane. A direct derivation gives
 
 $$
