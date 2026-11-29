@@ -624,6 +624,21 @@ $$
 
 The coefficients alternate in sign in mass order, sum to zero and have absolute sum $54$. Substituting $X=q^u$ and multiplying by $e^{-u/2}$ gives a heat-trace difference that has the required zeros. Interval arithmetic gives an $F(1)$ gap of about $9.61477809808\times10^{-6}$ and a heat-trace gap at inverse cutoff $3$ of about $2.41679646941\times10^{-5}$. A single $F(1)$ reading with absolute error at most $4.8\times10^{-6}$ distinguishes this pair. For a reading of $H(3)$, an error of up to $1.2\times10^{-5}$ still distinguishes them. [Proof and reproduction](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7244653679)
 
+**Controlling the spacing correction with the squared-mass midpoint (hand derivation and interval calculation in the reduced model).** Fix the inverse cutoff at $1$ and take squared masses $z_i=m+(i-4)h$ with $i=0,\ldots,8$ and $0<h<m/4$. Set the bare vacuum term to zero and use the same positive real weights in the heat trace $H(t)$ and the proper-time integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. For sufficiently small spacing, the grid supports two positive spectra of total weight $27$ each that agree in the heat derivatives of orders $0$ through $4$ at $1$ and in $J_0,J_1$. The centered moment equations give a positive difference in their third integral,
+$$
+G(m,h)=h^8\bigl(C(m)+B(m)h^2+D(m)h^4+O(h^6)\bigr).
+$$
+The remainder is uniform near the midpoint $m_*\approx3.803589612392212389374497$ where $C>0$ and $B/C$ has a simple zero. The integral kernel and its spacing derivatives have a common exponentially decaying bound there. [Positive-spectrum construction and moment equations](https://github.com/the-omega-institute/trureturing-books/blob/7833d8d3d269b1a5b1e5e3648f8bcc8086000989/books/omega-unification/en/ch11-induced-gravity-and-dark-energy.md#L562-L588)
+
+Compare spacings $h$ and $h/2$ with a single squared-mass midpoint $m(h)=m_*+\lambda h^2$ for both gaps. Put $b=B/C$ and $d=D/C$. Division of the truncated series gives
+$$
+\frac{G(m,h)}{256G(m,h/2)}
+=1+\frac{3}{4} b(m)h^2+\left(\frac{15}{16}d(m)-\frac{3}{16}b(m)^2\right)h^4+O(h^6).
+$$
+Substitution gives $b(m(h))=b'(m_*)\lambda h^2+O(h^4)$, so the halving ratio is $256+K(\lambda)h^4+O(h^6)$, where $K(\lambda)=240d(m_*)+192b'(m_*)\lambda$. Using the moment derivative recurrence $M_j'(m)=-M_{j+1}(m)$ over the midpoint bracket gives $195.33240196<K(0)<195.33240200$ and $-112.55860971<K'(\lambda)<-112.55860968$. Dividing the underlying intervals locates the unique cancellation detuning at $1.7353839256<\lambda_*<1.7353839262$. The third-integral gap remains eighth order.
+
+At $\lambda=1$ and $\lambda=2$ the halving ratios approach $256$ from above and below, respectively. Solving directly for the spectral weights at $h=1/192,1/384,1/768$ reproduces the signs and gives extrapolated values near $82.77379229$ and $-29.78481741$ for the ratio deviations divided by $h^4$.
+
 **An exceptional inverse cutoff for eight positive squared masses (hand derivation, `ARGUED`).** Set the bare vacuum term to zero and fix eight squared masses $z_i=1/2+i\log(3/2)$, $0\le i\le7$, in $[1/2,4]$. Take the same known total weight in both spectra. Measure derivatives of $H$ of orders $0$ through $4$ at inverse cutoff $1$ and one later heat value $H(v)$, $v>1$. On this fixed grid, adding $F(1)$ determines the layer weights uniquely except at one location $v_*$. There, two spectra of positive real weights, each occupying four layers and totaling $27$, can match all seven readings exactly.
 
 Put $q=2/3$. The differences in layer weights are the coefficients of a polynomial $P$ of degree at most seven, and the heat difference is $e^{-t/2}P(q^t)$. Matching total weight and the six heat readings gives roots of multiplicities $1,5,1$ at $1,q,q^v$, respectively. Thus $P$ is a multiple of $(X-1)(X-q)^5(X-q^v)$. The coefficients alternate in sign, and scaling their positive and negative parts by the same factor gives the two spectra. Define
