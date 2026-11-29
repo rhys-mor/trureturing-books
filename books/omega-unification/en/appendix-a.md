@@ -627,3 +627,16 @@ $$
 Dropping the largest of the five squared eigenvalue chords $|\lambda_i-1|^2$ leaves a lower bound on $E$, since the invisible fifth direction can contribute at most that largest chord. In the conjugate fundamental the maximal displacement comes from a single eigenvalue of $U$. In the exterior square it comes from the product of two. Form one group from that eigenvalue or pair, and the other from the remaining eigenvalues. Their products are inverses, with principal phases of absolute size $\theta$. After dropping the largest chord, one group remains intact and has at most $k$ entries. Its absolute angles sum to at least $\theta$. Trim them to sum to $\theta$ and pad with zeros to get $k$ angles. Any two angles sum to at most $\pi$, so averaging them cannot increase their total squared chord length. Repeatedly averaging the largest and smallest angles gives the lower bound at the equal split.
 
 The bound is attained by a diagonal link with $e^{i\theta/k}$ on the first $k$ visible entries, $1$ on any remaining visible entry, and $e^{-i\theta}$ on the hidden entry. At half-turn displacement $\|\rho(U)-I\|_{\mathrm{op}}=2$, the minimum errors are $8-4\sqrt2$ and $3$, respectively. The small-angle limit gives the sharp constant in $\|\rho(U)-I\|_{\mathrm{op}}^2\le kE$. With only the first three directions visible, $\operatorname{diag}(1,1,1,-1,-1)$ has displacement two in both representations at zero frame error. [Hand derivation and rational Cayley replay](https://github.com/the-omega-institute/trureturing-books/issues/3058#issuecomment-7247437146)
+
+## A.9 Two Cartan readings for period-five flux {#sec-ou-appa-period-five-cartan-readings}
+
+Fix a closed Abelian background and a common regulator mass. Suppose all charge sectors are gapped and their indices obey $I(-a)=I(a)$, $I(a+5)=I(a)$, and $I(0)=0$. For the embedding $(a,-a,a,-a,0)$, use the traceless generator $\operatorname{diag}(1,0,0,0,-1)$ to read the determinant charge $D_a$ of the first axis relative to the fifth. In the sign convention of the replay above, $\bar{\mathbf{5}}$ contributes $-I(a)$ to the first axis, the pairs in $\mathbf{10}$ contribute $I(2a)+I(a)$, and the total on the fifth axis is $4I(a)$. Hence $D_a=I(2a)-4I(a)$. Taking $a=1,2$ and using $I(4)=I(1)$ gives
+
+$$
+\begin{aligned}
+I(1)&=-\frac{4D_1+D_2}{15},\\
+I(2)&=-\frac{D_1+4D_2}{15}.
+\end{aligned}
+$$
+
+Two scalar linear readings are necessary on the space of even period-five tables, since one can constrain at most one linear combination of the two independent indices. If each reading errs by at most $\varepsilon$, each reconstructed index errs by at most $\varepsilon/3$, with equality for equal errors of the same sign. Per irreducible magnetic block, the $5^4$ flux example in the table gives $(D_1,D_2)=(-7,-2)$, or $(-175,-50)$ in the full box. Dividing out the multiplicity of $25$ gives $I(1)=2$ and $I(2)=1$ from the inverse above. The same contrast works at any finite charge period. At a charge maximizing $|I(a)|$ we have $|D_a|\ge 3|I(a)|$, so vanishing of all the doubling readings forces the index to vanish throughout the period. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3137#issuecomment-7248106800)
