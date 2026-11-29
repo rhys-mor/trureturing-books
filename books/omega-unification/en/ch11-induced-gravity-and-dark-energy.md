@@ -96,6 +96,14 @@ Can the same two-node family reach the target with zero first-order response to 
 
 To verify existence, multiply the difference from the target by $k(t)-k_0$ as above. For each mass in the stated range this function is strictly convex in $t$ on $[0.000281,0.000287]$, with an interior minimum. At $m/(gf)=0.045$ it takes a negative value, and at $m/(gf)=0.047$ its tangent bound is positive throughout the interval. The minimum varies continuously with mass, so it reaches zero. At this calibrated point the second derivative $d^2C/d(\log t)^2$ lies between $1.03\times10^{-5}$ and $1.05\times10^{-5}$. The leading response to this cutoff variation is quadratic and positive when the weight follows Newton calibration.
 
+How does a change of mass affect this stationary solution? Write $s=\log(m/(gf))$ and $u=\log t$. At the stationary calibration, with the Newton weight readjusted, $7.85\times10^{-10}<\partial C/\partial s<8.59\times10^{-10}$. The mass derivative has a definite positive sign throughout the interval containing the stationary minimizers after multiplying the target residual by $k(t)-k_0$. Consequently the critical common mass in $0.045<m/(gf)<0.047$ is unique for this low node and this interval of upper cutoffs.
+
+Near its critical value $s_*$ the two cutoff solutions separate according to
+$$
+u_\pm-u_*=\pm A\sqrt{s_*-s}+O(s_*-s),\qquad 0.0122<A<0.0129.
+$$
+Here $A^2=2(\partial_s C)/(\partial_u^2 C)$ at the stationary calibration. Locally, lowering the mass gives two distinct target cutoffs, while raising it takes the minimum curvature above the target. The common mass therefore remains a first-order source of sensitivity even where the upper cutoff is stationary.
+
 Higher vector mass moments give the exact single-cutoff minimum $N_1=263996$. The full massive-vector spectrum has $0\le m_V^2/(gf)^2\le16$. Its first eleven moments give a six-node Gaussian lower bound and a seven-node Lobatto upper bound on each visible vector heat trace. Substituting them into the hidden-mass tangent inequalities excludes $263995$ or fewer scalars for every assignment of their masses. With $263996$ scalars of one common mass, the signed polarization sum on the Newton-calibrated branch is positive at $m=10^{-4}gf$ and below $-5294$ at $m=5gf$. A strictly positive intermediate mass therefore realizes $C=10^{-122}$ at one positive cutoff. Under the same spectrum and zero bare terms, using one cutoff requires $3594$ more hidden real singlets than a normalized positive cutoff mixture.
 
 How does a calibrated single cutoff respond to a change in its physical scale? Take any solution at the minimum count $N_1=263996$, including solutions with unequal hidden masses. Hold all masses fixed, set $D=\partial/\partial\log x$ with $x=Q^2/M_P^2$, and evaluate the curvature $C=V/K^2$. At every solution with $K=1$ and $C=10^{-122}$, the derivatives satisfy
