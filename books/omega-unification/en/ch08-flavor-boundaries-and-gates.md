@@ -176,6 +176,14 @@ At the IC24 normal-order central values, the radial constraint can be expressed 
 
 Pass to the interaction picture for the radial and tangent diagonal blocks. The remaining generator couples the radial line to a single direction in the tangent plane and has operator norm equal to the integrand. Thus $L$ must cover the projective angle from $r$ to $Wr$. Conversely, a single plane rotation along the geodesic between these lines realizes that angle, with a radial-line-preserving unitary on the input side completing the target matrix. To compute the minimum, write the radial overlap with general row and column phases as $|x^\dagger K y|$ where $K_{ij}=r_i U_{ij}r_j$, $U$ is the reordered mixing matrix, and $x_i,y_j$ lie on the unit circle. The sum of entry magnitudes excludes $34$ permutation pairs. Two Hermitian positivity certificates cover the others. The phases and tangent direction attaining the upper bound were chosen for the central inputs. A shell action would have to supply that coupling.
 
+Which native shell coordinates could carry the additional radial coupling? Consider a specific extension. Along the **position vector** $q$ of one adjacent site, normalized to unit length, allow a single rank-one phase $G_q(t)=I+(e^{it}-1)qq^\dagger$ in addition to the original interactions. Allow free radial-line-preserving unitaries on either side. With $a=|q^\dagger r|$,
+
+$$
+\sin d(r,G_q(t)r)=2a\sqrt{1-a^2}\,|\sin(t/2)| .
+$$
+
+One such pulse suffices whenever the target radial angle falls within this range. Radial-line-preserving unitaries can align its outgoing tangent component with the target and complete the remaining basis. Among the $19$ native lattice sites, $(1,5,29)$ has $10$ neighbors at squared distance at most $804$. All ten position directions can reach the preceding IC24 central target. The unique neighbor minimizing the absolute single-pulse phase is $(7,23,17)$ at squared distance $504$. Its required phase is between $0.5583439$ and $0.5583441$ radians. A microscopic action would have to generate the added position-direction coupling and the assumed controls on both sides. [Native lattice and adjacency rule](https://github.com/the-omega-institute/trureturing-experiments/blob/f771f8e8ed562fa6cee3aaf7ec6a84e76f38bd53/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
 Can continuous running turn exact high-scale alignment into the low-scale mismatch? Take $\tau=\log\mu$ and assume that all four Hermitian mass squares $H_s(\tau)$ are differentiable with simple spectra throughout the interval. At the high end suppose the up-quark and charged-lepton lines coincide pairwise under a single fixed unitary identification, as do the down-quark and neutrino lines. Follow each line continuously. For $s=u,d,e,\nu$ define
 $$
 B_s=\int\frac{\|[\dot H_s]_{\rm off}\|_{\rm op}}
