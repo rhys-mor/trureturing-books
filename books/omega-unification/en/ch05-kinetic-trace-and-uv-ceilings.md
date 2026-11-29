@@ -34,6 +34,29 @@ where $W_X = S_X(u)$ denotes the total thermal weight of sector $X$ at that cuto
 
 How many zeta-zero heights can rule out the bare trace ratio $5/3:1:1$? On the nineteen-site shell, each of the five Weyl fields propagates with its own hypercharge, with all spectra in the same energy units. Give each field a nonnegative heat-time measure of freely chosen mass, fixed across the selected heights, and require the heat traces to be finite. For any choice of up to three distinct positive zero heights and any $\varepsilon>0$, one can choose measures for those heights that balance the traces, with each field carrying positive mass and all mass in $0<t<\varepsilon$. Now take the positive zeros numbered 1,500,028, 2,346,292, 2,346,312 and 4,000,011, chosen from the spectra. Simultaneous balance there is impossible if even one field has positive mass at positive heat times. A linear combination across the four heights cancels the spectral moments of orders zero through two, leaving every field’s positive-time contribution with the same strict sign. Four is therefore the minimum number of heights that can exclude balance in this class. Connecting these bare traces to physical couplings still requires a common action that fixes the spectral weights across heights. [Four-height interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)
 
+Even when every mixed moment of the static sources is known, segmented propagation may provide an independent observable. Suppose two generators $A,B$ on a positive mass level are real symmetric positive-definite $4\times4$ matrices, and the angular variable $q$ follows normalized $SU(2)$ Haar measure. Writing $C=xA+yB$, the moment formula in *OMEGA MATH* §11.3 gives, near $t=0$,
+
+$$
+\sum_{m\ge0}(m+1)t^m\mathbb E(q^\top Cq)^m=\det(I-tC)^{-1/2}.
+$$
+
+If the common action permits independent source insertions in separate segments, consider the Laplace-averaged two-segment propagation trace $R(u,v)=\tfrac14\operatorname{tr}[(I+uA)^{-1}(I+vB)^{-1}]$. Spectral interpolation expresses each inverse as a polynomial of degree at most three. Cyclicity of the trace allows the static traces to determine all $\operatorname{tr}(A^iB^j)$ with $\min(i,j)\le1$, leaving at most four additional moments per mass level, with $i,j\in\{2,3\}$. Consider the following worked example (`ARGUED`).
+
+$$
+A=\operatorname{diag}(1,2,3,4),\qquad
+B_{p,r}=50I_4+\begin{pmatrix}
+0&p&r&0\\ p&0&p&0\\ r&p&0&0\\ 0&0&0&0
+\end{pmatrix}.
+$$
+
+Take $B_+=B_{5,49}$ and $B_-=B_{35,1}$. Writing $\rho=\lambda-2x-50y$, both static characteristic polynomials expand to $(\lambda-4x-50y)[\rho^3-\rho(x^2+2451y^2)-2450y^3]$. Both matrices $B$ have eigenvalues $1,49,50,100$, and all static Haar mixed moments agree. Direct comparison of the inverse matrix cofactors nevertheless gives
+
+$$
+R_+(u,v)-R_-(u,v)=\frac{600u^2v^2}{(1+u)(1+2u)(1+3u)(1+v)(1+49v)(1+100v)}.
+$$
+
+At $u=v=1$, the difference is exactly $1/404$. Establishing a second scaling law from this observation still requires deriving the source insertions and their physical matching value from the common action, and testing whether the response resolves the degeneracy at fixed $k/d^2$.
+
 The same gauge traces can distinguish two mass spectra through the direction of their response to spacelike momentum. Take the heights of positive zeros numbered 2,346,292, 2,346,312 and 4,000,011. At each height, give the five fields $(Q,u^c,d^c,L,e^c)$ equal weight and use the one-loop Dirac vacuum polarization for a vector current. Write $p=Q_E^2$ and measure each squared mass $M$ in the same units as $p$. The change from zero momentum for one mode is $\Pi_M(p)=\int_0^1 z\log(1+pz/M)\,dx$, where $z=x(1-x)$. Sum the modes of each field, weight the fields by $(3,-1,1,-1,-2)$ and the heights by $(1,-1-\gamma,\gamma)$, and take the negative of the sum to define $P(p)$. The heavy Dirac squared-mass traces at the three heights fix $\gamma\approx0.0000256437$. Both mass prescriptions use these same coefficients.
 
 Using the eigenvalues of the original 19-site magnetic Laplacian as squared masses gives $P'(p)<0$. Using the 16 heavy Dirac squared masses left by the three-ray chiral boundary gives $P'(p)>0$. Both signs hold for every $p\ge0$. Increasing $p$ from zero to one changes the two readings by approximately $-0.07463$ and $+0.002794$, respectively. Every individual mode has increasing polarization. The sign reversal occurs in the weighted combination of fields and heights. An independent determination of its sign would distinguish the two mass prescriptions under these assumptions. The stiffness postulate leaves the choice of propagating mass spectrum to a common action. [Three-height finite-momentum interval calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/8e8c07b343a17c971183a0a280da058e9661993f/experiments/ch39-omega-research/replay/ch39-three-height-polarization-sign.py)
