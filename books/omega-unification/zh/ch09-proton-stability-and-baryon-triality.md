@@ -848,6 +848,19 @@ $$
 
 一般也可以从迹判定 $K$。扭转将每条闭路的迹乘以 $z(\gamma)^2$，因此全部迹相等当且仅当 $z$ 在每条色迹非零的闭路上为一。迹相等也充分，因为两个酉表示在联合和乐的紧闭包上由特征标决定到酉等价。在最后一个例子中，$D,S$ 分别是指标为 $1,3$ 的三维 Weyl 矩阵。冻结的字迹公式给出每个矩阵字的精确迹，总指标非零时迹为零。[Weyl 矩阵字的迹](lean:D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix.trace_word) · [推导与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7250614623)
 
+上述平坦角色计数固定了连续背景。连续提升的费米积分还取决于该背景中的零模。若用同一个整数荷圆承担 $\mathrm{Spin}^c$ 结构，惰性零模须与可见手征谱合算。取 $X=20Y-B+3(L_e-L_\mu+L_\tau)$，让 $N=\nu_\tau^c$ 带荷 $-3$，$\Phi$ 带荷 $6$。每个费米子都带奇荷，可以用固定 $\mathrm{Spin}^c$ 结构的行列式线 $\mathcal L$ 扭转半旋量丛。对于任意 $G_6$ 丛，记 $c=c_1(\mathcal L)$、$\ell=c_1(W)$、$\sigma=\sigma(M)$，其中 $M$ 是闭定向四流形，$E,W$ 是色、弱定义丛。
+
+在无质量端，独立的正手征变量与负手征对偶变量给出完整欧氏二次算符，非对角块是 Dirac 算符 $D$ 及其负复转置。核维数的奇偶由 $\dim\ker D+\dim\operatorname{coker}D$ 给出，等于总手征指标模二。把该谱的场表示逐项代入指标，得到（手工推导）
+
+$$
+I_{\rm all}=46\,\frac{\langle c^2,[M]\rangle-\sigma}{8}
+  +\big\langle 466c^2+96c\ell+12(\ell^2-c_2(E)-c_2(W)),[M]\big\rangle .
+$$
+
+首项是基本 $\mathrm{Spin}^c$ 指标的 $46$ 倍，其余各项也是偶整数。平滑的零阶质量与汤川混合保留椭圆主符号。沿连续变形，在每点附近先解掉核的可逆补，再把解代回有限维核方程。这与《OMEGA 数学》§12.3 的分块消元是同一步代数。在这里，复转置下的反对称性使有限余块的秩为偶数，完整核维数因而始终为偶数。 [Dirac 指标公式](https://annals.math.princeton.edu/1968/87-3/p07) · [《OMEGA 数学》分块算例](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#ex-ch12-schur-worked)
+
+在 $\mathbb{CP}^2$ 上用 Fubini–Study 度量和分裂线丛的标准 Chern 联络，取 $\mathcal L=\mathcal O(1)$、$W=\mathcal O(1)\oplus\mathcal O$、$E=\mathcal O(-1)\oplus\mathcal O^{\oplus2}$。关掉零阶项后，按分裂线丛的单项式及其 Serre 对偶计数，惰性块有一个复零模，完整核有 $574$ 个。这个背景的荷六凝聚场是 $\mathcal O(3)$ 的截面，必有零点。实际核维数依赖联络和质量轮廓。零模如何被相互作用饱和并进入接触系数 $c_6$，仍属于本节末尾的主配分函数问题。
+
 2. **高斯交换中的固定源选择定则（手工推导）。** 对同规范型的双线性流 $J_L = \overline{QL}$ 与 $J_D = QQ$，设辅助场的质量平方核 $K$ 正定，源向量 $g_L,g_D$ 非零。消去辅助场后，交叉系数正比于 $Wg_L^\dagger K^{-1}g_D$。取 $g_L=e_1$、$g_D=e_2$ 与 $K=\left(\begin{smallmatrix}2&s\\s&3\end{smallmatrix}\right)$（实数 $s$ 满足 $0<|s|<\sqrt6$），裸内积为零，交换矩阵元却为 $-s/(6-s^2)$。
 
 若有限维复辅助空间承载紧致群 $G$ 的酉表示，写成 $V=\bigoplus_\alpha U_\alpha\otimes M_\alpha$，其中 $U_\alpha$ 是互不等价的不可约表示，$M_\alpha$ 是重数空间。在 $M_\alpha$ 的一组正交归一基 $e_i$ 下，将两源在该块写成 $\sum_i\ell_{\alpha i}\otimes e_i$ 和 $\sum_j d_{\alpha j}\otimes e_j$。舒尔引理给出等变正定矩阵的通式 $A=\bigoplus_\alpha I_{U_\alpha}\otimes B_\alpha$，其中每个 $B_\alpha$ 可独立取任意正定厄米矩阵。因此
