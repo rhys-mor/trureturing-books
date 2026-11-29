@@ -185,6 +185,20 @@ Fix the common scale and the six half-open 44-bit input cells. The radial relaxa
 
 At $H=6.3\times10^{16}$, the infimum under the six inputs alone is about $9.982498695\times10^{-11}$, and the joint timing infimum is about $1.993713519\times10^{-10}$. Two earlier clocks on the same seven eligible zeros with a maximum height close to this cap have mass slack below $10^{-10}$ and give the lower code at every stated depth. In the radial relaxation, placing the highest node at the cap and moving the sixth input inward gives seven-point clocks approaching the joint threshold. Whether actual cut-9 zeros can approach that threshold remains open. [Actual-zero witnesses and height thresholds](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
 
+A single set of weights realizes all six higher codes over a range of top heights. At the same scale, order the six certified contact points by decreasing height and add a point at height $H$ above them. Divide the tabulated numerators by $2^{100}$ to obtain seven positive weights summing to one. For every $H$ in the closed interval $[2\times10^{18}-5\times10^9,\,2\times10^{18}+5\times10^9]$, the six inputs stay in their 44-bit cells and readings 7 through 12 all take their higher codes. [Contact-height brackets](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7241561192) · [Higher codes and height thresholds](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
+
+| Support point (decreasing height) | Weight numerator |
+| --- | ---: |
+| Highest point $H$ | 493226662935656816640977096466 |
+| Contact 1 | 3185924747830737335925830144 |
+| Contact 2 | 70896424975952774426527067490 |
+| Contact 3 | 403192688875434022960704606359 |
+| Contact 4 | 44446720166282533301362016038 |
+| Contact 5 | 252702178467971881536219641600 |
+| Contact 6 | 59100635294986947279 |
+
+The kernel $\gamma^2/(\gamma^2+j^2A^2)$ increases with positive height $\gamma$. Evaluating the weighted sums at the lower and upper endpoints of the height brackets therefore encloses each reading using exact rationals. The six inputs clear both boundaries of their cells by more than $4.65\times10^{-25}$, and the six held-out readings clear both boundaries of their higher cells by more than $3.54\times10^{-19}$. The top point and contacts 2 through 5 stay in $B$, so the mass slack $p(B)-W$ is constant in $H$ and satisfies $0\le p(B)-W<10^{-10}$, with more than $1.59\times10^{-13}$ of the budget unused. If the original cut-9 selector accepts a zero in this interval, taking its height as $H$ gives a clock on actual zeros with all six higher codes using the tabulated weights. Whether this interval contains an eligible zero remains open.
+
 ::: {.remark #rem-ou-ch12-stiffness-sensitivity title="Neutral-Shell Stiffness Sensitivity and Unmaskable Response Drops"}
 The six exact times already pin the mean neutral-shell response $M = \mathbb{E}_p[\eta_\gamma]$ inside $[1.0020816770805,\, 1.0020816771057]$. Perturbing every edge stiffness of $L_\gamma = \sum_e w_e b_e b_e^*$ via $w_e \mapsto w_e \exp(t a_e)$ ($|a_e| \le 1$) and writing $R = (x I + L_\gamma)^{-1}$ yields
 
