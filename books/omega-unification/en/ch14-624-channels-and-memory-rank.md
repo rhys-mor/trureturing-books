@@ -204,6 +204,17 @@ $$
 
 For example, measuring the gap $7/1760$ at $x=2$ gives $E(2)=15/5632$. At $y=3$ the two factors are $1/2$ and $3/4$. Converting back to the observable puts $S_{\min}(3)-S(3)$ in $[39/21560,117/43120]$. Direct subtraction of the three-line response from the two-state prediction gives $13/5670$, inside the interval.
 
+Knowing the fourth-moment defect tightens the estimate from the pole range alone. Let $M=\sum_j w_j q(t_j)^2>0$ and suppose every pole satisfies $|t_j|\le\rho<x<y$. Then
+
+$$
+\frac{(y-x)M+(x^2-\rho^2)E(x)}{y^2-\rho^2}\ \le\ E(y)\ \le\
+\frac{M E(x)}{M+(y-x)E(x)} .
+$$
+
+Use $w_j q(t_j)^2/M$ as probability weights and set $u=1/(x-t_j)$. $E(x)/M$ is the mean of $u$, and $E(y)/M$ is the mean of $u/[1+(y-x)u]$. This function is concave on the interval. Its chord between the endpoints gives the lower bound, and evaluating it at the mean gives the upper bound.
+
+In the example above, $M=5/1024$ and $E(2)=15/5632$. In terms of the physical readings, $S_{\min}(3)-S(3)$ must lie in $[377/172480,39/16660]$, an interval of width $13/83776$. Both endpoints are attainable among residual spectral measures constrained by the total mass and the first exterior reading alone. The lower endpoint uses both pole-range boundaries, and the upper endpoint concentrates the mass at one pole. The original four clocks impose additional constraints on the spectral measure.
+
 With the four clock readings held exact, the fourth moment can approach that of the two-state model. Use the reference poles $\pm1/2$ with four-clock weights $1/32$ each. For $1/2<b\le2/3$, put weight $1/(128b^2)$ at each of $\pm b$ and weight $1/16-1/(64b^2)>0$ at zero. Both moment sequences start with $(1/16,0,1/64,0)$, so the readings at the four roots of $p_4$ agree. The fourth-moment difference is $(b^2-1/4)/64$, which tends to zero as $b$ decreases to $1/2$. The physical residues $p_4(t_j)w_j$ of the three-state model are all positive and sum to $1/16-b^2/64$. Use a zero visible block in both models, put their poles on the hidden diagonal and take the square roots of the physical residues as couplings. Both full matrices have norm at most $2/3+1/4=11/12$.
 
 The normalized resolvent sum $\sum_j w_j/(x-t_j)$ in the three-state model is $1/(16x)+1/[64x(x^2-b^2)]$. Setting $b=1/2$ gives the two-state case. On dividing $p_4(t)/(x-t)$, the cubic part cancels in the response difference because the first four moments agree. This gives, for every real $x>1$,
