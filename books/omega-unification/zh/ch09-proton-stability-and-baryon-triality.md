@@ -873,6 +873,12 @@ $$
 
 这一条件对整个 $G_6$ 丛也充分（手工推导）。取 $z=\exp(-2\pi i h/3)$，则 $z^9=1$ 且 $z^{-3}=a$。它的实对数给出拓扑平凡的圆丛，沿中心圆 $\lambda$ 送入 $G_6$ 的平凡化消去了连续丛的扭转。若还要求给定连接在提升后与原连接规范等价，则沿每条闭曲线 $\gamma$ 的弱行列式平行移动之比 $a([\gamma])^2$ 都须等于一。这强迫 $a=1$，取 $z=1$ 即可达到。因此在 $S^1\times L(9,1)$ 的九个可提升背景中，恰有三个容许保持丛的拓扑类型，恰有一个容许同时保持连接。[行列式线推导与透镜空间枚举](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7250464130)
 
+一个目标角色可以对应多个保持连接的源角色。固定 $a=1$ 和一个平坦的 $G_6$ 连接，记其色和乐为 $\rho:\pi_1(M)\to U(3)$。提升角色 $z:\pi_1(M)\to\mu_3$ 保持弱和乐，色和乐则变为 $z^2\rho$。因此 $z$ 保持连续连接的规范等价类，当且仅当有酉矩阵 $U_z$ 同时将每个 $\rho(\gamma)$ 共轭为 $z(\gamma)^2\rho(\gamma)$。给 $U_z$ 乘上一个标量可使其行列式为一，配上弱块的单位矩阵就得到所需的 $G_6$ 共轭。满足条件的角色构成群 $K$。在 $3\times3$ 复矩阵空间中，以 $\rho(\gamma)$ 作共轭会把 $U_z$ 乘以 $z(\gamma)^{-2}$。对两个不同角色，总有一条闭路使这两个特征值不同。酉共轭保持 Hilbert–Schmidt 内积，所以相应的矩阵正交。这个空间只有九维，而 $K$ 是三元角色群的子群，故其阶只能取 $1,3,9$（手工推导）。若色和乐彼此对易，则同时对角化给出三个线角色，计入重数。乘以 $z^2$ 保持这组三个角色，在不同线角色上每个 $K$ 轨道的大小都是 $|K|$，故此时 $|K|$ 整除三。这也适用于上面的透镜空间乘积。
+
+在两个 $S^1\times S^3$ 的连通和上，基本群由两条闭路自由生成。取弱和乐为单位，令 $\omega=e^{2\pi i/3}$，并在 $j\bmod3$ 编号的色基上定义 $De_j=\omega^j e_j$、$Se_j=e_{j+1}$。两条生成路的色和乐分别取 $(I,I)$、$(D,I)$、$(D,S)$，就依次得到 $1,3,9$ 个源角色。单位矩阵只能共轭到自身，而 $S$ 可循环置换 $D$ 的三个特征值。最后一组满足 $DS=\omega SD$，所以用 $D^pS^q$ 共轭会让两条路分别获得 $\omega^{-q}$ 和 $\omega^p$ 的独立相位。
+
+一般也可以从迹判定 $K$。扭转将每条闭路的迹乘以 $z(\gamma)^2$，因此全部迹相等当且仅当 $z$ 在每条色迹非零的闭路上为一。迹相等也充分，因为两个酉表示在联合和乐的紧闭包上由特征标决定到酉等价。在最后一个例子中，$D,S$ 分别是指标为 $1,3$ 的三维 Weyl 矩阵。冻结的字迹公式给出每个矩阵字的精确迹，总指标非零时迹为零。[Weyl 矩阵字的迹](lean:D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix.trace_word) · [推导与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7250614623)
+
 2. **高斯交换中的固定源选择定则（手工推导）。** 对同规范型的双线性流 $J_L = \overline{QL}$ 与 $J_D = QQ$，设辅助场的质量平方核 $K$ 正定，源向量 $g_L,g_D$ 非零。消去辅助场后，交叉系数正比于 $Wg_L^\dagger K^{-1}g_D$。取 $g_L=e_1$、$g_D=e_2$ 与 $K=\left(\begin{smallmatrix}2&s\\s&3\end{smallmatrix}\right)$（实数 $s$ 满足 $0<|s|<\sqrt6$），裸内积为零，交换矩阵元却为 $-s/(6-s^2)$。
 
 若有限维复辅助空间承载紧致群 $G$ 的酉表示，写成 $V=\bigoplus_\alpha U_\alpha\otimes M_\alpha$，其中 $U_\alpha$ 是互不等价的不可约表示，$M_\alpha$ 是重数空间。在 $M_\alpha$ 的一组正交归一基 $e_i$ 下，将两源在该块写成 $\sum_i\ell_{\alpha i}\otimes e_i$ 和 $\sum_j d_{\alpha j}\otimes e_j$。舒尔引理给出等变正定矩阵的通式 $A=\bigoplus_\alpha I_{U_\alpha}\otimes B_\alpha$，其中每个 $B_\alpha$ 可独立取任意正定厄米矩阵。因此
