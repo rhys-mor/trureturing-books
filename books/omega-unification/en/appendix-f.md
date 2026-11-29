@@ -417,7 +417,7 @@ For sufficiently small $h>0$, both $f$ and $f(u)+uf'(u)$ are negative on this in
 
 For fixed heat-trace readings, the mass cap constrains the trace at earlier times. [Derivations and spectra attaining the bounds](appendix-f-finite-cap-heat-traces.md).
 
-## Contact spectra for heat-trace shortfalls from 5.052 to 6.145 {#sec-ou-appf-contact-spectra}
+## Contact spectra for heat-trace shortfalls from 5.052 to 6.165 {#sec-ou-appf-contact-spectra}
 
 Use the subthreshold heat weight, exponent, and exposure budget of [Section 5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02).
 
@@ -577,6 +577,8 @@ The rank-eleven contact with thirteen copies of $p$, one $q$, and four copies of
 | Rank eleven ties its lift from six | 6.139768513 | 6.142171898 | 6.144566958 |
 
 Along $B_6=3T((6-11a)/3)$ the rank-eleven contact minus the rank-six lift strictly decreases with $u$ and is already below $-4.8\times10^{-6}$ at $u=1.405$. For each fixed exponent the difference increases with the shortfall on both sides of the common budget. This separates the events even at the lowest tested exponent, where their shortfalls differ by about $1.31\times10^{-5}$. The rank-twenty-six Jensen margin exceeds $0.01741380342$, and the shifted prefix increment is below $0.953$.
+
+From $6.145$ through $6.165$, rank nine regains finite attainment when its contact with eight copies of $p$, one $q$, and eight copies of $a$ reaches $3+J_6$. The crossing is unique at each exponent and strictly increasing in $u$. At $u=1.405,1.4065,1.408$ the approximate shortfalls are $6.151422703862$, $6.153578150563$, and $6.155729741467$. Rank nine attains at the crossing and afterward in this window. Rank ten always has $J_{10}=1+J_9$ and only approaches its supremum with vanishing masses. Ranks seven and eight keep their lifts from six. The finite rank-eleven contact stays strictly ahead of both the rank-six and rank-nine lifts. It supplies every rank above it. The rank-twenty-six Jensen margin exceeds $0.01405026438$, and the shifted prefix increment is below $0.953$.
 
 ## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 
