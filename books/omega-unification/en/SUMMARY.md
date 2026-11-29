@@ -53,3 +53,4 @@
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
 - [Appendix F Finite-Spectrum Heat and Vacuum Ambiguities](appendix-f.md)
+- [Appendix G Regge Stability Regions and Four-Graviton Tests](appendix-g.md)

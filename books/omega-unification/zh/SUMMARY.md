@@ -53,3 +53,4 @@
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
 - [附录 F 有限谱的热迹与真空读数歧义](appendix-f.md)
+- [附录 G 雷吉稳定域与四引力子检验](appendix-g.md)
