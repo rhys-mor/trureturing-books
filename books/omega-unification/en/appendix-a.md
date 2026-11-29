@@ -803,6 +803,10 @@ $$
 
 Recovering the two independent integer indices of an even period-five table requires at least two scalar linear readings with integer coefficients. For any nonzero coefficient row $(c_1,c_2)\in\mathbb Z^2$, shifting the index pair by $(c_2,-c_1)$ leaves that reading unchanged. If each reading errs by at most $\varepsilon$, each reconstructed index errs by at most $\varepsilon/3$, with equality for equal errors of the same sign. Per irreducible magnetic block, the $5^4$ flux example in the table gives $(D_1,D_2)=(-7,-2)$, or $(-175,-50)$ in the full box. Dividing out the multiplicity of $25$ gives $I(1)=2$ and $I(2)=1$ from the inverse above. The same contrast works at any finite charge period. At a charge maximizing $|I(a)|$ we have $|D_a|\ge 3|I(a)|$, so vanishing of all the doubling readings forces the index to vanish throughout the period. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3137#issuecomment-7248106800)
 
+The same recovery can use two Cartan generators on one background. Take the diagonal embedding $(1,1,1,-2,-1)$ and write $(x,y,z)=(I(1),I(2),I(3))$. The $\bar{\mathbf5}$ and $\mathbf{10}$ weight actions give the relative determinant-line coefficients $(2y,2y,2y,3x-y+z,-x+z)$. The first-minus-fifth and fourth-minus-fifth generators read $A=x+2y-z$ and $B=4x-y$. Under even period five, $z=y$, so the same background gives $x=(A+B)/5$ and $y=(4A-B)/5$. A nonzero charge forces every equivariant measure value to vanish on that orbit because the generator fixes the background and acts nontrivially on its determinant line. [OmegaMath diagonal fermion weights](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/SU5SO10GrandUnification4D.lean#L409)
+
+For the $5^4$ magnetic example at regulator mass $139/40$, twenty-five identical magnetic blocks give $(x,y)=(50,25)$ and $(A,B)=(75,175)$. The neutral sector also has a gap at that mass. The full representation indices are $(225,250)$, so the center exponent $-225+2(250)$ vanishes modulo five. The Cartan obstruction in this example therefore survives a trivial center character.
+
 ## A.10 Shortest-path certificates for transverse squared-edge ratios {#sec-ou-appa-regge-edge-ratios}
 
 Use the periodic lattice and edge-ratio constraints from [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear).
@@ -820,7 +824,7 @@ Put $t=\log_r u$ and let $R(t)$ be the largest transverse squared-edge ratio. Ex
 | $[2,3]$ | $6t$ |
 | $[3,t_*]$ | $6+4t$ |
 | $[t_*,t_*+1]$ | $6+3t+t_*$ |
-| $[t_*+1,193/4]$ | $5+4t$ |
+| $[t_*+1,393/8]$ | $5+4t$ |
 
 The enumeration retains path signatures $(m,n)$ that are undominated in total exponent and length. For each terminal edge, take the lower envelope of $m+nt$, then maximize over transverse terminals and the two classes of starting edge. A lexicographic shortest-path computation in $(m,n)$ certifies the truncation. Once the least total exponent for a terminal is attained at length $n_0$, a longer path cannot improve its distance at any $t\ge0$. The shortest-path length assignment from the two-axis start attains the first seven branches and the final branch through $t=39$. The regular-simplex comparison establishes geometric feasibility through $t=12$. Interval checks of Gram determinants for 1,057 local length profiles cover $12\le t\le39$.
 
