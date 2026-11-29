@@ -151,6 +151,20 @@ For part 1, expanding the sum of the four squared integer coordinates of $\mathb
 
 With four-square multiplicativity and the heap laws locked in place, we turn to the observable readout: how do we certify $\kappa(\mathbf{a}, \mathbf{b}) \le 1$ without calling real Cauchy–Schwarz, and prove that projective fidelity survives common heap translation? The key is the four-dimensional Lagrange identity: the deficit between $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ and $\langle\mathbf{a}, \mathbf{b}\rangle^2$ equals the exact sum of the six squared $2 \times 2$ Plücker minors. All three results below are frozen in the zero-axiom `OmegaInit` and `OmegaMath` kernel layer:
 
+**Six rays with signs retained (hand derivation).** Take $r=-(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$ and $w=\mathbf{i}-\mathbf{j}$. Direct multiplication gives $r^3=1$, $w^2=-2$, and $wrw^{-1}=r^{-1}$. Write $g_{a,e}=r^aw^e$, with $a$ modulo $3$ and $e\in\{0,1\}$. The three rotation rays have nonzero scalar parts and are pairwise distinct. The other three rays are pure imaginary and become the three rotation rays upon right multiplication by $w^{-1}$. Modulo positive rational scaling, $g_{a,e}g_{b,f}$ is the class of $(-1)^{ef}g_{a+(-1)^e b,e\oplus f}$, where $\oplus$ denotes addition modulo $2$. Modulo all nonzero rational scalars the factor $(-1)^{ef}$ disappears, giving the dihedral group of order six.
+
+Since $y\bar y$ is a positive rational, $x\bar y z$ and $xy^{-1}z$ induce the same ternary product in both quotients. The output label for $(a,e),(b,f),(c,g)$ is $(d,h)=(a+(-1)^{e\oplus f}(c-b),e\oplus f\oplus g)$. The product of the chosen representatives $g_{a,e},g_{b,f},g_{c,g}$ in the ternary operation has the extra sign $(-1)^{(e\oplus f)(g\oplus f)}$ in the quotient that retains signs. A section chooses a sign $s_e(a)\in\{\pm1\}$ at every ray. Its ternary product agrees with its chosen output precisely when the following sign is $+1$.
+
+$$
+(-1)^{(e\oplus f)(g\oplus f)}s_e(a)s_f(b)s_g(c)s_h(d).
+$$
+
+Left and right absorption hold for every section. For a short witness to the failure of product preservation, the projective triple $[w,1,w]$ gives the ray of $1$. Its lifted product always has the opposite sign to the lift chosen at $1$, since the two outer signs cancel and $w^2=-2$.
+
+To count the agreements, set $C_e(t)=\sum_{a\bmod 3}s_e(a)s_e(a+t)$. Each input pattern of reflection parities has $27$ triples. If all four labels have parity $e$, then $a-b=d-c$, and the excess of agreements over disagreements is $\sum_t C_e(t)^2$. In each of the six mixed patterns, the two indices of parity zero and the two of parity one can be paired so their differences equal a common $t$. The sum of the four-sign products is therefore $\sum_t C_0(t)C_1(t)$ in each such pattern. Four patterns keep this contribution, and two reverse its sign. The excess of agreements over disagreements is thus $\sum_t(C_0(t)+C_1(t))^2$.
+
+Always $C_e(0)=3$. A constant $s_e$ gives $C_e(1)=C_e(2)=3$, and any other choice gives $C_e(1)=C_e(2)=-1$. The four sections with a constant sign in each parity class agree on $162$ of the $216$ ordered triples. The other sixty sections each agree on $130$.
+
 ::: {.theorem #thm-ch03-lagrange-and-kappa-invariance title="Four-Dimensional Lagrange Identity, Fidelity Bound, and Heap-Translation Invariance" lean="D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lagrange_identity D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_le_one D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"}
 For integer quaternions $\mathbf{a} = (a_w, a_x, a_y, a_z)$ and $\mathbf{b} = (b_w, b_x, b_y, b_z)$, let $\langle\mathbf{a}, \mathbf{b}\rangle := \mathbf{a}\cdot\mathbf{b} \in \mathbb{Z}$ be the Euclidean dot product, define exact rational projective fidelity in `Omega.IntRatio` by $\kappa(\mathbf{a}, \mathbf{b}) := \operatorname{IntRatio.value}\bigl(\langle\mathbf{a}, \mathbf{b}\rangle^2,\, \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\bigr)$, and define the sum of the six squared $2 \times 2$ Plücker minors by
 
