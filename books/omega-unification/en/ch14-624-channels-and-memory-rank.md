@@ -98,6 +98,14 @@ hidden states. The block matrix is the Gram matrix of the columns on the right. 
 
 For a two-port example, take $A=0$, give $H$ the four diagonal entries $t=\pm1/2,\pm1/4$, and take the corresponding rows of $U$ to be $(1,t)/8$. Then $\|B\|\le\sqrt{27/16}/4<1/2$, so the full system is strictly contractive. The columns of $[U,HU]$ are $1,t,t,t^2$ evaluated at four points and divided by $8$, giving rank exactly three. All four lines have nonzero residues, yet three hidden states suffice to retain the three clocks and the given fourth reading.
 
+The rank test above uses full matrix readings. If an instrument records only entrywise magnitudes, further frequencies need not determine the minimum hidden dimension of the full response, even when the single common pole is known. Set $A=H=0$ and use three visible ports with the two residues
+$$
+R_+=\frac{I+J}{16},\qquad R_-=\frac{3I-J}{16},
+$$
+where $J$ is the $3\times3$ all-ones matrix. Both residues have diagonal $1/8$, and their off-diagonal entries are $1/16$ and $-1/16$, respectively. Thus $S_+(z)=R_+/z$ and $S_-(z)=R_-/z$ have equal corresponding magnitudes at every $z\ne0$.
+
+The all-ones direction has eigenvalue $3$ for $J$ and its orthogonal complement has eigenvalue zero. The spectra of $R_+$ and $R_-$ are therefore $(1/4,1/16,1/16)$ and $(0,3/16,3/16)$. A Gram factorization $R=B^*B$ realizes the two responses with three and two hidden states, respectively. The full block norms are the coupling norms $\|B\|$, namely $1/2$ and $\sqrt{3}/4$, so both systems are strict contractions. In any realization the rank of $S(1)=B^*(I-H)^{-1}B$ is at most the hidden dimension, so these dimensions are minimal for the two full responses. One coherent reading at $z=1$ distinguishes the pair. Using $(e_1+e_2)/\sqrt{2}$ as both input and readout gives $3/16$ and $1/16$, a gap of $1/8$.
+
 When only the readings are given, we must also decide whether such a realization exists. Write $G$ for the block matrix above, $C=M_0-M_2$ and $D_1=M_0-M_1$. First check that the three moments are self-adjoint, $G\succeq0$, $C\succeq0$ and $\ker C=\ker M_0$. The last two tests follow from $C=Y^*(I-H^2)Y$. Let $C^\dagger$ invert $C$ on its range and vanish on its kernel. On the full visible space the two endpoint conditions are
 
 $$
