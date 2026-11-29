@@ -448,7 +448,7 @@ C_t(P_x)=\frac{6}{|t|}
 \end{cases}
 $$
 
-The eigenvalues of $H$ are $-1,(1\pm\sqrt3)/2$. Hence the trace bound for all sources reaches $\|H\|_{\rm op}^2$ only when $S$ is the orthogonal projector onto $w=(1,1-\sqrt3,1)^{\mathsf T}$. Since $w\notin L$, substituting its unit vector gives attainment and uniqueness. [Worst-source derivation and exact matrix replay](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+The eigenvalues of $H$ are $-1,(1\pm\sqrt3)/2$. Hence the trace bound for all sources reaches $\|H\|_{\mathrm{op}}^2$ only when $S$ is the orthogonal projector onto $w=(1,1-\sqrt3,1)^{\mathsf T}$. Since $w\notin L$, substituting its unit vector gives attainment and uniqueness. [Worst-source derivation and exact matrix replay](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
 
 Now hold the preparation fixed and vary the measured source. As rays outside the plane approach a ray in $L$, substituting $x_2=(x_1+x_3)/2$ at the limit gives a limiting cost of $3|x_1-x_3|^2/|t|$, while the cost on the ray itself is zero. The only point of continuity on the projective line is the ray of $(1,1,1)^{\mathsf T}$. The largest jump, $6/|t|$, occurs only on the ray of $(-1,0,1)^{\mathsf T}$. Outside the plane, writing $X=xv^*$ gives the unique right ray represented by $v=\bar x$. Complex conjugation preserves the operator distance between projectors, so the right rays of any two such sources are exactly as far apart as the sources themselves. [Cost on each ray, measurement error and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249482263)
 
