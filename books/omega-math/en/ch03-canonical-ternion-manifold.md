@@ -277,6 +277,26 @@ $$
 Direct integer quaternion multiplication evaluates $\operatorname{triad}(p_{\mathrm{Half}}, p_0, q_{\mathrm{Half}}) = (1, 1, 1, 1)$ and $\operatorname{triad}(q_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}) = (1, 1, 1, -1)$. Assume for contradiction that `Ternion.RayEquiv` holds, yielding nonzero integers $k, l \in \mathbb{Z} \setminus \{0\}$ such that $k(1, 1, 1, 1) = l(1, 1, 1, -1)$. Comparing the $w$-coordinates gives $k = l$, while comparing the $z$-coordinates gives $k = -l$, hence $l = -l$. Over `Omega.Int` this forces $l = 0$, contradicting $l \neq 0$. Thus the two ternary products lie on distinct projective rays, certifying Law III noncommutativity of `AXIOM-Ω` on $\mathbb{T}_3(\mathbb{Q})$ directly in bare CIC. This declaration depends solely on `OmegaInit` and `OmegaMath` with empty transitive axiom closure. The full proof is checked by the Lean kernel.
 :::
 
+**When are the reversed products orthogonal? (Written derivation.)** Fix the outer rays $[1]$ and $[a+v]$, where $a\in\mathbb Q$ and $v$ is a nonzero rational pure quaternion. Choose a nonzero rational pure quaternion $p$ perpendicular to $v$, and set $n=\lVert v\rVert^2$ and $P=\lVert p\rVert^2$. For example, if $v=\mathbf i+\mathbf j+\mathbf k$, take $p=\mathbf i-\mathbf j$. Here $P=2$, so making $p$ a unit vector would require a scale outside $\mathbb Q$.
+
+The orthogonal basis $(1,v,p,vp)$ has squared lengths $(1,n,P,nP)$. Write the conjugate of the middle representative as $\bar y=A+Bp$ with $A,B\in\mathbb Q+\mathbb Q v$, and set $N(x+zv)=x^2+nz^2$. Both reversed products $\bar y(a+v)$ and $(a+v)\bar y$ have component $A(a+v)$ in the $(1,v)$ plane. Since $pv=-vp$, the components in the perpendicular plane are $aBp-Bvp$ and $aBp+Bvp$, respectively. Their full inner product is
+
+$$
+(a^2+n)N(A)+(a^2-n)P N(B).
+$$
+
+At zero inner product, $B\ne0$, and the equation becomes $N(A/B)=P(n-a^2)/(a^2+n)$. Since $a^2+n=N(a+v)$, multiplying or dividing by this nonzero norm preserves representability. A rational middle ray with exactly zero reversal fidelity therefore exists if and only if
+
+$$
+x^2+nz^2=P(n-a^2)
+$$
+
+has a rational solution. Given a solution, take $A=(x+zv)/(a+v)$ and $B=1$. At the boundary $n=a^2$, one can take $y=p$.
+
+Any other perpendicular choice for $p$ has the form $p'=Cp$ for $C\in(\mathbb Q+\mathbb Qv)\setminus\{0\}$. This multiplies $P$ by $N(C)$ and takes a solution to a solution by multiplying $x+zv$ by $C$. Rescaling $a+v$ by a nonzero rational $r$ likewise takes solutions to solutions by $x'=rx$ and $z'=z$. Rescaling all three representatives independently multiplies both raw ternary products by the product of the three scales, so the fidelity is defined on the signed rational rays. If another pure quaternion $w$ has $\lVert w\rVert^2=n$, the identity $(v+w)v=w(v+w)$ shows that conjugation by $v+w$ sends $v$ to $w$ when $v+w\ne0$. For $w=-v$, use conjugation by $p$. This rational orthogonal map preserves ternary products and fidelity, so changing the direction at fixed $a^2$ and $n$ preserves solvability.
+
+For $a=1$, $v=\mathbf i+\mathbf j+\mathbf k$, and $p=\mathbf i-\mathbf j$, the equation is $x^2+3z^2=4$. The middle representative $y=1+p$ gives the reversed products $(1,1,3,-1)$ and $(1,-1,1,3)$, with zero inner product. Setting $P$ to $1$ would give $x^2+3z^2=2$. After clearing denominators, reduction modulo $3$ forces the integer numerator of $x$ and the common denominator to be divisible by $3$. Reduction modulo $9$ then forces the integer numerator of $z$ to be divisible by $3$ as well, contradicting primitivity.
+
 **When do the two orders agree? (Written derivation.)** At the identity ray $[1]$, take nonzero rational quaternion representatives $a=(s,u)$ and $b=(t,v)$ with scalar parts $s,t$ and vector parts $u,v$. The reversed products $ab$ and $ba$ have the same nonzero squared norm, so they lie on the same ray only if they are equal or negatives of each other. Hamilton multiplication gives $ab-ba=(0,2u\times v)$ and $ab+ba=2(st-u\cdot v,\,sv+tu)$. If $u\times v\ne0$, the equation $sv+tu=0$ forces $s=t=0$. Thus $[ab]=[ba]$ exactly when $u\times v=0$ or both quaternions are pure and $u\cdot v=0$. The second case includes $\mathbf{i}\mathbf{j}=\mathbf{k}$ and $\mathbf{j}\mathbf{i}=-\mathbf{k}$, which both normalize to $(0,0,0,1)$. The squared norm of $ab-ba$ also gives the fidelity $\kappa_{\mathrm{proj}}(ab,ba)=\bigl(1-2\lVert u\times v\rVert^2/(\lVert a\rVert^2\lVert b\rVert^2)\bigr)^2$. Independently rescaling the inputs by nonzero rationals multiplies both raw products by a common nonzero factor and preserves the canonical coordinates and fidelity.
 
 ## 3.4 The Real-Shadow Completion Boundary: From Rank-Five Embedding to Unit-Quaternion Isomorphism {#sec-ch03-real-shadow-completion}

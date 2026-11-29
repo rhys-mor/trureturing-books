@@ -277,6 +277,26 @@ $$
 按整数四元数乘法直接展开得 $\operatorname{triad}(p_{\mathrm{Half}}, p_0, q_{\mathrm{Half}}) = (1, 1, 1, 1)$ 与 $\operatorname{triad}(q_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}) = (1, 1, 1, -1)$。反设二者满足 `Ternion.RayEquiv`，则存在非零整数 $k, l \in \mathbb{Z} \setminus \{0\}$ 使 $k(1, 1, 1, 1) = l(1, 1, 1, -1)$。比较标量分量 $w$ 得 $k = l$，比较第四分量 $z$ 得 $k = -l$，从而推出 $l = -l$；在 `Omega.Int` 上该等式迫使 $l = 0$，与 $l \neq 0$ 矛盾。由此直接在不依赖任何经典公理的裸 CIC 内核中见证了 `AXIOM-Ω` 法则 III 在 $\mathbb{T}_3(\mathbb{Q})$ 上的严格非交换性。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
+**反序积何时正交（书面推导）。** 固定外侧射线 $[1]$ 和 $[a+v]$，其中 $a\in\mathbb Q$，$v$ 为非零有理纯四元数。取与 $v$ 垂直的非零有理纯四元数 $p$，记 $n=\lVert v\rVert^2$、$P=\lVert p\rVert^2$。例如 $v=\mathbf i+\mathbf j+\mathbf k$ 时，可取 $p=\mathbf i-\mathbf j$。此时 $P=2$，在 $\mathbb Q$ 内无法将 $p$ 缩放为单位向量。
+
+正交基 $(1,v,p,vp)$ 的平方长度依次为 $(1,n,P,nP)$。将中间代表元的共轭写成 $\bar y=A+Bp$，其中 $A,B\in\mathbb Q+\mathbb Q v$，并记 $N(x+zv)=x^2+nz^2$。在两个反序积 $\bar y(a+v)$ 与 $(a+v)\bar y$ 中，沿 $(1,v)$ 平面的部分均为 $A(a+v)$。由于 $pv=-vp$，垂直平面的两部分分别为 $aBp-Bvp$ 与 $aBp+Bvp$。两积的内积于是等于
+
+$$
+(a^2+n)N(A)+(a^2-n)P N(B).
+$$
+
+内积为零时 $B\ne0$，上式等价于 $N(A/B)=P(n-a^2)/(a^2+n)$。又因 $a^2+n=N(a+v)$，乘除这个非零范数保持范数的可表示性。因此存在使反序保真度恰为零的有理中间射线，当且仅当方程
+
+$$
+x^2+nz^2=P(n-a^2)
+$$
+
+有有理解。若给定一组解，可取 $A=(x+zv)/(a+v)$、$B=1$。在 $n=a^2$ 的边界可直接取 $y=p$。
+
+同一垂直平面中的另一基向量形如 $p'=Cp$，其中 $C\in(\mathbb Q+\mathbb Qv)\setminus\{0\}$。此时 $P$ 乘以 $N(C)$，方程左侧对应把 $x+zv$ 乘以 $C$，故可解性与所选的 $p$ 无关。将 $a+v$ 乘以非零有理数 $r$ 后，取 $x'=rx$、$z'=z$ 即可对应两方程的解。三个代表元各自缩放时，两个原始三元积也同乘三个缩放因子的乘积，因而保真度定义在允许负缩放的有理射线上。若另一个纯四元数 $w$ 满足 $\lVert w\rVert^2=n$，则 $v+w\ne0$ 时由 $(v+w)v=w(v+w)$ 得知，以 $v+w$ 共轭把 $v$ 送到 $w$。当 $w=-v$ 时可用 $p$ 共轭。此有理正交变换保持三元积与保真度，因此在固定 $a^2$ 和 $n$ 时，换轴也保持可解性。
+
+取 $a=1$、$v=\mathbf i+\mathbf j+\mathbf k$、$p=\mathbf i-\mathbf j$，方程为 $x^2+3z^2=4$。中间代表元 $y=1+p$ 给出两个反序积 $(1,1,3,-1)$ 与 $(1,-1,1,3)$，内积为零。若将 $P$ 错置为 $1$，就会得到 $x^2+3z^2=2$。清分母后，模 $3$ 迫使 $x$ 的整数分子与公分母均被 $3$ 整除，再模 $9$ 迫使 $z$ 的整数分子也被 $3$ 整除，与本原整数解矛盾。
+
 **交换性判据（书面推导）。** 在单位射线 $[1]$ 处，取非零有理四元数代表元 $a=(s,u)$ 与 $b=(t,v)$，其中 $s,t$ 为标量部分，$u,v$ 为向量部分。反序乘积 $ab$ 与 $ba$ 有相同的非零平方范数，因此若共射线，二者只可能相等或互为相反数。由哈密顿乘法，$ab-ba=(0,2u\times v)$，$ab+ba=2(st-u\cdot v,\,sv+tu)$。若 $u\times v\ne0$，则 $sv+tu=0$ 蕴含 $s=t=0$。所以 $[ab]=[ba]$ 当且仅当 $u\times v=0$，或 $a,b$ 都是纯四元数且 $u\cdot v=0$。后一种情形可用 $\mathbf{i}\mathbf{j}=\mathbf{k}$ 与 $\mathbf{j}\mathbf{i}=-\mathbf{k}$ 验算，规范化后两种次序都给出 $(0,0,0,1)$。由 $ab-ba$ 的平方范数还可直接读出反序积的互保真度 $\kappa_{\mathrm{proj}}(ab,ba)=\bigl(1-2\lVert u\times v\rVert^2/(\lVert a\rVert^2\lVert b\rVert^2)\bigr)^2$。独立地以非零有理数缩放两个输入，两个原始乘积同乘一个非零因子，故规范坐标与这一读数均保持不变。
 
 ## 3.4 实连续统阴影的完备化边界：从秩五单射嵌入到单位四元数同构 {#sec-ch03-real-shadow-completion}
