@@ -340,13 +340,13 @@ $$
 
 This extension controls the complete first arithmetic shift, while still covering only a restricted support class. It does not establish positivity for arbitrary support.
 
-Interior energy and an interval-mean estimate control the complete quadratic form on longer supports. The following remains a manual derivation (`ARGUED`): for any complex-valued $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log151$,
+Interior energy and an interval-mean estimate control the complete quadratic form on longer supports. The following remains a manual derivation (`ARGUED`): for any complex-valued $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log181$,
 
 $$
 \mathcal W_{\rho,5}(f)\ge
 \begin{cases}
  \|f\|_2^2/100,&0<\ell\le\log25,\\
- \|f\|_2^2/1000,&\log25<\ell\le\log151.
+ \|f\|_2^2/1000,&\log25<\ell\le\log181.
 \end{cases}
 $$
 
@@ -542,13 +542,13 @@ The constant satisfies $1159/3000=19/30-123/500-1/1000$. The function $D$ is pos
 
 These integers sum to $998567$. Hence $J-\beta|m|^2\ge(1-q)J\ge0$, proving the margin for the entire $\log31$ support class. Interior energy controls fluctuations; the logarithmic potential and weighted mean estimate absorb both arithmetic displacements, without assuming a sign for either autocorrelation or any zero real part. The stronger bounds $\delta_0$, $\delta_{19}$, and $1/100$ for shorter intervals remain valid; arbitrary-support positivity still requires the arithmetic input below.
 
-**Length $\log151$: a positive shift weight and the fluctuation budget.** Arithmetic shifts send one endpoint strip to the other, but their worst positions differ. A symmetric positive weight controls these positions simultaneously. Decomposing a test into cell means and fluctuations then retains the arithmetic signs in a finite matrix and controls the remaining directions. The following manual derivation (`ARGUED`) proves that every complex $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log151$ satisfies
+**Length $\log181$: cellwise Schur losses and the weighted projection defect.** Arithmetic shifts act only on endpoint strips, with losses that vary with position. Retaining that variation leaves each cell its own Gamma-energy budget for square completion. The following manual derivation (`ARGUED`) proves that every complex $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log181$ satisfies
 
 $$
 \mathcal W_{\rho,5}(f)\ge\frac1{1000}\|f\|_2^2.
 $$
 
-Choose a containing interval $[0,L]$ with $L=\log151$. The only prime powers below $151$ congruent to $1\pmod5$ are $11,16,31,41,61,71,81,101,121,131$. The trace at $11$ is $0$ and the power trace at $16$ is $-1$. The cubic $q(x)=x^3-x-1$ has no root at $31$ or $41$, so both traces are $-1$; one can check this using $x^{31}\equiv6x^2+6x+27$ and $x^{41}\equiv12x^2+2x-8\pmod q$, followed by a greatest-common-divisor calculation with $q$. At $61$ and $71$,
+Choose a containing interval $[0,L]$ with $L=\log181$. The only prime powers below $181$ congruent to $1\pmod5$ are $11,16,31,41,61,71,81,101,121,131,151$. The trace at $11$ is $0$ and the power trace at $16$ is $-1$. The cubic $q(x)=x^3-x-1$ has no root at $31$ or $41$, so both traces are $-1$; one can check this using $x^{31}\equiv6x^2+6x+27$ and $x^{41}\equiv12x^2+2x-8\pmod q$, followed by a greatest-common-divisor calculation with $q$. At $61$ and $71$,
 
 $$
 \begin{aligned}
@@ -569,86 +569,86 @@ q(x)&\equiv(x-20)(x-89)(x-93)\pmod{101},\\
 \end{aligned}
 $$
 
-The three distinct roots show that $101$ splits completely; the transposition at $11$ squares to the identity. Thus the coefficients at $101$ and $121$ are $-4\log101/\sqrt{101}$ and $-4\log11/11$, respectively, and both signs must be retained. At $131$, the following identities rule out a root of the cubic:
+The three distinct roots show that $101$ splits completely; the transposition at $11$ squares to the identity. Thus the coefficients at $101$ and $121$ are $-4\log101/\sqrt{101}$ and $-4\log11/11$, respectively, and both signs must be retained. At $131$ and $151$, the following identities rule out a root of the cubic:
 
 $$
 \begin{aligned}
 x^{131}&\equiv-50x^2+9x-54\pmod{(131,q)},\\
 (-28-32x)q(x)+(57x^2+40x-65)(-50x^2+8x-54)
- &\equiv1\pmod{131}.
+ &\equiv1\pmod{131},\\
+x^{151}&\equiv48x^2+3x-32\pmod{(151,q)},\\
+(6-34x)q(x)+(7x^2-13x-71)(48x^2+2x-32)
+ &\equiv1\pmod{151}.
 \end{aligned}
 $$
 
-Hence $b_\rho(131,1)=-1$, with coefficient $2\log131/\sqrt{131}$. The autocorrelation at the endpoint $151$ vanishes. The primitive local correction $\mathcal E_5$ retains $25$, with its next term at $625$; $\mathcal E_{23}$ still contributes nothing. Thus the complete identity is
+Hence $b_\rho(131,1)=b_\rho(151,1)=-1$, with coefficients $2\log131/\sqrt{131}$ and $2\log151/\sqrt{151}$, respectively. The autocorrelation at the endpoint $181$ vanishes. The primitive local correction $\mathcal E_5$ retains $25$, with its next term at $625$; $\mathcal E_{23}$ still contributes nothing. Thus the complete identity is
 
 $$
 \begin{aligned}
-\mathcal W_{\rho,5}(f)&=\mathcal A(f)+\sum_{j=1}^9a_j\operatorname{Re}C(s_j),\\
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)+\sum_{j=1}^{10}a_j\operatorname{Re}C(s_j),\\
 (s_1,s_2,s_3)&=(\log16,\log25,\log31),\\
 (s_4,s_5,s_6)&=(\log41,\log71,\log81),\\
 (s_7,s_8,s_9)&=(\log101,\log121,\log131),\\
+s_{10}&=\log151,\\
 (a_1,a_2,a_3)&=\left(\frac{\log2}{2},-\frac{\log5}{5},
                          \frac{2\log31}{\sqrt{31}}\right),\\
 (a_4,a_5,a_6)&=\left(\frac{2\log41}{\sqrt{41}},
                          \frac{2\log71}{\sqrt{71}},\frac{2\log3}{9}\right),\\
-(a_7,a_8,a_9)&=\left(-\frac{4\log101}{\sqrt{101}},-\frac{4\log11}{11},\frac{2\log131}{\sqrt{131}}\right).
+(a_7,a_8,a_9)&=\left(-\frac{4\log101}{\sqrt{101}},-\frac{4\log11}{11},\frac{2\log131}{\sqrt{131}}\right),\\
+a_{10}&=\frac{2\log151}{\sqrt{151}}.
 \end{aligned}
 $$
 
 Put $\varphi(x)=\sqrt Lf(Lx)$, extended by zero outside $(0,1)$, and set $d_j=s_j/L$. The self-adjoint operator on $L^2(0,1)$
 
 $$
-(T\varphi)(x)=\frac12\sum_{j=1}^9a_j
+(T\varphi)(x)=\frac12\sum_{j=1}^{10}a_j
  \bigl(\varphi(x-d_j)+\varphi(x+d_j)\bigr)\qquad(0<x<1)
 $$
 
-has quadratic form equal to the nine autocorrelations. Since $16^2>151$, every $d_j>1/2$; each two-way shift exchanges disjoint endpoint strips. Adding their norms gives a bound greater than $3.9$. Let $T_{\mathrm{abs}}$ replace the coefficients of $T$ by their absolute values, and take
+has quadratic form equal to the ten autocorrelations. Since $16^2>181$, every $d_j>1/2$. Let $T_{\mathrm{abs}}$ replace the coefficients by their absolute values. On the left half,
 
 $$
 \begin{aligned}
 w(x)&=e^{-3\min(x,1-x)},\\
-\frac{(T_{\mathrm{abs}}w)(x)}{w(x)}
- &=\frac12\sum_{j:x<1-d_j}|a_j|e^{3(2x+d_j-1)}
-                  \qquad(0<x<1/2),\\
-R_i&=\frac12\sum_{j=1}^i|a_j|e^{3(1-2d_i+d_j)}
-                  \qquad(1\le i\le9).
+\mu(x)&=\frac{(T_{\mathrm{abs}}w)(x)}{w(x)}
+ =\frac12\sum_{j:x<1-d_j}|a_j|e^{3(2x+d_j-1)}
+                  \quad(0<x<1/2),\\
+2|r(x)r(y)|&\le
+ |r(x)|^2\frac{w(y)}{w(x)}
+ +|r(y)|^2\frac{w(x)}{w(y)},\\
+|\langle Tr,r\rangle|&\le\int_0^1\mu(x)|r(x)|^2\,dx.
 \end{aligned}
 $$
 
-Reflection gives the right half. Between consecutive values $1-d_j$, the ratio increases; at each endpoint one term disappears. Thus the nine left limits $R_i$ bound the ratio everywhere. For each pair of translated points, use
+Reflection gives $\mu(1-x)=\mu(x)$. Symmetric integration of the pointwise inequality proves the quadratic-form bound while retaining its dependence on position. Each approximation below has error less than $\delta=10^{-12}$, certified by the rational series enclosures that follow.
 
-$$
-2|\varphi(x)\varphi(y)|\le
- |\varphi(x)|^2\frac{w(y)}{w(x)}
- +|\varphi(y)|^2\frac{w(x)}{w(y)}.
-$$
+| $j$ | $10^{12}\bar d_j$ | $10^{12}\bar a_j$ |
+| --- | --- | --- |
+| $1$ | $533344292699$ | $346573590279$ |
+| $2$ | $619193548733$ | $-321887582487$ |
+| $3$ | $660573081764$ | $1233524618035$ |
+| $4$ | $714354946125$ | $1159925039403$ |
+| $5$ | $819983131932$ | $1011774058564$ |
+| $6$ | $845330703902$ | $244136064148$ |
+| $7$ | $887779773477$ | $-1836886620624$ |
+| $8$ | $922534054891$ | $-871961917382$ |
+| $9$ | $937809004002$ | $851895935660$ |
+| $10$ | $965140463991$ | $816600885125$ |
 
-Sum symmetrically and integrate to obtain $|\langle T\varphi,\varphi\rangle|\le(\max_iR_i)\|\varphi\|_2^2$. Self-adjointness then gives $\|T\|<3$. The first two approximations below each have error less than $\delta=10^{-12}$; the last-column integer divided by $10^6$ strictly bounds the true $R_i$ from above. The series enclosures below certify all nine bounds.
-
-| $j$ | $10^{12}\bar d_j$ | $10^{12}\bar a_j$ | $10^6R_j<$ |
-| --- | --- | --- | --- |
-| $1$ | $552607949410$ | $346573590279$ | $663232$ |
-| $2$ | $641557961596$ | $-321887582487$ | $860658$ |
-| $3$ | $684432066014$ | $1233524618035$ | $2254963$ |
-| $4$ | $740156456782$ | $1159925039403$ | $2878694$ |
-| $5$ | $849599786275$ | $1011774058564$ | $2287177$ |
-| $6$ | $875862877415$ | $244136064148$ | $2130878$ |
-| $7$ | $919845148555$ | $-1836886620624$ | $2804745$ |
-| $8$ | $955854706450$ | $-871961917382$ | $2757471$ |
-| $9$ | $971681365553$ | $851895935660$ | $2971386$ |
-
-Sort $\{i/192:0\le i\le192\}\cup\{\bar d_j,1-\bar d_j:1\le j\le9\}$ as $t_0<\cdots<t_{210}$. This gives $210$ cells refined at arithmetic endpoints, without requiring the true shifts to align exactly with cell boundaries. Write
+Sort $\{i/320:0\le i\le320\}\cup\{\bar d_j,1-\bar d_j:1\le j\le10\}$ as $t_0<\cdots<t_{340}$. This gives $340$ cells refined at arithmetic endpoints, without requiring the true shifts to align exactly with cell boundaries. Write
 
 $$
 \begin{aligned}
 I_i&=(t_i,t_{i+1}),\qquad h_i=t_{i+1}-t_i,\qquad D=\operatorname{diag}(h_i),\\
-\varphi&=p+r,\qquad p=\sum_{i=0}^{209}z_i\mathbf1_{I_i},\qquad
+\varphi&=p+r,\qquad p=\sum_{i=0}^{339}z_i\mathbf1_{I_i},\qquad
  \int_{I_i}r=0,\\
 \|\varphi\|_2^2&=z^*Dz+\|r\|_2^2.
 \end{aligned}
 $$
 
-Using the unnormalized cell means $z_i$ keeps every matrix entry rational. The following finite recipe specifies the kernel and potential enclosures without listing $210^2$ entries. Let $\lfloor y\rfloor_q=\lfloor qy\rfloor/q$. Let $L_-<L<L_+$ be outward logarithmic bounds with denominator $10^{16}$, and let $\log_-$ and $E_+$ denote logarithmic lower and exponential upper bounds at the same precision. They are obtained from
+Using the unnormalized cell means $z_i$ keeps every matrix entry rational. The following finite recipe specifies the kernel and potential enclosures without listing $340^2$ entries. Let $\lfloor y\rfloor_q=\lfloor qy\rfloor/q$. Let $L_-<L<L_+$ be outward logarithmic bounds with denominator $10^{16}$, and let $\log_-$ and $E_+$ denote logarithmic lower and exponential upper bounds at the same precision. They are obtained from
 
 $$
 \begin{aligned}
@@ -675,56 +675,73 @@ v_i&=\left\lfloor-\frac{411}{200}+b(x_i)+b(1-x_i)\right\rfloor_{10^5},\\
 \end{aligned}
 $$
 
-Then $k_{ik}<LK(L\Delta_{ik})$, and $v_i$ lies strictly below the minimum of $a_0+h(Lx)+h(L(1-x))$ on that cell; convexity places this minimum at the point $x_i$ nearest the center. Lowering the kernel on each cell pair and using the zero cell means to remove cross terms gives
+Then $k_{ik}<LK(L\Delta_{ik})$, and $v_i$ lies strictly below the minimum of $a_0+h(Lx)+h(L(1-x))$ on that cell; convexity places this minimum at the point $x_i$ nearest the center. Lowering the kernel on each cell pair and using the zero cell means gives
 
 $$
-\begin{aligned}
 \frac L2\int_0^1\!\int_0^1 K(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy
- &\ge z^*Gz+\sum_i\gamma_i\|r\|_{L^2(I_i)}^2,\\
-\min_i(v_i+\gamma_i)-3-\frac1{1000}
- &>\beta=5.
-\end{aligned}
+ \ge z^*Gz+\sum_i\gamma_i\|r\|_{L^2(I_i)}^2.
 $$
 
-The second line is a direct finite rational calculation from these enclosures. This explicit fluctuation budget controls the square-completion loss. Only the original smooth function has its energy lowered; the step function $p$ need not itself have finite Gamma energy. Let $B_{ik}=\langle T\mathbf1_{I_k},\mathbf1_{I_i}\rangle$, $C_{ik}=\langle T\mathbf1_{I_k},T\mathbf1_{I_i}\rangle$, and let $P$ project orthogonally onto cell constants. Then
+Only the original smooth function has its energy lowered; the step function $p$ need not have finite Gamma energy. To control arithmetic losses cell by cell, put $(\ell_i,u_i)=(t_i,t_{i+1})$ on the left half, and $(\ell_i,u_i)=(1-t_{i+1},1-t_i)$ on the right. Write $\lceil y\rceil_q=\lceil qy\rceil/q$, and take
 
 $$
 \begin{aligned}
-\|(I-P)Tp\|_2^2&=z^*(C-BD^{-1}B)z,\\
-\beta\|r\|_2^2+2\operatorname{Re}\langle Tp,r\rangle
- &\ge-\beta^{-1}\|(I-P)Tp\|_2^2,\\
-\mathcal W_{\rho,5}(f)-\frac{\|f\|_2^2}{1000}
+A_j&=|\bar a_j|+\delta,\qquad d_j^\pm=\bar d_j\pm\delta,\\
+M_i&=\left\lceil\frac12\sum_{j:\ell_i<1-d_j^-}
+ A_j E_+\!\left(3\bigl(2\min(u_i,1-d_j^-)+d_j^+-1\bigr)\right)
+       \right\rceil_{10^6},\\
+\varepsilon&=\frac1{1000},\qquad
+\beta_i=\lfloor v_i+\gamma_i-M_i-\varepsilon\rfloor_{100},\\
+\beta_*&=\min_i\beta_i>\frac{29}{5}.
+\end{aligned}
+$$
+
+This $M_i$ bounds $\mu$ throughout the cell: retain every shift that can act there, and bound its exponential at the right endpoint of its active interval. This also covers the narrow strips between approximate and true endpoints. The last line is a direct finite rational calculation from these enclosures. Let $P$ project orthogonally onto cell constants, and define the cellwise weight and weighted matrices:
+
+$$
+\begin{aligned}
+\beta(x)&=\sum_i\beta_i\mathbf1_{I_i}(x),\qquad
+J=\operatorname{diag}\!\left(\frac1{h_i\beta_i}\right),\\
+B_{ik}&=\langle T\mathbf1_{I_k},\mathbf1_{I_i}\rangle,\\
+(C_\beta)_{ik}&=\int_0^1\frac{(T\mathbf1_{I_i})(x)(T\mathbf1_{I_k})(x)}{\beta(x)}\,dx,\\
+\int_0^1\frac{|(I-P)Tp|^2}{\beta(x)}\,dx
+ &=z^*(C_\beta-BJB)z,\\
+\sum_i\beta_i\|r\|_{L^2(I_i)}^2+2\operatorname{Re}\langle Tp,r\rangle
+ &\ge-z^*(C_\beta-BJB)z,\\
+\mathcal W_{\rho,5}(f)-\varepsilon\|f\|_2^2
  &\ge z^*\left(G+\operatorname{diag}(h_i v_i)+B
- -\frac{C-BD^{-1}B}{\beta}-\frac{D}{1000}\right)z.
+       -C_\beta+BJB-\varepsilon D\right)z.
 \end{aligned}
 $$
 
-Construct the rational shift matrices
+Since $\beta$ is constant on each cell, it commutes with $P$. Weighted square completion gives exactly $C_\beta-BJB$. The entire defect must use this weight. Construct the rational shift matrices
 
 $$
 \begin{aligned}
-(B_0)_{ik}&=\frac12\sum_{j=1}^9\sum_{\sigma=\pm1}
+(B_0)_{ik}&=\frac12\sum_{j=1}^{10}\sum_{\sigma=\pm1}
  \bar a_j\,|I_i\cap(I_k+\sigma\bar d_j)|,\\
-(C_0)_{ik}&=\frac14\sum_{j,l=1}^9\sum_{\sigma,\tau=\pm1}
+\mathcal L_\beta(A)&=\sum_m\frac{|A\cap I_m|}{\beta_m},\\
+(C_{\beta,0})_{ik}&=\frac14\sum_{j,l=1}^{10}\sum_{\sigma,\tau=\pm1}
  \bar a_j\bar a_l\,
- |(0,1)\cap(I_i+\sigma\bar d_j)\cap(I_k+\tau\bar d_l)|,\\
+ \mathcal L_\beta\bigl((I_i+\sigma\bar d_j)\cap(I_k+\tau\bar d_l)\bigr),\\
 H&=G+\operatorname{diag}(h_i v_i)+B_0
- -\beta^{-1}(C_0-B_0D^{-1}B_0)-\frac{11D}{10000}.
+       -C_{\beta,0}+B_0JB_0-\frac{11D}{10000}.
 \end{aligned}
 $$
 
-An intersection has length $[\min(\text{right endpoints})-\max(\text{left endpoints})]_+$. A single-shift overlap has error at most $\delta$, and a two-shift overlap at most $2\delta$. Put $n=210$, $S=8$, and $h_*=\min_i h_i>1/2000$. For the mass-normalized norm $\|M\|_D=\|D^{-1/2}MD^{-1/2}\|$, weighted row sums give
+An intersection has length $[\min(\text{right endpoints})-\max(\text{left endpoints})]_+$. The weighted length $\mathcal L_\beta$ is a difference of a piecewise linear primitive and is exactly rational. A single-shift overlap has error at most $\delta$, and a two-shift overlap at most $2\delta$; weighting multiplies these bounds by $1/\beta_*$. Put $n=340$, $S=9$, and $h_*=\min_i h_i>1/4000$. For the mass-normalized norm $\|M\|_D=\|D^{-1/2}MD^{-1/2}\|$, weighted row sums give
 
 $$
 \begin{aligned}
-\|B-B_0\|_D&\le n(9+S/h_*)\delta=e_B<4\cdot10^{-6},\\
-\|C-C_0\|_D&\le(18nS+2nS^2/h_*)\delta=e_C<6\cdot10^{-5},\\
-\|B\|_D+\|B_0\|_D&<8,\\
-e_B+\beta^{-1}(e_C+8e_B)&<\frac1{10000}.
+\|B-B_0\|_D&\le n(10+S/h_*)\delta=e_B<13\cdot10^{-6},\\
+e_C&=(20nS+2nS^2/h_*)\delta<23\cdot10^{-5},\\
+\|C_\beta-C_{\beta,0}\|_D&\le e_C/\beta_*,\\
+\|B\|_D+\|B_0\|_D&<9,\\
+e_B+\beta_*^{-1}(e_C+9e_B)&<\frac1{10000}.
 \end{aligned}
 $$
 
-Specifically, entry errors are at most $9\delta\min(h_i,h_k)+S\delta$ and $18S\delta\min(h_i,h_k)+2S^2\delta$; summing after division by the row mass $h_i$ gives these bounds. Both the true and approximating coefficient sums are less than $S$. Thus the extra $D/10000$ in $H$ covers the entire matrix approximation error.
+Specifically, entry errors for $B$ are at most $10\delta\min(h_i,h_k)+S\delta$, and those for $C_\beta$ at most $(20S\delta\min(h_i,h_k)+2S^2\delta)/\beta_*$. Both coefficient sums are less than $S$. Since $D^{1/2}JD^{1/2}=\operatorname{diag}(1/\beta_i)$, the quadratic-product error is at most $9e_B/\beta_*$. Thus the extra $D/10000$ in $H$ covers the entire matrix approximation error.
 
 Finally, apply an ordered $LDL^{\mathsf T}$ decomposition to this explicit rational matrix, with unit lower-triangular factor $U$:
 
@@ -737,18 +754,18 @@ Enclose each initial entry in a rational interval with denominator $10^{24}$, ro
 
 | $i$ | $10^6p_i>$ |
 | --- | --- |
-| $0\le i\le20$ | $16274$ |
-| $21\le i\le41$ | $5582$ |
-| $42\le i\le62$ | $5033$ |
-| $63\le i\le83$ | $8082$ |
-| $84\le i\le104$ | $4654$ |
-| $105\le i\le125$ | $4651$ |
-| $126\le i\le146$ | $8051$ |
-| $147\le i\le167$ | $5000$ |
-| $168\le i\le188$ | $5516$ |
-| $189\le i\le209$ | $15365$ |
+| $0\le i\le33$ | $2959$ |
+| $34\le i\le67$ | $2724$ |
+| $68\le i\le101$ | $11471$ |
+| $102\le i\le135$ | $4308$ |
+| $136\le i\le169$ | $9532$ |
+| $170\le i\le203$ | $9509$ |
+| $204\le i\le237$ | $4301$ |
+| $238\le i\le271$ | $11274$ |
+| $272\le i\le305$ | $2708$ |
+| $306\le i\le339$ | $2927$ |
 
-All pivots are strictly positive, so $H$ is positive definite. Combining this with the full-space fluctuation estimate and matrix error bounds proves the margin for the entire $\log151$ support class. The unequal-cell mass matrix, all nine arithmetic signs, and the primitive correction at $25$ are retained. This finite certificate covers every complex test function satisfying the support condition, with the fluctuation estimate controlling directions outside the projection space. Arbitrary-support positivity remains unproved.
+All pivots are strictly positive, so $H$ is positive definite. Combining this with the full-space fluctuation estimate and matrix error bounds proves the margin for the entire $\log181$ support class. The unequal-cell mass matrix, all ten arithmetic signs, and the primitive correction at $25$ are retained. This finite certificate covers every complex test function satisfying the support condition, with the fluctuation estimate controlling directions outside the projection space. Arbitrary-support positivity remains unproved.
 
 ### The Arithmetic Input Still Needed for Arbitrary Support
 
