@@ -164,7 +164,25 @@ $$
 
 一种排除该反例的充分选择，是把几何模数与选择 $d$ 的模数分开：保留 $N_0=1680$，另要求 $d\equiv9239\pmod{18480}$。手工同余计算给出 $d\equiv839\pmod{1680}$ 与 $d\equiv-1\pmod{11}$，因此 $11$ 在 $K$ 中分裂。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)将无零扭曲选择定理用于这个单位类，并核对 $11$ 处的 Euler 因子：同一枚辅助素数兼顾分裂修补，以及指定半条带上全部模 $1680$ 特征的不抵消。这一手工组合仍需在新参数下保留或重证 [@thm-ou-appb-frobenius-depth] 的六份系数下界及其十二份射流消费者，以及所需余项模数上的单侧上界；仅由 $\varphi(18480)=3840$ 与 $\varphi(1680)=384$，推不出十倍代码缩减或已经验证的替代证明。
 
-在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
+惯性分支在素数 $11$ 处所需的系数估计，可推广到指数 $e=2$ 下的每个素数 $p\ge5$。
+
+::: {.theorem #thm-ou-ch03-inert-theta-coefficients title="惯性指数下的系数界" lean="D5/S3/Zeros/GRH/New/Curve/FormalParameterInertCoefficient.norm_coeff_le_of_deriv_inert_coefficient"}
+设 $p\ge5$ 为素数，$Q=p^2-1$，取 $\varpi\in\mathbb C_p$ 并记 $P=\varpi^Q$，满足 $\|P\|^2=p^{-2}$。设 $m,n,Z,\mu$ 是 $\mathbb C_p$ 上的形式幂级数，并设 $n'$ 和 $Z'$ 的每个系数范数都不超过 $1$、$m'=nZ'$，且对每个满足 $Q\nmid j$ 的自然数 $j$，$Z$ 的 $j+1$ 次系数为零。令 $\widetilde m$ 为 $m$ 中次数模 $Q$ 余 $p+1$ 的部分，设 $\mu(X)=(\varpi^{p+1}/p)^{-1}\widetilde m(\varpi X)$。记 $\mu_k=[X^k]\mu$，则 $\mu_{p+1}$ 和 $\mu_{p+p^2}$ 的范数都不超过 $1$。下列级数的每个系数范数也不超过 $1$。
+
+$$
+P^{-1}\bigl(\mu-\mu_{p+1}X^{p+1}-\mu_{p+p^2}X^{p+p^2}\bigr)
+$$
+:::
+
+::: proof
+在次数 $k=p+1+QI$，缩放带来因子 $pP^I$。卷积中可能非零的项由 $Z'$ 的 $QJ$ 次系数与 $n$ 的 $i=p+Q(I-J)$ 次系数组成，其中 $0\le J\le I$。从导数恢复系数时要除以 $k$ 和 $i$。在 $I=0,1$ 时，两者赋值之和至多为 $I+1$，在 $I\ge2$ 时至多为 $I$。当 $I\ge6$，两个指标都小于 $p^{\lfloor I/2\rfloor+1}$。这个界由步长为二的归纳和小指标的整除核对给出。超度量不等式把逐项界传给整条系数，并在 $I\ge2$ 的项中保留一个因子 $P$。完整证明由 Lean 内核检查。
+:::
+
+在 $p=3$ 处，同样的假设允许反例（手工推导）。取 $\varpi^8=3$，令 $Z=X^9/9$、$n=X^{27}/27$、$m=X^{36}/(27\cdot36)$。此时 $Z'=X^8$、$n'=X^{26}$ 且 $m'=nZ'$。同余筛选保留次数 $36$，缩放后 $\mu=X^{36}/4$。前两个系数为零，除以 $P$ 的余项在第 $36$ 次的系数为 $1/12$，范数为 $3$。这里 $[X^9]Z=1/9$，而紧凑版的较强归一化要求 $[X^9]Z=-1/3$。
+
+对 $d=839$，定理给出了惯性素数 $11$ 处的局部系数界。若采用 $N_0=1680$ 并允许 $11$ 惯性，仍需完成紧凑版的形式参数构造，证明首个保留系数是单位，并核对深度对和标记素数算子所用的下界。
+
+在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把 Rallis 内积公式 [@thm-ou-ch03-rallis-sharp-control] 用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。紧凑版源码记录了 Rallis 内积公式的这些下游用法（`EXT-LEAN`）。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
 上述体积下界的算术输入可由一条短链明确。[附录 B 的行列式高度界](appendix-b.md#thm-ou-appb-volume-height)把所有复共轭下的 Gram 界与各素数处的整性接成高度界，再与反向体积比的高度界相乘，对恒等族 $1$ 使用乘积公式，得到 Theorem C。其中 jet 的同一个归一化因子先于所有素数与局部嵌入选定，再经逆 Hecke 值比与比较形式进入高度界；它所承担的 $F(p)$、阶乘与分母代价，不随目标特征取平凡而消失。这也区分了两种简化任务：Brox（2026 年 11 月 26 日）的固定模数素数定理归约与 Rubinstein v1.5（11 月 27 日）的纲要为解析终局提供简化方向；上述约 $76\,000$ 行紧凑版的算术高度输入仍须逐项保留或另证可替代。
 
