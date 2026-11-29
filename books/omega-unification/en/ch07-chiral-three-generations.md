@@ -430,6 +430,18 @@ on both backgrounds. The last term multiplies at each site, and $M^2\succ 3I/4$ 
 
 On a charged sector choose a plane with flux and shifts $U,V$ satisfying $UV=e^{\pm i\theta}VU$. With $m=N/2$ one has $\|[U^m,V^m]\psi\|=\sqrt2\|\psi\|$. Telescoping the powers bounds this by $2m(\|(U-I)\psi\|+\|(V-I)\psi\|)$, so $h^{-2}L\succeq I$. On each of the three neutral colors there is one constant zero mode, and all other modes satisfy $h^{-2}L\ge4N^2\sin^2(\pi/N)\ge16$. At the fixed squared cutoff $Q^2=1$ the two backgrounds thus retain zero and three complex scalar modes respectively. The distance from the cutoff to the nearest eigenvalue is at least $1/8$ in both cases. For a fixed smooth connection the leading term of $h^{-4}q$ is $\operatorname{tr}(F_{12}F_{34}-F_{13}F_{24}+F_{14}F_{23})$. Selecting the orientation-dependent coupling from the OMEGA microscopic action remains open.
 
+**Scalar cutoff and integer flux.** Keep the same even period $N\ge32768$, embedding, and scalar operator. Take integer fluxes $C_{12}=1$ and $C_{34}=k\in\{-2,-1,1,2\}$, with every other flux zero. The absolute plaquette turn on each nontrivial weight line is at most $2/N^2$. The indices are $(-6k,-18k)$, and the combined center character stays trivial. Here $q=2\sin\theta\sin(k\theta)$ has the sign of $k$. The unit flux in plane $12$ still supplies the charged gap. At the fixed cutoff $Q^2=1$, the complex mode count is zero for both $k=1,2$ and three for both $k=-1,-2$. Within this four-sector family, each cutoff count occurs with two different Weyl indices.
+
+Under refinement the signed shift in the squared mass of a neutral constant mode tends to $\tfrac14\tanh(8\pi^2 k)$. These limits are distinct in all four sectors. For consecutive positive integers $k,k+1$, the difference between the limiting shifts is strictly between zero and $\tfrac12e^{-16\pi^2 k}$ by the identity $1-\tanh x=2/(e^{2x}+1)$. This bound uses the chosen scalar operator's coefficients and the unit-torus normalization.
+
+**Reflection and the sign of the orientation-dependent coupling.** Replace the coefficient $1/4$ by a real parameter $g$ and denote the squared-mass operator by $K_g$. On a periodic box admitting the exchange of axes $2,3$, let $R$ be that reflection and $W_R$ its site permutation. The permutation conjugates the Laplacian and reverses the sign of the oriented readout, giving
+$$
+K_g(RU)=W_R K_{-g}(U)W_R^{-1}.
+$$
+Entrywise charge conjugation sends $A_{ij}$ to $-\overline{A_{ij}}$. The trace of a product of two Hermitian matrices is real, so charge conjugation preserves $q$. The full scalar mass spectrum is invariant under reflecting the background and reversing $g$ together.
+
+If reflection or CP preserves the integration domain $D$, the fixed parameters, and the full measure including its chiral weight, the partition function with a reflection-odd source obeys $Z_D(g)=Z_D(-g)$. For two fixed topological sectors exchanged by reflection, the change of variables gives $Z_Q(g)=Z_{-Q}(-g)$. To constrain the microscopic OMEGA coupling this way still requires the reflection law of its chiral measure and its background selection.
+
 **Index values at fixed sector count.** Fix a symmetrically ordered two-link comparison kernel at $m=139/40$ and fixed $1\le\lambda\le100$. Take positive integers $B,M$ with $5$ coprime to $M$. On a periodic box with all four sides equal to $5M$, take constant plaquette turns in the order $12,13,14,23,24,34$,
 $$
 \frac{(1,Mx,My,Mz,Mw,0)}{M^2},
