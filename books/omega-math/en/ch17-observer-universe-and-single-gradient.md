@@ -50,6 +50,8 @@ Two legal executions leave the same archive exactly when they are synchronized. 
 
 With a finite transition table, the third condition can be checked directly. Start a breadth-first search from all ordered pairs of allowed initial states and try each action at each pair. When an action is legal on both sides and gives equal readings, compare its two costs. If they agree, enqueue the successor pair if it has yet to be visited, recording its predecessor and the action. If they differ, reconstruct the action word from the predecessor records and append the current action. Every recorded edge had equal costs, so the totals first differ at that final step. If the queue empties, every reachable synchronized edge has been checked and the archive clock can be recovered.
 
+Suppose the same action loops at two allowed initial states. It gives reading $0$ in both states and costs $0$ in one and $1$ in the other. One step produces identical archives and different totals. The successor is the initial pair, which was marked as visited when the queue was initialized. The cost comparison catches this witness. The visited mark only determines whether to enqueue the successor again.
+
 In the linear model, a fixed evolution and observation give a tower of growing subspaces. The next theorems bound its growth and characterize when a plateau persists.
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="Strict Growth Bound and Permanent Stability of Observable Krylov Subspaces" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
