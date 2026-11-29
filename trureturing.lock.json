@@ -30870,6 +30870,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/Lib/CM/Genus/QuadraticZeta.QuadField.eulerProd_one_eq_zeta_mul": {
+      "module": "D5/S3/Zeros/GRH/Lib/CM/Genus/QuadraticZeta",
+      "name": "QuadField.eulerProd_one_eq_zeta_mul",
+      "kind": "theorem",
+      "statement_id": "sha256:a9493f4f7b29e395b93fea83ca6b5bbdbb253a6b488eed90b26712d4d5331d57",
+      "line": 77,
+      "signature": "lemma eulerProd_one_eq_zeta_mul {s} (h : 1 < s) : eulerProd (K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus.IsTameFor.inv": {
       "module": "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus",
       "name": "IsTameFor.inv",
