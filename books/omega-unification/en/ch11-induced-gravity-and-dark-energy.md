@@ -59,6 +59,12 @@ $$
 
 With no hidden fields the required mean cutoff is above $0.00022649639$, giving $C>4.89415\times10^{-4}$ from the vacuum inequality above. With hidden scalars the quadratic coefficient in that inequality becomes $241016-n$. At $n=237877$ the resulting curvature bound is still above $2.31\times10^{-10}$. Thus reaching $10^{-122}$ requires **at least $237878$ extra real singlet scalars** under these assumptions. Their masses and the positive cutoff distribution may vary. The count is a necessary condition for this gauge benchmark with the stated bare terms.
 
+Could a single positive cutoff suffice if the hidden mass is adjustable? Keep the fitted gauge spectrum and the zero bare terms above. Add $264200$ minimally coupled real gauge singlets, all with the same mass $m$. There exists a common mass in $0<m<5gf$ and a single cutoff that give both $K=1$ and $C=10^{-122}$ exactly in this prescription.
+
+To see the crossing, vary $m$ continuously. With $x=Q^2/M_P^2$, the Newton response lies below $1$ at $x=10^{-5}$ and above $1$ at $x=10^{-3}$ throughout this mass range. On the intervening interval, $2\pi\,\partial K/\partial x>15684$. This follows from $\partial_x[xE_2(z/x)]=e^{-z/x}$, retaining the common-mass matter and bounding each negative vector term. The calibrated $x$ in this interval therefore depends continuously on $m$.
+
+At $m=0$, the calibrated metric cutoff lies in $[0.0000975,0.00010441]$. The signed polarization sum $\sum_k g_k E_3(m_k^2/Q^2)$ is above $46$ there at the calibrated cutoff, so $C<0$. At $m=5gf$, the calibrated cutoff lies in $[0.00010449,0.00011158]$, the signed sum is below $-886$ and $C>7.69\times10^{-7}$. These bounds use the exact matter masses and the vector mean given above, applying convexity to the vector kernel. Continuity gives the required intermediate mass. This construction tunes the common hidden mass as well as the cutoff, and supplies a sufficient singlet count for a single cutoff.
+
 Keeping the fitted matter masses in each layer narrows the minimum hidden-field count to $33$ candidate integers. Write $s=m_V^2/(gf)^2$ and $a=(gf/M_P)^2$. The massive vectors have $0\le s\le L=9+8\cos^2(\pi/9)$ and mean $\bar s=\overline{m_V^2}/(gf)^2$ as above. Convexity of $E_j(sa/x)$ in $s$ bounds its vector average between $E_j(\bar s a/x)$ and the value at $\bar s$ of the chord joining the endpoints $s=0,L$. Apply these bounds to the vectors and retain each scalar and fermion mass layer. With $n=260379$ massless hidden real scalars, the entire positive axis $x>0$ satisfies
 
 $$
