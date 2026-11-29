@@ -538,6 +538,18 @@ $$
 \alpha_G^{-1} \;\in\; (29.99894,\; 30.07107), \qquad r = \frac{Q}{M} \;\in\; (8.374,\; 8.535) \quad \bigl((8.37369, 8.53494)\bigr).
 $$
 
+**Separated crossing intervals under nine trace units (hand calculation).** Let a finite spectrum of whole $L,R,H,C$ blocks have freely chosen masses, and use continuous sharp one-loop running at the central inputs of §4.1. Count one unit of internal weight per complex scalar or Weyl field. Require the three heavy thermal traces to agree at every cutoff and their common total to be at most $9$. In the inverse-coupling differences against color, the balanced $L/R$ and $H/C$ sectors supply independent net exposures. Pairing one Dirac block with two opposite complex scalar blocks at the same mass costs $4$ trace units in the first sector and $1$ in the second. Write $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $m$ is the common mass floor. Set $a_i=A_i(M_Z)$, $t_x=(5a_1-3a_2-2a_3)/44$ and $t_y=(5a_1+3a_2-8a_3)/67$. A crossing at either scale needs exposure from just one sector, $H/C$ at $t_x$ and $L/R$ at $t_y$.
+
+Write $\delta=t_y-t_x>0$, $d=(t_x-f)/\delta$ and $z=(t-t_x)/\delta$. With capacities of $k,j$ pairs, a crossing requires $4k+j\le9$, $11|z|\le k(z+d)$ and $67|1-z|\le2j(z+d)$. On $0\le d\le6$ there are no crossings at $z<0$. The point $z=0$ is attainable exactly when $d\ge67/18$. The other crossings come from the two maximal mixed allocations $(k,j)=(1,5)$ and $(2,1)$, whose intervals in $z$ are
+
+$$
+\left[\frac{67-10d}{77},\frac{d}{10}\right],
+\qquad
+\left[\frac{67-2d}{69},\min\!\left(\frac{2d}{9},\frac{67+2d}{65}\right)\right].
+$$
+
+An interval is empty if its left endpoint exceeds its right endpoint. The two intervals first appear at $d=670/177$ and $d=201/52$. The first always ends at or below $3/5$, and the second always begins at or above $55/69$. The second at $d=9/2$ touches $z=1$ and then extends above it, where the $H/C$ pair switches from an $H$ Dirac block to a $C$ Dirac block. Every point of either interval is attained. Setting the normalized log masses of the two sets of pairs to $t-11|t-t_x|/k$ and $t-67|t-t_y|/(2j)$ gives exactly the exposures required, with all three inverse couplings above $8$ along the flow. For example, at a floor of $2\times10^8\,\mathrm{GeV}$ the two crossing intervals are approximately $[9.59\times10^{13},1.74\times10^{14}]\,\mathrm{GeV}$ and $[4.37\times10^{14},7.94\times10^{14}]\,\mathrm{GeV}$, alongside the isolated crossing at $z=0$. The largest floor for any crossing is about $3.13634\times10^9\,\mathrm{GeV}$. For a crossing strictly later than $z=0$ it is about $2.66178\times10^9\,\mathrm{GeV}$. In the fixed arc tower above, the two-loop inputs include the arc geometry. [Written derivation and rational interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3307#issuecomment-7250365538)
+
 Look closely at the upper edge $8.53494$—it sits within $0.002\%$ of the intrinsic Behrend arc ratio $a = \theta_{804}/\theta_{12} = 8.535113359\ldots$! Yet rigorous interval bounding refuses to conflate nearness with equality: testing the entire thousandth-band $[0.999a, 1.001a]$ directly against all perturbative two-loop crossings shows that the geometry requires $W > 25.05236$ while every perturbative crossing demands $W < 25.04818$, leaving an irreducible gap $> 0.00418$ ($> 0.02442$ at exact $r = a$) that $h \le 0.01$ finite-grid discretization errors cannot bridge. **On the #35 zero window, $r = a$ is strictly excluded.**
 
 Even more remarkably, this $0.1\%$ window turns the choice of Riemann zero into a numerically resolvable physical test:
