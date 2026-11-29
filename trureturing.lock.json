@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2f6852af52bff80c0ef75470fe248a9cc2b8e2b6",
-  "pinned_at": "2026-11-29T03:22:13Z",
+  "commit": "6b5dd674e035d570f4250bc0f80be1fc2601d6aa",
+  "pinned_at": "2026-11-29T04:28:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -31291,6 +31291,19 @@
       "statement_id": "sha256:c8807958f7403af148fc4394916b4da85c921d875e01f546ab9d65776ffc8cea",
       "line": 74,
       "signature": "lemma thirteen_le_of_chiK_ne_one (hp : p.Prime) : chiK P.d p ≠ 1 → 13 ≤ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Data/InertCyclotomicFrobenius.exists_partner_frobenius": {
+      "module": "D5/S3/Zeros/GRH/New/Data/InertCyclotomicFrobenius",
+      "name": "InertCyclotomicFrobenius.exists_partner_frobenius",
+      "kind": "theorem",
+      "statement_id": "sha256:0fccd95142a23cd3bb730865b8f50945bad05801d3d2b2751ffa9a5632392c77",
+      "line": 112,
+      "signature": "theorem exists_partner_frobenius (hNd : N.Coprime d) {p e : ℕ} [Fact p.Prime] (hpN : p.Coprime N) (hp2 : p ≠ 2) (hinert : chiK d p = -1) (he : Odd e) : ∃ σ : E ≃ₐ[QuadField d] E, σ (zeta N (QuadField d) (E)) = (zeta N (QuadField d) (E)) ^ (-(p : ℤ) ^ e) ∧ ∀ (R : Type u) [CommRing R] [CharP R p] (f : 𝓞 (E) →+* R) (a : 𝓞 (E)), f (RingOfIntegers.mapRingHom σ.toRingHom (conjugation a)) = f a ^ p ^ e",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
