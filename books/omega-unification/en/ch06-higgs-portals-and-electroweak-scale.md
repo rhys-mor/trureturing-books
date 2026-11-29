@@ -569,6 +569,14 @@ $$
 
 The first bound is sharp for unrestricted Yukawa matrices. If one independently requires $\mathcal H\le(1\,\mathrm{TeV})^2$, the inverted-ordering mass-sum floors of [Chapter 9](ch09-proton-stability-and-baryon-triality.md) give $M_1<2.298\times10^7\,\mathrm{GeV}$ for the electron lift, $M_1<1.816\times10^7\,\mathrm{GeV}$ for the muon lift and $M_1<1.918\times10^7\,\mathrm{GeV}$ for the tau lift. These are bounds on the lightest heavy mass under the stated sensitivity budget. Other contributions to the Higgs mass require separate matching. [Three-flavor seesaw and the Higgs mass parameter](https://arxiv.org/abs/1502.01352)
 
+In the single-family lift the gauge charge also constrains the spread of sterile masses. Let $L$ and $H$ be their smallest and largest Takagi masses, and let $d_\alpha$ be the isolated Dirac mass. In the gauge basis the heavy symmetric mass $M_R$ has $(M_R)_{\alpha\alpha}=0$. The leading seesaw gives $W_{\alpha\alpha}=-d_\alpha^2(M_R^{-1})_{\alpha\alpha}$. If $M_R=V^*\operatorname{diag}(M_j)V^\dagger$, the direct zero implies $\sum_j M_j V_{\alpha j}^2=0$. Subtracting this moment divided by $LH$ in the inverse entry yields
+
+$$
+|W_{\alpha\alpha}|\le |d_\alpha|^2(1/L-1/H).
+$$
+
+The row norm is one, and the function $1/M-M/(LH)$ takes its largest absolute value $1/L-1/H$ at the two endpoints. For the electron lift at the central inverted-ordering inputs of [Chapter 9](ch09-proton-stability-and-baryon-triality.md), $|W_{ee}|=m_{\beta\beta}>18.16703\,\mathrm{meV}$. Exact sterile mass degeneracy is therefore impossible at these inputs. Combining the inequality with $\mathcal H\ge L^2|d_e|^2/(4\pi^2v_0^2)$ quantifies the required splitting. If $\mathcal H\le(1\,\mathrm{TeV})^2$ and $L\ge10^7\,\mathrm{GeV}$, then $H/L>1.01543$. If $L\ge2\times10^7\,\mathrm{GeV}$ with the same budget, then $H/L>1.1383$.
+
 ## 6.2 All-Inertia Spectral-Width Exclusion and the Exact Rank-Five Floor for Neutral Traceless Portals {#sec-ou-ch06-s02}
 
 Turning to the two-flavor continuous-arc and edge-preserving finite-subdivision ($h \le 0.01$) heavy scalar system yields the two sharpest ultraviolet portal theorems of the volume.

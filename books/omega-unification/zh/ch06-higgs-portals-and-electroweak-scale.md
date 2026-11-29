@@ -567,6 +567,14 @@ $$
 
 在汤川矩阵可任意选取时，第一条下界可达。若独立要求 $\mathcal H\le(1\,\mathrm{TeV})^2$，由[第 9 章](ch09-proton-stability-and-baryon-triality.md)的反序质量总和下界，电子方向提升给出 $M_1<2.298\times10^7\,\mathrm{GeV}$，缪子方向给出 $M_1<1.816\times10^7\,\mathrm{GeV}$，陶子方向给出 $M_1<1.918\times10^7\,\mathrm{GeV}$。这些界限制给定敏感性预算下最轻的重态质量。希格斯质量的其他贡献须另行匹配。[三味跷跷板与希格斯质量参数](https://arxiv.org/abs/1502.01352)
 
+在单家族提升中，规范荷还限制惰性质量的分散程度。记最小、最大 Takagi 质量为 $L,H$，孤立家族的狄拉克质量为 $d_\alpha$。规范基底中的重对称质量满足 $(M_R)_{\alpha\alpha}=0$。领阶跷跷板给出 $W_{\alpha\alpha}=-d_\alpha^2(M_R^{-1})_{\alpha\alpha}$。令 $M_R=V^*\operatorname{diag}(M_j)V^\dagger$，由对角零元可知 $\sum_j M_j V_{\alpha j}^2=0$。在逆矩阵元素中减去这一质量矩除以 $LH$ 的结果，可得
+
+$$
+|W_{\alpha\alpha}|\le |d_\alpha|^2(1/L-1/H).
+$$
+
+相应行的范数为一，函数 $1/M-M/(LH)$ 的绝对值在两端取到最大值 $1/L-1/H$。在[第 9 章](ch09-proton-stability-and-baryon-triality.md)反序中心输入下，电子方向提升给出 $|W_{ee}|=m_{\beta\beta}>18.16703\,\mathrm{meV}$，因此这些输入排除惰性质量严格简并。将此不等式与 $\mathcal H\ge L^2|d_e|^2/(4\pi^2v_0^2)$ 合用，可定量估计所需分裂。若 $\mathcal H\le(1\,\mathrm{TeV})^2$ 且 $L\ge10^7\,\mathrm{GeV}$，则 $H/L>1.01543$。同样预算下，若 $L\ge2\times10^7\,\mathrm{GeV}$，则 $H/L>1.1383$。
+
 ## 6.2 任意弧内惯性下的谱宽排除与中性无迹门户的精确秩五界 {#sec-ou-ch06-s02}
 
 把目光转向具有连续弧与完整保边细分（$h \le 0.01$）的双味重标量系统，我们遇到本章最深邃的两道普适结构边界：一道覆盖全部弧内惯性 $\rho > 0$，另一道锁定全尺度等迹模型的精确最小门户秩。
