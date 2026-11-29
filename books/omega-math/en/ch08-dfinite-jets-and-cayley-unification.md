@@ -349,6 +349,18 @@ $$
 $$
 
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
+
+At the cubic tolerance, one can also require equal projective fidelity on the two legs, as in the midpoint triad of [@thm-ch07-midpoint-half-step-fidelity]. Starting at $1$, first multiply on the left by $w$ and then by $z$. Right multiplication by $\bar w$ preserves the inner product, so the leg fidelities are $\operatorname{Re}(w)^2$ and $\operatorname{Re}(z)^2$. The scalar numerators are $11(D-s)\pm b\cdot V$, and the chord bound gives $s/D\le 4802/50625<1$. The squared scalars therefore agree exactly when $b\cdot V=0$. All four vectors at denominator $475$ fail this condition.
+
+Write $V=(x,y,-3x-2y)$. The unit norm equation becomes $10x^2+12xy+5y^2=2Ds-s^2$. To test shared denominators through $750$, use $11\le D\le30$ and $1\le s\le\lfloor4802D/50625\rfloor$. Here $s\le2$, so $\lVert V\rVert_2^2\le116$ and it suffices to enumerate $-10\le x,y\le10$. Keep the primitive solutions for which both Hamilton numerators differ from $DX$ by at most $\lfloor49D/9\rfloor$ in every coordinate. Only $(D,s,x,y)=(30,1,3,-1)$ passes.
+
+Equal leg fidelities thus raise the least shared denominator at the cubic tolerance from $475$ to $750$. The unique ordered pair is
+
+$$
+z=\frac{(319,477,481,43)}{750},\qquad w=\frac{(319,411,503,197)}{750}.
+$$
+
+The maximum coordinate errors of the two factors are $137/750$ and $143/750$, respectively, and their common projective fidelity is $101761/562500$.
 :::
 
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
