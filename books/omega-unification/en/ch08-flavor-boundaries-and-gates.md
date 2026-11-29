@@ -150,6 +150,12 @@ $$
 $$
 With $V'$ the reordered quark mixing matrix, the six overlap magnitudes are the absolute diagonal entries of $S$ and $U^\dagger S V'$. This constructs a map achieving the upper bound. Its microscopic origin remains to be supplied by a unified action. [Lepton best-fit inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
 
+At the same central inputs, optimizing over all family matchings and unitary maps places the minimum worst angle between $18.6813949^\circ$ and $18.6813988^\circ$, an interval narrower than $0.000004^\circ$. The preceding unitary gives the upper endpoint. The lower bound must exclude a simultaneous improvement in all six overlaps. Stack the rows of the map into a vector $s$. Each squared overlap is $s^\dagger P_k s$ for a rank-one projector $P_k$. If six nonnegative weights sum to one and Hermitian matrices $A,B$ satisfy
+$$
+\sum_k w_k P_k\preceq A\otimes I+I\otimes B ,
+$$
+the smallest squared overlap is at most $\operatorname{tr}A+\operatorname{tr}B$, since the rows and columns of a unitary map are each orthonormal. The preceding angle-distance bound excludes $34$ of the $36$ matchings. For each remaining matching, rational weights and Hermitian matrices give a certificate whose nine leading principal minors are strictly positive. This rules out any angle below the lower endpoint. The interval width measures the accuracy of the optimization at fixed inputs. The earlier bounds over input windows account for experimental uncertainty.
+
 Can continuous running turn exact high-scale alignment into the low-scale mismatch? Take $\tau=\log\mu$ and assume that all four Hermitian mass squares $H_s(\tau)$ are differentiable with simple spectra throughout the interval. At the high end suppose the up-quark and charged-lepton lines coincide pairwise under a single fixed unitary identification, as do the down-quark and neutrino lines. Follow each line continuously. For $s=u,d,e,\nu$ define
 $$
 B_s=\int\frac{\|[\dot H_s]_{\rm off}\|_{\rm op}}
