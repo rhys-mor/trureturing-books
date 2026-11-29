@@ -820,7 +820,77 @@ $$
 
 ### 任意支撑仍需的算术输入
 
-超出上述短区间，仍缺少独立的算术不等式
+短区间的正性为何不能直接拼成任意支撑的正性？滑动窗口给出精确的交互项。以下仍为手工推导（`ARGUED`），不使用所求的零点定位。把完整算术部分写成
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)
+ +\sum_{r\in\mathcal D}a_r\operatorname{Re}C(r),\\
+a_{m\log p}&=-\frac{2b_\rho(p,m)\log p}{p^{m/2}}
+ \quad(p\ne5,\ m\ge1,\ p^m\equiv1\pmod5),\\
+a_{2j\log5}&=-\frac{\log5}{5^j}\quad(j\ge1).
+\end{aligned}
+$$
+
+$\mathcal D$ 是这两行列出的正位移集合。第一行系数包含 $23$ 处的惯性不变部分且只计一次，第二行保留 $5$ 处的原始局部修正。若 $f$ 支撑于长度 $R$ 的区间，则只有 $r<R$ 能贡献。
+
+取实值 $g\in C_c^\infty(\mathbb R)$，支撑包含在长度 $L$ 的区间内，且 $\|g\|_2=1$。令
+
+$$
+\begin{aligned}
+f_t(u)&=g(u-t)f(u),\\
+\kappa_g(v)&=\int_{\mathbb R}g(u+v)g(u)\,du,\\
+\int_{\mathbb R}\|f_t\|_2^2\,dt&=\|f\|_2^2,\qquad
+\int_{\mathbb R}C_{f_t}(v)\,dt=\kappa_g(v)C(v).
+\end{aligned}
+$$
+
+换元和 Fubini 定理给出后两式；$\kappa_g$ 为实偶函数，$|\kappa_g|\le1$，$\kappa_g(0)=1$，且 $|v|\ge L$ 时 $\kappa_g(v)=0$。由前述 Gamma 能量表示直接得到
+
+$$
+\begin{aligned}
+\Gamma_g(f)&=2\int_0^\infty K(v)
+ (1-\kappa_g(v))\operatorname{Re}C(v)\,dv,\\
+\mathcal R_g(f)&=\Gamma_g(f)
+ -\sum_{r\in\mathcal D}a_r(1-\kappa_g(r))
+                   \operatorname{Re}C(r),\\
+\mathcal W_{\rho,5}(f)
+ &=\int_{\mathbb R}\mathcal W_{\rho,5}(f_t)\,dt
+   -\mathcal R_g(f).
+\end{aligned}
+$$
+
+这里 Gamma 项的符号由 $\int\mathcal A(f_t)\,dt-\mathcal A(f)=\Gamma_g(f)$ 固定；算术项则把每个 $C(r)$ 乘以 $\kappa_g(r)$。又有 $1-\kappa_g(v)=\|g(\cdot+v)-g\|_2^2/2\le v^2\|g'\|_2^2/2$，抵消 $K(v)$ 在零点的奇性。无穷远处 $K$ 指数衰减，而每个算术和有限，故换序与相减均合法。
+
+若长度 $L$ 内所有测试满足 $\mathcal W_{\rho,5}(h)\ge\varepsilon\|h\|_2^2$，积分后便有
+
+$$
+\mathcal W_{\rho,5}(f)\ge\varepsilon\|f\|_2^2-\mathcal R_g(f).
+$$
+
+因此，独立证明所有 $f$ 的带符号界 $\mathcal R_g(f)\le\varepsilon\|f\|_2^2$ 就足以完成这条拼接路线。它同时保留窗口内的部分重叠和窗口外 $\kappa_g(r)=0$ 的全部算术位移。
+
+**逐项取绝对值的代价。** 令 $D_g=2\int_0^\infty K(v)(1-\kappa_g(v))\,dv$。柯西–施瓦茨给出
+
+$$
+\mathcal R_g(f)\le
+ \left(D_g+\sum_{\substack{r\in\mathcal D\\r<R}}
+ |a_r|(1-\kappa_g(r))\right)\|f\|_2^2.
+$$
+
+$D_g$ 正是归一化窗口 $g$ 自身的 Gamma 能量。对它使用上面的双侧外部能量界，得到
+
+$$
+\begin{aligned}
+D_g&\ge2h(L/2)=2\log\coth(L/8)>4e^{-L/4},\\
+L=\log281\quad&\Longrightarrow\quad
+D_g>\frac4{281^{1/4}}>\frac45>\frac1{1000}.
+\end{aligned}
+$$
+
+严格界用 $\log((1+x)/(1-x))>2x$（$0<x<1$）及 $281<5^4$。而 $D_g$ 作为单独 Gamma 交互项的一致上界不能再降低：取实值 $\phi\in C_c^\infty$、$\|\phi\|_2=1$，令 $f_M(u)=M^{-1/2}\phi(u/M)$。则 $C_{f_M}(v)=C_\phi(v/M)\to1$，由控制收敛得 $\Gamma_g(f_M)\to D_g$。若只使用固定裕度 $\varepsilon=1/1000$，上述绝对值估计想要闭合，必要条件已是 $L>4\log4000$；算术损失还未计入。
+
+这排除了用现有裕度逐项估计后直接拼接的证明，未构造 $\mathcal W_{\rho,5}$ 的负测试。带符号交互的抵消、更强的局部下界或另一种全局估计仍可发挥作用。任意支撑所缺少的算术结论仍为
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
