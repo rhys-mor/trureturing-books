@@ -153,6 +153,33 @@ $$
 
 三点判据与下面的五点判据都使用 Mathlib 的有理数与序结构，两条 Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。在法则 II 中，$r$ 还须非负。
 
+在三点判据中取 $r=1$，便有 $d=0$。若仪器只允许绝对值至多为正整数 $B$ 的整数权重，一次单位重合读数还能把两行区分到什么精度？记前两点对第三点的读数为 $a,b$，并写
+$$
+Q_1(p,q,h)=(p+q)^2+h^2+2h(pa+qb).
+$$
+
+::: {.theorem #thm-ch01-capped-gram-readings title="有界整数权重下的两读数判据" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.integer_gram_nonneg_iff"}
+设 $R$ 为线性序交换环，其中 $0<1$，且正元素之积为正。取整数 $B\ge1$ 与读数 $a,b\in R$，在 $Q_1$ 中将整数权重视为 $R$ 的元素。令 $x=\max(a,b)$、$y=\min(a,b)$、$d=x-y$。对所有满足 $|p|,|q|,|h|\le B$ 的整数 $p,q,h$ 都有 $Q_1(p,q,h)\ge0$，当且仅当 $2Bd\le1$、$Bd\le1-y$ 且 $Bd\le1+x$。
+:::
+
+::: {.proof}
+交换前两点可设 $a=x,b=y$。取 $h=1$，令 $(p,q)$ 分别为 $(-B,B)$、$(-B,B-1)$ 和 $(1-B,B)$，对应的格拉姆和为 $1-2Bd$、$2(1-y-Bd)$ 和 $2(1+x-Bd)$。反过来，同时反转三个权重的符号可设 $h\ge0$。若 $h=0$，只剩一个平方项。若 $h\ge1$，令 $m=p+q$。当 $m=0$ 时，$Q_1\ge h^2-2hBd\ge0$。当 $m=-n<0$ 时，用 $px+qy=my+pd$ 展开，得到 $(n-h)^2+2nh(1-y)+2hpd$。因 $p\ge-B$、$n\ge1$ 和 $1-y\ge Bd$，此式非负。当 $m>0$ 时改用 $px+qy=mx-qd$，得到 $(m-h)^2+2mh(1+x)-2hqd$。由 $q\le B$ 与 $1+x\ge Bd$ 得到同一结论。完整证明由 Lean 内核检查。
+:::
+
+三条不等式还给出读数范围。由 $B\ge1$ 得 $d\le Bd$，故 $x=y+d\le1$，$y=x-d\ge-1$。在法则 II 的非负读数范围内，第三条由 $Bd\le1/2$ 自动成立。取 $B=2$，读数对 $(1,3/4)$ 与 $(1/4,0)$ 的差都是 $1/4$。权重 $(-2,1,1)$ 使前者的格拉姆和等于 $-1/2$，后者却通过全部 $125$ 种权重。只保留差值时，这两对读数便无法区分。
+
+哪一个通道可以加大权重，也会改变可见的读数。取 $a=3/4,b=1/4$。当 $|p|,|q|\le1$ 时，两个读数通过检验。只把第二个上限提高到 $2$，对每个整数 $h$ 仍然有 $Q_1\ge0$。若改为允许 $|p|\le2,|q|\le1$，取 $(p,q,h)=(-2,1,1)$ 就读出 $2+2(-3/2+1/4)=-1/2$。[两个通道上限不同时的手算与复算](https://github.com/the-omega-institute/trureturing/issues/35510#issuecomment-7250130637)
+
+::: {.corollary #cor-ch01-capped-gram-gap title="有限检验可容许的读数差" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.exists_integer_gram_gap_iff"}
+在同一环 $R$ 中，取整数 $B\ge1$ 与 $d\in R$。存在 $0\le a,b\le1$，使 $|a-b|=d$ 且 $Q_1$ 对上述全部整数权重非负，当且仅当 $0\le d$ 且 $2Bd\le1$。
+:::
+
+::: {.proof}
+两读数判据的第一条不等式给出所有可达读数差的上界。反过来，由 $0\le d$、$2Bd\le1$ 与 $B\ge1$ 得 $d\le Bd\le1$。取 $a=d,b=0$，第二条化为 $Bd\le1$，第三条由 $1\le1+d$ 得到。完整证明由 Lean 内核检查。
+:::
+
+对本章的有理数读数，允许的差值区间为 $[0,1/(2B)]$。若同一对有理数读数在每个正整数上限下都通过检验，让 $B$ 增大便得到 $a=b$。
+
 回到 $3/5$ 的算例。把两枚迁移点 $w=[x,y,z]$ 与 $v=[y,x,z]$ 也纳入样本。迁移不变性给出 $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$，以及 $\kappa(x,w)=b$、$\kappa(y,v)=a$，其中 $a=\kappa(x,z)$，$b=\kappa(y,z)$。原来 $4/5$ 的读数差还能保住吗？当 $t=3/5$ 时，下述判据给出五点矩阵允许的最大差值 $13/20$。代入 $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ 即得一个达到上界的有理半正定矩阵（手算见证）。
 
 ::: {.theorem #thm-ch01-five-point-transported-contrast title="两枚迁移点给出的读数差范围" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}

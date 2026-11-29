@@ -153,6 +153,33 @@ For $d<0$, interchange the first two points and take $a=0,b=-d$. The full proof 
 
 The three-point criterion and the five-point criterion below both use Mathlib’s ordered rational numbers. Both Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`. Law II also requires $r\ge0$.
 
+At $r=1$ the three-point criterion gives $d=0$. How closely must the two rows agree if the instrument accepts only integer weights of absolute value at most a positive integer $B$? Write $a,b$ for the readings of the first two points against the third, and put
+$$
+Q_1(p,q,h)=(p+q)^2+h^2+2h(pa+qb).
+$$
+
+::: {.theorem #thm-ch01-capped-gram-readings title="Two readings under bounded integer weights" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.integer_gram_nonneg_iff"}
+Let $R$ be a linearly ordered commutative ring with $0<1$ in which products of positive elements are positive. Take an integer $B\ge1$ and readings $a,b\in R$, and view integer weights as elements of $R$ in $Q_1$. Write $x=\max(a,b)$, $y=\min(a,b)$ and $d=x-y$. The inequality $Q_1(p,q,h)\ge0$ holds for every integer triple with $|p|,|q|,|h|\le B$ if and only if $2Bd\le1$, $Bd\le1-y$ and $Bd\le1+x$.
+:::
+
+::: {.proof}
+Interchange the first two points so that $a=x$ and $b=y$. With $h=1$, the pairs $(p,q)=(-B,B),(-B,B-1),(1-B,B)$ give Gram values $1-2Bd$, $2(1-y-Bd)$ and $2(1+x-Bd)$. Conversely, reverse all signs if necessary so that $h\ge0$. At $h=0$ the form is a square. For $h\ge1$ put $m=p+q$. If $m=0$, then $Q_1\ge h^2-2hBd\ge0$. If $m=-n<0$, using $px+qy=my+pd$ gives $(n-h)^2+2nh(1-y)+2hpd$. This is nonnegative since $p\ge-B$, $n\ge1$ and $1-y\ge Bd$. If $m>0$, using $px+qy=mx-qd$ gives $(m-h)^2+2mh(1+x)-2hqd$. Now $q\le B$ and $1+x\ge Bd$ give the claim. The full proof is checked by the Lean kernel.
+:::
+
+The three inequalities also bound the readings. Since $d\le Bd$, we have $x=y+d\le1$ and $y=x-d\ge-1$. For the nonnegative readings of Law II, $Bd\le1/2$ already implies the third inequality. At $B=2$, the pairs $(1,3/4)$ and $(1/4,0)$ both have gap $1/4$. The weights $(-2,1,1)$ give Gram value $-1/2$ for the first pair. The second passes all $125$ weight triples. Recording just the gap loses the distinction between these pairs.
+
+Which channel can carry more weight also matters. Take $a=3/4$ and $b=1/4$. The pair passes at $|p|,|q|\le1$. Raising only the second cap to $2$ still gives $Q_1\ge0$ for every integer $h$. Raising the first cap instead gives the admissible triple $(-2,1,1)$ and the negative reading $2+2(-3/2+1/4)=-1/2$. [Calculation for unequal channel caps](https://github.com/the-omega-institute/trureturing/issues/35510#issuecomment-7250130637)
+
+::: {.corollary #cor-ch01-capped-gram-gap title="Reading gaps admitted by a finite test" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.exists_integer_gram_gap_iff"}
+In the same ring $R$, take an integer $B\ge1$ and a gap $d\in R$. There exist $0\le a,b\le1$ with $|a-b|=d$ for which $Q_1$ is nonnegative on every allowed integer triple if and only if $0\le d$ and $2Bd\le1$.
+:::
+
+::: {.proof}
+The first inequality of the two-reading criterion bounds every attainable gap. Conversely, $0\le d$ and $2Bd\le1$ imply $d\le Bd\le1$ since $B\ge1$. Take $a=d,b=0$. The second facet becomes $Bd\le1$ and the third follows from $1\le1+d$. The full proof is checked by the Lean kernel.
+:::
+
+For the rational readings of this chapter, the gap interval is $[0,1/(2B)]$. If the same rational pair passes at every positive integer cap, increasing $B$ forces $a=b$.
+
 Return to the $3/5$ example and include both transported points $w=[x,y,z]$ and $v=[y,x,z]$. Invariance under transport gives $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$ and $\kappa(x,w)=b$, $\kappa(y,v)=a$, where $a=\kappa(x,z)$ and $b=\kappa(y,z)$. Can the original difference of $4/5$ survive? At $t=3/5$ the criterion below gives $13/20$ as the largest contrast allowed by the five-point matrix. A positive semidefinite rational matrix attaining this bound is given by $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ (computed witness).
 
 ::: {.theorem #thm-ch01-five-point-transported-contrast title="Reading contrasts with two transported points" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
