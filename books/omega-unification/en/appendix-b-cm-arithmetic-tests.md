@@ -340,20 +340,30 @@ $$
 
 This extension controls the complete first arithmetic shift, while still covering only a restricted support class. It does not establish positivity for arbitrary support.
 
-Interior energy extends the support range to $\log25$. This is again a manual derivation (`ARGUED`): every complex-valued $f\in C_c^\infty(\mathbb R)$ supported in an interval of length at most $\log25$ satisfies
+Interior energy and an interval-mean estimate control the complete quadratic form on longer supports. The following remains a manual derivation (`ARGUED`): for any complex-valued $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log41$,
 
 $$
-\mathcal W_{\rho,5}(f)\ge\frac1{100}\|f\|_2^2.
+\mathcal W_{\rho,5}(f)\ge
+\begin{cases}
+ \|f\|_2^2/100,&0<\ell\le\log25,\\
+ \|f\|_2^2/1000,&\log25<\ell\le\log41.
+\end{cases}
 $$
 
-The central exterior potential is now negative, so its minimum alone no longer suffices. Translate a containing interval to $[0,L]$ and integrate over $I=(0,L)$, where $L=\log25$, retaining $a=\log16$, $d=L-a$, $E=(0,d)\cup(a,L)$, and $c=\log2/4$. The only prime powers below $25$ congruent to $1$ modulo $5$ are still $11$ and $16$, with traces $0$ and $-1$. The first primitive local correction in $\mathcal E_5$ is exactly at the endpoint $2\log5=L$ and vanishes because $C(\pm L)=0$; since $23^4>25$, no term at $23$ is missing either. The complete identity and the strip estimate for its autocorrelation therefore still apply.
+First consider $\log25$ and $\log31$, which use the same mean estimate. At the latter length, the support crosses the primitive local factor's first displacement at $25$, whose negative contribution must be retained. Translate a containing interval to $[0,L]$, taking $L=\log25$ or $\log31$. The only prime powers below $31$ congruent to $1\pmod5$ are $11,16$, with traces $0,-1$; the autocorrelation at the endpoint $31$ vanishes. The first term of $\mathcal E_5$ is at $25$, followed by $625$; the first term of $\mathcal E_{23}$ is at $23^4>31$. Thus the complete identity is
 
-Split the function into its interval mean and fluctuation, putting
+$$
+\mathcal W_{\rho,5}(f)=\mathcal A(f)
+ +\frac{\log2}{2}\operatorname{Re}C(\log16)
+ -\frac{\log5}{5}\operatorname{Re}C(\log25).
+$$
+
+For $L=\log25$, the last term is exactly at the endpoint and equals zero. For $s\in\{\log16,\log25\}$, put $E_s=(0,L-s)\cup(s,L)$, taking $E_s=\varnothing$ if $s\ge L$. Each pair of strips is disjoint because $L<2\log16$, but the strips for different displacements are nested. Apply the preceding strip estimate separately to both autocorrelations, retaining the sum of their losses. Put
 
 $$
 \begin{aligned}
 N&=\|f\|_2^2,\qquad m=L^{-1/2}\int_0^L f(u)\,du,\\
-g(u)&=f(u)-m/\sqrt L\quad(u\in I),\\
+g(u)&=f(u)-m/\sqrt L\quad(u\in I=(0,L)),\\
 \|g\|_{L^2(I)}^2&=N-|m|^2.
 \end{aligned}
 $$
@@ -363,14 +373,34 @@ Since $K$ decreases, retaining the interior energy gives
 $$
 \begin{aligned}
 \frac12\int_I\int_I K(|u-v|)|f(u)-f(v)|^2\,du\,dv
- &\ge L K(L)\|g\|_{L^2(I)}^2,\\
+ &\ge LK(L)(N-|m|^2),\\
 \mathcal W_{\rho,5}(f)
- &\ge\int_0^L\bigl(a_0+V_L(u)-c\mathbf1_E(u)\bigr)|f(u)|^2\,du\\
- &\quad+L K(L)(N-|m|^2).
+ &\ge\int_0^L\left(a_0+V_L(u)
+  -\frac{\log2}{4}\mathbf1_{E_{\log16}}(u)
+  -\frac{\log5}{10}\mathbf1_{E_{\log25}}(u)\right)|f(u)|^2\,du\\
+ &\quad+LK(L)(N-|m|^2).
 \end{aligned}
 $$
 
-This step does not require $g$ to vanish at the endpoints: interior differences cancel its mean. Put $t(u)=|2u/L-1|$. The expansion
+This does not require $g$ to vanish at the endpoints: interior differences cancel its mean. Choose $0<\beta\le LK(L)$ and write $t(u)=|2u/L-1|$. If a positive function $D$ satisfies
+
+$$
+\begin{aligned}
+D(t(u))&\le\beta+a_0+V_L(u)-\varepsilon
+ -\frac{\log2}{4}\mathbf1_{E_{\log16}}(u)
+ -\frac{\log5}{10}\mathbf1_{E_{\log25}}(u),\\
+J&=\int_0^L D(t(u))|f(u)|^2\,du,
+\end{aligned}
+$$
+
+then $\mathcal W_{\rho,5}(f)-\varepsilon N\ge J-\beta|m|^2$. Under normalized interval measure, $t(u)$ is uniform on $[0,1]$; weighted Cauchy–Schwarz gives a common sufficient certificate
+
+$$
+\beta|m|^2\le qJ,\qquad
+q=\beta\int_0^1\frac{dt}{D(t)}<1.
+$$
+
+**A quadratic potential certificate at length $\log25$.** Take $L=\log25$. The expansion
 $h(x)=2\sum_{j\ge0}e^{-(2j+1)x/2}/(2j+1)$ shows that $h''$ is convex, so $V_L''(u)\ge2h''(L/2)$. Integrating twice from the center yields
 
 $$
@@ -379,13 +409,14 @@ V_L(u)&\ge2h(L/2)+h''(L/2)(u-L/2)^2\\
  &\ge2h(L/2)+t(u)^2,\\
 h''(L/2)&=\frac{3\sqrt5}{16},\qquad
  \frac{3\sqrt5 L^2}{64}>\frac{16}{15}>1,\\
-L K(L)&=\frac{5L}{24}>\frac23,\qquad
+LK(L)&=\frac{5L}{24}>\frac23,\qquad
  a_0+2h(L/2)>-\frac3{20},\\
-c&<\frac7{40},\qquad E\subset\{u:t(u)>5/7\}.
+\frac{\log2}{4}&<\frac7{40},\qquad
+ E_{\log16}\subset\{u:t(u)>5/7\}.
 \end{aligned}
 $$
 
-Finite rational arithmetic proves all these coarse bounds. The positive logarithm series gives
+Finite rational arithmetic proves these coarse bounds. The positive logarithm series gives
 $\log5>2\sum_{j=0}^3(2/3)^{2j+1}/(2j+1)=122492/76545>8/5$, hence $L>16/5$; combining this with $\sqrt5>20/9$ gives the curvature bound. Since $\sqrt5<47/21$, we have $\coth(L/8)>34/13$, and therefore
 
 $$
@@ -393,37 +424,23 @@ $$
 a_0+2h(L/2)
  &>\frac18-2\log(39/34)\\
  &>\frac18-2\left(\frac5{34}-\frac{25}{2\cdot34^2}
-                          +\frac{125}{3\cdot34^3}\right)\\
- &=-\frac{17641}{117912}>-\frac3{20}.
+                          +\frac{125}{3\cdot34^3}\right)
+ =-\frac{17641}{117912}>-\frac3{20}.
 \end{aligned}
 $$
 
-Also, $e^{7/10}>\sum_{j=0}^4(7/10)^j/j!>2$ proves $c<7/40$; $25^6<16^7$ proves $d/L<1/7$, giving the strip inclusion.
-
-The remaining mean term is a rank-one loss. Take
+Also, $e^{7/10}>\sum_{j=0}^4(7/10)^j/j!>2$ proves the logarithm bound; $25^6<16^7$ proves the strip inclusion. Take $\beta=2/3$, $\varepsilon=1/100$, and define
 
 $$
 \begin{aligned}
 D(t)&=\frac{38}{75}+t^2-\frac7{40}\mathbf1_{\{t>5/7\}},\\
-J&=\int_0^L D(t(u))|f(u)|^2\,du,\\
-\mathcal W_{\rho,5}(f)-\frac{N}{100}
- &\ge J-\frac23|m|^2.
-\end{aligned}
-$$
-
-Here $38/75=2/3-3/20-1/100$, and $D>0$. Weighted Cauchy–Schwarz controls the mean:
-
-$$
-\begin{aligned}
-\frac23|m|^2&\le qJ,\qquad
-q=\frac23\int_0^1\frac{dt}{D(t)},\\
 D_i&=\frac{38}{75}+\left(\frac i7\right)^2
        -\frac7{40}\mathbf1_{\{i\ge5\}}\quad(0\le i\le6),\\
 q&\le\sum_{i=0}^6\frac{2}{21D_i}<\frac{247}{250}<1.
 \end{aligned}
 $$
 
-Under normalized interval measure, $t(u)$ is uniform on $[0,1]$. On each cell $[i/7,(i+1)/7]$, $D(t)\ge D_i$ almost everywhere; the partition includes the potential's only jump. The final rational bound holds term by term:
+Here $38/75=2/3-3/20-1/100$, and $D>0$. On each cell $[i/7,(i+1)/7]$, $D(t)\ge D_i$ almost everywhere; the partition includes the potential's only jump. The final rational bound holds term by term:
 
 | $i$ | Strict upper bound for $2/(21D_i)$ |
 | --- | --- |
@@ -435,7 +452,241 @@ Under normalized interval measure, $t(u)$ is uniform on $[0,1]$. On each cell $[
 | $5$ | $114/1000$ |
 | $6$ | $90/1000$ |
 
-These seven upper bounds sum to $247/250$. Thus $J-\tfrac23|m|^2\ge(1-q)J\ge0$, proving the bound for the entire support class. Interior energy controls fluctuations, while the weighted mean estimate retains the exterior potential's variation with position. No sign assumption on the autocorrelation or critical-line assumption on zeros was used. The stronger margins $\delta_0$ and $\delta_{19}$ for shorter intervals remain valid; arbitrary-support positivity still requires the arithmetic input below.
+These seven upper bounds sum to $247/250$, so the common certificate proves the $1/100$ margin for support lengths at most $\log25$.
+
+**A logarithmic potential certificate at length $\log31$.** The quadratic potential bound no longer suffices here; retain more of the exterior potential's variation with position. First prove
+
+$$
+h''(x)\ge\frac1{x^2}\qquad(0<x\le4).
+$$
+
+Put $y=x/2\le2$. In the expansion of $y^2\cosh y-\sinh^2y$, the fourth-order term is $y^4/6$, and the sixth-order term is $-y^6/360$. From order eight onward, discard the positive contributions from $y^2\cosh y$. After division by $y^4$, the remaining negative majorant at $y=2$ starts at $16/315$, with successive ratio at most $8/45$. Hence
+
+$$
+y^2\cosh y-\sinh^2y
+ \ge y^4\left(\frac16-\frac1{90}-\frac{16}{259}\right)>0,
+$$
+
+This gives the required second-derivative bound. Take $L=\log31<4$ and integrate
+$V_L''(u)\ge u^{-2}+(L-u)^{-2}$ twice from the center to obtain
+
+$$
+V_L(u)\ge2h(L/2)-\log(1-t(u)^2).
+$$
+
+The following constants all have strict rational certificates:
+
+$$
+\begin{aligned}
+LK(L)&=\frac{L\sqrt{31}}{30}>\frac{19}{30},\\
+a_0+2h(L/2)&>-\frac{123}{500},\\
+\frac{\log2}{4}&<\frac7{40},\qquad
+\frac{\log5}{10}<\frac{81}{500},\\
+E_{\log16}&\subset\{t>3/5\},\qquad
+E_{\log25}\subset\{t>6/7\}.
+\end{aligned}
+$$
+
+Indeed, $L=5\log2-\log(32/31)>5(6931/10000)-1/31>171/50$, together with $\sqrt{31}>50/9$, gives the first bound. The integer comparisons $16^5>31^4$ and $25^{14}>31^{13}$ give the two strip bounds; $e^{81/50}>\sum_{j=0}^5(81/50)^j/j!>5$ gives the new local-loss bound.
+
+The central potential bound also uses no decimal approximations. Put $H_{128}=\sum_{k=1}^{128}1/k$. The harmonic-number bound and positive logarithm series give
+
+$$
+\begin{aligned}
+\gamma&<H_{128}-7\log2-\frac1{258}<\frac{5773}{10000},\\
+\log2&>2\sum_{j=0}^7\frac{(1/3)^{2j+1}}{2j+1},\\
+\log(2481/1000)&>2\sum_{j=0}^4
+ \frac{(1481/3481)^{2j+1}}{2j+1}>\frac{4543}{5000}.
+\end{aligned}
+$$
+
+Also, $\sqrt5>559/250$, $\pi<22/7$, and $31\cdot25^4<59^4$, so $\coth(L/8)>42/17$. Thus
+
+$$
+\begin{aligned}
+\frac{115\sqrt5}{64\pi^2}\coth^2(L/8)
+ &>\frac{115(559/250)}{64(22/7)^2}\left(\frac{42}{17}\right)^2
+ >\frac{2481}{1000},\\
+a_0+2h(L/2)&>\frac{4543}{5000}-2\frac{5773}{10000}
+ =-\frac{123}{500}.
+\end{aligned}
+$$
+
+Take $\beta=19/30$, $\varepsilon=1/1000$. The positive expansion
+$-\log(1-t^2)=\sum_{j\ge1}t^{2j}/j$ supplies an entirely rational sufficient lower bound
+
+$$
+\begin{aligned}
+D(t)&=\frac{1159}{3000}+\sum_{j=1}^{10}\frac{t^{2j}}j
+ -\frac7{40}\mathbf1_{\{t>3/5\}}
+ -\frac{81}{500}\mathbf1_{\{t>6/7\}},\\
+D_i&=\frac{1159}{3000}+\sum_{j=1}^{10}\frac{(i/70)^{2j}}j
+ -\frac7{40}\mathbf1_{\{i\ge42\}}
+ -\frac{81}{500}\mathbf1_{\{i\ge60\}},\\
+q&\le\sum_{i=0}^{69}\frac{19}{2100D_i}<\frac{998567}{10^6}
+ <\frac{999}{1000}<1.
+\end{aligned}
+$$
+
+The constant satisfies $1159/3000=19/30-123/500-1/1000$. The function $D$ is positive: before the first strip its constant is already positive; for $t\ge3/5$, retaining $t^2$ and subtracting both maximal losses still gives a positive bound. On each cell $[i/70,(i+1)/70]$, $D(t)\ge D_i$ almost everywhere, and the partition includes both jumps at $3/5$ and $6/7$. Round each term upward to the next millionth, then group ten terms at a time to check the finite sum:
+
+| Range of $i$ | Strict upper bound for $10^6\sum 19/(2100D_i)$ |
+| --- | --- |
+| $0$–$9$ | $230750$ |
+| $10$–$19$ | $209745$ |
+| $20$–$29$ | $174871$ |
+| $30$–$39$ | $136269$ |
+| $40$–$49$ | $118314$ |
+| $50$–$59$ | $79624$ |
+| $60$–$69$ | $48994$ |
+
+These integers sum to $998567$. Hence $J-\beta|m|^2\ge(1-q)J\ge0$, proving the margin for the entire $\log31$ support class. Interior energy controls fluctuations; the logarithmic potential and weighted mean estimate absorb both arithmetic displacements, without assuming a sign for either autocorrelation or any zero real part. The stronger bounds $\delta_0$, $\delta_{19}$, and $1/100$ for shorter intervals remain valid; arbitrary-support positivity still requires the arithmetic input below.
+
+**Length $\log41$: a cell certificate retaining the shift signs.** Beyond $31$, replacing each autocorrelation by its worst endpoint-strip loss discards useful information. Decomposing the function into cell means and fluctuations retains the arithmetic signs in a finite matrix, while Gamma energy controls the fluctuations. This extends the stated $1/1000$ bound to $\log41$. The argument remains a manual derivation (`ARGUED`).
+
+Take $L=\log41$. The only prime powers below $41$ congruent to $1\pmod5$ are $11,16,31$. The cubic $x^3-x-1$ has no root in $\mathbb F_{31}$, so it is irreducible and $b_\rho(31,1)=-1$. One check uses $x^{31}\equiv6x^2+6x+27\pmod{x^3-x-1}$ and $\gcd(x^3-x-1,6x^2+5x+27)=1$. The autocorrelation at the endpoint $41$ vanishes; $\mathcal E_5$ retains $25$ with its next term at $625$, and $\mathcal E_{23}$ still contributes nothing. Thus the complete identity is
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)+\sum_{j=1}^3 a_j\operatorname{Re}C(s_j),\\
+(s_1,s_2,s_3)&=(\log16,\log25,\log31),\\
+(a_1,a_2,a_3)&=\left(\frac{\log2}{2},-\frac{\log5}{5},
+                              \frac{2\log31}{\sqrt{31}}\right).
+\end{aligned}
+$$
+
+Put $\varphi(x)=\sqrt L f(Lx)$, extended by zero outside $(0,1)$, and $d_j=s_j/L$. Define the self-adjoint shift operator
+
+$$
+(T\varphi)(x)=\frac12\sum_{j=1}^3a_j
+       \bigl(\varphi(x-d_j)+\varphi(x+d_j)\bigr),\qquad 0<x<1.
+$$
+
+Then $\langle T\varphi,\varphi\rangle=\sum_j a_j\operatorname{Re}C(s_j)$ and $\|T\|\le\sum_j|a_j|<191/100$. Take $n=16$, $I_i=(i/n,(i+1)/n)$ and $e_i=\sqrt n\,\mathbf1_{I_i}$ for $0\le i<n$. Let $P$ project onto the span of these orthonormal vectors, and write
+
+$$
+\varphi=p+r,\qquad p=\sum_i x_i e_i,\qquad Pr=0,
+\qquad \|\varphi\|_2^2=x^*x+\|r\|_2^2.
+$$
+
+The rational numbers in the following table satisfy
+
+$$
+\begin{aligned}
+w_m&<\frac Ln K\!\left(\frac{(m+1)L}{n}\right)\quad(0\le m<n),\\
+v_i&<\inf_{x\in I_i}\bigl(a_0+h(Lx)+h(L(1-x))\bigr),\\
+\gamma_i&=\sum_{j=0}^{n-1}w_{|i-j|},\qquad
+x^*Gx=\sum_{i<j}w_{|i-j|}|x_i-x_j|^2.
+\end{aligned}
+$$
+
+Here $v_{15-i}=v_i$. The denominators of $w_m$ and $v_i$ are $10^5$ and $10^4$, respectively:
+
+| $i$ | $10^5w_i$ | $10^5w_{i+8}$ | $10^4v_i$ |
+| --- | --- | --- | --- |
+| $0$ | $99775$ | $9321$ | $11474$ |
+| $1$ | $49553$ | $8064$ | $5023$ |
+| $2$ | $32669$ | $7022$ | $1531$ |
+| $3$ | $24124$ | $6145$ | $-692$ |
+| $4$ | $18920$ | $5398$ | $-2169$ |
+| $5$ | $15392$ | $4756$ | $-3122$ |
+| $6$ | $12827$ | $4199$ | $-3659$ |
+| $7$ | $10869$ | $3715$ | $-3833$ |
+
+These strict enclosures use no floating-point computation. The previously proved $\gamma<5773/10000$, $\pi<22/7$ and positive logarithm series give $a_0>-411/200$. Convexity and monotonicity of $h$ place each cell's potential infimum at the endpoint closest to $1/2$, taking $1/2$ for the two central cells. To reproduce the remaining enclosures, put $z=(y-1)/(y+1)$ for $1\le y\le2$, and use
+
+$$
+\begin{aligned}
+0\le\log y-2\sum_{k=0}^{17}\frac{z^{2k+1}}{2k+1}
+ &\le\frac{2z^{37}}{37(1-z^2)},\\
+E_{32}(t)=\sum_{k=0}^{32}\frac{t^k}{k!},\qquad
+0\le e^t-E_{32}(t)&\le\frac{t^{33}}{33!(1-t/34)}
+ \quad(0\le t<2).
+\end{aligned}
+$$
+
+Reduce a general positive rational argument by a power of $2$ and combine with the same enclosure for $\log2$. In $h(u)=\log((e^{u/2}+1)/(e^{u/2}-1))$, an upper bound for the exponential gives a lower bound for $h$, verifying the table entry by entry; treat $K$ in the same way. All enclosures may be rounded outward to denominator $10^{16}$ before continuing.
+
+Lowering the kernel on each cell pair and using the zero cell means of $r$ gives
+
+$$
+\begin{aligned}
+\frac L2\int_0^1\!\int_0^1 K(L|u-v|)
+             |\varphi(u)-\varphi(v)|^2\,du\,dv
+ &\ge x^*Gx+\sum_i\gamma_i\|r\|_{L^2(I_i)}^2,\\
+\min_i(v_i+\gamma_i)-\frac{191}{100}-\frac1{1000}&>2.
+\end{aligned}
+$$
+
+Each same-cell term supplies $w_0\|r\|_{L^2(I_i)}^2$; each distinct-cell term supplies $w_{|i-j|}(|x_i-x_j|^2+\|r\|_{L^2(I_i)}^2+\|r\|_{L^2(I_j)}^2)$. This lowers the kernel for the original smooth function and does not assume finite Gamma energy for the piecewise constant function $p$ itself.
+
+Write $B=PTP$ and $C=PT^2P$ in the basis $e_i$. Completing the square controls the cross term between means and fluctuations:
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)-\frac{\|f\|_2^2}{1000}
+ &\ge x^*\left(G+\operatorname{diag}(v)+B
+                     -\frac1{1000}I-\frac12(C-B^2)\right)x,\\
+2\|r\|_2^2+2\operatorname{Re}\langle Tp,r\rangle
+ &\ge-\tfrac12\|(I-P)Tp\|_2^2,\\
+\|(I-P)Tp\|_2^2&=x^*(C-B^2)x.
+\end{aligned}
+$$
+
+It remains to check an explicit rational matrix certificate. The following table gives $\bar d_j,\bar a_j$ with denominator $10^9$, each differing from $d_j,a_j$ by strictly less than $\delta=10^{-9}$:
+
+| $j$ | $10^9\bar d_j$ | $10^9\bar a_j$ |
+| --- | --- | --- |
+| $1$ | $746609645$ | $346573590$ |
+| $2$ | $866786955$ | $-321887582$ |
+| $3$ | $924712687$ | $1233524618$ |
+
+The logarithm enclosures above and $5567764362830/10^{12}<\sqrt{31}<5567764362831/10^{12}$ verify all six errors. Let $|J|$ denote interval length, and define
+
+$$
+\begin{aligned}
+(B_0)_{ik}&=\frac n2\sum_{j=1}^3\sum_{\sigma=\pm1}
+ \bar a_j\,|I_i\cap(I_k+\sigma\bar d_j)|,\\
+(C_0)_{ik}&=\frac n4\sum_{j,l=1}^3\sum_{\sigma,\tau=\pm1}
+ \bar a_j\bar a_l\,
+ |(0,1)\cap(I_i+\sigma\bar d_j)\cap(I_k+\tau\bar d_l)|,\\
+H&=G+\operatorname{diag}(v)+B_0-\tfrac12(C_0-B_0^2)-\tfrac1{500}I.
+\end{aligned}
+$$
+
+Intersection lengths are the positive parts $[\min(\text{right endpoints})-\max(\text{left endpoints})]_+$, so these entries require only finite rational operations on the given data. A single intersection length is $1$-Lipschitz in the shift; the error for two shifted intervals is at most $2\delta$. Bounding matrix norms by absolute row sums gives
+
+$$
+\begin{aligned}
+\|B-B_0\|&\le560\delta<10^{-6},\\
+\|C-C_0\|&\le19008\delta+144\delta^2<\frac1{50000},\\
+\|B\|+\|B_0\|&<4.
+\end{aligned}
+$$
+
+Thus replacing $B,C$ by $B_0,C_0$ costs less than $10^{-6}+\tfrac12(1/50000+4\cdot10^{-6})<1/1000$, covered by the extra $1/1000$ subtracted in $H$.
+
+Finally, factor $H$ in its given order as $LDL^{\mathsf T}$, denoting the unit lower triangular factor by $U$. Exact rational arithmetic in the recurrences
+
+$$
+p_i=H_{ii}-\sum_{k<i}U_{ik}^2p_k,\qquad
+U_{ji}=\frac{H_{ji}-\sum_{k<i}U_{jk}U_{ik}p_k}{p_i}\quad(j>i)
+$$
+
+gives the following strict pivot bounds:
+
+| $i$ | Strict lower bound for $1000p_i$ | Strict lower bound for $1000p_{i+8}$ |
+| --- | --- | --- |
+| $0$ | $3198$ | $2558$ |
+| $1$ | $2978$ | $2473$ |
+| $2$ | $2891$ | $2373$ |
+| $3$ | $2813$ | $2246$ |
+| $4$ | $2755$ | $2138$ |
+| $5$ | $2706$ | $1927$ |
+| $6$ | $2662$ | $1506$ |
+| $7$ | $2619$ | $1188$ |
+
+All pivots are strictly positive, so $H$ is positive definite. Combining the matrix enclosures with the completed-square estimate proves the $1/1000$ bound for the entire $\log41$ support class. This certificate retains the signs of all three arithmetic contributions and applies to complex, non-even tests. The stronger bounds for shorter supports remain valid; positivity for arbitrary support is still missing.
 
 ### The Arithmetic Input Still Needed for Arbitrary Support
 
