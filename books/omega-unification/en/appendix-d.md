@@ -236,7 +236,26 @@ $$
 
 With $P,Q$ fixed, positivity is equivalent to $X=P^{1/2}KQ^{1/2}$ for a contraction $K$, including singular principal blocks. For real $\xi,\eta$, the support function in direction $(\xi,\eta)$ is the trace norm of $P^{1/2}\operatorname{diag}(\xi,i\eta)Q^{1/2}$. The linear image of the contraction ball is compact, convex, and centrally symmetric, so the support inequalities can be squared. The squared trace norm of a two-by-two matrix is the sum of its squared singular values plus twice the modulus of its determinant. Expanding for the two signs of $\xi\eta$ gives two conditions of the form $m r^2+2h rs+n s^2\ge0$ for $r,s\ge0$. Together they yield the displayed inequalities.
 
-The four populations and three real Fourier constraints give a realization of rank at most two whenever feasible. To test rank one, search over the same $u,v$ with both $P,Q$ of rank at most one. If both blocks are nonzero, write $P=pp^*$ and $Q=qq^*$ and check whether $X=zpq^*$ for some $|z|=1$ gives the prescribed $x,y$. If one block vanishes, the test requires $x=y=0$ and rank one for the other block.
+The two imaginary parts can be eliminated, leaving a search over the real number $r=\operatorname{Re}u$ with $s=\operatorname{Re}v=\beta/2-r$. Impose $|r|\le\sqrt{ac}$ and $|s|\le\sqrt{bd_0}$ and put
+
+$$
+R=\sqrt{ac-r^2},\quad T=\sqrt{bd_0-s^2},\quad
+f=(a-c)/2,\quad g=(b-d_0)/2.
+$$
+
+The first two quantities $m,n$ depend only on $r,s$. When $m,n\ge0$, the third inequality holds for some allowed imaginary parts exactly when $|xy|\le\sqrt{mn}+\Phi$, where
+
+$$
+\Phi=
+\begin{cases}
+\sqrt{(R^2+f^2)(T^2+g^2)}, & |fg|\le RT,\\
+|f|T+|g|R, & |fg|>RT.
+\end{cases}
+$$
+
+For imaginary parts $u_1,v_1$, the third inequality permits $xy$ in an interval centered at $g u_1-f v_1$ with radius $\sqrt{mn}+\sqrt{(R^2-u_1^2)(T^2-v_1^2)}$. The centers fill an interval, and each permitted interval contains its center, so their union is an interval. Symmetry determines one endpoint from the other. At fixed $|u_1|=t$, Cauchy–Schwarz reduces the maximum defining $\Phi$ to maximizing $|g|t+T\sqrt{R^2+f^2-t^2}$ for $0\le t\le R$. Its unconstrained maximizer lies in this interval when $|fg|\le RT$. In the other case the maximum occurs at $t=R$. The formulas also hold when a radius or coefficient vanishes.
+
+The four populations and three real Fourier constraints give a realization of rank at most two whenever feasible. To test rank one, use the same real search interval with both $P,Q$ of rank at most one. This restricts the imaginary parts to $\pm R$ and $\pm T$. If both blocks are nonzero, write $P=pp^*$ and $Q=qq^*$ and check whether $X=zpq^*$ for some $|z|=1$ gives the prescribed $x,y$. If one block vanishes, the test requires $x=y=0$ and rank one for the other block.
 
 For strictly positive populations and a uniform Fourier readout, a pure state exists exactly when $|(a-c)(b-d_0)|\le4\sqrt{abcd_0}$. Here $x=y=\beta=0$. When both blocks have rank one, the real-linear map from $z$ to $(\operatorname{Re}X_{11},\operatorname{Im}X_{22})$ has a unit vector in its kernel exactly when $\operatorname{Re}(P_{12}\bar Q_{12})=0$. This real part is $(a-c)(b-d_0)/4+\operatorname{Im}u\,\operatorname{Im}v$. Let $r=\operatorname{Re}u=-\operatorname{Re}v$. As $r$ increases from $0$ to $\min(\sqrt{ac},\sqrt{bd_0})$, the absolute product of the imaginary parts decreases continuously from $\sqrt{abcd_0}$ to zero, with either sign available. For example, $(9,9,1,1)$ exceeds the pure-state bound. Taking $u=v=3i$ and a zero even-to-odd block gives a rank-two witness with uniform readout. These are hand derivations for the finite model.
 
