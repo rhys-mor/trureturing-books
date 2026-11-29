@@ -42,7 +42,22 @@ $$
 V(x)\ge\frac{241016\,x^2-4Fa x}{8\pi}.
 $$
 
-The inequality $E_2\le1$ and the massless vector contribution give $K(x)\le bx/(2\pi)$ with $b=(321502+796635)/6-8$. For any normalized positive cutoff mixture with finite second moment in $x$, Newton calibration $\langle K\rangle=1$ requires $\langle x\rangle\ge2\pi/b$. The quadratic lower bound increases strictly on this range, and $\langle x^2\rangle\ge\langle x\rangle^2$. With the fitted $gf=3.7112936\ldots\times10^{15}\,\mathrm{GeV}$ this yields $C=\langle V\rangle>1.05\times10^{-5}$. Both single cutoffs and positive cutoff mixtures thus overshoot $10^{-122}$ after Newton calibration. This calculation takes the the gauge-threshold chapter mass fit as input.
+The inequality $E_2\le1$ and the massless vector contribution give $K(x)\le bx/(2\pi)$ with $b=(321502+796635)/6-8$. For any normalized positive cutoff mixture with finite second moment in $x$, Newton calibration $\langle K\rangle=1$ requires $\langle x\rangle\ge2\pi/b$. The quadratic lower bound increases strictly on this range, and $\langle x^2\rangle\ge\langle x\rangle^2$. With the fitted $gf=3.7112936\ldots\times10^{15}\,\mathrm{GeV}$ this yields $C=\langle V\rangle>1.05\times10^{-5}$. Both single cutoffs and positive cutoff mixtures thus overshoot $10^{-122}$ after Newton calibration. This calculation takes the gauge-threshold chapter mass fit as input.
+
+Can additional minimally coupled real gauge singlets lower this curvature while preserving the gauge fit? Keep the masses and bare terms of the preceding benchmark, now allowing $n$ such hidden scalars of arbitrary mass. The trace of the vector mass matrix constrains their required number. Summing the scalar orbit lengths over all fundamental-normalized generators gives
+$$
+\frac{\overline{m_V^2}}{(gf)^2}
+=\frac{2\bigl[C_F+C_{\rm alt}(1389+2\epsilon+5\epsilon^2)\bigr]}{321476}
+=4.89283307\ldots
+$$
+at $\epsilon=1/100$, with $C_F=(567^2-1)/(2\cdot567)$ and $C_{\rm alt}=565\cdot568/567$. The mean here includes every massive vector, including the singlets of the unbroken gauge group. Let $\bar z=\overline{m_V^2}/M_P^2$ and let $\bar x$ be the mean of a normalized positive cutoff mixture. The convexity of $E_2$ in its mass argument and of $xE_2(\bar z/x)$ in $x$ gives
+$$
+1=\langle K\rangle\le
+\frac{\bar x}{2\pi}\left[b+\frac{n}{6}
+-\frac{321476}{2}E_2(\bar z/\bar x)\right].
+$$
+
+With no hidden fields the required mean cutoff is above $0.00022649639$, giving $C>4.89415\times10^{-4}$ from the vacuum inequality above. With hidden scalars the quadratic coefficient in that inequality becomes $241016-n$. At $n=237877$ the resulting curvature bound is still above $2.31\times10^{-10}$. Thus reaching $10^{-122}$ requires **at least $237878$ extra real singlet scalars** under these assumptions. Their masses and the positive cutoff distribution may vary. The count is a necessary condition for this gauge benchmark with the stated bare terms.
 
 Applying [@def-ou-ch11-four-layer-vacuum] directly to the **visible heavy spectrum** established in Volume II immediately reveals a massive mismatch. At the electroweak-symmetric origin, the massless Standard Model layer carries net polarization $24 + 4 - 90 = -62$, joined by 16 heavy Dirac multiplets in each of the five gauge-charge sectors (pure Dirac per-level weights $-24, -12, -12, -8, -4$ for charges $1, 4, 2, 3, 6$; combining the charge-$3$ Dirac doublet with the $16$ equal-mass heavy complex scalar doublets of $+4$ gives the merged charge-$3$ threshold weight $-4$, while the $19$-doublet variant adds $3$ further scalar doublets), and 18 neutral heavy vector layers (each carrying 12 massive Proca vectors, net $+36$; totaling $1{,}790$ visible real polarizations and signed $g = -310$ in the $16$-doublet baseline), with center-odd masses $\kappa h$ and center-even masses $R\kappa h$.
 
