@@ -494,11 +494,19 @@ The seven settings give moments of orders zero through four after normalization 
 
 **Combining a bare normalization with the seventh momentum reading (hand derivation).** Keep the six full responses at $x=0,\ldots,5$ and the two light residues fixed. In the first source coordinate, let $B$ be the total bare normalization from finite masses minus its central value $1$. Let $720S$ be the response at $x=6$ minus the central response. Both new readings may vary from the center. The rank-one condition and the first four matrix moments express every completion as the fixed central matrix weight at zero plus $g(s)g(s)^*d\sigma$, where $\sigma$ is a positive scalar measure on the half-line. For $s>0$, the weight lies along $g(s)$ and its scalar moments of orders one through five are fixed by the matrix moments. At zero, the weight differs from the central weight by a multiple of $g(0)g(0)^*$. Positivity requires that multiple to be nonnegative, since the central direction at zero and $g(0)$ are linearly independent. Thus $\sigma$ shares moments of orders zero through five with the central three-atom measure $\sigma_*$.
 
-Set $p(s)=(s-1)(s-5/2)(s-6)$, $c=14$, and $d=-p(-c)>0$. Since $D_6$ is monic and the six matched responses eliminate the contact term, the two readings are $\int p^2\,d\sigma$ and $d^{-2}\int p(s)^2/(s+c)\,d\sigma$, respectively. For the latter, use that $(p(s)^2-d^2)/(s+c)$ has degree at most five. Both readings are nonnegative, and either vanishes only at the central finite spectrum. Write $q(s)=s^2-(173677/22782)s+233215/22782$ and $N=49/303760000$ for the monic orthogonal quadratic of $s\,d\sigma_*$ and its squared norm. For $B>0$, the exact region of readings is
+Set $p(s)=(s-1)(s-5/2)(s-6)$, $c=14$, and $d=-p(-c)>0$. Since $D_6$ is monic, the excess finite bare weight is $B=\int p^2\,d\sigma$. The six-reading divided difference formula gives the raw excess response $\Delta R_{11}(6)=720S$ in the first source coordinate, where
+
+$$
+S=d^{-2}\int\frac{p(s)^2}{s+c}\,d\sigma(s).
+$$
+
+The factor $720=D_6(-c)$ is the product of the six momentum differences. The integral formula uses that $(p(s)^2-d^2)/(s+c)$ has degree at most five. Both $B$ and $S$ are nonnegative, and either vanishes only at the central finite spectrum. Write $q(s)=s^2-(173677/22782)s+233215/22782$ for the monic orthogonal quadratic of $s\,d\sigma_*$ and $N=49/303760000$ for its squared norm. For $B>0$, the exact region for $(B,S)$ is
 
 $$
 0<S\le U(B),\qquad U(B)=\frac{B}{c\,d\,[d+(B/N)q(-c)]}.
 $$
+
+Thus the raw excess response at the seventh momentum is bounded above by $720U(B)$.
 
 Every completion with exactly four finite masses lies on the upper boundary. To see this, represent $s\,d\sigma$ as a three-node measure and write multiplication by $s$ in the orthonormal polynomial basis. The moments through order four fix the first two columns of the tridiagonal matrix, leaving only the last diagonal entry, which changes by $h$ from its central value. Its monic characteristic polynomial becomes $p-hq$. Rank-one inversion gives the excess weight along $g(0)$ at zero as $hN/\{[-p(0)][-p(0)+h q(0)]\}$, so positivity is equivalent to $h\ge0$. The fifth power of the tridiagonal matrix gives $B=hN$, since the only five-step path from the first coordinate back to itself through the changed entry is $1,2,3,3,2,1$. Rank-one inversion at $-c$, with the excess weight at zero included, gives $S=U(B)$. [Tridiagonal matrix and spectral weight calculation](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255355362)
 
