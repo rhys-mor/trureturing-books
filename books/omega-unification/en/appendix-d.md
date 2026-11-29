@@ -201,6 +201,16 @@ $$
 
 The readout fixes the real part of $z$. Its imaginary part can be chosen so that $|z|^2=UV$, giving a complement of rank at most one. Including the pivot $b$ gives rank at most two, with rank one attainable exactly when $U=V=0$. For example, with $A=D=b=1$ and $\alpha=\beta=\delta=0$, the choice $M_{03}=i$ gives a rank-two state with a uniform readout. In $d\ge7$, a uniform readout on the same three-site support also forces $M_{03}$ to vanish, giving minimum rank three. In dimension six, the choice $\alpha=\beta=1$ and $\delta=0$ is infeasible even though all Fourier probabilities $(7,3,1,3,1,3)/18$ are positive. These criteria and witnesses are hand derivations for the finite model.
 
+A uniform readout in dimension six always admits a state of rank at most two for $A,D>0$ and $b,c\ge0$. Here $\alpha=\beta=\delta=0$, so choose $\gamma=iAD$. Multiplying Gram row $j$ by the $j$th power of a unit phase rotates $\gamma$ to $AD$ and preserves the two zero lags. In the disk criterion of D.3.1, $u=0$ gives residual diagonals $b,c$ and zero off-diagonal entry. This is feasible, so the determinant argument there bounds the minimum rank by two.
+
+A pure state must have $|\gamma|=AD$. After rotating to $\gamma=AD$, rank one requires $|u|^2=b$, $c=D^2b/A^2$, and $(D^2-A^2)\bar u+D u^2=0$. Thus a pure state exists exactly when $b=c=0$, or when $b,c>0$ and
+
+$$
+A^2c=D^2b,\qquad D\sqrt b=|D^2-A^2|.
+$$
+
+In the second case the real choice $u=(A^2-D^2)/D$ satisfies the phase equation. All other populations require rank two. For example, $(4,9,9/4,1)$ admits the scalar rows $(2,3,-3/2,1)$ followed by multiplying row $j$ by $i^j$. For $(1,2,2,1)$, the same phase change applied to rows $(1,0),(1,1),(-1,1),(1,0)$ gives a rank-two witness. These are hand derivations for the finite model.
+
 ### D.3.4 Lag-Two Aliasing and the Rank-Two Bound in Dimension Five {#sec-ou-appd-five-dimensional-fourier}
 
 In $\mathbb Z_5$, lag minus three contributes to lag two. For four consecutive coordinates, the independent nonzero-lag coefficients are $\alpha=M_{01}+M_{12}+M_{23}$ and $\beta=M_{02}+M_{13}+\bar M_{03}$. Conjugation determines the other two. These coefficients and the four diagonal populations give at most eight real constraints. The rank bound in Chapter 8 therefore gives a realization of rank at most two for every feasible readout.
