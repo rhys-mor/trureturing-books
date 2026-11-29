@@ -255,7 +255,61 @@ $$
 
 第一项的必要性只需在两个核的交上取 $m=1$：偶置换的标准迹为 $2$ 或 $-1$，均非零。充分性则把包含关系用于 $g^m$；若 $\pi(g)^m$ 为奇置换，其标准迹已经为零。对置换角色，若 $u(g)=1$ 且 $\pi(g)$ 固定一个字母，$m=1$ 迫使 $\eta(g)=1$；否则它是三循环，取 $m=3$，置换迹为 $3$，而 $\eta(g)^3=\eta(g)$，仍得同一结论。反向把核包含用于 $g^m$ 即可。固定域对应反转包含关系，且 $\ker u\cap\ker\epsilon$ 的固定域为 $KC$，得到两个域条件。这里包括 $m=0$，其掩码恒为零。
 
-现在取 $q=5$，令 $\chi_5=(\frac5{\cdot})$、$M=\mathbb Q(\sqrt{-115})$。$C$ 唯一的二次子域是 $\mathbb Q(\sqrt5)$，所以 $M\not\subseteq C$，但 $\sqrt{-115}=\sqrt{-23}\sqrt5$ 给出 $M\subseteq KC$。其本原角色为 $\eta=\chi_K\chi_5$，导子为 $115$。对 $p\nmid115$，若 $p^m\equiv1\pmod5$，则 $\chi_5(p)^m=1$，故
+**非盲掩码能检测什么？** 先取 $q=5$、$C=\mathbb Q(\zeta_5)$、$M_7=\mathbb Q(\sqrt{-7})$，令 $\eta_7=\chi_{-7}$、$\rho_7=\rho\otimes\eta_7$。以下为手工推导（ARGUED）。$H\cap C=\mathbb Q$：交域是 $H$ 的阿贝尔子扩张，故包含于 $K$，而 $C$ 的唯一二次子域是 $\mathbb Q(\sqrt5)\ne K$。$HC$ 只可能在 $5,23$ 处分歧，$M_7$ 却在 $7$ 处分歧，故 $M_7\cap HC=\mathbb Q$。因此
+
+$$
+\operatorname{Gal}(HCM_7/\mathbb Q)
+\simeq S_3\times(\mathbb Z/5\mathbb Z)^\times\times\{\pm1\},
+\qquad |G|=48.
+$$
+
+这里 $M_7\not\subseteq KC$，所以标准分量不再恒盲。更精确地，对 $p\nmid805$，记 $g=\operatorname{Frob}_{H,p}$、$u=p\bmod5$、$e=\eta_7(p)$。一次幂差为 $d_7(p,1)=(1-e)\chi(g)$。当 $u=1,e=-1$ 时，[Chebotarev 素数分布定理](https://www.jmilne.org/math/CourseNotes/ANT.pdf) 给出下表；密度相对于全部素数，不是条件密度。其余被选中的一次幂项均为零。
+
+| $g$ 的类型 | 密度 | 标准差 $2\chi(g)$ | 置换差 $2b(g)$ |
+| --- | --- | --- | --- |
+| 单位元 | $1/48$ | $4$ | $6$ |
+| 换位 | $3/48$ | $0$ | $2$ |
+| 三循环 | $2/48$ | $-2$ | $0$ |
+
+非零标准信号的素数密度为 $3/48=1/16$，但其有符号均值为零；完整置换信号则保留平凡线的主项：
+
+$$
+\frac{4\cdot1-2\cdot2}{48}=0,\qquad
+\frac{6\cdot1+2\cdot3}{48}=\frac14.
+$$
+
+例如 $31\equiv101\equiv1\pmod5$ 且 $\eta_7(31)=\eta_7(101)=-1$；$f$ 模 $31$ 无根，模 $101$ 有三个根 $20,89,93$，故标准差分别为 $-2,4$。这次探测确实看见了两种非零迹类。
+
+高次幂与分歧素数仍须保留。对任一表示 $\sigma$，用其自身惯性不变空间定义 $b_\sigma(p,m)=\operatorname{Tr}(\sigma(\operatorname{Frob}_p)^m\mid V_\sigma^{I_p})$，并置
+
+$$
+\begin{aligned}
+d_7(p,m)&=b_\rho(p,m)-b_{\rho_7}(p,m),\\
+\Delta_7(x)&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                  d_7(p,m)\log p.
+\end{aligned}
+$$
+
+对 $p\nmid805$，$d_7(p,m)=(1-\eta_7(p)^m)b_\rho(p,m)$；偶数 $m$ 的差为零。奇数 $m$ 被选中时必有 $p\equiv1\pmod5$。当 $\eta_7(p)=-1$ 时，三循环上的差为 $4$（$3\mid m$）或 $-2$（$3\nmid m$），单位元上为 $4$，换位上为 $0$。在三个特殊素数处，精确局部因子为
+
+| $p$ | $L_p(s,\rho)$ | $L_p(s,\rho_7)$ |
+| --- | --- | --- |
+| $5$ | $(1-5^{-2s})^{-1}$ | $(1-5^{-2s})^{-1}$ |
+| $7$ | $(1-7^{-2s})^{-1}$ | $1$ |
+| $23$ | $(1-23^{-s})^{-1}$ | $(1-23^{-s})^{-1}$ |
+
+在 $5$ 处，$\eta_7(5)=-1$ 只交换换位的两个特征值，且剩余类条件排除了所有 $5$ 的幂。在 $7$ 处，$f=(x-5)(x^2+5x+3)\pmod7$，二次因子不可约，故原表示未分歧且 Frobenius 为换位；$\eta_7$ 的非平凡惯性作用使扭曲表示没有惯性不变向量。在 $23$ 处，$\eta_7$ 未分歧且 $\eta_7(23)=1$，保留原有不变线。由于 $7$ 模 $5$ 的阶为 $4$，得到对每个 $x\ge1$ 的精确公式
+
+$$
+\Delta_7(x)=
+\sum_{\substack{p^m\le x,\ m\ge1,\ p\nmid805\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ (1-\eta_7(p)^m)b_\rho(p,m)\log p
++2\left\lfloor\frac{\log x}{4\log7}\right\rfloor\log7.
+$$
+
+特别地，“偶次幂差为零”不能外推到分歧素数 $7$；这里它的被选中贡献恰来自偶次幂。Chebotarev 的素数计数渐近式与分部求和使上述一次幂和为 $o(x)$。又因 $|d_7(p,m)|\le4$，所有 $m\ge2$ 项的绝对值和至多为 $4\sqrt{x}\log x$：只需对 $p\le\sqrt{x}$ 使用 $\lfloor\log x/\log p\rfloor\log p\le\log x$。因此 $\Delta_7(x)=o(x)$；将定义中的 $\rho$ 换成 $1\oplus\rho$，同理得到 $x/4+o(x)$。这些都是定性结论；它们不提供平方根误差率，也不排除不同扭曲零点在有符号对数导数中抵消。前述针对 $\Psi_\rho$ 的平方根界仍是另需证明的零点控制输入。
+
+**域包含导致的盲例。** 与此对照，仍取 $q=5$，令 $\chi_5=(\frac5{\cdot})$、$M=\mathbb Q(\sqrt{-115})$。$C$ 唯一的二次子域是 $\mathbb Q(\sqrt5)$，所以 $M\not\subseteq C$，但 $\sqrt{-115}=\sqrt{-23}\sqrt5$ 给出 $M\subseteq KC$。其本原角色为 $\eta=\chi_K\chi_5$，导子为 $115$。对 $p\nmid115$，若 $p^m\equiv1\pmod5$，则 $\chi_5(p)^m=1$，故
 
 $$
 \begin{aligned}
