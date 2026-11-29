@@ -840,6 +840,84 @@ $$
  =-\frac{M_0(s_0)}4\ne0.
 $$
 
-这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。上述密度界已对每个固定 $\sigma>1/2,T$ 给出选择；它不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。[@thm-ou-appb-twist-polar-bridge] 提供的是 Dirichlet 族的选择；这里的二面体推广仍缺同一参数的算术误差控制，不证明 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
+这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。上述密度界已对每个固定 $\sigma>1/2,T$ 给出选择；它不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。接下来直接平均这组差值，检验素数误差是否随选择一起得到。
+
+**二次平均留下哪一项素数误差？** 以下为手工推导（`ARGUED`）。对 $x,X\ge2$、$r\in\mathcal R_X$，把全部未分歧奇次幂按底素数合并，置
+
+$$
+\begin{aligned}
+c_p(x)&=(\log p)\sum_{\substack{m\ge1\text{ odd}\\p^m\le x}}b_\rho(p,m)
+                    \qquad(p\equiv1\pmod5),\\
+U(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x),\\
+T_r(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x)\eta_r(p),\\
+C_r(x)&=(\log r)\sum_{\substack{j\ge1\\r^{4j}\le x}}b_\rho(r,4j),\\
+\Delta_r(x)&=U(x)-T_r(x)+C_r(x).
+\end{aligned}
+$$
+
+最后一行是精确恒等式。对 $p\nmid5\cdot23r$，偶次幂的二次掩码为零；奇数 $m$ 在模 $5$ 的单位群上可逆，故 $p^m\equiv1$ 恰要求 $p\equiv1$，且 $\eta_r(p)^m=\eta_r(p)$。$5$ 的幂全部被排除。在 $23$ 处被选中的指数是 $4j$，未分歧二次扭曲在这些幂上为 $1$，两组惯性不变线的贡献相消。在 $r$ 处扭曲表示没有惯性不变向量，而 $r\equiv2\pmod5$，故原表示恰留下 $C_r$，不能套用未分歧处的偶次幂消失。由 $|b_\rho|\le2$，
+
+$$
+|C_r(x)|\le\tfrac12\log x,\qquad
+C_r(x)=0\quad\text{if }x<X^4.
+$$
+
+其余素数取 $c_p(x)=0$。系数不依赖 $r$，且其支撑是奇素数。用 $|c_p(x)|\le2\log x$ 与 Chebyshev 界 $\pi(x)\ll x/\log x$、$\sum_{p^m\le x}\log p\ll x$，得到
+
+$$
+\sum_p|c_p(x)|^2\ll x\log x,\qquad
+\sum_p|c_p(x)|\ll x.
+$$
+
+因此前引 Heath–Brown 实角色大筛直接给出，对每个固定 $\varepsilon>0$，
+
+$$
+\begin{aligned}
+\sum_{r\in\mathcal R_X}|\Delta_r(x)-U(x)-C_r(x)|^2
+ &=\sum_{r\in\mathcal R_X}|T_r(x)|^2\\
+ &\ll_\varepsilon(X+x)(Xx)^\varepsilon x\log x.
+\end{aligned}
+$$
+
+这里没有 $x<X^2$ 的限制：被筛的下标本来就是平方自由素数，无须从一般整数的平方部分抽出角色值。外层仍可扩大到 $2X$ 以下的奇平方自由整数；上式控制围绕 $U+C_r$ 的二阶矩，而非围绕零的二阶矩。
+
+均值也明确保留 $U$。只在下一步使用本章引述的外部 Dirichlet GRH。对支撑中的每个 $p$，二次互反律给出 $\eta_r(p)=(-1)^{(p-1)/2}(r/p)$。模 $40$ 的角色正交性把其素数和写成导子整除 $40p$ 的 Dirichlet 角色和；因为 $p\nmid40$，这些角色均非主角色。Dirichlet GRH 下的标准截断显式公式给出 $\sum_{n\le t}\Lambda(n)\chi(n)\ll\sqrt t\log^2(40pt)$；删去高次素数幂，再在 $X<r\le2X$ 上对 $1/\log r$ 分部求和，得到素数和 $\ll\sqrt X\log^2(40pX)/\log X$。除以 $\#\mathcal R_X\sim X/(16\log X)$ 并用上面的绝对系数和，便有对足够大的 $X$ 一致成立的
+
+$$
+\begin{aligned}
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\eta_r(p)
+ &\ll X^{-1/2}\log^2(40pX),\\
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\Delta_r(x)
+ &=U(x)+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}C_r(x)
+   +O\!\left(\frac{x}{\sqrt X}\log^2(40xX)\right).
+\end{aligned}
+$$
+
+为检验与零点选择的交集，固定 $A\ge1$、$\nu>0$，令 $X=x^A$。此时 $C_r(x)=0$。二阶矩与 Markov 不等式给出
+
+$$
+\frac{\#\{r\in\mathcal R_X:|T_r(x)|>x^{1/2+\nu}\}}
+     {\#\mathcal R_X}
+\ll_{A,\varepsilon}
+x^{(A+1)\varepsilon-2\nu}(\log x)^2=o(1)
+\quad\left(0<\varepsilon<\frac{2\nu}{A+1}\right).
+$$
+
+固定 $\sigma>1/2,T$ 的零点坏参数比例也趋零，故每个足够大的尺度都有一枚同时无坏零点、且 $\Delta_r(x)=U(x)+O(x^{1/2+\nu})$ 的 $r$。这只在该尺度控制差值，所选 $r$ 可以随 $x$ 变化。大筛的任意小幂损失也不能直接换成固定次对数损失。
+
+剩下的 $U$ 正是新零点问题的算术部分。把未扭曲的完整推进和写成
+
+$$
+\begin{aligned}
+\Psi_{\rho,5}(x)&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p,\\
+\Psi_{\rho,5}(x)-U(x)
+ &=\sum_{\substack{p^m\le x,\ m\ge2\text{ even}\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p
+ =O(\sqrt{x}\log x).
+\end{aligned}
+$$
+
+末项的绝对界只需对 $p\le\sqrt x$ 逐个计数，亦保留 $23$ 的幂。若先证明对所有充分大的 $x$ 有 $U(x)=O(\sqrt{x}\log^2x)$，分部求和已使 $\mathcal P_{\rho,5}(s)$ 在 $\operatorname{Re}s>1/2$ 全纯。前述留数是 $-\frac14\sum_\lambda m_\lambda(s_0)$，各重数同号；所以这项输入本身已经排除了包括 $L(s,\rho)$ 在内的四个未扭曲因子的右半带零点。二次平均没有证明这项输入。要用差值的极点矛盾，还须为同一枚已选 $r$ 建立随 $x\to\infty$ 的误差界；逐尺度换选 $r$ 与外部 Dirichlet GRH 均不补上它。[@thm-ou-appb-twist-polar-bridge] 提供 Dirichlet 族的选择，而这里的二面体推广仍缺这项算术控制。
 
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
