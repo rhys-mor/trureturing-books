@@ -388,6 +388,8 @@ $$
 
 五点见证取 $u=1,\ldots,5$ 和向量 $v=(1,u^2)^{\mathsf T}$，在每点放等比例的秩一权 $vv^*$。任一拟合的二次向量多项式 $(-u^2,1)^{\mathsf T}$ 具有零积分平方范数，故拟合测度也写成 $vv^*d\mu$。三个矩阵元依次确定标量矩的零至四、二至六和四至八阶。单位标量权的五阶 Hankel 行列式等于 Vandermonde 行列式的平方 $82944$，因此至少需要五个节点。把重权整体缩小，再把裸归一化的正定余量分给两个固定轻极点，即得归一化见证。 [压缩、阈值余权与五点有理见证](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252679033)
 
+四档读数有误差时，也可排除四个共同重质量。仍固定轻谱、两接触和完整裸归一化。取 $P=(e_1,ue_1,u^2e_1,ue_2,u^2e_2)$、$q=(-u^2,1)^{\mathsf T}$，由零至四次矩计算 $G=\int P^*d\nu\,P$ 与 $S=\int q^*d\nu\,q$。若只有四个或更少的节点，存在单位 $z$ 在每个节点满足 $(1,u^2)Pz=0$，于是 $Pz$ 与 $q$ 共线。由 $\|P\|^2\le(3/2)\|q\|^2$ 得 $\lambda_{\min}(G)\le3S/2$，允许每点的矩阵权满秩。对实测四档完整厄米读数同样线性反演 $G,S$。在 $x=0,1,2,4$ 与 $u=t-8$ 的本节单位下，任一四节点模型的最大单档算子范数误差至少为 $\max(0,\lambda_{\min}(G)-3S/2)/(11\cdot6063)$（手工推导）。五点有理见证给出的这一误差下界严格为正。 [逆矩系数与有理误差下界](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7253002488)
+
 上面的五点见证是两源四档的特例。固定所有接触、轻谱及完整裸归一化，在互不相同的非负动量处读取完整厄米响应，允许 $t\ge a>0$ 上任意有限半正定重谱。设已知重裸余量 $R$ 的秩为 $r>0$。固定 $R$ 后，$2k$ 档数据最坏恰需 $kr+1$ 个不同的有限重质量平方，$2k-1$ 档恰需 $\min(kr,(k-1)r+2)$ 个（手工推导）。若 $R=0$，没有重谱。每个重权均消去 $\ker R$，所以只需在 $\operatorname{ran}R$ 上求积。偶数档用阈值和内部谱点，奇数档可再用一个有限端点。偶数档和秩一的奇数档以幂向量的格拉姆秩给出下界。多源奇数档先由若干对角测度锁定一组节点，再用格拉姆估计迫使最后一源在这组节点之外贡献其余节点。 [偶数档证明](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252897365) · [奇数档证明](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252785986)
 
 ### 双真空读数的质量上界 {#sec-ou-appa-vacuum-mass-bound}
