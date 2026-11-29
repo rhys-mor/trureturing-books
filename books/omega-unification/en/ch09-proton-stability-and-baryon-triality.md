@@ -484,6 +484,12 @@ $$
 
 For $\alpha=e$ all $c_i$ are real and the branches coincide. For $\alpha=\tau$, the IC24 normal-ordering best-fit inputs and $m_1=30\,\mathrm{meV}$ give $14.546$ and $21.968\,\mathrm{meV}$. The muon-row inverse zero at the same point violates the triangle inequality. For these fixed inputs and light-neutrino exchange, a measurement of the effective mass can further distinguish the two Majorana-phase solutions. [Oscillation inputs and definition of effective mass](https://arxiv.org/html/2410.05380v2#S2)
 
+Even for one family assignment the allowed lightest masses can fall in two separate intervals. The test reduces to the sign of a quartic. Set $s=m_{\rm lightest}^2>0$, $m_i^2=s+d_i$, $p_i=|V_{\alpha i}|^2$ and $N_i=p_i^2\prod_{j\ne i}(s+d_j)$. The inverse-mass triangle exists precisely when
+$$
+(\textstyle\sum_i N_i)^2-2\textstyle\sum_i N_i^2\ge0.
+$$
+At the IC24 normal-ordering best fit, the muon row admits lightest masses from about $1.95564$ to $2.98508\,\mathrm{meV}$ and all masses from about $45.33144\,\mathrm{meV}$ upward. The gap opens as the three inverse-mass lengths decrease at different rates. In ascending degree the coefficient signs are $-,+,-,+,+$. Descartes' rule allows at most three positive roots, and three separate sign-changing intervals locate them all. At the same normal-ordering inputs the tau row admits only the interval from about $5.82798$ to $125.13926\,\mathrm{meV}$, and the electron row has no solution. In inverted ordering the electron gives the finite interval above, the tau row admits all masses from about $62.98375\,\mathrm{meV}$ upward, and the muon row has no solution. The endpoints include degenerate triangles and use fixed best-fit inputs. Varying the oscillation parameters requires evaluating the quartic again. [Oscillation best-fit inputs](https://arxiv.org/html/2410.05380v2#S2.T1)
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
