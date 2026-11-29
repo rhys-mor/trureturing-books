@@ -27433,6 +27433,14 @@
       "line": 750,
       "signature": "theorem bargmann_path_product (n : ℕ) (Ψ : Fin (n+1) → Fin 2 → ℂ) : bargmann Ψ = (∏ j : Fin n, star (Ψ j.castSucc) ⬝ᵥ Ψ j.succ) * (star (Ψ (Fin.last n)) ⬝ᵥ Ψ 0)"
     },
+    "D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix.trace_word": {
+      "module": "D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix",
+      "name": "QianACC.CovarianceWeylMatrix.trace_word",
+      "kind": "theorem",
+      "statement_id": "sha256:950f311211de617a83d2948e038ef40179174b56c7eea78c6c36bcf7b881d91e",
+      "line": 172,
+      "signature": "theorem trace_word (word : List Weight) : ((word.map weyl).prod).trace = toComplex (weylTrace word)"
+    },
     "D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference": {
       "module": "D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity",
       "name": "D5.S3.Quantum.Information.CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference",
