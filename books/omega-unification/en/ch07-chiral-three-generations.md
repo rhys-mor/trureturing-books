@@ -428,7 +428,19 @@ $$
 \le\operatorname{tr}(H^2S).
 $$
 
-The eigenvalues of $H$ are $-1,(1\pm\sqrt3)/2$. Hence the right side reaches $\|H\|_{\rm op}^2$ only when $S$ is the orthogonal projector onto $w=(1,1-\sqrt3,1)^{\mathsf T}$. This ray lies outside the commutator's range plane described above, so every factor of its projector equals the projector up to phase. The weighted sum then has magnitude $\|H\|_{\rm op}$ for every factor, proving attainment and uniqueness. [Worst-source derivation and exact matrix replay](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+For a rank-one source we can compute the cost on each ray. Write $P_x=xx^*$ with $\|x\|=1$, and denote the range plane of the commutator by $L=\{x:x_1-2x_2+x_3=0\}$. Every factor has the form $xy^{\mathsf T}$ with $\|y\|=1$. If $x,y$ are independent, the skew part of the factor has their span as its range, so that span must be $L$. Conversely, if $x,y\in L$, then $xy^{\mathsf T}-yx^{\mathsf T}$ is a multiple of the commutator since the exterior products of vectors in a plane span one dimension. The symmetric part always belongs to the word span. Thus outside the plane $y$ must equal $x$ up to phase. Inside it we can always take $y=(1,1,1)^{\mathsf T}/\sqrt3$, for which $Hy$ is perpendicular to $L$. The trace pairing gives
+
+$$
+C_t(P_x)=\frac{6}{|t|}
+\begin{cases}
+|2x_1x_3-x_2(x_1+x_3)|,&x\notin L,\\
+0,&x\in L.
+\end{cases}
+$$
+
+The eigenvalues of $H$ are $-1,(1\pm\sqrt3)/2$. Hence the trace bound for all sources reaches $\|H\|_{\rm op}^2$ only when $S$ is the orthogonal projector onto $w=(1,1-\sqrt3,1)^{\mathsf T}$. Since $w\notin L$, substituting its unit vector gives attainment and uniqueness. [Worst-source derivation and exact matrix replay](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+
+Now hold the preparation fixed and vary the measured source. As rays outside the plane approach a ray in $L$, substituting $x_2=(x_1+x_3)/2$ at the limit gives a limiting cost of $3|x_1-x_3|^2/|t|$, while the cost on the ray itself is zero. The only point of continuity on the projective line is the ray of $(1,1,1)^{\mathsf T}$. The largest jump, $6/|t|$, occurs only on the ray of $(-1,0,1)^{\mathsf T}$. Outside the plane, writing $X=xv^*$ gives the unique right ray represented by $v=\bar x$. Complex conjugation preserves the operator distance between projectors, so the right rays of any two such sources are exactly as far apart as the sources themselves. [Cost on each ray, measurement error and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249482263)
 
 **Conditioning of the seven words (`ARGUED`).** How accurately does an amplitude determine its seven coefficients? Fix the scale of the words by writing $u=U/\operatorname{tr}U$ and $d=D/\operatorname{tr}D$. Let $Wc$ denote the amplitude with coefficients $c\in\mathbb C^7$ in the ordered basis $I,u,d,u^2,ud,du,d^2$. Use the Euclidean norm for coefficients and the Frobenius norm for amplitudes. Throughout the two preparation boxes for up zero $2{,}345{,}666$ and down zero $964{,}890$, the smallest singular value of $W$ exceeds $0.000155736$, while the ratio of the largest to the smallest lies between $17092.48$ and $17092.53$. An interval enclosure of the seven words controls the rounding error. Exact determinant signs for the Gram matrix of the rounded words then give these bounds. Thus two amplitudes in the span determine coefficients with $\|\Delta c\|_2\le\|\Delta X\|_F/\sigma_{\min}(W)$. For a prescribed covariance, each admissible factor $X=Wc$ satisfies $\|c\|_2\le\sqrt{\operatorname{tr}S}/\sigma_{\min}(W)$, since $\|X\|_F^2=\operatorname{tr}S$. The covariance still leaves the phase of every nonzero factor free. [Conditioning certificate and derivation](https://github.com/the-omega-institute/trureturing-books/issues/1771#issuecomment-7236486034)
 

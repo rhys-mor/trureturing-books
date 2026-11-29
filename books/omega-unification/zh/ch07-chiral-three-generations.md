@@ -428,7 +428,19 @@ $$
 \le\operatorname{tr}(H^2S).
 $$
 
-$H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以右端仅当 $S$ 为向量 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线上的正交投影时才达到 $\|H\|_{\rm op}^2$。这条射线在上述对易子的像平面之外，因此该投影的所有因子都只差整体相位。每个因子的加权和取模都等于 $\|H\|_{\rm op}$，故上界可达，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+秩一源的代价可以逐条射线算出。写 $P_x=xx^*$，其中 $\|x\|=1$，并记对易子的像平面为 $L=\{x:x_1-2x_2+x_3=0\}$。每个因子都形如 $xy^{\mathsf T}$，其中 $\|y\|=1$。若 $x,y$ 线性无关，因子的反对称部分就以二者张成的平面为像，故该平面必须是 $L$。反过来，若 $x,y\in L$，则 $xy^{\mathsf T}-yx^{\mathsf T}$ 必为对易子的倍数，因为一个二维平面内两向量的外积只张成一个方向。对称部分又总在词空间内。于是平面外的 $y$ 只能与 $x$ 相差一个相位，平面内则可统一取 $y=(1,1,1)^{\mathsf T}/\sqrt3$，此时 $Hy$ 垂直于 $L$。由迹配对得到
+
+$$
+C_t(P_x)=\frac{6}{|t|}
+\begin{cases}
+|2x_1x_3-x_2(x_1+x_3)|,&x\notin L,\\
+0,&x\in L.
+\end{cases}
+$$
+
+$H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界仅当 $S$ 为到 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线的正交投影时才达到 $\|H\|_{\rm op}^2$。由于 $w\notin L$，代入其单位向量便知上界可达，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+
+现在固定制备，只改变所测的源。若从平面外趋近 $L$ 内的一条射线，则在极限处代入 $x_2=(x_1+x_3)/2$，得到代价趋于 $3|x_1-x_3|^2/|t|$，而该射线本身的代价为零。平面内只有 $(1,1,1)^{\mathsf T}$ 所张射线处连续，最大跳幅 $6/|t|$ 只在 $(-1,0,1)^{\mathsf T}$ 所张射线处达到。在平面外，按 $X=xv^*$ 的记法，唯一的右因子射线由 $v=\bar x$ 给出。复共轭保持两射线投影之差的算子范数，因此在任意两条这样的射线之间，右因子的距离恰等于源的距离。[逐射线代价、测量误差与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249482263)
 
 **七个词的条件数（`ARGUED`）。** 从振幅反求七个系数时，误差会放大多少？先固定各词的尺度，令 $u=U/\operatorname{tr}U$、$d=D/\operatorname{tr}D$，以 $Wc$ 表示系数为 $c\in\mathbb C^7$、按 $I,u,d,u^2,ud,du,d^2$ 排列的振幅。系数取欧氏范数，振幅取 Frobenius 范数。在上型第 $2{,}345{,}666$ 个零点与下型第 $964{,}890$ 个零点的两个制备盒内，$W$ 的最小奇异值大于 $0.000155736$，最大与最小奇异值之比介于 $17092.48$ 与 $17092.53$ 之间。用区间包住七个词，再对舍入后的词计算Gram 矩阵，以精确的行列式符号即可核对这些界。因此，词空间中两个振幅的系数差满足 $\|\Delta c\|_2\le\|\Delta X\|_F/\sigma_{\min}(W)$。给定协方差后，每个容许因子 $X=Wc$ 都满足 $\|c\|_2\le\sqrt{\operatorname{tr}S}/\sigma_{\min}(W)$，因为 $\|X\|_F^2=\operatorname{tr}S$。协方差仍允许每个非零因子取任意整体相位。[条件数证书与推导](https://github.com/the-omega-institute/trureturing-books/issues/1771#issuecomment-7236486034)
 
