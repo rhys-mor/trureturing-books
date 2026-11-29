@@ -343,6 +343,8 @@ $$
 
 四份在 $B_4=6T((4-a)/6)$ 合流为六等热权，随后附有两个 $a$ 和冷余权 $4-a-6W(B_4/6)$。合流之后，有限支在指数窗两端约为 $2.87647$ 和 $2.87867$ 的缺口处与 $1+J_3$ 同值，仍由有限谱取等。更大的缺口处，四份由截顶极限逼近 $1+J_3$。对所有 $N\ge6$，锐上确界为 $N-5+J_5$，由同预算的有限谱列逼近。[五份有限谱、四份截顶再入与全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7248656013)
 
+从缺口 $2.88$ 至 $2.94$，三份保持单热权取等，四份的锐上确界仍为 $1+J_3$。五份全窗由五个 $p$、一个 $q$ 和三个 $a$ 的六热权接触谱取等。六等热权是最接近的同预算候选。区间比较在 $B_5=3.234$ 给出大于 $7.78\times10^{-6}$ 的差额，且差额随预算严格增加。对所有 $N\ge6$，锐上确界仍为 $N-5+J_5$，由同预算的有限谱列逼近。[延续至缺口 2.94 的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7248730067)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
