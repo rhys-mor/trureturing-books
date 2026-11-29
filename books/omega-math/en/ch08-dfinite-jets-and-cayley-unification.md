@@ -240,6 +240,31 @@ Inverting $z \mapsto z + \sin z$ on the complex disk $\lvert w\rvert < \frac{7}{
 Notice the sharp epistemological distinction between [@thm-ch08-cayley-circle-unit] and [@thm-ch08-dottie-rational-inverse-endpoint]. The former lives inside the zero-axiom `OmegaMath` kernel without ever mentioning $\pi$ or $\mathbb{R}$. The latter bridges into the classical analytic shadow layer: it reveals that the rational coefficient DNA of $\theta^*$ already resides in $\mathbb{Q}[[X]]$, while inside native rational fidelity coordinates $\kappa \in [0, 1]$, the self-dual midpoint anchor simplifies immediately to the linear rational equation $\kappa = 1 - \kappa \iff \kappa^* = \frac{1}{2}$.
 
 
+::: {.example #ex-ch08-capped-midpoint-frontier title="Denominator plateaus at the quaternion midpoint"}
+Take the Chapter 7 midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Require two distinct rational unit quaternions with ordered product $zw=P^2$. Measure error by the largest absolute difference from the corresponding coordinate of $P$ across the eight factor coordinates. The shared denominator is the smallest positive integer that clears all eight coordinates.
+
+Cap the shared denominator at $17461325$ and require error at most $\epsilon\le1/1000$. Each row applies from its entry tolerance, inclusive, up to but excluding the next entry. The last row applies through $1/1000$, inclusive. Below the first entry, no pair qualifies within the cap. A unique ordered pair attains the least shared denominator in each row.
+
+| Entry tolerance $\epsilon$ | Least shared denominator | Parameter $V$ of the unique ordered pair |
+| ---: | ---: | ---: |
+| $17438/17453975$ | $17453975$ | $(520,146,1051)$ |
+| $317/317285$ | $17450675$ | $(518,145,1052)$ |
+| $17433/17444650$ | $17444650$ | $(519,147,1051)$ |
+| $5811/5812450$ | $17437350$ | $(519,145,1051)$ |
+| $1162/1162275$ | $17434125$ | $(517,144,1052)$ |
+| $17428/17428025$ | $17428025$ | $(518,146,1051)$ |
+
+Write the relative quaternion $\bar Pz=(D-s,V)/D$ in lowest terms. Set $X=25P$ and $T=(D-s,V)$. The numerators of $z,w$ over $25D$ are $XT,\bar TX$, respectively. If a prime $p\ne5$ divides the denominator and both numerators, then $p\mid D$ and $X\bar X=625$ forces $p$ to divide every coordinate of $T$. If $5$ divides both numerators, then $XT+\overline{\bar TX}=22T$ makes every coordinate of $T$ divisible by $5$, and $\lVert T\rVert_2^2=D^2$ gives $5\mid D$. Both cases contradict lowest terms, so the least shared denominator is $25D$.
+
+The bound $\lVert z-P\rVert_2^2=2s/D\le4/10^6$, together with $D\le698453$ and distinctness, gives $s=1$. Put $V=(x,y,u)$ and $b=(18,12,6)$. The squared norm $\lVert V\rVert_2^2=2D-1$ is odd and lies between $999999$ and $1396905$. The largest absolute error numerator over $25D$ is
+
+$$
+C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr\}.
+$$
+
+Sweep integer $x,y$ in $[-1181,1181]$. For each $x,y$, intersect the four intervals in $u$ given by $C(V)\le17461$. Each odd squared norm in range defines $D=(\lVert VVert_2^2+1)/2$ and a unit quaternion $(D-1,V)/D$ in lowest terms. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The sweep gives $13$ distinct values of $D$, each with one $V$. In increasing order of $D$, each strict improvement in $C(V)/(25D)$ gives one row of the table. Recover the two factors from that row by taking $T=(D-1,V)$.
+:::
+
 ::: {.example #ex-ch08-cayley-product-tolerance title="Coordinate tolerance and squared-norm defect for two Cayley steps"}
 At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$, and the largest coordinate error of the cubic truncation is $\epsilon=32/725$. Choose two rational complex factors $z,w$, each with least common denominator at most $28$ and both coordinates within $\epsilon$ of $P$. Require both coordinates of the product to lie within $\epsilon$ of $P^2=(41+840i)/841$ as well.
 
