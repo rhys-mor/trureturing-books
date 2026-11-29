@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f85aa3a752ba14e4ed80e6b73f8f0a5b6b6fe79d",
-  "pinned_at": "2026-11-29T01:58:42Z",
+  "commit": "c9b0340901f9b3f5bd57b2363d95186dba36b001",
+  "pinned_at": "2026-11-29T02:55:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1023,6 +1023,19 @@
       "line": 141,
       "signature": "theorem cauchy_feature_right_inverse {n : ℕ} {support : Fin n → ℂ} {center : ℂ} (hSupport : Function.Injective support) (hCenter : ∀ a, support a ≠ center) : cauchyJetFeatureMatrix support center * cauchyJetFeatureRightInverse support center = 1 ∧ cauchyJetFeatureRightInverse support center * cauchyJetFeatureMatrix support center = 1 ∧ Function.Injective (cauchyJetFeatureMatrix support center).mulVec"
     },
+    "D5/S3/Analytic/GoldenTomography/FinitePronyFourthMomentRange.finite_prony_fourth_moment_range": {
+      "module": "D5/S3/Analytic/GoldenTomography/FinitePronyFourthMomentRange",
+      "name": "D5.S3.Analytic.GoldenTomography.FinitePronyFourthMomentRange.finite_prony_fourth_moment_range",
+      "kind": "theorem",
+      "statement_id": "sha256:48fb9ea7ea3759f754d9a58614397a7240ad1041e1c12e08b4c4293b9e7269ee",
+      "line": 493,
+      "signature": "theorem finite_prony_fourth_moment_range {A B v c d : ℝ} (hA : 0 < A) (hB : 0 < B) (hc₁ : v * (v / A - A) < c) (hc₂ : c < v * (B - v / B)) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank": {
       "module": "D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction",
       "name": "D5.S3.Analytic.GoldenTomography.FinitePronyHankelReconstruction.prony_hankel_rank",
@@ -1038,6 +1051,19 @@
       "statement_id": "sha256:71132bd1fe992addf603f5bcdd286880f8dd3e2b485bfd9c8662c56077e2f8ff",
       "line": 82,
       "signature": "theorem prony_moment_linear_recurrence {m : ℕ} (nodes weights : Fin m → K) (n : ℕ) : ∑ k ∈ (pronyAnnihilator nodes).support, (pronyAnnihilator nodes).coeff k * pronyMoment nodes weights (n + k) = 0"
+    },
+    "D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision": {
+      "module": "D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision",
+      "name": "D5.S3.Analytic.GoldenTomography.FinitePronyMomentCollision.finite_prony_moment_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:0612ee5187bfbe30c079ea92dff1f7ebb27da31fe9239f3c7a282d24168d4a75",
+      "line": 43,
+      "signature": "theorem finite_prony_moment_collision (m : ℕ) {h : ℚ} (hh : 0 < h) (hcap : (↑(2 * m + 1 : ℕ) : ℚ) * h < 1) : ∃ x y u v : Fin (m + 1) → ℚ, Function.Injective x ∧ Function.Injective y ∧ (∀ i j, x i ≠ y j) ∧ (∀ i, x i ∈ Set.Ico (0 : ℚ) 1 ∧ y i ∈ Set.Ico (0 : ℚ) 1) ∧ (∀ i, 0 < u i ∧ 0 < v i) ∧ pronyMoment x u 0 = 1 ∧ pronyMoment y v 0 = 1 ∧ (∀ k < 2 * m + 1, pronyMoment x u k = pronyMoment y v k) ∧ pronyMoment y v (2 * m + 1) - pronyMoment x u (2 * m + 1) = (↑(2 * m + 1).factorial : ℚ) * h ^ (2 * m + 1) / 2 ^ (2 * m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography.finite_moment_readout_injective": {
       "module": "D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography",
@@ -7526,6 +7552,14 @@
       "statement_id": "sha256:a536cd0232cb48f9596402ea290cd6f3ca8761fcc113f3fd0a982fc935e4667e",
       "line": 202,
       "signature": "theorem weighted_phase_deficit_bounds {J A : Type*} [Fintype J] [Fintype A] [DecidableEq J] [DecidableEq A] (γ w : J → ℝ) (K : Matrix A J ℤ) (hw : ∀ j, 0 < w j) (hW : 0 < ∑ j, w j) (hK : ∀ k : J → ℤ, k ∈ Submodule.span ℤ (range K.row) ↔ (∑ j, (k j : ℝ) * γ j) = 0) (hind : LinearIndependent ℝ (K.map (Int.cast : ℤ → ℝ)).row) : let W"
+    },
+    "D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero": {
+      "module": "D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant",
+      "name": "nonneg_of_discrim_le_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:cf4c19ba9b063f062753e431f5eeb15c7ca30aca6d97afe2bb98d4a84bc5cfe2",
+      "line": 82,
+      "signature": "theorem nonneg_of_discrim_le_zero {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R} (ha : 0 < a) (hd : discrim a b c ≤ 0) (x y : R) : 0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2"
     },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
@@ -14237,6 +14271,58 @@
       "statement_id": "sha256:ed9cf4c0f2fd62952935003a750376c336a3422011859f46d63099331ff465f8",
       "line": 45,
       "signature": "theorem exp_remainder_le {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B] [NormOneClass B] (x : B) (r : ℝ) (n : ℕ) (hr : 0 ≤ r) (hx : ‖x‖ ≤ r) (hn : r < n + 1) : ‖exp x - ∑ k ∈ Finset.range n, ((k.factorial : ℝ)⁻¹) • x ^ k‖ ≤ (r ^ n / (n.factorial : ℝ)) / (1 - r / (n + 1))"
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:fdbcc97420d1d353026163740480b7e46c0f4007d8aa53ecf77e64670e1b0502",
+      "line": 131,
+      "signature": "theorem finite_group_contrast_boundary_iff (t d : ℚ) : (d ^ 2 = 1 - t ∧ Realizable t d) ↔ (t = 0 ∧ (d = -1 ∨ d = 1)) ∨ (t = 3 / 4 ∧ (d = -1 / 2 ∨ d = 1 / 2)) ∨ (t = 1 ∧ d = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteGroupContrastNecessity.signed_boundary_iff_of_psd",
+      "kind": "theorem",
+      "statement_id": "sha256:bfb4b696af9b01ec6552a083cee6acad98475bebeedf82be7ae1e970e4d48646",
+      "line": 290,
+      "signature": "theorem signed_boundary_iff_of_psd {G : Type*} [Group G] [Finite G] (K : Matrix G G ℝ) (hPSD : K.PosSemidef) (hdiag : ∀ a, K a a = 1) (hl : ∀ c a b, K (c * a) (c * b) = K a b) (hr : ∀ c a b, K (a * c) (b * c) = K a b) {g h : G} {d : ℚ} (hd_def : (d : ℝ) = K 1 h - K g h) (heq : (d : ℝ) ^ 2 = 1 - K 1 g) : (d ≠ 0 → 0 ≤ K h (h⁻¹ * g)) ↔ (((K 1 g = 0 ∧ (d = -1 ∨ d = 1)) ∨ (K 1 g = 3 / 4 ∧ (d = -1 / 2 ∨ d = 1 / 2)) ∨ (K 1 g = 1 ∧ d = 0))) ∧ (d ≠ 0 → K h (h⁻¹ * g) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteOrderContrast.abs_rational_coefficient_of_endomorphisms": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteOrderContrast",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteOrderContrast.abs_rational_coefficient_of_endomorphisms",
+      "kind": "theorem",
+      "statement_id": "sha256:1570a7fb3ee342ae34516e86a07b720a1a41071b09899c9c940ab0e811df17fb",
+      "line": 273,
+      "signature": "theorem abs_rational_coefficient_of_endomorphisms {E : Type*} [AddCommGroup E] [Module ℂ E] {U V : End ℂ E} {m n : ℕ} {d : ℚ} (hm : m ≠ 0) (hn : n ≠ 0) (hU : U ^ m = 1) (hV : V ^ n = 1) (hne : U ≠ 1) (hrel : ∀ x, V (U x) - (d : ℂ) • U x = V x - (d : ℂ) • V (V x)) : |d| = 1 ∨ |d| = 1 / 2 ∨ |d| = 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteOrderContrastRealization.sixth_power_realizable_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteOrderContrastRealization",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteOrderContrastRealization.sixth_power_realizable_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8207c4a7d029ffc2e333592b9bacfaf7071db982aa15b56b50a71ce478a2364f",
+      "line": 86,
+      "signature": "theorem sixth_power_realizable_iff (d : ℚ) : SixthPowerRealizable E d ↔ Nontrivial E ∧ (|d| = 1 ∨ |d| = 1 / 2 ∨ |d| = 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/FiniteRankDimensionBound.chainConnected_of_connected": {
       "module": "D5/S3/Quantum/AURICOmega/FiniteRankDimensionBound",
