@@ -381,6 +381,20 @@ $$
 
 固定 $x$ 时，加权成本在顶部本征方向取小。若取优权重在区间内部，最大点的左右斜率夹住零。沿顶部本征空间可选到两成本相等的方向。在端点则可选到由该端点部门主导的方向。因此加权下界可达，补平面可精确消去。在 Antusch、Hinze 和 Saad 表 2 的 $1\,\mathrm{TeV}$ 边际输入盒内，将两部门最轻与次重质量平方各乘 $0\le\varepsilon\le1$，固定重质量与两套质量本征基。所有全局取优基中，顶、底两条重线最接近同一根轮换轴。折半基的试探成本和谱隙将该轴到顶底角平分线的夹角正弦限制在 $6.5\times10^{-4}$ 以内。在这片区域，补平面顶部谱隙大于 $2\times10^{-8}$。用《OMEGA 数学》§5.1 的凯莱坐标移回固定补平面，沿最大本征方向的正交补求逆，就能界定本征方向变化带来的二阶成本。四个实坐标上的每个 $g_w$ 的 Hessian 均大于 $1.8I$（平方破缺除以 $6$）。权重最大值保留这一强凸性，因此全局取优基恰有一组，按列相位和置换识别。取表 2 中心和 $\varepsilon=1$，直接复算得 $D_*\simeq0.05253529227$。 [手工推导、整盒有理界与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7247060586) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14)
 
+**秩一极限附近的共轭相位对齐（手工推导）。** 固定顶底夹角，在实正交单位基 $(t,v,n)$ 中取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$。以 $P_x$ 表示单位向量 $x$ 的投影。令 $a=\varepsilon/2+\tau\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$，其中 $\tau$ 固定。比较 $A=P_t+\varepsilon P_c$ 与 $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$ 所成的两对矩阵。$(C,S)$ 的凯莱坐标为 $\varepsilon/2$。在 $\varepsilon=0$ 处，两对都退化为 $(P_t,P_b)$。正的充分小 $\varepsilon$ 给出简单谱，两套 CKM 矩阵互为共轭，九个模平方相同，而带符号的 Jarlskog 四元组 $J_\pm=\operatorname{Im}(V_{cs}V_{tb}\overline{V_{cb}V_{ts}})$ 的首项分别为 $\mp(18/125)\varepsilon^2$。
+
+用两部门 Frobenius 残量平方和度量对齐的平方代价，遍历公共酉矩阵，把 $(A,B_-)$ 对齐到 $(A,B_+)$，所得最小值记为 $d_{\mathrm{orb}}^2$。重投影的共同稳定子除去公共相位后为 $D_\lambda=\operatorname{diag}(1,1,\lambda)$，其中 $|\lambda|=1$。写 $p=29/12-4\tau$、$q=40/9$，则最小代价和取优矩阵的法向相位满足
+
+$$
+d_{\mathrm{orb}}^2=2\varepsilon^4+
+\left(4\tau-\frac{277}{36}-\sqrt{p^2+q^2}\right)\varepsilon^6+O(\varepsilon^7),
+\qquad \lambda_*\longrightarrow-\frac{p+iq}{\sqrt{p^2+q^2}}.
+$$
+
+纯法向重定相的精确代价为 $4X^2(1-\operatorname{Re}\lambda)+4Y^2(1+\operatorname{Re}\lambda)$，其中 $X=\varepsilon a/(1+a^2)$、$Y=\varepsilon CS/2$，四阶项恒为 $2\varepsilon^4$。恒等试探与重谱隙把任一取优矩阵限制在稳定子的 $O(\varepsilon^2)$ 邻域。相对于 $D_\lambda$ 的残量各自支撑在轻平面，所以与重投影对易子正交。横向反厄米生成元 $K$ 的重代价因而有正定二次下界，而残量给出大小为 $O(\varepsilon^3\|K\|)$ 的线性项。由于取优代价至多等于 $D_\lambda$ 的代价，必有 $K=O(\varepsilon^3)$。
+
+写 $w$ 为 $\varepsilon^{-3}K$ 中把法线映入平面的列。六阶项的横向增量为 $2w^*Mw+4\operatorname{Re}(g^*w)$，平面内的项另给非负二次代价。这里 $M=(P_t+P_b)|_{\operatorname{span}(t,v)}$，$g=(1-\bar\lambda)v/2-i(1+\bar\lambda)s/4$。配方得到增量的最小值 $-2g^*M^{-1}g$，其中 $v^*M^{-1}s=40/9$。它与纯重定相的六阶项相加给出 $4\tau-277/36+p\operatorname{Re}\lambda+q\operatorname{Im}\lambda$。余项在相位圆上是一致的，故所有取优相位均趋向这个线性函数在圆上的唯一极小点。当 $\tau=29/48$ 时，该相位为 $-i$。
+
 **正交端点附近的分角（手工推导）。** 当 $d=\pi/2-\theta=\mu\varepsilon$ 与次重谱同阶时，两条重线各自锁定一个轮换坐标。取端点正交基 $(e_0,e_1,e_2)$，其中 $e_0,e_1$ 为上下型端点重线的单位向量，$e_2$ 垂直于顶底平面。固定上型质量基，把下型端点质量基在该平面内整体转过 $\mu\varepsilon$，使底线朝顶线靠近。令归一次重质量平方为 $a\varepsilon,b\varepsilon$，$\mu,a,b>0$。设 $c,s$ 为上型和下型端点次重单位向量，$c_j,s_j$ 为它们在端点基中的分量。记 $U=a|c_1 c_2|$、$V=b|s_0 s_2|$，即端点基中两部门各自轻块的首阶非对角元模。设 $D_*$ 为在所有复轮换本征基上最小化最大破缺的结果，则
 
 $$
