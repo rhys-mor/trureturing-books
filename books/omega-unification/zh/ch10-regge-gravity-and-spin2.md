@@ -73,6 +73,8 @@ $$
 
 在两段之间，整数闭走计数给出热迹差及其导数的级数。截取到 $100$ 阶，在各区间用最小伯恩斯坦系数扣除有理尾界，可证路径 B 在 $[1,2.9]$ 领先，路径 A 在 $[3,5]$ 领先，而两者之差（B 减 A）在 $[2.9,3]$ 的导数严格为负。因此交点位于 $(2.919,2.920)$ 内且为单根。[全区间有理证书与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/2494#issuecomment-7243426694)
 
+只改标量场的一条扩散权重，换序次数就会改变。取路径 B 中连接四单纯形 $\{0,1,2,5,9\}$ 与 $\{0,1,2,7,9\}$ 的对偶边，把权重由 $1$ 提到 $1+\varepsilon$。在同一等边剖分上，扩散算子于是增加 $\varepsilon vv^{\mathsf T}$，其中 $v$ 是这两个单纯形的坐标向量之差。无权热迹差从 $(7/20)t^6$ 起步。加权后的差在 $t=0$ 的斜率为 $-2\varepsilon$，因为新增的拉普拉斯迹是 $2\varepsilon$。对 $0<\varepsilon\le 10^{-6}$，有理区间界给出恰好两次换序。路径 A 先领先，路径 B 随后领先，最后路径 A 再占优，两次交点都是单根。早交点随 $\varepsilon\to 0^+$ 渐近于 $(40\varepsilon/7)^{1/5}$。取 $\varepsilon=10^{-6}$ 时，它落在 $(0.08,0.12)$。晚交点在整个权重范围内都落在 $(2.9,3)$。[有理证书与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/2532#issuecomment-7243909959)
+
 同一单纯形剖分还承载着离散规范变分。其代数基础是单纯形上边缘算子的幂零性（离散比安基与无旋恒等式的原型）。以下两条恒等式的公理闭包为空。
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="单纯形上边缘算子的零公理幂零律" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
