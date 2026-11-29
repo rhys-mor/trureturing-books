@@ -87,6 +87,44 @@ Here $\operatorname{Frob}_{23}$ denotes any lift from $D_{23}/I_{23}$; its actio
 
 Here $F$ is the non-normal cubic field; the degree-six splitting field instead satisfies $\zeta_H=\zeta_K L_K(s,\psi)L_K(s,\bar\psi)$. Conjugate ideals have the same norm, making the two Hecke series equal even though their characters differ. The [LMFDB number-field entry](https://www.lmfdb.org/NumberField/3.1.23.1) lists the discriminant and Galois group of the same cubic field; its normalized polynomial $y^3-y^2+1$ follows by setting $y=-1/\alpha$.
 
+**A weight-one modular form for the same factor.** This nonabelian example also has a concrete $q$-series description. The following is a manual derivation (`ARGUED`) using classical Hecke theta-series theory, not formalized in this book. Let $\operatorname{Im}z>0$, put $q=e^{2\pi iz}$, and write
+
+$$
+\begin{aligned}
+Q_0(x,y)&=x^2+xy+6y^2,\\
+Q_1(x,y)&=2x^2+xy+3y^2,\\
+Q_{-1}(x,y)&=2x^2-xy+3y^2,\\
+\Theta_Q(z)&=\sum_{(x,y)\in\mathbb Z^2}q^{Q(x,y)}.
+\end{aligned}
+$$
+
+These forms represent the three ideal classes listed above. The generating series counting nonzero integral ideals in each class by norm is the corresponding $(\Theta_Q-1)/2$; the denominator $2$ comes from the unit group $\{\pm1\}$. Order the classes so that $\psi$ takes the values $1,\omega,\omega^2$, where $\omega=e^{2\pi i/3}$. Substitution $y\mapsto-y$ gives $\Theta_{Q_1}=\Theta_{Q_{-1}}$, and $1+\omega+\omega^2=0$ cancels the constant term. Hence
+
+$$
+\begin{aligned}
+g(z)&=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+       \psi(\mathfrak a)q^{N\mathfrak a}\\
+&=\tfrac12\bigl(\Theta_{Q_0}+\omega\Theta_{Q_1}
+                    +\omega^2\Theta_{Q_{-1}}\bigr)\\
+&=\tfrac12\bigl(\Theta_{Q_0}-\Theta_{Q_1}\bigr)
+ =\sum_{n\ge1}a_nq^n.
+\end{aligned}
+$$
+
+Hecke's theta-series theorem turns a nontrivial unramified class character with $\psi^c\ne\psi$ into a normalized cuspidal newform: here its weight is $1$, level $23$, and character $\chi_K=(\frac{-23}{\cdot})$. It is [LMFDB's $23.1.b.a$](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/23/1/b/a/), with the concise product expression
+
+$$
+\begin{aligned}
+g(z)&=\eta(z)\eta(23z)
+ =q\prod_{n\ge1}(1-q^n)(1-q^{23n}),\\
+g(z)&=q-q^2-q^3+q^6+q^8-q^{13}-q^{16}+q^{23}+O(q^{24}).
+\end{aligned}
+$$
+
+Here $\eta(z)=q^{1/24}\prod_{n\ge1}(1-q^n)$. The product identity follows from more than a finite coefficient match: both eta-product congruence conditions modulo $24$ are $1+23=24$, giving the same weight, level, and character, and its orders at the two cusps of $\Gamma_0(23)$ are both $1$. This group has index $24$, so the weight-one Sturm bound is $\lfloor24/12\rfloor=2$; the two forms have the same $q$ and $q^2$ coefficients $1,-1$, proving equality. LMFDB records both this eta product and the CM discriminant $-23$.
+
+The ideal coefficients above give $L(s,g)=\sum_{n\ge1}a_nn^{-s}=L_K(s,\psi)=L(s,\rho)$ for $\operatorname{Re}s>1$, and then by analytic continuation. The arithmetic normalization in weight one already has center $s=1/2$, requiring no shift. For every $p\ne23$, the local factor is $(1-a_pp^{-s}+\chi_K(p)p^{-2s})^{-1}$; the three factorization types of $f$ give $a_p=2,0,-1$, respectively, matching the earlier table. At $23$, the unique prime ideal is principal, so $a_{23^r}=1$ for every $r\ge0$, retaining the local factor $(1-23^{-s})^{-1}$. In particular, $a_{23}=1$ in the expansion retains the ramified contribution.
+
 **What analytic input is actually missing?** Continue with a manual derivation (`ARGUED`). For $m\ge1$ and $p\ne23$, put $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$; at $p=23$, use the invariant line above and put $b_\rho(23,m)=1$. The unramified coefficients are
 
 | Frobenius type | $b_\rho(p,m)$ |
@@ -94,6 +132,8 @@ Here $F$ is the non-normal cubic field; the degree-six splitting field instead s
 | Identity | $2$ |
 | Transposition | $1+(-1)^m$ |
 | Three-cycle | $2$ if $3\mid m$; otherwise $-1$ |
+
+The modular form's Fourier coefficients differ from these power traces. For $p\ne23$, expanding the Euler factor gives $a_{p^2}=a_p^2-\chi_K(p)$, whereas the matrix square has trace $b_\rho(p,2)=a_p^2-2\chi_K(p)$. For example, $p=5$ is inert in $K$: $a_5=0$ and $a_{25}=1$, but $b_\rho(5,2)=2$. Thus $a_{p^m}$ cannot directly replace $b_\rho(p,m)$ in the identity below.
 
 For $\operatorname{Re}s>1$, the Euler product converges absolutely and permits termwise logarithmic differentiation:
 
@@ -116,4 +156,4 @@ The right side converges absolutely, locally uniformly in $\operatorname{Re}s>1/
 
 **Why can these weights not be rewritten using residue classes alone?** The first-power trace on the identity, transpositions, and three-cycles is $2,0,-1$; the quadratic character $\chi_K$ instead gives $1,-1,1$, failing to distinguish the two even types. For example, $47\equiv599\equiv1\pmod{23}$, but $f$ has no root modulo $47$ and modulo $599$ has the three roots $323,348,527$, giving traces $-1,2$, respectively. In fact, fix any modulus $q\ge1$ and put $A=\mathbb Q(\zeta_q)$. The intersection $H\cap A$ is an abelian subextension of $H/\mathbb Q$, hence lies in $K$. The identity and a three-cycle both act trivially on this intersection, so each lifts together with the identity of $\operatorname{Gal}(A/\mathbb Q)$ to $HA$. Applying the [Chebotarev density theorem, Milne, Algebraic Number Theory, Theorem 8.31, p. 147](https://www.jmilne.org/math/CourseNotes/ANT.pdf) to the two conjugacy classes gives, within the same class $p\equiv1\pmod q$, infinitely many unramified primes of each trace $2$ and $-1$. Thus no fixed modulus determines the trace from a residue class; no linear combination of finitely many fixed Dirichlet characters can reproduce it exactly either. This obstructs regrouping the coefficients by congruence classes; the new dihedral prime-sum estimate still requires a separate argument.
 
-This example identifies the same factor requiring new zero control in three languages: cubic Dedekind, imaginary-quadratic Hecke, and two-dimensional dihedral Artin. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. These identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
+This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.

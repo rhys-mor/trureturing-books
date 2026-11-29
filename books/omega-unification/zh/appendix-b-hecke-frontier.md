@@ -87,6 +87,44 @@ $$
 
 这里 $F$ 是非正规三次域；六次分裂域则满足 $\zeta_H=\zeta_K L_K(s,\psi)L_K(s,\bar\psi)$。共轭理想具有相同范数，使两个 Hecke 级数相同，但角色本身仍不相等。[LMFDB 的数域条目](https://www.lmfdb.org/NumberField/3.1.23.1)列出同一个三次域的判别式与 Galois 群；其标准多项式 $y^3-y^2+1$ 可由 $y=-1/\alpha$ 得到。
 
+**同一因子的权一模形式。** 这个非阿贝尔例子还可以直接读成一条 $q$ 级数。以下结合经典 Hecke theta 级数理论作手工推导（`ARGUED`），未在本书形式化。令 $\operatorname{Im}z>0$、$q=e^{2\pi iz}$，并记
+
+$$
+\begin{aligned}
+Q_0(x,y)&=x^2+xy+6y^2,\\
+Q_1(x,y)&=2x^2+xy+3y^2,\\
+Q_{-1}(x,y)&=2x^2-xy+3y^2,\\
+\Theta_Q(z)&=\sum_{(x,y)\in\mathbb Z^2}q^{Q(x,y)}.
+\end{aligned}
+$$
+
+三种型对应上面列出的三个理想类。每个类中的非零整理想按范数计数的生成函数为相应的 $(\Theta_Q-1)/2$；分母 $2$ 来自单位群 $\{\pm1\}$。选取类的次序使 $\psi$ 的值为 $1,\omega,\omega^2$，其中 $\omega=e^{2\pi i/3}$。代换 $y\mapsto-y$ 给出 $\Theta_{Q_1}=\Theta_{Q_{-1}}$，而 $1+\omega+\omega^2=0$ 消去常数项，故
+
+$$
+\begin{aligned}
+g(z)&=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+       \psi(\mathfrak a)q^{N\mathfrak a}\\
+&=\tfrac12\bigl(\Theta_{Q_0}+\omega\Theta_{Q_1}
+                    +\omega^2\Theta_{Q_{-1}}\bigr)\\
+&=\tfrac12\bigl(\Theta_{Q_0}-\Theta_{Q_1}\bigr)
+ =\sum_{n\ge1}a_nq^n.
+\end{aligned}
+$$
+
+Hecke 的 theta 级数定理把非平凡且满足 $\psi^c\ne\psi$ 的无分歧类角色变成归一化尖点新形式：这里权为 $1$，level 为 $23$，特征为 $\chi_K=(\frac{-23}{\cdot})$。它恰是 [LMFDB 的 $23.1.b.a$](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/23/1/b/a/)，也有简洁的乘积式
+
+$$
+\begin{aligned}
+g(z)&=\eta(z)\eta(23z)
+ =q\prod_{n\ge1}(1-q^n)(1-q^{23n}),\\
+g(z)&=q-q^2-q^3+q^6+q^8-q^{13}-q^{16}+q^{23}+O(q^{24}).
+\end{aligned}
+$$
+
+这里 $\eta(z)=q^{1/24}\prod_{n\ge1}(1-q^n)$。乘积恒等式不只靠有限项拟合：eta 乘积的两项模 $24$ 条件均为 $1+23=24$，给出相同的权、level 与特征，在 $\Gamma_0(23)$ 的两个尖点处阶数均为 $1$。该群的指数为 $24$，权一 Sturm 界为 $\lfloor24/12\rfloor=2$；两形式的 $q$、$q^2$ 系数同为 $1,-1$，因此恒等。LMFDB 同时记录了这条 eta 乘积式与 CM 判别式 $-23$。
+
+按上述理想系数定义，在 $\operatorname{Re}s>1$ 有 $L(s,g)=\sum_{n\ge1}a_nn^{-s}=L_K(s,\psi)=L(s,\rho)$，再由解析延拓得到恒等式。权一的算术归一化已经以 $s=1/2$ 为中心，不需要额外平移。对每个 $p\ne23$，局部因子为 $(1-a_pp^{-s}+\chi_K(p)p^{-2s})^{-1}$；$a_p$ 按 $f$ 的三种分解型依次为 $2,0,-1$，与前表一致。在 $23$ 处唯一素理想为主理想，故每个 $r\ge0$ 都有 $a_{23^r}=1$，局部因子仍是 $(1-23^{-s})^{-1}$；特别是展开中的 $a_{23}=1$ 保留了分歧贡献。
+
 **新增解析输入具体是什么？** 仍按手工推导（`ARGUED`），令 $m\ge1$。对 $p\ne23$ 置 $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$；在 $p=23$ 则使用上述不变线，置 $b_\rho(23,m)=1$。未分歧系数为
 
 | Frobenius 型 | $b_\rho(p,m)$ |
@@ -94,6 +132,8 @@ $$
 | 单位元 | $2$ |
 | 换位 | $1+(-1)^m$ |
 | 三循环 | $2$（$3\mid m$），否则 $-1$ |
+
+模形式的 Fourier 系数与这里的幂迹须分清。对 $p\ne23$，Euler 因子的展开给出 $a_{p^2}=a_p^2-\chi_K(p)$，而矩阵的平方迹为 $b_\rho(p,2)=a_p^2-2\chi_K(p)$。例如 $p=5$ 在 $K$ 中惰性，$a_5=0$、$a_{25}=1$，但 $b_\rho(5,2)=2$。因此不能在下式中直接用 $a_{p^m}$ 替换 $b_\rho(p,m)$。
 
 对 $\operatorname{Re}s>1$，Euler 乘积绝对收敛，可逐项取对数导数：
 
@@ -116,4 +156,4 @@ $$
 
 **为何不能只按剩余类重写这组权重？** 一次幂的迹在单位元、换位、三循环上为 $2,0,-1$；二次角色 $\chi_K$ 则为 $1,-1,1$，不能区分两种偶置换。例如 $47\equiv599\equiv1\pmod{23}$，但 $f$ 模 $47$ 没有根而模 $599$ 的三个根为 $323,348,527$，故其迹分别为 $-1,2$。事实上任取固定模数 $q\ge1$，令 $A=\mathbb Q(\zeta_q)$。交域 $H\cap A$ 是 $H/\mathbb Q$ 的阿贝尔子扩张，故包含于 $K$。单位元与三循环在该交域上都平凡，所以二者均能与 $\operatorname{Gal}(A/\mathbb Q)$ 的单位元一起提升到 $HA$。对这两个共轭类应用 [Milne, Algebraic Number Theory, Theorem 8.31, p. 147 的 Chebotarev 密度定理](https://www.jmilne.org/math/CourseNotes/ANT.pdf)，得到同一类 $p\equiv1\pmod q$ 内各有无穷多个迹为 $2$ 与 $-1$ 的未分歧素数。因此迹不能由任何固定模数的剩余类决定；有限组固定 Dirichlet 角色的线性组合也不可能精确给出它们。这个障碍针对按同余类重组系数的办法；新的二面体素数和估计仍须另找论证。
 
-这个例子在三次 Dedekind、虚二次 Hecke 与二维二面体 Artin 三种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
+这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
