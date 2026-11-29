@@ -636,6 +636,15 @@ $$
 
 将试探基代回两部门的原矩阵，可独立取得上界。对保留法线的基，则在二维平面内用加权成本给下界、用实旋转给上界。在表 2 的中心输入与 $\varepsilon=1$ 处，有理区间夹定 $D_{\mathrm{plane}}-D_*$ 约为 $1.124926\times10^{-7}$，二阶近似约为 $7.558872\times10^{-8}$。实际收益超出二阶近似的量介于 $3.690385\times10^{-8}$ 与 $3.690390\times10^{-8}$ 之间。这个双侧界使用中心输入。[二阶推导与整盒横向下降](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [有限尺度区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247212092)
 
+**两套轻谱隙同时闭合时的共轭相位（手工推导）。** 固定顶底夹角，在实正交标架 $(t,v,n)$ 中取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$ 和 $c=(4v+3n)/5$。记 $P_x=xx^*$，令 $A=P_t+\varepsilon P_c$、$B_q=P_b+hP_{Cs+qSn}$，其中 $C=\cos z$、$S=\sin z$、$|q|=1$。当 $\varepsilon=0$ 时，固定 $t,v$ 并将 $n$ 乘以 $\bar q^2$ 的共同酉变换把 $q$ 送到 $\bar q$。当 $h=0$ 或 $z=0$ 时，两组矩阵分别相同。因此，从秩一端点的开邻域上取任意固定的 $C^3$ 共同酉不变量，其共轭相位读数之差在三个坐标平面上都为零。沿三个参数依次应用微积分基本定理即得联合界 $O(|\varepsilon h z|)$，且在单位圆上对 $q$ 一致成立。
+
+当 $0<\varepsilon,h<1$，两套质量平方谱均为简单谱。把 $q$ 换为 $\bar q$ 会逐项共轭 CKM 矩阵，保留全部九个模平方，同时反转 $J=\operatorname{Im}(V_{cs}V_{tb}\overline{V_{cb}V_{ts}})$ 的符号。直接计算重叠得 $J=-(432/3125)CS\operatorname{Im}q$，而对易子行列式给出
+$$
+W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
+    =\varepsilon(1-\varepsilon)h(1-h)J .
+$$
+因此，当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
+
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
