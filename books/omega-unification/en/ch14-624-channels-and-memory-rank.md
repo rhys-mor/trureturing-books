@@ -138,6 +138,12 @@ $$
 
 Since $p_4(x)<0$ and $xI-H\succ0$, the traces agree exactly when $Z=0$. Then $(I-P)H$ annihilates both $U$ and $X$. Their columns span $K$ because the invertible map $xI_K-T$ sends them to $xU-HU$ and $U$. Thus $H$ preserves $K$ and its orthogonal complement, and the physical coupling $p_4(H)^{1/2}U$ lies in $K$. The compression gives the visible response at every frequency, even with arbitrarily many decoupled states. For example, assign four-clock weight $1/32$ to each pole $\pm1/2$, or assign weights $(1/72,5/144,1/72)$ to $(-3/4,0,3/4)$. With $A=0$ and residues $p_4(t)w$, both have four-clock moments $(1/16,0,1/64,0)$, $S(1)=3/32$ and $S(-1)=-1/16$, satisfying both strict contraction tests. The Gram rank is two. At $x=2$ the three spectral lines give a reading $7/1760$ below the two-state prediction. [Residual identity and exact rational calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7239022824)
 
+Can the fifth reading still exclude two hidden states when the four calibration readings also carry measurement error? For the preceding single-port example with three spectral lines, let $\varepsilon_*$ be the smallest possible maximum absolute error in the complex response at the three cube roots of unity, $-1$, and $2$, over strictly contractive two-state models. Refitting both poles and residues gives
+$$
+0.00215607307842130<\varepsilon_*<0.00215607307842133 .
+$$
+If each reading has an error allowance at or below the left endpoint, every two-state model fails at least one of the five tests. The unique response attaining the sharp threshold has poles near $-0.43100936$ and $0.55331209$. The five readings determine a Hankel matrix of order three, and the optimal two-state response uses the entire error allowance at each frequency.
+
 **The range of one exterior reading (hand derivation).** With the four clocks and the visible block fixed, a pair of matrix bounds describes exactly how far the response at $x>1$ can fall below $S_{\min}(x)$. Subtract the cubic contribution from the division of $p_4(t)/(x-t)$, which the four moments already fix, and divide by $p_4(x)$. The resulting reading is $F=U^*(xI-H)^{-1}U$. Set $V=[N_0,N_1]$, $C=N_0-N_2$, and $L=xC-N_1+N_3$. The symbol $\dagger$ denotes inversion on the range and zero on the kernel. Put
 
 $$
