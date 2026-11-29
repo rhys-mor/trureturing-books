@@ -224,6 +224,12 @@ $$
 
 对于闭单位上限下四钟 Gram 奇异的可行增广数据，两端允许的最大矩质量可同时取到。把多项式端点读数与其余三个物理读数合用，便得到 $\Sigma/(1+t^2)$ 的六个矩。将各端端值固定，使相应局域矩二次型最小，便得到端点容量 $C_\pm$。扣除两端容量后，两个局域矩阵的核相同，在 Gram 商上的乘法压缩严格位于区间内部。若原 Gram 商的压缩已满足两个按实际耦合计算的 Schur 不等式，最少隐藏维数就是原 Gram 秩。否则在这个双端口情形下恰多一态。一个有理例的四钟 Gram 秩为三，第五钟校正秩为一。其增广数据恰需五态，因为两个端点都必须保留矩质量。[奇异矩的端点容量与五态例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7238058060)
 
+给定唯一极点 $p$，即使允许可见块变化，两次含误差的矩阵读数也可以确定记忆秩。记响应为 $F(x)=A+(x-p)^{-1}R$，其中 $R=B^*B$。设每个候选留数的正特征值均不小于 $\gamma>0$。对两个异于 $p$ 的实频率 $x,y$，记 $s=(x-p)^{-1}$、$t=(y-p)^{-1}$。若两个模型都能在每次读数的算子范数误差不超过 $\epsilon$ 时拟合同一对读数，就将两模型各自的两钟差值相减。可见块消去，对四项误差应用三角不等式即得 $|s-t|\|R_1-R_2\|\le4\epsilon$。
+
+若 $\operatorname{rank}R_2>\operatorname{rank}R_1$，由维数关系，$R_2$ 的像空间含有一个被 $R_1$ 消去的单位向量。$R_2$ 作用在该向量上所得的范数至少为 $\gamma$，故 $\|R_1-R_2\|\ge\gamma$。因此，误差严格小于 $\gamma |s-t|/4$ 时，所有可行候选的秩相同。这个秩就是完整响应的最小隐藏维数。在给定极点上用 Gram 分解可实现此维数，而任意有限维自伴实现中，极点 $p$ 的留数均经由 $p$ 对应的特征空间分解。
+
+取 $p=0$、$x=1$、$y=2$、$R_1=\operatorname{diag}(1/16,0)$、$R_2=I_2/16$、$A_1=0$ 和 $A_2=\operatorname{diag}(0,-3/64)$，即可达到门槛。两模型的隐藏块均为零，耦合范数均为 $1/4$，故全矩阵范数至多为 $19/64$。两个模型分别需要一个和两个隐藏态。两钟的中点读数分别为 $\operatorname{diag}(1/16,1/128)$ 和 $\operatorname{diag}(1/32,-1/128)$，在各自频率上与两个候选的算子范数距离均恰为 $1/128$。在频率 $4$ 上，两模型的响应相距 $1/32$。加入这一钟，取倒数相差最远的两个频率，可把保证秩区分的门槛提高到 $3/256$。这里的误差界适用于无局域约束的有限维模型中的完整矩阵 $F(x)=xI-R_{\mathrm{vis}}(x)^{-1}$。
+
 设原壳与中转态共同的传播矩阵为 $\mathcal H$，$R_{\mathrm{vis}}(\omega)$ 是预解式 $(\omega I-\mathcal H)^{-1}$ 的可见块。舒尔消元在三个时钟频率 $\omega \in \{1, \zeta_3, \zeta_3^2\}$ 给出可见逆响应 $R_{\mathrm{vis}}(\omega)^{-1} = \omega I - (A_0 + \Delta_D) - B^* (\omega I - H_{\mathrm{aux}})^{-1} B$，其中允许非零修正的旧块位置被限制在 $\operatorname{supp}(\Delta_D) \subseteq \{(u, v) : \|u - v\|^2 \le D\}$。随着截断半径 $D$ 逐步收缩，越来越多对可见站点之间的 Gram 内积被迫固定不变，从而迫使辅助空间维数 $r(D)$ 一级一级向上跃升（完整证书见 [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py)、[`ch39-local-memory-rank.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-local-memory-rank.py) 与 [`ch39-three-clock-symmetric-cutoff.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-symmetric-cutoff.py)）：
 
 | 允许修改旧传播块的平方弦距范围 $D$ | 最小辅助记忆秩 $r(D)$ | 关键代数阻塞机制与精确证书 |
