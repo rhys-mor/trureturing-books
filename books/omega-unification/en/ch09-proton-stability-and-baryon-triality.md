@@ -564,6 +564,13 @@ $$
 $$
 Weighted Cauchy–Schwarz gives this upper bound. At the minimizing $u$, take $q_i$ proportional to $p_i/(1+uk_i)^2$. The first inverse-mass side then equals the sum of the other two, allowing the triangle to close. At the 6.1 IC24 best fit and $m_1=3,10,50\,\mathrm{meV}$, the minimum weights outside the electron are approximately $19.3294\%,6.6178\%,3.4881\%$, respectively. A model that fixes the Majorana phases may require a larger tilt. [NuFIT 6.1 inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
 
+What does the charge tilt cost in the charged-lepton mass term? Let $M$ be the observed Dirac mass matrix, let $P$ be the rank-one left-handed charge projector and allow the right-handed charge line $R$ to vary freely. If exact charge symmetry forbids mass entries between the two charge sectors, the required symmetry-breaking entries have minimum squared Frobenius norm
+$$
+\min_{R}\{\|PM(1-R)\|_F^2+\|(1-P)MR\|_F^2\}
+=\operatorname{tr}(PMM^\dagger)+\lambda_{\min}\!\left[M^\dagger(1-2P)M\right].
+$$
+The minimum ranges over all right-handed rank-one projectors. If the left-handed direction has electron weight at least $1/2$ and realizes the inverse zero in the normal-order boxes above, the required breaking norm exceeds $0.48453\,\mathrm{MeV}$ for the rounded charged masses of this section. Write $\eta=1-\langle e|P|e\rangle$, with $\eta>0.024395$ as established above. The off-diagonal block of the mass square has norm at least $(m_\mu^2-m_e^2)\sqrt{\eta(1-\eta)}$. Removing the two charge-violating blocks leaves a matrix of operator norm at most $m_\tau$. Comparing its mass square with the observed one gives the bound. The restriction on near-electron left-handed solutions thus survives free rotation of the right-handed charge.
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
