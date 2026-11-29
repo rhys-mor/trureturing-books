@@ -269,6 +269,27 @@ The concrete $3 \times 3$ identity Gram matrix of [@thm-ch11-peter-weyl-chi012-o
 
 ---
 
+::: {.example #ex-ch11-two-adic-five-node-pairs title="When two prescriptions require exactly five two-adic nodes"}
+**Hand derivation.** Take the squared-norm-seven quaternion sphere over $\mathbb Q_2$ and prescribe two actual quaternions with distinct scaled scalar squares $a,b$, where $x=4w^2=28\kappa$. If either value is zero modulo eight, or both are four modulo eight, reproducing the spin-$0,1,2$ Haar Gram matrix requires exactly five distinct $x$ values. Any three values from the fixed set $\{1,17,33,49\}$ that avoid the prescriptions complete the rule with five nonzero weights.
+
+Extend the rational moment functional of this chapter to a $\mathbb Q_2$-linear functional $L$. In the variable $x$, the moments of degrees zero through four are $(1,7,98,1715,33614)$. The character products span the polynomials of degree at most four, so matching these five moments is equivalent to reproducing the Gram matrix of [@thm-ch11-peter-weyl-chi012-orthonormal].
+
+If any quaternion coordinate has negative valuation, multiply all four coordinates by $2^m$, where $-m$ is the least valuation. Their squared sum is $7\cdot2^{2m}$. Reduction modulo four forces all four scaled coordinates to be odd, and reduction modulo eight then gives $m=1$. Hence $x\equiv1\pmod8$. For integral coordinates, an even scalar gives $x\equiv0\pmod8$ and an odd scalar gives $x\equiv4\pmod{32}$.
+
+For four roots with elementary symmetric sums $e_j$, apply $L$ to their monic polynomial. The result is $33614-1715e_1+98e_2-7e_3+e_4$. If $k$ roots are one modulo eight and the other roots have sum $s$, the result reduces to $6+5s,3+7s,2+2s,4+7s,3$ for $k=0,1,2,3,4$, respectively. Since $s$ is zero or four modulo eight, only the root residues $(1,1,1,4)$ give zero modulo eight. A rule on at most four nodes requires zero because the support polynomial vanishes at each node. For fewer than four nodes, multiply that polynomial by enough factors of $X$ to reach degree four. The prescribed residues are incompatible with the sole allowed pattern, so at least five nodes are necessary.
+
+Every pool value $t$ is one modulo sixteen, so both $\sqrt t$ and $\sqrt{26-t}$ exist in $\mathbb Q_2$ and $(\sqrt t,1,1,\sqrt{26-t})/2$ gives a supplemental quaternion. At least three pool values avoid the prescriptions. Keep the prescribed quaternions and assign the Lagrange weights to the five distinct values $x_i$.
+
+$$
+\lambda_i=\frac{L\bigl(\prod_{j\ne i}(X-x_j)\bigr)}{\prod_{j\ne i}(x_i-x_j)}.
+$$
+
+Interpolation gives the five exact moments. After deleting a supplemental node, the numerator still contains both prescribed roots and is nonzero modulo eight. After deleting a prescribed node, a remaining prescribed value of four modulo eight calls for two more binary digits. The three supplemental roots are all one modulo sixteen. Replacing them by one in succession changes the contraction by a multiple of sixteen times an even number, since each remaining cubic is $X(X-1)^2$ modulo two and $L(X^3+X)=1722$ is even. The remaining prescribed value is four modulo thirty-two, so the numerator is congruent to $L((X-4)(X-1)^3)=22992\equiv16\pmod{32}$. In every other case the numerator is already nonzero modulo eight.
+
+For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,b=16$. Appending $17,33,49$ gives the weights $49217/92160,\ 19117/8415,\ -3815/2048,\ 2191/34816,\ -1207/202752$ in that order.
+:::
+
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].
