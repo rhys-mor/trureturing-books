@@ -1472,6 +1472,19 @@
       "line": 272,
       "signature": "theorem golden_resource_unique_optimum {n : ℕ} (hn : 1 ≤ n) : goldenResourceObjective (1 / 25) n ≤ goldenResourceObjective (1 / 25) 5040 ∧ (goldenResourceObjective (1 / 25) n = goldenResourceObjective (1 / 25) 5040 ↔ n = 5040)"
     },
+    "D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant.det_cauchyMatrix": {
+      "module": "D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant",
+      "name": "D5.S3.Arith.Lattices.HilbertSmith.CauchyDeterminant.det_cauchyMatrix",
+      "kind": "theorem",
+      "statement_id": "sha256:0fcddd12ce7eed2525cd154b61a6d0501026bb4717abe3e8c33a68e9aab8be89",
+      "line": 85,
+      "signature": "theorem det_cauchyMatrix {k : ℕ} (x y : Fin k → K) (hs : ∀ i j, x i + y j ≠ 0) : (cauchyMatrix x y).det = orderedDifferences x * orderedDifferences y / cauchyDenominator x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_invariant",
@@ -14412,6 +14425,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/DihedralKernelReduction.attainable_iff_profile": {
+      "module": "D5/S3/Quantum/AURICOmega/DihedralKernelReduction",
+      "name": "D5.S3.Quantum.AURICOmega.DihedralKernelReduction.attainable_iff_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:d6371efce18efb9c8041419372d4beb1cd6fb9bbcb4e931b5edb2f0e1c5f89fe",
+      "line": 336,
+      "signature": "theorem attainable_iff_profile (t J : ℝ) : (∃ (G : Type u) (_ : Group G) (K : G → G → ℝ) (g h : G), IsKernel K ∧ overlap K g = t ∧ discrepancy K g h = J) ↔ ∃ F : Cyclic 0 → ℝ, IsProfile F ∧ F (Multiplicative.ofAdd 1) = t ∧ 1 - F (Multiplicative.ofAdd (2 : ZMod 0)) = J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/DihedralKernelReduction.dihedral_profile_transfer": {
+      "module": "D5/S3/Quantum/AURICOmega/DihedralKernelReduction",
+      "name": "D5.S3.Quantum.AURICOmega.DihedralKernelReduction.dihedral_profile_transfer",
+      "kind": "theorem",
+      "statement_id": "sha256:d6371efce18efb9c8041419372d4beb1cd6fb9bbcb4e931b5edb2f0e1c5f89fe",
+      "line": 313,
+      "signature": "theorem dihedral_profile_transfer {G : Type*} [Group G] {K : G → G → ℝ} (hK : IsKernel K) (g h : G) (n : ℕ) (hn : g ^ n = 1) : ∃ F : Cyclic (2*n) → ℝ, F (Multiplicative.ofAdd 1) = overlap K g ∧ 1 - F (Multiplicative.ofAdd (2 : ZMod (2*n))) = discrepancy K g h ∧ IsProfile F ∧ (RationalEntries K → ∀ k, ∃ q : ℚ, F k = (q : ℝ)) ∧ (let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/DimensionRankRealization.continuous_tri_quaternionModel": {
       "module": "D5/S3/Quantum/AURICOmega/DimensionRankRealization",
       "name": "D5.S3.Quantum.AURICOmega.DimensionRankRealization.continuous_tri_quaternionModel",
@@ -14532,6 +14571,19 @@
       "statement_id": "sha256:d262113575d5c2b34079d92c043ec0b832cc8457866f21cdbfcc5bfd7e51e791",
       "line": 105,
       "signature": "theorem gramRankLE_iff_hasFeatureRank {M : Type*} (C : TernaryComparison M) (r : ℕ) : C.GramRankLE r ↔ C.HasFeatureRank r"
+    },
+    "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap",
+      "name": "D5.S3.Quantum.AURICOmega.IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:465fb12541f4e14267755220f1ef9f19ffb5e45c6b073ccace3f1c6de4357d4a",
+      "line": 143,
+      "signature": "theorem integer_gram_unequal_cap_nonneg_iff (P Q : ℤ) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hPQ : 1 ≤ P + Q) {x y : R} (hyx : y ≤ x) : (∀ p q r : ℤ, |p| ≤ P → |q| ≤ Q → 0 ≤ ((p : R) + (q : R)) ^ 2 + (r : R) ^ 2 + 2 * (r : R) * ((p : R) * x + (q : R) * y)) ↔ 2 * (↑(min P Q) : R) * (x - y) ≤ 1 ∧ (↑(min P (Q + 1)) : R) * (x - y) ≤ 1 - y ∧ (↑(min Q (P + 1)) : R) * (x - y) ≤ 1 + x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.exists_integer_gram_gap_iff": {
       "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity",
@@ -27817,6 +27869,14 @@
       "statement_id": "sha256:db4e46e74ee00801b8429452173160860d3d486955c18142ca6d4ae7401fd518",
       "line": 141,
       "signature": "theorem recurrence_endpoint_observability (n : ℕ) (hn : 1 ≤ n) (t b : ℝ) (y : ℕ → ℝ) (hzero : y 0 = 0) (hrec : ∀ j, j + 2 ≤ n + 1 → y (j + 2) = t * y (j + 1) - y j) (hboundary : y (n + 1) = b * y n) : (∑ j ∈ Finset.range n, y (j + 1) ^ 2) ≤ (1 + |b|) ^ 2 * (n : ℝ) ^ 3 * y n ^ 2"
+    },
+    "D5/S3/Quantum/Matrix/JacobiEndpointResolvent.firstColumn_eq_zero_iff": {
+      "module": "D5/S3/Quantum/Matrix/JacobiEndpointResolvent",
+      "name": "D5.S3.Quantum.Matrix.JacobiEndpointResolvent.firstColumn_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f1236c310861ea59c6c2568accea80fede493741c230af5ebc1609936dc8b86e",
+      "line": 298,
+      "signature": "theorem firstColumn_eq_zero_iff [NeZero n] (H : Matrix (Fin n) (Fin n) K) (z : K) (hH : IsTridiagonal H) (hInv : ∀ j : Fin n, IsUnit (tail (spectralShift H z) j).det) (i : Fin n) : firstColumn (spectralShift H z) i = 0 ↔ ∃ j : Fin n, j < i ∧ bond H j = 0"
     },
     "D5/S3/Quantum/Matrix/NumericalRange.blochPure_norm": {
       "module": "D5/S3/Quantum/Matrix/NumericalRange",

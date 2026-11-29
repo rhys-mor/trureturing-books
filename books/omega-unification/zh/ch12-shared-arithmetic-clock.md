@@ -353,7 +353,7 @@ $$
 0.02833468<D_H<0.02835970.
 $$
 
-这是全谱基准。在黎曼假设下，对固定哈尔窗的每个 $H\ge1$ 可取 $b_H=4.98$，故 $a=4\pi^2b_H=19.92\pi^2$（PROVED / CERT）。当 $L_H\ge2a=39.84\pi^2$ 时，严格尾和至少为 $cL_H/H$ 的六分之一；当 $L_H\ge3a=59.76\pi^2$ 时，至少为三分之一。对 $H>H_{\mathrm{env}}=2\pi\exp(59.76\pi^2-1)$，绝对误差尾和包络为正；对 $T>T_{\min}=2\pi\exp(19.92\pi^2+1)$，有 $cm(T)>b_HT$。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [Hasanalizade、Shen 与 Wong，推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032) · [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+这是全谱基准。黎曼假设下，固定哈尔窗对每个 $H\ge1$ 均可取 $b_H=4.65$，从而 $a=4\pi^2 b_H=18.60\pi^2$（PROVED / CERT）。当 $L_H\ge2a=37.20\pi^2$ 时，严格尾和至少为 $cL_H/H$ 的六分之一；当 $L_H\ge3a=55.80\pi^2$ 时，至少为三分之一。对 $H>H_{\mathrm{env}}=2\pi\exp(55.80\pi^2-1)$，绝对误差包络为正；对 $T>T_{\min}=2\pi\exp(18.60\pi^2+1)$，有 $cm(T)>b_HT$。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [Hasanalizade、Shen 与 Wong，推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032) · [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 **起始高度 $H=100$ 的入窗读数（`CERT / ARGUED`）。** 记 $s=H/\gamma$。若 $s$ 均匀分布，单位尺度核 $(1+s^2)^{-1}$ 的均值为 $\pi/4$。对第 2 章的实际相位窗，区间运算与全谱尾界给出
 
@@ -512,6 +512,41 @@ $$
 
    每个区间 $(48i,48i+32]$ 可选一个参考零点。前十个区间直接核证，其余由本章的零点计数误差界覆盖。用 $z=r^2$ 上分母 $\prod_{j=1}^m(z+j^2)$ 的有理拉格朗日插值，可取 $S_m=113m(m+1)^{10/3}(20100)^m$，并有 $w_m^{-1}\le S_2[48(m+1)+32]^2$。所以随 $m$ 增大，充分尺度至多按 $m^{19/6}(20100)^{m/2}$ 的阶增长。相位筛选的显式起始高度、最小充分尺度的增长率，以及附带驻定性或效率约束的精确匹配，仍属开放问题。
 
+   在黎曼假设下，固定参考纵坐标 $s>0$，若概率分布在开间隙 $|r^2-s^2|<h$ 上无质量，$0<h\le1$，那么精确匹配前 $m$ 个刻度必有
+   $$
+   m\le C_s\bigl(1+\log(1/h)\bigr)^\beta,\qquad
+   \beta=1+\frac{2.010707}{\pi}.
+   $$
+   常数 $C_s$ 对候选权重与支撑统一。对固定分界 $9$ 的三窗模型，若第二钟在参考点有固定角缺口 $\cos(\omega As)\le\cos(\pi/16)-\eta$，其中 $\omega=\arccos(1-804/1734)-\arccos(1-244/1734)$，取 $h=\min\{1,s\eta/[2(1+\omega A)]\}$。于是这类尺度上的长前缀精确匹配要求 $A\ge\exp(c_{s,\eta}m^{1/\beta})$。 [三窗角限制](ch13-winding-ladder-and-joint-vacuum.md)
+
+   有理分离函数含因子 $h^2-(r^2-s^2)^2$，在目标间隙外非正。在不超过高度 $T$ 的其余不同参考纵坐标处放平方零点，并用交错极点块控制尾部。取有限列正整数乘数 $d_i$，记其长度为 $N$，平均值为 $\bar d=N^{-1}\sum_i d_i$，且令
+   $$
+   C(\mathbf d)=e\bar d\,\sup_{\theta\in\mathbb R}
+   \left(\prod_{i=1}^N\frac{|\sin(d_i\theta)|}{d_i}\right)^{1/N},
+   \qquad C_*=\inf_{\mathbf d} C(\mathbf d).
+   $$
+   对任意 $c>C_*$，先固定一列满足 $C(\mathbf d)<c$ 的乘数。把连续的极点索引分成若干段，每段给第 $i$ 块分配 $d_i$ 对对称索引。当调和和达到 $Nc/T$ 时结束一组 $N$ 块。每组的末索引至少以公比 $e^{Nc/T}$ 增长，故超出定额的调和和总量有统一上界。对充分大的 $T$，当 $r>T$ 时，一组在 $s$ 归一的平方滤子 $(\sin(\sum_{j\in J_i}\arctan(r/j))/r)^2$ 的乘积至多为 $e^{-2N}(T/r)^{2N}$。每个平方滤子在 $r^2$ 中为有理函数，各块索引互不相交，所以极点简单。
+
+   零点计数与分部求和给出其余尾部预因子的对数上界 $(2/\pi)T\log T+O_s(T)$。取 $T$ 至少为 $\log(1/h)$，用 $(1/\pi)T\log T+O_s(T)$ 块压住负尾部。最后一个极点的阶为 $O(T^{1+c/\pi})$，常数依赖选定的乘数列与 $s$。部分分式展开将分离函数写成相应前缀的刻度与常数的线性组合。 [OmegaMath 累计零点计数](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.lean#L128)
+
+   成本满足
+   $$
+   2e^{1/(2870000000\pi)}
+   \le C_*\le\frac{48597724283}{351982350720}
+   e^{21431953643/8001504000}<2.010707.
+   $$
+   上界取整数节点间的正差作乘数。Vandermonde 矩阵的 Hadamard 不等式给出依赖这些差值算术平均与几何平均之比的上界。在 $[0,1]$ 上按密度 $347/2520+(31/4)v-30v^2+117v^3-167v^4$ 抽取节点，其中 $v=x(1-x)$。对该比值取对数后用 Jensen 不等式，再用有理节点逼近选定构型。
+
+   下界先把乘数归一到均值一，再由圆盘上的 $N$ 阶 Schwarz 不等式得 $C\ge2$。若一列成本趋于 $2$，调和平均值性质使 Schwarz 商的归一对数在上半圆盘趋于零。沿虚轴取极限，得到归一乘数的弱极限 $D$ 满足 $\mathbb E[yD\coth(yD)]=\sqrt{1+y^2}$。双曲余切的部分分式决定 $D/\pi$ 的各阶偶矩。Möbius 反演给出 $[0,1]$ 上具有相应加权矩的唯一测度，其密度在 $2/41$ 附近为负。为量化这一矛盾，用局部支撑于倒数区间附近的平滑函数作 Möbius 加权和，检验每个有限正弦乘积的正实零点。Jensen 公式控制大乘数的贡献，Green 恒等式用 $\log(C/2)$ 控制零点测度的偏差。精确成本与指数 $1+C_*/\pi$ 下的固定缺口界仍然开放。
+
+   无固定角缺口时，黎曼假设仍给出统一必要界。令 $\omega_-=\arccos(1-804/1734)-\arccos(1-724/1734)$ 为两钟相位差的频率。通过筛选的纵坐标在此相位差上的余弦至少为 $\cos(\pi/8)$。对大的 $A$，一致 Landau 界与累计零点计数给出参考纵坐标 $6<s\le V$，其在频率 $\omega_- A$ 下的余弦小于 $1/2$，其中 $V=O(e^{\omega_- A/2}(1+A)^2)$。因此区间 $|r^2-s^2|<(1+\omega_- A)^{-1}$ 被排除。
+
+   取 $T$ 为 $V(1+\log V)^2$ 的足够大固定倍数。由间隙大小控制不超过 $2V$ 的零点因子，其对数尾界贡献为 $O(T)$。其余零点给出与固定 $s$ 相同的首项 $(2/\pi)T\log T$。极点滤子中的 $s/T$ 一致趋于零，归一误差由严格余量 $c>C(\mathbf d)$ 吸收。由 $\log m\le\beta\log T+O(1)$ 得
+   $$
+   A\ge\frac{2}{\beta\omega_-}\log m-O(\log\log m).
+   $$
+   该界对长精确前缀的尺度与概率权重统一。最优统一增长率仍开放。 [OmegaMath 一致 Landau 估计](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572)
+
    在书中尺度 $A_0=2{,}903{,}600{,}000$ 附近的 $|A-A_0|\le0.004$ 上，前二十九项的最大误差严格大于 $1.8\times10^{-38}$，前三十项的下界为 $3.9\times10^{-38}$。令 $z=r^2$、$a_i=\gamma_i^2$、$h=5\times10^{-8}$。第二只钟排除 $[a_1-h,a_1+h]$，故 $(h^2-(z-a_1)^2)\prod_{i=2}^9(z-a_i)^2/\prod_{j=1}^m(z+j^2)$ 在允许支撑上非正。将其写成读数核各减一的线性组合，用参考期望除以系数绝对值之和，即得误差下界。[OmegaMath 傅里叶唯一性](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Analysis/FourierTestSeparation.lean#L29)
 
 2. **高斯慢时钟无对数二次亏损、$\mathrm{I}$ 型精确 BKM 系数、有限维 $H^1$ 锐判据与有质量光锥菱形控制（PROVED / CERT / OPEN）**：在连续交叉积核上，取忠实正规参考态 $\phi$ 与正规目标态 $\omega$（在 $\xi_\omega$ 下对 $L = -\log\Delta_{\phi|\omega}$ 假定 $\mathbb{E}L^2 < \infty$），配备实高斯位置密度 $q_\varepsilon = |f_\varepsilon|^2$（方差 $\varepsilon^{-2}$）的正规保单位全正时钟信道 $z \mapsto E(f_\varepsilon(X) z f_\varepsilon(X))$ 满足精确迹熵恒等式 $\mathcal{R}_{f_\varepsilon} := D_M(\omega \Vert \phi) - D_{\mathrm{core}} = \frac{\varepsilon^2}{2}\operatorname{Var}(L) - D_\tau(B \Vert B_*)$，从而 $0 \le \mathcal{R}_{f_\varepsilon} \le \frac{\varepsilon^2}{2}\operatorname{Var}(L)$（对任意满足 $D(q \Vert q(\cdot + a)) \le K a^2$ 且对数期望可积的缩放位置轮廓 $q_\varepsilon(x) = \varepsilon q(\varepsilon x)$ 则给出 $K\varepsilon^2\operatorname{Var}(L)$）。对可分空间 $\mathrm{B}(\mathcal{H})$ 上具有忠实参考态 $\rho_\phi > 0$（$A = \log\rho_\phi$，$C = \log\rho$ 支集上定义）且二阶对数矩 $\mathrm{Tr}\,\rho A^2, \mathrm{Tr}\,\rho C^2 < \infty$ 有限的任意 $\mathrm{I}$ 型态对（涵盖无需 Fock 截断的有限模及耦合混态高斯 CCR 态），高斯慢时钟极限精确成立（`#3146`）：
@@ -539,10 +574,10 @@ $$
 
 在前述已冻结的公共正则 CCR 实现、协方差正性与强制性前提下（`nullDiamond_full_space_excitable_{4D,5D}`、`nullN{,5D}_coercive`），球谐函数同时对角化两个高斯协方差与辛形式，使相对模对数方差按四维重数 $2\ell+1$ 与五维重数 $(\ell+1)^2$ 可加。将 Simpson–Peano 加权迹范数上界（Peano 核 $(1-t)^3(1+3t)/72$，定向径向 Gram 覆盖 $\ell\le12$ 且四维取 $j<5$、五维取 $j<10$ 截断）与单次联合 $0\le\ell\le8$ 帐篷同相 Donald Fisher 下界（$x=0.45$，并与一模及二模 Fock 精确系数 $0.20467$、$0.24406$、$0.41137$ 交叉核验）相结合，把 $ML=1$ 连续体夹逼分别收窄 $89\times$ 与 $26\times$ 至 **$[K_4^-(1),K_4^+(1)]\subset(0.00211,0.412)$**（独立复核 $(0.00267,0.397)$）与 **$[K_5^-(1),K_5^+(1)]\subset(0.000893,0.185)$**（独立复核 $(0.00103,0.178)$）；$\mathrm{III}$ 型精确系数仍属 `OPEN`。
 
-黎曼假设下，固定哈尔窗对每个 $T\ge1$ 满足 $|A_W(T)-cm(T)|<4.98T$，归一化的方向 Vaaler 上极限为 $<0.087$（PROVED / CERT / OPEN）。全局 $o(T)$ 余项仍为 OPEN。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+黎曼假设下，固定哈尔窗对每个 $T\ge1$ 满足 $|A_W(T)-cm(T)|<4.65T$。利用带符号的图面相位导数与解析平均，方向 Vaaler 上极限为 $<0.060$（PROVED / CERT / OPEN）。$o(T)$ 余项仍为 OPEN。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
-在相同的共同 CCR、强制性及高斯连续核假设下，直到 $\ell=12$ 的每个实球谐模式内，五个同中心径向帐篷函数对应的正交分量可交换，因为其径向傅里叶乘积为偶函数。保留精确时钟重叠的高斯系综给出趋于 $1/12$ 的 Fisher 系数。两个 Wick 预解式因子满足互补恒等式，将 $K_D^+(1)$ 的加权迹范数上界缩小为原来的四分之一，即 $\frac{\pi^2}{16}\sum_\ell d_\ell\|BT_\ell B\|_1^2$。$ML=1$ 时定向区间为 $[K_4^-(1),K_4^+(1)]\subset(0.0075,0.10285)$ 和 $[K_5^-(1),K_5^+(1)]\subset(0.00309,0.04614)$（PROVED / CERT / OPEN）。两个区间的端点比均低于 $15$，精确物理极限仍为 OPEN。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+在相同的共同 CCR、强制性及高斯连续核假设下，直到 $\ell=20$ 的每个实球谐模式中的七个同中心径向帐篷函数给出相互对易的正交分量。对具有 BKM 二阶变分的先验，相干标签 Fisher 系数的上确界为 $1/12$，高斯先验可趋近此值。$K_D^+(1)$ 的加权迹范数上界为 $\frac{\pi^2}{16}\sum_\ell d_\ell\|BT_\ell B\|_1^2$，是分别估计两个外侧预解式因子时所得上界的四分之一。$ML=1$ 时的区间为 $[K_4^-(1),K_4^+(1)]\subset(0.00778,0.10285)$ 与 $[K_5^-(1),K_5^+(1)]\subset(0.00331,0.04614)$（PROVED / CERT / OPEN）。精确物理系数仍为 OPEN。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
-对于黎曼假设下的容量问题，任意归一化非负有理张成空间竞争函数的 $\log R$ 的 Abel 平均，将每个分子根的贡献化为一个根互为倒数的二次圆周多项式。分子根的贡献非负。当竞争函数按完整的 ζ 零点重数消去阈值以下的纵坐标时，其连续尾部的对数增益为 $O(m^{2/3})$，这一结论也适用于精确的振荡极点块乘积。缺失的消去贡献与在零点之间取值的非负对数积分，定量刻画了在实际零点取值时超越该阶所需的增益（PROVED / OPEN）。无约束的 $-\log W_m$ 增长仍为 OPEN。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+对于在实际零点取值的有理竞争函数，每个满足 $\Re\rho\le A^2$ 的分子根都在尾部贡献一个非降因子。若所有分子根均满足此条件且 $A\ge50$，与右侧零点纵坐标比较可得 $E_A(R)\le(2m+2)\log(1+100/A)$。当完全消去且 $A=m^{2/3}$ 时，Abel–Jensen 不等式把该类竞争函数在实际零点上的对数增益限制在 $O(m^{2/3})$（PROVED / CERT / OPEN）。无约束的 $-\log W_m$ 增长仍为 OPEN。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 回顾全章，共同算术钟像一把冷酷的卡尺，把“靠外加平滑先验顺手解释四问”的幻想量得支离破碎。逆平方幂律、单调效率、高斯行列式、吉布斯三角重标、短回路相干与单次量子后选择无一幸免；哪怕强行校准出八点或二十三点支撑，留出的第七项 $35$ 位码与 $5.57\%$ 以上的 $\mathrm{CP}$ 亏损（八点 $6.0833\%$，属于那份名单，换一组八枚零点即可压到 $10^{-6}$ 以下；二十三点在固定第六项与 $|V_{cb}|^2$ 偏移后的下端，那里的亏损才是被指定的偏移强迫的）也立刻拉响警报。既然从外部给零点贴概率标签的路线处处触壁，我们就必须转向壳体内部：能否直接用十九点贝伦德球壳自带的 $529$ 个三角面构造一个**内禀双钟变分作用量**，让能量极小化本身把系统拉进三窗与参考夸克混合的联合真空？这正是[第十三章](ch13-winding-ladder-and-joint-vacuum.md)要攀登的陡峭阶梯。

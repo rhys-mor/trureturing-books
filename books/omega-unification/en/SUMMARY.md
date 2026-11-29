@@ -22,6 +22,7 @@
 - [Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions](ch08-flavor-hierarchy-and-ckm.md)
   - [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md)
 - [Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules](ch09-proton-stability-and-baryon-triality.md)
+  - [9.2 Lepton Occupation and Operator Dimension at Fixed Baryon-Number Change](ch09-s02-lepton-occupation.md)
   - [Shell-Triality Algebra and Discrete Anomaly Inflow](ch09-shell-algebra-and-inflow.md)
   - [Spectral Grading and Auxiliary-Current Probes](ch09-spectral-grading-and-current-probes.md)
 
