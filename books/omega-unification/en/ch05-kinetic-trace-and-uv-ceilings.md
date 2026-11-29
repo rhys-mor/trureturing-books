@@ -89,6 +89,26 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    These readings determine the mass spectrum and its multiplicities at a fixed background. For squared masses $m_i+t_i s$, changing $t_i$ preserves the gauge heat trace at every cutoff when $s=0$. Identifying the slopes requires a response to the background. See [Section 6.1](ch06-higgs-portals-and-electroweak-scale.md#sec-ou-ch06-s01).
 
+   **Extrapolating to a smaller inverse cutoff with a third reading (hand derivation, ARGUED).** Fix the positive spectral weights and take $h>0$ and $0<p<r<u_0/h$. The two balance readings $S(u_0),S(u_0+h)$ fix the normalization $A=S(u_0)>0$ and the mean $m=S(u_0+h)/A$ of $x=e^{-hy}$ under the thermal weights. Fixing the finite reading $S(u_0-ph)$ fixes the negative-power moment $R=S(u_0-ph)/A$. The normalized prediction $S(u_0-rh)/A$ is the expectation of $f(x)=x^{-r}$. Write $g(x)=x^{-p}$ and let $T_{a,c}(k)$ be the expectation of $k$ under the two-point law at nodes $a,c$ with $a\le m\le c$ and $a<c$, using weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$.
+
+   A cap $Y>0$ on the squared mass ratio gives $x\in[b,1]$ with $b=e^{-hY}$. Jensen's inequality and the endpoint chord give $b\le m\le1$ and $g(m)\le R\le T_{b,1}(g)$. Equality at the lower bound concentrates the thermal weight at $m$. Equality at the upper bound confines it to $b,1$, with weights fixed by the mean. Between those bounds, strict convexity makes $T_{b,t}(g)$ strictly increasing in $t$ and $T_{s,1}(g)$ strictly decreasing in $s$. The equations $T_{b,t}(g)=T_{s,1}(g)=R$ determine unique $t\in(m,1)$ and $s\in(b,m)$ and give feasible spectra. The normalized reading at the smaller inverse cutoff ranges over exactly
+
+   $$
+   [\,T_{s,1}(f),\ T_{b,t}(f)\,].
+   $$
+
+   Choose $H(x)=\alpha+\beta x+\gamma g(x)$ to match $f$ at $a,c$ and the slope of $f$ at $c$. Subtracting the tangent at $c$ gives a unique $\gamma$ because the tangent error of $g$ at $a$ is positive by strict convexity. For the error $E=f-H$,
+
+   $$
+   \frac{E''(x)}{g''(x)}=\frac{r(r+1)}{p(p+1)}x^{p-r}-\gamma .
+   $$
+
+   The right side is strictly decreasing and has at most one zero, which is simple if it exists. By Rolle's theorem with multiplicities, $E$ has at most three zeros. The interpolation conditions account for all three, so $a$ is a simple root and $c$ is double. Since $x^r E(x)\to1$ as $x\downarrow0$, the error changes from positive to negative only at $a$. Taking $(a,c)=(1,s)$ gives the lower bound and taking $(a,c)=(b,t)$ gives the upper bound. Both integrals use only the fixed $1,m,R$. Equality confines each spectrum to its two contact nodes, and mixtures of the extremizing spectra give all intermediate readings.
+
+   With the cap removed, if $0<m<1$ and $R>g(m)$, the node $s\in(0,m)$ still gives the same attained lower bound. Mix the mean-$m$ law on $\{a,1\}$ with the point at $m$, taking weight $\lambda_a=(R-g(m))/(T_{a,1}(g)-g(m))$ on the two-point law for sufficiently small $a>0$. The mean and negative-power moment stay exact. The heavy node $a$ contributes at least $(R-g(m))(1-m)a^{p-r}$ to the target, which diverges as $a\downarrow0$. Mixing spectra whose target moments reach at least $2^n$ with weights $2^{-n}$ for $n\ge1$ gives the same three finite readings and an infinite target. At $R=g(m)$ the spectrum always occupies just one level.
+
+   For example, take $u_0=4h$, $p=2$, $r=3$ and $b=1/4$. Put multiplicities $(40625,512)$ at nodes $(2/5,1)$ in one tower and $(65536,6561)$ at nodes $(1/4,2/3)$ in the other. Both give $(S(2h),S(4h),S(5h))=(7012,1552,928)$ and attain the sharp endpoints $16762$ and $20758$ at $h$, respectively. An observed $S(h)$ outside this interval would rule out the fixed-positive-weight model with these three readings and the stated mass cap. With the cap removed, the same three readings still force the lower bound $16762$ and permit arbitrarily large values.
+
 2. **Single-scale value + slope matching for the light Higgs**.
    Matching both value $S$ and first derivative $M_1$ at $u = 1$ for a single light Higgs doublet $H$ forces $\sum_j e^{-y_j} = e^{-y_H}$ (hence $y_j \ge y_H$ for every color triplet) and $\sum_j y_j e^{-y_j} = y_H e^{-y_H}$ (hence weighted mean equals $y_H$), trapping a single color triplet at the **exact light Higgs mass**—experimentally impossible. Matching value alone is achieved by shifting $3$ right copies by $+Q^2\log 3$ so all right modes sit above $Q$ (ratio $3^{1-u}$, with $3$ minimal for uniform-shift copies).
 3. **Heavy scalar $L, R$ crossing window: $r \le 189$ strictly excluded, $r = 400$ constructed at two loops**.
