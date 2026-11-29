@@ -341,6 +341,32 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-two-adic-four-pool-test title="An exact test for a four-value supplement pool"}
+**Hand derivation.** On the squared-norm-seven quaternion sphere over $\mathbb Q_2$, use $x=4w^2$ and the moment functional $L$ above. An exact rule reproduces the spin-$0,1,2$ Haar Gram matrix with nonzero weight at every retained node. Fix a pool $S$ of four distinct scalar values in $9+16\mathbb Z_2$. For each ordered pair of distinct $a,b\in S$, put $\{t,u\}=S\setminus\{a,b\}$ and define
+
+$$
+\begin{aligned}
+P&=(X-a)^2(X-b),\qquad e=\frac{L(XP)}{L(P)},\\
+F(i,j,k,l)&=L((X-i)(X-j)(X-k)(X-l)).
+\end{aligned}
+$$
+
+The pool completes every prescribed triple that needs five nodes exactly when both tests pass for all twelve ordered pairs.
+
+$$
+F(e,a,t,u)\ne0,\qquad F(e,b,t,u)\ne0.
+$$
+
+The only root profile modulo eight that permits a zero quartic contraction is $(1,1,1,4)$. For three odd roots $1+8h_i$ and a fourth root of $4$, the contraction is $16(1+h_1+h_2+h_3)$ modulo $32$. Their cubic contraction is odd, so any three pool values admit a fourth value of $4\bmod32$ and hence a four-node rule. The same computation with repeated roots gives $e\equiv4\pmod{32}$. For two odd values and a value of $4\bmod32$, the quartic equation is affine in the fourth value, with coefficient two modulo four. Setting the unknown to $1$ makes the contraction zero modulo sixteen. The sole candidate is therefore $1\bmod8$ and lifts to a quaternion on the sphere.
+
+On five distinct nodes, a Lagrange weight vanishes exactly when the deleted quartic contracts to zero. For a triple requiring five nodes, deleting a supplement cannot give a zero contraction because it would produce a four-node rule retaining all three prescriptions. After deleting a prescription, only a remaining pair with one odd value and one $4\bmod32$ value can give a zero. For the monic quadratic $R$ on this pair, write $(E,D,H)=(L(R),L(XR),L(X^2R))$. The condition is $H-D(t+u)+Etu=0$. Since $D^2-EH\equiv4\pmod8$, each $t$ has at most one forbidden partner $u$. Two such constraints remove at most two edges among three unused values and at most four edges among four unused values. Either count leaves an available pair.
+
+When exactly two prescriptions $a,b$ lie in the pool, only $t,u$ are available. If the third value is odd or zero modulo eight, deleting a prescription leaves a nonzero contraction by the residue profile. If it is $4\bmod32$, the candidate fourth value must coincide with $a$ or $b$. Order the pair so the collision is at $a$. The third value is then $e$ above, and deleting $a$ or $b$ gives the two tests. Conversely, a zero in either test makes a prescribed weight vanish for the only pool pair available to $(a,b,e)$. The supplements $16,144$ give five nonzero weights because every deleted quartic contains a root of residue zero. The quaternions $(2,1,1,1)$ and $(6,1,1,\sqrt{-31})$ realize these two values.
+
+For example, take $a=9$, $b=1435/51$, $t=25$, and $u=1239/191$, all nine modulo sixteen. Substitution gives $F(4,a,a,b)=F(4,a,t,u)=0$. The prescription $(9,1435/51,4)$ needs five nodes, and adding $25,1239/191$ forces the weight at $1435/51$ to vanish. For $\{9,25,41,57\}$, multiplying each test by its $L(P)$ gives twenty-four integers whose product is $24\bmod29$. Every test passes.
+:::
+
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].
