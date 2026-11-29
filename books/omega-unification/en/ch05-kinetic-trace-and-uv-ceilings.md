@@ -882,6 +882,15 @@ $$
 
 An interval is empty if its left endpoint exceeds its right endpoint. The two intervals first appear at $d=670/177$ and $d=201/52$. The first always ends at or below $3/5$, and the second always begins at or above $55/69$. The second at $d=9/2$ touches $z=1$ and then extends above it, where the $H/C$ pair switches from an $H$ Dirac block to a $C$ Dirac block. Every point of either interval is attained. Setting the normalized log masses of the two sets of pairs to $t-11|t-t_x|/k$ and $t-67|t-t_y|/(2j)$ gives exactly the exposures required, with all three inverse couplings above $8$ along the flow. For example, at a floor of $2\times10^8\,\mathrm{GeV}$ the two crossing intervals are approximately $[9.59\times10^{13},1.74\times10^{14}]\,\mathrm{GeV}$ and $[4.37\times10^{14},7.94\times10^{14}]\,\mathrm{GeV}$, alongside the isolated crossing at $z=0$. The largest floor for any crossing is about $3.13634\times10^9\,\mathrm{GeV}$. For a crossing strictly later than $z=0$ it is about $2.66178\times10^9\,\mathrm{GeV}$. In the fixed arc tower above, the two-loop inputs include the arc geometry. [Written derivation and rational interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3307#issuecomment-7250365538)
 
+At this mass floor of $2\times10^8\,\mathrm{GeV}$, how close can the three inverse couplings come between the two intervals? At each fixed scale $Q$, the sharp lower bound on the largest minus the smallest inverse coupling over all spectra with at most nine trace units in the same sharp one-loop model is
+
+$$
+\delta\min\left\{\frac45(10z-d),\;\frac{67-69z-2d}{8}\right\},
+\qquad \frac{d}{10}\le z\le\frac{67-2d}{69}.
+$$
+
+For $k\le1$, the contrast $5A_1-3A_2-2A_3$ cancels the $H/C$ exposure. Its magnitude is at most five times the spread, giving the first term. To attain it with $(1,5)$, put the $L/R$ pair at the mass floor and tune the common mass of the five $H/C$ pairs until $A_2=A_3$. For $k=2$, the budget forces $j\le1$. The contrast $5A_1+3A_2-8A_3$ cancels the $L/R$ exposure and gives the second term. To attain it with $(2,1)$, put the $H/C$ pair at the floor and tune the common mass of the two $L/R$ pairs until $A_1=A_2$. All three inverse couplings stay above $8$ along both flows. The sharp bound vanishes at the two endpoints and peaks at $z=(335+22d)/665$. The peak lies between $0.608735$ and $0.608736$ at a scale in $(2.80401,2.80402)\times10^{14}\,\mathrm{GeV}$. [Hand derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3687#issuecomment-7256111380)
+
 ### Isospectral Dirac Operators: Vertex-Support Floor ($k \ge 3$) and Block Cholesky Construction
 
 Implementing $L_{\mathrm{Dirac}}$ at the exact same masses as $L_{\mathrm{scalar}}$ asks for a first-order operator $D$ with $D^*D$ equal to the scalar mass-squared operator and no spurious massless partners. Here locality encounters a sharp algebraic floor:
