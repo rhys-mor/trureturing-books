@@ -177,6 +177,14 @@ It lies between $1.30\times10^7$ and $1.91\times10^7$ at $Q=1.168gf$, and betwee
 
 For comparison, choose a positive matching value equal to the magnitude of the hidden local determinant coefficient computed above. It exceeds $b_{\min}$ at both cutoffs. At $Q=1.379gf$ the resulting tree wave at the cutoff lies between $0.22$ and $0.25$. At $Q=1.168gf$ it lies between $0.11$ and $0.17$. This choice illustrates the sensitivity of the open channel to a measurable gravitational coefficient. The finite counterterm and the other fields enter its renormalized value. Above the pair threshold the complete scalar loop also has nonlocal, energy-dependent contributions.
 
+The positive local matching choice behaves differently near the massless endpoint. Along the common-mass fits approaching it, the minimum positive $b$ needed to bound the coherent transition at every open energy satisfies
+$$
+\lim_{m\to0^+}\frac{m^2}{M_P^2}\,b_{\min}=\frac{1}{384\pi}.
+$$
+The reason is kinematic. The scalar metric pole must lie below the pair threshold once the Einstein value at $Q$ exceeds $1/2$. This gives a floor $b_{\rm pole}=M_P^2/(384\pi m^2)$. Above this floor the condition at energy $E$ consists of $M_P^2/(96\pi E^2)$ plus a nonnegative term bounded uniformly as $m\to0$. The local hidden coefficient grows only as $\log(Q^2/m^2)$. For example, a dual calibration exists at $m=0.001gf$ and $1.379<Q/(gf)<1.382$. The pole floor already exceeds the hidden coefficient magnitude by a factor greater than $84$.
+
+At the exactly massless optimum, the Einstein tree transition reaches $1/2$ between $0.0279Q$ and $0.0281Q$. A finite positive constant $b$ in a tree-level local metric action puts the scalar pole either inside the open interval or beyond the cutoff, where it enhances the transition at $Q$. In this limit the single constant cannot keep the tree amplitude within the partial-wave bound throughout the entire interval. A finite width or a nonlocal loop amplitude changes the pole analysis.
+
 What happens when the overall cutoff scale changes at fixed masses and mixture weights? For the same visible spectrum, allow any finite number of additional minimally coupled real singlets of arbitrary finite mass. Fix any normalized positive distribution of $x=Q^2/M_P^2$ with finite positive mean, and dilate every node by $x\mapsto e^s x$. There is exactly one overall scale at which the averaged Newton response equals $1$. At that scale $d\langle K\rangle/ds>0.92237$. Equivalently, the response to a common change in $\log Q$ exceeds $1.8447$. This scale change moves even a continuously distributed cutoff away from Newton calibration.
 
 To obtain the bound, write $X=\langle x\rangle$, $a=(gf/M_P)^2$ and $\bar z=\overline{m_V^2}/M_P^2$. Keeping the matter at $gf$, dropping positive hidden contributions and bounding the negative vector terms gives
