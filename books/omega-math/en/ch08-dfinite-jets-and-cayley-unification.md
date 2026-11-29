@@ -257,7 +257,7 @@ The largest deviation occurs in the imaginary coordinate of $w$. Using the attai
 :::
 
 ::: {.example #ex-ch08-midpoint-denominator-jump title="The denominator jump as the midpoint tolerance tightens"}
-Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Require distinct rational unit quaternions with ordered product $zw=P^2$, and measure error by the largest absolute difference from $P$ across the eight factor coordinates. The table gives the least shared denominator, the smallest positive integer that clears all eight coordinates, at tolerance $\epsilon$.
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Require distinct rational unit quaternions with ordered product $zw=P^2$, and measure error by the largest absolute difference from $P$ across the eight factor coordinates. The table gives the least shared denominator, the smallest positive integer that clears all eight coordinates, at tolerance $\epsilon$.
 
 | Tolerance $\epsilon$ | Least shared denominator |
 | --- | ---: |
@@ -279,7 +279,7 @@ $$
 C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr\}.
 $$
 
-Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table.
+Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
 :::
 
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:

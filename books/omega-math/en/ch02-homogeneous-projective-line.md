@@ -46,7 +46,7 @@ $$
 E=\frac{z^2+(8/5)z}{M^3}.
 $$
 
-At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$.
+At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$. [Finite exclusion proof, integer census and common-reading witness](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
 
 For these readouts to belong intrinsically to the projective point $[p : q]$ rather than to an arbitrary representative, the first check is **scale invariance**: rescaling both coordinates by a common nonzero factor must leave the reading unchanged. We begin with positive natural rescaling—a zero-axiom theorem in `OmegaInit`/`OmegaMath` with empty axiom closure:
 
