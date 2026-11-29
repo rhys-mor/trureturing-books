@@ -569,6 +569,18 @@ where $L_{\mathrm{Dirac}}$ consists of a conjugate Weyl pair (canceling all gaug
   \left(\frac{1}{3} + \frac{4}{3}\right)L + 3 \cdot \frac{1}{3} R \;=\; \frac{5}{3}L + R \;=\; (2, 2, 2) \;+\; \frac{2}{3}L.
   $$
 
+**Continuity of the heavy-mass ceiling (hand calculation).** Level-by-level trace equality also constrains the largest mass in a finite spectrum. Use the central inputs of §4.1 and continuous sharp one-loop matching. Allow whole $L,R,H,C$ blocks with masses at least $2\times10^8\,\mathrm{GeV}$ and require the three heavy thermal traces to agree at every cutoff. Subtract the color inverse coupling from the other two and write $t=\log(Q/M_Z)/(2\pi)$. The two differences determine the zeros $t_x,t_y$ of the required $L/R$ and $H/C$ exposures, respectively. Put $\delta=t_y-t_x$ and $z=(t-t_x)/\delta$, and let $f$ be the normalized log mass of the floor.
+
+Throughout $19/20\le z\le21/20$, two sets of one $L$ Dirac block and two $R$ scalars use $8$ common trace units. A single set supplies too little exposure. Giving both sets the same mass minimizes the heavier one, with normalized log mass $t-(11/2)z\delta$. A trace cap of $9$ leaves room for just one $H/C$ set. For $z\ne1$ its mass approaches the crossing scale as $z\to1$, and at $z=1$ the spectrum can omit it.
+
+A trace cap of $10$ allows two $H/C$ sets of opposite sign, each costing one trace unit. The positive set has one $H$ Dirac block and two $C$ scalars. The negative set swaps $H$ and $C$. Place the set with the required sign at the floor and raise the normalized log mass of the other by $(67/2)|1-z|\delta$. That separation supplies the net exposure. For nonzero net exposure, a single set or two of the same sign put at least one mass above the ceiling of this construction. The minimum possible heaviest normalized log mass at each target $z$ is therefore
+
+$$
+\max\bigl\{t-(11/2)z\delta,\ f+(67/2)|1-z|\delta\bigr\}.
+$$
+
+The ceiling is continuous at $z=1$. The interval where the $L/R$ mass sets the ceiling has endpoints in $(0.99032,0.99033)$ and $(1.00738,1.00739)$, respectively. If the spectrum may vary with the target, the least fixed mass ceiling that covers the entire window lies in $(1.55,1.57)\times10^{10}\,\mathrm{GeV}$. A ceiling of $10^{12}\,\mathrm{GeV}$ thus permits the full window at $10$ trace units. At $9$ trace units it permits only $z=1$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3374#issuecomment-7251131460)
+
 Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$). Integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
 
 $$
