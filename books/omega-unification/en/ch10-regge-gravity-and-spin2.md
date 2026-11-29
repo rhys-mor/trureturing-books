@@ -64,6 +64,22 @@ For $0<\varepsilon\le 10^{-4}$, $\Delta_\varepsilon$ has exactly one simple posi
 
 Dividing the determinant difference by $x^{24}$ gives a polynomial in $s=1/x$. The matrix update has rank two, so the second-order rational jet in $\varepsilon$ contains every coefficient. The coefficients of degrees $2$ and $3$ are $4\varepsilon^2$ and $432\varepsilon^2$. The degree-$4$ coefficient is $-2\varepsilon+22040\varepsilon^2$. The coefficients of degrees $5$ through $23$ are strictly negative throughout the stated weight interval, and the remaining coefficients vanish. At zero perturbation, only the coefficients of degrees $6$ through $23$ are nonzero, and they are all negative. Descartes' rule of signs gives one simple positive root. At $x=c/\sqrt{\varepsilon}$, the three leading terms $4\varepsilon^2s^2-2\varepsilon s^4-42s^6$ all contribute, yielding $\sqrt{\varepsilon}\,x_*(\varepsilon)\to\sqrt{7/2}$. The crossing is a single-scalar reading on the finite dual graphs. [Coefficients, root bracket, and independent determinant replay](https://github.com/the-omega-institute/trureturing-books/issues/2916#issuecomment-7246408065)
 
+::: {.example #ex-ou-ch10-regge-heat-imbalance-sensitivity title="Edge Imbalance Shifts the Heat-Trace Crossing"}
+Fix the 24 four-simplices of path A. Let $u,v$ be coordinate-vector differences at the endpoints of the dual edges $(\{0,1,2,5,6\},\{0,1,2,5,9\})$ and $(\{0,1,2,4,7\},\{0,1,2,4,8\})$, respectively. Set $B=uu^{\mathsf T}-vv^{\mathsf T}$ and $L_\pm(a)=L_A\pm aB$ for $0<a<1$. This swaps weights $1+a$ and $1-a$ on the two edges, with unit weights elsewhere. Write $H(t,a)=\tr(e^{-tL_+(a)})-\tr(e^{-tL_-(a)})$ for the difference of the unnormalized heat traces.
+
+At $a=1/2$, the gap is positive at $t=1.8543875$, negative at $t=1.8543877$, and strictly decreasing throughout the bracket. The simple zero in this interval gives a smooth local branch $t_*(a)$ near $a=1/2$. Rational interval bounds give
+
+$$
+0.11417234<t_*'(1/2)<0.11417277.
+$$
+
+Cyclicity of the trace gives the weight derivative $\partial_a H=-t\tr[B(e^{-tL_+}+e^{-tL_-})]$. Both Laplacian spectra lie in $[0,12]$. After clearing the weight denominators, integer matrix powers give the Taylor polynomial of the exponential through degree 100, with operator-norm remainder at most $(12t)^{101}/101!$. The two edges have disjoint endpoints, so $B$ has trace norm $4$. Midpoint evaluations and second-order time remainders enclose $\partial_t H$ and $\partial_a H$ throughout the bracket. The crossing derivative is $t_*'=-\partial_a H/\partial_t H$.
+
+At $a=0.49$, the gap changes from positive to negative across $(1.8532590,1.8532591)$. At $a=0.51$, it changes from positive to negative across $(1.8555425,1.8555426)$. Expanding $e^{12t}H$ in powers of $12I-L_\pm$ gives an independent check of the four endpoint signs. At the fixed time $t=1.8543876$, the two gaps lie in $(-0.000004280901,-0.000004280900)$ and $(0.000004564268,0.000004564269)$, respectively. The opposite orderings are distinguishable with an absolute error of up to $0.00000214$ on each heat-trace reading.
+
+The Gaussian determinant equality in the same finite model has a different parameter dependence. The function $\det(xI+L_A+yuu^{\mathsf T}+zvv^{\mathsf T})$ is affine in each of $y,z$. Subtracting its values at $(a,-a)$ and $(-a,a)$ cancels the constant and $yz$ terms, leaving $2a$ times a polynomial in the squared mass $x$ alone. Consequently the set of positive squared masses at which the two determinants agree is the same for every $0<a<1$.
+:::
+
 A single diffusion reading can detect the same difference. Write $M_X=\mathrm{Adj}_X$ and use the unnormalized heat-trace gap $D(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-tL_A}$ at dimensionless time $t$. Traces of adjacency powers count closed walks with a marked start and direction, so the coefficient of $t^k$ in $e^{5t}D(t)$ is $(\operatorname{tr}M_B^k-\operatorname{tr}M_A^k)/k!$. The first nonzero term is $(7/20)t^6$. Counting walks through order $40$ and factoring out $t^6$ gives a polynomial whose smallest Bernstein coefficient on $[0,1]$ is $7/20$. At most $24\cdot5^k$ walks return at each order, so the factored tail has absolute value below $10^{-19}$. Exact rational arithmetic gives
 
 $$
