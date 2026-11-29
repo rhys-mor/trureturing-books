@@ -381,6 +381,28 @@ for name, (rows, exponents, fundamental, exterior) in model["fields"].items():
                 print("twist", shift, denominator, expected, flush=True)
 ```
 
+
+#### 正 Wilson 海的近零谱重 {#sec-ou-appa-positive-wilson-window}
+
+**手工推导。** 沿用[第七章的闭合五步 Wilson 核](ch07-chiral-three-generations.md#sec-ch07-rough-measure)，令 $m=139/40$，并假定周期盒底律的单键全条件 Haar 密度至少为 $1/100$。以 $P_mu=prod_{R=ar{mathbf5},wedge^2mathbf5}det(H_R^2+mu_R^2 I)$ 重加权，其中各 $mu_Rge0$ 可随盒长变化。平凡链上，每个周期动量的 Wilson 标量部非零，否则 $2(5-m)=61/20$ 将是五项单位根及其逆的和，因而是代数整数。两个核在该场均可逆，底律又给该场的开邻域正概率，故重加权可归一化。
+
+对 $0<arepsilonle1/2$，取 $n=lceil32/arepsilon
+ceil-1$、$b=n+2$、$delta=arepsilon/64$、$D=128$、$M=inom{850}{50}$。令 $q(delta)=(delta/5)^{50}/[100 M(2D+1)^4(128D/delta)^{8D}]$。当周期盒边长 $Lge b$ 时，每个表示满足
+
+$$
+L^{-4},mathbb E_{P_mu}operatorname{Tr}mathbf1_{(-arepsilon,arepsilon)}(H_R)
+ ge rac{q(delta)^{16n^4}}{(2b)^4}.
+$$
+
+先构造零动量零模。前四条常值链依次取 $A_0,A_0,B_0,B_0$，其中两种反射的首块为 $left(egin{smallmatrix}c&pm s\pm s&-cend{smallmatrix}
+ight)$、尾块为 $operatorname{diag}(-1,1,1)$，且 $c=21/160$、$s=sqrt{25159}/160$。第五步为单位，四条基本链各等于自己的逆，零动量动能项抵消。Wilson 标量部在共轭基本的 $e_1$ 和外平方的 $e_1wedge e_4$ 上都为 $(4-m)-4c=0$。将颜色向量乘以边长 $n$ 的四维乘积正弦窗并归一化。轴向窗差的范数至多 $pi/(n+1)$，四轴对角窗差至多 $2pi/(n+1)$。同轴前后两项落在正交自旋子空间，五步总残差至多 $6pi/(n+1)$。若涉及的基本链都在参照链的 $delta$ 开球内，外平方的链距至多 $2delta$，闭合对角积的链距按四段相加。两表示的残差于是至多 $r=6pi/(n+1)+16deltale47arepsilon/56$。
+
+正海因子给每条基本链的任意 $delta$ 开球统一的条件概率下界 $q(delta)$。固定其余链后，该键只影响一个轴移和一个闭合对角移。计入伴随，四个有向项各占四个自旋分量。依行列式的列多线性，$P_mu$ 在该键的五十个实矩阵坐标中次数至多 $2(16cdot5+2cdot16cdot10)=800$。次数至多 $800$ 的限制多项式空间在左平移下封闭，维数至多 $M$。正交投影核的对角由平移不变性为常数，因而 $sup P_mule Mint P_mu,dmathrm{Haar}$。另一方面，沿 $operatorname{diag}(e^{it},e^{-it},1,1,1)$ 的任意共轭子群，两表示的正、负权空间各有维数 $1$、$3$，故两个 Laurent 方向的次数均至多 $D=2cdot16(1+3)$。任意相对群元可分成四个同一特征基下的这种子群元。四次短弧 Lagrange 插值将全群积分与球内积分比较，每次系数绝对值和至多 $(2D+1)(128D/delta)^{2D}$，再用 Haar 的双边不变性在半径 $delta/2$ 的球内平均。该半径的 Haar 体积至少为 $(delta/5)^{50}$，由五十维矩阵范数球装填得到。结合底律的密度下界即得 $q(delta)$，海条件分母为零的纤维在重加权边缘律下为零测。[短弧插值、活动链图与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7251401789)
+
+每个试探态至多涉及 $16n^4$ 条基本链，每个支撑点至多用八个轴向单键和两条各含四键的对角路径。依次取条件期望，试探块成功的概率至少为 $q(delta)^{16n^4}$。在周期盒内铺 $lfloor L/b
+floor^4$ 个不交块，成功块上的试探态及其核像均有互不相交的支撑。由 $H_R^2$ 的极小极大原理，每个成功块贡献至少一个落入 $[-r,r]$ 的本征值，再取期望并用 $lfloor L/b
+floor/Lge1/(2b)$。期望根谱测度的各阶矩是有界的局部链函数，局部弱收敛时这些矩收敛，且谱位于同一紧区间。对闭窗 $[-r,r]$ 应用弱收敛的闭集上极限不等式，再把它嵌入开窗，即得极限的同一下界。迹按每格点计，按每内部态计时还须除以 $4dim R$。
+
 ## A.5 临界弦长的边束计数 {#sec-ou-appa-clock-bundle-count}
 
 沿用第 2 章 §2.1 的临界弦长模型，取 $D=724$，用顶点重定相尽可能多地保留原边输运。[第 2 章](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
