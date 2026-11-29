@@ -44,6 +44,7 @@
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
+  - [CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md)
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
