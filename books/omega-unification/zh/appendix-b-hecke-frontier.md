@@ -199,9 +199,13 @@ w_*&=\frac{\pi+i\operatorname{arcosh}(2e^{-1/4})}{4},\qquad
 \end{aligned}
 $$
 
-因 $1<2e^{-1/4}<2$，$w_*$ 是单零点且 $0<\operatorname{Im}w_*<1/2$。对任意固定 $M>0$，$G_0(u)e^{M|u|}$ 可积；$0<G_\varepsilon\le G_0$ 因此保证 $\widehat G_\varepsilon\to\widehat G_0$ 在复紧集上一致收敛。在完全位于 $0<\operatorname{Im}w<1/2$ 的充分小圆盘内孤立 $w_*$，Rouché 定理便保证：所有充分小的 $\varepsilon>0$ 都在该圆盘内保留一个零点。这是存在性论证，没有指定数值 $\varepsilon$。
+因 $1<2e^{-1/4}<2$，$w_*$ 是单零点且 $0<\operatorname{Im}w_*<1/2$。对任意固定 $M>0$，$G_0(u)e^{M|u|}$ 可积；$0<G_\varepsilon\le G_0$ 因此保证 $\widehat G_\varepsilon\to\widehat G_0$ 在复紧集上一致收敛。在完全位于 $0<\operatorname{Im}w<1/2$ 的充分小圆盘内孤立 $w_*$，Rouché 定理便保证：所有充分小的 $\varepsilon>0$ 都在该圆盘内保留一个零点。这一性质论证没有指定数值 $\varepsilon$（定量界见下文）。
 
-完成函数 $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ 仍为整函数、满足 $s\leftrightarrow1-s$ 的函数方程，且在实轴上严格为正。这个族说明，即使再加上严格对数凹性和双指数衰减，也不能仅凭这些核性质排除带内非实零点。比较族没有保留原 Hecke Euler 乘积；原因子的 GRH 仍须排除 $\Xi_g$ 在 $|\operatorname{Im}w|<1/2$ 中的非实零点。下文把同一缺口写成具体的素数和估计。
+完成函数 $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ 仍为整函数、满足 $s\leftrightarrow1-s$ 的函数方程，且在实轴上严格为正。这个族说明，即使再加上严格对数凹性和双指数衰减，也不能仅凭这些核性质排除带内非实零点。比较族没有保留原 Hecke Euler 乘积；原因子的 GRH 仍须排除 $\Xi_g$ 在 $|\operatorname{Im}w|<1/2$ 中的非实零点。
+
+比较族对所有 $\varepsilon\ge0$ 严格对数凹。由上式的 Gaussian 零点可知，首次出现偏离临界线的带内零点时 $\varepsilon_*=0$。定量 Rouché 界表明，对每个 $0\le\varepsilon\le10^{-22}$，以 $w_*$ 为圆心、半径为 $1/100$ 的圆盘中恰有一个零点。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+当 $\varepsilon=10^{-12}$ 时，定向积分与线性 Rouché 界在以 $0.76367019695038678826+0.09600387633147200088i$ 为圆心、半径为 $10^{-10}$ 的圆盘内隔离出一个零点。这给出了具有双指数衰减的定量例子。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460) 下文把同一缺口写成具体的素数和估计。
 
 **新增解析输入具体是什么？** 仍按手工推导（`ARGUED`），令 $m\ge1$。对 $p\ne23$ 置 $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$；在 $p=23$ 则使用上述不变线，置 $b_\rho(23,m)=1$。未分歧系数为
 
@@ -829,7 +833,13 @@ Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
 \end{aligned}
 $$
 
-各长度与 $r$ 无关；$N$ 的选择保证尾项预算，且对足够大的 $X$ 满足全部长度约束。先取足够小的输入 $\varepsilon$ 吸收对数损失，即得最后一行。因此每个固定 $\sigma>1/2,T$ 都有同时无零点的四扭曲选择。作为比较，若坚持逐参数凸性界使积分趋零，则必须有 $b>1/\sigma$ 与 $b<1/[2(1-\sigma)]$，只能覆盖 $\sigma>2/3$；平均积分预算去掉了这项额外限制。结论不提供全高度一致性，亦未建立同一参数的素数误差界。
+各长度与 $r$ 无关；$N$ 的选择保证尾项预算，且对足够大的 $X$ 满足全部长度约束。先取足够小的输入 $\varepsilon$ 吸收对数损失，即得最后一行。因此每个固定 $\sigma>1/2,T$ 都有同时无零点的四扭曲选择。作为比较，上文的移位逐点围道证明已覆盖每个固定的 $1/2<\sigma<1$，而平均积分预算去掉了将积分一致压到 $1/8$ 以下的要求。结论不提供全高度一致性，亦未建立同一参数的素数误差界。
+
+对固定 $\sigma\in(1/2,1)$ 与 $T$ 下的平均估计（`ARGUED`），写 $D\asymp X^\beta$ 与 $y=X^\alpha$。三个幂指数 $1-\delta\beta$、$(1-\delta)\alpha$、$1+\beta-\delta\alpha$ 按权重 $1-\delta,\delta^2,\delta(1-\delta)$ 取平均，得 $1-\delta^2$。当 $\beta=\delta$、$\alpha=1+\delta$ 时三者相等。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+取 $D=\lfloor X^\delta\rfloor$、$y=X^{1+\delta}$ 和 $N=\lceil2y\log(128\zeta(2)^4y^2)\rceil$。对固定的 $0<\delta<1$，有 $D=o(N)$ 与 $N=o(X^2)$。上文的尾项界至多为 $1/(8e^2)$。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+因此对每个 $\eta>0$ 均有 $Z(X;\sigma,T)\ll_{\sigma,T,\eta}X^{1-\delta^2+\eta}$。此估计可得的节省指数上确界为 $\delta^2$，恰为 $\delta^2/4$ 的四倍。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
 
 量词是先固定半带与高度，再选 $X,r$。给定假想零点 $s_0=\beta+i\gamma$、$1/2<\beta<1$，取 $1/2<\sigma\le\beta$、$T\ge\max\{1,|\gamma|\}$；若上述选择条件成立，则 $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$，而 $L(s_0,\rho)=0$ 给出 $M_0(s_0)\ge1$。同样的角色平均于是给出
 
