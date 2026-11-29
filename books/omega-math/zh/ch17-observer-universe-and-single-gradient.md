@@ -52,6 +52,8 @@ $$
 
 设两个允许初态各有同一动作的自环，两边都给出读数 $0$，但代价分别是 $0$ 和 $1$。执行一步就留下相同的档案，累计代价却不同。后继对正是队列初始化时已标记为访问过的初态对。先比较代价才能找到这个反例，访问标记只用于决定是否再把后继对放入队列。
 
+漏掉动作也会改变搜索找到的反例长度。设状态为 0、1、2，允许从 0 或 1 出发，所有读数均为零。动作 a 从三个状态分别走到 0、2、2，代价依次为 0、0、1。动作 b 在每个状态自环，只在状态 1 的代价为 1，其余为零。只搜索 a 时，第一次执行 a 的两次代价都为零，第二次执行 a 得到累计代价 0 和 1。把 b 纳入搜索后，从初态直接执行 b 就得到同样的代价差，长度只有一步。要用队列清空判定整个系统可恢复，初始化须覆盖所有允许的初态对，每次出队须扫描完整动作集。如果扫描预算用完时队列里还有状态对，能否恢复仍待判定。
+
 在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="有限维可观测克雷洛夫子空间的严格增长次数界与永久稳定性" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
