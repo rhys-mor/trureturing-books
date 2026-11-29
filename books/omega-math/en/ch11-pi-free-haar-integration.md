@@ -213,6 +213,24 @@ $$
 Half-integer shell norms check out just as effortlessly: $\mathbb{E}[\chi_{1/2}^2] = \mathbb{E}[4\kappa] = 4 \cdot \frac{1}{4} = 1$, and $\mathbb{E}[\chi_{3/2}^2] = \mathbb{E}[64\kappa^3 - 64\kappa^2 + 16\kappa] = 5 - 8 + 4 = 1$. Because every odd-degree monomial has zero expectation, every integer-spin character is automatically orthogonal to every half-integer character as well.
 :::
 
+::: {.example #ex-ch11-two-adic-five-node-completion title="Five rational nodes forced by a modulo-eight obstruction"}
+Fix a rational quaternion of squared norm $7$ whose scalar coordinate $w$ is twice a fraction with odd numerator and odd denominator. Put $x=4w^2=28\kappa$. Any signed rational rule containing that quaternion needs at least five nodes to reproduce the Gram matrix of $\chi_0,\chi_1,\chi_2$. The same four supplemental quaternions work for every such prescription.
+
+The five character products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have successive degrees zero through four. Their exactness is equivalent to matching the Haar moments $L(X^j)=7^j C_j$ in $X=28\kappa$, where $C_0,\ldots,C_4=1,1,2,5,14$. For any rational quaternion on this sphere, clear denominators in lowest terms. With an odd common denominator its $x$ is $0$ or $4$ modulo $8$. With an even common denominator, reduction of the norm equation modulo $4$ forces all four numerators odd by primitivity. Modulo $8$ the denominator is then twice an odd number, so $x$ is $1$ modulo $8$.
+
+A rule on at most four distinct values must give Haar mean zero to the monic quartic vanishing at those values, with extra factors $X$ if needed. Its Haar mean is $33614-1715e_1+98e_2-7e_3+e_4$, with $e_j$ the elementary symmetric sums of its roots. Modulo $8$, let $k$ count the roots congruent to $1$ and let $u$ be the sum of the other root residues. Since the product of two residues from $\{0,4\}$ vanishes, the five expressions for $k=0,1,2,3,4$ are $6+5u,\ 3+7u,\ 2+2u,\ 4+7u,\ 3$. Only $k=3$ and $u=4$ gives zero. The prescribed $x$ has residue $0$, so four nodes are impossible.
+
+Use the four supplemental quaternions
+
+$$
+(1,5,1,1)/2,\quad (1,2,1,1),\quad (3,3,3,1)/2,\quad (5,1,1,1)/2
+$$
+
+at $x=1,4,9,25$. For each node $x_i$ the weight is $L\bigl(\prod_{j\ne i}(X-x_j)\bigr)/\prod_{j\ne i}(x_i-x_j)$. Integrating the degree-four cardinal polynomials gives exactness. At the prescribed node the numerator is $-2096=-16\cdot131$ and the denominator has $2$-adic valuation $2$. At the node $4$ the numerator is $4$ modulo $8$ and the denominator has valuation $2$. At the odd nodes the numerators are $2$ modulo $8$ and the denominator valuations are $6,7,7$ in order $1,9,25$. Thus all weights are nonzero. In the order $x,1,4,9,25$ their valuations are $(2,-5,0,-6,-6)$.
+
+For the prescription $(14,25,23,15)/15$, four nodes do suffice over $\mathbb Q_7$ for the same algebraic moment functional. In the variable $y=x/49$, use $16/225,1,15,5361/11525$. These are distinct modulo $49$, each has nonzero square residue modulo $7$, and their elementary symmetric sums satisfy $2-5e_1+14e_2-49e_3+343e_4=0$. For each supplemental $y$, the point $(7\sqrt y,6,4,\sqrt{-24-49y})/2$ exists over $\mathbb Q_7$ and has squared norm $7$. Integrate the cardinal cubics. The quartic identity extends exactness to degree four, and each weight numerator is nonzero because its leading moment $5/7^3$ has strictly lower $7$-adic valuation than its other terms.
+:::
+
 The factorial moment functional sends the constant character to one and each positive-degree even character to zero. Section 11.1 identifies this rational evaluation with the normalized real Haar mean.
 
 ::: {.theorem #thm-ch11-haar-even-char-expectation title="All-Degree Pi-Free Haar Expectation of Even Characters" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"}
