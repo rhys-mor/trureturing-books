@@ -188,6 +188,10 @@ $$
 
 下界覆盖同一模型的全部连续相位。固定格点与脉冲次序后，每项矩阵元可写成 $a+b e^{it}$，其模方是常数加上一项正弦和一项余弦。逐项三角不等式先排除无法触及窗口的组合；对其余组合在整个相位圆上作区间细分。这样，即使每个模值窗口两端都放宽 $0.01637481$，也没有一个相位能同时落入九个窗口。[固定壳层夸克作用](https://github.com/the-omega-institute/trureturing-experiments/blob/f771f8e8ed562fa6cee3aaf7ec6a84e76f38bd53/experiments/ch39-omega-research/replay/ch39-fixed-local-flavor.py) · [轻子模值窗口](https://www.nu-fit.org/sites/default/files/v61.tbl-mixing.pdf)
 
+相位也能直接从同一零点的壳层时钟取得。取 $h$ 为第 $11431$ 个正零点的高度，$d$ 为邻点到 $(1,5,29)$ 的平方距离，$\vartheta_d=\arccos(1-d/1734)$。在位置方向脉冲中使用 $t_d=h(\vartheta_d-\vartheta_{244})$，写作 $G_d$。这把原生相对时钟沿用到十个邻点，并把脉冲时长的倍数取为一。只选择有序邻点、夸克矩阵 $W$ 的插入位置和外部家族排列，允许重复使用同一个邻点。
+
+在这个有限字典中，同时通过九个 IC24 模值窗口和正序四个参数各自的 $3\sigma$ 一维区间，最少需要四次脉冲。$W G_{32}G_{804}G_{504}G_{544}$ 保留行序，依次读出第二、三、一列，得到 $(\sin^2\theta_{12},\sin^2\theta_{23},\sin^2\theta_{13},\delta)=(0.310281,0.534522,0.022010,134.402^\circ)$。穷举至三步，只出现一种通过九模值的排列，其相位为 $100.301^\circ$，落在报告的相位区间之外。这里脉冲顺序由数据筛选。参数相关性需要完整似然检验，统一作用还需解释为何选择这串邻点。[壳层相对时钟](https://github.com/the-omega-institute/trureturing-experiments/blob/f771f8e8ed562fa6cee3aaf7ec6a84e76f38bd53/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py) · [NuFIT 参数区间](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
+
 高能标度上的精确对齐能否经连续演化产生低能错位？取 $\tau=\log\mu$，假设四个扇区的厄米质量平方 $H_s(\tau)$ 沿整个区间可微且谱不简并。设上型—带电轻子与下型—中微子的三条本征线在高端经同一固定酉识别分别重合，沿程连续追踪这些线。对每个 $s=u,d,e,\nu$ 定义
 $$
 B_s=\int\frac{\|[\dot H_s]_{\rm off}\|_{\rm op}}
