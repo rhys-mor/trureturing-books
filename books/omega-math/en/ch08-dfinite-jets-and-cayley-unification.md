@@ -200,6 +200,33 @@ The truncation error can also serve as a tolerance for choosing a rational appro
 Both $z_1=(5+5i)/7$ and $z_2=(7+7i)/10$ meet these per-step conditions, with maximum coordinate errors of $5/203$ and $7/290$, respectively. Their squared norms are $50/49$ and $49/50$, which multiply to $1$, and $z_1z_2=i$. The real coordinate of the exact two-step value $P^2=(41+840i)/841$ differs from the product by $41/841$, exceeding the per-step tolerance $32/725$. The product can preserve unit norm exactly while exceeding the coordinate tolerance.
 :::
 
+::: {.example #ex-ch08-midpoint-small-tolerance title="Shared denominator at small quaternion midpoint tolerances"}
+Return to the midpoint $P=X/25$ in [@ex-ch07-midpoint-drift-audit], where $X=(11,b)$ and $b=(18,12,6)$. Choose distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$ and all four coordinate errors of each factor from $P$ at most $\epsilon>0$. Let $L(\epsilon)$ be the least positive integer that clears the denominators of all eight coordinates. At small tolerances,
+$$
+\lim_{\epsilon\downarrow0}\epsilon^2L(\epsilon)=\frac{159048}{9133}.
+$$
+With $\sigma=i/2+j/3+k/6$ and $\epsilon_N=\lVert1+2\sum_{k=1}^N\sigma^k-P\rVert_\infty$, this limit gives the denominator growth as the truncation error shrinks. The finite geometric sum gives the error vector $-2\sigma^{N+1}(1+\sigma)/(1+7/18)$, so $\epsilon_N\to0$.
+
+Write the relative factor in lowest terms as $\bar Pz=(D-s,V)/D$, so $w=\overline{\bar Pz}P$. Both factors can be written on the grid $25D$. If a prime $p\ne5$ cancels from both, $X\bar X=625$ makes $X$ invertible modulo $p$, forcing $p$ to divide $D$ and all the relative numerators. If $5$ cancels, add the conjugate of the second numerator to the first to get $22(D-s,V)$, then use unit norm to obtain $5\mid D$. Either case contradicts lowest terms, so the shared denominator is exactly $25D$.
+
+Unit norm gives $\lVert V\rVert_2^2=s(2D-s)$, the coordinate bounds give $s/D\le2\epsilon^2$, and distinct factors require the integer $s\ge1$. After scaling the eight coordinate errors by $25D$, the largest absolute value is
+$$
+C(s,V)=\max\bigl\{11s+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-sb_j|+11|V_j|\bigr)\bigr\}.
+$$
+Put $H(V)=C(0,V)$. The polytope $H(V)\le1$ has fourteen linear inequalities. Expand the absolute values using both signs, solve every triple of linearly independent inequalities as equalities, and keep the solutions satisfying all the inequalities. This gives twenty-four vertices. The largest squared length is $r^2=9133/1988100$, attained at $\pm(42,12,85)/1410$. Thus $H(V)\ge\lVert V\rVert_2/r$. The estimate $|C(s,V)-H(V)|\le18s$ gives
+$$
+\epsilon^2 L(\epsilon)\ge \frac{159048}{9133}\frac{1-\epsilon^2}{(1+36\epsilon/25)^2}\qquad(0<\epsilon<1).
+$$
+Indeed, with $t=s/D$, feasibility gives $(25\epsilon+18t)\sqrt D\ge\sqrt{s(2-t)}/r$, and the bound follows from $t\le2\epsilon^2$ and $s\ge1$.
+
+To approach the bound, take a positive odd integer $n$ and set $V=n(42,12,85)$, $D=(9133n^2+1)/2$, and $s=1$. Since $D$ and $D-1$ are coprime, the relative factor is already in lowest terms. The error numerator is $1410n+12$. Choose the least positive odd $n\ge2820/(25\cdot9133\epsilon)+12/1410$. Then $(1410n+12)/(25D)\le\epsilon$, and $\epsilon^2(25D)$ tends to the limit of the lower bound.
+
+For $\epsilon=1/1000$, taking $s=1$ and $V=(520,148,1051)$ gives shared denominator $17461325$ and error $17453/17461325$. Together with the lower bound this gives the finite interval
+$$
+\frac{1129601143125}{65052002686}\le\epsilon^2L(\epsilon)\le\frac{698453}{40000}.
+$$
+:::
+
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
 
 ::: {.theorem #thm-ch08-dottie-rational-inverse-endpoint title="Rational formal inverse series endpoint convergence to the cosine fixed point" lean="D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
