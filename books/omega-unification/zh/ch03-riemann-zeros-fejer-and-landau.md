@@ -160,11 +160,9 @@ $$
 =\left(\frac{8}{11}\right)=-1,
 $$
 
-因为模 $11$ 的非零平方为 $1,3,4,5,9$。这不是原定理的反例，而是删去因子 $11$ 后保留其结论的反例。紧凑版的 [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)、[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) 与 [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) 实际调用了这条 $13$ 下界；前两条链接本库冻结声明，最后一条为外部源码依据（`EXT-LEAN`）。
+因为模 $11$ 的非零平方为 $1,3,4,5,9$。这不是原定理的反例，而是删去因子 $11$ 后保留其结论的反例。紧凑版的 [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)、[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) 与 [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) 实际调用了这条 $13$ 下界；前两条链接本库冻结声明，最后一条为外部源码依据（`EXT-LEAN`）。 在这一惯性情形，[附录 B 的局部系数界](appendix-b-inert-theta-coefficients.md#thm-ou-ch03-inert-theta-coefficients)在所列导数整性、稀疏性和缩放假设下涵盖 $p=11$ 的指数 $e=2$ 系数估计。紧凑版的形式参数正规形、首个保留系数的单位性和下游估计仍须另证。
 
 一种排除该反例的充分选择，是把几何模数与选择 $d$ 的模数分开：保留 $N_0=1680$，另要求 $d\equiv9239\pmod{18480}$。手工同余计算给出 $d\equiv839\pmod{1680}$ 与 $d\equiv-1\pmod{11}$，因此 $11$ 在 $K$ 中分裂。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)将无零扭曲选择定理用于这个单位类，并核对 $11$ 处的 Euler 因子：同一枚辅助素数兼顾分裂修补，以及指定半条带上全部模 $1680$ 特征的不抵消。这一手工组合仍需在新参数下保留或重证 [@thm-ou-appb-frobenius-depth] 的六份系数下界及其十二份射流消费者，以及所需余项模数上的单侧上界；仅由 $\varphi(18480)=3840$ 与 $\varphi(1680)=384$，推不出十倍代码缩减或已经验证的替代证明。
-
-若允许 $11$ 惯性，指数 $e=2$ 的局部系数估计对每个素数 $p\ge5$ 成立，因而涵盖 $d=839$ 的系数界。紧凑版的形式参数正规形、首个保留系数的单位性和下游估计仍须核对。完整定理和 $p=3$ 的边界算例见 [附录 B 的局部系数界](appendix-b-inert-theta-coefficients.md#thm-ou-ch03-inert-theta-coefficients)。
 
 在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把 Rallis 内积公式 [@thm-ou-ch03-rallis-sharp-control] 用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。紧凑版源码记录了 Rallis 内积公式的这些下游用法（`EXT-LEAN`）。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
@@ -211,7 +209,9 @@ L_\infty(s,\psi)=\Gamma_{\mathbb C}(s)^g,\qquad
 \Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s).
 $$
 
-Deligne 意义下的临界整数 $j$ 要求 $L_\infty(s,\psi)$ 在 $s=j$ 及对偶因子 $L_\infty(1-s,\psi^{-1})$ 在 $s=j$ 都无极点。$\Gamma$ 恰在非正整数有极点，因此两项条件分别为 $j\ge1$ 与 $j\le0$，不可能同时成立。有限阶 CM Hecke 角色没有临界整数；增加有限导子、乘有限阶角色或删除有限个 Euler 因子，都不改变这项无穷处障碍。这并不妨碍 $L(j,\psi)$ 在整数 $j>1$ 由绝对收敛 Euler 乘积非零，也不否定其 GRH。因此，把提升公式中带非零权重的角色直接换成有限阶 $\psi$，不能沿用原假设；若要经变权角色的特殊值逼近有限阶角色，还须另证极限、周期与分母控制。现有特殊值与体积机制服务于约 $76\,000$ 行紧凑证明的 Dirichlet GRH 终局，尚未给出一般 Hecke $L$ 函数的临界带零点控制，也不构造以黎曼零点为谱的自伴算子或单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。### 3.1.2 经典 $\zeta$ 特化仍保留二次素数权重 {#sec-ou-3-1-2-prime-error}
+Deligne 意义下的临界整数 $j$ 要求 $L_\infty(s,\psi)$ 在 $s=j$ 及对偶因子 $L_\infty(1-s,\psi^{-1})$ 在 $s=j$ 都无极点。$\Gamma$ 恰在非正整数有极点，因此两项条件分别为 $j\ge1$ 与 $j\le0$，不可能同时成立。有限阶 CM Hecke 角色没有临界整数；增加有限导子、乘有限阶角色或删除有限个 Euler 因子，都不改变这项无穷处障碍。这并不妨碍 $L(j,\psi)$ 在整数 $j>1$ 由绝对收敛 Euler 乘积非零，也不否定其 GRH。因此，把提升公式中带非零权重的角色直接换成有限阶 $\psi$，不能沿用原假设；若要经变权角色的特殊值逼近有限阶角色，还须另证极限、周期与分母控制。现有特殊值与体积机制服务于约 $76\,000$ 行紧凑证明的 Dirichlet GRH 终局，尚未给出一般 Hecke $L$ 函数的临界带零点控制，也不构造以黎曼零点为谱的自伴算子或单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
+
+### 3.1.2 经典 $\zeta$ 特化仍保留二次素数权重 {#sec-ou-3-1-2-prime-error}
 
 把最终目标取为模 $q=1$ 的平凡特征，只选择了要证明非消失的 $L$ 函数。[紧凑版的 `New.grh`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L171)仍将它提升到辅助模数 $N_0=18480q=18480$。误差函数中另一个模数 $M=1$ 则只去掉同余类筛选；它不去掉辅助素数 $d$ 的二次特征。
 
