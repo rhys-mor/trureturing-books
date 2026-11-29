@@ -190,7 +190,17 @@ The four-angle rule of [@def-ou-ch02-dual-clocks] selects positive zeta zeros wh
 | $1$ | $0.95054808840\ldots$ | $0.12584254589\ldots$ |
 | $2$ | $0.99752136036\ldots$ | $0.15720164049\ldots$ |
 
-The value $1/(2\pi)$ is an asymptotic relative density as the height cutoff tends to infinity. In the supremum metric the volume within $r$ of the acceptance boundary is at most $(6+16/\pi)r$, with equality to first order as $r$ tends to zero. This boundary layer controls the mean error when finitely many Fourier modes are used to bracket the window. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) At a specified height one can check the window condition zero by zero and bound the remaining tail by the full spectrum. Chapter 12 uses this method to bound the inverse-square weighted clock reading at $H=100$ and derives its signed first-order bias averaged over logarithmic cutoff heights ([@rem-ou-ch12-windowed-rate], [@prob-ou-ch12-windowed-haar-rate]).
+The value $1/(2\pi)$ is an asymptotic relative density as the height cutoff tends to infinity. In the supremum metric the volume within $r$ of the acceptance boundary is at most $(6+16/\pi)r$, with equality to first order as $r$ tends to zero. This boundary layer controls the mean error when finitely many Fourier modes are used to bracket the window. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums)
+
+Averaging over the origin of the fourth phase isolates one contribution to the counting error. For $\tau\in[0,1)$ use the gate $\{u+\tau\}<F(p,q,v)$. Write $A_\tau(T)$ for the number accepted through height $T$, with multiplicity, and $N(T)$ for the full count. Each zero is accepted on a half-open arc of shifts of length $F=\sin^2p\sin^2q\,|\sin v|$, so $\int_0^1 A_\tau(T)\,d\tau=\sum_{0<\gamma\le T}F(p,q,v)$. The averaged count unconditionally satisfies
+
+$$
+\int_0^1 A_\tau(T)\,d\tau=\frac{N(T)}{2\pi}+o(T).
+$$
+
+The direct derivation brackets $|\sin v|$ using a normalized squared Fejér kernel. After division by the kernel's cosine mean, the convolution error comes from shifts that cross a cusp. Two Fejér kernels separated by $\pi/(2n)$ control this error and give brackets whose means differ by $O(n^{-2})$ and whose $k$th coefficients are $O((1+k^2)^{-1})$. Each sine square contributes only three modes, leaving nine sequences of frequencies $2(ia+jb+k\theta_{12})$, where $a=\theta_{724}-\theta_{244}$, $b=\theta_{804}-\theta_{244}$, and $i,j\in\{-1,0,1\}$. With $n\asymp(\log T)^{2/3}$, the mean bracket error and the ordinate-density transfer error are both $O(T/(\log T)^{1/3})$. The prime-power term in the Landau sum divided by $T$ tends to zero at each fixed nonzero mode, and all these normalized terms have an exponentially summable bound. The error of $A_0(T)$ at the original phase origin also depends on the nonzero modes in the fourth phase. [Landau sum and density estimate](https://arxiv.org/pdf/math/0405459v2#page=7) · [@thm-ou-ch07-zeta-density-transfer]
+
+At a specified height one can check the window condition zero by zero and bound the remaining tail by the full spectrum. Chapter 12 uses this method to bound the inverse-square weighted clock reading at $H=100$ and derives its signed first-order bias averaged over logarithmic cutoff heights ([@rem-ou-ch12-windowed-rate], [@prob-ou-ch12-windowed-haar-rate]).
 
 ## 2.4 Splitting Primes on the Shortest Arc and Area-Law Density Collapse {#sec-ou-2-4}
 
