@@ -89,6 +89,18 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    These readings determine the mass spectrum and its multiplicities at a fixed background. For squared masses $m_i+t_i s$, changing $t_i$ preserves the gauge heat trace at every cutoff when $s=0$. Identifying the slopes requires a response to the background. See [Section 6.1](ch06-higgs-portals-and-electroweak-scale.md#sec-ou-ch06-s01).
 
+   **Two readings with balance tolerances (hand derivation, `ARGUED`).** Let both positive real-weight spectra satisfy $0\le y\le Y$, with $0<Y<\infty$. Each reading $A_\pm=S_\pm(u_0)$ or $B_\pm=S_\pm(u_1)$ lies in its own strictly positive closed interval, and each difference between the two towers obeys a specified absolute tolerance. To test an earlier reading, take $0<v<u_0<u_1$ and set $h=u_1-u_0$, $b=e^{-hY}$ and $p=(u_0-v)/h$. In the coordinate $x=e^{-hy}$, multiply the spectral weights by $e^{-u_0y}$. The readings $A,B,S(v)$ are then the total heat weight, the first moment and the $x^{-p}$ moment. Add $bA_\pm\le B_\pm\le A_\pm$ to the reading constraints to obtain a compact polytope $P$. Each reading pair in it is realized by weight $A$ at the single node $B/A$.
+
+   For fixed readings, convexity of $x^{-p}$ gives the lower bound $A(B/A)^{-p}$ and the endpoint chord gives the upper bound $(1+k)A-kB$, where $k=(b^{-p}-1)/(1-b)$. A single heat node attains the lower bound and a heat spectrum supported on $b,1$ attains the upper bound. The upper endpoint of $S_+(v)-S_-(v)$ is therefore
+
+   $$
+   \max_{P}\bigl[(1+k)A_+-kB_+-A_-(B_-/A_-)^{-p}\bigr].
+   $$
+
+   Exchange the towers and negate the result to get the lower endpoint. Mixing the two extremizing pairs of spectra realizes every intermediate value. To find the upper endpoint, fix the ratio $m=B_-/A_-$ at any maximizer. The objective becomes affine on the section $B_-=mA_-$ and attains its maximum at a vertex of that section. Every such vertex lies on a vertex or edge of $P$. In the relative interior of a face of dimension at least two, a point could move a short distance in both directions along the face while staying in the section. Thus the vertices and edges suffice for the sharp bound.
+
+   Take $(v,u_0,u_1)=(1,2,3)$ and $b=1/4$. Give $(A_+,B_+,A_-,B_-)$ the respective windows $[3,12],[3,4],[2,8],[1,2]$ and the two tolerances $(1,2)$. Since $A_+\le A_-+1$, $B_+\ge3$ and $B_-\le2$, the objective is at most $11/2-(A_--5)^2/2$. It reaches $11/2$ only at $(6,3,5,2)$, in the relative interior of an edge. The plus tower has heat weights $4,2$ at $1/4,1$ and the minus tower has weight $5$ at $2/5$. Their earlier readings are $18$ and $25/2$. A measured signed gap above $11/2$ rules out these reading windows, tolerances and mass cap jointly under the positive-spectrum assumption.
+
 2. **Single-scale value + slope matching for the light Higgs**.
    Matching both value $S$ and first derivative $M_1$ at $u = 1$ for a single light Higgs doublet $H$ forces $\sum_j e^{-y_j} = e^{-y_H}$ (hence $y_j \ge y_H$ for every color triplet) and $\sum_j y_j e^{-y_j} = y_H e^{-y_H}$ (hence weighted mean equals $y_H$), trapping a single color triplet at the **exact light Higgs mass**—experimentally impossible. Matching value alone is achieved by shifting $3$ right copies by $+Q^2\log 3$ so all right modes sit above $Q$ (ratio $3^{1-u}$, with $3$ minimal for uniform-shift copies).
 3. **Heavy scalar $L, R$ crossing window: $r \le 189$ strictly excluded, $r = 400$ constructed at two loops**.
