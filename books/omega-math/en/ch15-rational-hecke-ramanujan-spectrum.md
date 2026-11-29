@@ -373,6 +373,21 @@ Put $g=(64z-121)(64z-441)$. For each of the eight square-free products $w$ of $z
 This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether the girth condition forces nine graph eigenvalues into this window remains open.
 :::
 
+::: {.example #ex-ch15-hecke-window-order-204 title="An Order-204 Moment Certificate Beyond the Prescribed Spectral Points"}
+Take the same two reflected windows of radius $1/8$ as in [@ex-ch15-hecke-window-moment-lifting]. Set $y=x^2$, $a=121/1600$, and $b=441/1600$. The cubic $q(y)=y^3-5y^2+6y-1$ has one root in each of $(a,b)$, $(1,2)$, and $(3,4)$, as its endpoint signs show. Thus exactly one of the six roots of $q(x^2)$ lies in each window. Allow arbitrary nonnegative masses at all six points and ask whether the rest of the windows can be empty.
+
+Put $w(y)=(1600y-121)(1600y-441)q(y)^2$ and $L(y^j)=t_j$. To compute $H=(L(wy^{i+j}))_{0\le i,j\le47}$, use the first-return counts
+
+$$
+f_j=6\cdot5^{j-1}\frac{1}{j}\binom{2j-2}{j-1},\qquad
+t_0=1,\qquad t_k=\sum_{j=1}^{k} f_j t_{k-j}.
+$$
+
+Fraction-free integer elimination gives $47$ positive leading principal minors followed by a negative $48$th minor. Hence there is a rational polynomial $s$ of degree $47$ with $L(ws^2)<0$. Every nonzero polynomial $s$ of lower degree gives a positive value in this family. As a polynomial in $x$, $w(x^2)s(x^2)^2$ has degree $204$.
+
+The polynomial is nonnegative everywhere outside the two open windows and vanishes at all six prescribed roots. A positive spectral measure matching the tree moments through order $204$ must therefore give positive mass to the open windows away from the prescribed roots. In particular, a six-regular bipartite graph of girth at least $206$ has an adjacency eigenvalue distinct from the prescribed roots in each open window. The normalized graph trace gives the required moments, and bipartite symmetry reflects an eigenvalue into the other window. The certificate allows any masses at the six roots and requires no Ramanujan bound.
+:::
+
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
 
 Volume V moves from finite arithmetic to the free rotation generators $S_5$. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
