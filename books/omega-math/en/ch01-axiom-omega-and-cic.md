@@ -217,7 +217,7 @@ For rational $t,d$, the pair lies in $\{(0,-1),(0,1),(3/4,-1/2),(3/4,1/2),(1,0)\
 :::
 
 ::: {.proof #pf-ch01-finite-group-contrast-boundary}
-Put $w=h^{-1}g$. For any real positive semidefinite kernel with unit diagonal and both translation invariances, suppose the rational contrast lies on the equality boundary. If $K(h,w)\ge0$ whenever $d\ne0$, the five listed pairs exhaust the possibilities, and $K(h,w)=0$ whenever $d\ne0$. This also bounds the class of kernels with arbitrary nonnegative real entries. Conversely, the six-cycle kernel is $K(a,b)=(1+\cos(\pi(b-a)/3))/2$. Its constant, cosine and sine coordinates give a Gram representation. The kernel gives all five listed pairs at $(g,h)=(3,3),(3,0),(1,2),(1,5),(0,3)$, respectively. [Reflected overlap and signed boundary](lean:D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd)
+On a finite group $G$, put $w=h^{-1}g$. Take a real positive semidefinite kernel with unit diagonal and both translation invariances, and suppose the rational contrast lies on the equality boundary. If $K(h,w)\ge0$ whenever $d\ne0$, the five listed pairs exhaust the possibilities, and $K(h,w)=0$ whenever $d\ne0$. Thus on finite groups the same five pairs exhaust the boundary even when the kernel takes arbitrary nonnegative real values. Conversely, the six-cycle kernel is $K(a,b)=(1+\cos(\pi(b-a)/3))/2$. Its constant, cosine and sine coordinates give a Gram representation. The kernel gives all five listed pairs at $(g,h)=(3,3),(3,0),(1,2),(1,5),(0,3)$, respectively. [Reflected overlap and signed boundary](lean:D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd)
 
 The full proof is checked by the Lean kernel.
 :::
