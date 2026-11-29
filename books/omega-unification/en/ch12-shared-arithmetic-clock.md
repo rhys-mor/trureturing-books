@@ -484,13 +484,22 @@ so $\lim_{m\to\infty} m^{-1}\log R_{\min}(m) = 0$ while $\log R_{\min}(m)/\log m
 
    For the lower bound, rescale the multipliers to have mean one. The order-$N$ Schwarz inequality on a disk gives $C\ge2$. If a sequence approached $2$, the normalized logarithm of the Schwarz quotient would converge to zero on the upper half disk by the harmonic mean-value property. The imaginary axis then forces the weak limit $D$ of the normalized multipliers to satisfy $\mathbb E[yD\coth(yD)]=\sqrt{1+y^2}$. The partial fractions of $\coth$ give the even moments of $D/\pi$. Möbius inversion produces the unique measure on $[0,1]$ with the resulting weighted moments, and its density is negative near $2/41$. To quantify the contradiction, test the positive real zeros of each finite sine product against a Möbius-weighted sum of smooth functions supported near the reciprocal interval. Jensen's formula bounds the large-multiplier contribution, and Green's identity bounds the change in the zero measure in terms of $\log(C/2)$. The exact cost and the fixed-gap bound at the exponent $1+C_*/\pi$ remain open.
 
-   Without a fixed angular deficit, RH still gives a uniform necessary bound. Set $\omega_-=\arccos(1-804/1734)-\arccos(1-724/1734)$, the frequency of the difference of the two clock phases. The accepted ordinates have cosine of this difference at least $\cos(\pi/8)$. For large $A$, the uniform Landau bound and the cumulative zero count give a reference ordinate $6<s\le V$ whose cosine at frequency $\omega_- A$ is below $1/2$, where $V=O(e^{\omega_- A/2}(1+A)^2)$. The interval $|r^2-s^2|<(1+\omega_- A)^{-1}$ is therefore excluded.
+   Without a fixed angular deficit, RH still gives a uniform necessary bound. Let $\omega_1=\arccos(1-724/1734)-\arccos(1-244/1734)$ and let $\omega_2=\omega$, the second-clock frequency above. A cosine sum with 24 terms is strictly positive on the accepted angular corridor $|x|,|y|\le\pi/16$, $|x-y|\le0.215915$. Write each term as $c_p\cos(px-qy)$ with $q$ the nearest integer to $37p/42$. The mode indices and coefficients, in corresponding order, are
+   $$
+   \begin{aligned}
+   p={}&(17,25,42,59,67,84,101,109,126,143,151,168,\\
+       &185,193,210,227,235,252,269,277,294,311,336,353),\\
+   c={}&(28,-34,26,-55,59,-38,71,-73,44,-77,77,-44,\\
+       &71,-69,37,-55,50,-24,31,-26,8,-3,1,-1).
+   \end{aligned}
+   $$
+   Interval bounds on the closed corridor give a floor above $1$. The largest physical frequency is $\Lambda=277\omega_1-244\omega_2\approx0.0144717411546221$. Apply the uniform Landau bound at each nonzero frequency in the sum. Zero counting then gives a reference ordinate $6<s\le V$ where the test is below half its acceptance floor, with $V=O(e^{\Lambda A/2}(1+A)^2)$. Its bounded derivative gives an excluded squared-radius gap of size proportional to $(1+A)^{-1}$.
 
    Choose $T$ to be a sufficiently large constant times $V(1+\log V)^2$. The factors for zeros through $2V$ contribute $O(T)$ to the logarithmic tail bound by the gap size. The other zeros give the same leading term $(2/\pi)T\log T$ as for fixed $s$. In the pole filters, $s/T\to0$ uniformly and the strict margin $c>C(\mathbf d)$ absorbs the change in normalization. The resulting bound $\log m\le\beta\log T+O(1)$ gives
    $$
-   A\ge\frac{2}{\beta\omega_-}\log m-O(\log\log m).
+   A\ge\frac{2}{\beta\Lambda}\log m-\frac8\Lambda\log\log m-O(1).
    $$
-   This bound is uniform over scales and probability weights for long exact prefixes. The sharp uniform growth rate remains open. [OmegaMath uniform Landau estimate](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572)
+   The coefficient of $\log m$ exceeds $84.2670$. This bound is uniform over scales and probability weights for long exact prefixes. The sharp uniform growth rate remains open. [OmegaMath uniform Landau estimate](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572)
 
    For the manuscript scale $A_0=2{,}903{,}600{,}000$ and $|A-A_0|\le0.004$, the maximum error exceeds $1.8\times10^{-38}$ on the first twenty-nine ticks and $3.9\times10^{-38}$ on the first thirty. Set $z=r^2$, $a_i=\gamma_i^2$, and $h=5\times10^{-8}$. The second clock excludes $[a_1-h,a_1+h]$. Thus $(h^2-(z-a_1)^2)\prod_{i=2}^9(z-a_i)^2/\prod_{j=1}^m(z+j^2)$ is nonpositive on the accepted support. Its partial fractions express it as a linear combination of the tick kernels with one subtracted from each. The reference expectation divided by the sum of the absolute coefficients gives the error lower bound. [OmegaMath Fourier uniqueness](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Analysis/FourierTestSeparation.lean#L29)
 
