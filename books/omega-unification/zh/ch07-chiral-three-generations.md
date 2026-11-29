@@ -559,15 +559,7 @@ $$
 \frac{t^2 C_t(S)^2}{36}\le\sum_j\lambda_j|z_j^{\mathsf T}Hz_j|^2\le\operatorname{tr}(H^2S).
 $$
 
-秩一源的代价可以逐条射线算出。写 $P_x=xx^*$，其中 $\|x\|=1$，并记对易子的像平面为 $L=\{x:x_1-2x_2+x_3=0\}$。每个因子都形如 $xy^{\mathsf T}$，其中 $\|y\|=1$。若 $x,y$ 线性无关，因子的反对称部分就以二者张成的平面为像，故该平面必须是 $L$。反过来，若 $x,y\in L$，则 $xy^{\mathsf T}-yx^{\mathsf T}$ 必为对易子的倍数，因为一个二维平面内两向量的外积只张成一个方向。对称部分又总在词空间内。于是平面外的 $y$ 只能与 $x$ 相差一个相位，平面内则可统一取 $y=(1,1,1)^{\mathsf T}/\sqrt3$，此时 $Hy$ 垂直于 $L$。由迹配对得到
-
-$$
-C_t(P_x)=\frac{6}{|t|}
-\begin{cases}
-|2x_1x_3-x_2(x_1+x_3)|,&x\notin L,\\
-0,&x\in L.
-\end{cases}
-$$
+秩一源 $P_x=xx^*$ 的每个因子都形如 $xy^{\mathsf T}$，其中 $\|x\|=\|y\|=1$。记对易子的像平面为 $L=\{x:x_1-2x_2+x_3=0\}$。若 $x,y$ 线性无关，反对称部分的像就是二者张成的平面，故该平面必须是 $L$。反过来，$x,y\in L$ 时，它们的外积与对易子只差一个标量因子，而对称部分已在词空间中。因此平面内可取 $y=(1,1,1)^{\mathsf T}/\sqrt3$，此时 $Hy$ 垂直于 $L$，给出 $C_t(P_x)=0$。平面外的 $y$ 与 $x$ 只差一个相位，代入迹配对即得 $C_t(P_x)=6|2x_1x_3-x_2(x_1+x_3)|/|t|$。
 
 $H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界仅当 $S$ 为到 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线的正交投影时才达到 $\|H\|_{\mathrm{op}}^2$。由于 $w\notin L$，代入其单位向量便得到最大代价 $3(1+\sqrt3)/|t|$，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
 
@@ -580,6 +572,14 @@ $H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界�
 剩下的是 $\beta<\gamma\le\lambda_{\max}(A)$。此时可将法向与平面内一个方向混合。取平面内的正交归一基 $r,r'$ 使 $r^*Ar=\gamma$，这是因为 $\lambda_{\min}(A)\le\beta$。令 $v=A^{1/2}r/\sqrt\gamma$、$b=A^{1/2}r'$，则 $v$ 为单位向量且 $A=\gamma vv^*+bb^*$。取平面内垂直于 $v$ 的单位向量 $w$，记 $F=[n\ v]$。对任意二阶对称酉矩阵 $V$ 和单位相位 $\zeta$，振幅 $X=\sqrt\gamma FVF^{\mathsf T}+\zeta b w^{\mathsf T}$ 都属于词空间，且因 $F^{\mathsf T}\bar w=0$ 而满足 $XX^*=S$。由于 $H$ 在 $L$ 上的压缩为 $-hh^*$，平面项的配对模为 $|w^{\mathsf T}Hb|\le|h^*b|\le\sqrt\beta$。记 $D=F^{\mathsf T}HF$，则 $D_{11}=1$。取 $V$ 的对角元为 $x\pm iy$、两个非对角元均为 $iz$，其中实参数 $(x,y,z)$ 满足 $x^2+y^2+z^2=1$。$\operatorname{tr}(DV)$ 是从 $\mathbb R^3$ 到 $\mathbb C$ 的实线性函数，核与球面相交。取 $z=0$ 时两项对齐相位，其模可达 $1+|D_{22}|$。由连通性可选 $V$ 使 $\sqrt\gamma|\operatorname{tr}(DV)|=|w^{\mathsf T}Hb|$，再选 $\zeta$ 使两项抵消。[混合因子的构造与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7252094363)
 
 例如在 $(e,h,n)$ 基中取 $S_\delta=\operatorname{diag}(3/7-\delta,1/7,3/7+\delta)$，其中 $0\le\delta<2/7$。在 $\delta=0$ 处，原坐标中的 $X_0=(\operatorname{diag}(1,-2,1)+J/3)/\sqrt7$ 平方即得 $S_0$，三个非对角元相等使加权和为零。只要 $\delta>0$，法向本征值就成为单重最大值。虽然 $\|S_\delta-S_0\|_{\mathrm{op}}=\delta$，最小本征值始终为 $1/7$，代价却从零跳到正的单侧极限 $6(\sqrt3-1)/(\sqrt7\,|t|)$。[极端本征值处的因子与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7251961314)
+
+当法向不再是本征向量时，即使固定源的谱，改变相位也可能迫使我们使用第七个词。取 $Sh=0$，记 $a=S_{ee}$、$\gamma=S_{nn}>0$、$b=S_{en}$。因 $S_{hh}=\|X^*h\|^2=0$，振幅的第二行为零。沿 $n$ 的行列互为转置，故三行依次为 $(p,q,r),(0,0,0),(r,0,z)$。迹配对为 $z+\sqrt2 r$，前六词的配对为零，即 $z=-\sqrt2 r$。计算行内积得 $\gamma=3|r|^2$、$b=p\bar r-\sqrt2|r|^2$、$a=|p|^2+|q|^2+|r|^2$。于是六词可达的条件是
+
+$$
+\left|b+\frac{\sqrt2\,\gamma}{3}\right|^2\le\frac{\gamma}{3}\left(a-\frac{\gamma}{3}\right).
+$$
+
+右端若为负，可达集合便为空。否则闭圆盘内每一点都给出因子。取 $r=\sqrt{\gamma/3}$、$p=b/r+\sqrt2 r$，余量 $a-|p|^2-|r|^2$ 就是可供 $|q|^2$ 取的非负数。例如，固定 $a=\gamma=1/2$、$b=e^{i\theta}/4$，源的本征值始终是 $3/4,1/4,0$。代入圆盘不等式，六词可达当且仅当 $\cos\theta\le-3/(4\sqrt2)$，两个边界相位都取到。圆盘外的源在 $t=0$ 处不可达，$t$ 趋近零时所需的最小第七系数模正比于 $1/|t|$，因为可选振幅构成固定的紧集，而每个振幅的配对都是 $tc_7/6$。[各相位的精确代价、任意秩二支撑上的判据与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7252241013)
 
 **七个词的条件数（`ARGUED`）。** 从振幅反求七个系数时，误差会放大多少？先固定各词的尺度，令 $u=U/\operatorname{tr}U$、$d=D/\operatorname{tr}D$，以 $Wc$ 表示系数为 $c\in\mathbb C^7$、按 $I,u,d,u^2,ud,du,d^2$ 排列的振幅。系数取欧氏范数，振幅取 Frobenius 范数。在上型第 $2{,}345{,}666$ 个零点与下型第 $964{,}890$ 个零点的两个制备盒内，$W$ 的最小奇异值大于 $0.000155736$，最大与最小奇异值之比介于 $17092.48$ 与 $17092.53$ 之间。用区间包住七个词，再对舍入后的词计算Gram 矩阵，以精确的行列式符号即可核对这些界。因此，词空间中两个振幅的系数差满足 $\|\Delta c\|_2\le\|\Delta X\|_F/\sigma_{\min}(W)$。给定协方差后，每个容许因子 $X=Wc$ 都满足 $\|c\|_2\le\sqrt{\operatorname{tr}S}/\sigma_{\min}(W)$，因为 $\|X\|_F^2=\operatorname{tr}S$。协方差仍允许每个非零因子取任意整体相位。[条件数证书与推导](https://github.com/the-omega-institute/trureturing-books/issues/1771#issuecomment-7236486034)
 
