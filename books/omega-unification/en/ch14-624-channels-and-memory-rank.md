@@ -95,6 +95,8 @@ To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
 
+Even if the pole count is known, full rank does not locate the poles. Give $(0,1/2)$ the probability weights $(1/4,3/4)$ and $(1/4,3/4)$ the weights $(3/4,1/4)$. Both families have the first three moments $(1,3/8,3/16)$, yet their third-degree moments differ by $3/128$. For every $r\ge1$, two disjoint rational supports in $[0,1)$ can each have $r$ poles with strictly positive probability weights and agree on $m_0,\ldots,m_{2r-2}$. The next scalar moment $m_{2r-1}$ distinguishes the two families. [Moment collision for equal pole counts](lean:D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision)
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
@@ -156,6 +158,20 @@ $$
 
 Since $q(t)^2-t^4$ also has degree at most three, $\sum_j w_j q(t_j)^2$ is the difference of the two fourth moments, $5/1024$. At $x=2$ we have $1\le x-t_j\le3$ and $-p_4(2)/q(2)^2=112/75$. The fourth-moment difference and the pole range $[-1,1]$ therefore place the response gap in $[7/2880,7/960]$. A measured gap below the lower bound is incompatible with these moment data. [Squared remainder formula, Van Assche equation (1.21)](https://arxiv.org/abs/math/0609094)
 
+Fix the first four scalar moments of the four-clock measure, $N_k=\sum_j w_jt_j^k$ for $0\le k\le3$. How far can $N_4$ vary? Put $M=N_0$ and $x=N_1/M$, and assign the probability weights $w_j/M$ to the centered nodes $y_j=t_j-x$. If their second, third and fourth moments are $v,c,d$, then $N_4=M(x^4+6x^2v+4xc+d)$.
+
+::: {.theorem #thm-ou-ch14-scalar-fourth-moment-range title="Range of the fourth centered moment at fixed skew" lean="D5/S3/Analytic/GoldenTomography/FinitePronyFourthMomentRange.finite_prony_fourth_moment_range"}
+Let $A,B>0$ and $v(v/A-A)<c<v(B-v/B)$. Consider finitely many distinct nodes in $(-A,B)$ with positive weights of total mass one and first three moments $0,v,c$. Their attainable fourth moments form the interval $[L,U)$, where
+$$
+L=v^2+c^2/v,\qquad U=ABv+(B-A)c-\frac{((B-A)v-c)^2}{AB-v}.
+$$
+Every realization of the lower endpoint has exactly two nodes. The minimum number of nodes at each interior value is three.
+:::
+
+::: {.proof #pf-ou-ch14-scalar-fourth-moment-range}
+The weighted mean of $(y^2-(c/v)y-v)^2$ is $d-L$. Equality confines the nodes to the two roots of the quadratic, and the strict bounds on $c$ place both roots in the open interval. The upper bound comes from averaging $(y+A)(B-y)(y-h)^2$ with $h=((B-A)v-c)/(AB-v)$. This average is positive because the support excludes both endpoints and positive variance requires at least two distinct nodes. A continuous family of three-node distributions with positive weights attains every fourth moment between the bounds. The full proof is checked by the Lean kernel.
+:::
+
 A measurement at one exterior real frequency also constrains the reading at another. For the scalar port in this example, use the known two-state poles to normalize the response gap as $E(x)=(S_{\min}(x)-S(x))q(x)^2/[-p_4(x)]$. The formula above expresses $E(x)$ as a sum of $1/(x-t_j)$ with nonnegative weights $w_j q(t_j)^2$. For $1<x<y$, the ratio $(x-t)/(y-t)$ of the two resolvent weights decreases as $t$ runs from $-1$ to $1$. Multiplying the endpoint bounds by $w_j q(t_j)^2/(x-t_j)$ and summing gives
 
 $$
@@ -188,7 +204,7 @@ All four original clocks are roots of $p_4$. At $z=i\eta$ the diagonal entries c
 
 A reading at $i$ determines that at $-i$ by adjoint symmetry. Interpolating the six known values with $p_6(t)=(1+t^2)p_4(t)$ gives self-adjoint moments $P_0,\ldots,P_5$ and matrices $G_6=(P_{a+b})_{a,b=0}^2$ and $J_6=(P_{a+b+1})_{a,b=0}^2$. The exact feasibility conditions are $G_6\pm J_6\succeq0$, $\ker(G_6\pm J_6)=\ker G_6$, and the two strict visible Schur inequalities at $1$ and $-1$. The least hidden dimension is $\operatorname{rank}G_6$. To construct it, factor $G_6=X^*X$ and obtain $T$ from $X^*TX=J_6$. The common kernel makes this well defined and the two signs give $-I<T<I$. Comparing block columns gives $TX_0=X_1$ and $TX_1=X_2$. The coupling $p_6(T)^{1/2}X_0$ reproduces the six values and hence the five independent readings.
 
-For a single port, the fifth clock can add at most one hidden state because $[V,HV,H^2V]$ differs from $[V,HV]$ by one column, where $V=(I+H^2)^{-1/2}U$. For an exactly feasible fifth target $s$, the minimum with closed tolerance $\varepsilon$ at $i$ is $q$ precisely when $\varepsilon\ge|s-S_{\min}(i)|$. Here $S_{\min}(i)$ is the unique four-clock minimum-rank prediction. When $\varepsilon$ is smaller the minimum is $q+1$. For example, with $A=0$, the pairs of nodes and four-clock weights $((-1/3,1/3),(1/16,1/16))$ and $((-1/2,0,1/2),(1/36,5/72,1/36))$ both give $(N_0,N_1,N_2,N_3)=(1/8,0,1/72,0)$. Their fifth readings are $-1/90-i/9$ and $-1/120-i/9$. The latter target needs three states for tolerance below $1/360$ and two states at or above $1/360$. [Exact Gram test and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7236665129)
+For a single port, the fifth clock can add at most one hidden state because $[V,HV,H^2V]$ differs from $[V,HV]$ by one column, where $V=(I+H^2)^{-1/2}U$. For an exactly feasible fifth target $s$, the minimum with closed tolerance $\varepsilon$ at $i$ is $q$ precisely when $\varepsilon\ge|s-S_{\min}(i)|$. Here $S_{\min}(i)$ is the unique four-clock minimum-rank prediction. When $\varepsilon$ is smaller the minimum is $q+1$. For example, with $A=0$, the pairs of nodes and four-clock weights $((-1/3,1/3),(1/16,1/16))$ and $((-1/2,0,1/2),(1/36,5/72,1/36))$ both give $(N_0,N_1,N_2,N_3)=(1/8,0,1/72,0)$. Their fifth readings are $-1/90-i/9$ and $-1/120-i/9$. The latter target needs three states for tolerance below $1/360$ and two states at or above $1/360$. The interpolation here uses $P_k=\sum_j w_jt_j^k/(1+t_j^2)$, so $N_k=P_k+P_{k+2}$. The two examples give $P_0=9/80$ and $41/360$, respectively. Feasibility at the fifth clock also requires the interpolation equations and the visible-block Schur inequalities. [Exact Gram test and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7236665129)
 
 Two ports can have two different tolerance thresholds even if the hidden states may couple both ports. For any $d$-dimensional realization preserving the four fixed readings, $\operatorname{rank}(S(i)-S_{\min}(i))\le d-q$. To see this, put $K=\operatorname{ran}[U,HU]$, let $P$ project onto $K$, and let $T=PH|_K$ be the minimizing compression. Polynomial division of $p_4(t)/(i-t)$ cancels the moments of degree at most three when taking the response difference. If $R=(iI-H)^{-1}$, the remaining term comes from
 $$
