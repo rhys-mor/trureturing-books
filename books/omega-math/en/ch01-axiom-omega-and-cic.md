@@ -297,6 +297,22 @@ Write $t=(a,s)$ and $u=(b,r)$. Because $I+R+R^2=0$, all nine choices of $u$ cube
 
 In the $S_+$ model, write $a=(0,h)$ and $b=(x,y)$. The pairing equation is $x+y=h$. Each of the three transposition representatives has three partners, and each of the nine cycle representatives has exactly one. In the $S_-$ model, write $a=(h,0)$. The equation is $y=0$. The three transposition representatives share the same three partners. The other six cycle representatives all pass the cube test and have no partner. The separate power tests give the same counts in both models. The difference appears when we test a pair of representatives together.
 
+**Equal partner counts can give different pairing densities (hand derivation).** Keep the permutation reading on $S_3$. Write each point of the identity class $N$ as $(v,c,z)$, where $v,z_i\in\mathbb F_5^2$, $c=(c_1,c_2)\in\mathbb F_5^2$, and $z=(z_1,z_2)$. Multiplication adds $v$ and $c$ componentwise and uses the following rule in the central coordinates.
+
+$$
+z_i''=z_i+z_i'+\lambda_i vc_i'.
+$$
+
+Take $(\lambda_1,\lambda_2)=(0,0),(1,0),(1,1)$ and let $j$ count the nonzero coefficients. Bilinearity gives associativity. Put $D(a,b)=(a,-b)$ and $R(a,b)=(2a+b,3a+2b)$, with coordinates modulo five. The transposition $s$ acts by $D$, negation and $-D$ on $v,c,z_i$, respectively. The 3-cycle $r$ acts by $R$ on $v,z_i$ and fixes $c$. These maps preserve multiplication and satisfy $D^2=R^3=I$ and $DRD=R^{-1}$. The three semidirect products $N\rtimes S_3$ have the same point set, readings and quotient transport.
+
+Put the transposition representatives that pass the square test on the left and the cycle representatives that pass the cube test on the right. Join a pair by an edge when $tu=u^{-1}t$. Since $|N|$ is coprime to six, applying Schur–Zassenhaus in the preimages of $\langle s\rangle,\langle r\rangle,S_3$ shows that the left vertices, right vertices and compatible pairs each form a single $N$-conjugacy orbit. Let $A,B$ be the centralizers in $N$ of the standard representatives $(0,s),(0,r)$. An edge with label $n\in N$ joins the cosets $nA,nB$. Changing edges at a vertex multiplies the label on the right by an element of $A$ or $B$, so components correspond to left cosets of $H=\langle A,B\rangle$.
+
+The free coordinates of $A$ are the first coordinate of $v$ and the second coordinates of both $z_i$. Those of $B$ are $c_1,c_2$. The intersection $A\cap B$ is trivial, so each $n$ labels a distinct edge, and each left vertex has $125$ partners while each right vertex has $25$. A component has $|H|$ edges, $|H|/|A|$ left vertices and $|H|/|B|$ right vertices. Its edge density is $|A||B|/|H|$.
+
+For each nonzero $\lambda_i$, the commutator between the first coordinate direction of $v$ and the $c_i$ direction generates an independent central direction in the first coordinate of $z_i$. Let $C$ be the subgroup these directions generate. Swapping factors from $A$ and $B$ contributes only central factors in $C$, so $H=ABC$. A product in $AB$ with $v,c$ both zero also has zero first coordinates in $z_i$, so $AB\cap C$ is trivial. Thus $|H|=5^{5+j}$ and the component counts $|N|/|H|$ are $125,25,5$, with densities $1,1/5,1/25$, respectively. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7244668902)
+
+Keeping just one pair $c_i,z_i$ gives the smaller example by the same calculation. The left and right degrees are $25,5$. For $\lambda_1=0$, $|H|=125$ and there are $25$ components, each joining all $5$ left vertices to all $25$ right vertices. For $\lambda_1=1$, $|H|=625$ and there are $5$ components, each with $25$ left vertices, $125$ right vertices and density $1/5$. [Worked example with one pair of coordinates](https://github.com/the-omega-institute/trureturing-books/commit/f2a5c2acd39e24e7b7184d4d8c8c8e52155862a4)
+
 With a central identity class, a transposition square can also obstruct a choice. Return to the earlier permutation reading with quotient $S_3$. Choosing $(\sigma,+1)$ in each class carries ternary transport back to the original twelve points. The same readings arise on a second set of twelve points
 $$
   G'=\{(\sigma,j)\in S_3\times\mathbb{Z}/4\mathbb{Z}:j\bmod 2=\epsilon(\sigma)\},
