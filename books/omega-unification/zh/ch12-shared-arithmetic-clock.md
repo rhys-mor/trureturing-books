@@ -475,6 +475,10 @@ $$
 
 把有理极点块构造的下界幂指数门槛推高至 $\theta_0 = 2/3$ 并消去上界的多项式对数损失（该窗口内的精确渐近主阶，特别是能否达到 $O(m/\log^2 m)$，仍属 `OPEN`；三窗限制为另一独立竞争者问题）。同时，最小径向截止单调逼近 $A_{\min}(m) \uparrow 598.6724$，有理证书严格验证了 $44$ 位充分性（`[0.9334179516356, 0.9334179516481]` 严格落入码 `32071996606`）对照 $43$ 位连续径向反例（落入码 `32071996605`）。
 
+   在黎曼假设下，对固定分界 $9$ 的三窗模型，任何有限尺度上界 $B$ 都对应一个有限前缀和一个严格为正的统一误差下界，适用于所有 $0<A\le B$ 及三窗支撑上的概率权重。令 $r=\gamma/A$。参考测度在 $\gamma_n$ 处的质量为 $\gamma_n^{-2}/S_2$。两测度有限部分之差的余弦变换再取 Laplace 变换 $L$，读数差为 $-jL(j)$。在 $\sum_{j\in J}1/j=\infty$ 的正整数集合上一致时，半平面有界性与 Blaschke 条件迫使 $L=0$，傅里叶唯一性继而迫使所有参考原子都在重标三窗支撑内。第十三章的绝对角窗要求固定频率的余弦有正下界，附录 C 的 Landau 估计却给出零极限平均。将尺度扩为 $[0,B]$ 并加入无穷高度后，紧性把此排除转为有限前缀的误差下界。
+
+   在书中尺度 $A_0=2{,}903{,}600{,}000$ 附近的 $|A-A_0|\le0.004$ 上，前二十九项的最大误差严格大于 $1.8\times10^{-38}$，前三十项的下界为 $3.9\times10^{-38}$。令 $z=r^2$、$a_i=\gamma_i^2$、$h=5\times10^{-8}$。第二只钟排除 $[a_1-h,a_1+h]$，故 $(h^2-(z-a_1)^2)\prod_{i=2}^9(z-a_i)^2/\prod_{j=1}^m(z+j^2)$ 在允许支撑上非正。将其写成读数核各减一的线性组合，用参考期望除以系数绝对值之和，即得误差下界。[OmegaMath 傅里叶唯一性](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Analysis/FourierTestSeparation.lean#L29)
+
 2. **高斯慢时钟无对数二次亏损、$\mathrm{I}$ 型精确 BKM 系数、有限维 $H^1$ 锐判据与有质量光锥菱形控制（PROVED / CERT / OPEN）**：在连续交叉积核上，取忠实正规参考态 $\phi$ 与正规目标态 $\omega$（在 $\xi_\omega$ 下对 $L = -\log\Delta_{\phi|\omega}$ 假定 $\mathbb{E}L^2 < \infty$），配备实高斯位置密度 $q_\varepsilon = |f_\varepsilon|^2$（方差 $\varepsilon^{-2}$）的正规保单位全正时钟信道 $z \mapsto E(f_\varepsilon(X) z f_\varepsilon(X))$ 满足精确迹熵恒等式 $\mathcal{R}_{f_\varepsilon} := D_M(\omega \Vert \phi) - D_{\mathrm{core}} = \frac{\varepsilon^2}{2}\operatorname{Var}(L) - D_\tau(B \Vert B_*)$，从而 $0 \le \mathcal{R}_{f_\varepsilon} \le \frac{\varepsilon^2}{2}\operatorname{Var}(L)$（对任意满足 $D(q \Vert q(\cdot + a)) \le K a^2$ 且对数期望可积的缩放位置轮廓 $q_\varepsilon(x) = \varepsilon q(\varepsilon x)$ 则给出 $K\varepsilon^2\operatorname{Var}(L)$）。对可分空间 $\mathrm{B}(\mathcal{H})$ 上具有忠实参考态 $\rho_\phi > 0$（$A = \log\rho_\phi$，$C = \log\rho$ 支集上定义）且二阶对数矩 $\mathrm{Tr}\,\rho A^2, \mathrm{Tr}\,\rho C^2 < \infty$ 有限的任意 $\mathrm{I}$ 型态对（涵盖无需 Fock 截断的有限模及耦合混态高斯 CCR 态），高斯慢时钟极限精确成立（`#3146`）：
 
 $$
