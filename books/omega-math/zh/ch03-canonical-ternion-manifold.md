@@ -151,6 +151,20 @@ $$
 
 有了四平方乘性与流群公理，接下来要锁死读数通道：如何不借实数柯西—施瓦茨不等式、全凭整数恒等式证出射影保真度 $\kappa(\mathbf{a}, \mathbf{b}) \le 1$，并确认它在共同流群平移下精确不变？答案藏在四维拉格朗日恒等式里——$\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ 与 $\langle\mathbf{a}, \mathbf{b}\rangle^2$ 的差值，恰好等于六枚 $2 \times 2$ 普吕克子式（Plücker minors）的整数平方和！这三条定理同样落在零公理 `OmegaInit` 与 `OmegaMath` 内核层中：
 
+**保留符号时的六射线算例（手推）**。取 $r=-(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$、$w=\mathbf{i}-\mathbf{j}$。直接相乘得 $r^3=1$、$w^2=-2$、$wrw^{-1}=r^{-1}$。写 $g_{a,e}=r^aw^e$，其中 $a$ 模 $3$，$e\in\{0,1\}$。三条旋转射线都有非零标量部分，且彼此不同，另外三条射线为纯虚，右乘 $w^{-1}$ 可见它们也两两不同。在只模去正有理数缩放的等价类上，$g_{a,e}g_{b,f}$ 等于 $(-1)^{ef}g_{a+(-1)^e b,e\oplus f}$ 的类，其中 $\oplus$ 表示模 $2$ 加法。模去所有非零有理数缩放时，因子 $(-1)^{ef}$ 消失，得到六阶二面体群。
+
+由于 $y\bar y$ 是正有理数，$x\bar y z$ 与 $xy^{-1}z$ 在这两个商中均给出同一个三元积。输入 $(a,e),(b,f),(c,g)$ 的结果标号为 $(d,h)=(a+(-1)^{e\oplus f}(c-b),e\oplus f\oplus g)$。在保留符号的商中，对应代表元的积额外带有符号 $(-1)^{(e\oplus f)(g\oplus f)}$。任取一个截面，用 $s_e(a)\in\{\pm1\}$ 表示它在 $g_{a,e}$ 前选的符号。实际积与结果处所选提升是否一致，由下面的符号判定，取值为 $+1$ 时一致。
+
+$$
+(-1)^{(e\oplus f)(g\oplus f)}s_e(a)s_f(b)s_g(c)s_h(d).
+$$
+
+左右消去对每个截面都成立。短见证 $[w,1,w]$ 的射影结果是 $1$，但提升后的积总与截面在 $1$ 处选定的符号相反，因为两个外项的符号相消，而 $w^2=-2$。
+
+还能精确求出最佳截面。令 $C_e(t)=\sum_{a\bmod 3}s_e(a)s_e(a+t)$。固定三个输入的奇偶标号后，每组有 $27$ 个三元组。若四个标号的奇偶值都为 $e$，由 $a-b=d-c$ 得到该组的一致数减去不一致数为 $\sum_t C_e(t)^2$。在其余六组中，每种奇偶值各出现两次。有相同奇偶值的两项可配对，使两对的下标差同为 $t$，于是每组的四符号乘积之和为 $\sum_t C_0(t) C_1(t)$。六组中四组保留这个和，两组将它反号。合计得到一致数减去不一致数为 $\sum_t (C_0(t)+C_1(t))^2$。
+
+总有 $C_e(0)=3$。若 $s_e$ 恒定，则 $C_e(1)=C_e(2)=3$，否则两者都为 $-1$。两组符号都恒定时，$216$ 个有序三元组中有 $162$ 个一致，恰有四个截面达到这个数目。其余六十个截面各有 $130$ 个一致。
+
 ::: {.theorem #thm-ch03-lagrange-and-kappa-invariance title="四维拉格朗日恒等式、射影保真度上界与流群平移不变性" lean="D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lagrange_identity D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_le_one D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"}
 对整四元数 $\mathbf{a} = (a_w, a_x, a_y, a_z)$ 与 $\mathbf{b} = (b_w, b_x, b_y, b_z)$，记欧氏整内积为 $\langle\mathbf{a}, \mathbf{b}\rangle := \mathbf{a}\cdot\mathbf{b} \in \mathbb{Z}$，在 `Omega.IntRatio` 中定义射影保真度 $\kappa(\mathbf{a}, \mathbf{b}) := \operatorname{IntRatio.value}\bigl(\langle\mathbf{a}, \mathbf{b}\rangle^2,\, \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\bigr)$，并定义六枚 $2 \times 2$ 普吕克子式的平方和为
 
