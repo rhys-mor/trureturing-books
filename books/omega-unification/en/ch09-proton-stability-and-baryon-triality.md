@@ -492,6 +492,13 @@ At the IC24 normal-ordering best fit, the muon row admits lightest masses from a
 
 A joint measurement of the absolute mass and $\theta_{23}$ can distinguish the muon and tau charge assignments. In inverted ordering take $t=m_3$, $d=m_1^2-t^2$, $z=|U_{e3}|^2$ and $K=t/[(1-z)(t+\sqrt{t^2+d})]$. The other two inverse-mass sides sum to at most $(1-|U_{\alpha3}|^2)/m_1$. A muon assignment therefore requires $\sin^2\theta_{23}\le K$, while a tau assignment requires $\sin^2\theta_{23}\ge1-K$. Across both oscillation input boxes, at $t=0.100\,\mathrm{eV}$ the respective requirements are $\sin^2\theta_{23}<0.48544$ and $\sin^2\theta_{23}>0.51456$. For both models to be viable at the same masses and mixing angles, even allowing each model its own Majorana phases, one needs $K\ge1/2$, or $t\ge(1-z)\sqrt d/(2\sqrt z)$. This requires both $t>0.15209\,\mathrm{eV}$ and $\sum_i m_i>0.47155\,\mathrm{eV}$. These necessary conditions for overlapping predictions use oscillation intervals alone. [Oscillation parameter ranges](https://arxiv.org/html/2410.05380v2#S2.T1)
 
+Varying the Dirac phase at fixed IC24 normal-ordering best-fit angles and mass splittings shows when the two muon windows connect. Write $a=\Delta m^2_{21}$, $b=\Delta m^2_{31}$ and $p_i=|V_{\mu i}|^2$. After multiplying the lengths by the second mass, the sum of the other two sides is $f(s)=p_1\sqrt{(s+a)/s}+p_3\sqrt{(s+a)/(s+b)}$. The second side exceeds this sum on a mass interval precisely when
+$$
+p_2>\left[\left(\frac{b-a}{b}p_1^2\right)^{1/3}
+           +\left(\frac{a}{b}p_3^2\right)^{1/3}\right]^{3/2}.
+$$
+The right-hand side is the minimum of $f$, attained where $p_3(b-a)s^{3/2}=p_1a(s+b)^{3/2}$. As $\cos\delta_{\rm CP}$ increases, $p_1$ increases and $p_2$ decreases. The threshold is therefore unique. At the stated fixed inputs there are two windows for approximately $79.497^\circ<\delta_{\rm CP}<280.503^\circ$ and one window for the remaining phases in a period. At threshold the intervening gap closes at about $11.869\,\mathrm{meV}$. This change in the allowed mass intervals depends on the stated angles and splittings and requires no measurement of the two Majorana phases.
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
