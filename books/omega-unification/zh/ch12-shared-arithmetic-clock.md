@@ -268,6 +268,23 @@ $$
 
 其中 $G=\sum_{k\ge0}(-1)^k/(2k+1)^2$ 是卡塔兰常数。这个系数也给出 $\limsup_{H\to\infty}L_H(K_H-\pi/4)$ 的下界。[等比截断与逐高度系数的反例](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7240605519)
 
+**从单位尺度读数恢复整个一阶偏差（手工推导）。** 沿所有实截断高度 $H\to\infty$，只要 $L_H(K_H-\pi/4)$ 收敛，上述对数平均就把极限定为 $C=G-\pi/4$。这一条读数还决定每个径向阈值的一阶偏差。记 $p(s)=s\log(1/s)$、$p(0)=0$，取 $a=E/L_X<1$。在所有 $H\ge X$ 上分别量取读数与分布的最大误差，则有
+
+$$
+\begin{aligned}
+\eta_X&=\sup_{H\ge X}|L_H(K_H-\pi/4)-C|,\\
+\Delta_X&=\sup_{H\ge X,\,0\le s\le1}|L_H(Q_H(s)-s)-p(s)|,\\
+\eta_X&\le \Delta_X/2,\qquad
+(1-a)\Delta_X\le \frac{2(1+a)}{C}\eta_X+(2+1/e)a .
+\end{aligned}
+$$
+
+第一个界来自对 $-f'$ 积分。反方向需要比较不同高度的读数。置 $y=\log H$、$g(y)=\delta_H$，在尾质量恒等式中令 $s=e^{-u}$，再对 $-f'$ 积分。所得核为 $k(u)=2e^{-3u}/(1+e^{-2u})^2$，一阶矩为 $C$。加权差 $r(y)=\int_0^\infty k(u)(g(y+u)-g(y))\,du$ 等于 $(L_H+\delta_H)(K_H-\pi/4)-C$，故在 $y\ge\log X$ 上有 $\|r\|_\infty\le(1+a)\eta_X+aC$。
+
+记 $B(u)=\int_u^\infty k(v)\,dv$。由 $(\log k)'\le-1$ 得 $B\le k$，且 $\int_0^\infty B=C$。设 $J(y)=\int_0^\infty B(u)g(y+u)\,du$。交换积分次序给出 $J(y+h)-J(y)=\int_y^{y+h}r(t)\,dt$，在跳点也成立。将 $r$ 的定义在相距 $h\ge0$ 的两点相减，把核拆成 $k-B$ 与 $B$。前者非负，积分为 $\int_0^\infty k-C$，后者给出 $J$ 的增量。取上确界并移项即得 $C\sup_y|g(y+h)-g(y)|\le(h+2)\|r\|_\infty$。代回尾质量比，用 $e^{-h}(h+2)\le2$ 和 $p(s)\le1/e$ 即得第二个界。
+
+固定 $E$，随 $X\to\infty$ 有 $a\to0$。因此单位尺度读数的逐高度极限等价于整个一阶偏差一致趋于 $p(s)$，此时 $L_HD_H\to1/e$。实际哈尔窗的这个逐高度极限仍待证明。只测一个截断高度时，加入一个核值恰等于原均值的原子便能保持读数，同时使分布函数发生跳跃。[逐高度估计与单点反例的复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7244192850)
+
 对未筛选的全部正零点，Hasanalizade、Shen 与 Wong 的计数界在 $t\ge e$ 时给出
 
 $$

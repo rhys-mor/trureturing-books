@@ -268,6 +268,23 @@ $$
 
 where $G=\sum_{k\ge0}(-1)^k/(2k+1)^2$ is Catalan's constant. This coefficient also bounds $\limsup_{H\to\infty}L_H(K_H-\pi/4)$ from below. [Geometric cutoffs and a counterexample for the pointwise coefficient](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7240605519)
 
+**Recovering the first-order distribution from the unit-scale clock (`ARGUED`).** If $L_H(K_H-\pi/4)$ converges through all real cutoff heights $H\to\infty$, the logarithmic average above fixes its limit at $C=G-\pi/4$. This one reading as a function of height also determines the first-order bias at every radial threshold. Write $p(s)=s\log(1/s)$ with $p(0)=0$, and take $a=E/L_X<1$. The largest clock and distribution errors over all $H\ge X$ satisfy
+
+$$
+\begin{aligned}
+\eta_X&=\sup_{H\ge X}|L_H(K_H-\pi/4)-C|,\\
+\Delta_X&=\sup_{H\ge X,\,0\le s\le1}|L_H(Q_H(s)-s)-p(s)|,\\
+\eta_X&\le \Delta_X/2,\qquad
+(1-a)\Delta_X\le \frac{2(1+a)}{C}\eta_X+(2+1/e)a .
+\end{aligned}
+$$
+
+The first bound follows by integrating against $-f'$. The reverse bound uses readings at different heights. Put $y=\log H$ and $g(y)=\delta_H$. Substitute $s=e^{-u}$ in the tail-mass identity and integrate against $-f'$. The resulting kernel $k(u)=2e^{-3u}/(1+e^{-2u})^2$ has first moment $C$. The weighted difference $r(y)=\int_0^\infty k(u)(g(y+u)-g(y))\,du$ equals $(L_H+\delta_H)(K_H-\pi/4)-C$, so $\|r\|_\infty\le(1+a)\eta_X+aC$ on $y\ge\log X$.
+
+Write $B(u)=\int_u^\infty k(v)\,dv$. Since $(\log k)'\le-1$, we have $B\le k$, and $\int_0^\infty B=C$. With $J(y)=\int_0^\infty B(u)g(y+u)\,du$, exchanging integrals gives $J(y+h)-J(y)=\int_y^{y+h}r(t)\,dt$, including at jumps. Subtract the defining equations for $r$ at two points a distance $h\ge0$ apart and split the kernel into $k-B$ and $B$. The first part is nonnegative with mass $\int_0^\infty k-C$. The second gives the increment of $J$. Taking suprema and moving the first term to the left gives $C\sup_y|g(y+h)-g(y)|\le(h+2)\|r\|_\infty$. Substitute this in the tail ratio and use $e^{-h}(h+2)\le2$ and $p(s)\le1/e$ to obtain the reverse bound.
+
+For fixed $E$, we have $a\to0$ as $X\to\infty$. Thus pointwise convergence of the scaled clock bias through all cutoffs is equivalent to uniform convergence of the scaled distribution bias to $p(s)$, in which case $L_HD_H\to1/e$. Establishing this pointwise limit for the actual Haar window remains open. At a single cutoff, adding an atom whose kernel value equals the old mean preserves the reading and introduces a jump in the distribution. [Cutoff estimate and reproducible one-cutoff example](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7244192850)
+
 For all positive zeros without phase filtering, the counting estimate of Hasanalizade, Shen, and Wong gives for $t\ge e$
 
 $$
