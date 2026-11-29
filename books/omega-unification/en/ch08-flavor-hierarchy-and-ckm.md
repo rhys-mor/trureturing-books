@@ -171,6 +171,26 @@ $$
 
 The vector $(0,1,1)^T$ has eigenvalue $(3-h)/6$. On its orthogonal complement, $6B(k,h)$ has diagonal entries $2+2h$ and $1-h$, with determinant $2(1-h^2-k^2)$. The two endpoints give distinct rank-two states at trace distance $2\sqrt{1-k^2}/3$. For instance, with $e^{i\alpha}=(4+3i)/5$, the candidate magnitude $\beta=\pi/2$ gives $k=3/5$. The states have trace distance $8/15$ and agree entry by entry in all three probability triples. For every $\alpha$ other than $\pi/2$, an arbitrarily small move toward $\pi/2$ produces this ambiguity. When the actual magnitude is $\pi/2$, the record determines both the magnitude and $B_{\mathrm{ref}}$.
 
+**Two independently unknown phase magnitudes (`ARGUED`).** Keep the zero phase calibrated and allow the positive and negative exposures to drift independently. For the same $B_{\mathrm{ref}}$, denote the two measured values of $3\operatorname{Im}s_B$ by $H_+,-H_-$, with $0<H_\pm\le1$. For a proposed pair $t_+\in(0,\pi)$, $t_-\in(-\pi,0)$, all three readings have real part $1/6$. A first harmonic with a constant term that takes the same value at three distinct phases is constant, so the real part stays fixed throughout the sweep. The response and its cyclic off-diagonal entries therefore have the form
+
+$$
+s_B(t)=\frac{1}{6}+\frac{i}{3}f(t),\qquad f(t)=x(\cos t-1)+y\sin t,\qquad
+6(B_{01},B_{12},B_{20})=(-y+ix,1-2ix,y+ix).
+$$
+
+The equations $f(t_\pm)=\pm H_\pm$ determine real $x,y$ uniquely. After division by $1-\cos t_\pm$, the coefficients of $y$ are $\cot(t_\pm/2)$ and have opposite signs, giving $y>0$. Put $R^2=x^2+y^2$ and write the diagonal of $6B$ as $(6-2d,d+z,d-z)$. The exposures admit a common preparation exactly when some $1<d<3$ satisfies the following inequality at $z=0$. Allowing $z\in\mathbb R$ gives all compatible preparations.
+
+$$
+R^2+(d-2)^2+\frac{3-d}{d+1}(z^2+4x^2)\le1.
+$$
+
+To test a phase pair, set $z=0$ and multiply the right side minus the left side by $d+1$. The resulting cubic is negative at $d=1,3$, so it suffices to test its stationary points in $(1,3)$.
+
+To see this, use the normalized sum and difference of the last two coordinate vectors. Coordinate zero and the sum have zero mutual matrix element and diagonal entries $6-2d$ and $d+1$. Positivity forces the first entry to be positive since $B_{01}\ne0$, and the second is positive since $d\ge0$. The difference has diagonal entry $d-1$, and the squared moduli of its couplings to these two directions are $2R^2$ and $z^2+4x^2$. Eliminating the two positive diagonal entries leaves $d-1\ge 2R^2/(6-2d)+(z^2+4x^2)/(d+1)$, which gives the displayed inequality. Equality gives rank two and strict inequality gives rank three. Every feasible phase pair admits a choice of $|z|$ giving equality, so its minimum rank is exactly two.
+
+The record identifies both the preparation and the two phases exactly when $H_+=H_-=1$. In that case the range of $f$ has length at least $2$, and that length is $2R$. Positivity forces $R=1$, $d=2$, $x=z=0$. Hence $y=1$, leaving only $B_{\mathrm{ref}}$ at $t_\pm=\pm\pi/2$.
+
+Every other record admits full-rank states arbitrarily close to $B_{\mathrm{ref}}$. Set $d=2$, $z=0$, $y=1-\varepsilon$. If both $H_\pm$ are below one, choose $x=0$. If only $H_+=1$, choose $x=-2\varepsilon$. If only $H_-=1$, choose $x=2\varepsilon$. For all sufficiently small $\varepsilon>0$ we have $y^2+7x^2/3<1$. Since $f(0)=0$ and $f(\pm\pi/2)=\pm y-x$ reach or pass their respective targets, continuity supplies phases of the required signs. For example, when $H_+=1$ and $H_-=17/25$, the choice $(x,y,d,z)=(-1/10,9/10,2,0)$ reproduces both readings at $e^{it_+}=i$, $e^{it_-}=(3-4i)/5$ and has $\det(6B)=1$. [Matrix and channel probabilities for the asymmetric example](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7250818637)
 
 **Phase threshold when the two down readings average to the reference (`ARGUED`).** Let $y$ be the complex reading at zero and let $s_+,s_-$ be the readings at opposite phases, with $(s_++s_-)/2=y$. Put $D=(s_+-s_-)/(2i)$. At a candidate magnitude $\beta\in(0,\pi)$, the cyclic off-diagonal entries are $(-w,y,w)$, where $w=D/(2\sin\beta)$. If $D=0$, the readings are feasible exactly when $|y|\leq1/2$, and any magnitude works. For $D\ne0$, positivity requires $r=|y|<1/2$. Define $\ell=\operatorname{Re}(yD^2)/|D|^2$, so $-r\leq\ell\leq r$.
 
