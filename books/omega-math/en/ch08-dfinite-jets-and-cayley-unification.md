@@ -166,6 +166,28 @@ For Cayley–trigonometry unification, set $g := 2\,\mathrm{Atan}$. Then $g$ is 
 
 Written in $J_N(\mathbb{Q})$ as $\mathrm{Cos}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{1 - \eta^2}{1 + \eta^2} \pmod{\eta^{N+1}}$ and $\mathrm{Sin}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{2\eta}{1 + \eta^2} \pmod{\eta^{N+1}}$, this zero-axiom identity inverts the classical hierarchy: **rather than the Cayley map approximating transcendental trigonometry, infinite trigonometric series merely re-expand what was already a single closed-form rational Cayley quotient.** The following examples quantify the coordinate error after evaluation.
 
+::: {.example #ex-ch08-midpoint-tolerance-jumps title="Denominator jumps and ties at the quaternion midpoint"}
+Take the midpoint $P=(11+6U)/25$ from [@ex-ch07-midpoint-drift-audit], with $U=3i+2j+k$ and $U^2=-14$. Choose distinct rational unit quaternions $z,w$ with $zw=wz=P^2$. Require every coordinate of each factor in the basis $1,i,j,k$ to be within $\epsilon$ of the corresponding coordinate of $P$. Let $L$ be the least positive integer that clears all coordinates of both factors.
+
+Set $\sigma=U/6$. The finite geometric sum gives $1+2\sum_{r=1}^{N}\sigma^r-P=-2\sigma^{N+1}(1+\sigma)/(1+7/18)$. The largest coordinate errors at degrees two, three, and four are $7/25$, $49/225$, and $49/450$. Using these errors as tolerances gives minimum values of $L$ of $1425$, $3175$, and $8775$ in the table below.
+
+Each row applies from its listed tolerance up to the next one, with the endpoint included on the left. The final row applies at all larger tolerances. A tuple $(a,b)$ represents the factor $(a+bU)/L$.
+
+| Tolerance at entry | Least $L$ | Minimizing unordered factor pairs |
+| :---: | :---: | :--- |
+| $49/450$ | $8775$ | $(2999,2204)$ and $(4679,1984)$ |
+| $694/5625$ | $5625$ | $(1781,1426)$ and $(3125,1250)$ |
+| $526/3175$ | $3175$ | $(871,816)$ and $(1879,684)$ |
+| $358/1425$ | $1425$ | $(269,374)$ and $(941,286)$ |
+| $38/75$ | $375$ | $(-25,100)$ and $(311,56)$ |
+| $212/225$ | $225$ | $(-113,52)$ and $(223,8)$ |
+| $322/225$ | $225$ | Keep the previous pair and add $(-223,-8)$ paired with $(113,-52)$ |
+
+Integer arithmetic reproduces the table. The pair in the first row meets the quartic tolerance, so $L\le8775$ suffices throughout the table. Since $P^2=(-383+132U)/625$ has reduced denominator $625$, we have $625\mid L^2$, hence $25\mid L$. Both factors commute with $P^2$, so their vector parts lie along $U$. For each $L=25,50,\ldots,8775$, enumerate the integers $b$ with $14b^2\le L^2$ and each integer square root $a$ of $L^2-14b^2$. Recover the partner's numerators from $w=\overline zP^2$ as $c=(-383a+1848b)/625$ and $d=(132a+383b)/625$.
+
+Keep unordered pairs with integral $c,d$, $(a,b)\ne(c,d)$, and $\gcd(L,a,b,c,d)=1$. Each pair becomes admissible at tolerance $\max(|25a-11L|,3|25b-6L|,|25c-11L|,3|25d-6L|)/(25L)$. Admit the resulting $108$ pairs in order of this tolerance, taking the least $L$ at each step and keeping all ties on that denominator to obtain the table.
+:::
+
 ::: {.example #ex-ch08-cayley-first-product-tolerance title="Minimum coordinate error for two Cayley steps"}
 At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$. Use the largest coordinate error of its cubic truncation, $32/725$, as the tolerance on each factor. Choose two rational complex factors whose coordinates meet that tolerance and whose least common clearing denominators are each at most $28$.
 
