@@ -190,6 +190,20 @@ Let $t,d\in\mathbb Q$ satisfy $0\le t$ and $d^2\le1-t$. There exist a nonabelian
 
 The construction lets the quaternion algebra depend on the data. For positive rational weights $A,B$, take $i^2=-A$, $j^2=-B$, and $ij=-ji$. The multiplicative norm $N$ has coordinate weights $1,A,B,AB$. On the group with $N(p)=1$ we have $K(p,q)=N(p+q)/4$ and $1-K(p,q)=N(p-q)/4$, so both left and right translation preserve the reading. The example also explains the choice of weights. For $t<1$, a probe giving difference $d$ must spend $d^2/(1-t)$ of its squared norm on its projection along $1-y$. When the remainder is positive, we can use it as the weight $B$ of the second imaginary axis and add a rational coordinate of $1$ along that axis. When the remainder vanishes, the projection itself is already a unit probe. The real coordinate of the probe is $d$, giving $K(1,z)=(1+d)/2$. At $t=1$ the hypothesis forces $d=0$. In the ordinary rational quaternion algebra, $y=1$ and $z=j$ then give two readings of $1/2$.
 
+How much of the quaternion boundary survives when the group must be finite? Write $t=K(1,g)$ and $d=K(1,h)-K(g,h)$. On the cyclic group of order six, take $K(a,b)=f(b-a)$ with $f=(1,3/4,1/4,0,1/4,3/4)$ in residue order. At $(g,h)=(1,5)$ the contrast is $3/4-1/4=1/2$, giving $d^2=1-t$.
+
+::: {.theorem #thm-ch01-finite-group-contrast-boundary title="The five boundary readings on finite groups" lean="D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff"}
+For rational $t,d$, the pair lies in $\{(0,-1),(0,1),(3/4,-1/2),(3/4,1/2),(1,0)\}$ if and only if $d^2=1-t$ and there is a finite group $G$ with elements $g,h$ and a real positive semidefinite kernel $K$ realizing the readings above. The kernel must have unit diagonal, be invariant under both left and right translation, take nonnegative rational values, satisfy $K(a,b)<1$ at distinct points and attain zero.
+:::
+
+::: {.proof #pf-ch01-finite-group-contrast-boundary}
+Put $w=h^{-1}g$. For any real positive semidefinite kernel with unit diagonal and both translation invariances, suppose the rational contrast lies on the equality boundary. If $K(h,w)\ge0$ whenever $d\ne0$, the five listed pairs exhaust the possibilities, and $K(h,w)=0$ whenever $d\ne0$. This also bounds the class of kernels with arbitrary nonnegative real entries. Conversely, the six-cycle kernel is $K(a,b)=(1+\cos(\pi(b-a)/3))/2$. Its constant, cosine and sine coordinates give a Gram representation. The kernel gives all five listed pairs at $(g,h)=(3,3),(3,0),(1,2),(1,5),(0,3)$, respectively. [Reflected overlap and signed boundary](lean:D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd)
+
+The full proof is checked by the Lean kernel.
+:::
+
+Group translations explain the discrete coefficients. Let $U,V$ be finite-order linear operators on a complex vector space with $U\ne I$ and $(V-dI)U=V-dV^2$. A rational coefficient has absolute value $1/2$, $1$ or $2$. On every nonzero complex vector space all six signed values occur with $U^6=V^6=I$. For a primitive sixth root $\zeta$, scalar multiplication by the pairs $(\zeta,\zeta^{-1}),(-1,1),(-1,\zeta)$ gives the three positive values in order. Negating $V$ gives the negative values. On the zero space every operator is the identity. [Finite-order coefficient bound](lean:D5/S3/Quantum/AURICOmega/FiniteOrderContrast.abs_rational_coefficient_of_endomorphisms) · [Sixth-power realizability](lean:D5/S3/Quantum/AURICOmega/FiniteOrderContrastRealization.sixth_power_realizable_iff)
+
 - **Any point serves temporarily as an origin, recovering a group in three lines**: pick any temporary reference point $o \in \mathcal{M}$, and define a binary product $x \star_o z := [x, o, z]$ and local inverse $x^{-1_o} := [o, x, o]$. Associativity follows straight from Law I: $(x \star_o y) \star_o z = [[x, o, y], o, z] = [x, o, [y, o, z]] = x \star_o (y \star_o z)$. Left and right identity are $[o, o, z] = z$ and $[x, o, o] = x$, and the left and right inverses take two rewrites each:
 
   $$
