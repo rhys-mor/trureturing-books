@@ -303,6 +303,21 @@ python3 ch39-three-clock-minimal-memory.py
 lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 ```
 
+### 同一场律下的 Wilson 谱矩 {#sec-ou-appa-wilson-representation-moments}
+
+**手工推导与精确计算。** 取固定格距、边长 $L\ge16$ 的无扭周期盒。Wilson 核的第五步取前四步有序输运的逆。定义 $M_k^{(R)}=\mathbb E[\operatorname{Tr}H_R^k]/(4\dim R\,L^4)$，并写 $\Delta M_k=M_k^{(\bar{\mathbf 5})}-M_k^{(\wedge^2\mathbf 5)}$。前三阶以及第零阶的归一迹与表示无关。第四阶留下十类有序方向对 $a<b$ 的基本闭圈 $W_{y,ab}$。自旋迹与起点及取向计数给每类同一系数 $-29/50$，乘以格点平均的 $\mathbb E\operatorname{Re}\bigl(\chi_{\bar{\mathbf 5}}(W)/5-\chi_{\wedge^2\mathbf 5}(W)/10\bigr)$。原 Freudenthal–Kuhn 三角面权保留所有几何对角链作为独立的 Haar 积分变量，包括体对角链。逐边乘以中心元要求每条局部链上的总荷模五为零。六种纯坐标方格的二次插入各由沿实际对角拼接的两张三角给出。另四种围线的二次插入为零。条件 Haar 积分用 Schur 正交计算非零主项，再用逐边的 $L^2$ 界控制十类圈的高阶项。上下界对外链条件一致，因而允许空间任意排列的逐面强度 $s_j=(\gamma_j^2+1/4)^{-1}$。若所有面选同一个零点，则第 18 至 3200 个都有 $\Delta M_4<-0.0028s_j^2$。[模五求和、零点区间与精确重放](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7252037723)
+
+取 $m=139/40$，把两个因子 $\det(H_R^2+\mu_R^2 I)$ 同乘到原场律。固定局部围线附近的 $k$ 条基本坐标键之外的链。改变这些键时，$H_R^2$ 改变量的秩至多 $32k\dim R$。在 $H_R^2$ 的谱区间 $[0,36]$ 上，令 $x=\mu_R^{-2}$。海权对数的一阶迹场无关，二阶项由上述闭圈迹给出。余项 $\log(1+xz)-xz+(xz)^2/2$ 单调，取值宽度至多 $(36x)^3/3$。有限秩交错给出其迹的局部振幅界。对数权振幅为 $A$ 的条件重加权把总变差改变量压在 $\tanh(A/4)$ 内。将这一估计施于十类圈的条件期望，就得到第七章两个调节量各至少 $300000$ 时的第四矩界。[正海条件比较与有限秩计数](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7252097995)
+
+也可令 $\kappa=0$、各面同用强度 $s>0$，并取 $\mu_5^{-2}=s$、$\mu_{10}^{-2}=\alpha_{10}s$。对纯坐标方格 $12,23,34$，两张三角都用方格最小顶点作基点。对 $13,14,24$，经过较小轴第一步的三角改用该步终点，另一张仍用最小顶点。其余三角保留最小顶点约定。共有基点与分开基点的 Schur 配对分别贡献 $c_A=18/625$ 与 $c_B=448/15625$。每类闭圈的海项都贡献 $b=(29/25)(1/10-\alpha_{10}^2/20)$。第四矩差的 $s^2$ 系数为 $-(29/50)(3c_A+3c_B+10b)$，在 $\alpha_{10}=1$ 与 $2$ 时严格异号。展开在局部链上进行，三阶余量对盒长一致，故对充分小的 $s$，每个 $L\ge16$ 的盒都有 $1<\alpha_{10}<2$ 的精确第四矩相等点。沿任一这样的选择，$s\downarrow0$ 时有
+
+$$
+\alpha_{10}^2\longrightarrow\frac{41638}{18125},\qquad
+\frac{\Delta M_5}{s^2}\longrightarrow\frac{3\sqrt5}{50000}.
+$$
+
+五阶自旋迹在 $12,23,34,45,15$ 五类围线上各给 $5\sqrt5/16$。其中三个纯坐标对正好共享三角基点。于是第五阶系数等于 $(5\sqrt5/16)(3c_A+5b)$，在第四阶相等条件下趋于 $(5\sqrt5/16)\,3(c_A-c_B)/2$。对充分小的固定 $s$，沿盒长序列选取上述相等点，均匀根局部弱极限保留第四阶等号以及第五阶的正差。沿正黎曼零点强度趋零的序列同样成立。首个适用编号仍待认证。这条海权曲线对应 $s\downarrow0$ 时调节量增大。[面基点、Clifford 迹与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7252097995)
+
 ### A.4.1 粗糙 Wilson 核的闭质量窗与扭角复算 {#sec-ou-appa-rough-bloch-replay}
 
 第七章 §7.3.1 的 A、B、C 采用固定脚本的 `fields`，其四条链由 `field` 构造。下表给出原周期盒按表示所用的全部闭质量窗及其整盒指数。任一质量矩形由同一参照场的两种表示窗作直积，中心荷按两指数加权计算。
