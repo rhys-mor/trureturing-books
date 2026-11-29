@@ -67,7 +67,13 @@ $$
 
 At $t=1$, the two predicted traces have disjoint error intervals even with an absolute measurement error of $0.002$ on each. [Walk counts, tail bound, and independent replay](https://github.com/the-omega-institute/trureturing-books/issues/2460#issuecomment-7243087434)
 
-Beneath all simplicial gauge and curvature variations lies the pure algebraic nilpotency of simplicial coboundaries—the discrete prototype of curl-of-gradient vanishing and the Bianchi identity—verified with an empty axiom closure in `OmegaInit`:
+For these two unweighted dual graphs, the ordering of the unnormalized heat traces reverses exactly once at positive dimensionless time. Path B has the higher trace at $t=2.919$, and path A leads at $t=2.920$. At $t=4$, path A leads by between $0.003087501$ and $0.003087502$. The predicted intervals remain disjoint with an absolute error of $0.0015$ on each trace reading.
+
+At short times the first difference comes from closed walks of length six. At late times the slowest decaying mode dominates. After cancelling one copy each of the shared eigenvalues $0$ and $6$, the smallest remaining eigenvalue lies in $(0.60802,0.60803)$ for path A and $(0.63064,0.63065)$ for path B. Bounding path B's remaining trace using its three lowest remaining eigenvalues puts path A ahead for all $t\ge5$. [Eigenvalue intervals and endpoint replays](https://github.com/the-omega-institute/trureturing-books/issues/2478#issuecomment-7243266141)
+
+Between these regimes, integer closed-walk counts give series for the trace gap and its derivative. Truncating at order $100$ and subtracting a rational tail bound from the smallest Bernstein coefficient on each interval puts path B ahead on $[1,2.9]$ and path A ahead on $[3,5]$. It also gives a strictly negative derivative for the gap (B minus A) on $[2.9,3]$. The crossing in $(2.919,2.920)$ is therefore a simple zero. [Rational interval certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2494#issuecomment-7243426694)
+
+The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
 Let $V$ be any vertex type and let $(A, G)$ be an additive commutative group satisfying the group laws `G.Laws`. Write $C^0(V, A) = V \to A$, $C^1(V, A) = V \to V \to A$, and $C^2(V, A) = V \to V \to V \to A$, with simplicial coboundary operators
