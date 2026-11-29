@@ -373,23 +373,7 @@ $$
 
 若允许四条谱共用一个裸真空常数 $h$，要求改为 $W_i+h=c$。这个常数与共同截止标度无关，各谱的 $K_i=1$ 和 $DK_i=DW_i=0$ 照旧。此时只需令四个诱导真空读数相等，再选 $h$。用三个压力差消去 $h$ 后，在所有正截止测度与所有实数 $h$ 上，精确标定所需的总变差下确界落在 $1.7916\times10^{10}$ 与 $1.8164\times10^{10}$ 之间。因此一个可自由选择的共同常数仍无法把四谱精确标定纳入 $10^{10}$ 的抵消预算。[共同裸真空项的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2834#issuecomment-7245863860)
 
-四点证书还约束总变差接近下确界的测度。**手工推导。** 固定五个矩，记闭区间最优测度为 $\mu_*$、其总变差为 $T_0$，四个接触点为 $S$，对偶函数为 $F_0$。令 $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$，$d(x)=\operatorname{dist}(x,S)$。若内点有严格的二阶接触、端点间隙向内线性增长，则局部展开和其余紧区间的严格间隙给出 $1-|F_0(x)|\ge\kappa d(x)^2$，其中 $\kappa>0$。由于两个测度的五矩相同，$\int F_0\,d\mu=T_0$，于是
-$$
-\kappa\int d(x)^2\,d|\mu|(x)\le\varepsilon,
-\qquad
-\int d(x)\,d|\mu|(x)\le\sqrt{(T_0+\varepsilon)\varepsilon/\kappa}.
-$$
-**区间计算。** 固定零裸项、无隐场及 $c=10^{-122}$，在整个 $x=Q^2/M_P^2\in[0,1]$ 上，#11661 可取 $\kappa=1$，#11934 可取 $\kappa=59/50$，#12207 可取 $\kappa=13/10$。证书在端点附近使用一阶导数界，在两个内点附近使用带符号的二阶导数界，在其余单调区间用子段两端的对偶间隙给出下界。因此，离四个接触点均至少 $r>0$ 的总变差质量至多为 $\varepsilon/(\kappa r^2)$。[两枚谱的二次间隙复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362) [第三枚谱的二次间隙与稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7245496040)
-
-归一化矩固定了有符号总质量，因此衡量接触点之间的权重交换时，只需控制相邻接触点之间的测试函数差。设 $s_0<s_1<s_2<s_3$ 为接触点，$v(x)$ 为单截止的五矩向量，$A=[v(s_j)]_{j=0}^3$，取包含归一化矩的四行选择算子 $R$，使 $RA$ 可逆，并记 $B=(RA)^{-1}R$。由于 $RA\,Bv(x)=Rv(x)$ 的归一化行在每个 $x$ 都等于 $1$，故 $\sum_j(Bv(x))_j=1$。对满足 $\|f\|_\infty\le1$ 且 $\operatorname{Lip}(f)\le1$ 的测试函数，从 $f(x)$ 减去 $\sum_j(Bv(x))_j f(s_j)$。所得差在接触点归零，且减去的部分由固定五矩决定。离散分部求和从常数 $f(s_0)$ 出发，再用相邻函数差乘以累计权重 $q_k(x)=\sum_{j=k}^3(Bv(x))_j$。从最近接触点积分导数，得到有界 Lipschitz 距离的上界
-
-$$
-d_{\mathrm{BL}}(\mu,\mu_*)\le(1+L)\sqrt{(T_0+\varepsilon)\varepsilon/\kappa},
-\qquad
-L=\sup_{0<x<1}\sum_{k=1}^3(s_k-s_{k-1})|q_k'(x)|.
-$$
-
-三枚谱各用归一化、对数、二次和压力四行构造自己的左逆，再以 Arb 区间逐段控制累计权重的导数。#11661 满足 $L<3.6$、$T_0<316388$，#11934 满足 $L<3.177$、$T_0<328913$，#12207 满足 $L<3.472$、$T_0<315974$。当 $0\le\varepsilon\le1$ 时，有界 Lipschitz 距离分别至多为 $2600\sqrt{\varepsilon}$、$2210\sqrt{\varepsilon}$ 和 $2205\sqrt{\varepsilon}$。[两枚谱的稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362) [第三枚谱的二次间隙与稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7245496040)
+总变差接近最优值时，四点对偶证书把测度集中在接触点附近，并给出权重转移的有界 Lipschitz 距离估计。 [复算细节](appendix-a.md#sec-ou-appa-cutoff-contact)
 
 若用有界的截止密度 $d\mu=f(x)\,dx$ 分布权重，五矩标定还要求多高的峰值？沿用零裸项、无隐场和 $c=10^{-122}$，分别标定三枚谱，$\operatorname*{ess\,sup}|f|$ 的最小值在 #11661、#11934、#12207 上依次约为 $5.0075193\times10^{10}$、$5.0709008\times10^{10}$、$5.0057400\times10^{10}$。每个最优密度依次取负、正、负、正、负五段，各段绝对值相同。以 #12207 为例，四次换号发生在 $x\approx0.037540,0.214910,0.544173,0.866803$。五个矩确定换号位置与峰值，对偶函数在每一段的符号迫使最优密度几乎处处唯一。若另要求密度连续，同一个峰值仍能任意逼近，换号跳跃使下确界无法取到。[五矩标定所需的最小峰值密度](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7246876916)
 

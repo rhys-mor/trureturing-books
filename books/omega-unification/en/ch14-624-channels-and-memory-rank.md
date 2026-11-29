@@ -238,9 +238,33 @@ $$
 =\eta\bigl\|(zI-H)^{-1}F\bigr\|_{\mathrm{HS}}^2.
 $$
 
-Thus at any $z=i\eta$ with $\eta>0$, the imaginary part of the normalized difference suffices. It vanishes exactly when $F=0$. Then $K$ is invariant under $H$ and gives the visible response at every frequency. The smallest possible weight rank is $\dim N=q-\operatorname{rank}(U^*U)$. With a lower rank, $L_zWL_{\bar z}^*$ has a nonzero kernel direction. A hidden state weakly coupled along that direction preserves the four clocks and the weighted trace while changing the full matrix at the fifth frequency. For the three- and four-vertex paths at $z=i$, the normalized calibrated readings differ by $-18i/305$. This scalar uses complex cross-port responses. Access to the entire fifth matrix further determines the increase in minimum hidden dimension.
+An instrument limited to complex diagonal entries can keep the ordinary trace and use the four clocks to choose where to take it.
 
-A reading at $i$ determines that at $-i$ by adjoint symmetry. Interpolating the six known values with $p_6(t)=(1+t^2)p_4(t)$ gives self-adjoint moments $P_0,\ldots,P_5$ and matrices $G_6=(P_{a+b})_{a,b=0}^2$ and $J_6=(P_{a+b+1})_{a,b=0}^2$. The exact feasibility conditions are $G_6\pm J_6\succeq0$, $\ker(G_6\pm J_6)=\ker G_6$, and the two strict visible Schur inequalities at $1$ and $-1$. The least hidden dimension is $\operatorname{rank}G_6$. To construct it, factor $G_6=X^*X$ and obtain $T$ from $X^*TX=J_6$. The common kernel makes this well defined and the two signs give $-I<T<I$. Comparing block columns gives $TX_0=X_1$ and $TX_1=X_2$. The coupling $p_6(T)^{1/2}X_0$ reproduces the six values and hence the five independent readings.
+**Choosing a frequency for diagonal readout (hand derivation).** Suppose $N\ne0$. For a candidate $z=i\eta$ with $\eta>0$, put
+
+$$
+\begin{aligned}
+V_\eta&=\eta^2P_NT(\eta^2I+T^2)^{-1}U, \\
+W_\eta&=\eta P_NT^2(\eta^2I+T^2)^{-1}U.
+\end{aligned}
+$$
+
+Let $D_\eta(t)=V_\eta V_\eta^*-W_\eta W_\eta^*-\frac{t}{\eta}(V_\eta W_\eta^*+W_\eta V_\eta^*)$. If $E_t$ is the spectral projection of $H$ at $t$, expanding the block resolvent over these projections gives the real reading
+
+$$
+\begin{aligned}
+d_\eta&=-\eta^5\operatorname{Im}\frac{\operatorname{tr}(S(i\eta)-S_{\min}(i\eta))}{p_4(i\eta)} \\
+&=\sum_{t\in\sigma(H)}\frac{\operatorname{tr}(D_\eta(t)F^*E_tF)}{1+t^2/\eta^2}.
+\end{aligned}
+$$
+
+For fixed feasible four-clock data and a fixed visible block, $d_\eta>0$ for every $F\ne0$ exactly when $D_\eta(1)$ and $D_\eta(-1)$ are both positive semidefinite and their sum is positive definite. Since $D_\eta(t)$ is affine in $t$, these conditions give a positive weight at each interior spectral point. A negative direction at an endpoint gives a negative reading when a hidden state near that endpoint is weakly coupled along the direction. Coupling a hidden state along a common null direction gives zero. Both extensions preserve the four clocks. As the frequency grows, $W_\eta\to0$ and $V_\eta\to P_NTU$, whose range is $N$. Both endpoint matrices are therefore positive definite at sufficiently large frequency. One ordinary trace then suffices, and zero difference certifies the full response. If both endpoint matrices are positive definite, let $\gamma_\eta$ be the smaller of their least eigenvalues. Then $d_\eta\ge\gamma_\eta\|F\|_{\mathrm{HS}}^2/(1+\eta^{-2})$.
+
+For example, fix the parameter in the path's port vectors above at $1$, hold its coupling and four clock readings fixed, and vary the supplemental frequency. Both endpoint weights have the sign of $\eta^2-1$. The trace difference still vanishes at $\eta=1$, and every $\eta>1$ certifies the full response for these four-clock data.
+
+When the frequency is fixed and complex cross-port responses are available, the calibrated formula above makes the imaginary part of the normalized difference at any $z=i\eta$ with $\eta>0$ sufficient to test the full response. It vanishes exactly when $F=0$. Then $K$ is invariant under $H$ and gives the visible response at every frequency. The smallest possible weight rank is $\dim N=q-\operatorname{rank}(U^*U)$. With a lower rank, $L_zWL_{\bar z}^*$ has a nonzero kernel direction. A hidden state weakly coupled along that direction preserves the four clocks and the weighted trace while changing the full matrix at the fifth frequency. For the three- and four-vertex paths at $z=i$, the normalized calibrated readings differ by $-18i/305$. This scalar uses complex cross-port responses. Access to the entire fifth matrix further determines the increase in minimum hidden dimension.
+
+The full matrix reading at $i$ determines the matrix at $-i$ by adjoint symmetry. Interpolating the six known values with $p_6(t)=(1+t^2)p_4(t)$ gives self-adjoint moments $P_0,\ldots,P_5$ and matrices $G_6=(P_{a+b})_{a,b=0}^2$ and $J_6=(P_{a+b+1})_{a,b=0}^2$. The exact feasibility conditions are $G_6\pm J_6\succeq0$, $\ker(G_6\pm J_6)=\ker G_6$, and the two strict visible Schur inequalities at $1$ and $-1$. The least hidden dimension is $\operatorname{rank}G_6$. To construct it, factor $G_6=X^*X$ and obtain $T$ from $X^*TX=J_6$. The common kernel makes this well defined and the two signs give $-I<T<I$. Comparing block columns gives $TX_0=X_1$ and $TX_1=X_2$. The coupling $p_6(T)^{1/2}X_0$ reproduces the six values and hence the five independent readings.
 
 For a single port, the fifth clock can add at most one hidden state because $[V,HV,H^2V]$ differs from $[V,HV]$ by one column, where $V=(I+H^2)^{-1/2}U$. For an exactly feasible fifth target $s$, the minimum with closed tolerance $\varepsilon$ at $i$ is $q$ precisely when $\varepsilon\ge|s-S_{\min}(i)|$. Here $S_{\min}(i)$ is the unique four-clock minimum-rank prediction. When $\varepsilon$ is smaller the minimum is $q+1$. For example, with $A=0$, the pairs of nodes and four-clock weights $((-1/3,1/3),(1/16,1/16))$ and $((-1/2,0,1/2),(1/36,5/72,1/36))$ both give $(N_0,N_1,N_2,N_3)=(1/8,0,1/72,0)$. Their fifth readings are $-1/90-i/9$ and $-1/120-i/9$. The latter target needs three states for tolerance below $1/360$ and two states at or above $1/360$. The interpolation here uses $P_k=\sum_j w_jt_j^k/(1+t_j^2)$, so $N_k=P_k+P_{k+2}$. The two examples give $P_0=9/80$ and $41/360$, respectively. Feasibility at the fifth clock also requires the interpolation equations and the visible-block Schur inequalities. [Exact Gram test and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7236665129)
 

@@ -291,6 +291,33 @@ $$
 
 The opposite signs show how the integer multiplicity of the weights near $1$ can change the effect of the mass ceiling within the same smooth scheme.
 
+**Heat weight below the input scale under smooth running (hand derivation, `ARGUED`).** Fix the input scale $0<\mu_0<Q$, running length $\tau=\log(Q/\mu_0)$, and second heat-trace exponent $u>1$. For a finite positive-mass right tower, first allow positive real spectral weights $g_i$. Write $y_i=m_i^2/Q^2$, $S=S_R(1)$, $\rho_i=g_i e^{-y_i}/S$, and $h=S_R(u)/S=\sum_i\rho_i e^{-(u-1)y_i}$. The exposure divided by the first heat weight is
+
+$$
+D(y)=\frac12\int_0^{e^{2\tau}-1}\frac{e^{-yt}}{1+t}\,\mathrm dt,\qquad
+\sum_i\rho_iD(y_i)\le b:=B/S.
+$$
+
+Put $a_0=(\mu_0/Q)^2$, $k=u-1$, and use the layer's trace ratio $z=e^{-ky}$ as the coordinate. Write $G(z)=D(y)$, $r_0=e^{-ka_0}$, and $d=G(r_0)$. The sub-input share $p$ is the sum of the $\rho_i$ with $y_i<a_0$, with the input-scale layer assigned to the heavy side. [Smooth proper-time prescription](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E8%A7%84%E8%8C%83%E5%8A%A8%E8%83%BD%E8%B0%B1%E8%BF%B9%E4%B8%8E%E9%98%88%E5%80%BC.md#L236-L245)
+
+Write $L=-D'/D$. This tilted mean decreases with $y$, and $(G(z)/z)'$ has the sign of $L-k$. For $k\le L(a_0)$, the supporting chord from the origin touches the heavy side at $L=k$. Beyond the contact $G$ is strictly convex, since $-D''/D'>L$. This chord and convex arc give the minimum budget curve over the full spectrum. At $b\le d$, a spectrum entirely on the heavy side can reproduce every feasible pair of traces under the same budget. A single layer suffices on the arc. In the interior of the chord, finite spectra require strictly more than the minimum because the origin represents infinite mass. That extra budget allows a sufficiently heavy layer to be mixed with the contact layer.
+
+For $L(a_0)<k$, the ratio $G(z)/z$ strictly decreases on the heavy side. The chord from $(0,0)$ to $(r_0,d)$ gives the minimum heavy-side budget. Set
+
+$$
+E=\max_{r_0\le z\le1}\left(\frac{d}{r_0}z-G(z)\right).
+$$
+
+Layerwise comparison and summation give
+
+$$
+b\ \ge\ \frac{d}{r_0}h-Ep.
+$$
+
+The exposure cap can therefore force $p>0$ even when $h<r_0$. If $0<h<r_0$, the maximum is attained at a unique interior point $v\in(r_0,1)$, and $0<(dh/r_0-b)/E<h/v$, use a light layer with ratio $v$, a threshold layer with ratio $r_0$, and a heavy layer whose ratio tends to zero. The limiting light share is $p=(dh/r_0-b)/E$. After replacing the zero ratio by any sufficiently small positive ratio, the linear equations for both traces and the budget still have positive solutions, so this bound is the infimum. Equality for a finite spectrum would put every heavy layer at $r_0$, which contradicts $h<r_0$.
+
+Take $Q/\mu_0=\sqrt2$, $u=17/12$, $h=r_0/2$, and $b=d/2-E/4$. Rational interval calculations give $E\in(0.00039750,0.00039753)$ and place the unique maximizer's squared mass ratio in $(0.31203524,0.31203525)$. Thus $p_{\inf}=1/4$. The traces and budget in this example are model inputs. Applying the result to a gauge crossing still requires the specified connection spectrum and low-energy matching, and integer multiplicities further restrict approximation. The sharp-threshold calculation below bounds the second heat trace for a given budget. [Series remainder and rational interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/1959#issuecomment-7251303079)
+
 **Hand derivation (`ARGUED`).** Fix $u>1$, the first right-sector heat trace $S=S_R(1)>0$, and an exposure budget $B$. Normalize the spectral weights by $e^{-y}/S$ and write $b=B/S$. With no cap, a layer with $0<y\le1$ costs $x=e^y(-\log y)/2$ per unit of first heat weight. The ratio of its second to first heat weight is $f(x)=e^{-(u-1)y}$. Layers above threshold have zero cost, and the maximum ratio at zero cost is $q=f(0)=e^{1-u}$, attained at $y=1$. As $x$ increases, $f$ is first convex and then concave. The line through $(0,q)$ tangent to the strictly concave portion has a unique point of contact $x_*$ and slope $c_*=(f(x_*)-q)/x_*$. The line segment up to $x_*$ followed by the concave portion of $f$ gives an increasing concave majorant $F$. Jensen's inequality yields $S_R(u)/S\le F(b)$. Real spectral weights attain the bound by mixing the threshold and tangent layers for $b\le x_*$, or using the single layer with cost $b$ for $b>x_*$. At $u=8$, for instance, $x_*\approx1.69524$. At $b=2$, the best pointwise line gives about $0.90238$ and the sharp bound is about $0.87051$. [Uncapped derivation and calculations](https://github.com/the-omega-institute/trureturing-books/issues/1825#issuecomment-7238141052)
 
 If the running starts at a fixed input scale $\mu_0<Q$, write $\tau=\log(Q/\mu_0)$. A layer's normalized cost is $e^y\min(\tau,\max(0,-\log y/2))$. Layers below the input scale approach the point $(\tau,1)$ as $y\downarrow0$. To obtain the new increasing concave majorant, adjoin this point to the curve on $0\le x<\tau$. Set $\tau_0=(1-q)/c_*$. For $\tau\le\tau_0$, take the chord from $(0,q)$ to $(\tau,1)$. For $\tau>\tau_0$, follow $F$ up to $x^\dagger$, then follow the tangent to $(\tau,1)$. The point of contact solves $(\tau-x^\dagger)f'(x^\dagger)+f(x^\dagger)=1$ uniquely in $x_*<x^\dagger<\tau$. The majorant is constant at $1$ for $b\ge\tau$.
