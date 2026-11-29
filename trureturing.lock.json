@@ -1472,6 +1472,19 @@
       "line": 272,
       "signature": "theorem golden_resource_unique_optimum {n : ℕ} (hn : 1 ≤ n) : goldenResourceObjective (1 / 25) n ≤ goldenResourceObjective (1 / 25) 5040 ∧ (goldenResourceObjective (1 / 25) n = goldenResourceObjective (1 / 25) 5040 ↔ n = 5040)"
     },
+    "D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant.det_cauchyMatrix": {
+      "module": "D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant",
+      "name": "D5.S3.Arith.Lattices.HilbertSmith.CauchyDeterminant.det_cauchyMatrix",
+      "kind": "theorem",
+      "statement_id": "sha256:0fcddd12ce7eed2525cd154b61a6d0501026bb4717abe3e8c33a68e9aab8be89",
+      "line": 85,
+      "signature": "theorem det_cauchyMatrix {k : ℕ} (x y : Fin k → K) (hs : ∀ i j, x i + y j ≠ 0) : (cauchyMatrix x y).det = orderedDifferences x * orderedDifferences y / cauchyDenominator x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_invariant",
