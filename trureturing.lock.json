@@ -31409,6 +31409,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Curve/InertTightFrame.exists_rows_frobenius": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/InertTightFrame",
+      "name": "InertTightFrame.exists_rows_frobenius",
+      "kind": "theorem",
+      "statement_id": "sha256:8b47e8625b02a3aa8688319bb50cbbd80d9f13df044a1ca4c6078f99f93e7e32",
+      "line": 82,
+      "signature": "theorem exists_rows_frobenius {J : Type} [Fintype J] {w : J → E} {m : J → ℕ} {M : ℕ} (hNd : N.Coprime d) (hpN : p.Coprime N) (hp2 : p ≠ 2) (hinert : chiK d p = -1) (hw : ∀ i, latticeInverse (d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form": {
       "module": "D5/S3/Zeros/GRH/New/Curve/ThetaProducts",
       "name": "Parameters.thetaProducts_normal_form",

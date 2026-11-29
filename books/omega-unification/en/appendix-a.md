@@ -100,6 +100,28 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | Explicit quadratic-algebraic nine-cycle construction achieving the minimal 24-state symmetric rank at $D = 392$ |
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | Exact rational-matrix realizations of the 38-state frozen-block and 19-state rank-19-modified minimal memory bounds |
 
+### Optimal error for three heat-trace readings and the light spectrum {#sec-ou-appa-late-heat-inverse}
+
+Use the central nineteen-vertex arc, $r=400$, the closed window of $\pm1/512$ for each clock angle about the $35$th positive zero, and the sharp-threshold two-loop equations of [§5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02). Fix the phases and the original arcs or an admissible edge-preserving lumped-mass mesh with $h\le0.01$. Let $\mathcal E(v,w,u)$ be the infimum of the maximum absolute difference in the three readings over all admissible finite spectra and perturbative gauge crossings. The normalized squared masses of the eighteen prescribed light left modes are $y_j$, with heat trace $B(u)=\sum_{j=1}^{18}e^{-uy_j}$. The following derivation uses rigorous interval calculations for $v\in[1/2,2]$, $w\in[12,13.60]$, and $u\ge37000$. [Interval certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+If both early errors are at most $0.063$, every right mode has capped exposure at most $19/4$. To prove this, bound the contribution of $e^{-wy}-e^{-0.9(w-v)}e^{-vy}$ mode by mode in terms of exposure. If a copy exceeds $19/4$, remove one of highest exposure and bound its contribution by $1$. Total exposure is bounded above by $47.80191$, or by $46.624$ when every copy has exposure at most $9$. The remaining budget bounds the other right modes. Comparing to the light left spectrum and the full graph's mode count then forces an error above $0.063$ in at least one early reading, by interval calculation. [Conditional exposure budget](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102) · [Two checks of the modewise bound](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+Thus every right spectrum passing the early test has squared masses at least $y_c=e^{-9.5}$ and satisfies $S_R(v)<626$. For $y<0.9$, the late heat weight per unit of exposure increases across the allowed exposure range. The right trace is therefore bounded above by $L(u)=(46.624/(19/4))e^{-uy_c}+626e^{-0.9(u-2)}$, with the second term coming from the decay of the $y\ge0.9$ contribution between early and late times. The light left masses give $L(u)<0.47 B(u)$, so $\mathcal E(v,w,u)\ge\min\{0.063,B(u)-L(u)\}>0$. The rank-$198$ witness matches the two early readings exactly and its other $180$ left modes have squared mass above $1$, giving $\mathcal E(v,w,u)\le B(u)+180e^{-u}$. For $u\ge600000$, the interval bounds give $B(u)<0.063$ and yield
+
+$$
+\lvert\mathcal E(v,w,u)-B(u)\rvert<9.816e^{-uy_c},
+\qquad \max_j y_j<0.000067<y_c .
+$$
+
+Take any fixed step $h_0>0$ and $Nh_0\ge600000$. Each light left mode contributes a geometric sequence with ratio $e^{-h_0y_j}$. After subtracting these sequences, the estimate on the remaining coefficients gives a power series analytic for $\lvert z\rvert<e^{h_0y_c}$. The generating function of the sampled sequence thus has a meromorphic continuation to that disk,
+
+$$
+\sum_{n=N}^{\infty}\mathcal E(v,w,nh_0)z^n
+=\sum_{j=1}^{18}\frac{(ze^{-h_0y_j})^N}{1-ze^{-h_0y_j}}+A(z),
+$$
+
+where $A$ is analytic. Every pole $z_y=e^{h_0y}$ in the disk is simple with residue $-m_y z_y$, giving the squared mass $y=(\log z_y)/h_0$ and multiplicity $m_y$. This uses the finite Prony generating function's partial-fraction identity on its common convergence disk. The analytic remainder and pole recovery follow from the displayed formula. [Frozen finite Prony identity](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [Pole argument and numerical bounds](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
 ### Calibration and balanced fits for mirror deficits {#sec-ou-appa-mirror-balance}
 
 In the [mirror star layouts of Chapter 7](ch07-chiral-three-generations.md), layout $B$ reflects layout $A$. The three original edges have deficit $a$ and their mirrors have deficit $b$. Use the baseline clock angles and reading normalization from that construction.
@@ -296,6 +318,14 @@ $$
  |\operatorname{Re} U|\le f(X),\qquad f(x)=\sqrt{\frac{1+\sqrt{(1+x)/2}}{2}}.
 $$
 The inner square root is strictly concave and the outer function is increasing and concave. Jensen's inequality therefore gives $|\operatorname{Re} E[U]|\le f(-3/4)=c$, where $c=\sqrt{(4+\sqrt{2})/8}$. The range of $\operatorname{Re} H_1$ is exactly $[1/4-c/3,1/4+c/3]$. To see how the endpoints arise, put $\theta=\arccos(-3/4)/4$. Strict concavity forces $X$ to be constant at equality. To attain the extreme real part, the fourth root must then be one of $s e^{\pm i\theta}$, with $s=1$ at the upper endpoint and $s=-1$ at the lower. The vanishing imaginary part of $E[U^4]$ gives the two conjugate phases equal weight. Placing this pair at zero spectrum and retaining the six positive-spectrum atoms attains each endpoint with all readings intact. Mixing the two laws realizes every intermediate value.
+
+Rotating the projection by an angle $t$ determines the full region of $H_1$ in the complex plane. Set $V=e^{-it}U$, write $x+iy=E[V^4]=-3e^{-4it}/4$, and put $\theta=\arccos(x)/4$. Applying the same half-angle bound and Jensen's inequality to $V$ gives a supporting half-plane in each direction,
+$$
+ \operatorname{Re}(e^{-it}H_1)\le h(t)=\frac{\cos t}{4}+\frac{\cos\theta}{3}.
+$$
+Equality forces $V$ to take values in $e^{\pm i\theta}$. Their fourth powers have common real part $x$ and imaginary parts $\pm\sin(4\theta)$, so the positive-angle atom has weight $p=(1+y/\sin(4\theta))/2$. Both weights are positive since $\sin^2(4\theta)-y^2=7/16$ and $0<\theta<\pi/4$. Rotating back to $U=e^{it}V$ and placing the residual third of the mass at zero spectrum attains the supporting line. The probability laws on the circle with the prescribed fourth moment form a weakly compact convex set. Their means form a compact convex set as well, so the intersection of these half-planes is the entire attainable region.
+
+For example, at $t=\pi/8$ the weights of $U$ at $e^{i\pi/4}$ and $1$ are $7/8$ and $1/8$. This gives $E[U^4]=-3/4$ and the boundary point $H_1=7(1+e^{i\pi/4})/24$. The point $1/2+i/4$ satisfies both coordinate bounds, yet its projection in this direction exceeds $h(t)$ by $(3\sqrt{2}-4)\cos(t)/12$.
 
 ### Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
@@ -636,6 +666,12 @@ $$
 1.19159305727<V_d<1.19159305728<1.19159310210<V_2\qquad(d\ge3).
 $$
 Applying the bound to a physical readout requires a mechanism that determines which transport paths it can use. [Tree phase checks and interval spectral replay](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7250901477)
+
+On the 19-site shell at positive zero no. $2\,306\,888\,100\,085$, use the fixed magnetic Laplacians and the two-step mass cutoff of $9$. Independently prepare copies of the same trace-one three-mode state $\rho$ in one fixed, unknown charge sector $q\in\{1,-4,2,-3,6\}$. Divide each site's count by the total number of inputs, including those that miss the measured sites. If $u_s$ is row $s$ of the matrix $U_q$ of orthonormal light modes, the probability is $p_s=\operatorname{tr}(E_s\rho)$ with $E_s=u_s^*u_s$, so the site phase cancels. On traceless state differences, the measurement rows are represented by $B_s=E_s-\operatorname{tr}(E_s)I/3$. For $P_q=U_qU_q^*$, multiplying out gives
+$$
+\operatorname{tr}(B_sB_t)=\operatorname{tr}(E_sE_t)-\frac{\operatorname{tr}(E_s)\operatorname{tr}(E_t)}{3}=|(P_q)_{st}|^2-\frac{(P_q)_{ss}(P_q)_{tt}}{3}.
+$$
+With zero-based numbering, sites $(0,1,2,3,4,10,11,14)$ jointly identify the charge and state. The interval calculation gives eight independent measurement rows in each sector. For real weights $c$, the diagonal of $\rho$ in an eigenbasis of $\sum_s c_sE_s$ supplies the convex weights, so $c\cdot p$ ranges over the full interval between the extreme eigenvalues. For each of the ten charge pairs, the calculation finds weights with $\|c\|_1=1$ that separate the two intervals by more than $1.2589\times10^{-7}$. Since $|c\cdot(p-p')|\le\|p-p'\|_\infty$, this also bounds the separation of the probability vectors from below. At most seven sites leave a nonzero traceless direction $X$ in the kernel, so $I/3\pm tX$ give identical probabilities for sufficiently small $t>0$. For a known charge and a pure state, seven sites suffice. The sites $(9,11,12,13,15,17,18)$ leave only a full-rank kernel direction, while a difference of pure states has rank at most two. With six sites, the determinant is odd on a circle in the kernel and must vanish somewhere on it, giving a nonzero traceless matrix proportional to a difference of orthogonal pure states. The microscopic dynamics still has to account for the three light modes per charge and realize the assumed probability readout. [Eight-site charge and state calculation](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7251939618) [Seven-site pure-state calculation](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7251868288)
 
 ## A.8 Sharp single-link error for four Higgs frames {#sec-ou-appa-four-frame-link-error}
 

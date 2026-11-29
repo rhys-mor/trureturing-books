@@ -247,6 +247,8 @@ $r = 400$ 处的两圈存在解看似为“正谱迹生成规范动能”赢得�
 
    固定短热时，哪些长热时还能配平？对每个 $v\in[1/2,2]$，当 $3\le w\le13.60$ 时，前 $198$ 个实际左方向给出两次读数和规范交汇同时成立的构造。当 $14.11\le w\le35900$ 时，任取允许的有限谱，至少一次读数必有差异。再往后，低质量主宰热迹。对每个 $w\ge37000$，仅用原来的十八个低左方向就可重新配平。两个各有七份的右群分摊同一总曝光，移动曝光份额能使长时迹差变号。一个高于截止的右群填满短时差额。每对时刻可以选取不同质量，因此这些结果刻画的是哪些时刻允许存在共同解。两个区间 $(13.60,14.11)$ 与 $(35900,37000)$ 内的可行性仍待判定。 [较早热时的配平](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252605134) · [中段分离界](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252634893) · [晚时配平及全谱比较](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102)
 
+   **逐对配平仍会留下可辨认低质量的共同误差。** 在上述尖阈模型内固定弧或允许的细分及双钟相位，取三个热时 $v\in[1/2,2]$、$w\in[12,13.60]$ 和 $u\ge37000$。两两读数都能在各自的规范交点配平。要求同一组质量配平三次读数时，即使遍历所有允许的有限谱与交点，三项原始热迹差绝对值的最大值仍有严格正的下确界。到足够晚的热时，这个最优误差等于十八个规定低左态的实际热迹加上一个衰减更快的余项。对任一固定步长，精确的无限晚时样本唯一确定这十八个平方质量及其重数。这个逆谱结论以跨谱优化所得的误差曲线为观测量。 [逐对见证](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102) · [误差界与逆谱推导](appendix-a.md#sec-ou-appa-late-heat-inverse)
+
 下面的手算展示单点平移怎样在第二尺度失配，以及三阶矩如何受舒尔正性限制。
 
 ::: {.example #ex-ou-ch05-three-copy-and-stieltjes title="手算检验：三份平移右塔的异尺度失配与斯蒂尔杰斯三阶矩极小化"}
@@ -675,6 +677,12 @@ $$
 七份延续八热权接触谱，八份有 $J_8=1+J_7$。九份起初有 $J_9=2+J_7$，随后重新由十三热权接触谱取等，其中 $12p+q=9$，$12T(p)+T(q)=B_9$，另有一个冷权 $a$。十三热权的幂和减去 $2+J_7$ 在换序邻域内随缺口严格增大、随指数严格减小，故换序点唯一并随指数严格增大。指数为 $1.405$ 和 $1.408$ 时，换序缺口分别约为 $4.54838636$ 和 $4.55565552$。从换序点起，该接触谱是唯一有限取等谱（不计排列）。
 
 所有 $N\ge10$ 仍有 $J_N=N-9+J_9$，有限谱严格低于该值。八份、十至十六份的无截顶分支由区间比较排除。十七份用二十一个 Jensen 前缀与一份剩余质量，在整个窗口的基例余量大于 $0.00162061$。把份数和前缀长度同时增一时，对应 Jensen 前缀的增量小于 $0.9651$。因此对主序上界每次补一个单位权，就能把严格余量从十七份传到任意更高份数。 [OmegaMath 有限主序](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Analytic/Convexity/FiniteMajorization.lean#L445) · [指数递推](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Calculus/DFiniteJet/Coefficients.lean#L151)
+
+从缺口 $4.56$ 到 $4.62$，四份仍由一热权取等。五份与七份分别延续三热权和八热权接触谱。六份与八份分别有 $J_6=1+J_5$ 和 $J_8=1+J_7$，两者均须以截顶权趋近单位权来逼近上确界。
+
+九份延续十三热权接触谱，直到 $B_9=13T(9/13)$。此时十三个热权均为 $9/13$，另有一个冷权 $a$。在指数两端，合流缺口约为 $4.610658685$ 和 $4.616955869$。预算继续下降时，原冷权进入热谱。唯一取等谱（不计排列）有十三个 $p$ 和一个 $q$，满足 $13p+q=9+a$ 与 $13T(p)+T(q)=B_9$。在合流点，两种描述给出同一谱。对等热权端点的预算导数比较覆盖合流点两侧。全窗有限接触谱的幂和超过 $2+J_7$ 至少 $0.00000217$。
+
+所有 $N\ge10$ 仍有 $J_N=N-9+J_9$，且无有限谱取等。十至十七份的无截顶驻点族由区间比较排除。从十八份起，用二十二个 Jensen 前缀和一份剩余质量，基例余量大于 $0.00405855$。份数与前缀长度同时加一时，对应 Jensen 前缀的增量小于 $0.960849$。因此仍可逐次补单位权作主序归纳。 [OmegaMath 有限主序](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Analytic/Convexity/FiniteMajorization.lean#L445)
 
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 

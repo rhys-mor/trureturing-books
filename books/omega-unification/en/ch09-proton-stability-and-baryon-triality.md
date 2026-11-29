@@ -365,6 +365,44 @@ On the left-handed Weyl spectrum, the three quark families $(Q, u^c, d^c)$ carry
 Condensing the charge-$9$ scalar breaks $U(1)_X$ to $\mathbb{Z}_9$, assigning phase $e^{2\pi i/9}$ to quarks and $1$ to all leptons; its cube is precisely the $SU(3)_c$ color center, so on color singlets it acts faithfully as $\mathbb{Z}_3$ ($\Delta B \in 3\mathbb{Z}$). Generalizing to $N_g$ generations protecting $\Delta B \in m\mathbb{Z}$ sets $X = 3B - 3m\sum_i n_i L_i$ with a charge-$3m$ condensate, where weak anomaly cancellation is equivalent to $N_g = m\sum_i n_i$—hence **$m \mid N_g$ is both necessary and sufficient**, mirroring the electroweak instanton selection rule $\Delta B = N_g$! Crucially, demanding a generation-universal continuous $U(1)$ with no new chiral weak multiplets forces $3q + l = 0$, leaving $QQQL$ neutral—proving that **UV generation-dependence is unavoidable for an Abelian gauge lift**.
 :::
 
+The charge assignment also tests neutrino flavor. Take both optional neutral singlets, one neutral Higgs doublet, one charge-$9$ scalar $S$, and only renormalizable interactions giving a full-rank tree-level type-I seesaw. The Dirac mass $D$ and the charged-lepton mass each split into a neutral two-family block and a $\tau$ entry. A Majorana mass for two $\nu^c_\tau$ fields would require charge $-18$. The heavy symmetric mass $M_R$ therefore has a zero $\tau\tau$ entry. For the leading light mass $W=-DM_R^{-1}D^T$, this gives exactly one complex constraint in the charged-lepton basis,
+
+$$
+(W^{-1})_{\tau\tau}=0,\qquad \sum_{i=1}^3 U_{\tau i}^2/m_i=0,
+$$
+
+where $U$ includes the Majorana phases. Every invertible symmetric $W$ obeying this condition can be realized: choose $D$ invertible and block diagonal and take $M_R=-D^TW^{-1}D$. The block on the neutral singlets admits bare masses, and the two mixed entries are generated with $S^\dagger$. [Gauge symmetries and vanishing neutrino minors](https://arxiv.org/abs/1203.4951)
+
+In inverted ordering $m_3<m_1<m_2$, the three lengths $|U_{\tau i}|^2/m_i$ must close a triangle. With $w=|U_{\tau3}|^2$, this requires $w<1/2$ and $m_3/m_1\ge w/(1-w)$. Using the separately tabulated inverted-ordering $3\sigma$ input intervals of NuFit 6.0, both atmospheric analyses then give $m_3>0.04135\,\mathrm{eV}$ and $\sum_i m_i>0.16952\,\mathrm{eV}$. These are conservative implications over the stated input boxes. A charge-allowed dimension-five term $(S^\dagger)^2\nu^c_\tau\nu^c_\tau$ in the ultraviolet theory can fill the zero while preserving baryon triality. [Oscillation inputs, Table 1](https://arxiv.org/html/2410.05380v2#S2.T1)
+
+The size of a correction can also be tested. Suppose an independent measurement imposed $\sum_i m_i\le0.12\,\mathrm{eV}$ in inverted ordering. Allow a heavy $\tau\tau$ Majorana entry but retain the block-diagonal Dirac matrix and leading tree seesaw. Writing $d_\tau$ for the $\tau$ Dirac mass, the same two sets of oscillation inputs would require
+
+$$
+m_3|(W^{-1})_{\tau\tau}|>0.1971,\qquad
+\frac{|(M_R)_{\tau\tau}|}{|d_\tau|^2}>11.87\,\mathrm{eV}^{-1}.
+$$
+
+Indeed the reverse triangle inequality gives $m_3|(W^{-1})_{\tau\tau}|\ge w-(1-w)m_3/m_1$. The mass-sum ceiling bounds $m_3$ from above and the atmospheric splitting bounds $m_1/m_3$ from below. The result applies to any Majorana phases. It quantifies the required charge-$18$ mass insertion when the heavy diagonal entry is the sole change to the matching.
+
+The same charge test has an exact six-state version. Keep the heavy $\tau\tau$ entry zero and diagonalize the full symmetric tree mass with a unitary matrix $\mathcal U$. Let $\mu_j>0$ denote its six masses, with $m_i=\mu_i$ for the three light states. The active $\tau\tau$ entries of both the mass and its inverse vanish, giving
+
+$$
+\sum_{j=1}^6 \mu_j\mathcal U_{\tau j}^{\,2}
+=\sum_{j=1}^6 \mathcal U_{\tau j}^{\,2}/\mu_j=0 .
+$$
+
+If the heavy masses lie in $[L,H]$, write $\epsilon=\sum_{j=4}^6|\mathcal U_{\tau j}|^2$ and $\widehat U_{\tau i}=\mathcal U_{\tau i}/\sqrt{1-\epsilon}$ for the normalized light row. Eliminating the heavy terms between the two moments gives
+
+$$
+\left|\sum_{i=1}^3 \widehat U_{\tau i}^{\,2}
+\left(\frac1{m_i}-\frac{m_i}{LH}\right)\right|
+\le\frac{\epsilon}{1-\epsilon}\left(\frac1L-\frac1H\right).
+$$
+
+The right side vanishes for an exactly degenerate heavy spectrum. The inverse moment alone bounds $|\sum_i\widehat U_{\tau i}^{\,2}/m_i|$ by $\epsilon/[(1-\epsilon)L]$. If the normalized light row satisfies the preceding hypothetical inverted-ordering test at $0.12\,\mathrm{eV}$ and $L\ge1\,\mathrm{GeV}$, explaining its inverse-mass mismatch by heavy mixing alone requires $1-\epsilon<8.43\times10^{-11}$. These inequalities use the exact tree mass matrix at arbitrary mixing.
+
+One further $X$-neutral sterile Weyl field suffices to remove the inverse-mass constraint at tree level, with the same scalar and the same baryon symmetry. To realize any invertible complex symmetric light target $W$, choose $D=dI$ for the original three singlets and give the fourth singlet zero Dirac column and a bare mass $A>0$. Set $M_*=-d^2W^{-1}$. Couple the fourth singlet to the original three through $v=(0,0,b)^T$, where $b^2=-A(M_*)_{\tau\tau}$. Give the original three the heavy block $M_*+vv^T/A$. Its $\tau\tau$ entry vanishes, while $b$ and the other entries pairing a neutral singlet with $\nu^c_\tau$ come from $S^\dagger$. Eliminating the fourth singlet returns the Schur complement $M_*$. Thus the leading light mass can be any such $W$, including one that fails the inverse-mass triangle. Among extensions that add only neutral sterile Weyl fields to this renormalizable full-rank construction, the minimum number of additional fields needed for this freedom is one. The extra neutral singlet contributes zero to every anomaly trace.
+
 Which dimension-$15$ operators does the continuous symmetry already allow before condensation? A direct count uses the Standard Model light-field sector with $(\Delta B,\Delta L)=(-3,-1)$. The nine antiquarks and the single antilepton carry total charge $-9-9\Delta L_\tau$. Precisely the operators with a tau antilepton are neutral, including $(N_1N_2)(P_3 e^c_\tau)$. For either antilepton multiplet, all three flavors carry the same Standard Model representation, so each supplies one third of its multiplicity. The continuously invariant subspace has complex dimension $430{,}920/3+449{,}415/3=293{,}445$. Thus the dimension-$15$ floor is attained before condensation. The electron and muon flavors span the remaining $586{,}890$ dimensions. Their operators carry charge $-9$, so one insertion of the charge-$+9$ condensate field makes each neutral at dimension $16$. [Flavor decomposition and integer calculation](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7247686974)
 
 **The minimum dimension-$15$ multiplicity with generation-dependent charges (hand derivation).** In the [continuous lift with one singlet](#sec-ou-ch09-nonliftable-b3-and-character-fork), allow the quark $X$ charges to vary by generation and require all three charged Yukawa matrices to be renormalizable and full rank. In the same light-field sector, as few as $24{,}945$ are neutral before condensation. The minimum dimension is still $15$.
