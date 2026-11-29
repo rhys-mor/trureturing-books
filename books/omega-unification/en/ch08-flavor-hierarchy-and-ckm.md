@@ -761,7 +761,20 @@ The Gram equality $B^* B = A^* A$ implies that the assignment $A x \mapsto B x$ 
 
 ## 8.4 Positive CKM Reconstructions, Minimal Directional Coupling, and Cross-Zero Rigidity {#sec-ch08-ckm-reconstructions}
 
-With five naive mechanisms cleared away, what *can* the 19-point Behrend shell's arc phases and boundary ports build? Four positive reconstructions mark the active frontier—and simultaneously uncover an astonishing cross-zero rigidity theorem.
+To see what the shell's arc phases and boundary ports reconstruct, first specify the input. Even the spectra of every real linear combination $xA+yB$ on the common left-handed generation space, together with the signed $J$, can leave two distinct three-generation mixing matrices (hand derivation). Take $A=H_u$ and $B=H_d$, with both squared-mass spectra simple and ordered increasingly. In the eigenbasis of $A$, the spectra of the combinations determine the diagonal of $B$ and impose two independent linear constraints on its three squared off-diagonal moduli $q=(|B_{23}|^2,|B_{31}|^2,|B_{12}|^2)$. Write $z=B_{12}B_{23}B_{31}$. Along this line, $\det B$ gives $\operatorname{Re}z$, and $J$ and the down-sector gaps give $\operatorname{Im}z$. Any one squared CKM modulus then determines the position on the line. The down-sector spectral projector is a quadratic polynomial in $B$, and its $i$th diagonal entry varies affinely with nonzero slope in $q_i$.
+
+For example, take
+
+$$
+A=\operatorname{diag}(1,2,3),\qquad
+B_t=2I+\begin{pmatrix}
+0&\sqrt t&-i\sqrt{1-2t}\\
+\sqrt t&0&\sqrt t\\
+i\sqrt{1-2t}&\sqrt t&0
+\end{pmatrix}.
+$$
+
+For $0\le t\le 1/2$, both squared-mass spectra are $(1,2,3)$. The eigenvalues of $xA+yB_t$ are always $2(x+y)$ and $2(x+y)\pm\sqrt{x^2+y^2}$. Direct calculation gives $J=t\sqrt{1-2t}/2$ and $|V_{tb}|^2=(1-t)/2$. Thus $t=3/14$ and $t=3/7$ give the same positive $J=3/(14\sqrt{7})$, with $|V_{tb}|^2$ equal to $11/28$ and $2/7$, respectively. The example tests how much information the reconstruction inputs carry. The shell model still needs a dynamical law that selects those inputs. The four constructions below specify the flavor coefficients or boundary data used for calibration and test their rigidity across zeros.
 
 ### 8.4.1 Six-Triangle Singlet Phase, 28-Winding Mirror Triangle, and Seven-Zero Rational Response
 
