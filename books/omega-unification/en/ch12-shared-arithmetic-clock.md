@@ -273,6 +273,22 @@ $$
 
 For $L_H>3a$ one may use the simpler denominator $L_H-3a$. Among positive measures subject only to the two counting bounds, $9/4$ is the sharp leading coefficient of $a/L_H$. Fix $a>0$ and $s=3/4$. Place mass $A_+(H)$ at $H$, hold the count constant until the crossing $X$ above, then follow $A_-$ until $(1+1/L_H)H/s$, where the count jumps to $A_+$ and follows it thereafter. Since $A_-'(t)\ge c(L_H-1-a)$, at sufficiently large $H$ we have $0\le X/H-1\le2a/(L_H-1-a)$. Thus $r(1)=a$ and $r(s)=-a$. As $H\to\infty$, $r(y)$ tends pointwise to $a$ on $(0,s)$ and to $-a$ on $(s,1)$. In the integral identity, $p\to s$ and $|\delta_H|\le3a$, giving $L_H(Q_H(s)-p)/a\to6s-4s^2=9/4$. This construction allows mass at freely chosen heights. [A single measure attaining the leading coefficient, exact bounds at a fixed threshold, and numerical replay](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7252998454)
 
+**Plateaus caused by the fixed Haar gate (hand derivation).** The [rejected intervals of Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3) also give lower bounds. Put $P=2\pi/\theta_{200}$. For each fixed $0<\ell<P$ and every sufficiently large cutoff $H$, a closed interval $[h,h+\ell]$ containing no accepted ordinate begins within a bounded time after $H$. The bound depends only on $\ell$. The count $A_W$ is constant there, so $R_W$ drops by $c\int_h^{h+\ell}\log(t/(2\pi))\,dt$. At one endpoint its absolute value is at least half this drop. Take $H=X$, so that both endpoints eventually lie in $[X,2X]$, and let $\ell\uparrow P$ to obtain
+
+$$
+\liminf_{X\to\infty}\frac{\sup_{X\le t\le2X}|R_W(t)|}{\log X}
+\ge \frac{P}{8\pi^2}.
+$$
+
+Across the same interval $Q_H$ is constant on $[H/(h+\ell),H/h]$, while $P_H'(s)\ge1-1/L_H$. The two endpoint errors differ by at least $(1-1/L_H)H\ell/[h(h+\ell)]$. Since $h=H+O_\ell(1)$, half this difference gives the liminf below. Choosing cutoffs $H=h$ gives zero error at the right endpoint $s=1$, so the full difference contributes to the limsup.
+
+$$
+\liminf_{H\to\infty}H\|Q_H-P_H\|_\infty\ge P/2,\qquad
+\limsup_{H\to\infty}H\|Q_H-P_H\|_\infty\ge P .
+$$
+
+For example, at $H=7980$ the gate rejects every ordinate through $7992$. Thus $Q_H(665/666)=1$, exceeding the smooth prediction by more than $0.00131733$. These plateau bounds hold unconditionally. Whether the fixed gate has an all-height counting remainder of $o(T)$ remains open. [Derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
+
 **First-order bias averaged over cutoff heights (`ARGUED`).** The linear counting remainder for the fixed Chapter 2 Haar window, derived below, supplies a constant $E$ with $|\delta_x|\le E$ for all sufficiently large $x$. Choose $X>1$ so this bound holds for $x\ge X$ and $L_X>E$. Write $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$. For $0<s\le1$ put $u=\log(1/s)$. The ratio of tail masses gives the identity
 
 $$

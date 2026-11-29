@@ -273,6 +273,22 @@ $$
 
 当 $L_H>3a$ 时，也可用较简便的分母 $L_H-3a$。在只给定两条计数界的正测度中，$a/L_H$ 的首项系数 $9/4$ 最优。固定 $a>0$，取 $s=3/4$。在 $H$ 处放质量 $A_+(H)$，让计数保持到前述交点 $X$，再沿 $A_-$ 增长，到 $(1+1/L_H)H/s$ 处跳回 $A_+$ 并沿它增长。因 $A_-'(t)\ge c(L_H-1-a)$，充分大的 $H$ 满足 $0\le X/H-1\le2a/(L_H-1-a)$。于是 $r(1)=a$、$r(s)=-a$，随 $H\to\infty$，$r(y)$ 在 $(0,s)$ 上逐点趋于 $a$，在 $(s,1)$ 上逐点趋于 $-a$。代入上式，用 $p\to s$ 及 $|\delta_H|\le3a$，得到 $L_H(Q_H(s)-p)/a\to6s-4s^2=9/4$。此构造允许自由放置质量。 [单一测度的锐性构造、固定阈值的精确上下界与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7252998454)
 
+**实际哈尔窗造成的分布平台（手工推导）。** [第 2 章的闭门区间](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)给出相反方向的估计。记 $P=2\pi/\theta_{200}$。固定 $0<\ell<P$，从任意充分大的 $H$ 出发，至多等待只依赖 $\ell$ 的有界时间，就有一个闭区间 $[h,h+\ell]$ 完全不接收零点。因此 $A_W$ 在该段恒定，$R_W$ 从左端到右端下降 $c\int_h^{h+\ell}\log(t/(2\pi))\,dt$。两个端点至少有一个的绝对误差达到此降幅的一半。取 $H=X$，两端点最终都在 $[X,2X]$ 内，再令 $\ell\uparrow P$，得到
+
+$$
+\liminf_{X\to\infty}\frac{\sup_{X\le t\le2X}|R_W(t)|}{\log X}
+\ge \frac{P}{8\pi^2}.
+$$
+
+同一区间使 $Q_H$ 在 $[H/(h+\ell),H/h]$ 恒定，而 $P_H'(s)\ge1-1/L_H$。两个端点的误差之差至少为 $(1-1/L_H)H\ell/[h(h+\ell)]$。利用 $h=H+O_\ell(1)$，取一半差值便得到下面的下极限。若取截断高度 $H=h$，右端点 $s=1$ 的误差恰为零，全差值给出上极限的下界。
+
+$$
+\liminf_{H\to\infty}H\|Q_H-P_H\|_\infty\ge P/2,\qquad
+\limsup_{H\to\infty}H\|Q_H-P_H\|_\infty\ge P .
+$$
+
+例如 $H=7980$ 时，直到 $7992$ 都没有入窗零点，所以 $Q_H(665/666)=1$，与光滑预测的偏差大于 $0.00131733$。这些平台给出无条件下界。固定门的全高度计数余项是否为 $o(T)$ 仍然开放。[推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
+
 **对数高度平均下的一阶偏差（手工推导）。** 第 2 章固定哈尔窗的线性计数余项（论证见下文）给出常数 $E$，使所有充分大的 $x$ 都满足 $|\delta_x|\le E$。取 $X>1$ 使此界在 $x\ge X$ 成立且 $L_X>E$，记 $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$。对 $0<s\le1$ 令 $u=\log(1/s)$。尾质量的比值给出恒等式
 
 $$
