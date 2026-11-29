@@ -36,6 +36,21 @@ For any natural or signed integer coordinate pair $(p, q)$, define its squared n
 3. **Nonzero condition**: call a signed integer pair $(p, q)$ nonzero (written $\operatorname{Nonzero}(p, q)$) when $p \neq 0 \lor q \neq 0$. The space of coprime homogeneous integer pairs modulo $(p, q) \sim (-p, -q)$ is written $\mathbb{QP}^1$, with point $[p : q]$.
 :::
 
+::: {.example #ex-ch02-odd-cap-reading-denominator title="The Denominator Needed for a Shared Reading at an Odd Cap (NUM)"}
+Take reduced slopes in $[0,1]$ with denominator at most $M$. Use $[0:1]$ and $[1:1]$ as references, choose each reading independently from the same finite grid, and allow absolute error at most $E$ in each coordinate. At slope $t$ the two fidelities are $1/(1+t^2)$ and $(1+t)^2/[2(1+t^2)]$. Write $D_j=j^2+(j-1)^2$. At slope $(j-1)/j$, the first fidelity is $F_j=j^2/D_j$ and the second differs from $1$ by $1/(2D_j)$.
+
+For odd $M\ge5$, set $E=1/(2D_{M-2})$ and take the two largest slopes below $1$, namely $(M-2)/(M-1)$ and $(M-1)/M$. Both can use $1$ for the second reading. The intersection of their first-coordinate intervals satisfies
+
+$$
+\left[F_{M-1}-E,\ F_M+E\right]\ \subset\
+\left(\frac{(M+1)/2}{M},\ \frac{(M-1)/2}{M-2}\right).
+$$
+
+Clear positive denominators in the two endpoint comparisons and put $u=M-5$. The resulting positive numerators are $4u^3+26u^2+44u+5$ and $4u^3+34u^2+84u+59$, respectively. The two bracketing fractions have cross determinant $1$. If $a/b$ lies between them, then $A=Ma-(M+1)b/2$ and $B=(M-1)b/2-(M-2)a$ are positive integers, so $b=(M-2)A+MB\ge 2M-2$.
+
+The intersection contains exactly one reduced reading of denominator $2M-2$, the mediant $R=M/(2M-2)$. Indeed, $F_{M-1}-R=(M-2)/[2(M-1)D_{M-1}]<E$ and $R-F_M=M/[2(M-1)D_M]<E$, with the latter following from $(M-1)D_M-MD_{M-2}=6u^2+50u+99>0$. With the slopes and error radius fixed, the smallest reading cap permitting a shared report is therefore $2M-2$. At $M=21$, for example, the error intervals for $19/20$ and $20/21$ overlap, and the report $(21/40,1)$ becomes available when the reading cap reaches $40$.
+:::
+
 **Interval contact and shared readings (NUM)**
 
 Suppose the slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. With $[0:1]$ as the reference, an error radius $E$ permits slope $t$ to yield a reading in the closed interval $[\kappa(t)-E,\kappa(t)+E]$. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At radius $1/10$ the intervals touch at $9/10$. The allowed readings are $0$, $1/2$, and $1$. At radius $1/5$ the reading $1$ fits both slopes for the first time. [Observer rational precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
