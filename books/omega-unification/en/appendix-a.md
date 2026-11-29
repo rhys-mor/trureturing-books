@@ -327,6 +327,19 @@ Equality forces $V$ to take values in $e^{\pm i\theta}$. Their fourth powers hav
 
 For example, at $t=\pi/8$ the weights of $U$ at $e^{i\pi/4}$ and $1$ are $7/8$ and $1/8$. This gives $E[U^4]=-3/4$ and the boundary point $H_1=7(1+e^{i\pi/4})/24$. The point $1/2+i/4$ satisfies both coordinate bounds, yet its projection in this direction exceeds $h(t)$ by $(3\sqrt{2}-4)\cos(t)/12$.
 
+Proximity to the boundary also constrains the phase distribution. In the positive real direction write $x=-3/4$, $\theta=\arccos(x)/4$, $c=\cos\theta$, $s=\sin\theta$, and $S=\sin(4\theta)$. Under $E[U^4]=x$, let $\mu$ be the law of $U$, let $\mu_0$ give equal mass to $z_\pm=e^{\pm i\theta}$, and put $\Delta=c-E[\operatorname{Re}U]$. For transport with chord length as cost, the first Wasserstein distance satisfies
+$$
+W_1(\mu,\mu_0)\le (1+4s/S)(2/s)\sqrt{2c\Delta}.
+$$
+To see where the square root enters, put $A=\operatorname{Re}U$ and $B=\operatorname{Re}(U^2)$. Since $2A^2=1+B$ and $E[B^2]=(1+x)/2=\cos^2(2\theta)$, we have $E[A^2]\le c^2$ and hence $E[(A-c)^2]\le2c\Delta$. The two distances to the roots have product $2|A-c|$, and the larger distance is at least $s$. Projection to the nearer root (choosing the plus root at a tie) therefore has mean cost $D\le2\sqrt{2c\Delta}/s$. Write $p$ for the projected mass at the plus root. The fourth powers of the roots have imaginary parts $\pm S$, and $\operatorname{Im}E[U^4]=0$. The fourth power is $4$-Lipschitz on the unit circle, giving $S|2p-1|\le4D$. Rebalancing the projected law costs $s|2p-1|$.
+
+Two conjugate pairs show that the exponent is sharp. For sufficiently small $t>0$, give the pair at angles $\pm(\theta+t)$ total mass $w=(1-x\tan(2t)/S)/2$ and the pair at $\pm(\theta-t)$ the remaining mass, split equally within each pair. The cosine addition formula gives fourth moment $x\cos(4t)-(2w-1)S\sin(4t)=x$ exactly. Each atom lies a chord of length $2\sin(t/2)$ from its nearest root, and projection gives the roots equal mass, so this chord length equals $W_1$. Meanwhile,
+$$
+\Delta=c(1-\cos t)-(xs/S)\tan(2t)\sin t
+       =(c/2-2xs/S)t^2+O(t^4).
+$$
+The coefficient is positive, ruling out every exponent above $1/2$. For the full phase marginals the signed difference is $(\mu-\mu_0)/3$. The Lipschitz dual formula for $W_1$ therefore scales the distance by exactly one third, the same factor as the real first-harmonic deficit. The exponent remains $1/2$.
+
 ### Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
 Use the two-layer bubble readout from Section 6.1. At each witness mass $a$, put $q=z(1-z)$. The columns $L,M,H$ have the form $K(P)=\int_0^1\log(m+kz+Pq)\,dz$, with $(m,k)=(a,0),(a,2-2a),(2-a,0)$, respectively. The shared offset absorbs the momentum-independent kernel constants. The normalized cofactor weights $w$ annihilate $1,L,M$, have signs $s=(-1,1,-1,1)$, and satisfy $\|w\|_1=w\cdot s=1$. Thus the equal-amplitude interpolation equations $E=H-c_0-c_1L-c_2M=sd$ give $d=wH$. The ratio $M'/L'$ increases strictly, so the nuisance columns are invertible at three distinct points. The derivative of any such residual has at most two distinct positive zeros. Consequently $wH$ is nonzero and has the sign of the positive reference amplitude in the table throughout the ordered domain. With at most three distinct samples the nuisance columns can interpolate the heavy column, and the heavy squared modulus is unidentifiable. [Spectral comparison and zero bound](https://github.com/the-omega-institute/trureturing-books/issues/2649#issuecomment-7244637549)
