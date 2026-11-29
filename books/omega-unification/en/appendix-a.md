@@ -357,6 +357,14 @@ $$
 $$
 The coefficient is positive, ruling out every exponent above $1/2$. For the full phase marginals the signed difference is $(\mu-\mu_0)/3$. The Lipschitz dual formula for $W_1$ therefore scales the distance by exactly one third, the same factor as the real first-harmonic deficit. The exponent remains $1/2$.
 
+When transport costs the square of the chord length, stability of the residual phase law depends on how much mass must travel between the roots. Every chord length $\ell\le2$ satisfies $\ell^2\le2\ell$, so $W_2^2(\mu,\mu_0)\le2W_1(\mu,\mu_0)$. The preceding estimate gives $W_2(\mu,\mu_0)=O(\Delta^{1/4})$ uniformly over residual laws with $E[U^4]=x$.
+
+To see why the exponent drops to $1/4$, give the two atoms masses $p=1/2+h$ and $1-p$, then adjust their phases to preserve the fourth moment. Write $\phi=4\theta$ and consider
+$$
+p e^{ia}+(1-p)e^{ib}=x.
+$$
+At $(h,a,b)=(0,\phi,-\phi)$ the real and imaginary parts on the left have Jacobian determinant $-\sin(2\phi)/4\ne0$ with respect to $(a,b)$. The implicit function theorem gives smooth angles $a(h),b(h)$ solving this equation on both sides of zero. With phases $e^{ia(h)/4},e^{ib(h)/4}$ the deficit is smooth, nonnegative, and zero at the origin, so $\Delta=O(h^2)$. Each target atom can receive only half the mass. At least $|h|$ must travel to the opposite target along a chord whose length tends to $2s>0$. Thus $W_2^2\ge s^2|h|$ near zero, ruling out every distance exponent above $1/4$.
+
 ### Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
 Use the two-layer bubble readout from Section 6.1. At each witness mass $a$, put $q=z(1-z)$. The columns $L,M,H$ have the form $K(P)=\int_0^1\log(m+kz+Pq)\,dz$, with $(m,k)=(a,0),(a,2-2a),(2-a,0)$, respectively. The shared offset absorbs the momentum-independent kernel constants. The normalized cofactor weights $w$ annihilate $1,L,M$, have signs $s=(-1,1,-1,1)$, and satisfy $\|w\|_1=w\cdot s=1$. Thus the equal-amplitude interpolation equations $E=H-c_0-c_1L-c_2M=sd$ give $d=wH$. The ratio $M'/L'$ increases strictly, so the nuisance columns are invertible at three distinct points. The derivative of any such residual has at most two distinct positive zeros. Consequently $wH$ is nonzero and has the sign of the positive reference amplitude in the table throughout the ordered domain. With at most three distinct samples the nuisance columns can interpolate the heavy column, and the heavy squared modulus is unidentifiable. [Spectral comparison and zero bound](https://github.com/the-omega-institute/trureturing-books/issues/2649#issuecomment-7244637549)
