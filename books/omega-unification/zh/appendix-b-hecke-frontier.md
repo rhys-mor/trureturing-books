@@ -292,4 +292,53 @@ $$
 
 在 $23$ 处误用 $\eta(23)=0$ 的标量公式，会在标准分量中凭空留下 $\lfloor\log x/(4\log23)\rfloor\log23$；真实的标准扭曲差为零，而这个贡献确实存在于平凡分量。逐项消失也意味着：给两边乘相同的有限和权重，例如 $p^{-m}-x^{-1}$，仍看不见标准分量。这不是原 Dirichlet 余项的主项与归一化常数自动相同的声明。要让这种观测探测二面体因子，至少须排除 $M\subseteq K\mathbb Q(\zeta_q)$，再补上不抵消、素数误差与几何估计；仅让完整置换掩码非零还不够。
 
+**四个扭曲的平均究竟保留哪些零点？** 上述逐项消失还可以在对数导数中精确看见。以下仍为手工推导（`ARGUED`）。取模 $5$ 的角色群 $\mathcal X_5=\{1,\nu,\chi_5,\bar\nu\}$，其中 $\nu(2)=i$、$\nu^2=\chi_5$。在表示的张量积中，每个角色均指其对应的原始 Galois 角色，乘积也先作原始化；特别地，$1$ 是平凡角色，保留素数 $5$ 的原始 Euler 因子。置
+
+$$
+\begin{aligned}
+L_\lambda(s)&=L(s,\rho\otimes\lambda),\qquad
+D_\lambda(s)=-\frac{L'_\lambda(s)}{L_\lambda(s)},\\
+\mathcal P_{\sigma,5}(s)
+&=\sum_{\substack{p,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+  \frac{b_\sigma(p,m)\log p}{p^{ms}}
+  \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+对 $p\ne5$，角色 $\lambda$ 未分歧，故其局部幂迹为 $\lambda(p)^m b_\rho(p,m)$；这也适用于 $p=23$ 的惯性不变线。角色正交性给出 $\frac14\sum_{\lambda\in\mathcal X_5}\lambda(p)^m=\mathbf1_{p^m\equiv1\ (\mathrm{mod}\ 5)}$。素数 $5$ 须单独处理：$\rho$ 在此未分歧且 Frobenius 为换位，所以 $L_{1,5}(s)=(1-5^{-2s})^{-1}$；其余三个角色在 $5$ 处分歧，使扭曲后的惯性不变空间为零。因此精确平均为
+
+$$
+\begin{aligned}
+C_5(s)&=-\frac{L'_{1,5}(s)}{L_{1,5}(s)}
+       =\frac{2\log5}{5^{2s}-1},\\
+\mathcal P_{\rho,5}(s)
+&=\frac14\left(\sum_{\lambda\in\mathcal X_5}D_\lambda(s)-C_5(s)\right).
+\end{aligned}
+$$
+
+减去 $C_5/4$ 正好排除所有 $5$ 的幂，不能因 $5$ 不在该剩余类中就省略修正。素数 $23$ 则完整保留：其四个局部因子为 $(1-\lambda(3)23^{-s})^{-1}$，负对数导数的平均贡献为 $\log23/(23^{4s}-1)$，恰好选出指数 $4\mid m$。
+
+现在令 $\widetilde D_\lambda$ 对应 $\rho\otimes\eta\otimes\lambda$。由 $\rho\otimes\chi_K\simeq\rho$ 与 $\eta=\chi_K\chi_5$，有 $\widetilde D_\lambda=D_{\chi_5\lambda}$。乘以 $\chi_5$ 置换 $\mathcal X_5$，并将恢复 $5$ 处局部因子的角色从 $\lambda=1$ 移到 $\lambda=\chi_5$；两个分歧角色相乘后，其原始乘积在 $5$ 处可以未分歧。两边平均须减去同一个 $C_5/4$，故
+
+$$
+\mathcal P_{\rho,5}(s)-\mathcal P_{\rho\otimes\eta,5}(s)
+=\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(D_\lambda(s)-D_{\chi_5\lambda}(s)\bigr)=0.
+$$
+
+这个恒等式先在绝对收敛半平面成立，再由右侧给出亚纯延拓。它没有排除任何单个 $L_\lambda$ 的零点。事实上，由归纳不变性，$L_\lambda=L_K(s,\psi\cdot(\lambda\circ N_{K/\mathbb Q}))$。角色 $\psi$ 的阶为 $3$，而范数拉回角色的阶整除 $4$，故乘积非平凡；非平凡有限阶 Hecke 角色的 $L$ 函数全纯。对开临界带中的 $s_0$，令 $m_\lambda(s_0)\ge0$ 为 $L_\lambda$ 在此的零点重数，非零时取 $0$。局部分解 $L_\lambda(s)=(s-s_0)^{m_\lambda(s_0)}u_\lambda(s)$、$u_\lambda(s_0)\ne0$ 给出 $D_\lambda$ 的留数 $-m_\lambda(s_0)$；$C_5$ 在 $\operatorname{Re}s>0$ 全纯。因此
+
+$$
+\begin{aligned}
+\operatorname*{Res}_{s=s_0}\mathcal P_{\rho,5}(s)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}m_\lambda(s_0),\\
+\operatorname*{Res}_{s=s_0}
+ \bigl(\mathcal P_{\rho,5}-\mathcal P_{\rho\otimes\eta,5}\bigr)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(m_\lambda(s_0)-m_{\chi_5\lambda}(s_0)\bigr)=0.
+\end{aligned}
+$$
+
+未作差的平均中，各零点重数同号相加，任一扭曲有零点便留下极点；有符号差却因角色置换将这些留数全部抵消。即使零点偏离临界线，后一恒等式仍成立，因而不能把这个恒零观测当作二面体 GRH 的零点排除估计。
+
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。

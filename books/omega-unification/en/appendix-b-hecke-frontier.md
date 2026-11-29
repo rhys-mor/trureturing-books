@@ -292,4 +292,53 @@ $$
 
 At $23$, incorrectly using the scalar formula with $\eta(23)=0$ would leave the spurious standard contribution $\lfloor\log x/(4\log23)\rfloor\log23$. The actual standard twist difference is zero; that contribution does occur in the trivial summand. Termwise cancellation also means that applying common finite-sum weights, such as $p^{-m}-x^{-1}$, still cannot reveal the standard summand. This does not assert that the original Dirichlet remainder's main term and normalization constants automatically agree. For this observation to detect the dihedral factor, one must at least exclude $M\subseteq K\mathbb Q(\zeta_q)$, then supply noncancellation, prime-error bounds, and geometric estimates. A nonzero full permutation mask alone is insufficient.
 
+**Which zeros survive the average of four twists?** The termwise vanishing above also has an exact logarithmic-derivative explanation. This remains a manual derivation (`ARGUED`). Take the character group modulo $5$, $\mathcal X_5=\{1,\nu,\chi_5,\bar\nu\}$, where $\nu(2)=i$ and $\nu^2=\chi_5$. In tensor products of representations, each character means its associated primitive Galois character, and products are reduced to their primitive characters. In particular, $1$ is the trivial character and retains the original Euler factor at $5$. Put
+
+$$
+\begin{aligned}
+L_\lambda(s)&=L(s,\rho\otimes\lambda),\qquad
+D_\lambda(s)=-\frac{L'_\lambda(s)}{L_\lambda(s)},\\
+\mathcal P_{\sigma,5}(s)
+&=\sum_{\substack{p,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+  \frac{b_\sigma(p,m)\log p}{p^{ms}}
+  \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+At $p\ne5$, $\lambda$ is unramified, so its local power trace is $\lambda(p)^m b_\rho(p,m)$; this includes the inertia-invariant line at $23$. Character orthogonality gives $\frac14\sum_{\lambda\in\mathcal X_5}\lambda(p)^m=\mathbf1_{p^m\equiv1\ (\mathrm{mod}\ 5)}$. The prime $5$ requires separate treatment: $\rho$ is unramified there with transposition Frobenius, so $L_{1,5}(s)=(1-5^{-2s})^{-1}$; the other three characters ramify at $5$ and leave no inertia invariants after twisting. Consequently the exact average is
+
+$$
+\begin{aligned}
+C_5(s)&=-\frac{L'_{1,5}(s)}{L_{1,5}(s)}
+       =\frac{2\log5}{5^{2s}-1},\\
+\mathcal P_{\rho,5}(s)
+&=\frac14\left(\sum_{\lambda\in\mathcal X_5}D_\lambda(s)-C_5(s)\right).
+\end{aligned}
+$$
+
+Subtracting $C_5/4$ removes precisely all powers of $5$; knowing that $5$ is outside the residue class does not justify omitting the correction. The prime $23$ remains intact: its four local factors are $(1-\lambda(3)23^{-s})^{-1}$, whose averaged negative logarithmic derivative contributes $\log23/(23^{4s}-1)$, selecting exactly the exponents $4\mid m$.
+
+Now let $\widetilde D_\lambda$ correspond to $\rho\otimes\eta\otimes\lambda$. Since $\rho\otimes\chi_K\simeq\rho$ and $\eta=\chi_K\chi_5$, we have $\widetilde D_\lambda=D_{\chi_5\lambda}$. Multiplication by $\chi_5$ permutes $\mathcal X_5$ and moves the restored local factor at $5$ from $\lambda=1$ to $\lambda=\chi_5$: the primitive product of two ramified characters can be unramified at $5$. Both averages require the same subtraction $C_5/4$, giving
+
+$$
+\mathcal P_{\rho,5}(s)-\mathcal P_{\rho\otimes\eta,5}(s)
+=\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(D_\lambda(s)-D_{\chi_5\lambda}(s)\bigr)=0.
+$$
+
+This identity first holds in the half-plane of absolute convergence; its right side then supplies meromorphic continuation. It excludes no zero of any individual $L_\lambda$. Indeed, induction invariance gives $L_\lambda=L_K(s,\psi\cdot(\lambda\circ N_{K/\mathbb Q}))$. The character $\psi$ has order $3$, whereas the norm-pullback character has order dividing $4$, so their product is nontrivial; the $L$ function of a nontrivial finite-order Hecke character is entire. For $s_0$ in the open critical strip, let $m_\lambda(s_0)\ge0$ be its zero multiplicity for $L_\lambda$, taking $0$ at a nonzero value. The local factorization $L_\lambda(s)=(s-s_0)^{m_\lambda(s_0)}u_\lambda(s)$, $u_\lambda(s_0)\ne0$, gives residue $-m_\lambda(s_0)$ for $D_\lambda$; $C_5$ is holomorphic in $\operatorname{Re}s>0$. Hence
+
+$$
+\begin{aligned}
+\operatorname*{Res}_{s=s_0}\mathcal P_{\rho,5}(s)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}m_\lambda(s_0),\\
+\operatorname*{Res}_{s=s_0}
+ \bigl(\mathcal P_{\rho,5}-\mathcal P_{\rho\otimes\eta,5}\bigr)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(m_\lambda(s_0)-m_{\chi_5\lambda}(s_0)\bigr)=0.
+\end{aligned}
+$$
+
+In the average before subtraction of the twisted family, all zero multiplicities add with the same sign: a zero of any twist leaves a pole. The signed difference cancels every such residue by permuting the characters. This identity would hold even for a zero off the critical line, so the identically zero observation cannot serve as a zero-exclusion estimate for dihedral GRH.
+
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
