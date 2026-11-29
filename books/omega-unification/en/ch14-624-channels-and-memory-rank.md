@@ -86,6 +86,14 @@ A single visible port illustrates the distinction between the smallest memory th
 
 Take poles $(-1/4,1/4)$ with weights $16w=(1/2,1/2)$. Independently, take poles $(-1/2,0,1/2)$ with weights $16w=(1/8,3/4,1/8)$. Both give $(m_0,m_1,m_2)=(1/16,0,1/256)$. Symmetry gives $\sum_j b_j^2=1/16$, so the full coupled matrix has operator norm at most $1/2+1/4=3/4$. One pole would require $m_0m_2=m_1^2$. Here $m_0m_2>0$ and $m_1=0$, so the minimum memory for these readings is exactly two. All three poles in the second system have positive residues and appear in its full response. At a fourth frequency, $z=-1$, the two values of $S(-1)$ are already distinct, $-257/3840$ and $-53/768$ respectively. More generally, for $r$ distinct poles of nonzero weight, the $r$-by-$r$ Hankel matrix formed from $m_0,\ldots,m_{2r-2}$ has rank $r$. [Finite-moment rank theorem](lean:D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank)
 
+What error can a one-pole fit achieve when the conjugate clocks are held exact? At a root of $\zeta^2+\zeta+1=0$, the coefficient differences $d=m_0-m_1$ and $n=m_1-m_2$ determine the reading. A positive one-pole fit must satisfy $w(1-t)=d$ and $wt(1-t)=n$, which fix its pole and weight at $t=n/d$ and $w=d^2/(d-n)$. For a nonzero positive measure on $(-1,1)$ we have $d>0$ and $|n|<d$, since $n/d$ is the mean of the poles with weights $w_j(1-t_j)$. At the real clock $z=1$ the original reading exceeds the fitted reading by
+
+$$
+\frac{3(m_0m_2-m_1^2)}{m_0-2m_1+m_2}.
+$$
+
+Matching the conjugate clocks makes all three coefficient differences between the original and fitted interpolants equal, so their real-clock gap is $3(m_0-w)$. Both pole families above share their conjugate readings with the single pole $t=-1/16$ of weight $w=1/17$. Their real reading is $17/256$, exceeding the fitted value by $3/272$. The one-pole squared coupling $(1-t^3)w$ is below $1/16$, so its full matrix also obeys the $3/4$ norm bound. For these readings a closed real-clock tolerance below $3/272$ requires at least two hidden states. At that threshold one state suffices.
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
