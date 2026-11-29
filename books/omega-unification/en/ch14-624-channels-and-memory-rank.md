@@ -109,6 +109,10 @@ hidden states. The block matrix is the Gram matrix of the columns on the right. 
 
 For a two-port example, take $A=0$, give $H$ the four diagonal entries $t=\pm1/2,\pm1/4$, and take the corresponding rows of $U$ to be $(1,t)/8$. Then $\|B\|\le\sqrt{27/16}/4<1/2$, so the full system is strictly contractive. The columns of $[U,HU]$ are $1,t,t,t^2$ evaluated at four points and divided by $8$, giving rank exactly three. All four lines have nonzero residues, yet three hidden states suffice to retain the three clocks and the given fourth reading.
 
+These rank conclusions use the full matrix with labeled ports. When the couplings can be complex, measuring the quadratic form on every real vector can still lose rank information. Set $A=H=0$ and take the couplings $B_1=(1,i)/4$ and $B_2=I_2/4$. At any nonzero real frequency $x$, the responses are $S_j(x)=B_j^*B_j/x$. Every real vector $(a,b)$ gives the same reading $(a^2+b^2)/(16x)$ in both systems. The squared coupling norms are $1/8$ and $1/16$, so both self-adjoint block matrices have norm strictly less than one.
+
+The full responses require one and two hidden states, respectively. The displayed couplings give the upper bounds. In any self-adjoint realization the residue at zero is $B^*P_0B$, where $P_0$ projects onto the zero eigenspace of the hidden block. Its rank bounds the dimension of that eigenspace from below. At $x=1$, the unit probe $(1,i)/\sqrt{2}$ gives readings zero and $1/16$. The relative phase makes the missing part of the response measurable.
+
 The rank test above uses full matrix readings. If an instrument records only entrywise magnitudes, further frequencies need not determine the minimum hidden dimension of the full response, even when the single common pole is known. Set $A=H=0$ and use three visible ports with the two residues
 $$
 R_+=\frac{I+J}{16},\qquad R_-=\frac{3I-J}{16},
@@ -116,6 +120,17 @@ $$
 where $J$ is the $3\times3$ all-ones matrix. Both residues have diagonal $1/8$, and their off-diagonal entries are $1/16$ and $-1/16$, respectively. Thus $S_+(z)=R_+/z$ and $S_-(z)=R_-/z$ have equal corresponding magnitudes at every $z\ne0$.
 
 The all-ones direction has eigenvalue $3$ for $J$ and its orthogonal complement has eigenvalue zero. The spectra of $R_+$ and $R_-$ are therefore $(1/4,1/16,1/16)$ and $(0,3/16,3/16)$. A Gram factorization $R=B^*B$ realizes the two responses with three and two hidden states, respectively. The full block norms are the coupling norms $\|B\|$, namely $1/2$ and $\sqrt{3}/4$, so both systems are strict contractions. In any realization the rank of $S(1)=B^*(I-H)^{-1}B$ is at most the hidden dimension, so these dimensions are minimal for the two full responses. One coherent reading at $z=1$ distinguishes the pair. Using $(e_1+e_2)/\sqrt{2}$ as both input and readout gives $3/16$ and $1/16$, a gap of $1/8$.
+
+An instrument that reports only the unordered eigenvalues at each frequency loses the correspondence between ports across frequencies. Set $A=0$ and fix the known poles $-1/2,1/2$. Denote the residues at these poles by $R_-,R_+$. Both responses have diagonal residues, with the entries for the two ports listed below.
+
+| Response | $R_-$ | $R_+$ |
+|---|---|---|
+| $S$ | $(3/32,0)$ | $(0,1/24)$ |
+| $\widetilde S$ | $(5/128,7/128)$ | $(7/384,3/128)$ |
+
+Divide the residues by $z+1/2$ and $z-1/2$, respectively, and add. At $z=1$ both responses have diagonal entries $(1/16,1/12)$ in that order. At $z=2$ the entries of $S$ are $(3/80,1/36)$, and those of $\widetilde S$ are in reverse order. The residue traces agree at each pole, so the response traces agree at every frequency where they are defined. At a third frequency, $z=3$, the determinant difference $\det\widetilde S(3)-\det S(3)=1/67200$ distinguishes the unordered eigenvalues.
+
+The full response has residue $B^*P_tB$ at each pole, where $P_t$ is the hidden spectral projection there. The eigenspaces at different poles are orthogonal, and each has dimension at least the rank of its residue. Conversely, each positive diagonal entry needs just one hidden state at its pole, with coupling given by the square root of that entry. The minimum hidden dimensions are therefore $1+1=2$ and $2+2=4$. Both total residue traces are $13/96$, so each full matrix has norm at most $1/2+\sqrt{13/96}<1$.
 
 When only the readings are given, we must also decide whether such a realization exists. Write $G$ for the block matrix above, $C=M_0-M_2$ and $D_1=M_0-M_1$. First check that the three moments are self-adjoint, $G\succeq0$, $C\succeq0$ and $\ker C=\ker M_0$. The last two tests follow from $C=Y^*(I-H^2)Y$. Let $C^\dagger$ invert $C$ on its range and vanish on its kernel. On the full visible space the two endpoint conditions are
 
@@ -253,6 +268,12 @@ $$
 For the upper bound take $N=\lambda vv^*/(v^*v)$ with $v=(1,-0.006065967675774,0.389138561382577i)$ and $\lambda=0.405246447653211+0.404582426616103i$. These terminating decimals specify exact rational inputs. Both cap matrices are strictly positive on the correction's support, and the leading principal minors of the realification of $tI_3-(X-N)^*(X-N)$ are positive at the upper endpoint $t$.
 
 For the lower bound, use a two-dimensional Schur complement of the Hermitian dilation. At a test value $t$, write $R=(tI_3-X^*X)^{-1}$ and $L=(tI_3-XX^*)^{-1}$. Set $a_v=v^*Rv$, $b_v=v^*Lv$, $c_v=v^*RX^*v$, and $n_v=v^*v$. A nonzero correction with squared error at most $t$ requires $a_v,b_v\le0$ and $|n_v/\lambda+c_v|^2\le t a_v b_v$. The closed physical cap also requires $\operatorname{Re}(1/\lambda)\pm\operatorname{Im}(1/\lambda)\ge81/40000$. Rational quadratic inequalities derived from these conditions exclude every complex direction at the lower endpoint. With real port directions, the squared error remains above $81.066$ even for complex coefficients.
+
+The exact value in the bracket is $\varepsilon_7=(9/400000)\sqrt{81+d_*}$. Write $t=81+d$, $D=d(d^2+15d-17)$, $m=(a_v+b_v)/2$, $e=(a_v-b_v)/2$, and $q=\operatorname{Re}c_v+\operatorname{Im}c_v+81n_v/40000$. On the real three-coordinate slice $v=(v_0,y,ih)$, take the homogeneous matrix of $40000D(q+km)$. Its determinant divided by $D$ is cubic in $k$. The degree-twelve factor of its discriminant has a unique root $d_*$ in $(0.064459581381,0.064459581382)$. The repeated cubic root there is $k_*\approx413.792299348056$. The kernel of the quadratic-form matrix then fixes $v_*=(1,y_*,ih_*)$, with $y_*\approx-0.006065967675774$ and $h_*\approx0.389138561382577$.
+
+Here $m=e=q=0$, so $\lambda_*=-n_v/c_v$ fixes the coefficient. The closed coefficient cap has exactly two conjugate minimizers. Subdivision with rational quadratic bounds confines feasible directions to a neighborhood of the kernel vector and its conjugate. In the kernel vector's neighborhood, $q+k_*m+10^5m^2+10^3e^2$ has positive-definite Hessian and $101000|m|<k_*-13$. Feasibility gives $|e|\le-m$ and $q+13m\le0$, so the function is at most $(k_*-13)m+101000m^2\le0$. Its value and gradient vanish at the kernel vector, so strict convexity excludes every other direction in the neighborhood.
+
+Each closed coefficient minimizer has a hidden state at one endpoint, $-1$ or $1$, with moment mass approximately $1.421779588\times10^{-5}$. That state decouples in the physical endpoint reading, which prevents attainment when the original four physical readings are held fixed. Multiplying $\lambda_*$ by positive $r<1$ tending to one keeps the original readings and approaches the optimum from within the strict cap. Thus the physical seven-state infimum remains unattained under the closed unit cap.
 
 The same calculation applies to full-rank four-clock data with noncommuting blocks. Orthonormalizing the first two moment columns fixes the two-block Jacobi matrix $J$. Its second-block resolvent couples the fifth-clock correction to the added states. The two endpoint Schur inequalities can be written directly in terms of the four moments and the target correction, including the order of the noncommuting factors. For a feasible target under a strict cap at most one, or a closed cap below one, two ports need exactly $4+\operatorname{rank}\Delta$ hidden states.
 

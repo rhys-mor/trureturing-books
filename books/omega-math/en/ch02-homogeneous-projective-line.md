@@ -36,6 +36,18 @@ For any natural or signed integer coordinate pair $(p, q)$, define its squared n
 3. **Nonzero condition**: call a signed integer pair $(p, q)$ nonzero (written $\operatorname{Nonzero}(p, q)$) when $p \neq 0 \lor q \neq 0$. The space of coprime homogeneous integer pairs modulo $(p, q) \sim (-p, -q)$ is written $\mathbb{QP}^1$, with point $[p : q]$.
 :::
 
+**Interval contact and shared readings (NUM)**
+
+Suppose the slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. With $[0:1]$ as the reference, an error radius $E$ permits slope $t$ to yield a reading in the closed interval $[\kappa(t)-E,\kappa(t)+E]$. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At radius $1/10$ the intervals touch at $9/10$. The allowed readings are $0$, $1/2$, and $1$. At radius $1/5$ the reading $1$ fits both slopes for the first time. [Observer rational precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
+
+At the larger finite horizon $M=\lceil z^4\rceil$ with $z=2^{25}+7/16$, exact integer enumeration gives a rational error budget that guarantees distinguishability.
+
+$$
+E=\frac{z^2+(8/5)z}{M^3}.
+$$
+
+At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$. [Finite exclusion proof, integer census and common-reading witness](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
+
 For these readouts to belong intrinsically to the projective point $[p : q]$ rather than to an arbitrary representative, the first check is **scale invariance**: rescaling both coordinates by a common nonzero factor must leave the reading unchanged. We begin with positive natural rescaling—a zero-axiom theorem in `OmegaInit`/`OmegaMath` with empty axiom closure:
 
 ::: {.theorem #thm-ch02-nat-kappa-scale title="Positive Natural Scaling Preserves Projective Fidelity" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale"}

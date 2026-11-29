@@ -376,6 +376,32 @@ The relative quaternion with $D=698453$, $s=1$ and $V=(520,148,1051)$ gives a la
 To reproduce the finite calculation, sweep integer $x,y$ in $[-1181,1181]$. At each pair, intersect the four intervals in $u$ obtained from $C(V)\le17461$. For each integer $u$ in that intersection with odd $q$ in the stated range, substitute $D=(q+1)/2$ and test $40C(V)\le D$. The test leaves 13 triples, and the smallest $D$ is $697121$, attained only at $V=(518,146,1051)$. Substitution in the factor products gives the ordered pair above.
 :::
 
+::: {.example #ex-ch08-midpoint-denominator-jump title="The denominator jump as the midpoint tolerance tightens"}
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** For the factors and coordinate error in [@ex-ch08-midpoint-denominator-endpoint], the table gives the least shared denominator as the tolerance $\epsilon$ decreases.
+
+| Tolerance $\epsilon$ | Least shared denominator |
+| --- | ---: |
+| $1162/1162275\le\epsilon<17428/17428025$ | $17434125$ |
+| $17428/17428025\le\epsilon\le1/1000$ | $17428025$ |
+
+Changing the bound at $17428/17428025$ from inclusive to strict raises the minimum denominator by $6100$. Exactly one ordered pair attains the minimum under the strict bound.
+
+$$
+z=\frac{(7653658,12569999,8354118,4192144)}{17434125},\qquad
+w=\frac{(7688350,12558625,8350950,4169000)}{17434125}.
+$$
+
+To derive the two intervals by integer arithmetic, write the relative quaternion $\bar Pz$ in lowest terms as $(D-s,V)/D$, with $V=(x,y,u)$. Set $X=25P$ and $T=(D-s,V)$. The factor numerators over $25D$ are $XT$ and $\bar TX$. If a prime $p\ne5$ cancels from the denominator and both numerators, then $p\mid D$, and $X\bar X=625$ implies that $p$ divides every coordinate of $T$. Adding the first numerator to the conjugate of the second gives $22T$. Thus if $p=5$ cancels, it divides every coordinate of $T$, and $\lVert T\rVert_2^2=D^2$ gives $5\mid D$. Both cases contradict lowest terms, so the least shared denominator is $25D$.
+
+At tolerance $1/1000$, the displayed pair supplies the cap $D\le697365$. The bound $\lVert z-P\rVert_2^2=2s/D\le4/10^6$ and distinctness give $s=1$. With $q=\lVert V\rVert_2^2$, we have odd $q=2D-1$ and $999999\le q\le1394729$. Put $b=(18,12,6)$. The largest absolute error numerator over $25D$ is
+
+$$
+C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr\}.
+$$
+
+Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
+:::
+
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
 What if an external comparison or classical benchmark demands rational approximations to the radian constant $\pi$ at an arbitrary observer precision $\varepsilon_{\mathrm{self}}$? One still never needs to postulate a completed transcendental real number $\pi$. Rewriting homogeneous circle multiplication from [Chapter 2](ch02-homogeneous-projective-line.md) in affine tangent coordinates turns Machin's classical formula into a four-step finite rational chain and a strictly nested $\pi$-free rational bracket.
