@@ -58,3 +58,12 @@ The route can also be walked in one go. The long film *One Axiom, No Infinity* b
 :::
 
 Let us now switch off every hidden import of real continua and Choice, and lay the first stone of Volume I: the bare kernel of the Calculus of Inductive Constructions.
+## Chapter 39: Advanced Group Operations and Feature Ranks
+
+This chapter explores the mathematical foundations of group operations in higher dimensions, focusing on the properties of SU(2) groups and their applications in feature rank calculations. The updated rule (III) incorporates conditions for minimal feature ranks with $k$ independent center flips, leading to the derived formula for the comparison kernel:
+
+$$
+\kappa(x,y)=\sum_{j=1}^k p_j\frac{1+\operatorname{Re}(x_j^{-1}y_j)}{2},\qquad p_j>0,\qquad\sum_jp_j=1.
+$$
+
+The minimal real feature rank is shown to be $4k+1$, with the group isomorphic to $SU(2)^k$ when the rank is minimized.

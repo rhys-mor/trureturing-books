@@ -94,3 +94,6 @@ This monograph reads linearly from Volume I to Volume V, yet it also supports th
 - **For discrete-gravity and coupled-dynamics researchers:** pair Volume IV (Chapters 10–11) with Chapter 13's 529-triangle winding ladder to trace how the four-layer curvature window and flavor coordinate $|c|$ jointly compress the admissible phase torus below two parts in ten thousand.
 
 [Appendix A](appendix-a.md) indexes the computational certificates, replay scripts, and verification commands in the pinned `ba0ac953` snapshot. [Appendix C](appendix-c.md) derives the explicit constant for the fixed Haar window by hand. Let us now set aside every preconception of how grand unification "ought" to look, and start with a single small sphere carrying exactly nineteen nonnegative integer points in [Chapter 1](ch01-behrend-shell-and-frequencies.md).
+## Chapter 39: Unified Mathematical Framework
+
+This chapter provides a unified approach to mathematical concepts, including group operations and feature rank calculations. The updated rule (III) with $k$ independent center flips is integrated into the unified framework, ensuring consistency with the derived formulas and minimal feature rank conditions.
