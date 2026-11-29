@@ -125,6 +125,53 @@ Here $\eta(z)=q^{1/24}\prod_{n\ge1}(1-q^n)$. The product identity follows from m
 
 The ideal coefficients above give $L(s,g)=\sum_{n\ge1}a_nn^{-s}=L_K(s,\psi)=L(s,\rho)$ for $\operatorname{Re}s>1$, and then by analytic continuation. The arithmetic normalization in weight one already has center $s=1/2$, requiring no shift. For every $p\ne23$, the local factor is $(1-a_pp^{-s}+\chi_K(p)p^{-2s})^{-1}$; the three factorization types of $f$ give $a_p=2,0,-1$, respectively, matching the earlier table. At $23$, the unique prime ideal is principal, so $a_{23^r}=1$ for every $r\ge0$, retaining the local factor $(1-23^{-s})^{-1}$. In particular, $a_{23}=1$ in the expansion retains the ramified contribution.
 
+**Fricke symmetry and a positive Mellin kernel.** The product gives an unconditional nonvanishing result for this example. The following remains a manual derivation (`ARGUED`). The eta transformation in [NIST DLMF §23.18(i)](https://dlmf.nist.gov/23.18#i), with the principal square root, is $\eta(-1/z)=\sqrt{-iz}\,\eta(z)$. Applying it to both factors of $g$ and setting $h(t)=g(it/\sqrt{23})$ for $t>0$ gives
+
+$$
+\begin{aligned}
+g\left(-\frac1{23z}\right)&=-i\sqrt{23}\,z\,g(z),\\
+h(1/t)&=t\,h(t).
+\end{aligned}
+$$
+
+On the positive imaginary axis every eta-product factor is positive; convergence of the corresponding geometric series makes the infinite product strictly positive. Thus $0<h(t)\le e^{-2\pi t/\sqrt{23}}$. Inversion also gives $h(t)\le t^{-1}e^{-2\pi/(\sqrt{23}t)}$, controlling the endpoint $t\downarrow0$. Termwise Mellin integration for $\operatorname{Re}s>1$, followed by continuation using these two endpoint bounds, gives the completed function
+
+$$
+\begin{aligned}
+\Lambda_g(s)&=\left(\frac{\sqrt{23}}{2\pi}\right)^s
+                 \Gamma(s)L(s,g)\\
+&=\int_0^\infty h(t)t^{s-1}\,dt\\
+&=\int_1^\infty h(t)\bigl(t^{s-1}+t^{-s}\bigr)\,dt.
+\end{aligned}
+$$
+
+The integrals converge uniformly on every complex compact set and define an entire function; at poles of $\Gamma$, the first line is interpreted by continuation. The last line is invariant under $s\leftrightarrow1-s$, so $\Lambda_g(s)=\Lambda_g(1-s)$ with root number $+1$. The integrand is strictly positive for real $s=\sigma$, giving $\Lambda_g(\sigma)>0$ for every real $\sigma$; $\Gamma(\sigma)>0$ further gives $L(\sigma,g)>0$ for every $\sigma>0$. In particular, this example has no real critical-strip zero and its central value is nonzero; nonreal zeros still require control.
+
+Moving the center to a Fourier variable shows exactly where positivity stops. For real $u$ and complex $w$, put
+
+$$
+\begin{aligned}
+K_g(u)&=e^{u/2}h(e^u)>0,\qquad K_g(-u)=K_g(u),\\
+\Xi_g(w)&=\Lambda_g(1/2+iw)
+ =\int_{\mathbb R}K_g(u)e^{iwu}\,du\\
+&=2\int_0^\infty K_g(u)\cos(wu)\,du.
+\end{aligned}
+$$
+
+Evenness follows from inversion for $h$; the bound $K_g(u)\le\exp(|u|/2-2\pi e^{|u|}/\sqrt{23})$ makes all exponential moments integrable. These properties still do not force the Fourier transform to have only real zeros. Translating this very kernel gives an exact counterexample:
+
+$$
+\begin{aligned}
+\widetilde K(u)&=K_g(u)+\tfrac14\bigl(K_g(u-4)+K_g(u+4)\bigr),\\
+\widetilde\Xi(w)&=\int_{\mathbb R}\widetilde K(u)e^{iwu}\,du
+ =\bigl(1+\tfrac12\cos(4w)\bigr)\Xi_g(w),\\
+w_0&=\frac{\pi+i\log(2+\sqrt3)}4,\qquad
+\widetilde\Xi(w_0)=0.
+\end{aligned}
+$$
+
+The kernel $\widetilde K$ is still strictly positive, even, and doubly exponentially decaying, but $\cos(4w_0)=-2$ and $0<\operatorname{Im}w_0<1/2$. Its analogously defined $\widetilde\Lambda(s)=\widetilde\Xi(-i(s-1/2))$ still satisfies the reflection functional equation and is strictly positive on the real axis. This comparison kernel does not retain the original Hecke Euler product; it pinpoints why a positive kernel, functional equation, and real-axis nonvanishing are insufficient. GRH for the original factor still requires excluding nonreal zeros of $\Xi_g$ in $|\operatorname{Im}w|<1/2$. The next calculation expresses the same gap as a concrete prime-sum estimate.
+
 **What analytic input is actually missing?** Continue with a manual derivation (`ARGUED`). For $m\ge1$ and $p\ne23$, put $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$; at $p=23$, use the invariant line above and put $b_\rho(23,m)=1$. The unramified coefficients are
 
 | Frobenius type | $b_\rho(p,m)$ |

@@ -125,6 +125,53 @@ $$
 
 按上述理想系数定义，在 $\operatorname{Re}s>1$ 有 $L(s,g)=\sum_{n\ge1}a_nn^{-s}=L_K(s,\psi)=L(s,\rho)$，再由解析延拓得到恒等式。权一的算术归一化已经以 $s=1/2$ 为中心，不需要额外平移。对每个 $p\ne23$，局部因子为 $(1-a_pp^{-s}+\chi_K(p)p^{-2s})^{-1}$；$a_p$ 按 $f$ 的三种分解型依次为 $2,0,-1$，与前表一致。在 $23$ 处唯一素理想为主理想，故每个 $r\ge0$ 都有 $a_{23^r}=1$，局部因子仍是 $(1-23^{-s})^{-1}$；特别是展开中的 $a_{23}=1$ 保留了分歧贡献。
 
+**Fricke 对称与正 Mellin 核。** 乘积式还给出本例的一项无条件非消失结论。以下仍为手工推导（`ARGUED`）。[NIST DLMF §23.18(i)](https://dlmf.nist.gov/23.18#i) 的 eta 变换在主值平方根下为 $\eta(-1/z)=\sqrt{-iz}\,\eta(z)$。对 $g$ 的两个因子分别应用，并令 $h(t)=g(it/\sqrt{23})$、$t>0$，得到
+
+$$
+\begin{aligned}
+g\left(-\frac1{23z}\right)&=-i\sqrt{23}\,z\,g(z),\\
+h(1/t)&=t\,h(t).
+\end{aligned}
+$$
+
+在正虚轴上，eta 乘积的每个因子都为正；相关几何级数收敛使无限乘积严格大于零。因此 $0<h(t)\le e^{-2\pi t/\sqrt{23}}$。反演式还给出 $h(t)\le t^{-1}e^{-2\pi/(\sqrt{23}t)}$，控制 $t\downarrow0$ 的端点。在 $\operatorname{Re}s>1$ 逐项作 Mellin 积分，再用这两个端点界延拓，得到完成函数
+
+$$
+\begin{aligned}
+\Lambda_g(s)&=\left(\frac{\sqrt{23}}{2\pi}\right)^s
+                 \Gamma(s)L(s,g)\\
+&=\int_0^\infty h(t)t^{s-1}\,dt\\
+&=\int_1^\infty h(t)\bigl(t^{s-1}+t^{-s}\bigr)\,dt.
+\end{aligned}
+$$
+
+积分在每个复紧集上一致收敛，故定义整函数；第一行在 $\Gamma$ 的极点处按延拓理解。最后一行在 $s\leftrightarrow1-s$ 下不变，因此 $\Lambda_g(s)=\Lambda_g(1-s)$，根数为 $+1$。又因积分被积函数在实 $s=\sigma$ 时严格为正，$\Lambda_g(\sigma)>0$ 对每个实数 $\sigma$ 成立；$\Gamma(\sigma)>0$ 进一步给出 $L(\sigma,g)>0$ 对每个 $\sigma>0$ 成立。特别地，本例在实临界带没有零点，且中心值不为零；这仍未控制非实零点。
+
+把中心移到 Fourier 变量，可以看清正性止于何处。对实数 $u$ 与复数 $w$，置
+
+$$
+\begin{aligned}
+K_g(u)&=e^{u/2}h(e^u)>0,\qquad K_g(-u)=K_g(u),\\
+\Xi_g(w)&=\Lambda_g(1/2+iw)
+ =\int_{\mathbb R}K_g(u)e^{iwu}\,du\\
+&=2\int_0^\infty K_g(u)\cos(wu)\,du.
+\end{aligned}
+$$
+
+偶性来自 $h$ 的反演式；$K_g(u)\le\exp(|u|/2-2\pi e^{|u|}/\sqrt{23})$ 保证所有指数矩可积。即使保留这些性质，也不能推出 Fourier 变换只有实零点。直接平移这个核就得到精确反例：
+
+$$
+\begin{aligned}
+\widetilde K(u)&=K_g(u)+\tfrac14\bigl(K_g(u-4)+K_g(u+4)\bigr),\\
+\widetilde\Xi(w)&=\int_{\mathbb R}\widetilde K(u)e^{iwu}\,du
+ =\bigl(1+\tfrac12\cos(4w)\bigr)\Xi_g(w),\\
+w_0&=\frac{\pi+i\log(2+\sqrt3)}4,\qquad
+\widetilde\Xi(w_0)=0.
+\end{aligned}
+$$
+
+$\widetilde K$ 仍严格为正、偶对称且双指数衰减，但 $\cos(4w_0)=-2$，且 $0<\operatorname{Im}w_0<1/2$。同样定义的 $\widetilde\Lambda(s)=\widetilde\Xi(-i(s-1/2))$ 仍满足反射函数方程，并在实轴上严格为正。这个比较核不保留原 Hecke Euler 乘积；它准确说明，仅有正核、函数方程与实轴非消失仍不足。原因子的 GRH 还须排除 $\Xi_g$ 在 $|\operatorname{Im}w|<1/2$ 中的非实零点。下文把同一缺口写成具体的素数和估计。
+
 **新增解析输入具体是什么？** 仍按手工推导（`ARGUED`），令 $m\ge1$。对 $p\ne23$ 置 $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$；在 $p=23$ 则使用上述不变线，置 $b_\rho(23,m)=1$。未分歧系数为
 
 | Frobenius 型 | $b_\rho(p,m)$ |
