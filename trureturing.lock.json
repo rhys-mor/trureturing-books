@@ -31441,6 +31441,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment.sum_sq_mollified_quadTwist_div_le": {
+      "module": "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment",
+      "name": "QuadraticTwist.sum_sq_mollified_quadTwist_div_le",
+      "kind": "theorem",
+      "statement_id": "sha256:e9958c2964298c049693d4e26921b54cc58451adf3ba2b98234c5e6d58946e7c",
+      "line": 666,
+      "signature": "theorem sum_sq_mollified_quadTwist_div_le {f : ℕ} [NeZero f] (ψ : DirichletCharacter ℂ f) (hψ : ψ.IsPrimitive) (j : Fin 2) (hpar : ψ (-1) = -(-1) ^ j.1) {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1 / 8) {K : Set ℂ} (hK : IsCompact K) (hstrip : ∀ s ∈ K, 1 / 2 + a ≤ s.re) : ∃ C > (0 : ℝ), ∀ X : ℕ, 2 ≤ X → ∀ s ∈ K, let U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero": {
       "module": "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist",
       "name": "exists_entireL_quadTwist_ne_zero",
