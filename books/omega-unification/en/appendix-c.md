@@ -208,3 +208,11 @@ $$
 $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.
+
+## C.4 Sharpness of the first-band rectangle bound {#sec-ou-appc-first-band-rectangle}
+
+The rectangle, the mode tolerance $\delta$ and the constants $A$, $B$, $r_A$, $r_B$, and $R$ are defined in [Section 3.4.3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4-3).
+
+To see sharpness, center the rectangle and average the measure over independent coordinate reflections. With $X=\cos(2\pi t_1)$ and $Y=\cos(2\pi t_2)$, the mode bounds reduce to the bounds on $\mathbb E X$, $\mathbb E Y$, and $\mathbb E(XY)$. Put $x=(1+X)/2$ and $y=(1+Y)/2$. The bilinear polynomial $xy-r_A(1-x)y-r_Bx(1-y)$ is at most $\mathbf 1_W$. On each rectangle outside $W$ this follows by checking the corners, and on the whole square the polynomial is at most one. In $X,Y$ coordinates its constant is $(1-R)/4$. When $R<1$, the three other coefficients are positive and sum to $(3+R)/4$, which gives the bound.
+
+In cosine coordinates, put masses $1/(3+R)$, $(1+r_A)/(3+R)$, and $(1+r_B)/(3+R)$ at $(-1,-1)$, $(A,1)$, and $(1,B)$. Independent signs of the inverse cosine angles lift this law to the torus. These points avoid the open rectangle and the three moments equal $-e$, where $e=(1-R)/(3+R)$. If $e\ge0$ and $0\le\delta\le e$, mixing in mass $(e-\delta)/(1+e)$ at $(1,1)$ attains the bound. For $\delta\ge e\ge0$ the avoiding law suffices. If $e<0$, retain weight $1/(1-3e)$ on this law and put the rest on the uniform law over $(-1,-1),(-1,1),(1,-1)$. This makes all three moments zero. The lower bound applies to empirical measures of every sample size. Exact equality at a prescribed sample size also requires compatible atom weights.
