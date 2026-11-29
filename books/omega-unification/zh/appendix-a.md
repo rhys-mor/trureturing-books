@@ -100,6 +100,45 @@ $$
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+### 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
+
+沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+两项早时误差均不超过 $0.063$ 时，每个右态的截断曝光都至多为 $19/4$。证明把 $e^{-wy}-e^{-0.9(w-v)}e^{-vy}$ 按单态曝光估价。若有一份曝光超过 $19/4$，取出最大曝光的一份，并将它的贡献按 $1$ 上界。总曝光用 $47.80191$ 上界，当所有单份曝光至多 $9$ 时可收紧到 $46.624$。用剩余曝光估计其余右态，再与左侧低谱及全图计数比较，区间复算给出两项早时误差中至少一项超过 $0.063$。 [条件曝光预算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102) · [两种估价复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+因此通过早时检验的右谱有统一质量底 $y_c=e^{-9.5}$，且 $S_R(v)<626$。在 $y<0.9$ 的部分，单位曝光的晚时热权在允许曝光窗上递增，故右迹上界为 $L(u)=(46.624/(19/4))e^{-uy_c}+626e^{-0.9(u-2)}$。第二项利用了 $y\ge0.9$ 部分从早时到晚时的衰减。低左态保证 $L(u)<0.47B(u)$，所以 $\mathcal E(v,w,u)\ge\min\{0.063,B(u)-L(u)\}>0$。另一方面，秩 $198$ 的早时见证精确配平 $v,w$，其余 $180$ 个左态的平方质量都大于 $1$，从而 $\mathcal E(v,w,u)\le B(u)+180e^{-u}$。当 $u\ge600000$ 时，区间界给出 $B(u)<0.063$ 且两侧余项合并为
+
+$$
+\lvert\mathcal E(v,w,u)-B(u)\rvert<9.816e^{-uy_c},
+\qquad \max_j y_j<0.000067<y_c .
+$$
+
+取固定步长 $h_0>0$ 和 $Nh_0\ge600000$。每个低左态为采样序列提供一个公比为 $e^{-h_0y_j}$ 的等比项。把这些项从误差序列中减去，余下幂级数由上界知在 $\lvert z\rvert<e^{h_0y_c}$ 内解析。于是采样序列的母函数在该圆盘内延拓为亚纯函数
+
+$$
+\sum_{n=N}^{\infty}\mathcal E(v,w,nh_0)z^n
+=\sum_{j=1}^{18}\frac{(ze^{-h_0y_j})^N}{1-ze^{-h_0y_j}}+A(z),
+$$
+
+其中 $A$ 解析。圆盘内每个极点 $z_y=e^{h_0y}$ 都是简单极点，留数为 $-m_y z_y$，给出平方质量 $y=(\log z_y)/h_0$ 和重数 $m_y$。这一步在共同收敛盘内使用有限 Prony 母函数的部分分式恒等式，误差的解析余项与极点恢复则由上式推得。 [冻结的有限 Prony 恒等式](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [极点推导与常数核验](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+固定相同的 $v,w$。要约束两个钟角，可以只取两个晚时读数，利用最低两个谱窗的不同衰减率。原连续弧中这两个窗各含一个二重态。记其能量为 $E_j$，相应的归一平方质量为 $E_j/400^2$。十九顶点矩阵按三坐标循环分解后，这两个窗分别对应扇区 $1,2$ 的特征标方程。在整个双角盒上，沿两角对之间的线段对这两条方程求差，区间包围使平均雅可比的行列式大于 $0.02093$。把逆矩阵逐项乘上对应方程的能量导数上界，可得
+
+$$
+\begin{pmatrix}|\Delta a|\\|\Delta b|\end{pmatrix}
+\le
+\begin{pmatrix}51.526&56.637\\47.588&57.308\end{pmatrix}
+\begin{pmatrix}|\Delta E_1|\\|\Delta E_2|\end{pmatrix}.
+$$
+
+这两个能量因而唯一确定原弧的两角。保边集总细分在每窗仍恰有两个按重数计的方向，允许分裂。极小极大比较在网格上限 $H$ 下给出相对于原弧的单侧能量偏差 $-D_jH^2\le E_{j,h}-E_j\le U_jH^2$。这里 $D_j,U_j$ 是统一的正系数，因而比较两套未知网格时，每窗的几何误差预算为 $(D_j+U_j)H^2$。 [原弧矩阵与钟输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-quaternion-spectral-polynomial.py) · [扇区分解与全窗导数](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253351893) · [细分能量比较](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7250276136)
+
+设一窗的两平方质量为 $y_-,y_+$，宽至多 $b$。将其平均热权写成 $Z(u)=(e^{-uy_-}+e^{-uy_+})/2$，记有效质量 $m(u)=-\frac{\log Z(u)}{u}$。在此处的实函数上作二阶展开，$(\log Z)''$ 恰为热权方差，至多为 $b^2/4$。因为 $\log Z(0)=0$，积分给出 $0\le-m'(u)\le b^2/8$。于是，在 $T+d$ 用 $m(T)$ 代表这一对质量所产生的热迹误差至多为 $2e^{-(T+d)L}(T+d)db^2/8$，其中 $L$ 是该窗的质量下端。在 $T$ 处代表式精确。 [《OMEGA 数学》的二阶链式法则](https://github.com/the-omega-institute/trureturing-books/blob/d5d55f422772b691e93dcd19c2c60b91f40a8653/books/omega-math/zh/ch07-second-order-jet-calculus.md#thm-ch07-jet2-algebra-and-chain)
+
+令 $x_j=e^{-dm_j(T)}$、$p=T/d$。将两次热迹各除以 $2$，前两窗的代表式分别为 $\sum_j x_j^p$ 和 $\sum_j x_j^{p+1}$。比较两套相容谱时，每个节点差在两式中的系数分别为 $p$ 乘 $x^{p-1}$ 的线段平均与 $p+1$ 乘 $x^p$ 的线段平均。约去 $p,p+1$ 后，第二个系数除以第一个是窗内的正权平均节点。两窗分离，因此可以消去另一窗，剩余系数由节点窗间距及本窗的节点下界控制。右端误差包括十四个更高低态、上式的 $9.816e^{-uy_c}$、第二时刻的窗内漂移和读数精度。由此得到两个有效质量的差，再加几何误差并用上面的矩阵换算角差。
+
+对 $H=0.01$，取 $T=10000000$、$d=600000$ 和逐读数绝对误差 $10^{-67}$，区间核验给出角对直径小于 $3.923\times10^{-6}$ 弧度。对原连续弧，取 $T=20000000$、$d=1700000$ 和逐读数绝对误差 $10^{-140}$，直径小于 $1.248\times10^{-18}$ 弧度。两项界均作用于相容拟合之间的距离。有限读数的精确识别与网格误差的最优常数需要另外判定。 [完整误差传播与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253441351)
+
 ### 镜像亏额的校准与平衡拟合 {#sec-ou-appa-mirror-balance}
 
 在[第 7 章的镜像星形布局](ch07-chiral-three-generations.md)中，布局 $B$ 反射布局 $A$，三条原边和三条镜像边的亏额分别为 $a,b$。以下固定该处的基准钟角与读数归一化。
@@ -304,6 +343,19 @@ $$
 要取等号，$V$ 只能取 $e^{\pm i\theta}$。两点的四次幂实部同为 $x$，虚部分别为 $\pm\sin(4\theta)$，故正号点的权重为 $p=(1+y/\sin(4\theta))/2$。因 $\sin^2(4\theta)-y^2=7/16$ 且 $0<\theta<\pi/4$，两个权重都为正。将这对相位转回 $U=e^{it}V$，按剩余的三分之一质量置于零谱处，即达到支撑线。满足指定四阶矩的圆周概率律在弱收敛下构成紧凸集，其均值也构成紧凸集，故这些半平面的交集恰为所求值域。
 
 例如 $t=\pi/8$ 时，$U$ 在 $e^{i\pi/4}$ 与 $1$ 处的权重分别为 $7/8$ 与 $1/8$。此时 $E[U^4]=-3/4$，边界点为 $H_1=7(1+e^{i\pi/4})/24$。点 $1/2+i/4$ 虽然满足两个坐标轴上的界，其在此方向的投影却比 $h(t)$ 大 $(3\sqrt{2}-4)\cos(t)/12$。
+
+这个边界点还能约束相位分布本身。取正实方向，记 $x=-3/4$、$\theta=\arccos(x)/4$、$c=\cos\theta$、$s=\sin\theta$、$S=\sin(4\theta)$。在 $E[U^4]=x$ 下，令 $\mu$ 为 $U$ 的律，$\mu_0$ 为 $z_\pm=e^{\pm i\theta}$ 上的等权律，$\Delta=c-E[\operatorname{Re}U]$。以弦长为搬运代价时，第一 Wasserstein 距离满足
+$$
+W_1(\mu,\mu_0)\le (1+4s/S)(2/s)\sqrt{2c\Delta}.
+$$
+为看出平方根从何而来，置 $A=\operatorname{Re}U$、$B=\operatorname{Re}(U^2)$。由 $2A^2=1+B$ 和 $E[B^2]=(1+x)/2=\cos^2(2\theta)$ 得 $E[A^2]\le c^2$，故 $E[(A-c)^2]\le2c\Delta$。到两根的距离之积为 $2|A-c|$，较大者至少为 $s$。投影到近根（等距时取正根）的平均代价 $D$ 因而至多为 $2\sqrt{2c\Delta}/s$。设投影后正根质量为 $p$。两根四次幂的虚部分别为 $\pm S$，而 $\operatorname{Im}E[U^4]=0$。四次幂在单位圆上为 $4$-Lipschitz，故 $S|2p-1|\le4D$。再花 $s|2p-1|$ 即可平衡两根的质量。
+
+用两个共轭相位对可检验指数的最优性。取充分小的 $t>0$，角度 $\pm(\theta+t)$ 的一对共占质量 $w=(1-x\tan(2t)/S)/2$，角度 $\pm(\theta-t)$ 的一对共占其余质量，各对内均分。由余弦加法公式，四阶矩恰为 $x\cos(4t)-(2w-1)S\sin(4t)=x$。每个原子到近根的弦长都是 $2\sin(t/2)$，且投影后两根等重，故这就是 $W_1$。另一方面，
+$$
+\Delta=c(1-\cos t)-(xs/S)\tan(2t)\sin t
+       =(c/2-2xs/S)t^2+O(t^4).
+$$
+系数为正，因此任何大于 $1/2$ 的指数都会失效。回到完整相位边缘律，两律之差为 $(\mu-\mu_0)/3$。由 $W_1$ 的 Lipschitz 对偶公式，距离与第一谐波实部缺额均恰好缩至三分之一，指数仍为 $1/2$。
 
 ### 双层泡预选四点的代价下界 {#sec-ou-appa-bubble-four-point}
 
@@ -614,6 +666,12 @@ $$
 1.19159305727<V_d<1.19159305728<1.19159310210<V_2\qquad(d\ge3).
 $$
 要把这组界用于物理读出，还须由读出机制确定哪些输运路径可用。[树相位检验与区间谱复算](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7250901477)
+
+在第 $2\,306\,888\,100\,085$ 枚正零点的十九站壳上，固定磁拉普拉斯与两步质量分界 $9$。独立制备同一个归一三模态 $\rho$ 的多个副本，所有副本都属于五种荷 $q\in\{1,-4,2,-3,6\}$ 中同一个未知扇区。各站计数除以全部入射数，未落在被测站的入射也计入分母。设 $u_s$ 为正交归一轻模矩阵 $U_q$ 的第 $s$ 行，则站点概率为 $p_s=\operatorname{tr}(E_s\rho)$，其中 $E_s=u_s^*u_s$，站点相位在乘积中抵消。在无迹态差上，测量行由 $B_s=E_s-\operatorname{tr}(E_s)I/3$ 表示。记 $P_q=U_qU_q^*$，展开得
+$$
+\operatorname{tr}(B_sB_t)=\operatorname{tr}(E_sE_t)-\frac{\operatorname{tr}(E_s)\operatorname{tr}(E_t)}{3}=|(P_q)_{st}|^2-\frac{(P_q)_{ss}(P_q)_{tt}}{3}.
+$$
+从零编号的八站 $(0,1,2,3,4,10,11,14)$ 可同时确定荷与轻态。区间复算给出每个荷内的八个测量行均线性独立。对实权重 $c$，将 $\rho$ 在 $\sum_s c_sE_s$ 的本征基中的对角元作为凸权，便知加权读数 $c\cdot p$ 恰填满两端本征值之间的区间。复算为十对荷逐对找到满足 $\|c\|_1=1$ 的权重，使对应两段区间相距大于 $1.2589\times10^{-7}$。由 $|c\cdot(p-p')|\le\|p-p'\|_\infty$，跨荷的概率向量至少也相隔这么远。至多七站时，核中仍有非零无迹方向 $X$，故充分小的 $t>0$ 给出同读数的两态 $I/3\pm tX$。已知荷且只辨认纯态时，七站便足够。站 $(9,11,12,13,15,17,18)$ 仅留下一个满秩核方向，而纯态差的秩至多为二。六站时，核内一个二维平面的单位圆上，行列式是连续奇函数，必有零点。所得非零无迹奇异矩阵正比于两个正交纯态之差。微观动力学仍须解释各荷为何有这三个轻模，并给出实现上述概率读数的机制。 [八站荷与轻态联合辨识复算](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7251939618) [七站纯态辨识复算](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7251868288)
 
 ## A.8 四份希格斯标架的单链路误差锐界 {#sec-ou-appa-four-frame-link-error}
 

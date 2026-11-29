@@ -366,87 +366,94 @@ $$
 
 The second line retains the original trial's full error on $x>1$, namely $|S(v)|^2\le R(v)$; the third then uses the triangle inequality. Since $\alpha_N\ge1/2$, the factor in parentheses tends to $1$ whenever $\varepsilon_{N_j}\to0$. No extra condition $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ is needed.
 
-**Finite certification from a rational Gram residual.** The full-space norm hypothesis above can be checked from finite data without computing the target moments $c_N=T_N^*\chi$. Fix $N\ge1$ and abbreviate $G=G_N$, $a=a_N$. Given a symmetric rational matrix $\widehat G$, a rational candidate vector $r$, and rational numbers $\delta_G\ge0$, $g>0$, require
-
-$$
-\|G-\widehat G\|_{\mathrm{op}}\le\delta_G,
-\qquad \widehat G-(g+\delta_G)I\succeq0.
-$$
-
-Here $\succeq0$ means positive semidefinite; the second condition can be certified by an exact rational $LDL^{\top}$ factorization, with strictly positive diagonal pivots providing a sufficient check. These conditions imply $G\succeq gI$, allowing an ordinary inverse in this paragraph without adding invertibility to the earlier general formulas. Set $\widehat u_N=T_Nr$. Then
-
-$$
-\begin{aligned}
-e&=Gr-a,\\
-\|\widehat u_N-u_N\|_2^2&=e^{\top}G^{-1}e\le\mathcal E_N,\\
-\mathcal E_N&:=\frac2g\left(
- \|\widehat G r-a\|_{\ell^2}^2
- +\delta_G^2\|r\|_{\ell^2}^2\right).
-\end{aligned}
-$$
-
-**Proof.** The projection formula gives $u_N=T_NG^{-1}a$, so the squared norm of the synthesis difference is $(r-G^{-1}a)^{\top}G(r-G^{-1}a)=e^{\top}G^{-1}e$. Now use $G^{-1}\preceq g^{-1}I$, $e=(\widehat G r-a)+(G-\widehat G)r$, and $(x+y)^2\le2x^2+2y^2$. The certificate budget $\mathcal E_N$ is rational; one may also take $r$ to be the exact solution of the rational system $\widehat G r=a$, making the residual term vanish. $\square$
-
-The Gram enclosure itself also comes from the preceding reciprocal breakpoints. Take an integer $M\ge1$ and certified rational logarithm intervals $L_j,H_j$, write $p_{jk}=\lfloor j/k\rfloor$, and for an interval sequence $X=(X_j)_{j<M}$ define
+**Finite certification by a rational Gram residual.** The full-space norm assumption above can be checked from finite data without computing the target moment $c_N=T_N^*\chi$. Fix $N\ge1$ and write $G=G_N$, $a=a_N$. First construct a symmetric rational midpoint matrix $\widehat G$ and entrywise half-widths $E_{kl}=E_{lk}\ge0$ from the reciprocal breakpoints. For an integer $M\ge1$ and certified rational logarithm intervals $L_j,H_j$, put $p_{jk}=\lfloor j/k\rfloor$. Then
 
 $$
 \begin{aligned}
 J_{kl}(X)&=a_ka_l+\sum_{j=1}^{M-1}
  \left[a_ka_l+\frac{p_{jk}p_{jl}}{j(j+1)}
  -(a_kp_{jl}+a_lp_{jk})X_j\right],\\
-J_{kl}(H)&\le G_{kl}\le J_{kl}(L)+\frac1M.
+J_{kl}(H)&\le G_{kl}\le J_{kl}(L)+\frac1M,
+\qquad \delta_G=\max_k\sum_lE_{kl}.
 \end{aligned}
 $$
 
-Expanding $\rho_k\rho_l=(a_k/x-p_{jk})(a_l/x-p_{jl})$ on each breakpoint interval and integrating gives the summand; the integral over $x>1$ is exactly $a_ka_l$, and that over $0<x<1/M$ lies in $[0,1/M]$. The logarithm coefficient is nonpositive, giving the displayed directions of the bounds; endpoints do not affect the integral. Choose the midpoints of these intervals as $\widehat G_{kl}$ and their half-widths as $E_{kl}=E_{lk}\ge0$. A rational operator-norm bound is then
+Expand and integrate $\rho_k\rho_l$ on each breakpoint interval to obtain the sum. The integral over $x>1$ is $a_ka_l$, the integral over $0<x<1/M$ lies in $[0,1/M]$, and the logarithm coefficients are nonpositive. Taking interval midpoints and half-widths gives $|G-\widehat G|\le E$; matrix absolute values and inequalities here are entrywise. Symmetry yields $\|G-\widehat G\|_{\mathrm{op}}\le\delta_G$. At fixed $N$, increasing $M$ and refining finitely many logarithm intervals makes the half-widths arbitrarily small.
 
-$$
-\delta_G=\max_k\sum_lE_{kl}.
-$$
-
-Indeed, $|(G-\widehat G)_{kl}|\le E_{kl}$; symmetry and $2|z_kz_l|\le z_k^2+z_l^2$ give the required operator bound. Increasing $M$ and then refining the finitely many logarithm intervals makes these half-widths arbitrarily small at fixed $N$; the scalar check above must also retain a positive margin $g$.
-
-**Two-sided energy certification with a rational preconditioner.** The same entry enclosure can certify the residual directly in an approximately orthonormal basis. Take any rational $N\times N$ matrix $C$, without assuming invertibility; absolute values of matrices and vectors below are entrywise. Define
+If a rational $g>0$ satisfies $\widehat G-(g+\delta_G)I\succeq0$, then $G\succeq gI$. An exact rational $LDL^{\top}$ factorization can certify the condition; strictly positive diagonal pivots suffice. For a rational candidate $r$, put $e=Gr-a$. Then
 
 $$
 \begin{aligned}
-K&=C^{\top}GC,&\widehat K&=C^{\top}\widehat G C,&
-F&=|C|^{\top}E|C|,\\
-\kappa&=\max_i\sum_j|(\widehat K-I)_{ij}|
-       +\max_i\sum_jF_{ij}<1,\\
-\widehat s&=C^{\top}(\widehat G r-a),&
-d&=|C|^{\top}E|r|.
+\|T_Nr-u_N\|_2^2&=e^{\top}G^{-1}e\le\mathcal E_N,\\
+\mathcal E_N&:=\frac2g\left(
+ \|\widehat G r-a\|_{\ell^2}^2+\delta_G^2\|r\|_{\ell^2}^2\right).
 \end{aligned}
 $$
 
-The condition $\kappa<1$ is an alternative sufficient check, requiring no prior value of $g$. From the rational data compute
+Indeed, $u_N=T_NG^{-1}a$. Expand the synthesis error and use $G^{-1}\preceq g^{-1}I$, $e=(\widehat G r-a)+(G-\widehat G)r$, and $(x+y)^2\le2x^2+2y^2$. An exact solution of the rational equation $\widehat G r=a$ removes the approximate-equation residual, but the enclosure error remains.
+
+**Two-sided energy certification by rational preconditioning.** Take any rational $N\times N$ matrix $C$, without initially assuming invertibility. Define
 
 $$
 \begin{aligned}
-L_C&=\sum_i\max\{|\widehat s_i|-d_i,0\}^2,&
-U_C&=\sum_i(|\widehat s_i|+d_i)^2,\\
-\frac{L_C}{1+\kappa}
- &\le\|T_Nr-u_N\|_2^2\le\frac{U_C}{1-\kappa}.
+K&=C^{\top}GC,&\widehat K&=C^{\top}\widehat G C,&F&=|C|^{\top}E|C|,\\
+\kappa&=\max_i\sum_j|(\widehat K-I)_{ij}|+\max_i\sum_jF_{ij}<1,\\
+\widehat s&=C^{\top}(\widehat G r-a),&d&=|C|^{\top}E|r|,\\
+L_C&=\sum_i\max\{|\widehat s_i|-d_i,0\}^2,&U_C&=\sum_i(|\widehat s_i|+d_i)^2,\\
+\frac{L_C}{1+\kappa}&\le\|T_Nr-u_N\|_2^2\le\frac{U_C}{1-\kappa}.
 \end{aligned}
 $$
 
-**Proof.** Entry errors give $|(K-\widehat K)_{ij}|\le F_{ij}$. The operator norm of a symmetric matrix is bounded by its maximum absolute row sum, so $\|K-I\|_{\mathrm{op}}\le\kappa$, hence $(1-\kappa)I\preceq K\preceq(1+\kappa)I$. Thus $K$ is positive definite; $Cz=0$ implies $z^{\top}Kz=0$, proving that the square matrix $C$ is invertible and then that $G$ is positive definite. Put $e=Gr-a$ and $s=C^{\top}e$. Then
+**Proof.** The enclosure $|K-\widehat K|\le F$ and the maximum absolute row-sum bound for symmetric matrices give $(1-\kappa)I\preceq K\preceq(1+\kappa)I$. Thus $K$ is positive definite, and $Cz=0$ forces $z=0$, proving that the square matrix $C$ and hence $G$ are invertible. Set $s=C^{\top}e$. Then $e^{\top}G^{-1}e=s^{\top}K^{-1}s$; the inverse order bounds and $|s_i-\widehat s_i|\le d_i$ yield both inequalities, with entirely rational endpoints. $\square$
+
+Even when $\widehat G r=a$, the term $U_C=\sum_i d_i^2$ must remain. If $E=0$, then $L_C=U_C$, leaving only the energy factors $1\pm\kappa$. Large $C$ amplifies both $F$ and $d$; when $\kappa\ge1$, this test supplies neither an inverse nor an error bound.
+
+**Projection energy omitted by a partial basis.** Approximate orthonormality of every direction is unnecessary. Retain the rational square matrix $C$ above and split its columns into two nonempty blocks $I,J$. Write $T_I=T_NC_I$ and let $u_I$ be the orthogonal projection of $t$ onto $\operatorname{ran}T_I$. Partition $K,\widehat K,F$ accordingly and perform the following rational checks, with $d_0>0$:
 
 $$
 \begin{aligned}
-\|T_Nr-u_N\|_2^2&=e^{\top}G^{-1}e=s^{\top}K^{-1}s,\\
-\frac{\|s\|_{\ell^2}^2}{1+\kappa}
- &\le s^{\top}K^{-1}s\le\frac{\|s\|_{\ell^2}^2}{1-\kappa},\\
-|s_i-\widehat s_i|&\le d_i,\qquad
-L_C\le\|s\|_{\ell^2}^2\le U_C.
+K&=\begin{pmatrix}A&B\\B^{\top}&D\end{pmatrix},\\
+\widehat K&=\begin{pmatrix}\widehat A&\widehat B\\\widehat B^{\top}&\widehat D\end{pmatrix},\\
+\ell&=1-\max_i\sum_{j\in I}(|(\widehat A-I)_{ij}|+F_{ij})>0,&
+\delta_J&=\max_{i\in J}\sum_{j\in J}F_{ij},\\
+\widehat D-(d_0+\delta_J)I&\succeq0,&
+\beta^2&=\sum_{i\in I,j\in J}(|\widehat B_{ij}|+F_{ij})^2,\\
+\sigma&=d_0-\beta^2/\ell>0.
 \end{aligned}
 $$
 
-The first line uses the invertible change of basis and the preceding projection formula, the second uses the reversed bounds for inverses of positive definite matrices, and the last uses componentwise triangle inequalities. Together they give the certificate, whose endpoints require only rational arithmetic. $\square$
+The maximum defining $\ell$ runs over $i\in I$, and $\beta^2$ is a rational upper bound on the squared norm. Hence $A\succeq\ell I$, $D\succeq d_0I$, and $\|B\|_{\mathrm{op}}^2\le\beta^2$, so the Schur complement satisfies $S=D-B^{\top}A^{-1}B\succeq\sigma I$. Completing the square proves $K$ positive definite and again certifies invertibility of $C,G$, without requiring the full-matrix condition $\kappa<1$. Put $h=C^{\top}a=(h_I,h_J)$. For any rational $y$, take $r=C(y,0)$ and define
 
-Even an exact solution of $\widehat G r=a$ must retain $U_C=\sum_i d_i^2$: a zero approximate-equation residual does not eliminate entry errors. If $E=0$, then $L_C=U_C$, leaving only the energy factors $1\pm\kappa$. Large entries of $C$ amplify $F$ and $d$, so this basis change supplies no stability or complexity bound uniform in dimension; if $\kappa\ge1$, this check provides neither an inverse nor an error upper bound. This remains a manual derivation, not separately checked in Lean.
+$$
+\begin{aligned}
+f&=Ay-h_I,&q&=h_J-B^{\top}A^{-1}h_I,\\
+\|T_Nr-u_N\|_2^2
+ &=f^{\top}A^{-1}f+q^{\top}S^{-1}q,\\
+\|u_N-u_I\|_2^2&=q^{\top}S^{-1}q.
+\end{aligned}
+$$
 
-If either rational check gives $\mathcal E_N\le\eta_N^2$ (taking $\mathcal E_N=U_C/(1-\kappa)$ in the preconditioned case) for rational $0<\eta_N<1/2$, then $\varepsilon_N=\eta_N$ meets the preceding approximation hypothesis, and the actual tail moment remains exactly computable:
+**Proof.** We have $u_I=T_IA^{-1}h_I$. The vectors $T_Nr-u_I\in\operatorname{ran}T_I$ and $u_N-u_I$ are orthogonal, so their squared errors add. Eliminating the retained block gives $T_NC_J-T_IA^{-1}B$, whose Gram matrix is $S$ and whose pairing vector with $t$ is $q$; together with the retained block it spans $V_N$. Thus the second term is precisely the projection energy in the omitted directions. $\square$
+
+This decomposition also gives a rational upper bound without evaluating the actual $A^{-1}$. Define
+
+$$
+\begin{aligned}
+\mathcal E_I&=\frac1\ell\sum_{i\in I}
+ (|(\widehat A y-h_I)_i|+(F_{II}|y|)_i)^2,\\
+\widehat q&=h_J-\widehat B^{\top}y,&d_J&=F_{IJ}^{\top}|y|,\\
+\mathcal E_{\mathrm{blk}}&=\mathcal E_I+
+ \frac3\sigma\left(\|\widehat q\|_{\ell^2}^2+\|d_J\|_{\ell^2}^2
+             +\frac{\beta^2\mathcal E_I}{\ell}\right),\\
+\|T_Nr-u_N\|_2^2&\le\mathcal E_{\mathrm{blk}}.
+\end{aligned}
+$$
+
+Indeed, $f^{\top}A^{-1}f\le\mathcal E_I$ and $q=\widehat q+(\widehat B-B)^{\top}y+B^{\top}A^{-1}f$. The squared norm of this sum is at most $3(\|\widehat q\|^2+\|d_J\|^2+\beta^2\mathcal E_I/\ell)$, since $\|A^{-1}f\|^2\le\mathcal E_I/\ell$. Now use $S^{-1}\preceq\sigma^{-1}I$. Entrywise errors enter $\ell,\delta_J,\beta^2,\mathcal E_I,d_J$ simultaneously; computing a residual only in the retained block is insufficient.
+
+In the abstract Gram example $A=D=1$, $B=0$, $h_I=h_J=y=1/2$, the retained residual vanishes while the omitted energy is still $1/4$. This illustrates the projection mechanism; it does not assert that these data come from the actual Nyman basis. The block conditions are sufficient, so their failure does not imply that the actual Gram matrix is singular. All three certifications are **manual derivations, not separately checked in Lean**; no dimension-uniform stability, complexity, or original sharp trial sequence is supplied.
+
+If any of these rational checks gives $\mathcal E_N\le\eta_N^2$ (take $\mathcal E_N=U_C/(1-\kappa)$ for full preconditioning and $\mathcal E_N=\mathcal E_{\mathrm{blk}}$ for the block test), with rational $0<\eta_N<1/2$, then $\widehat u_N=T_Nr$ and $\varepsilon_N=\eta_N$ meet the preceding approximation condition, while the actual tail moment is still exactly computable:
 
 $$
 \gamma_N=a^{\top}r\ge\alpha_N-\eta_N
@@ -461,7 +468,7 @@ $$
           +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
 $$
 
-Thus, for the preceding trials with finite scaled-error lower limit, certifying $\mathcal E_{N_j}\to0$ along dimensions tending to infinity suffices to retain a sharp attainable upper bound without computing $P_N\chi$. No gap uniform in dimension is supplied: $g$ may shrink, while $\|r\|_{\ell^2}$ amplifies the Gram enclosure error, and both must remain in the accuracy budget. The Gram certification stage uses rational logarithm enclosures; it is the balanced trial-error certificate that has no logarithmic terms. These residual and enclosure formulas remain manual derivations, not separately checked in Lean.
+Thus, for the preceding trials with finite scaled-error lower limit, certifying $\mathcal E_{N_j}\to0$ along dimensions tending to infinity suffices to retain a sharp attainable upper bound without computing $P_N\chi$. No gap uniform in dimension is supplied: $g,\ell,\sigma$ may shrink, and candidate coefficients and changes of basis amplify the Gram enclosure error. All these factors must remain in the accuracy budget. The Gram certification stage uses rational logarithm enclosures; it is the balanced trial-error certificate that has no logarithmic terms. These residual and enclosure formulas remain manual derivations, not separately checked in Lean.
 
 For every positive tolerance $\varepsilon_N$, such approximation exists within rational coefficients: if $u_N=\sum_{k\le N}z_k\rho_k$, choose rational $r_k$ using the preceding synthesis norm bound so that $\sum_k|r_k-z_k|\sqrt{2/k}\le\varepsilon_N$, and set $\widehat u_N=\sum_kr_k\rho_k$. When the original trial coefficients $c_k$ are also rational, $\gamma_N=\sum_kr_k/k$ is a strictly positive rational number. Hence $b_k=c_k-S(v)r_k/\gamma_N$ are rational and satisfy $\sum_kb_k/k=0$ exactly. Writing $C_b=1+\sum_k|b_k|$ and $A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$, the original integral certificate becomes
 
