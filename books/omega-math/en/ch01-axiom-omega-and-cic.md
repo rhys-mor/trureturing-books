@@ -61,26 +61,16 @@ Whenever algebraic composition exceeds height $M$, the contract raises the bound
 Take resolution $M = 12$, corresponding to the precision contract $\varepsilon_{\mathrm{self}} = \frac{1}{12}$. Any two distinct reduced fractions $a/b \neq c/d$ with denominators $b, d \le 12$ are separated by at least $\lvert ad - bc\rvert / (bd) \ge \frac{1}{12 \times 11} = \frac{1}{132}$: the entire horizon has a strictly positive rational gap, with zero ambiguity about arbitrarily close distinct states. Now compose two rational circle points lying inside the tiny horizon $M = 3$: $[1 : 2]$ (squared norm $1^2 + 2^2 = 5$) and $[1 : 3]$ (squared norm $1^2 + 3^2 = 10$). Their unreduced product momentarily reaches height $5$, yet cancelling the common factor $5$ drops it right back to the height-$1$ anchor $[1 : 1]$. Composing $[1 : 2]$ with $[2 : 5]$ (squared norms $5$ and $29$) yields $[9 : 8]$, raising the active horizon on demand to $M' = 9$. Every single transition moves purely among finite integers.
 
 The slope gap controls direct comparisons of slopes. With the [fixed-reference fidelity from Chapter 2](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread), $\kappa(t)=1/(1+t^2)$, suppose both slopes and readings are reduced fractions in $[0,1]$ with denominator at most $M$. Two slopes share a reading when their closed error intervals contain the same allowed fraction. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At error radius $1/10$, their intervals meet at $9/10$. The allowed readings are $0,1/2,1$. The pair first shares the reading $1$ at radius $1/5$.
-
-In the same model, take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. An exact integer search shows that each allowed reading fits at most one slope whenever the nonnegative error radius $E$ satisfies
-
-$$
-M^5 E^2\le \left(1+\frac{3}{2(z+1)}\right)^2.
-$$
-
-At this horizon two slopes already share a reading at an error radius below $10^{-45}/M$. The precision contract $1/M$ sets the denominator cap, and the fidelity map and its error intervals determine which slopes a given reading can distinguish. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
 :::
 
 ::: {.example #ex-ch01-capped-fidelity-ambiguity title="Ambiguity in Fidelity Readings at Small Error (NUM)"}
-Consider fidelity readings relative to $[0:1]$. State slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. By [@def-ch02-qp1-kappa-spread], a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading.
-
 Take $M=\lceil(2^{25}+7/16)^4\rceil$ and let $\rho_M$ be the first radius at which ambiguity occurs. Integer constraints and exhaustive exact search give the lower bound. Two explicit slopes and a shared reading give the upper bound.
 
 $$
-\frac{29}{20} < M^{1/4}\bigl(M^{5/2}\rho_M-1\bigr) < 1.8197.
+\frac{31}{20} < M^{1/4}\bigl(M^{5/2}\rho_M-1\bigr) < 1.8197.
 $$
 
-At this finite horizon, ambiguity can occur at an error radius far below the precision contract $1/M$. [Finite calculation and witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
+Two slopes share a reading at a radius below $10^{-45}/M$. The precision contract $1/M$ sets the denominator cap. The finite model also depends on the fidelity map and the allowed readings. [Finite calculation and witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Rational bounds and integer exclusion](ch02-homogeneous-projective-line.md#ex-ch02-finite-fidelity-radius)
 :::
 
 From mathematical logic, finite horizons offer a second deep safeguard. Over the unbounded integer ring $(\mathbb{Z}, +, \times)$, arbitrary existentially quantified Diophantine equations are undecidable by the negative solution to Hilbert's tenth problem (Yu. Matiyasevich, 1970, `ARGUED`). Inside any bounded finite horizon $M$, every boundedly quantified arithmetic claim is constructively decidable in finitely many steps. The observer precision contract is simultaneously a statement of physical honesty and a natural boundary of algorithmic decidability.
@@ -350,15 +340,23 @@ $$
 If $G$ and $H$ have different numbers of elements of order two, then $4D(p)\ge |G|^3$.
 :::
 
-The two covers have thirteen and one involution, respectively. Even an arbitrary relabeling therefore gives at least $48^3/4=27648$ failures. The difference table shows where this bound comes from. Let $p$ be any relabeling. For a source involution $h$, the left differences $L_h(y)=p(hy)p(y)^{-1}$ at $y$ and $hy$ are mutual inverses and neither is the identity. A value occupying more than half of that row must therefore be a target involution. There is just one target involution, and it occurs only $48$ times across the entire difference table. Among the thirteen source involutions, choose one whose row has no value occupying more than half of it. For independent uniform $y,g$, that row has different values at $y$ and $yg$ with probability at least one half.
+::: {.proof #proof-ch01-heap-discrepancy-quarter}
+Write $n=|G|$. Use $p^{-1}$ if necessary so that the source has more involutions. Relabeling the three inputs and the output shows that $D(p^{-1})=D(p)$. For each source involution $h$, the left differences $L_h(y)=p(hy)p(y)^{-1}$ at $y$ and $hy$ are mutual inverses, both different from the identity. Any strict majority value in this row must therefore be a target involution. For each fixed $y$, every target value occurs once as $h$ runs over the whole group. Its $n$ occurrences in the table can supply a strict majority in at most one row. At least one involution row therefore has no strict majority. Two independent uniform columns in that row disagree with probability at least one half.
 
-In terms of the right differences $R_g(u)=p(u)^{-1}p(ug)$, the same event is $R_g(y)\ne R_g(hy)$. Given $g$, its probability is at most $2(1-t_g)$, where $t_g$ is the frequency of the most common right difference. Hence the average of $1-t_g$ is at least one quarter. Now fix $g=y^{-1}z$. A ternary triple agrees exactly when the independent points $x,y$ give the same right difference, an event of probability at most $t_g$. This gives the lower bound for every relabeling, and the four choices above attain it. [Difference argument and direct replay](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249390791)
+Write the columns as $y,yg$ and set $R_g(u)=p(u)^{-1}p(ug)$. The columns disagree exactly when $R_g(y)\ne R_g(hy)$. Choose an independent uniform $x$. If the endpoints differ, at least one differs from $R_g(x)$. Each comparison fails with probability $D(p)/n^3$, since $R_g(x)\ne R_g(y)$ is exactly the failure condition for the triple $(x,y,yg)$, and $hy$ is uniform just as $y$ is. Hence $1/2\le2D(p)/n^3$. The full proof is checked by the Lean kernel.
+:::
+
+The two covers have thirteen and one involution, respectively. Even an arbitrary relabeling therefore gives at least $48^3/4=27648$ failures. The four choices above attain this bound. [Difference argument and direct replay](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249390791)
 
 ::: {.theorem #thm-ch01-heap-involution-gap title="A lower bound from the involution-count gap" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap"}
 Let $p:G\to H$ again be a bijection of finite groups of common order $n$. If $\Delta$ is the absolute difference between their numbers of elements of order two, then $2D(p)\ge n^2\Delta$.
 :::
 
-A larger gap in involution counts forces more disagreement in the difference table. Take the group with more involutions as the source, replacing $p$ by $p^{-1}$ if needed. At least $\Delta$ rows then have no strict majority, each accounting for at least $n^2/2$ failures. For $G=(\mathbb Z/2\mathbb Z)^3$ and $H=\mathbb Z/8\mathbb Z$, the counts are seven and one. The quarter bound gives $128$, while the count gap gives $8^2\cdot6/2=192$. Comparing all $8!=40320$ bijections gives the actual minimum of $224$, attained by exactly $2688$ maps. [Enumeration for the groups of order eight](https://github.com/the-omega-institute/trureturing/issues/35659#issuecomment-7251111498)
+::: {.proof #proof-ch01-heap-involution-gap}
+Take the group with more involutions as the source. Equal counts give the bound immediately. Each target involution supplies a strict majority in at most one source involution row, so at least $\Delta$ of these rows have no strict majority. In each such row at least half of its $n^2$ ordered column pairs give different left differences. For a fixed row $h$, the left differences at $y,z$ disagree exactly when the triple $(hy,y,z)$ fails. Each triple determines its row uniquely, so summing over these rows gives $D(p)\ge n^2\Delta/2$. The full proof is checked by the Lean kernel.
+:::
+
+For $G=(\mathbb Z/2\mathbb Z)^3$ and $H=\mathbb Z/8\mathbb Z$, the counts are seven and one. The quarter bound gives $128$, while the count gap gives $8^2\cdot6/2=192$. Comparing all $8!=40320$ bijections gives the actual minimum of $224$, attained by exactly $2688$ maps. [Enumeration for the groups of order eight](https://github.com/the-omega-institute/trureturing/issues/35659#issuecomment-7251111498)
 
 Finite enumeration also identifies all the relabelings attaining the bound. Exactly $24$ left translations and $24$ right translations are carried to translations of the same kind, giving an index-two subgroup on each side. With the identity mapped to the identity, $576$ candidates intertwine the index-two left action, and exactly $48$ attain the bound. Allowing all $48$ images of the identity gives $2304$ minimizing bijections among the $48!$ possibilities. [Equality conditions and enumeration](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249590871)
 

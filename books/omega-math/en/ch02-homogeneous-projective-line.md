@@ -68,24 +68,6 @@ under `Omega.IntRatio.Equivalent`.
 Since $k \neq 0$, its squared magnitude $K := \lvert k\rvert^2 \in \mathbb{N}$ is strictly nonzero. Signed squaring satisfies $(kq)^2 = q^2 \cdot K$ and $\operatorname{normSq}(kp, kq) = \operatorname{normSq}(p, q) \cdot K$. Both numerator and denominator are scaled by the strictly positive natural factor $K$: if $\operatorname{normSq}(p, q) = 0$, both sides remain `undefined`; otherwise cross-multiplication cancels $K$ identically, establishing `Omega.IntRatio.Equivalent`. The full proof is checked by the Lean kernel.
 :::
 
-**A fidelity separation bound at a finite horizon (NUM)**
-
-Suppose the candidate slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. A reading $r$ is ambiguous at error radius $E$ if it belongs to the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two different slopes.
-
-Direct subtraction gives
-
-$$
-\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
-$$
-
-A shared reading requires the absolute difference of the fidelities to be at most $2E$. Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Within the error bound below, the difference formula restricts any pair that could share a reading to $\lvert ad-bc\rvert=1$, and the reading must have the form $1-1/q$ with $q\le M$. An exhaustive exact check of the resulting integer constraints shows that if
-
-$$
-M^5E^2\le \left(1+\frac{31}{20(z+1)}\right)^2,\qquad E\ge 0,
-$$
-
-each allowed reading fits at most one candidate slope. Testing a given rational error budget against this separation bound uses only rational arithmetic. [Finite-height precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
-
 ## 2.2 Complementary Conservation, the Rational Cayley Circle, and the Three Causal Anchors {#sec-ch02-anchors-and-cayley}
 
 In classical trigonometry, the Pythagorean identity $\cos^2\theta + \sin^2\theta = 1$ sits downstream of $\pi$, radian measure, and infinite power series. On $\mathbb{QP}^1$, complementary conservation collapses to adding two integer squares over a shared positive denominator—zero angles, zero radicals, zero axioms:
@@ -222,15 +204,21 @@ This single identity turns transcendental angle addition into mental integer ari
 ::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
 Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. Use horizon $M$ from the [Chapter 1 precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision), and restrict slopes and allowed readings to reduced fractions in $[0,1]$ with denominator at most $M$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading. Let $\rho_M$ be the first radius at which this occurs.
 
-Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Integer constraints and exhaustive exact search give the lower bound. Two slopes and a shared reading give the upper bound. Squaring the error gives bounds expressed entirely in rational numbers.
+Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Sharing a reading at radius $E$ requires the fidelities of the two slopes to differ by at most $2E$. Subtraction gives
 
 $$
-\left(1+\frac{149}{100(z+1)}\right)^2
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+At the lower endpoint below, the difference formula reduces the search to $|ad-bc|=1$ and readings $1-1/q$ with $q\le M$. The exact integer search excludes all candidate pairs at that radius. Two explicit slopes sharing a reading give the upper bound.
+
+$$
+\left(1+\frac{31}{20(z+1)}\right)^2
 < M^5\rho_M^2
 < \left(1+\frac{18197}{10000z}\right)^2.
 $$
 
-This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
+This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [Integer exclusion at the stated bound](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [Reproduce the calculation](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
 ::: {.film src="the-line-that-closes"}

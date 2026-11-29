@@ -66,24 +66,6 @@ $$
 由于 $k \neq 0$，其绝对值平方 $K := \lvert k\rvert^2 \in \mathbb{N}$ 严格非零。有号整数平方恒满足 $(kq)^2 = q^2 \cdot K$，且 $\operatorname{normSq}(kp, kq) = \operatorname{normSq}(p, q) \cdot K$。因此分子与分母同乘严格正自然数因子 $K$：当 $\operatorname{normSq}(p, q) = 0$ 时两端同为 `undefined`，否则交叉相乘直接消去公因子 $K$，给出 `Omega.IntRatio.Equivalent` 等价。完整证明由 Lean 内核检查。
 :::
 
-**有限视界内的保真度分辨界（NUM）**
-
-设候选斜率与允许的读数均为 $[0,1]$ 内分母不超过 $M$ 的既约分数。以 $[0:1]$ 为参照，斜率 $t$ 的保真度为 $\kappa(t)=1/(1+t^2)$。若 $r$ 同时落在两个不同斜率的闭区间 $[\kappa(t)-E,\kappa(t)+E]$ 内，则在允许误差 $E$ 下，这个读数无法区分二者。
-
-直接相减得到
-
-$$
-\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
-$$
-
-区间有公共读数时，保真度之差的绝对值至多为 $2E$。取 $z=2^{25}+7/16$ 及 $M=\lceil z^4\rceil$。在下述误差界内，差值公式将可能共用读数的斜率限制为 $\lvert ad-bc\rvert=1$，读数又必须形如 $1-1/q$，其中 $q\le M$。对这些整数约束逐项作精确检验可知，只要
-
-$$
-M^5E^2\le \left(1+\frac{31}{20(z+1)}\right)^2,\qquad E\ge 0,
-$$
-
-每个允许的读数至多与一个候选斜率相容。只需有理数运算便可判定给定的误差预算是否落在这个分辨界内。[有限高度精度契约](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
-
 ## 2.2 互补守恒、有理凯莱单位圆与三枚因果锚点 {#sec-ch02-anchors-and-cayley}
 
 在传统三角学里，毕达哥拉斯恒等式 $\cos^2\theta + \sin^2\theta = 1$ 要先经过圆周率 $\pi$、弧度制 $\theta$ 与无穷幂级数才能立起。在齐次射影线 $\mathbb{QP}^1$ 上，互补守恒退化成一行纯粹的整数分子相加——既不需要角度，也不需要根号，而且在零公理 `OmegaMath` 中全程无公理证明：
@@ -218,15 +200,21 @@ $$
 ::: {.example #ex-ch02-finite-fidelity-radius title="有限法雷视界中的保真度读数歧义（NUM）"}
 以 $[0:1]$ 为参照，保真度为 $\kappa(t)=1/(1+t^2)$。按照[第一章的精度契约](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)取视界 $M$，并把状态斜率 $t$ 和允许读数都限于 $[0,1]$ 内分母至多为 $M$ 的既约分数。在绝对误差半径 $E$ 下，若两个不同斜率的闭区间 $[\kappa(t)-E,\kappa(t)+E]$ 含有同一个允许读数，就出现歧义。记首次出现歧义的半径为 $\rho_M$。
 
-取 $z=2^{25}+7/16$，$M=\lceil z^4\rceil$。整数约束与精确穷举给出下界，两个斜率与一个共享读数给出上界。将误差平方后，两端都可用有理数表示。
+取 $z=2^{25}+7/16$ 和 $M=\lceil z^4\rceil$。若两个斜率在误差半径 $E$ 下共用一个读数，其保真度之差的绝对值至多为 $2E$。直接相减得
 
 $$
-\left(1+\frac{149}{100(z+1)}\right)^2
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+在下式的下界处，差值公式把搜索限制到 $|ad-bc|=1$ 和形如 $1-1/q$、$q\le M$ 的读数。整数枚举在这一误差半径排除了所有候选斜率对。两个斜率与一个共享读数给出上界。
+
+$$
+\left(1+\frac{31}{20(z+1)}\right)^2
 < M^5\rho_M^2
 < \left(1+\frac{18197}{10000z}\right)^2.
 $$
 
-这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
+这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [下界的整数穷举](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [上述下界的整数排除](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [复算程序](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
 ::: {.film src="the-line-that-closes"}
