@@ -637,6 +637,12 @@ $$
 $$
 要把这组界用于物理读出，还须由读出机制确定哪些输运路径可用。[树相位检验与区间谱复算](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7250901477)
 
+在第 $2\,306\,888\,100\,085$ 枚正零点的十九站壳上，固定磁拉普拉斯与两步质量分界 $9$。独立制备同一个归一三模态 $\rho$ 的多个副本，所有副本都属于五种荷 $q\in\{1,-4,2,-3,6\}$ 中同一个未知扇区。各站计数除以全部入射数，未落在被测站的入射也计入分母。设 $u_s$ 为正交归一轻模矩阵 $U_q$ 的第 $s$ 行，则站点概率为 $p_s=\operatorname{tr}(E_s\rho)$，其中 $E_s=u_s^*u_s$，站点相位在乘积中抵消。在无迹态差上，测量行由 $B_s=E_s-\operatorname{tr}(E_s)I/3$ 表示。记 $P_q=U_qU_q^*$，展开得
+$$
+\operatorname{tr}(B_sB_t)=\operatorname{tr}(E_sE_t)-\frac{\operatorname{tr}(E_s)\operatorname{tr}(E_t)}{3}=|(P_q)_{st}|^2-\frac{(P_q)_{ss}(P_q)_{tt}}{3}.
+$$
+从零编号的八站 $(0,1,2,3,4,10,11,14)$ 可同时确定荷与轻态。区间复算给出每个荷内的八个测量行均线性独立。对实权重 $c$，将 $\rho$ 在 $\sum_s c_sE_s$ 的本征基中的对角元作为凸权，便知加权读数 $c\cdot p$ 恰填满两端本征值之间的区间。复算为十对荷逐对找到满足 $\|c\|_1=1$ 的权重，使对应两段区间相距大于 $1.2589\times10^{-7}$。由 $|c\cdot(p-p')|\le\|p-p'\|_\infty$，跨荷的概率向量至少也相隔这么远。至多七站时，核中仍有非零无迹方向 $X$，故充分小的 $t>0$ 给出同读数的两态 $I/3\pm tX$。已知荷且只辨认纯态时，七站便足够。站 $(9,11,12,13,15,17,18)$ 仅留下一个满秩核方向，而纯态差的秩至多为二。六站时，核内一个二维平面的单位圆上，行列式是连续奇函数，必有零点。所得非零无迹奇异矩阵正比于两个正交纯态之差。微观动力学仍须解释各荷为何有这三个轻模，并给出实现上述概率读数的机制。 [八站荷与轻态联合辨识复算](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7251939618) [七站纯态辨识复算](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7251868288)
+
 ## A.8 四份希格斯标架的单链路误差锐界 {#sec-ou-appa-four-frame-link-error}
 
 单条边上可以直接算出四份标架控制得有多紧。把两端的有序正交标架各补成一个行列式为一的基，在这两个基下记链矩阵为 $U\in SU(5)$。四个可见方向的平方误差之和为 $E=\sum_{j=1}^4\|(U-I)e_j\|^2$。若手征表示中的算子范数位移为 $\|\rho(U)-I\|_{\mathrm{op}}=2\sin(\theta/2)$，其中 $0\le\theta\le\pi$，则最小标架误差为
