@@ -642,6 +642,31 @@ G(r,y)=\frac{27e^{-v_m/2}(1-m)(q-m)^5(b-m^2)}
 $$
 The larger root ranges over $b/m<y<q$, and its partner $r=m-(b-m^2)/(y-m)$ increases strictly with $y$. The gap therefore has a sharp infimum as $y\uparrow q$, approximately $2.8898756284\times10^{-5}$. Normalizing the positive and negative coefficient parts of $P$ separately to total weight $27$ gives two spectra with disjoint supports. One heat measurement at decimal inverse cutoff $3.82669826089806$ with absolute error at most $1.44\times10^{-5}$ distinguishes every pair obtained this way. If a fraction $1-\theta$ of each spectrum is a common background ($0<\theta\le1$), both the heat-trace gap and the guaranteed error tolerance scale by $\theta$. This reading uses the proper-time heat trace. The order-33 readings in Chapter 13 use winding-phase derivatives. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246161859)
 
+**Exact scaling of the remaining proper-time gap (hand derivation and interval calculation, `ARGUED`).** Fix inverse cutoff $1$ and zero bare vacuum term. Take nine positive squared masses $z_i=m+(i-4)h$, $0\le i\le8$. Two spectra of positive real weights totaling $27$ each can agree in heat derivatives of orders zero through four and in the common-weight integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$ for $p=0,1$. Let $G(m,h)$ be the remaining positive $J_2$ gap. Use one squared-mass midpoint for the spectral pairs at spacings $h$ and $h/2$. For sufficiently small $h>0$, a locally unique analytic midpoint law $m(h^2)$ gives $G(m(h^2),h)=256G(m(h^2),h/2)$. Both gaps are eighth order.
+
+Set $X=e^{-ht}$ and $q=e^{-h}$. Use the coefficients of $(X-1)(X-q)^5Xh^2R_h(t)$ as signed weights and normalize their absolute sum to $54$, with
+$$
+R_h(t)=\frac{2(\cosh(ht)-1)}{h^2}+b_h\frac{\sinh(ht)}h+a_h,\qquad
+d\nu_h=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}h
+\left(\frac{2\sinh(h(t-1)/2)}h\right)^5dt .
+$$
+The roots at $1,q$ impose the total-weight and heat matches. Choose $a_h,b_h$ to make $R_h$ orthogonal to $1,t$ under $\nu_h$. Orthogonality forces two sign changes on $t>1$, so all eight polynomial roots are positive and the coefficients alternate. Subtracting the secant through the two sign changes from the $J_2$ kernel $t^2$ gives the strictly positive gap.
+
+Put $s=h^2$. The normalized gap $G(m,h)/h^8$ is even and analytic near $h=0$, with expansion $C(m)(1+b(m)s+d(m)s^2+e(m)s^3+O(s^4))$. Exponential decay controls the moment integrals in a complex neighborhood with $4|h|<\operatorname{Re}m$. At $h=0$ the determinant of the orthogonality equations is positive by strict variance in $t$, and the normalization has a nonzero limit. Set
+$$
+\Phi(m,s)=\frac{G(m,h)/G(m,h/2)-256}{s},\qquad \Phi(m,0)=192b(m).
+$$
+The interval calculation brackets a simple root of $b$ near $m_*\approx3.803589612392212$ and verifies $C(m_*)>0$ and $b'(m_*)<0$. The implicit function theorem gives the exact scaling law, with first two corrections
+$$
+\begin{aligned}
+m(s)&=m_*+\lambda_*s+\mu_*s^2+O(s^3),\\
+\lambda_*&=-\frac{240d(m_*)}{192b'(m_*)}\approx1.735383925878,\\
+\mu_*&=-\frac{96b''(m_*)\lambda_*^2+240d'(m_*)\lambda_*+252e(m_*)}{192b'(m_*)},\\
+-0.699759253&<\mu_*<-0.699759189 .
+\end{aligned}
+$$
+Solving the orthogonality equations order by order with outward rounding on a rational bracket for $m_*$ gives the bound. At $h=1/200$ and $h=1/400$, direct integration of the three finite spectral kernels also certifies that the ratio crosses $256$. The opposite signs occur at the rational reference $3.803589612392212389374497+1.735383925877717938861430h^2$ plus $-0.702h^4$ and $-0.698h^4$, respectively. Tuning the midpoint makes the scaling exact while the $J_2$ gap remains positive.
+
 **Sharp bound for fixed integer multiplicities (`ARGUED`).** The reference and comparison spectra may have any positive integer multiplicities. Order the positive reference masses. Let $h$ of these levels have at least two states. They divide the single-state levels into runs of lengths $\ell_0,\ldots,\ell_h$, allowing empty runs. The exact number of readings needed to identify the reference at any prescribed distinct positive inverse cutoffs is $r+1$. Set $\delta=1$ when the reference has a massless level and $\delta=0$ otherwise.
 
 $$
