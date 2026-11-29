@@ -109,6 +109,8 @@ $$
 
 同一恒等式也控制近似对称性。允许 $\log p$ 含有有界余项 $R$。以 $\Delta f$ 表示势与旋转后势之差，令 $\delta=\operatorname{osc}(\Delta R)$、$L=\sum_A\operatorname{osc}(\Delta f_A)\operatorname{TV}(p_A,q_A)$。记 $t=\operatorname{TV}(p,q)$，则上述双向相对熵之和介于 $4t^2$ 和 $L+\delta t$ 之间，故 $t\le(\delta+\sqrt{\delta^2+16L})/8$。应用此界需要约束可见相位的分布。例如，让一个隐变量在满足 $\prod_iH_i=1$ 的符号向量上均匀取值。给定 $H$ 后，各相位独立，密度为 $1+sH_i\cos\theta_i$，其中 $0<s<1$。每个微观因子只涉及一个隐变量和一个可见变量。当 $N\ge2$ 时，对 $H$ 积分得到 $1+s^N\prod_i\cos\theta_i$。每个真子集上的边缘分布都均匀，所有相位同时转动三分之一圈却会改变联合密度。[局部作用、误差界与隐变量算例](https://github.com/the-omega-institute/trureturing-experiments/blob/0884e13ed54c7018e4eaae1fabcea416cd9db06c/experiments/ch39-omega-research/replay/ch39-proton-local-phase-laws.md)
 
+共同转过三分之一圈时，可在 $0\le t<1$ 上加强前述 Pinsker 界。记 $t=\operatorname{TV}(p,q)$，令 $F(t)$ 为 $\sum_{x\in\{a,b,c\}}(3x-1)\log x$ 在 $0<a\le b\le c$、$a+b+c=1$ 和 $c-a=t$ 下的最小值。对每条三点轨道上的密度排序并归一化，即得到这个条件熵。由凸性和平均得到 $F(t)\le L+\delta t$，且在 $0<t<1$ 时 $F(t)>9t^2/2$、$F(t)/t^2\to9/2$，从而将显式界加强为 $t\le(\delta+\sqrt{\delta^2+18L})/9$。将圆周三个等长扇区的密度取为 $3a,3b,3c$ 即达到熵下界。沿允许边或三角形上的带荷谐波拉回这三个扇区后，其所有真子集的边缘仍为 Haar 分布。 [#3595](https://github.com/the-omega-institute/trureturing-books/issues/3595#issuecomment-7255037304)
+
 隐状态的个数也能限制联合测量需要覆盖的站数。设隐变量至多有 $r$ 个取值，给定其值后，$N$ 站的相位独立，各站的条件分布可以不同。只要每个不超过 $\min(N,2r-1)$ 站的完整边缘分布都在共同转过三分之一圈后保持不变，联合分布就具有该对称性。考虑旋转前后两种分布之差，它是至多 $2r$ 个乘积分布的带号和。对一个矩形事件，每个乘积分量给出的概率都是各站事件概率之积。若矩形至少涉及与分量数一样多的站，给每个分量分配一个不同的站，从该站的概率变量中减去所配分量的概率。这些差的乘积在每个分量上都为零。展开后，原矩形的概率可用真子集上的概率表示，逐次降阶便得到上述界。
 
 恰有两种隐状态时，对 $N\ge2$，最坏只需两站，且一站不够。设两种状态的权重为 $w,1-w$，第 $i$ 站两种条件分布之差为 $d_i$。两站联合分布减去其边缘分布的乘积，恰为 $w(1-w)d_i\otimes d_j$。若它非零且旋转不变，分别旋转这两个实带号测度时，每个只能乘上一个实常数。转三次回到原状，故常数为一。若至多一站随隐状态而变，联合分布本身就是各边缘的乘积。锐性可在三点相位圆上直接测出：给定均匀隐符号 $H=\pm1$，各站独立，概率相对均匀分布的密度为 $1+\tfrac12H\cos\theta$。单站完全均匀，而同取零角的双站概率为 $5/36$，同取 $2\pi/3$ 为 $17/144$，相差 $1/48$。原生弧场的相位是否具有有限隐状态的条件乘积分解仍待确定。[有限隐状态的推导与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b3ab7d62db2ec7366ee3182310ca4c58b986915b/experiments/ch39-omega-research/replay/ch39-proton-finite-hidden-support.md)
@@ -161,7 +163,9 @@ $$
 $$
 -\frac{(w^2-14)^2+60}{30198988800\,u^{14}w^9}\,t^{24}.
 $$
-对每个 $w>0$，该系数都严格为负。在 $u=v=1$ 且 $\rho$ 取 $(0.929583,0.929584)$ 内的正例外根时，首个非零项出现在 $t^{20}$ 阶。求这些阶数时，先对含 225 项的配分多项式取单点插入导数，再令两端耦合相同，所得比值都是 $T=t^4$ 的有理函数。在等耦合处，定义例外根的多项式与静态分母、清分母后雅可比分子的 $T^5$ 系数分别互素，故这里也可局部反解。十九点壳上相应的例外阶数仍未判定。 [单键上的推导](https://github.com/the-omega-institute/trureturing-experiments/blob/f01d5991eab30bad79298a4168bf7df6a02295a7/experiments/ch39-omega-research/replay/ch39-proton-two-site-exceptional-orders.md) · [精确多项式计算](https://github.com/the-omega-institute/trureturing-experiments/blob/f01d5991eab30bad79298a4168bf7df6a02295a7/experiments/ch39-omega-research/replay/ch39-proton-two-site-exceptional-orders.py)
+对每个 $w>0$，该系数都严格为负。在 $u=v=1$ 且 $\rho$ 取 $(0.929583,0.929584)$ 内的正例外根时，首个非零项出现在 $t^{20}$ 阶。求这些阶数时，先对含 225 项的配分多项式取单点插入导数，再令两端耦合相同，所得比值都是 $T=t^4$ 的有理函数。在等耦合处，定义例外根的多项式与静态分母、清分母后雅可比分子的 $T^5$ 系数分别互素，故这里也可局部反解。 [单键上的推导](https://github.com/the-omega-institute/trureturing-experiments/blob/f01d5991eab30bad79298a4168bf7df6a02295a7/experiments/ch39-omega-research/replay/ch39-proton-two-site-exceptional-orders.md) · [精确多项式计算](https://github.com/the-omega-institute/trureturing-experiments/blob/f01d5991eab30bad79298a4168bf7df6a02295a7/experiments/ch39-omega-research/replay/ch39-proton-two-site-exceptional-orders.py)
+
+在十九点壳上，按参数次序 $(u,v,\rho)$ 求导，正交支的雅可比首项为 $t^{20}$，系数为 $75(n+d)^2/(301989888\,u^{12}w^6)$。这里 $n$ 为读数点所参与的三角形数，$d$ 为其邻域内长度为二的路径数。按度数递增，四类点的 $(n,d)$ 依次为 $(45,360),(83,916),(100,1192),(117,1488)$。在 $u=v=1$ 且重叠模方为正例外根 $\rho_*$ 时，首项为 $t^{18}$，四类点的系数均为负。十阶收缩包含一条边承担六次跳跃的三角形，以及由读数点和成路径的三个邻点组成的四点图形。 [#3595](https://github.com/the-omega-institute/trureturing-books/issues/3595#issuecomment-7255037304)
 
 局部反解在不同分支上可以给出不同答案。当两个接触耦合都未知时，取两点格探针的 $t=1$，参数 $(U,V,\rho)=(1/4,1/8,1/2)$ 与另一点给出完全相同的三个比值。另一点的三个坐标分别与 $(0.1476388875849972,0.0560800415954564,0.7716008713962137)$ 相差小于 $10^{-11}$，两点都满足 $0<V/U=|F|^2<1$。以第一点的精确有理读数为目标，在三个方程中清去正分母，再用压缩映射证明第二点所在的小盒内有解。两解处的雅可比矩阵都可逆，所以附近有一整个读数开集，其中每组三比值都容许两个不同的重叠模长。
 
@@ -189,6 +193,8 @@ $$
 十九点壳的四类 $(z_j,n_j)$ 依次是 $(10,45),(14,83),(16,100),(18,117)$。在三个不同度数中，选入度为 $10$ 的格点时，三角形计数通过行列式检验。仅用度为 $14,16,18$ 的格点时，三对计数共线。精确收缩给出 $G(1/2,1/2)=-101786027/52502068096$。在 $\rho=1/100$ 处，$w=1/100$ 与 $w=1/2$ 的 $G$ 异号，所以即使选对格点，两者之间也有只能达到八阶的参数。[三角形系数、奇异值与误差阶](https://github.com/the-omega-institute/trureturing-experiments/blob/fc88f9ba3aa8cc31e88b5fd2a603beae24eac9c5/experiments/ch39-omega-research/replay/ch39-proton-contact-noise-orders.md)
 
 若能调节两点格的跳跃强度，并在各次测量中保持 $u,v,\rho$ 不变，就可以分开上述双解。在 $t=2$ 时，第一点的 $X_{AB}$ 落在 $(1.095,1.096)$，第二点的落在 $(1.222,1.223)$。对整个参数域 $u,v>0$、$0\leq\rho\leq1$，任取 $25$ 个不同的正跳跃强度，每档精确测量 $(X_{AB},X_{AA},X_{BB})$，就能唯一确定 $(u,v,\rho)$。若仪器只读 $X_{AA}$，任取 $28$ 个不同的正强度，足以确定重叠模方 $\rho$。若允许挑选三比值的测量档位，七个在有理数域上代数独立的 $T=t^4$ 也足够。最小档数仍待确定。
+
+在存在性上进一步改进上文七个代数独立档位的显式充分保证，在 $u,v>0$、$0\le\rho\le1$ 上，六个预选正有理档位即足以用三比值反解参数。固定 $T_1=1$。首档三比值向量的降秩集维数至多为二，因此共享同一首档三比值向量的不同参数对所构成集合的维数至多为四。每一对至多还有有限个共同档位，关联集合向其余五个档位的投影避开一个含有理点的开集。若只测对角比值以恢复 $\rho$，则在四个有理档位 $T\in\{0.01065,1.4793,38.438,103.204\}$ 上，有重叠模方不同的两组参数给出相同的 $X_{AA}$，因此全参数域上任取档位恢复 $\rho$ 的最坏情形保证至少需要五档（而预选七档已足以恢复 $\rho$）。 [#3595](https://github.com/the-omega-institute/trureturing-books/issues/3595#issuecomment-7255037304)
 
 为什么有限个读数就够？令 $T=t^4$。把三个读数组成 $Q=X_{AB}^2/(X_{AA}X_{BB})$，共同的配分函数因子消去，所得分子、分母关于 $T$ 的次数都至多为 $12$，分母在正参数域内严格为正。两组候选若在 $25$ 档上给出相同的 $Q$，交叉相乘得到的至多 $24$ 次多项式便恒为零。于是两者在无穷远的极限 $(1+\rho)^2$ 也相等，唯一确定 $\rho$。
 

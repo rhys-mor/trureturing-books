@@ -1,14 +1,8 @@
 # 附录 C 固定哈尔窗计数的显式常数
 
-令 $W$ 为第二章固定的四相位接收区域。令 $A_W(T)$ 按重数统计截至高度 $T$ 落入窗内的正零点纵坐标。黎曼假设下，C.2 节的计算给出（PROVED / CERT）
+设 $W$ 为第 2 章的固定四相位接受区域，$A_W(T)$ 为不超过高度 $T$ 且落入该区域的正零点纵坐标计数，计入重数。在黎曼假设下，C.2 节给出对每个 $T\ge1$ 均成立的 $|A_W(T)-cm(T)|<4.65T$，其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$（PROVED / CERT）。
 
-$$
-|A_W(T)-cm(T)|<4.98T\qquad(T\ge1),
-$$
-
-其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$。沿相位方向的 Vaaler 上极限为 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.087$。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
-
-对任何起始高度 $H\ge1$，这个界可用于[第 12 章的分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。常数的大小决定了读数误差估计开始起作用的高度。
+方向 Vaaler 估计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.060$。该全高度常数适用于任意 $H\ge1$ 的[第 12 章分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 ## C.1 尖截断的陆道和 {#尖截断的陆道和}
 
@@ -168,9 +162,9 @@ $$
 
 在沿相位方向的 Vaaler 投影中，两个平方正弦导数因子的无权和最大值为 $3\sqrt3/4$，由此将三个基坐标的归一化图面斜率界定为 $\Omega=\sqrt{((3\sqrt3/4)a_2)^2+a_3^2}$。分别将光滑化后的接缝与图面夹逼投影到相位频率带，得到 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(2a_4+2\pi\Omega)/(8\pi)<0.19334$（$\approx0.193339$），并将第十二章尾和门槛同步降至 $a=48\pi^2$、$L_H\ge96\pi^2$、$L_H\ge144\pi^2$、$H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$ 与 $T>2\pi\exp(48\pi^2+1)$。全局 $o(T)$ 余项仍属 `OPEN`。
 
-**黎曼假设下的全高度界与平均斜率界（PROVED / CERT / OPEN）。** 当 $y=\log T\ge40$ 时使用平方 Fejér 夹逼：在 $40\le y<45$ 取带宽 $44$，之后取 $K=2\lfloor5y/8\rfloor$。傅里叶衰减控制前因子取 $400$ 或 $10^4$ 的 Landau 误差。半径为 $63$ 的立方体内，匹配素数幂的权重平方和经定向验证低于 $0.014382$。外部使用 Cauchy–Schwarz 不等式和二进壳层变差估计。其余高度由显式零点计数和首个零点下界覆盖。于是每个 $T\ge1$ 均有 $|A_W(T)-cm(T)|<4.98T$。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+**黎曼假设下的全高度界与带符号方向界（PROVED / CERT / OPEN）。** 当 $y=\log T\ge37$ 时使用平方 Fejér 夹逼，在 $37\le y<45$ 取带宽 $44$，此后取 $K=2\lfloor5y/8\rfloor$。逐坐标切片应用 Parseval 恒等式，改进示性函数的傅里叶尾部平方范数界，内立方体继续使用定向权重界。Landau 估计适用于前因子 $400$ 与 $10^4$。其余高度由显式零点计数覆盖，得到对 $T\ge1$ 成立的合并界 $|A_W(T)-cm(T)|<4.65T$。
 
-对三个基坐标采用固定的光滑单位分解，并在每个支集上选取独立的竖向 Vaaler 次数。沿相位频带投影并细分后，图面项取决于 $\int_{\mathbb T^3}|a\cdot\nabla F|$，归一化上极限至多为 $a_4/(4\pi)+\frac14\sqrt{3(a_1^2+a_2^2)/32+9a_3^2/128}<0.087$。全局 $o(T)$ 余项仍为 OPEN。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+相位频带上的局部 Vaaler 次数由图面的带符号法向速度决定。接缝和图面合计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(a_4+\int_{\mathbb T^3}|a_4-D_aF|)/(8\pi)<0.060$。对第三个基坐标解析积分后，采用定向二维求积。全高度 $2.5T$ 界与 $o(T)$ 余项仍为 OPEN。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 
@@ -249,3 +243,11 @@ $$
 这个取等族有定量稳定性。仍要求十一点恰命中一次，令 $\delta$ 为八个归一傅里叶系数的最大模，$D$ 为样本到取等族的角坐标瓶颈距离，匹配保留重数。对充分小的 $\delta$，四边附近各有两点。记 $g$ 为同边自由角半间距的最大值，则 $D=O(\sqrt\delta/(g+\delta^{1/4}))$。全族的指数 $1/4$ 是锐的。轨道分离时可取指数 $1/2$，其常数随轨道间距缩小按间距的倒数增长。
 
 多项式亏损控制三个固定点的平方位移和八个边点的法向位移。投影到边上后，四组复数和相差 $O(\sqrt\delta)$。把其中一个投到线段 $3/2+i[-\sqrt7/2,\sqrt7/2]$ 后用余弦反解半间距，得到上述界。在轨道重合处，把相邻两边的半间距增加 $t$，再移动原点和一个角点以抵消一阶傅里叶误差，可得到误差 $\Theta(t^4)$。每个精确取等样本在四边的半间距相同，故 $D\ge t/2$。
+
+## C.5 局部调和权下的带宽切换与阈值 {#sec-ou-appc-harmonic-switches}
+
+沿用[第 3.4 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4)的十九零点窗、完整读数 $I_\eta$ 和保留中点配对的读数 $J_\eta$。
+
+改用局部调和权，将 $\gamma_j/(1/4+\gamma_j^2)$ 在十九零点窗内归一化，并以相应的占据对角为阈值。在 $\eta=10^{-3}$ 时，完整读数与仅保留对角及中点配对的读数分别首次严格过阈于 $111532$ 和 $111535$。把带宽降至 $0.000999992750$ 的过程中，完整读数先切换，次序与等权情形相反。两处临界带宽分别为 $\eta_I^{\mathrm{harm}}\in(0.000999997267,0.000999997268)$ 与 $\eta_J^{\mathrm{harm}}\in(0.000999992819,0.000999992820)$。在 $\eta\le\eta_I^{\mathrm{harm}}$ 时，完整读数的首过半径升至 $111533$。在 $\eta\le\eta_J^{\mathrm{harm}}$ 时，中点读数的首过半径升至 $111536$。两次切换之间（$\eta_J^{\mathrm{harm}}<\eta\le\eta_I^{\mathrm{harm}}$），首过半径只差两个单位，整线孤立配对依旧相同。 若把严格阈值提高到 $[I_{0.001}(111532),J_{0.001}(111535))$ 内，完整读数的首过半径从 $111533$ 起步。带宽降至 $\ell=0.000999988$ 时，阈值低于 $I_\ell(111535)$ 则恰有两次切换，首过半径为 $111535$。阈值达到或超过 $I_\ell(111535)$ 则恰有三次切换，首过半径为 $111536$，相等时第三次切换恰在 $\ell$ 发生。半径 $111536$ 的读数随带宽严格递增，即使在 $\ell$ 处也比阈值区间的上端高出 $1.77569\times10^{-10}$ 以上。[首过半径区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3292#issuecomment-7250260870) [局部调和权区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241230555)
+
+固定这些局部调和权，把共同阈值提高到 $B+\epsilon$，也能把第一次与第二次切换的次序分开。记 $h=0.001$、$\ell=0.000999988$、$a=I_h(111532)-B$、$b=J_h(111535)-B$。当 $a\le\epsilon<b$ 时，完整读数与中点读数的起始半径分别为 $111533$ 和 $111535$。把带宽从 $h$ 降到 $\ell$，中点读数先完成第一次切换。若 $\epsilon\ge d=J_\ell(111536)-B\approx1.273323064\times10^{-10}$，两个读数都会完成第二次切换，此时完整读数先切换，两处临界带宽相差超过 $2.48\times10^{-9}$。在 $\epsilon=d$ 处，中点读数恰在 $\ell$ 切换，因为等于阈值不算严格通过。若 $a\le\epsilon<d$，完整读数仍会完成第二次切换，而中点读数在 $\ell$ 处仍以 $111536$ 为首过半径。整线积分始终只保留同一非对角碰撞。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3216)

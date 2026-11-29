@@ -18,9 +18,11 @@
 # 第三卷 第二与第三问：手征三代、味谱层级与质子稳定性
 
 - [第七章 共同谱隙、站点方差分界与四维格点手征三代](ch07-chiral-three-generations.md)
+  - [7.2 格点外尔构造与味匹配](ch07-s02-lattice-weyl-and-taste-matching.md)
 - [第八章 轮换破缺、汤川层级障碍与夸克混合重构](ch08-flavor-hierarchy-and-ckm.md)
   - [味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)
 - [第九章 六维重子算符与重子三重对称选择定则](ch09-proton-stability-and-baryon-triality.md)
+  - [9.2 固定重子数变化下的轻子占据与算符维数](ch09-s02-lepton-occupation.md)
   - [壳三重代数与离散反常流入](ch09-shell-algebra-and-inflow.md)
   - [谱分级与辅助流探针](ch09-spectral-grading-and-current-probes.md)
 

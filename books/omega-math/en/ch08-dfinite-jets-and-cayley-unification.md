@@ -204,6 +204,34 @@ For a direct derivation, $\varepsilon_N\le16/145<20/29$ puts both factors in the
 The largest of the four coordinate errors is $E(u)=(40u^2+42u)/(29(1+u^2))$, which increases strictly for $0<u<1$. The displayed inequality gives $E(1/q)\le\varepsilon_N$, and $q\ge15$. The previous odd integer $q-2$ misses the tolerance, so every feasible parameter satisfies $p/k<1/(q-2)$. For $p\ge2$ this implies $D>2((q-2)^2+1)>(q^2+1)/2$. For $p=1$ and even $k$, we have $D\ge(q-1)^2+1>(q^2+1)/2$. For $p=1$ and odd $k$, we have $k\ge q$, with equality of denominators exactly at $k=q$.
 :::
 
+::: {.example #ex-ch08-cayley-primitive-shared-denominator title="Least shared denominator at a primitive rational circle point"}
+The preceding example starts with the truncation tolerance at $P=(21+20i)/29$ and finds the least shared denominator. To let the target vary, start instead with a denominator budget and minimize the error. Take positive integers $a,b,h$ with $a^2+b^2=h^2$ and $\gcd(a,b,h)=1$. Put $P=(a+bi)/h$, $m=\min(a,b)$, $M=\max(a,b)$, and $C(u)=(1-u^2+2iu)/(1+u^2)$. Require two distinct rational unit factors $z,w$ with $zw=P^2$. Their shared denominator is the least positive integer that clears all four coordinates. The error is the largest absolute coordinate deviation from $P$ across the two factors.
+
+A budget $B<h$ admits no pair. For $B\ge h$, take the largest positive odd integer $q$ with $h(q^2+1)/2\le B$. The unique minimizing unordered pair is $\{PC(1/q),PC(-1/q)\}$. Its error and shared denominator are
+
+$$
+E_B=\frac{2(m+Mq)}{h(1+q^2)},\qquad d=\frac{h(q^2+1)}{2}.
+$$
+
+Primitivity and the square identity make $a,b,h$ pairwise coprime, and reduction modulo $4$ shows that the legs have opposite parity, so $h$ is odd. The imaginary part $2ab/h^2$ of $P^2$ is reduced, so every shared clearing denominator $d$ satisfies $h^2\mid d^2$ and hence $h\mid d$. The two relative factors are unit points whose product is one, so they are conjugates. Write them as $z/P=(R+iS)/D$ and $w/P=(R-iS)/D$, with $\gcd(R,S,D)=1$ and $D>0$. Reducing $R^2+S^2=D^2$ modulo $4$ makes $D$ odd. For $d=hj$, the expressions $d(z+w)=2j(a+bi)R/D$ and $d(z-w)=2ij(a+bi)S/D$ have integer coordinates. Since $\gcd(a,b)=1$, it follows that $D\mid 2jR$ and $D\mid 2jS$, and then $D\mid j$. Conversely, $hD$ clears all four coordinates, so it is the least shared denominator.
+
+Distinctness excludes the relative points $1$ and $-1$. Interchange the factors if needed so that $S>0$. Then $u=S/(D+R)$ gives $z/P=C(u)$. Write $u$ as the reduced fraction $u=p/k>0$. The common divisor of $k^2-p^2,2kp,k^2+p^2$ has no odd prime factor, and reduction modulo $4$ gives a factor of exactly $2$ when both $p,k$ are odd. Thus $D=(k^2+p^2)/2$ when both are odd and $D=k^2+p^2$ when they have opposite parity. For $u\ne1$, the larger of $p,k$ is at least $2$, or at least $3$ when both are odd. Thus $D\ge5$, leaving only the pair $\{iP,-iP\}$ with $q=1$ when $h\le B<5h$.
+
+Set $A=2u^2/(1+u^2)$ and $L=2u/(1+u^2)$. The coordinate deviations maximized over both factors are $(aA+bL)/h$ and $(bA+aL)/h$. For $0<u\le1$, we have $L\ge A$, so the larger deviation is $(mA+ML)/h$. On this interval $A$ is strictly increasing and $L=2/(u+1/u)$ is increasing, so the error is strictly increasing. For $u>1$, we have $A>1$, giving error greater than $M/h$. At $B\ge5h$, the feasible $u=1/3$ has error $(m+3M)/(5h)<M/h$, so the minimum lies in $0<u\le1$.
+
+Here $q\ge3$ and $B/h<((q+2)^2+1)/2$. If $p/k\le1/q$ with $p\ge2$, then $k\ge pq$, giving $D\ge2(q^2+1)>((q+2)^2+1)/2$. If $p=1$ and $k$ is even, then $k\ge q+1$, giving $D\ge(q+1)^2+1>((q+2)^2+1)/2$. If $p=1$ and $k$ is odd, the budget gives $k\le q$ directly. Thus $1/q$ is the smallest feasible parameter and gives the error $E_B$.
+
+Now use the truncation error as the tolerance. Put $t=b/(h+a)$, so $0<t<1$ and $C(t)=P$. The finite sum $J_N(t)=1+2\sum_{j=1}^N(it)^j$ satisfies $J_N(t)-P=-2(it)^{N+1}(1+it)/(1+t^2)$, so its maximum coordinate error for $N\ge2$ is $\varepsilon_N=2t^{N+1}/(1+t^2)$. To fit both factors within this tolerance, take the smallest positive odd integer $q$ satisfying
+
+$$
+h\varepsilon_N(q^2+1)\ge 2(m+Mq).
+$$
+
+The least shared denominator is then $h(q^2+1)/2$.
+
+For example, at $t=3/4$ we have $P=(7+24i)/25$. The order-2 and order-3 tolerances $27/50$ and $81/200$ both lie between the error $127/325$ at $q=5$ and the error $79/125$ at $q=3$. Both orders therefore require a least shared denominator of $325$, attained by $\{(-36+323i)/325,(204+253i)/325\}$. One factor has negative real coordinate. The order-4 tolerance $243/800$ lies between the error $7/25$ at $q=7$ and the error $127/325$ at $q=5$, raising the least shared denominator to $625$.
+:::
+
 ::: {.example #ex-ch08-cayley-half-truncation title="Truncation error table at $\eta = 1/2$ mapping to $(3/5, 4/5)$"}
 At $\eta = \frac{1}{2}$, the untruncated zero-axiom rational Cayley map ([@thm-ch08-cayley-circle-unit], $p = 1, q = 2$) lands directly on the exact Pythagorean rational point $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ with zero error. Evaluating instead the canonical degree-$\le N$ polynomial representatives $U_N(\eta)$ and $V_N(\eta)$ of the $J_N(\mathbb{Q})$ congruence at the nonzero point $\eta = \frac{1}{2}$ (evaluation at a nonzero point does not factor through the quotient ideal) produces alternating geometric rational errors across $N = 2, 4, 6, 8, 12$ (manual derivation):
 
@@ -256,6 +284,32 @@ $$
 The largest deviation occurs in the imaginary coordinate of $w$. Using the attained error $713/15805$ as the radius of the closed box, apply the integer square test above for $1\le m\le612$. The $490804$ square tests yield only this pair inside the box, so every smaller tolerance fails.
 :::
 
+::: {.example #ex-ch08-midpoint-denominator-jump title="The denominator jump as the midpoint tolerance tightens"}
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Require distinct rational unit quaternions with ordered product $zw=P^2$, and measure error by the largest absolute difference from $P$ across the eight factor coordinates. The table gives the least shared denominator, the smallest positive integer that clears all eight coordinates, at tolerance $\epsilon$.
+
+| Tolerance $\epsilon$ | Least shared denominator |
+| --- | ---: |
+| $1162/1162275\le\epsilon<17428/17428025$ | $17434125$ |
+| $17428/17428025\le\epsilon\le1/1000$ | $17428025$ |
+
+Changing the bound at $17428/17428025$ from inclusive to strict raises the minimum denominator by $6100$. Exactly one ordered pair attains the minimum under the strict bound.
+
+$$
+z=\frac{(7653658,12569999,8354118,4192144)}{17434125},\qquad
+w=\frac{(7688350,12558625,8350950,4169000)}{17434125}.
+$$
+
+To derive the two intervals by integer arithmetic, write the relative quaternion $\bar Pz$ in lowest terms as $(D-s,V)/D$, with $V=(x,y,u)$. Set $X=25P$ and $T=(D-s,V)$. The factor numerators over $25D$ are $XT$ and $\bar TX$. If a prime $p\ne5$ cancels from the denominator and both numerators, then $p\mid D$, and $X\bar X=625$ implies that $p$ divides every coordinate of $T$. Adding the first numerator to the conjugate of the second gives $22T$. Thus if $p=5$ cancels, it divides every coordinate of $T$, and $\lVert T\rVert_2^2=D^2$ gives $5\mid D$. Both cases contradict lowest terms, so the least shared denominator is $25D$.
+
+At tolerance $1/1000$, the displayed pair supplies the cap $D\le697365$. The bound $\lVert z-P\rVert_2^2=2s/D\le4/10^6$ and distinctness give $s=1$. With $q=\lVert V\rVert_2^2$, we have odd $q=2D-1$ and $999999\le q\le1394729$. Put $b=(18,12,6)$. The largest absolute error numerator over $25D$ is
+
+$$
+C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr\}.
+$$
+
+Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
+:::
+
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
 
 ::: {.theorem #thm-ch08-dottie-rational-inverse-endpoint title="Rational formal inverse series endpoint convergence to the cosine fixed point" lean="D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
@@ -279,6 +333,22 @@ At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$, and the largest coordinate
 The least squared-norm defect $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ is $1/419904$. The unique unordered pair attaining it is $(18+17i)/24$ and $(19+18i)/27$. Their product is $(36+647i)/648$, with signed coordinate errors $103/15138$ and $-193/544968$.
 
 The calculation uses integers. Write a factor as $(a+bi)/d$ with $1\le d\le28$ and $\gcd(a,b,d)=1$. The numerator ranges are $493d\le725a\le557d$ and $468d\le725b\le532d$. For factors $(a+bi)/d$ and $(c+ei)/f$, the defect has numerator $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$ and denominator $(df)^2$. A positive defect at most $1/648^2$ requires $648\le df\le784$, so that integer must equal $1$. The eleven unordered denominator pairs in this range yield just the factor pair above with numerator $1$. Of the seven unordered pairs with squared norm exactly $1$, six give $i$ and one gives $(36+323i)/325$. These products have largest coordinate errors $41/841$ and $16951/273325$, respectively. Thus with the same factor bounds, $41/841$ is the first output tolerance that allows exact unit norm. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243061281)
+:::
+
+::: {.example #ex-ch08-quaternion-truncation-denominator title="Cubic and quartic truncation tolerances at the quaternion midpoint"}
+Return to the midpoint $P=X/25$ in [@ex-ch07-midpoint-drift-audit], with $X=(11,18,12,6)$ and pure imaginary Cayley parameter $\sigma=i/2+j/3+k/6$. Set $J_N=1+2\sum_{k=1}^N\sigma^k$. The finite geometric sum and $\sigma^2=-7/18$ give $J_N-P=-2\sigma^{N+1}(1+\sigma)/(1+7/18)$, so the maximum coordinate error $\epsilon_N=\lVert J_N-P\rVert_\infty$ is $49/225$ for the cubic and $49/450$ for the quartic.
+
+Choose distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$ and maximum coordinate distance at most $\epsilon_N$ from $P$ for each factor. Halving the tolerance raises the least positive integer clearing all coordinates of both factors from $475$ to $1575$. The two grids admit $4$ and $1$ ordered pairs, respectively. The unique quartic pair in product order is $(832,1066,594,547)/1575$ and $(532,1286,594,437)/1575$.
+
+An integer enumeration certifies these minima. Write $R=\bar P z=(A,V)/D$ as a unit quaternion in lowest terms. Then $z=PR$ and $w=\bar R P$, with numerators $X(A,V)$ and $(A,-V)X$ over $25D$. If a prime other than $5$ divides $25D$ and all coordinates of both numerators, $X$ is invertible modulo that prime because $X\bar X=625$. This contradicts the primitivity of $(A,V)/D$. For the prime $5$, conjugating the second numerator and adding it to the first gives $22(A,V)$. All coordinates of $(A,V)$ would then vanish modulo $5$, which contradicts the unit norm equation and primitivity. Thus the least shared denominator is $25D$.
+
+With $s=D-A$, unit norm and the four coordinate bounds give $2s/D=\lVert R-1\rVert_2^2=\lVert z-P\rVert_2^2\le 4\epsilon_N^2$. Distinct factors require $s\ge 1$. To certify the cubic minimum it suffices to check $11\le D\le19$, and for the quartic minimum $43\le D\le63$. On each range $s=1$. Put $b=(18,12,6)$, enumerate the integer vectors with $\lVert V\rVert_2^2=2D-1$, and compare the error numerator
+
+$$
+\max\Bigl\{11+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times V)_j-b_j\rvert+11\lvert V_j\rvert\bigr)\Bigr\}
+$$
+
+with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}

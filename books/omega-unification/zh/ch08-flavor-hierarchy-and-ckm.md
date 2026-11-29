@@ -177,19 +177,29 @@ $$
 
 因此 $m>1$ 时无共同态。$m=1$ 时，任取一个取到极大值的 $u$，每个可行的 $B$ 都有 $u^*Bu=0$，正性迫使 $Bu=0$，故三个对角元唯一地等于 $x_j=-\bar u_j(Cu)_j$。$m<1$ 时，$B_*+(1-m)I/3$ 正定，沿两个独立的无迹对角方向作小扰动仍给出同一记录。
 
+当制备不唯一时，每个未测的 Fourier 布居究竟能变动多少？以下在四站模型中手推其精确范围。将所问坐标排到首位，记 $x=B_{00}$，并按此顺序写 $(a,b,c)=(B_{01},B_{02},B_{12})$。三个互异的已校准相位已确定这三个复数。对 $0<x\le1$，布居 $x$ 可实现的充要条件是
+
+$$
+L=x(1-x)-|a|^2-|b|^2\ \ge\ 2|xc-\bar a b|.
+$$
+
+记另两个布居为 $y,z$。以 $x$ 为主元消元，把剩下的二阶矩阵乘以 $x$，其对角元为 $xy-|a|^2,xz-|b|^2$，和为 $L$，非对角元为 $h=xc-\bar a b$。正性要求这两个对角元非负且乘积至少为 $|h|^2$，故 $L\ge2|h|$。反过来，选 $y,z$ 使两个对角元均为 $L/2$ 即得到半正定补全。若 $x=0$，首行必须为零，剩下的二阶块迹为一，故可补全当且仅当 $a=b=0$ 且 $2|c|\le1$。相容态的集合紧且凸，故每个布居的可行范围都是闭区间。任取两个相容态，它们在 Fourier 基中的差为无迹对角阵。三个和为零的实数中，绝对值最大的一项等于三项绝对值之和的一半。因此，**相容态的迹距离直径就是最宽布居区间的宽度**，取该区间两端的制备即达到直径。
+
+例如，在 $0,2\pi/3,4\pi/3$ 依次读到 $(3,1,1)/5$、$(2,1,2)/5$、$(2,2,1)/5$。反演得到 $B_{01}=B_{12}=1/5$、$B_{02}=0$。纯态若有前两个非零相干项，则三个振幅都非零，与第三项为零矛盾。中间布居 $p$ 须满足 $p(1-p)\ge4/25$，范围为 $[1/5,4/5]$。其余任一布居 $r$ 满足 $r(3/5-r)\ge1/25$，区间宽仅为 $1/\sqrt5$。在 $p$ 的两个端点各取另外两个布居为 $(1-p)/2$，即得两种给出全部九个概率的秩二制备，迹距离恰为 $3/5$。[布居端点与质量基读数的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7253888747)
+
 例如，各相位读数都均匀时 $C=0$，整个 Fourier 对角概率单纯形中的态都符合读数，秩一、二、三皆有。另一方面，取 $u=(1,1,-1)^T$，$B=(I-uu^*/3)/2$。它的秩为二且 $Bu=0$，故上述取等条件唯一确定它。在每个相位，其三个概率依次为 $4/9$、$(5+2\sqrt3\sin t)/18$ 和 $(5-2\sqrt3\sin t)/18$，全部严格为正。[补全构造与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7238251495)
 
 **共同相位幅值未知时的辨识（`ARGUED`）。** 记刚才的秩二态为 $B_{\mathrm{ref}}$。设读数来自相位 $0,\pm\alpha$，其中 $0<\alpha<\pi$。拟合时只知道两个下型相位互为相反数，幅值 $\beta\in(0,\pi)$ 未知。记上面的复读数为 $s_B(t)$，则 $s_{B_{\mathrm{ref}}}(t)=1/6+i\sin(t)/3$。零相位读数与两次下型读数的平均值给出 $B_{01}+B_{20}=0$ 和 $B_{12}=1/6$。两次下型读数之差再给出 $(B_{01},B_{12},B_{20})=(-k,1,k)/6$，其中 $k=\sin\alpha/\sin\beta$。
 
 由 $u^*Bu=2(1-k)/3$，正性要求 $k\leq1$。取等时 $Bu=0$，三个对角元都等于 $1/3$，故只有 $B_{\mathrm{ref}}$ 相容。对所有允许的 $k$，循环乘积 $B_{01}B_{12}B_{20}=-k^2/216$。任一纯态的这一乘积都是三个布居的乘积，因此相容态都为混合态。
 
-在同一候选幅值 $\beta$ 下，两种相容制备最远能相差多少？它们在 Fourier 基中只差一个无迹对角矩阵。在三个和为零的实数中，绝对值最大的一项等于三项绝对值之和的一半，故两态的迹距离就是单个布居差的最大绝对值。将 $6B$ 看作三个向量 $g_0,g_1,g_2$ 的 Gram 矩阵，对角元记为 $(x,y,z)$。分别对 $g_0,g_1-g_2$ 和 $g_1,g_0-g_2$ 用柯西–施瓦茨不等式，得到
+在同一候选幅值 $\beta$ 下，把上述布居判据用于 $6B$，记其对角元为 $(x,y,z)$。现在迹为六，以第一、第二个坐标为主元分别得到
 
 $$
 4k^2\le x(4-x),\qquad (1+k)^2\le y(6-y-2k).
 $$
 
-对 $g_2,g_0+g_1$ 同理得到 $z$ 满足与 $y$ 相同的界。因此 $x$ 的变动范围宽至多 $4\sqrt{1-k^2}$，而 $y$ 与 $z$ 都在端点 $y_\pm=3-k\pm\sqrt{8(1-k)}$ 之间。对任一端点 $y=y_\pm$，取 $r=k(1+1/y)$、$x=k^2/y+r$、$z=1/y+r$。端点方程给出 $x+y+z=6$。以 $y$ 为主元消元后，余下的二阶矩阵四项皆为 $r>0$，故两个端点都由秩二态实现。交换后两个向量并将第一个向量取反，便得到第三个布居的端点。这也证明了 $\sin\beta\geq\sin\alpha$ 足以补全读数。
+以第三个坐标为主元得到与 $y$ 相同的区间。因此 $x$ 的区间宽为 $4\sqrt{1-k^2}$，而 $y$ 与 $z$ 的端点都是 $y_\pm=3-k\pm\sqrt{8(1-k)}$。对任一端点 $y=y_\pm$，取 $r=k(1+1/y)$、$x=k^2/y+r$、$z=1/y+r$。端点方程给出 $x+y+z=6$。以 $y$ 为主元消元后，余下的二阶矩阵四项皆为 $r>0$，故两个端点都由秩二态实现。交换后两个坐标并将第一个坐标取反，便得到第三个布居的端点。这也证明了 $\sin\beta\geq\sin\alpha$ 足以补全读数。
 
 由于 $1-k^2\le2(1-k)$，最宽的是第二、第三个布居。按 $6B$ 的尺度除以六，得到固定 $\beta$ 时的迹距离直径 $(y_+-y_-)/6=2\sqrt{2(1-k)}/3$。例如 $e^{i\alpha}=(4+3i)/5$、$\beta=\pi/2$ 时，$k=3/5$，两个端点态的迹距离为 $4\sqrt5/15$。若再要求 $y=z$，可取 $(x,y,z)=(2+2h,2-h,2-h)$，其中 $|h|\le\sqrt{1-k^2}$。这一族在该例中的端点距离为 $8/15$。实际幅值 $\alpha\ne\pi/2$ 时，把候选幅值从 $\alpha$ 略向 $\pi/2$ 移动即有 $k<1$，直径随之变正。$\alpha=\pi/2$ 时，读数同时确定幅值和 $B_{\mathrm{ref}}$。 [端点制备与逐通道复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7251076742)
 
@@ -434,6 +444,22 @@ $$
 若要比较两组共轭质量平方阵在共同酉变换下能对齐到什么程度，只让法线变相位会漏掉更好的对齐。沿用 $t,v,n,b,s$，取 $a=\varepsilon/2+29\varepsilon^3/48$、$c=(v+an)/\sqrt{1+a^2}$、$h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$ 和 $q=\pm i$。把 $q=-i$ 的矩阵对用同一个 $U$ 共轭，再与 $q=+i$ 的矩阵对比较。记 $B_\pm=B_{\pm i}$，成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。对 $0<\varepsilon\le1/2$，在同时保持两个端点重投影的变换中，恒等变换取得最小成本。令 $T=sn^*+ns^*$，取 $\tan(\theta/2)=\varepsilon^3/40$，则横向转动 $\exp(i\theta T)$ 将成本从该最小值再降低超过 $\varepsilon^6/45$。 [稳定子上的精确最小值与横向成本界](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7251886952) 当 $\varepsilon$ 充分小时，所有共同酉变换中的最优解模整体相位唯一。在端点稳定子的正交指数坐标中，它的法线相位趋向 $-i$，偏离角首项为 $(12199/7680)\varepsilon^2$。 [法线相位与轨道距离的展开](appendix-a.md#sec-ou-appa-ckm-common-alignment)
 
 在这条共轭路径中用 $a=\varepsilon/2+\tau\varepsilon^3$ 替换固定系数，可以选定最优变换的极限法线相位。略去整体相位，将极小元写成 $Q(K)\operatorname{diag}(1,1,\lambda)$，其中 $Q$ 是 Cayley 变换，$K$ 取在端点稳定子李代数的七维实 Hilbert–Schmidt 正交补中。$\lambda$ 给出法线相对于顶底平面的相位。令 $p=29/12-4\tau$、$q_0=40/9$。对每个固定实数 $\tau$，当 $\varepsilon\downarrow0$ 时，法线相位为 $-(p+iq_0)/\sqrt{p^2+q_0^2}+O(\varepsilon^2)$。给定开下半圆上的 $x+iy$，恰有一个参数 $\tau=29/48-(10/9)x/y$ 使相位趋于该点。例如，$\tau=23/16$ 给出 $(3-4i)/5$。 [相位反演与七阶消去](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252218535)
+
+**十阶距离的手工推导与精确有理运算（ARGUED / NUM）。** 让两个轻谱隙同时闭合。仍用上述 $t,v,n,b,s$，取 $a=\varepsilon/2+(29/48)\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$、$A=P_t+\varepsilon P_c$、$B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C,S$ 由凯莱坐标 $\varepsilon/2$ 给出。两组 CKM 模平方仍逐项相等，有向四元积的首项分别为 $\mp(18/125)\varepsilon^2$。记共同酉对齐的平方成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。
+
+对充分小的正 $\varepsilon$，最优法线相位及平方距离为
+
+$$
+\begin{aligned}
+\lambda_*&=-i\exp\!\left(i\left[\frac{12199}{7680}\varepsilon^2-\frac{459}{640}\varepsilon^3+O(\varepsilon^4)\right]\right),\\
+\min_U F(U)&=2\varepsilon^4-\frac{175}{18}\varepsilon^6+\frac{90443}{1296}\varepsilon^8\\
+&\quad-\frac{3721}{384}\varepsilon^9-\frac{127631991289}{238878720}\varepsilon^{10}+O(\varepsilon^{11}).
+\end{aligned}
+$$
+
+重谱隙把最优解限制在端点稳定子附近。去掉整体相位，写成 $U=\exp(K)\operatorname{diag}(1,1,\lambda)$。首项残差与重投影的对易子正交，比较成本给出横向生成元 $K=O(\varepsilon^3)$。记 $p_j$ 为归一成本 $(F-2\varepsilon^4)/\varepsilon^6$ 在变量 $H=K/\varepsilon^3$ 固定时的第 $j$ 阶系数。$p_0$ 的横向海森矩阵 $2G$ 正定，故驻点可解析延拓。横向最小化后，六阶成本在 $\lambda=-i$ 唯一取极小。写 $\lambda=-ie^{i\delta}$，该处曲率为 $40/9$。七阶项恒为零，八、九阶项的角导数为 $-12199/1728$、$51/16$，分别给出相位的二、三阶修正。
+
+设横向驻点为 $H_0+\varepsilon H_1+\varepsilon^2 Z+O(\varepsilon^3)$。前两阶驻点方程消去更高修正，十阶中含 $Z$ 的项为 $Z^{\mathsf T}GZ+2g^{\mathsf T}Z$，其中 $2g=\nabla p_2(H_0)+D^2p_1(H_0)H_1$。在 $-i$，只保留 $H_0,H_1$ 得到十阶系数 $-1723421/13824$。横向配方使其减少 $37699975/93312$，角度配方再减少 $148815601/26542080$。用有理凯莱变换乘出八阶残差即可复算十阶系数。在 $\varepsilon=1/128$，两次有限成本下降量除以 $\varepsilon^{10}$，分别落在 $[402.904,402.905)$ 和 $[5.563,5.564)$。 [十阶系数与两次有理凯莱比较](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254775837)
 
 **接近正交且上型轻块近等对角时（手工推导）。** 取正交端点的上、下型重线 $e_0,e_1$ 和顶底平面法线 $e_2$ 为单位基。把下型参考质量基在平面内朝上型重线转过 $\mu\varepsilon$（$\mu>0$）。除去共同因子 $\varepsilon$，记两个秩一轻块的非对角元为 $C,S$，上型对角元为 $p,p_2$，下型在 $e_0$ 上的对角元为 $v$。两轻块有界且耦合模有正下界。平方成本为非对角元模平方之和除以 $\varepsilon^2$，每对指标只计一次。令 $q=|C|^2$、$\ell=(p-p_2)/\varepsilon^{3/2}$，再用
 
@@ -708,6 +734,14 @@ $$
 
 将试探基代回两部门的原矩阵，可独立取得上界。对保留法线的基，则在二维平面内用加权成本给下界、用实旋转给上界。在表 2 的中心输入与 $\varepsilon=1$ 处，有理区间夹定 $D_{\mathrm{plane}}-D_*$ 约为 $1.124926\times10^{-7}$，二阶近似约为 $7.558872\times10^{-8}$。实际收益超出二阶近似的量介于 $3.690385\times10^{-8}$ 与 $3.690390\times10^{-8}$ 之间。这个双侧界使用中心输入。[二阶推导与整盒横向下降](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [有限尺度区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247212092)
 
+沿这条路径，两对矩阵在秩一端点重合。记 $B_\pm=B_{\pm i}$。对 $0<\varepsilon\le1/4$，以两部门 Frobenius 范数的平方和开根计距离，并在所有共同酉共轭中取最小值 $d_{\mathrm{orb}}$。距端点越近，轨道距离的首项越精确地由下型轻平面决定。 $d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3)$.
+
+恒等对齐的代价为 $\sqrt2\,\varepsilon CS=\sqrt2\,\varepsilon^2+O(\varepsilon^4)$。紧致性保证最小值由某个酉矩阵 $U$ 取得。将残差右乘 $U$，再用 $B_+-B_-=O(\varepsilon^2)$，可得 $[U,A],[U,B_-]=O(\varepsilon^2)$。在各自的质量基中，连接重线和轻平面的矩阵元所乘的谱隙至少为 $1-\varepsilon$，因此 $[U,P_t],[U,P_b]=O(\varepsilon^2)$。前者控制与 $t$ 相连的非对角元，后者控制其余非对角元和对角差 $U_{vv}-U_{tt}$。由 $\varepsilon[U,P_c]=[U,A]-[U,P_t]$，再用 $25[U,P_c]_{nv}=7U_{nv}+12(U_{nn}-U_{vv})$，得 $U_{nn}-U_{vv}=O(\varepsilon)$。酉性允许除去一个整体相位，使 $U=I+O(\varepsilon)$，同时 $U_{sn},U_{ns}=O(\varepsilon^2)$。
+
+将 $B_+U-UB_-$ 压缩到下型轻平面 $(s,n)$，两项重投影都消失。压缩块的 $sn$ 元为 $h(C^2-S^2)U_{sn}-ihCS(U_{ss}+U_{nn})$，$ns$ 元为 $-h(C^2-S^2)U_{ns}+ihCS(U_{ss}+U_{nn})$。由 $2hCS=\varepsilon^2+O(\varepsilon^4)$，两项的首阶分别为 $-i\varepsilon^2$、$i\varepsilon^2$，余项均为 $O(\varepsilon^3)$。把两项的平方模相加再开根，便得到与恒等对齐首项一致的 Frobenius 下界。[尖锐系数的手工推导](https://github.com/the-omega-institute/trureturing-books/commit/e74cb11cd44b9b861a037806cf2a087890ad6479)
+
+再让上型次重特征线向顶底平面靠拢，取 $a=\kappa\varepsilon$、$c=(v+an)/\sqrt{1+a^2}$，其中 $\kappa\ge0$ 固定。仍取 $A=P_t+\varepsilon P_c$、$B_\pm=P_b+hP_{Cs\pm iSn}$、$h=\varepsilon/2$ 和 $\tan(z/2)=\varepsilon/2$。两套 CKM 矩阵的九个模仍逐项相等，此时距离满足 $d_{\mathrm{orb}}^2=\varepsilon^4\min(8\kappa^2,2)+O(\varepsilon^5)$。两种对齐方式的竞争可以直接算出。将残量压到两个轻平面后，只剩法向相位 $\lambda$，其中 $|\lambda|=1$。记 $x=\varepsilon a/(1+a^2)$、$y=hCS$，其精确平方代价为 $2x^2|1-\lambda|^2+2y^2|1+\lambda|^2$。重线的谱隙迫使任一取优酉矩阵在去掉整体相位后距这种重定相至多 $O(\varepsilon^2)$，故压缩后的代价给出同首项的下界。$\kappa<1/2$ 时取优法向相位趋于 $-1$，$\kappa>1/2$ 时趋于 $+1$。$\kappa=1/2$ 时所有相位的首项相同，$\kappa=0$ 时翻转法线即给出精确等价。[重定相计算与误差估计](https://github.com/the-omega-institute/trureturing-books/commit/2d7be145c35d948d4b6959db6e2930bbd5af9dbb)
+
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
@@ -768,6 +802,16 @@ $$
 单腿一步平行输运完全不够力（至少一项质量比跌在参考下限的 $2.363\%$ 以下）。放大到三条腿各自在原场与一次邻边输运之间组合的八复系数顶角（[`ch39-minimal-product-transport.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-minimal-product-transport.py)），确实可以在单枚零点（#22027 或 #28325，最少需两项乘积输运项）上把九个带电费米子质量与完整 CKM 一网打尽。但它马上交出一张天价账单：任何满足参考范数比与顶质量窗的解，在重—重上型汤川块上的谱范数都必然超过 **$16.63$**（#28325 上超过 $16.68$），进而沿线性希格斯背景把既有重阈值的每色费米子质量四次迹二次项系数推高至 **$3.45 \times 10^{34}\,\mathrm{GeV}^2$ 以上**，直接掀翻[第六章](ch06-higgs-portals-and-electroweak-scale.md)的希格斯门户与[第十一章](ch11-induced-gravity-and-dark-energy.md)的真空配平！（虽然在每条费米子腿上叠加两次基于手征质量映射 $B$ 的有限有理响应，可把单枚零点上 $M_Z$ 至 $M_P$ 内的一圈真空增量压到暗能量基准密度的 $2.49 \times 10^{-9}$ 以下，但三枚候选 `#11661, #11934, #22027` 共用任意八系数时，六个部门质量比中至少一个仍低于参考下限的 **$98.7\%$**，跨零点障碍依然屹立。）
 
 这道跨零点障碍是八项字典上的定理。若把作用律扩充为每腿至多两次邻边输运，在原八项外任加一个含二次输运的单项，三枚候选就能以同一组九个复系数使六个质量比全部越过参考下限的 $98.7\%$，十九种加法中有十五种越过下限本身；这一层面只涉及质量比，九项能否完整命中尚不知道。取全部二十七项，同一组系数在 `#11661`、`#11934`、`#22027` 上同时重现九个带电费米子质量与完整 CKM。代价仍在真空一侧：逐零点证书只能把重—重上型谱范数强制到 $0.2976$ 以上，而对这一字典及其任一子字典，任何命中都把重阈值每色费米子质量四次迹的二次项系数推到 $1.13 \times 10^{31}\,\mathrm{GeV}^2$ 以上；现有跨零点见证的重块谱范数超过 $6.5 \times 10^4$，该系数超过 $5.7 \times 10^{40}\,\mathrm{GeV}^2$。放弃跨零点共用后，这一代价可以大幅降低，但只降在重—重块上：在这三枚零点上各取一组互不相同的系数，九个质量与完整 CKM 精确等于目标值，重—重上型块谱范数依次小于 $4.4319$、$4.4289$、$4.1574$，低于 $4\pi$ 而高于 $\sqrt{4\pi}$；同一组系数下，完整的未投影上型顶角与重双重态乘轻单态的混合块谱范数仍大于 $53.7$，四次迹的二次项系数仍大于 $7.3 \times 10^{32}\,\mathrm{GeV}^2$。单零点精确命中的重—重块下确界因此夹在逐零点证书的下界与这些上界之间，而只用“在该零点上精确命中”这一条件的论证给不出高于它的下界：要证明共用命中的重块更大，必须用到共用条件（[单零点精确命中](https://github.com/the-omega-institute/trureturing-experiments/blob/55ea415e5a3274df2401423715e5f1121339982d/experiments/ch39-omega-research/replay/%E5%8D%95%E6%9E%9A%E9%9B%B6%E7%82%B9%E4%B8%8A%E4%BA%8C%E5%8D%81%E4%B8%83%E9%A1%B9%E5%AD%97%E5%85%B8%E5%AD%98%E5%9C%A8%E9%87%8D%E9%87%8D%E4%B8%8A%E5%9E%8B%E5%9D%97%E8%B0%B1%E8%8C%83%E6%95%B0%E4%BD%8E%E4%BA%8E%E5%9B%9B%E7%82%B9%E5%9B%9B%E5%9B%9B%E7%9A%84%E7%B2%BE%E7%A1%AE%E5%AE%8C%E6%95%B4%E5%91%BD%E4%B8%AD%E4%B8%94%E5%90%8C%E4%B8%80%E9%9B%B6%E7%82%B9%E7%9A%84%E9%80%90%E9%9B%B6%E7%82%B9%E8%AE%BA%E8%AF%81%E4%B8%8D%E8%83%BD%E7%BB%99%E5%87%BA%E6%9B%B4%E9%AB%98%E4%B8%8B%E7%95%8C.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/55ea415e5a3274df2401423715e5f1121339982d/experiments/ch39-omega-research/replay/ch39-single-zero-heavy-block-double-hop-hit.py)）。共用的精确命中确实存在：在上述跨零点见证的相对距离 $10^{-9}$ 以内，有一组二十七项系数，配上三枚零点各自的希格斯真空方向，使九个质量与完整 CKM 在三枚零点上同时精确等于目标值，其重—重上型块谱范数依次落在 $(66633.4, 66633.5)$、$(66488.6, 66488.7)$、$(65983.2, 65983.3)$ 内。共用条件也给出了更高的已认证下界：只要同一组系数在三枚零点上都使各部门质量矩阵的 Frobenius 范数取目标值（完整命中满足这一条件），三枚零点重—重块谱范数的最大值就大于 $0.6233$，高于逐零点证书在这三枚零点上的最大下界 $0.4473$；这条界约束的是三者中的最大值，不是每一枚。共用完整命中上这一最大值的下确界因此落在 $(0.6233, 66633.5)$ 内，是否超过 $\sqrt{4\pi}$、$4.44$ 或 $4\pi$ 都未判定；新下界仍低于单零点命中给出的上界，所以还不能断言共用一定抬高下确界（[共用精确命中与联合下界](https://github.com/the-omega-institute/trureturing-experiments/blob/444f698dc38dbbc4252ea49d8f91d5c66038c094/experiments/ch39-omega-research/replay/%E4%B8%89%E9%9B%B6%E7%82%B9%E5%85%B1%E7%94%A8%E4%BA%8C%E5%8D%81%E4%B8%83%E9%A1%B9%E7%B3%BB%E6%95%B0%E7%9A%84%E7%B2%BE%E7%A1%AE%E5%AE%8C%E6%95%B4%E5%91%BD%E4%B8%AD%E5%AD%98%E5%9C%A8%E4%B8%94%E5%85%B1%E7%94%A8%E6%9D%A1%E4%BB%B6%E6%8A%8A%E4%B8%89%E9%9B%B6%E7%82%B9%E9%87%8D%E9%87%8D%E4%B8%8A%E5%9E%8B%E5%9D%97%E8%B0%B1%E8%8C%83%E6%95%B0%E6%9C%80%E5%A4%A7%E5%80%BC%E7%9A%84%E4%B8%8B%E7%95%8C%E6%8A%AC%E5%88%B0%E9%9B%B6%E7%82%B9%E5%85%AD%E4%BA%8C%E4%B8%89%E4%B8%89.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/444f698dc38dbbc4252ea49d8f91d5c66038c094/experiments/ch39-omega-research/replay/ch39-shared-zero-exact-hit-and-joint-heavy-bound.py)）。单零点上重—重块低于 $\sqrt{4\pi}$ 的完整命中是否存在，仍是开放问题（[扩充字典的可迁移性与重块界](https://github.com/the-omega-institute/trureturing-experiments/blob/e89ffddb8b8e299add2ac0edca523c221a17a4f8/experiments/ch39-omega-research/replay/%E6%AF%8F%E8%85%BF%E8%87%B3%E5%A4%9A%E4%B8%A4%E6%AC%A1%E9%82%BB%E8%BE%B9%E8%BE%93%E8%BF%90%E6%97%B6%E7%AC%AC%E4%B9%9D%E9%A1%B9%E5%8D%B3%E8%A7%A3%E9%99%A4%E4%B8%89%E9%9B%B6%E7%82%B9%E5%85%B1%E5%90%8C%E7%B3%BB%E6%95%B0%E7%9A%84%E8%B4%A8%E9%87%8F%E6%AF%94%E9%9A%9C%E7%A2%8D.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/e89ffddb8b8e299add2ac0edca523c221a17a4f8/experiments/ch39-omega-research/replay/ch39-per-leg-double-hop-transfer.py)）。
+
+在第 $11661$、$11934$、$22027$ 个正零点，沿用每腿至多两次邻边输运的二十七项字典。三处共用一组复系数，轻希格斯方向分别归一化。记 $T$ 为三处、三部门共九个完整 $19\times19$ 汤川顶角的最大谱范数。为在改变 $|V_{ub}|$ 时仍能固定 PDG 相位，记 $x=|V_{us}|^2$、$y=|V_{cb}|^2$、$c=|V_{ub}|^2$、$Q=V_{us}V_{cb}\overline{V_{ub}V_{cs}}$。把 $V_{cs}=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}$ 代入 $Q$，实常数项在下式中抵消
+
+$$
+(1-c)Q+xyc=s_{12}c_{12}s_{23}c_{23}s_{13}c_{13}^4e^{i\delta},
+$$
+
+其中 $s_{ij},c_{ij}$ 是混合角的正弦、余弦。各角在 $(0,\pi/2)$ 内时，右侧振幅为正，辐角即为所求相位。
+
+区间证书给出三组解，每组都在三处精确匹配九个带电费米子质量、$|V_{us}|=\sin(0.22704)\cos(0.00377)$、$|V_{cb}|=\sin(0.04275)\cos(0.00377)$ 和 $\delta=1.139$。其中一组满足 $12.5662<T<12.56625<4\pi$，在第 $11934$ 个零点又有 $|V_{ub}|=\sin(0.00377)$，因此完整匹配参考 CKM。同组在第 $11661$ 个零点精确给出 $0.01387$，偏差为 $0.01387-\sin(0.00377)<0.010100009$，而第 $22027$ 个零点的第三个模约为 $0.97411845$。另两组分别在第 $11661$ 与 $11934$、第 $11934$ 与 $22027$ 个零点完整匹配，对应的 $T$ 分别落在 $(14.4332,14.4333)$ 与 $(14.8321,14.8322)$。这两对能否各自在 $4\pi$ 以下完整匹配，以及三处能否在同一门槛内同时完整匹配，仍待确定。匹配希格斯有效势仍需计算同一组顶角带来的重阈值修正。 [CKM 拟合与完整顶角范数的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3444#issuecomment-7253034823)
 
 同时，按站点稀疏度逐级扫描 #11431 揭露出清晰的最小支撑阶梯：要凑出 $1\,\mathrm{TeV}$ 的 $m_t / m_b$ 至少要用 **$8$ 个站点**（全壳恰有六组，全部强迫 $m_c / m_t > 0.559$；$9$ 站仍 $> 0.208$，$10$ 站仍 $> 0.01$，另有 $12$ 站精确匹配顶、底、粲）；任取 **$14$ 个站点**即可同时拟定顶底与粲顶、奇底双层级（任取 $18$ 站可拟定两张完整矩阵）；但若要求剖面真正满足任意可微密度势的驻态场方程，至少必须点亮 **$16$ 个非零站点**，否则空站上必然留下严格正残差。
 

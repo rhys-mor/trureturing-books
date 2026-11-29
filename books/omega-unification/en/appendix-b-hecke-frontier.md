@@ -199,9 +199,13 @@ w_*&=\frac{\pi+i\operatorname{arcosh}(2e^{-1/4})}{4},\qquad
 \end{aligned}
 $$
 
-Since $1<2e^{-1/4}<2$, $w_*$ is a simple zero with $0<\operatorname{Im}w_*<1/2$. For every fixed $M>0$, $G_0(u)e^{M|u|}$ is integrable; $0<G_\varepsilon\le G_0$ therefore gives $\widehat G_\varepsilon\to\widehat G_0$ uniformly on complex compact sets. Isolate $w_*$ in a sufficiently small disk contained in $0<\operatorname{Im}w<1/2$. Rouché's theorem then retains one zero in that disk for all sufficiently small $\varepsilon>0$. This is an existence argument and specifies no numerical $\varepsilon$.
+Since $1<2e^{-1/4}<2$, $w_*$ is a simple zero with $0<\operatorname{Im}w_*<1/2$. For every fixed $M>0$, $G_0(u)e^{M|u|}$ is integrable; $0<G_\varepsilon\le G_0$ therefore gives $\widehat G_\varepsilon\to\widehat G_0$ uniformly on complex compact sets. Isolate $w_*$ in a sufficiently small disk contained in $0<\operatorname{Im}w<1/2$. Rouché's theorem then retains one zero in that disk for all sufficiently small $\varepsilon>0$. This qualitative argument specifies no numerical $\varepsilon$ (quantitative bounds follow below).
 
-The completed function $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ remains entire, satisfies the reflection functional equation, and is strictly positive on the real axis. This family shows that adding strict log-concavity and double exponential decay still does not exclude nonreal strip zeros from these kernel properties alone. The comparison family does not retain the original Hecke Euler product; GRH for the original factor still requires excluding nonreal zeros of $\Xi_g$ in $|\operatorname{Im}w|<1/2$. The next calculation expresses the same gap as a concrete prime-sum estimate.
+The completed function $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ remains entire, satisfies the reflection functional equation, and is strictly positive on the real axis. This family shows that adding strict log-concavity and double exponential decay still does not exclude nonreal strip zeros from these kernel properties alone. The comparison family does not retain the original Hecke Euler product; GRH for the original factor still requires excluding nonreal zeros of $\Xi_g$ in $|\operatorname{Im}w|<1/2$.
+
+The comparison family is strictly log-concave for all $\varepsilon\ge0$. Its first off-axis strip-zero entry is $\varepsilon_*=0$ by the displayed Gaussian zero. A quantitative Rouché bound retains one zero in the disk of radius $1/100$ about $w_*$ for every $0\le\varepsilon\le10^{-22}$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+At $\varepsilon=10^{-12}$, directed quadrature and a linear Rouché bound isolate one zero in the disk of radius $10^{-10}$ centered at $0.76367019695038678826+0.09600387633147200088i$. This supplies a quantitative example with double-exponential decay. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460) The next calculation expresses the same gap as a concrete prime-sum estimate.
 
 **What analytic input is actually missing?** Continue with a manual derivation (`ARGUED`). For $m\ge1$ and $p\ne23$, put $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$; at $p=23$, use the invariant line above and put $b_\rho(23,m)=1$. The unramified coefficients are
 
@@ -829,7 +833,13 @@ Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
 \end{aligned}
 $$
 
-All lengths are independent of $r$; this $N$ meets the tail budget and, for sufficiently large $X$, all length constraints. Choose the input $\varepsilon$ sufficiently small to absorb logarithmic losses and obtain the last line. Thus every fixed $\sigma>1/2,T$ admits simultaneous zero avoidance for the four twists. For comparison, forcing the integral to decay by pointwise convexity requires $b>1/\sigma$ and $b<1/[2(1-\sigma)]$, covering only $\sigma>2/3$; the averaged integral budget removes that additional restriction. The conclusion supplies neither uniformity over all heights nor a prime-error bound for the same parameter.
+All lengths are independent of $r$; this $N$ meets the tail budget and, for sufficiently large $X$, all length constraints. Choose the input $\varepsilon$ sufficiently small to absorb logarithmic losses and obtain the last line. Thus every fixed $\sigma>1/2,T$ admits simultaneous zero avoidance for the four twists. For comparison, the shifted pointwise contour proof above already covers every fixed $1/2<\sigma<1$, whereas the averaged integral budget removes the requirement to bound the integral uniformly below $1/8$. The conclusion supplies neither uniformity over all heights nor a prime-error bound for the same parameter.
+
+For the averaged estimate at fixed $\sigma\in(1/2,1)$ and $T$ (`ARGUED`), write $D\asymp X^\beta$ and $y=X^\alpha$. The three bare exponents $1-\delta\beta$, $(1-\delta)\alpha$, and $1+\beta-\delta\alpha$ have weighted mean $1-\delta^2$ with respective weights $1-\delta,\delta^2,\delta(1-\delta)$. They meet at $\beta=\delta$ and $\alpha=1+\delta$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+With $D=\lfloor X^\delta\rfloor$, $y=X^{1+\delta}$ and $N=\lceil2y\log(128\zeta(2)^4y^2)\rceil$, one has $D=o(N)$ and $N=o(X^2)$ for fixed $0<\delta<1$. The stated tail bound is at most $1/(8e^2)$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+Thus $Z(X;\sigma,T)\ll_{\sigma,T,\eta}X^{1-\delta^2+\eta}$ for every $\eta>0$. The supremal saving in this estimate is $\delta^2$, precisely four times $\delta^2/4$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
 
 The quantifiers fix the strip and height before choosing $X,r$. Given a hypothetical zero $s_0=\beta+i\gamma$ with $1/2<\beta<1$, choose $1/2<\sigma\le\beta$ and $T\ge\max\{1,|\gamma|\}$. If the selection condition holds, then $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$, while $L(s_0,\rho)=0$ gives $M_0(s_0)\ge1$. The same character average consequently yields
 

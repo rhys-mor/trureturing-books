@@ -1,0 +1,323 @@
+# M.5 Nyman 投影配平与有理证书 {#sec-appm-nyman-gram-certificates}
+
+本节展开 [@rem-appm-nyman-balanced-rank-one] 的完整投影、速率与有限证书论证。沿用该注记的实 Hilbert 空间、尾向量 $t$、投影 $P_N$ 及 $u_N,\alpha_N,\mu_N$。以下比较均为**手工推导，未另经 Lean 核验**，不预设 RH 或单零点性。
+
+这条修正作用于实际函数空间，不依赖某组系数是否唯一。它也可直接用已出现的 Gram 矩阵计算。令 $a_N=(1,1/2,\ldots,1/N)^{\top}$，$c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$，$G_N^+$ 为实际实 Gram 矩阵的 Moore–Penrose 逆。由 [@prop-ch34-nyman-beurling-frozen-facts] 第 3 款中的投影公式，有限合成算子 $T_Nz=\sum_kz_k\rho_k$ 满足 $P_N=T_NG_N^+T_N^*$。于是
+
+$$
+\begin{aligned}
+\alpha_N&=a_N^{\top}G_N^+a_N,&
+\mu_N&=a_N^{\top}G_N^+c_N,\\
+\widetilde d_N^2
+ &=1-c_N^{\top}G_N^+c_N
+   +\frac{|a_N^{\top}G_N^+c_N|^2}{a_N^{\top}G_N^+a_N},\\
+z_N^{\mathrm{bal}}
+ &=G_N^+c_N-\frac{a_N^{\top}G_N^+c_N}{a_N^{\top}G_N^+a_N}G_N^+a_N,\\
+a_N^{\top}z_N^{\mathrm{bal}}&=0,&
+T_Nz_N^{\mathrm{bal}}&=P_{W_N}\chi.
+\end{aligned}
+$$
+
+这里 $T_N^*t=a_N$、$T_N^*\chi=c_N$；用 $\alpha_N=\langle t,P_Nt\rangle$ 与 $\mu_N=\langle t,P_N\chi\rangle$ 即得前两式。公式不要求 Gram 可逆；若可逆，可将 $G_N^+$ 换成 $G_N^{-1}$。这是冻结无约束投影公式的手工后续推导。
+
+**最优配平为何保留尖锐速率。** 正交分解先给出
+
+$$
+\begin{aligned}
+\langle\chi-p_N,t-u_N\rangle&=-\mu_N,&
+\|t-u_N\|_2^2&=1-\alpha_N,\\
+|\mu_N|^2&\le d_N^2(1-\alpha_N),&
+d_N^2\le\widetilde d_N^2&\le\frac{d_N^2}{\alpha_N}\le2d_N^2.
+\end{aligned}
+$$
+
+前一内积等式由 $\chi\perp t$ 及两个投影恒等式展开，随后用 Cauchy–Schwarz。因而配平保留距离趋零。对 $N_j\ge2$、$N_j\to\infty$，精确增量与分母界进一步给出
+
+$$
+\begin{aligned}
+(\widetilde d_{N_j}^2-d_{N_j}^2)\log N_j\longrightarrow0
+\quad\Longleftrightarrow\quad
+\sqrt{\log N_j}\,|a_{N_j}^{\top}G_{N_j}^+c_{N_j}|\longrightarrow0.
+\end{aligned}
+$$
+
+这个条件充分保证两种缩放平方距离具有同一 $\liminf$，包括无穷情形；所述等价针对沿同一序列的差趋零，而非声称下极限相等就必须满足该条件。关键是：保留有限的尖锐下极限时，对最优投影无须将这个矩估计另列为解析假设。
+
+具体地，令 $\mathcal V=\overline{\bigcup_NV_N}$。嵌套性给出 $\alpha_N\uparrow\alpha_\infty\in[1/2,1]$，且当 $m\ge n$ 时 $\|u_m-u_n\|_2^2=\alpha_m-\alpha_n$。所以 $u_N$ 在 $H$ 中收敛到某个 $u_\infty\in\mathcal V$；$t-u_\infty$ 垂直于每个 $V_N$，故 $u_\infty=P_{\mathcal V}t$，并有 $\|u_\infty-u_N\|_2^2=\alpha_\infty-\alpha_N$。
+
+若 $d_N\to0$，则 $p_N\to\chi$，从而 $\chi\in\mathcal V$、$\langle\chi,u_\infty\rangle=\langle\chi,t\rangle=0$。又因 $u_\infty-u_N\perp V_N$，
+
+$$
+\begin{aligned}
+\mu_N&=-\langle\chi-p_N,u_\infty-u_N\rangle,\\
+|\mu_N|^2&\le d_N^2(\alpha_\infty-\alpha_N),\\
+d_N^2\le\widetilde d_N^2
+ &\le\frac{\alpha_\infty}{\alpha_N}d_N^2,
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+\end{aligned}
+$$
+
+这里不需要 $\alpha_\infty=1$。因而最优距离趋零时，零尾矩约束保留其渐近首项。对任意 $N_j\ge2$、$N_j\to\infty$，实际上无条件有扩展实数恒等式
+
+$$
+\liminf_j\widetilde d_{N_j}^2\log N_j
+=\liminf_jd_{N_j}^2\log N_j.
+$$
+
+若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这不以外部 RH 为前提。
+
+**用较小空间配平给定试探（手工推导）。** 修正不必计算 $p_N=P_N\chi$，也不必使用全部 $N$ 个方向。取 $1\le K\le N$ 与 $v=\sum_{k\le N}c_k\rho_k\in V_N$，定义
+
+$$
+\begin{aligned}
+S(v)&=\langle v,t\rangle=\sum_{k\le N}\frac{c_k}{k},&
+B_{N,K}v&=v-\frac{S(v)}{\alpha_K}u_K,\\
+R(v)&=\|\chi-v\|_2^2.
+\end{aligned}
+$$
+
+由 $\langle u_K,t\rangle=\alpha_K\ge1/2$，$B_{N,K}v\in W_N$。当 $K=N$ 时，记 $B_N=B_{N,N}$；它是 $V_N$ 到 $W_N$ 的正交投影，且仍有精确恒等式
+
+$$
+R(B_Nv)=R(v)
+ -\frac{|\mu_N-S(v)|^2}{\alpha_N}
+ +\frac{|\mu_N|^2}{\alpha_N}.
+$$
+
+一般 $K$ 对应斜投影。令 $e=\chi-v$、$z=e-\langle e,u_K\rangle u_K/\alpha_K$，先取 $w_K=t-u_K$。因为 $z,w_K\perp u_K$、$\langle e,t\rangle=-S(v)$，有
+
+$$
+\begin{aligned}
+\chi-B_{N,K}v&=z-\frac{\langle z,w_K\rangle}{\alpha_K}u_K,\\
+R(B_{N,K}v)&=\|z\|_2^2+\frac{|\langle z,w_K\rangle|^2}{\alpha_K}
+ \le\left(1+\frac{\|w_K\|_2^2}{\alpha_K}\right)R(v).
+\end{aligned}
+$$
+
+由 $\|w_K\|_2^2=1-\alpha_K$，恒有 $R(B_{N,K}v)\le R(v)/\alpha_K\le2R(v)$。若 $\chi\in\mathcal V$，则 $e\in\mathcal V$，在配对中可将 $t$ 换成 $u_\infty=P_{\mathcal V}t$。此时取 $w_K=u_\infty-u_K$，同一证明给出更强的界
+
+$$
+R(B_{N,K}v)\le\frac{\alpha_\infty}{\alpha_K}R(v),
+\qquad \frac{\alpha_\infty}{\alpha_K}\longrightarrow1\quad(K\to\infty).
+$$
+
+设 $N_j\ge2$、$v_j\in V_{N_j}$、$1\le K_j\le N_j$ 且 $K_j\to\infty$。若 $L=\liminf_jR(v_j)\log N_j<\infty$，沿实现下极限的子序列有 $v_j\to\chi$，故 $\chi\in\mathcal V$，无须外部 RH。于是 $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$。不要求 $K_j$ 单调，也不要求 $\log K_j$ 与 $\log N_j$ 可比；例如 $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ 即可。该比较保留可达上界，而非任意试探下极限的恒等式：$B_{N,K}(v+a u_K)=B_{N,K}v$。若原上界达到 $C_{\mathrm{Li}}$，下文的 Burnol 下界才另行将平衡序列的缩放误差下极限夹定在该常数；原始尖锐上界仍是条件。
+
+**近似方向与精确有理配平。** 较小空间中的 $u_K=P_Kt$ 也可用 $\widehat u_K\in V_K$ 逼近。设 $0\le\varepsilon_K<\sqrt{\alpha_K}$ 且 $\|\widehat u_K-u_K\|_2\le\varepsilon_K$，定义
+
+$$
+\begin{aligned}
+\gamma_K&=\langle\widehat u_K,t\rangle,&
+D_K&=\alpha_K-\sqrt{\alpha_K}\varepsilon_K>0,\\
+\widehat B_{N,K}v&=v-\frac{S(v)}{\gamma_K}\widehat u_K.
+\end{aligned}
+$$
+
+在 $V_K$ 内与 $t$ 配对等于与 $u_K$ 配对，故 $|\gamma_K-\alpha_K|\le\sqrt{\alpha_K}\varepsilon_K$、$\gamma_K\ge D_K$，且 $S(\widehat B_{N,K}v)=0$。令 $Q_K$ 为到 $u_K^\perp$ 的正交投影，则
+
+$$
+\begin{aligned}
+\frac{\widehat u_K}{\gamma_K}-\frac{u_K}{\alpha_K}
+ &=\frac{Q_K(\widehat u_K-u_K)}{\gamma_K},\\
+\|\widehat B_{N,K}v-B_{N,K}v\|_2
+ &\le |S(v)|\frac{\varepsilon_K}{\gamma_K}
+ \le\sqrt{R(v)}\frac{\varepsilon_K}{\gamma_K},\\
+\sqrt{R(\widehat B_{N,K}v)}
+ &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_K}}
+        +\frac{\varepsilon_K}{\gamma_K}\right)\sqrt{R(v)}
+ \qquad(\chi\in\mathcal V).
+\end{aligned}
+$$
+
+第二行使用完整上尾误差 $|S(v)|^2\le R(v)$。因 $\alpha_K\ge1/2$，只需 $K_j\to\infty$、$\varepsilon_{K_j}\to0$，就仍有 $\liminf_jR(\widehat B_{N_j,K_j}v_j)\log N_j\le L$；不需要 $\sqrt{\log N_j}\varepsilon_{K_j}\to0$。实际遗漏能量 $\|u_N-u_K\|_2^2=\alpha_N-\alpha_K\le\alpha_\infty-\alpha_K\to0$，但此定性收敛不给出有效的 $K$ 选择或有限误差证书。下述证书取 $K=N$（记 $\widehat B_N=\widehat B_{N,N}$）；较小空间的近似方向可在维数 $K$ 内认证，并用实际 $\gamma_K$ 精确归一化。所有这些比较均为手工推导，未另经 Lean 检查。
+
+**有理 Gram 残差的有限认证。** 上述全空间范数假设可以用有限数据检验，无须计算目标矩 $c_N=T_N^*\chi$。固定 $N\ge1$，简写 $G=G_N$、$a=a_N$。先由倒数断点构造对称有理中点矩阵 $\widehat G$ 及逐项半宽 $E_{kl}=E_{lk}\ge0$。取整数 $M\ge1$ 和已认证的有理对数区间 $L_j,H_j$，令 $p_{jk}=\lfloor j/k\rfloor$，则
+
+$$
+\begin{aligned}
+J_{kl}(X)&=a_ka_l+\sum_{j=1}^{M-1}
+ \left[a_ka_l+\frac{p_{jk}p_{jl}}{j(j+1)}
+ -(a_kp_{jl}+a_lp_{jk})X_j\right],\\
+J_{kl}(H)&\le G_{kl}\le J_{kl}(L)+\frac1M,
+\qquad \delta_G=\max_k\sum_lE_{kl}.
+\end{aligned}
+$$
+
+在各断点区间乘开 $\rho_k\rho_l$ 并积分即得求和项；$x>1$ 的积分为 $a_ka_l$，$0<x<1/M$ 的积分在 $[0,1/M]$ 内，对数系数非正。取区间中点与半宽即有 $|G-\widehat G|\le E$；本段矩阵绝对值及不等式按逐项解释。对称性给出 $\|G-\widehat G\|_{\mathrm{op}}\le\delta_G$。固定 $N$ 时，增大 $M$、细化有限个对数区间可任意缩小半宽。
+
+若有理数 $g>0$ 满足 $\widehat G-(g+\delta_G)I\succeq0$，就有 $G\succeq gI$。该条件可用精确有理 $LDL^{\top}$ 分解认证，严格正的对角枢轴是充分检查。对有理候选 $r$，令 $e=Gr-a$，则
+
+$$
+\begin{aligned}
+\|T_Nr-u_N\|_2^2&=e^{\top}G^{-1}e\le\mathcal E_N,\\
+\mathcal E_N&:=\frac2g\left(
+ \|\widehat G r-a\|_{\ell^2}^2+\delta_G^2\|r\|_{\ell^2}^2\right).
+\end{aligned}
+$$
+
+确实，$u_N=T_NG^{-1}a$；展开合成差后，用 $G^{-1}\preceq g^{-1}I$、$e=(\widehat G r-a)+(G-\widehat G)r$ 及 $(x+y)^2\le2x^2+2y^2$ 即得。有理方程 $\widehat G r=a$ 的精确解可消去近似方程残差，但不能消去包络误差。
+
+**有理预条件的双边能量证书。** 取任意有理 $N\times N$ 矩阵 $C$，先不假设可逆。定义
+
+$$
+\begin{aligned}
+K&=C^{\top}GC,&\widehat K&=C^{\top}\widehat G C,&F&=|C|^{\top}E|C|,\\
+\kappa&=\max_i\sum_j|(\widehat K-I)_{ij}|+\max_i\sum_jF_{ij}<1,\\
+\widehat s&=C^{\top}(\widehat G r-a),&d&=|C|^{\top}E|r|,\\
+L_C&=\sum_i\max\{|\widehat s_i|-d_i,0\}^2,&U_C&=\sum_i(|\widehat s_i|+d_i)^2,\\
+\frac{L_C}{1+\kappa}&\le\|T_Nr-u_N\|_2^2\le\frac{U_C}{1-\kappa}.
+\end{aligned}
+$$
+
+**证明。** 由 $|K-\widehat K|\le F$ 及对称矩阵的最大绝对行和界，$(1-\kappa)I\preceq K\preceq(1+\kappa)I$。所以 $K$ 正定，$Cz=0$ 必迫使 $z=0$，方阵 $C$ 及 $G$ 因而可逆。令 $s=C^{\top}e$，则 $e^{\top}G^{-1}e=s^{\top}K^{-1}s$；逆序界与 $|s_i-\widehat s_i|\le d_i$ 给出双边结论，全部端点均为有理数。$\square$
+
+即使 $\widehat G r=a$，仍须保留 $U_C=\sum_i d_i^2$。若 $E=0$，则 $L_C=U_C$，只余 $1\pm\kappa$ 的能量因子。大的 $C$ 同时放大 $F$ 与 $d$；$\kappa\ge1$ 时本检验不给出逆或误差上界。
+
+**部分基中的遗漏投影能量。** 全部方向近似正交并非必要。仍取上述有理方阵 $C$，将列分成两个非空块 $I,J$；记 $T_I=T_NC_I$，$u_I$ 为 $t$ 到 $\operatorname{ran}T_I$ 的正交投影。将 $K,\widehat K,F$ 按同样方式分块，并进行下列有理检查，其中 $d_0>0$：
+
+$$
+\begin{aligned}
+K&=\begin{pmatrix}A&B\\B^{\top}&D\end{pmatrix},\\
+\widehat K&=\begin{pmatrix}\widehat A&\widehat B\\\widehat B^{\top}&\widehat D\end{pmatrix},\\
+\ell&=1-\max_i\sum_{j\in I}(|(\widehat A-I)_{ij}|+F_{ij})>0,&
+\delta_J&=\max_{i\in J}\sum_{j\in J}F_{ij},\\
+\widehat D-(d_0+\delta_J)I&\succeq0,&
+\beta^2&=\sum_{i\in I,j\in J}(|\widehat B_{ij}|+F_{ij})^2,\\
+\sigma&=d_0-\beta^2/\ell>0.
+\end{aligned}
+$$
+
+这里 $\ell$ 的最大值遍历 $i\in I$，$\beta^2$ 是平方范数的有理上界。于是 $A\succeq\ell I$、$D\succeq d_0I$、$\|B\|_{\mathrm{op}}^2\le\beta^2$，舒尔补 $S=D-B^{\top}A^{-1}B\succeq\sigma I$。配方法推出 $K$ 正定，故又认证了 $C,G$ 可逆，而不要求全矩阵的 $\kappa<1$。令 $h=C^{\top}a=(h_I,h_J)$。对任意有理 $y$，取 $r=C(y,0)$，并令
+
+$$
+\begin{aligned}
+f&=Ay-h_I,&q&=h_J-B^{\top}A^{-1}h_I,\\
+\|T_Nr-u_N\|_2^2
+ &=f^{\top}A^{-1}f+q^{\top}S^{-1}q,\\
+\|u_N-u_I\|_2^2&=q^{\top}S^{-1}q.
+\end{aligned}
+$$
+
+**证明。** $u_I=T_IA^{-1}h_I$；$T_Nr-u_I\in\operatorname{ran}T_I$ 与 $u_N-u_I$ 正交，故两项平方误差相加。消去保留块后，$T_NC_J-T_IA^{-1}B$ 的 Gram 阵为 $S$，与 $t$ 的配对向量为 $q$，并与保留块一起张成 $V_N$，所以第二项正是遗漏方向上的投影能量。$\square$
+
+这一分解还给出无需求实际 $A^{-1}$ 的有理上界。定义
+
+$$
+\begin{aligned}
+\mathcal E_I&=\frac1\ell\sum_{i\in I}
+ (|(\widehat A y-h_I)_i|+(F_{II}|y|)_i)^2,\\
+\widehat q&=h_J-\widehat B^{\top}y,&d_J&=F_{IJ}^{\top}|y|,\\
+\mathcal E_{\mathrm{blk}}&=\mathcal E_I+
+ \frac3\sigma\left(\|\widehat q\|_{\ell^2}^2+\|d_J\|_{\ell^2}^2
+             +\frac{\beta^2\mathcal E_I}{\ell}\right),\\
+\|T_Nr-u_N\|_2^2&\le\mathcal E_{\mathrm{blk}}.
+\end{aligned}
+$$
+
+确实，$f^{\top}A^{-1}f\le\mathcal E_I$，且 $q=\widehat q+(\widehat B-B)^{\top}y+B^{\top}A^{-1}f$。后三项的平方范数至多 $3(\|\widehat q\|^2+\|d_J\|^2+\beta^2\mathcal E_I/\ell)$，因为 $\|A^{-1}f\|^2\le\mathcal E_I/\ell$；再用 $S^{-1}\preceq\sigma^{-1}I$ 即得。条目误差同时进入 $\ell,\delta_J,\beta^2,\mathcal E_I,d_J$，不能只在保留块计算残差。
+
+在抽象 Gram 算例 $A=D=1$、$B=0$、$h_I=h_J=y=1/2$ 中，保留块残差为零，遗漏能量仍为 $1/4$；它仅说明投影机制，不声称这些数据来自实际 Nyman 基。上述分块条件是充分条件，失败不意味着实际 Gram 奇异。三种认证均为**手工推导，未另经 Lean 核验**；没有给出随维数一致的稳定性、复杂度或原始尖锐试探序列。
+
+若上述任一种有理检查给出 $\mathcal E_N\le\eta_N^2$（全预条件情形取 $\mathcal E_N=U_C/(1-\kappa)$，分块情形取 $\mathcal E_N=\mathcal E_{\mathrm{blk}}$），其中 $0<\eta_N<1/2$ 为有理数，则令 $\widehat u_N=T_Nr$、$\varepsilon_N=\eta_N$ 就满足前述逼近条件，且实际尾矩仍可精确计算：
+
+$$
+\gamma_N=a^{\top}r\ge\alpha_N-\eta_N
+ \ge\frac12-\eta_N>0.
+$$
+
+这里用了 $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\eta_N\le\eta_N$。沿用前面的归一化恒等式，可以直接以实际 $\gamma_N$ 替代保守分母 $D_N$；当 $\chi\in\mathcal V$ 时，
+
+$$
+\sqrt{R(\widehat B_Nv)}
+ \le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
+          +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
+$$
+
+因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g,\ell,\sigma$ 可能缩小，Gram 包络误差还会被候选系数与换基放大，这些因素均须保留在精度预算中。Gram 认证阶段使用有理对数包络；配平后的试探误差证书才没有对数项。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
+
+**直接认证归一化尾方向（手工推导）。** 配平只使用 $u_K/\alpha_K$，所以也可直接认证这个方向，而不先逼近未归一化的 $u_K$。在 $1\le K\le N$ 内简记 $T=T_K$、$G=G_K$、$a=a_K$，并令内区间 Gram 矩阵为
+
+$$
+H_0=\left[\int_0^1\rho_k(x)\rho_l(x)\,dx\right]_{k,l\le K},
+\qquad G=H_0+aa^{\top}.
+$$
+
+后一等式精确保留 $(1,\infty)$ 上的公共倒数尾。若 $H_0$ 正定，定义 $x=H_0^{-1}a$、$\nu=a^{\top}x>0$，则
+
+$$
+G^{-1}a=\frac{x}{1+\nu},\qquad
+\alpha_K=\frac{\nu}{1+\nu},\qquad
+w_*:=\frac{u_K}{\alpha_K}=\frac{Tx}{\nu}.
+$$
+
+确实，$Gx=(1+\nu)a$，再代入投影公式即可。这也表明 $w_*$ 是 $V_K$ 中尾矩为 $1$ 的唯一最小范数方向：对任意 $a^{\top}b=1$，有 $\|Tb\|_2^2=1+1/\nu+\|Tb-w_*\|_2^2$，因为 $b-x/\nu$ 与 $x$ 在 $H_0$ 内积下正交，且其倒数尾为零。
+
+取有理向量 $r$，只要求实际有理尾矩 $s=a^{\top}r\ne0$；令 $\widehat w=Tr/s$，并任选有理数 $\tau$。写 $e=H_0r-\tau a$，则有精确恒等式
+
+$$
+\begin{aligned}
+\|\widehat w-w_*\|_2^2
+ &=\frac{1}{s^2}\left(e^{\top}H_0^{-1}e
+       -\frac{(a^{\top}H_0^{-1}e)^2}{\nu}\right)\\
+ &\le\frac{e^{\top}H_0^{-1}e}{s^2}.
+\end{aligned}
+$$
+
+**证明。** 令 $z=H_0^{-1}e$，则 $r=\tau x+z$、$s=\tau\nu+a^{\top}z$，故 $r/s-x/\nu=(z-(a^{\top}z)x/\nu)/s$。括号内是 $z$ 在 $H_0$ 内积下垂直于 $x$ 的分量。差向量的尾矩为零，因此全空间 Gram 二次型等于内区间二次型；正交分解给出上式。$\square$
+
+这给出完全有理的充分检查。沿用断点包络 $|G-\widehat G|\le E$，令 $\widehat H_0=\widehat G-aa^{\top}$，于是同一个 $E$ 包络内矩阵误差，$\delta_G=\max_i\sum_jE_{ij}$ 也不变。若有理数 $g_0>0$ 满足 $\widehat H_0-(g_0+\delta_G)I\succeq0$（可用精确有理 $LDL^{\top}$ 分解认证），便有 $H_0\succeq g_0I$。定义
+
+$$
+\begin{aligned}
+U_0&=\sum_i\left(
+ |(\widehat H_0r-\tau a)_i|+(E|r|)_i\right)^2,\\
+\mathcal D_K&=\frac{U_0}{g_0s^2},&
+\|\widehat w-w_*\|_2^2&\le\mathcal D_K.
+\end{aligned}
+$$
+
+逐项包络先给出 $\|e\|_{\ell^2}^2\le U_0$，再用 $H_0^{-1}\preceq g_0^{-1}I$ 即得。检查不需要计算 $x,\nu$ 或目标矩；$s$ 可以为负。任选 $\tau$ 是因为归一化消去了沿 $x$ 的分量；同时将 $(r,\tau)$ 乘以任意非零有理数，$\widehat w$ 与 $\mathcal D_K$ 都不变。谱隙 $g_0$、系数放大的包络项 $E|r|$ 及实际分母 $s^2$ 仍不可省略。
+
+对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
+
+$$
+\sqrt{R(\widehat Bv)}
+\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_K}}
+             +\sqrt{\mathcal D_K}\right)\sqrt{R(v)}.
+$$
+
+不假设 $\chi\in\mathcal V$ 时，将根号比值换成 $1/\sqrt{\alpha_K}$ 即得无条件界。于是前述有限缩放下极限的试探只需 $K_j\to\infty$ 与 $\mathcal D_{K_j}\to0$，就保留可达尖锐上界；原断点证书直接应用于系数 $c-S(v)r/s$，其中将 $r$ 补零。这是归一化方向的有限误差认证，未另经 Lean 核验，也未构造原始尖锐试探或证明零点单重性。
+
+
+**从系数条件数到有限截断。** 在维数 $1\le m\le N$ 上应用全预条件检验，取有理数 $0<\eta<1/2$ 且 $U_C/(1-\kappa)\le\eta^2$。它认证 $\|T_mr-u_m\|_2\le\eta$ 以及严格正的有理尾矩 $\gamma=a_m^{\top}r\ge1/2-\eta$。给定有理试探 $v_c\in V_N$，将 $r$ 补零并令 $b=c-S(c)r/\gamma$，则 $S(b)=0$ 精确成立。记 $C_b=1+\|b\|_{\ell^1}$，定义有理预算
+
+$$
+\begin{aligned}
+\mathcal A_m&=\frac{m\|C\|_{\mathrm F}^2}{1-\kappa},&
+\|r\|_{\ell^1}^2&\le\mathcal A_m(1+\eta)^2,\\
+\mathcal Q_{N,m}&=2(1+\|c\|_{\ell^1})^2
+ +\frac{2S(c)^2\mathcal A_m(1+\eta)^2}{\gamma^2},&
+C_b^2&\le\mathcal Q_{N,m}.
+\end{aligned}
+$$
+
+这里 $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$。为证系数界，令 $y=C^{-1}r$，则 $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$，而 $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$。再用 $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ 及 $(x+y)^2\le2x^2+2y^2$ 即得预算。因此控制系数代价的是较小合成空间的条件数，不能仅看其维数。
+
+对任意正有理数 $\delta$，取整数 $M\ge\max\{1,\mathcal Q_{N,m}/\delta\}$。记 $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$，原断点证书给出
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(b)&=\frac{C_b^2}{M}
+       +\sum_{j=1}^{M-1}\frac{A_j(b)^2}{j(j+1)},\\
+d_N^2&\le R(b)\le U_M^{\mathrm{bal}}(b),&
+0&\le U_M^{\mathrm{bal}}(b)-R(b)\le\frac{\mathcal Q_{N,m}}M\le\delta.
+\end{aligned}
+$$
+
+任意给定正精度的有理方向仍由稠密性及前述合成范数界保证存在。
+
+因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。最终证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出有限认证及近似存在性，尚无随维数变化的投影计算复杂度界，也未给出达到 $C_{\mathrm{Li}}$ 的原始试探构造。以上同样是**手工推导，未另经 Lean 核验**。
+
+对上述全预条件预算，令 $m_j=K_j$。取 $\delta_j=1/N_j$ 及 $M_j\ge\max\{1,\mathcal Q_{N_j,m_j}/\delta_j\}$，就落实了所需的截断误差开销。显式预算仍保留换基范数、$1-\kappa$、实际 $\gamma$ 及原试探尾矩。
+
+边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。
