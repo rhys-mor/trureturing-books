@@ -188,7 +188,28 @@ $$
 
 保住分歧处仍须另付同余代价。[`IsFitFamily`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean#L250)还要求每个 $\iota$ 的等级范数与 $\ell$ 互素；对每个提升指标 $j$，存在素数预算 $\gamma_{j,\ell}$，对所有 $\iota$ 共用，并使 $\sum_{\ell\in T}\gamma_{j,\ell}\le B_0=\operatorname{budget}/(mk)$ 对每个有限素数集 $T$ 成立，并同时控制提升像与秩一特殊值线的 `DenominatorLe`。后者按受测整形式的投影配对行列式定义，上界为 $\exp(\dim Z\cdot\operatorname{rank}W\cdot\gamma_{j,\ell})$，并非一个不带维数因子的范数界。此外，每个分歧配对的逆特殊值比在两个符号 $s=\pm1$ 下都须有高度上界 $x^{999}$。[`exists_isFitFamily`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L20)在完整数据下选择满足这些条件的族；这些分母、高度及存在性陈述在此均属外部源码证据（`EXT-LEAN`），不沿用上方定理的徽章。经典 $\zeta$ 特化与向更一般 Hecke 函数的推广，都须分别核对这些输入。
 
-上述 `CharacterLiftNorm.lean` 中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
+**Hecke 特殊值与 Hecke GRH 的边界。** [@thm-ou-ch03-rallis-bridge] 提供提升内积的机制；同一紧凑版模块中的 [`LValueData.inner_trivialLift_self_eq_L`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean#L191) 将其用于来自 $U(1)$ 的提升。以下是该外部源码的具体接口（`EXT-LEAN`），不另沿用定理盒的徽章。目标秩为 $2k$、$k>1$；[数据定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean#L91)要求 $\mu$ 在每个无穷处 $\tau$ 的权重为 $-(a_\tau+k)$，其中 $a_\tau=\operatorname{jetDeg}(\tau)\ge0$，有限处的分歧限于指定处集。令 $\Xi$ 为库中按等级指数归一化的提升，$h_X$ 为钩长因子，$d_X$ 为权表示维数，$M_X,Q_X$ 为数据中选定处与扭曲处的指标集，则
+
+$$
+\begin{aligned}
+\langle\Xi,\Xi\rangle&=C_X A_Xh_Xd_X L^S(k,\mu^{-1})B_X^{2k-1},\\
+A_X&=\prod_{i\in M_X}(Nw_i-1),\\
+B_X&=\prod_{i\in Q_X}Nw_i,\qquad C_X\ne0.
+\end{aligned}
+$$
+
+$C_X$ 保留源码中的商体积与 Euler 乘积归一化；$L^S$ 删除指定处及其共轭处的 Euler 因子，底层 Hecke 角色为 $x\mapsto\mu(x/\bar x)^{-1}$。整数 $k$ 使用库的酉归一化。特别地，源形式为常值 $1$ 并不使核中的 $\mu$ 平凡；有限阶辅助扭曲也不改变其非零无穷权重。
+
+有限阶角色本身呈现另一种边界。以下为手工推导（`ARGUED`）：设 $E$ 为次数 $2g$ 的 CM 域，$\psi$ 为任意有限阶 Hecke 角色。每个复无穷处的 $\mathbb C^\times$ 连通，其连续有限像只能为 $1$，故
+
+$$
+L_\infty(s,\psi)=\Gamma_{\mathbb C}(s)^g,\qquad
+\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s).
+$$
+
+Deligne 意义下的临界整数 $j$ 要求 $L_\infty(s,\psi)$ 在 $s=j$ 及对偶因子 $L_\infty(1-s,\psi^{-1})$ 在 $s=j$ 都无极点。$\Gamma$ 恰在非正整数有极点，因此两项条件分别为 $j\ge1$ 与 $j\le0$，不可能同时成立。有限阶 CM Hecke 角色没有临界整数；增加有限导子、乘有限阶角色或删除有限个 Euler 因子，都不改变这项无穷处障碍。这并不妨碍 $L(j,\psi)$ 在整数 $j>1$ 由绝对收敛 Euler 乘积非零，也不否定其 GRH。
+
+因此，把提升公式中带非零权重的角色直接换成有限阶 $\psi$，不能沿用原假设；若要经变权角色的特殊值逼近有限阶角色，还须另证极限、周期与分母控制。现有特殊值与体积机制服务于约 $76\,000$ 行紧凑证明的 Dirichlet GRH 终局，尚未给出一般 Hecke $L$ 函数的临界带零点控制，也不构造以黎曼零点为谱的自伴算子或单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 
 ### 3.1.2 经典 $\zeta$ 特化仍保留二次素数权重 {#sec-ou-3-1-2-prime-error}
 
