@@ -213,6 +213,20 @@ $$
 Half-integer shell norms check out just as effortlessly: $\mathbb{E}[\chi_{1/2}^2] = \mathbb{E}[4\kappa] = 4 \cdot \frac{1}{4} = 1$, and $\mathbb{E}[\chi_{3/2}^2] = \mathbb{E}[64\kappa^3 - 64\kappa^2 + 16\kappa] = 5 - 8 + 4 = 1$. Because every odd-degree monomial has zero expectation, every integer-spin character is automatically orthogonal to every half-integer character as well.
 :::
 
+::: {.example #ex-ch11-seven-adic-four-node-cutoff title="The four-node criterion for a prescribed quaternion"}
+On the quaternion sphere of squared norm $7$, let $w$ be the scalar coordinate and put $x=4w^2=28\kappa$. To reproduce the first three integer-spin characters' Gram matrix with at most four nodes of nonzero weight, we can first test existence over the seven-adic field $\mathbb Q_7$. Extend the rational moment functional to $\mathbb Q_7$ and take the weights in that field. A prescribed quaternion belongs to such a rule exactly when $w\in7\mathbb Z_7$. In that case four nodes are necessary and sufficient.
+
+Five character products of distinct degrees span the polynomials through degree four, so the node polynomial must have Haar mean zero. Write $L(x^k)=7^k C_k$ and pad the node polynomial to degree four with roots at zero if needed. In the expansion of $L(\prod_i(X-x_i))$, the empty subset contributes a term of valuation $5$. A nonempty subset $J$ contributes a term of valuation $4+\sum_{i\in J}(v_7(x_i)-1)$ whenever that term is nonzero. The nonzero $x_i$ are squares, so their valuations are even integers. If any $v_7(x_i)\le0$, selecting exactly those indices gives the unique term of lowest valuation, at most $3$. It survives the sum. Every node therefore satisfies $x_i\in49\mathbb Z_7$.
+
+Conversely, put $y_i=x_i/49=(2w_i/7)^2$. The quartic's Haar mean multiplied by $7^3$ is
+$$
+F=2-5e_1+14e_2-49e_3+343e_4,
+$$
+where $e_j$ is elementary symmetric in the four $y_i$. Given $y_0$, take $y_1\equiv1\pmod7$ distinct from $y_0$ modulo $49$. For $y_0\bmod7$ equal to $0,1,2,4$, respectively, choose residues $(1,4),(2,2),(1,2),(4,4)$ for $(y_2,y_3)$. All four rows give $e_1\equiv6\pmod7$. The coefficient of $y_3$ in $F$ is a unit, so $F=0$ determines $y_3$ uniquely. Adding $7h$ to $y_2$ subtracts $7h$ from the forced $y_3$ modulo $49$. Each of the five possible pairwise collisions involving $y_2$ or $y_3$ excludes at most one digit $h\bmod7$. Thus we can make all four $y_i$ distinct modulo $49$.
+
+The three supplemental $y_i$ have nonzero square residues modulo $7$, so they have square roots in $\mathbb Z_7$. The quaternion $(7\sqrt{y_i},6,4,\sqrt{-24-49y_i})/2$ realizes each supplemental node, with the last radicand congruent to $4$ modulo $7$. Taking Haar means of the four Lagrange basis polynomials makes the rule exact through degree three. Division by the support quartic extends this to degree four since $F=0$. As $L(y^k)=C_k/7^k$, the leading term of any monic cubic with roots in $\mathbb Z_7$ contributes $5/7^3$ to its Haar mean at the unique lowest valuation. Consequently all four weights are nonzero, and three nodes cannot suffice. For rational quaternions this gives a necessary condition for four-node exactness.
+:::
+
 The factorial moment functional sends the constant character to one and each positive-degree even character to zero. Section 11.1 identifies this rational evaluation with the normalized real Haar mean.
 
 ::: {.theorem #thm-ch11-haar-even-char-expectation title="All-Degree Pi-Free Haar Expectation of Even Characters" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"}
