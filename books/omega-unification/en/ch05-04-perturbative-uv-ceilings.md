@@ -204,6 +204,17 @@ Completing the invisible $\tau$ column amounts to writing $|R|^2 Q-YY^\dagger=zz
 
 Using the [Chapter 7](ch07-chiral-three-generations.md) window centers $(s_{12},s_{23},s_{13},\delta_{\rm CKM})=(0.22501,0.04183,0.003732,1.147)$ and the preceding lattice central values gives **$r_*=0.167191202593157\ldots\,(A_U/433.628)$**. Throughout the input box with half-widths $0.000055$ on the three sines and $0.006$ on the phase, $0.16716<433.628\,r_*/A_U<0.16724$. The supremum optimizes the lepton rotation at each fixed $A_U$. The vacuum budget still requires $A_U<433.628$. The region uses the intersection of the four published single-channel limits.
 
+At unit tree transfer $|R|=1$, how large a coherent correction is required to satisfy all four proton-decay limits? Keep the central CKM and lattice inputs above. In units of $C_A$ write the bare coefficients as $X=GUP_{e\mu}$ and the corrected coefficients as $Y=X+\Delta$. Allow any complex $2\times2$ correction $\Delta$ whose entries add to the same mixed-chirality Wilson coefficients. Over all lepton rotations and all $Y$ satisfying the four experimental limits, the infimum of $\|\Delta\|_{\rm op}$ is
+
+$$
+t=\min_{0\le\theta\le\pi/2}
+\left(\sqrt{a^TQ_-a}-\|B^Ta\|_2\right),\qquad a=(\cos\theta,\sin\theta)^T .
+$$
+
+Every bare $X$ has $Q-XX^\dagger=zz^\dagger$ for the invisible column $z$. For a unit $x$ orthogonal to $z$, $\|X^\dagger x\|=\sqrt{x^\dagger Qx}$. The bounds $|Y_{ij}|\le B_{ij}$ and the triangle inequality give $\|\Delta\|_{\rm op}\ge t$. For the converse, rephase the rows to set $Q=Q_-$. At a minimizing $a$, take $Y=B$, $v=B^Ta/\|B^Ta\|$ and $X=B+tav^T$. Every complex unit vector $x$ satisfies $\|X^\dagger x\|\le\|B^T|x|\|+t\le\sqrt{x^\dagger Q_-x}$, with equality at $x=a$. Hence $Q_--XX^\dagger$ is positive semidefinite of rank at most one, and $X$ admits a bare unitary completion. The rank-one correction $-tav^T$ attains the minimum in both operator and Frobenius norms on the boundary. Shrinking $Y$ slightly at fixed $X$ approaches the infimum for the strict limits.
+
+Using $A_U=433.628$ as the upper budget envelope gives $0.41645721210<t<0.41645721212$ by interval arithmetic. Decreasing $A_U$ shrinks $B$ proportionally, so the full budget-allowed family requires **$\|C_A\Delta\|_{\rm op}>4.3832\times10^{-30}\,\mathrm{GeV}^{-2}$**. For example, at fixed $A_U=400$, $0.42293691196<t<0.42293691198$. This bound applies to coefficients that add directly to the original operator at $2\,\mathrm{GeV}$. Contributions of different chirality or with different hadronic matrix elements require matching to the corresponding decay amplitudes.
+
 Does the color–weak splitting allow arbitrary relative gauge thresholds? For $0<\epsilon<1$, write $\Delta_i$ for the heavy gauge vector, ghost and eaten Goldstone contribution to $\alpha_i^{-1}-3\alpha_{567}^{-1}$ in $\overline{\mathrm{MS}}$ at $\mu=gf$. Here $i=1,2,3$ denotes the grand-unified normalization of hypercharge, weak isospin and color. The massive real generators have indices $(1701,1699,1698)$. For example, the direct mass calculation gives $(\Delta_1-\Delta_2,\Delta_2-\Delta_3)=(-4.17520\ldots,-4.63284\ldots)$ at $\epsilon=1/100$ and $(5.98260\ldots,-22.40898\ldots)$ at $\epsilon=1/10$.
 
 One combination is independent of the two tree mass determinants. Each split five gives a color triplet with real indices $(2/5,0,1)$ and a weak doublet with $(3/5,1,0)$. Each component has $5T_1-3T_2-2T_3=0$, so it cancels even if their masses differ. The remaining active generators give the exact expression
