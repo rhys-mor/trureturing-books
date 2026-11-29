@@ -556,6 +556,14 @@ $$
 $$
 The last step uses $p>1/2$. Across both normal-order NuFIT 6.1 boxes, any model realizing the exact electron inverse zero must therefore change the light-neutrino mass matrix by more than $4.7250\,\mathrm{meV}$. This bound is uniform in the lightest mass and assumes a fixed charge line and three active states. [Oscillation inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
 
+How far must the charge line rotate from the electron if the normal-order masses and measured mixing magnitudes stay fixed? Write $p_i=|U_{ei}|^2$ and let $q_i$ be the mass-eigenstate weights of the new charge line. Allow the two Majorana phases to vary. Closure requires $q_1/m_1\le q_2/m_2+q_3/m_3$, hence $q_1<1/2$. The overlap of the new line with the electron is at most $\sqrt{p_1q_1}+\sqrt{(1-p_1)(1-q_1)}$. Throughout the two NuFIT 6.1 boxes every viable charge line must therefore carry more than $2.4395\%$ of its weight outside the electron direction. This gives a separate test when the mass matrix is held to the observed masses and mixing magnitudes.
+
+For fixed masses one can compute the minimum tilt exactly. Set $k=(m_2/m_1,-1,-m_2/m_3)$. For the normal-order inputs above the largest attainable squared electron overlap is
+$$
+\min_{0\le u<1}\sum_i\frac{p_i}{1+u k_i}.
+$$
+Weighted Cauchy–Schwarz gives this upper bound. At the minimizing $u$, take $q_i$ proportional to $p_i/(1+uk_i)^2$. The first inverse-mass side then equals the sum of the other two, allowing the triangle to close. At the 6.1 IC24 best fit and $m_1=3,10,50\,\mathrm{meV}$, the minimum weights outside the electron are approximately $19.3294\%,6.6178\%,3.4881\%$, respectively. A model that fixes the Majorana phases may require a larger tilt. [NuFIT 6.1 inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
