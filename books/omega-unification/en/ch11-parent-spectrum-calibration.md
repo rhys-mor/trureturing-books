@@ -207,6 +207,14 @@ W(e)=\frac{G_NQ^2\sqrt r}{24}\sqrt{1-\frac{2\delta}{e}}\left[eD_hD_s+\delta(D_h+
 $$
 Throughout this interval $D_h>\sqrt r(D_s+1/2)$, so the largest wave always connects the distinguished species to the equally weighted superposition of the others. Its phase-space factor grows with energy. The bracket grows as well, since its derivative is $D_hD_s-(\delta/e)^2>0$. Thus $W$ reaches $1/2$ only at $E=Q$. At $E=Q/2$ it lies between $0.12778$ and $0.12782$, and its unique crossing of $1/4$ occurs at $0.7044<E/Q<0.7045$. The minimizer at the cutoff is feasible on the full interval and retains its uniqueness up to species permutation.
 
+For the $A_U=400$, $Q=gf$, $N=90864$ optimal assignment, consider elastic scattering of one distinguished scalar and one residual scalar, both of mass $m$. In the Einstein tree truncation with zero mixed potential quartic, the two outgoing species are distinguishable. Their differential cross section has an angular zero. Set $v=-t/Q^2=(e-2\delta)(1-\cos\theta)/2$, where $\theta$ is the scattering angle of the distinguished scalar, $e=E^2/Q^2$ and $\delta=2m^2/Q^2$. Including the minimal graviton exchange, the amplitude for $v>0$ is
+$$
+\frac{\mathcal M}{8\pi G_N Q^2}
+=\frac{(e-\delta)^2-\delta^2/2}{v}-(e-\delta)
++\frac{\delta(D_h+D_s-2)-v(D_hD_s-1)}{6}.
+$$
+It decreases strictly from the forward pole. At a unique energy $0.08657<E/Q<0.08708$ the backward amplitude vanishes. Below that energy the physical angular range is free of zeros. At each higher energy up to $Q$, destructive interference gives one interior zero. At $E=Q$ it is at $0.9818<\cos\theta<0.9820$. An independent mixed contact interaction contributes to the amplitude and can shift this zero.
+
 Suppressing transitions between disjoint species sets still leaves elastic scattering of the dominant field $H$. Take $E=Q$ about the flat symmetric vacuum and set $\kappa=0$ in its Jordan-frame quartic potential $\kappa H^4/4!$. Subtract from the $HH\to HH$ tree amplitude the minimally coupled amplitude at the same mass and Newton constant. The finite remainder is independent of the scattering angle,
 $$
 \Delta\mathcal M=(24\zeta_H^2-20\zeta_H)m^2/\bar M_P^2,\qquad \bar M_P^{-2}=8\pi G_N .
