@@ -183,6 +183,24 @@ Rank two requires the orthogonal residual to vanish. This holds exactly when one
 
 For example, with $A=D=b=1,\ c=0,\ \beta=0,\ \gamma=1/2$, the residual diagonal is $B=1-4|\alpha|^2/3$. Thus the minimum rank is three for $|\alpha|<\sqrt3/2$ and two at equality. Above that threshold there is no common state. For $d=8$ and $\alpha=19/20$, all eight Fourier probabilities are positive, while $B=-61/300$. These criteria and examples are hand derivations for the finite model. [Derivation, singular witnesses, and exact reproduction](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7248348825)
 
+### D.3.3 Aliasing at Lag Three in Dimension Six {#sec-ou-appd-six-dimensional-fourier}
+
+In $\mathbb Z_6$, lag three and lag minus three coincide for four consecutive coordinates. Write $\alpha,\beta$ for the unnormalized coefficients at lags one and two and $2\delta$ for the real coefficient at lag three. The Gram matrix of trace $S$ must satisfy $\operatorname{Re}M_{03}=\delta$. To test feasibility, seek a realization of $\alpha,\beta,\gamma$ for some $\gamma$ on the chord
+
+$$
+\operatorname{Re}\gamma=\delta,\qquad |\gamma|\le AD.
+$$
+
+Apply D.3.2 where $|\gamma|<AD$ and D.3.1 where $|\gamma|=AD$. The minimum over the feasible candidates gives the minimum rank for the six-dimensional readout. This follows from Fourier inversion because all other nonzero lags retain distinct indices.
+
+When $c=0$ and $b>0$, the zero population forces row and column $2$ to vanish. Then $\alpha=M_{01}$ and $\beta=M_{13}$. Take the Schur complement at the pivot $b$ of coordinate $1$. The endpoint diagonals become $U=A^2-|\alpha|^2/b$ and $V=D^2-|\beta|^2/b$. The off-diagonal entry becomes $z=M_{03}-\alpha\beta/b$. A common state exists exactly when
+
+$$
+U,V\ge0,\qquad \bigl(\delta-\operatorname{Re}(\alpha\beta/b)\bigr)^2\le UV.
+$$
+
+The readout fixes the real part of $z$. Its imaginary part can be chosen so that $|z|^2=UV$, giving a complement of rank at most one. Including the pivot $b$ gives rank at most two, with rank one attainable exactly when $U=V=0$. For example, with $A=D=b=1$ and $\alpha=\beta=\delta=0$, the choice $M_{03}=i$ gives a rank-two state with a uniform readout. In $d\ge7$, a uniform readout on the same three-site support also forces $M_{03}$ to vanish, giving minimum rank three. In dimension six, the choice $\alpha=\beta=1$ and $\delta=0$ is infeasible even though all Fourier probabilities $(7,3,1,3,1,3)/18$ are positive. These criteria and witnesses are hand derivations for the finite model.
+
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
 
 The smallest cyclic dimension for fourteen sites is $183$. Fourteen sites need $14\cdot13$ distinct nonzero differences, and the support $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ in $\mathbb Z_{183}$ realizes them all. For fifteen sites, the smallest dimension lies in $[223,255]$. The upper witness in $\mathbb Z_{255}$ is $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$, with $210$ distinct directed differences.
