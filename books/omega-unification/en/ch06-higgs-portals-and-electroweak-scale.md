@@ -837,6 +837,23 @@ Allowing **freely located continuum cutoffs** in the historical top-only eight-r
 
 Tightening the restored-nine-mass eight-row continuum brackets (`PROVED / CERT`, [proof & certificate supplement #3429](https://github.com/the-omega-institute/trureturing-books/issues/3429#issuecomment-7252900870)): at caps $(M,10M,M_P,\infty)$, closed continuum interpolation, analytic half-line tails, and exact finite-node moment equations narrow the atomic and profile intervals $(b_-^*,I_-^*)$ strictly inside every published `#3083` bracket to $(3.1431\times10^{11},3.204\times10^{11})$ / $(2.427\times10^{11},2.452\times10^{11})$, $(2.3008\times10^{8},2.345\times10^{8})$ / $(1.2035\times10^{8},1.219\times10^{8})$, $(110250,112250)$ / $(302980,304880)$, and $(62015,63070)$ / $(302300,304190)$ for the background top, and to $(3.1277\times10^{11},3.186\times10^{11})$ / $(2.5298\times10^{11},2.555\times10^{11})$, $(4.9770\times10^{8},5.070\times10^{8})$ / $(3.148\times10^{8},3.181\times10^{8})$, $(54730,55740)$ / $(29665,30200)$, and $(27670,28180)$ / $(29475,30000)$ for the $172.5\,\mathrm{GeV}$ pole top, with every interval attaining relative width strictly below $2\%$ measured from its lower endpoint.
 
+On the same restored-nine-mass eight-row benchmark ledger reproduced entrywise from `#3083` / `#3429`, all sixteen continuum brackets tighten strictly inside their predecessors with relative widths below $0.25\%$ (CERT). Atomic cost is $b_-^*$ and profile cost is $I_-^*$.
+
+| Top convention | Cutoff cap | Atomic cost | Profile cost |
+| --- | --- | --- | --- |
+| Background top | $M$ | $(318857000000,319294000000)$ | $(244036000000,244249000000)$ |
+| Background top | $10M$ | $(233480000,233772000)$ | $(121094000,121200000)$ |
+| Background top | $M_P$ | $(112107,112245)$ | $(304624,304826)$ |
+| Background top | $\infty$ | $(62935,63012)$ | $(303972,304125)$ |
+| Pole top | $M$ | $(317359000000,317800000000)$ | $(254353000000,254579000000)$ |
+| Pole top | $10M$ | $(503048000,503721000)$ | $(316424000,316645000)$ |
+| Pole top | $M_P$ | $(55652,55720)$ | $(30067,30141)$ |
+| Pole top | $\infty$ | $(28082,28118)$ | $(29903,29933)$ |
+
+The Planck-to-half-line profile gap $I_-^*(M_P)-I_-^*(\infty)$ lies in $(499,854)$ for the background top and $(134,238)$ for the pole top, while the atomic ratio $b_-^*(M_P)/b_-^*(\infty)$ lies in $(1.779,1.784)$ and $(1.979,1.985)$, respectively (CERT). The atomic escape space has dimension three; vanishing absolute profile area allows two signed escape directions, and the negative-area objective also permits a one-sided Higgs correction. Both finite-cap costs converge monotonically to the half-line infima as the cap tends to $\infty$ (PROVED).
+
+Extending the light-quark box above with $m_t\in[171.5,173.5]\,\mathrm{GeV}$ around the nominal $172.5\,\mathrm{GeV}$ pole top, an exact five-node projected atomic witness combined with the three-direction high-node limiting correction at the corner $(m_u,m_d,m_s,m_t)=(0.0015,0.0038,0.080,173.5)\,\mathrm{GeV}$ yields $b_-^*(\infty)<16953$ (CERT). On any mass domain containing this corner, this excludes a uniform $18000$ half-line atomic floor; comparison with $1000$ times the historical half-line optimum and uniform bounds on the remaining box remain open (OPEN). [#3517](https://github.com/the-omega-institute/trureturing-books/issues/3517#issuecomment-7253984670)
+
 ## 6.4 The Low-Energy Collider Pinch: Equal-Depth Vacua, Gluon Fusion, $Z$ Width, CLEO, and OPAL {#sec-ou-ch06-s04}
 
 The final tightening of the vise comes from low energy itself. Re-balancing the one-loop gravitational and vacuum heat trace in the broken electroweak phase (developed in [Chapter 11](ch11-induced-gravity-and-dark-energy.md)) inserts light scalar partners at the top, five light-quark, and $W$-boson mass layers. Every one of these partners confronts precision collider measurements directly:
