@@ -845,6 +845,18 @@ Can the color triplets and weak doublets receive independently chosen masses in 
 
 Let $R$ collect the residuals in the potential above and let $L$ be their derivative normal to the vacuum orbit. Since $L$ is injective, for each target mass-squared matrix $K$ one can choose a sufficiently small $c>0$ and an equivariant polynomial matrix $P$ such that $2L^\dagger[cI+P(v)^\dagger P(v)]L=K$. The potential $c\|R\|^2+\|P R\|^2$ then has exactly the original orbit as its global minimum set, and every eaten tangent mode lies in the kernel of its Hessian. For fermions the target is a complex symmetric bilinear form, which can give the conjugate pairs mass while leaving the three net chiral generations. This construction reduces tree-level mass selection to representation constraints under the stabilizer. The required operator degrees, the sizes of their coefficients, and control of quantum corrections require separate calculations.
 
+How strong must the scalar–fermion interactions be to realize the fitted masses? For the one-loop fit at $\epsilon=1/100$ and $\alpha_{567}^{-1}=500$, take $M$ to be the full complex symmetric Weyl mass matrix at the vacuum. In canonically normalized real scalar coordinates $\phi_a$, define $Y_a=\partial M/\partial\phi_a$ and $\eta_{\rm vac}=\|\sum_aY_aY_a^\dagger\|_{\rm op}/(16\pi^2)$, including Goldstone directions. These derivatives depend on every operator contributing to the mass. Gauge covariance fixes them along the gauge orbit even when its behavior in the normal directions is freely adjustable.
+
+There is no invariant fermion bilinear in the parent representation. Consequently the quadratic Casimir acting on $M$ is bounded below by the fundamental value $C_F=(567^2-1)/(2\cdot567)$. On the other hand, the squared length of any unit-normalized gauge generator acting on the three scalar expectations is at most $17 f^2$. Differentiating the covariance relation along orthogonal orbit directions and taking traces therefore gives
+$$
+\eta_{\rm vac}\ \ge\
+\frac{C_F\,\|M\|_{\rm HS}^2}
+{16\pi^2\cdot796635\cdot17f^2}.
+$$
+The denominator counts all $796635$ Weyl components. Each Dirac mass contributes two equal singular values. The additional five multiplets alone contribute $2\cdot3315(2+3r^2)(\rho gf)^2$ to the squared Hilbert–Schmidt norm. Thus the benchmark requires $\eta_{\rm vac}>1.15260$, even with arbitrarily high polynomial degree.
+
+For a fixed splitting and the same measured inputs, increasing $A_U=\alpha_{567}^{-1}$ raises the common fitted mass exponentially. The bound from the extra fives is proportional to $\exp(72\pi A_U/14918)/A_U$. On its increasing branch it reaches unity at $A_U\simeq489.19$. This excludes the benchmark for a model requiring $\eta_{\rm vac}\le1$. The bound tests a local interaction budget at the broken vacuum. The two-loop beta function of the unbroken renormalizable theory uses the coefficients of its dimension-four interactions.
+
 Choose one color coordinate and one weak coordinate. Write $x,y,z$ for the corresponding gauge-field amplitudes in $A,B,C$, using the conjugate-representation generator in $C$. With the kinetic normalization above, the squared-mass matrix $H$ in units of $(gf)^2$ has quadratic form $|x-z|^2+(|qy-pz|^2+|py-qz|^2)/2$. Both real generators for each coordinate pair have the same spectrum and decouple from the other channels. Let $\lambda$ be the smallest root of
 
 $$
