@@ -423,19 +423,67 @@ $$
 
 The last step is the integer comparison $7249\cdot40000=289960000<301989888$. Thus $D_{\mathrm{off},H}\le D_{\mathrm{off}}\le D_{\mathrm{off},H}+Z_H$, while the multiplicity component retains $E_H\le E\le E_H+W_H$; its conservative envelope decays only as $O(\log^2 H/H)$. The faster localization tail comes from the defect kernel's two squared-modulus denominators and supplies no corresponding error rate for simplicity. Computing the finite parts still requires a certified complete zero table and accurate multiplicities; a vanishing localization defect in that table bounds the total localization defect by $Z_H$. This tail estimate requiring no RH assumption and the rational comparison are manual derivations, not separately checked in Lean, and do not constitute an independent localization proof.
 
-**Trial sequences and simplicity up to finite height (manual consequence).** Return to the externally verified RH localization. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+**From a total defect budget to finite-height constraints (manual derivation).** A small positive defect also has geometric content. Still without assuming RH, suppose the following upper bound for all zeros has been independently certified:
+
+$$
+0\le\Delta:=S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}
+\le\varepsilon,\qquad \varepsilon\ge0.
+$$
+
+Fix $T>0$. Nontrivial zeta zeros are nonreal: for $0<s<1$, the alternating series $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}>0$, by pairing adjacent odd and even terms, while $\eta(s)=(1-2^{1-s})\zeta(s)$. Given a zero with $|\operatorname{Im}\rho|\le T$, choose between it and its height- and multiplicity-preserving reflection $1-\bar\rho$ so that the real part is at most $1/2$, then retain its distinct conjugate. Both squared moduli are at most $T^2+1/4$, so its multiplicity $m$ satisfies
+
+$$
+\begin{aligned}
+\Delta&\ge E\ge\frac{2m(m-1)}{T^2+1/4},\\
+m&\le\frac{1+\sqrt{1+2\varepsilon(T^2+1/4)}}2.
+\end{aligned}
+$$
+
+Thus $\varepsilon<4/(T^2+1/4)$ excludes all multiple zeros up to that height. This threshold does not require prior critical-line localization: reflection selects the smaller denominator, while conjugation supplies two distinct zeros. Their roles must be kept separate.
+
+The localization budget retains the complete four-point orbit. Let $\rho=\beta+i\gamma$ be off the critical line, with multiplicity $m$, and write $x=\beta-1/2$, $u=\gamma^2>0$, $A=|\rho|^2$ and $B=|1-\rho|^2$. The contributions of the four distinct zeros $\rho,\bar\rho,1-\rho,1-\bar\rho$ give
+
+$$
+\begin{aligned}
+\Delta&\ge2m(m-1)\left(\frac1A+\frac1B\right)
+       +\frac{8mx^2}{AB},\\
+AB&=P(u,x^2),\\
+P(u,y)&:=(u+1/4+y)^2-y>0
+ \quad(0\le y<1/4).
+\end{aligned}
+$$
+
+The factor $1/2$ in the definition of $D_{\mathrm{off}}$ is already included; discarding the nonnegative multiplicity term retains the localization cost. Positivity of the denominator also follows directly from $P(u,y)=(u+1/4-y)^2+4uy>0$. For $0\le z\le y<1/4$ and $0<u\le v$, the two common-denominator identities are
+
+$$
+\begin{aligned}
+yP(u,z)-zP(u,y)
+ &=(y-z)\bigl[(u+1/4)^2-yz\bigr]\ge0,\\
+P(v,z)-P(u,z)&=(v-u)(v+u+1/2+2z)\ge0.
+\end{aligned}
+$$
+
+Consequently $y/P(u,y)$ increases with $y$ and decreases with $u$. For any $0<\delta<1/2$, a zero with $|x|\ge\delta$ and $|\gamma|\le T$ must satisfy
+
+$$
+\begin{aligned}
+\Delta&\ge m Q(\delta,T)\ge Q(\delta,T),\\
+Q(\delta,T)&:=\frac{8\delta^2}
+ {(T^2+1/4+\delta^2)^2-\delta^2}.
+\end{aligned}
+$$
+
+Hence $\varepsilon<Q(\delta,T)$ confines every zero up to that height to $|\operatorname{Re}\rho-1/2|<\delta$. The strict thresholds account for the boundary: among abstract symmetric point sets with multiplicities, a critical-line conjugate pair of double points at height $T$ attains the simplicity threshold, and a simple four-point orbit at height $T$ and offset $\delta$ attains the localization threshold. This asserts no such zeros of zeta. The budget alone therefore does not justify including equality in the upper-budget thresholds. For fixed $\delta$, the thresholds are asymptotic to $4/T^2$ and $8\delta^2/T^4$, respectively. A total defect precision sufficient to detect multiplicity can still fall short of the requested localization precision.
+
+These are manual consequences of the decomposition above, not separately checked in Lean. They do not supply $\Delta\le\varepsilon$; evaluating a finite part still requires a complete zero table, actual analytic multiplicities and a tail bound covering the remaining zeros. An arbitrary sublist that is not closed under reflection and conjugation cannot stand in for these complete orbits.
+
+**How trial sequences supply a budget (manual consequence).** Return to the externally verified RH, so that $\Delta=E$. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
 
 $$
 \liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
 $$
 
-then $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$, so $E\le\varepsilon$. A zero of multiplicity $m$ at height $\tau>0$ and its distinct conjugate have the same multiplicity, whence
-
-$$
-E\ge\frac{2m(m-1)}{1/4+\tau^2}.
-$$
-
-Thus, for $T>0$, if $\varepsilon<4/(1/4+T^2)$, every nontrivial zero with $|\operatorname{Im}\rho|\le T$ is simple; if $\varepsilon=0$, all nontrivial zeros are simple. The constant $4$ includes both contributions of a conjugate pair of double zeros. This requires asymptotic control of a sequence of unbounded dimensions: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, simplicity only makes $E=0$; Burnol's lower bound itself supplies no upper bound attaining $C_{\mathrm{Li}}$.
+then $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$, so $\Delta=E\le\varepsilon$ and the multiplicity budget above applies. In particular, $\varepsilon<4/(1/4+T^2)$ guarantees simplicity through height $T$, and $\varepsilon=0$ guarantees simplicity of all nontrivial zeros. This requires asymptotic control of a sequence of unbounded dimensions: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, simplicity only makes $E=0$; Burnol's lower bound itself supplies no upper bound attaining $C_{\mathrm{Li}}$.
 :::
 
 ::: {.remark #rem-appm-li-tail-surplus title="Omitted Li Tails and Finite-Scale Jet Surplus (Manual Derivation)"}
