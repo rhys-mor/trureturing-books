@@ -129,6 +129,13 @@ This chapter has charted the exact flavor boundaries of the 19-point Behrend she
 
 1. **First-principles flavor action**: every successful CKM reconstruction (six-triangle singlet, 28-winding mirror triangle, five-pulse boundary gate, and $(I + T^{16})^{-1}$) still calibrates its flavor tensors, real rotations, or pulse strengths to reference CKM data rather than deriving them from the shell partition function.
 2. **Unified quark-lepton folding**: deriving all quark, charged-lepton, and neutrino masses together with PMNS mixing from a single low-dimensional folding operator—without collapsing $m_u / m_\ell$ or triggering a $10^{34}\;\mathrm{GeV}^2$ heavy-block quartic trace—remains unsolved.
+
+How close can the quark and lepton mass lines lie if one three-dimensional flavor space carries both mixing patterns? Allow an arbitrary unitary identification of the two spaces. Match the three up-quark lines bijectively to the charged-lepton lines and the three down-quark lines bijectively to the neutrino lines, with independent permutations. Measure the angle of normalized lines by $\arccos|\langle v,w\rangle|$ and let $\theta$ be the largest of the six matched angles. For the quark and lepton mixing matrices $V,U$ and the two permutations $\pi,\sigma$, the triangle inequality for projective distance gives
+$$
+2\theta\ge\max_{i,j}
+\left|\arccos|V_{ij}|-\arccos|U_{\pi(i),\sigma(j)}|\right|.
+$$
+Use the book's four quark readout windows and the NuFIT 6.1 ranges for the lepton mixing moduli. Checking all $36$ matchings gives $\theta>16.808^\circ$ for IC23 and $\theta>17.043^\circ$ for IC24. Thus at least one matched line loses more than $8.36\%$ in squared overlap. Even a freely chosen unitary map between the two flavor spaces leaves this much misalignment of mass lines. The bound uses the stated input windows. A high-scale model must also run its parameters to the scales of those inputs. [NuFIT 6.1 mixing matrix](https://www.nu-fit.org/sites/default/files/v61.tbl-mixing.pdf) · [Quark readouts and frozen model](https://github.com/the-omega-institute/trureturing-books/issues/2687#issuecomment-7247972802)
 :::
 
 We have measured the flavor cliffs; yet the second half of Question 3 looms with an older, starker threat. Once quarks and leptons share a unified ledger, **will the proton decay?** The next chapter confronts the dimension-six $QQQL$ operator head-on and measures the exact algebraic and anomaly-inflow price of baryon triality.
