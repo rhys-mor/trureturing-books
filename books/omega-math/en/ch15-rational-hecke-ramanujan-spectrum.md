@@ -388,6 +388,22 @@ Fraction-free integer elimination gives $47$ positive leading principal minors f
 The polynomial is nonnegative everywhere outside the two open windows and vanishes at all six prescribed roots. A positive spectral measure matching the tree moments through order $204$ must therefore give positive mass to the open windows away from the prescribed roots. In particular, a six-regular bipartite graph of girth at least $206$ has an adjacency eigenvalue distinct from the prescribed roots in each open window. The normalized graph trace gives the required moments, and bipartite symmetry reflects an eigenvalue into the other window. The certificate allows any masses at the six roots and requires no Ramanujan bound.
 :::
 
+::: {.example #ex-ch15-hecke-window-moment-threshold title="The Exact Moment Threshold for a One-Sided Punctured Window"}
+Allow mass in the positive window only in the short interval $[89/200,223/500]$, which contains the prescribed conjugate root. Set
+$K=[-6,11/40]\cup[89/200,223/500]\cup[21/40,6]$.
+A probability measure with at most $162$ rational nodes and positive rational weights can match the six-regular tree moments through degree $161$ with every node in the interior of a component of $K$. Adding the degree-$162$ moment makes every positive measure supported on $K$ infeasible.
+
+Use the first-return recurrence in [@ex-ch15-hecke-window-order-204] to set $L(x^{2j})=t_j$, with odd moments zero. Take the generators $x+6$, $6-x$, $(40x-11)(200x-89)$, and $(500x-223)(40x-21)$, and let $w$ range over their $16$ square-free products. For each $w$, compute the leading principal minors of the matrix below by exact arithmetic (NUM).
+
+$$
+G_w=(L(wx^{i+j}))_{0\le i,j\le\lfloor(161-\deg w)/2\rfloor}.
+$$
+
+All these minors are strictly positive. To express a polynomial nonnegative on $K$ as a sum of squares with these weights, pair the odd-multiplicity real roots in each closed gap. Each linear factor in a pair is a convex combination of the two endpoint factors. Their product expands into squared endpoint factors and a nonnegative multiple of the gap weight. Exterior roots give oriented linear factors, and even-multiplicity real roots and positive quadratics give sums of squares. Repeated weights can be absorbed into squares after multiplication, with each term bounded by the original degree. If the moment vector lay on or outside the boundary of the compact moment-curve hull, a separating hyperplane would give a nonzero polynomial nonnegative on $K$ with nonpositive expectation, contradicting strict positivity. Approximate a finite polytope enclosing the vector with rational nodes in the component interiors, then reduce to affinely independent nodes. The resulting linear system gives rational weights.
+
+At degree $162$, the matrix for $(40x-11)(200x-89)$ gains a row and column. The first $80$ leading principal minors stay positive and the $81$st is negative (NUM). The negative quadratic direction gives a polynomial nonnegative on $K$ whose expected value is negative. The threshold applies to the one-sided moment constraints. An adjacency spectrum also requires algebraic-integer eigenvalues and integer multiplicities.
+:::
+
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
 
 Volume V moves from finite arithmetic to the six rational rotations represented by $S_5$, the three free generators of $F_3$ and their inverses. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
