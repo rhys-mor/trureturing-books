@@ -402,6 +402,30 @@ $$
 
 例如取 $\varepsilon=1/7$、$\tan(z/2)=1/5$，$q=i$ 给出 $J=-5184/105625$ 和 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$，$q=-i$ 给出相反的值。若倾角随开隙一起趋零，取 $\tan(z/2)=(\sqrt{389}/25)\varepsilon$，则六次迹的虚部首项为 $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$。两个小因子分别来自上型轻谱隙和倾角。[迹生成定理](https://doi.org/10.1016/0001-8708(76)90027-X) · [共轭相位算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
+**接近共面时的相位灵敏度（手工推导与有理数核验）。** 沿用上面的固定夹角算例，以 $g$、$h$ 分别记上型与下型的次重本征值，并在 $0<g,h<1$ 时固定两个简单谱 $(0,g,1)$ 和 $(0,h,1)$。置 $C=\cos z$、$S=\sin z$、$\rho=CS$、$q=x+iy=e^{i\phi}$。取读数 $M=\operatorname{tr}(P_tB)$、$T=\operatorname{tr}(AB)$、$W=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$。由 $A^2-gA=(1-g)P_t$，三个读数都是可由质量矩阵计算的共同酉不变量。投影的重叠给出 $M=16/25+mC^2$ 和 $T=T_0(M)+k\rho x$，其中 $m=9h/25$、$k=96gh/125$，且
+
+$$
+T_0(M)=M+\frac{144g}{625}+\frac{9gh}{25}
++\frac{31g}{225}\left(M-\frac{16}{25}\right).
+$$
+
+带符号的六次迹给出 $W=-\ell\rho y$，其中 $\ell=(432/3125)g(1-g)h(1-h)$。在内点 $0<z<\pi/2$，取 $(T-T_0(M))/k-iW/\ell$ 的辐角即可局部恢复 $\phi$。以 $(M,T,W)$ 的无权欧氏范数衡量读数误差，记 $a=T_0'(M)=1+31g/225$。对辐角求导得到角度梯度 $\rho^{-1}(ay/k,-y/k,-x/\ell)$。其范数 $\kappa_{\mathrm{arg}}$ 是此辐角公式对任意读数误差的尖锐局部灵敏度。
+
+再限制读数来自该模型，记 $F=(M,T,W)$、$d=\partial_z F$、$p=\rho^{-1}\partial_\phi F=(0,-ky,-\ell x)$。令相位变化率为一，取倾角变化率 $dz=-\rho(d\cdot p)/\|d\|^2$ 可使一阶读数变化最小。此时只剩 $\rho p$ 垂直于 $d$ 的分量。因此尖锐灵敏度为 $\kappa_{\mathrm{valid}}=\|d\|/(\rho\|d\times p\|)$。$d$ 的第一坐标为 $-2m\rho$，所以内点的叉积非零。
+
+在 $z=0$ 或 $z=\pi/2$ 的一侧趋近端点，$d$ 趋于 $\pm(0,kx,-\ell y)$。两个极限切方向张成 $T,W$ 读数平面，且 $\|d\times p\|$ 趋于 $k\ell$。于是
+
+$$
+\begin{aligned}
+\lim_{\rho\to0^+}\rho^2\kappa_{\mathrm{valid}}^2
+ &= \frac{y^2}{k^2}+\frac{x^2}{\ell^2},\\
+\lim_{\rho\to0^+}\rho^2\kappa_{\mathrm{arg}}^2
+ &= \frac{y^2}{k^2}+\frac{x^2}{\ell^2}+\frac{a^2y^2}{k^2}.
+\end{aligned}
+$$
+
+因此，在固定谱下，两种灵敏度均按 $1/(CS)$ 增长。相位非实时，附加项来自梯度的 $M$ 分量，它垂直于极限切平面。在端点处，轻质量线的投影与 $q$ 无关。取 $g=1/3$、$h=2/5$、$\tan(z/2)=3/10$、$q=(3+4i)/5$ 作有限检验。置 $r=	an(z/2)$、$\eta=1/10000$，用凯莱旋转 $q\mapsto q(1+i\eta)/(1-i\eta)$ 增加相位，并按上面的最小化方向 $dz$ 更新倾角坐标 $r\mapsto r+(1+r^2)dz\,\eta$。直接计算有理矩阵迹可见，调整倾角后的相位弦长与读数变化之比大于固定倾角时的值。平方比值从约 $703.42$ 增至 $1226.56$，与 $\kappa_{\mathrm{valid}}^2$ 的相对差小于百分之一。
+
 **十阶距离的手工推导与精确有理运算（ARGUED / NUM）。** 让两个轻谱隙同时闭合。仍用上述 $t,v,n,b,s$，取 $a=\varepsilon/2+(29/48)\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$、$A=P_t+\varepsilon P_c$、$B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C,S$ 由凯莱坐标 $\varepsilon/2$ 给出。两组 CKM 模平方仍逐项相等，有向四元积的首项分别为 $\mp(18/125)\varepsilon^2$。记共同酉对齐的平方成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。
 
 对充分小的正 $\varepsilon$，最优法线相位及平方距离为

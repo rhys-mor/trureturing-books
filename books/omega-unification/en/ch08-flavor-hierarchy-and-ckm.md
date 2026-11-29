@@ -403,6 +403,30 @@ The least total degree of a common-unitary invariant polynomial that detects thi
 
 For example, take $\varepsilon=1/7$ and $\tan(z/2)=1/5$. The phase $q=i$ gives $J=-5184/105625$ and $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$, and $q=-i$ gives their opposites. If the tilt shrinks with the gap along $\tan(z/2)=(\sqrt{389}/25)\varepsilon$, the leading term of the imaginary trace is $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$. One small factor comes from the light up-type gap and the other from the tilt. [Trace-generator theorem](https://doi.org/10.1016/0001-8708(76)90027-X) · [Conjugate-phase example and replay](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
+**Phase sensitivity near coplanarity (hand derivation and rational check).** In the fixed-angle example above, write $g$ for the up-type middle eigenvalue and $h$ for the down-type one. Hold the simple spectra $(0,g,1)$ and $(0,h,1)$ fixed with $0<g,h<1$. Put $C=\cos z$, $S=\sin z$, $\rho=CS$, and $q=x+iy=e^{i\phi}$. Use the readings $M=\operatorname{tr}(P_tB)$, $T=\operatorname{tr}(AB)$, and $W=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$. Since $A^2-gA=(1-g)P_t$, all three readings are common-unitary invariants available from the mass matrices. The projector overlaps give $M=16/25+mC^2$ and $T=T_0(M)+k\rho x$, where $m=9h/25$, $k=96gh/125$, and
+
+$$
+T_0(M)=M+\frac{144g}{625}+\frac{9gh}{25}
++\frac{31g}{225}\left(M-\frac{16}{25}\right).
+$$
+
+The signed sextic trace gives $W=-\ell\rho y$, with $\ell=(432/3125)g(1-g)h(1-h)$. In the interior $0<z<\pi/2$, the argument of $(T-T_0(M))/k-iW/\ell$ recovers $\phi$ locally. For errors measured by the unweighted Euclidean norm of $(M,T,W)$, put $a=T_0'(M)=1+31g/225$. Differentiating the argument gives the angular gradient $\rho^{-1}(ay/k,-y/k,-x/\ell)$. Its norm $\kappa_{\mathrm{arg}}$ is the sharp local sensitivity of this formula to arbitrary reading errors.
+
+To measure changes between valid readings of the model, write $F=(M,T,W)$, $d=\partial_z F$, and $p=\rho^{-1}\partial_\phi F=(0,-ky,-\ell x)$. For a unit phase change, varying the tilt minimizes the first-order reading change at $dz=-\rho(d\cdot p)/\|d\|^2$. Indeed the residual is the component of $\rho p$ perpendicular to $d$. The resulting sharp sensitivity is $\kappa_{\mathrm{valid}}=\|d\|/(\rho\|d\times p\|)$. The first coordinate of $d$ is $-2m\rho$, so the cross product is nonzero in the interior.
+
+At either $z=0$ or $z=\pi/2$, $d$ tends to $\pm(0,kx,-\ell y)$. The two limiting tangent directions span the plane of the $T,W$ readings, and $\|d\times p\|$ tends to $k\ell$. Thus
+
+$$
+\begin{aligned}
+\lim_{\rho\to0^+}\rho^2\kappa_{\mathrm{valid}}^2
+ &= \frac{y^2}{k^2}+\frac{x^2}{\ell^2},\\
+\lim_{\rho\to0^+}\rho^2\kappa_{\mathrm{arg}}^2
+ &= \frac{y^2}{k^2}+\frac{x^2}{\ell^2}+\frac{a^2y^2}{k^2}.
+\end{aligned}
+$$
+
+Both sensitivities therefore grow as $1/(CS)$ at fixed spectra. For a nonreal phase the extra term comes from the $M$ component of the gradient, perpendicular to the limiting tangent plane. At the endpoints themselves the light projector is independent of $q$. As a finite check, take $g=1/3$, $h=2/5$, $\tan(z/2)=3/10$, and $q=(3+4i)/5$. Set $r=	an(z/2)$ and $\eta=1/10000$. Apply the Cayley increment $q\mapsto q(1+i\eta)/(1-i\eta)$ and the tilt update $r\mapsto r+(1+r^2)dz\,\eta$, using the minimizing $dz$ above. Direct rational matrix traces give a larger phase-chord-to-reading ratio with the tilt adjustment than at fixed tilt. The squared ratio rises from about $703.42$ to $1226.56$, within one percent of $\kappa_{\mathrm{valid}}^2$.
+
 **Tenth-order distance by hand derivation and exact rational arithmetic (ARGUED / NUM).** Now close both light gaps. Keep $t,v,n,b,s$ from the preceding example and set $a=\varepsilon/2+(29/48)\varepsilon^3$, $c=(v+an)/\sqrt{1+a^2}$, $A=P_t+\varepsilon P_c$, and $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$, where $C,S$ use Cayley coordinate $\varepsilon/2$. The CKM squared moduli still agree entry by entry, and the signed quartets have leading terms $\mp(18/125)\varepsilon^2$. Define the common-unitary alignment cost $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$.
 
 For sufficiently small positive $\varepsilon$, the optimal normal phase and squared distance are
