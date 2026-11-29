@@ -592,6 +592,14 @@ It is attained on the isolated row using only masses $L$ and $bL$, with squared 
 
 The same sterile-mass budget bounds a CP observable. For the ordinary Standard Model type-I seesaw, take the leading hierarchical limit $M_1\ll M_2,M_3$ of the total lepton–antilepton decay asymmetry $\epsilon_1$ of the lightest sterile state. With $v_0=174\,\mathrm{GeV}$, the Davidson–Ibarra inequality reads $|\epsilon_1|\le3M_1(m_{\max}-m_{\min})/(16\pi v_0^2)$. In inverted ordering the light gap is $\sqrt{m_3^2+|\Delta m^2_{32}|}-m_3$, which decreases with $m_3$. With the same $\mathcal H\le(1\,\mathrm{TeV})^2$ budget, both quoted oscillation input boxes therefore give $|\epsilon_1|<2.258\times10^{-9}$ for the electron lift, $|\epsilon_1|<7.217\times10^{-10}$ for the muon lift and $|\epsilon_1|<9.143\times10^{-10}$ for the tau lift. These are bounds on the flavor-summed decay asymmetry in this limit. A prediction of the final baryon abundance requires the thermal history and flavor-dependent reaction rates. [Hierarchical decay bound](https://arxiv.org/abs/hep-ph/0202239) · [Standard Model three-flavor normalization](https://arxiv.org/abs/1502.01352)
 
+How much additional Higgs sensitivity is necessary for a specified total decay asymmetry? Keep the same nondegenerate light spectrum and hierarchical decay formula. Let $C=4\pi^2v_0^2\mathcal H$ and $C_{\min}=\sum_{i=1}^3 m_{(i)}M_{4-i}^3$ at the given masses. Express the asymmetry as a fraction $f$ of the Davidson–Ibarra ceiling, so $0\le f\le1$. Then
+
+$$
+C-C_{\min}\ge M_1^3m_{\min}\frac{1-\sqrt{1-f^2}}{2}.
+$$
+
+To see the cost, put $R=X+iY$ and set $A=\sum_i m_iX_{i1}^2$, $B=\sum_i m_iY_{i1}^2$. The imaginary part of the first column costs at least $M_1^3B$ above the minimum. Subtracting $m_{\min}m_{\max}$ inside the CP numerator and applying Cauchy–Schwarz gives $f\le2\sqrt{AB}/(A+B)$. Column orthogonality gives $A+B\ge m_{\min}$. Requiring half of the decay ceiling thus costs at least $0.06698M_1^3m_{\min}$ above the trace minimum, and requiring nine tenths costs at least $0.28205M_1^3m_{\min}$.
+
 ## 6.2 All-Inertia Spectral-Width Exclusion and the Exact Rank-Five Floor for Neutral Traceless Portals {#sec-ou-ch06-s02}
 
 Turning to the two-flavor continuous-arc and edge-preserving finite-subdivision ($h \le 0.01$) heavy scalar system yields the two sharpest ultraviolet portal theorems of the volume.
