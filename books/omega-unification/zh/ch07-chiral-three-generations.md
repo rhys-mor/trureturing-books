@@ -411,6 +411,21 @@ $$
 
 因此最大可达概率是 $576z^3-1344z^2+1008z-239$ 的最大根 $\rho\approx0.97394996$。连正定源 $0.99xx^*+0.01I/3$ 也不可达，其目标概率为 $149/150$。当 $0<|t|<1/2$ 时，第七个词垂直于前六词的分量长为 $|t|/\sqrt{108}$。若要求 $p\ge0.99$，沿这个方向优化振幅所得的第七个系数的最小模为 $\kappa/|t|$，其中 $1.38828<\kappa<1.38829$。[投影计算与有限精度下的最小系数](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7246381417)
 
+上面的 $3/|t|$ 是为一条指定射线付出的代价。对同一族制备，哪个迹一源迫使第七个系数最大？固定 $0<|t|<1/2$，记 $c_7$ 为 $d_t^2$ 的系数，$C_t(S)$ 为生成 $S$ 的所有七词复振幅中 $|c_7|$ 的最小值。在所有迹一半正定源上，手工推导给出
+
+$$
+\max_S C_t(S)=\frac{3(1+\sqrt3)}{|t|}.
+$$
+
+要把混合源也计入，先把前述加权和写作 $\operatorname{tr}(HX)=tc_7/6$，其中 $H$ 是实对称矩阵，对角元为零，$(H_{23},H_{31},H_{12})=(-1,2,-1)/2$。词空间包含所有复转置对称矩阵：对角元已可任取，$d_t$ 与 $ud_t+d_tu$ 的非对角三元组分别正比于 $(1,1,1)$ 和 $(5,4,3)$，而 $d_t^2$ 的加权和非零，补足第三个方向。取谱分解 $S=\sum_j\lambda_j z_jz_j^*$，本征向量正交归一。任取三个符号 $\epsilon_j=\pm1$，对称振幅 $X=\sum_j\epsilon_j\sqrt{\lambda_j}\,z_jz_j^{\mathsf T}$ 都生成同一个 $S$。对八种符号组合取平均，$|\operatorname{tr}(HX)|^2$ 的交叉项相消，故
+
+$$
+\frac{t^2 C_t(S)^2}{36}\le\sum_j\lambda_j|z_j^{\mathsf T}Hz_j|^2
+\le\operatorname{tr}(H^2S).
+$$
+
+$H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以右端仅当 $S$ 为向量 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线上的正交投影时才达到 $\|H\|_{\rm op}^2$。这条射线在上述对易子的像平面之外，因此该投影的所有因子都只差整体相位。每个因子的加权和取模都等于 $\|H\|_{\rm op}$，故上界可达，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+
 **七个词的条件数（`ARGUED`）。** 从振幅反求七个系数时，误差会放大多少？先固定各词的尺度，令 $u=U/\operatorname{tr}U$、$d=D/\operatorname{tr}D$，以 $Wc$ 表示系数为 $c\in\mathbb C^7$、按 $I,u,d,u^2,ud,du,d^2$ 排列的振幅。系数取欧氏范数，振幅取 Frobenius 范数。在上型第 $2{,}345{,}666$ 个零点与下型第 $964{,}890$ 个零点的两个制备盒内，$W$ 的最小奇异值大于 $0.000155736$，最大与最小奇异值之比介于 $17092.48$ 与 $17092.53$ 之间。用区间包住七个词，再对舍入后的词计算Gram 矩阵，以精确的行列式符号即可核对这些界。因此，词空间中两个振幅的系数差满足 $\|\Delta c\|_2\le\|\Delta X\|_F/\sigma_{\min}(W)$。给定协方差后，每个容许因子 $X=Wc$ 都满足 $\|c\|_2\le\sqrt{\operatorname{tr}S}/\sigma_{\min}(W)$，因为 $\|X\|_F^2=\operatorname{tr}S$。协方差仍允许每个非零因子取任意整体相位。[条件数证书与推导](https://github.com/the-omega-institute/trureturing-books/issues/1771#issuecomment-7236486034)
 
 这个估计还给出了所有半正定源都能分解的邻域。在同一组源坐标内扰动 $u,d$，使各自的 Frobenius 误差至多为 $\eta$，并保持半正定且迹为一。各矩阵的算子范数都至多为一，由 $a'b'-ab=(a'-a)b'+a(b'-b)$，每个二次词的误差至多为 $2\eta$。两个一次词与四个二次词合起来给出 $\|W'-W\|_{\mathrm{op}}\le\sqrt{2+4\cdot 2^2}\,\eta$。对单位系数向量取最小值，就得到最小奇异值变化的同一个上界。也可把正奇异值看作对角块为零、非对角块为 $W,W^*$ 的厄米矩阵的本征值，应用[厄米矩阵的本征值扰动界](lean:D5/S3/SpectralTopology/HermitianEigenvaluePerturbation.abs_eigenvalues0_sub_le_norm)。当 $\eta\le 3.67\times10^{-5}$ 时，七个词仍然线性无关，所张空间的复余维仍为二，因而上述分解论证也覆盖奇异的目标源。
