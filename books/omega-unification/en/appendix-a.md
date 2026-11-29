@@ -775,3 +775,35 @@ I(2)&=-\frac{D_1+4D_2}{15}.
 $$
 
 Recovering the two independent integer indices of an even period-five table requires at least two scalar linear readings with integer coefficients. For any nonzero coefficient row $(c_1,c_2)\in\mathbb Z^2$, shifting the index pair by $(c_2,-c_1)$ leaves that reading unchanged. If each reading errs by at most $\varepsilon$, each reconstructed index errs by at most $\varepsilon/3$, with equality for equal errors of the same sign. Per irreducible magnetic block, the $5^4$ flux example in the table gives $(D_1,D_2)=(-7,-2)$, or $(-175,-50)$ in the full box. Dividing out the multiplicity of $25$ gives $I(1)=2$ and $I(2)=1$ from the inverse above. The same contrast works at any finite charge period. At a charge maximizing $|I(a)|$ we have $|D_a|\ge 3|I(a)|$, so vanishing of all the doubling readings forces the index to vanish throughout the period. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3137#issuecomment-7248106800)
+
+## A.10 Shortest-path certificates for transverse squared-edge ratios {#sec-ou-appa-regge-edge-ratios}
+
+Use the periodic lattice and edge-ratio constraints from [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear).
+
+Put $t=\log_r u$ and let $R(t)$ be the largest transverse squared-edge ratio. Exact enumeration gives the following shortest-path upper bounds and shows where they are attained.
+
+| Range of $t$ | $\log_r R(t)$ |
+|---|---:|
+| $[0,1/7]$ | $12t$ |
+| $[1/7,1/6]$ | $1+5t$ |
+| $[1/6,1/3]$ | $11t$ |
+| $[1/3,2/3]$ | $2+5t$ |
+| $[2/3,1]$ | $8t$ |
+| $[1,2]$ | $4+4t$ |
+| $[2,3]$ | $6t$ |
+| $[3,t_*]$ | $6+4t$ |
+| $[t_*,t_*+1]$ | $6+3t+t_*$ |
+
+The enumeration retains path signatures $(m,n)$ that are undominated in total exponent and length. For each terminal edge, take the lower envelope of $m+nt$, then maximize over transverse terminals and the two classes of starting edge. A lexicographic shortest-path computation in $(m,n)$ certifies the truncation. Once the least total exponent for a terminal is attained at length $n_0$, a longer path cannot improve its distance at any $t\ge0$. The shortest-path length assignment from the two-axis start attains the first seven branches and the final branch through $t=39$. The regular-simplex comparison establishes geometric feasibility through $t=12$. Interval checks of Gram determinants for 1,057 local length profiles cover $12\le t\le39$.
+
+A simplex forced by path equality determines the final endpoint $t_*\approx39.8650639493963$. Only the two-axis start can attain the last graph branch. For this start its two maximizing terminal edges are related by a transverse coordinate swap. Write $s$ for the start, $f$ for a maximizing terminal, and $d(e,g)$ for distance in the comparison graph. If $L_s/L_f=r^{d(s,f)}$, then every edge $e$ on a shortest path satisfies $L_e/L_s=r^{-d(s,e)}$. Such edges contain all ten edges of one four-simplex. With its largest squared length normalized to one, the pair order $01,02,03,04,12,13,14,23,24,34$ gives $(q,q,q,q,q,q,q,rq,1,rq)$, where $q=r^{-(t+2)}$. Its shape value is
+$$
+\chi=q^2\left(-\frac3{16}+\frac{3r-r^2}{4}q\right).
+$$
+The endpoint $t_*$ is the unique solution at which this shape value equals $1/16$. At larger $t$ this simplex falls below the shape threshold, so the last graph bound becomes strictly unattainable.
+
+For $39\le t\le t_*$, take a convex combination of the squared lengths $r^{-d(s,e)}$ and $r^{d(e,f)-d(s,f)}$ with weights $3/4$ and $1/4$. The ordered comparisons are linear inequalities in the squared lengths. Both assignments satisfy them and agree at the start and terminal edges, so the mixture retains the extremal ratio. Interval checks over $[39,40]$ give normalized shape values strictly above $1/16$ at all other simplices. Continuity preserves Gram positivity.
+
+The first shape-constrained branch after $t_*$ has slope three. Write $D(t)=6+4t$ for the final graph exponent. If the ratio between its start and terminal is $r^{D(t)-\delta}$, normalize $L_s=1$. The nine free lengths of the forced simplex are then bounded coordinatewise by its profile at $t-\delta$. At the threshold profile the log Gram determinant has positive partial derivatives in those nine lengths. Its concave supporting plane implies a shape value below $1/16$ if $\delta<t-t_*$, since the longest squared length is at least one. Every other transverse pair is bounded by $r^{D(t)-1}$. Thus $R(t)\le r^{D(t)-\min\{t-t_*,1\}}$ for every $t\ge t_*$.
+
+This bound is attained for $t_*\le t\le t_*+1$. Let $n_e$ be the shortest path length from $s$ to $e$ and $\ell_e$ the shortest length from $e$ to $f$, with ties in length broken by total exponent. Put $y=r^{-(t-t_*)}$. Multiply the two assignments at $t_*$ by $y^{\max(n_e-1,0)}$ and $y^{\max(3-\ell_e,0)}$, respectively, and take their equal-weight average. Along every comparison arc each exponent increases by at most one, preserving the ordered comparisons. The forced simplex retains its lengths at $t_*$. Interval checks certify the shape bound for the other local profiles. The terminal log ratio is $6+3t+t_*$. The exact optimum beyond $t_*+1$ remains open.
