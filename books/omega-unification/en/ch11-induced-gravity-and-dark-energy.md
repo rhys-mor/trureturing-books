@@ -551,6 +551,46 @@ Reweighting the spectrum by $e^{-z}$ turns the heat readings into polynomial mom
 
 Interval arithmetic gives a positive width slope at $h_0+0.0049$ and a negative slope at $h_0+0.0052$. The width at the left reading and its tangent bound the maximum from below and above. At that left reading, two positive spectra with the same five heat readings and total weight give vacuum values of about $0.646063618280118$ and $0.646167277824559$. A direct $F(1)$ measurement with absolute error at most $0.000051829772$ distinguishes them. [Proof of strict concavity and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7244278452)
 
+**A squared-mass midpoint where the quadratic correction vanishes (hand derivation and interval calculation in the reduced model).** Fix the inverse cutoff at $1$ and take nine squared masses $z_i=m+(i-4)h$, with $i=0,\ldots,8$ and $0<h<m/4$. Set the bare term to zero. Use the same positive weights in the heat trace $H(t)$ and in the proper-time integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. Here $J_0$ is the vacuum integral with its overall factor suppressed, and $J_1$ uses those same weights. For sufficiently small $h$, the construction below gives two disjoint spectra of total weight $27$ each. They agree in the heat derivatives of orders $0$ through $4$ at $t=1$ and in $J_0,J_1$. Their $J_2$ gap is still positive, and the squared-mass midpoint controls how quickly its halving ratio converges.
+
+Put $x=e^{-ht}$ and $q=e^{-h}$. The total weight and the five heat readings give $(x-1)(x-q)^5$ times a quadratic factor in the weight-difference polynomial. Use
+
+$$
+\begin{aligned}
+d\nu_h(t)&=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}h
+   \left(\frac{2\sinh(h(t-1)/2)}h\right)^5dt,\\
+R_h(t)&=\frac{2(\cosh(ht)-1)}{h^2}
+   +b_h\frac{\sinh(ht)}h+a_h .
+\end{aligned}
+$$
+
+The quadratic factor is $xh^2R_h$, and the matches in $J_0,J_1$ make $R_h$ orthogonal to $1,t$ under $\nu_h$. The positive density and strictly increasing $\sinh(ht)/h$ make the linear system invertible. If $R_h$ changed sign fewer than twice, some affine function times $R_h$ would have fixed sign, contradicting orthogonality. This gives two roots in $0<x<q$. All eight roots are positive, so the polynomial coefficients alternate in sign. Split them by sign and normalize the two spectra to total weight $27$. Evaluating the polynomial at $x=-1$ gives the absolute coefficient sum and hence
+
+$$
+\frac{\Delta J_2(h)}{h^8}
+=\frac{27}{(2\cosh(h/2))^5(4-a_hh^2)}
+ \int_1^\infty t^2R_h(t)\,d\nu_h(t)
+=C(m)+B(m)h^2+O(h^4).
+$$
+
+The moments and normalization are even in $h$. For fixed $|h|\le r<m/4$, differentiating up to four times leaves an integrable bound of $e^{-(m-4r)t}$ times a polynomial. Let $Q(t)=t^2+bt+a$ be the limit of $R_h$, let $d\nu_0=e^{-mt}(t-1)^5t^{-2}\,dt$, and put $N=\int_1^\infty Q^2\,d\nu_0$. The relative quadratic corrections to the density and the normalization are $(t^2+5(t-1)^2)/24$ and $a/4-5/8$, respectively. Replace $t^2$ by $Q$ in the gap integral and divide the quadratic-order term $t^4/12+bt^3/6$ by $Q$. Orthogonality removes its affine remainder and gives
+
+$$
+\begin{aligned}
+C(m)&=\frac{27N}{128}>0,\\
+\frac{B(m)}{C(m)}&=\frac{1}{24N}\int_1^\infty
+ \bigl(8t^2+(2b-10)t+4a-2b^2-10\bigr)Q^2\,d\nu_0 .
+\end{aligned}
+$$
+
+Integration by parts reduces the moments to elementary terms and $E_1(m)=\int_1^\infty e^{-mt}\,dt/t$, which can be bounded using its alternating series tail. The values of $B/C$ are about $72.66615$ at $m=1/2$ and $-0.79370$ at $m=8$. Interval bisection encloses a zero $m_*$ in
+
+$$
+3.8035896123922123893744968<m_*<3.8035896123922123893744971.
+$$
+
+On the tighter interval from the bisection certificate the derivative of $B/C$ is about $-0.586243$ and strictly negative, so the zero is simple and locally unique. Here $C(m_*)\approx7.842479186\times10^{-6}$, the leading ambiguity remains $C(m_*)h^8$, and $\Delta J_2(h)/\Delta J_2(h/2)=256+O(h^4)$. Moving slightly across this midpoint changes the sign of the halving ratio's $h^2$ coefficient $192B/C$ from positive to negative. A Newton term with species-dependent weights requires the coefficients of the individual species.
+
 **Residual ambiguity with two later heat readings (hand derivation in the reduced model).** Suppose the derivatives of orders $0$ through $4$ of the heat trace are known at inverse cutoff $1$, with two further heat values at distinct inverse cutoffs $v_1,v_2>1$. Some choices of the two cutoffs leave distinct positive spectra even after measuring $F(1)$. Take $q=2/3$, squared masses $z_i=1/2-i\log q$ for $0\le i\le8$, zero bare vacuum term and common total weight $27$. Set $r_j=q^{v_j}$. The heat difference is $e^{-t/2}P(q^t)$, where the coefficients of $P$ are weight differences. The total weight and heat readings force $P$ to be a constant multiple of $(X-1)(X-q)^5(X-r_1)(X-r_2)$. Its coefficients alternate in sign. Normalizing the positive and negative parts to total weight $27$ gives a five-layer spectrum and a four-layer spectrum.
 
 On $t>1$, use the probability density proportional to $e^{-t/2}(1-q^t)(q-q^t)^5t^{-3}$. Let $m,b$ be the first and second moments of $q^t$ under this law. Substituting the heat difference into the proper-time integral gives the condition for equal $F(1)$
