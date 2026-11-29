@@ -135,7 +135,7 @@ $$
 
 3. **同一希格斯贯穿夸克、带电轻子与跷跷板中微子（ARGUED / NUM / OPEN）**：在全七零点原封不动地复用上述**原始带夸克希格斯** $h$ 与同一锚定标架，仅对 $Y_e$ 右腿施加单一共享四次滤波（精确轻投影令狄拉克重块与混合块严格归零），即可令全部三枚带电轻子汤川相对极点质量比误差控制在 **$3.56\%$** 以内（相对 $1\,\mathrm{TeV}$ 表 2 跑动中心在 $7.74\%$ 以内）。对投影狄拉克中微子矩阵 $N = Y_\nu^{\mathrm{light}}$ 取单位轻响应（两步中性截断，$\sigma_{\min}(N) \in (0.00191, 0.00216)$，微扰范数 $\|Y_\nu\|_{\mathrm{op}} \in (0.23060, 0.23062)$），并在中性特征标架下固定单一可逆对称常矩阵 $B = -10^9 v^2 M_R^{-1}$，对应的物理惰性 Takagi 质量为 $(1.6052\times 10^{10},\, 8.9496\times 10^{11},\, 9.3792\times 10^{13})\,\mathrm{GeV}$（条件数 $\kappa_2 \approx 5843$），裸惰性四次迹 $4\operatorname{Tr}(M_R^\dagger M_R N^\dagger N) \in (1.8473, 1.8480)\times 10^{27}\,\mathrm{GeV}^2$，同时在全七零点将全部七项独立活跃中微子观测量（$m_1, \Delta m^2_{21}, \Delta m^2_{31}, s_{12}^2, s_{23}^2, s_{13}^2, J_{\mathrm{PMNS}} \in (-0.03404, -0.03152)$ 以及 $m_2, m_3$）控制在 NuFit 6.0 基准的 **$14.21\%$** 以内。若允许显式联络依赖的惰性响应 $B(\gamma) = N^{-1} S_* N^{-T}$（以带电轻子左特征标 0 非零分量 $\ge 0.1220$ 定相），则在每枚测试零点上精确重现参考活跃谱与 PMNS 矩阵。从微观球壳配分函数导出多特征标希格斯方向、响应系数与惰性纹理，以及一般滤波器的全局极优性、对未测零点的迁移与完整希格斯有效势重整化，仍属开放问题（OPEN）。
 
-[返回正文](ch08-flavor-hierarchy-and-ckm.md#sec-ou-ch08-multicharacter-covariant-flavor)
+[返回正文](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-multicharacter-covariant-flavor)
 
 ### 近极小截止测度的四点证书 {#sec-ou-appa-cutoff-contact}
 

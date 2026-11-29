@@ -18,12 +18,14 @@
 
 - [Chapter 7 Universal Spectral Gaps, Site-Variance Cuts, and Three Chiral Generations on a 4D Lattice](ch07-chiral-three-generations.md)
 - [Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions](ch08-flavor-hierarchy-and-ckm.md)
+  - [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md)
 - [Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules](ch09-proton-stability-and-baryon-triality.md)
 
 # Volume IV Question 4: Discrete Regge Gravity, Induced Newton Constant, and Dark Energy
 
 - [Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads](ch10-regge-gravity-and-spin2.md)
 - [Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity](ch11-induced-gravity-and-dark-energy.md)
+  - [Species-Scale, Nonminimal, and Chebyshev Vacuum Boundaries](ch11-species-nonminimal-and-chebyshev-boundaries.md)
 
 # Volume V Cross-Question Coupling, Weight Selection, and Unified Verdict
 
