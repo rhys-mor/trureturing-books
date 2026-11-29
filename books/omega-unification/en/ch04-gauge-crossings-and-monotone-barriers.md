@@ -831,6 +831,16 @@ To obtain the sharp constant, put $h=1-x$ and $\nu=\sum_j v_j\delta_{a_j}$. For 
 
 For attainment to leading order, use one scalar of weight $1-w$ and take $x=1-w/2+13w^2/76$ and $a=1-w-7w^3/19$. Both endpoints lie in $(0,1]$ for all sufficiently small $w>0$. Expanding $wx^k+((1-w)a^k-1)/(k+1)$ gives $(e_1,e_2,e_3)=w^3(-1,1,-1)/76+O(w^4)$. Thus for every fixed $0<c<1$, the weight $w=c(76\varepsilon)^{1/3}$ is feasible at all sufficiently small tolerances. Letting $c$ tend to one gives the stated asymptotic.
 
+Fixing the Dirac weight at $1/2$ gives a finite precision threshold for distinguishing this spectrum. For one scalar endpoint $A$ and one Dirac endpoint $X$, the moment equations with $e_1=-e_2=e_3$ give
+
+$$
+6X^2+6X+2A^2+3A=10,\qquad 4X^3+A^3-4X-2A+2=0.
+$$
+
+On $0.78065<X<0.78067$ the positive root $A(X)$ of the first equation decreases. At the two ends it lies in $(0.429960,0.429961)$ and $(0.429895,0.429896)$, respectively. Substitution of these brackets gives opposite signs, negative then positive, for the left side of the second equation. That side increases along the branch because $12X^2-4>0$ and $3A^2-2<0$. The unique crossing gives the error vector $(-E,E,-E)$ with $E=(2-2X-A)/4\approx0.0021879501603$.
+
+Could spreading the scalar weight across several masses lower this error? By the preceding hand derivation, any spectrum with error at most $E$ satisfies $(1-x)^2\le38E<0.09$, so $x>0.7$. Take either $p(t)=(t-A)^2$ or $p(t)=(1-t)(t-A)^2$ and write $D_p(t)=(tp(t))'$. Both polynomials are nonnegative and vanish at $A$. Each nonzero coefficient of positive degree has the sign of the corresponding entry of $(-E,E,-E)$. Thus this vector maximizes $\sum_{k=1}^3(k+1)c_ke_k$ over the error cube. Subtracting the candidate's moment identity from the competitor's gives $0\le2\int p\,d\nu\le D_p(X)-D_p(x)$. For the square, $D_p'(x)=6x-4A>0$ forces $x\le X$. For the cubic, $D_p'(x)=-12x^2+6(1+2A)x-2(2A+A^2)$ is negative at $0.7$ and decreases on $[0.7,1]$, forcing $x\ge X$. Hence $x=X$ and the square must have zero integral. Every positive-weight scalar endpoint equals $A$, so $\delta_X/2+U_A/2$ is the unique measure attaining the error floor.
+
 If the two masses can be refitted at each target scale, can the common inverse coupling recover that scale? Use the four complex color octets allowed by the full center quotient and the central gauge inputs $(127.930,0.23129,0.1180)$. Include one-loop running for diagonal third-generation Yukawa couplings with two-loop gauge running and continuous step matching. Set the remaining Yukawa couplings to zero. Write $p_t=|y_t(0)|^2\in[0,1]$, $p_b=|y_b(0)|^2\in[0,0.01]$, and $q=|y_\tau(0)|^2\in[0,0.002]$. The switch-on times are $s_1=T-u$ and $s_2=T-v$. Each set of initial values and each $T\in[34,40]$ still give a unique interior threshold pair. Write $H=A_3(T)$ for the common value at the crossing. A direct derivation and a rational interval certificate give
 
 $$
