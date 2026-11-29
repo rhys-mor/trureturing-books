@@ -228,19 +228,36 @@ S_W(x)&=-\frac{A_W(x)}{x^2}+2\int_x^\infty\frac{A_W(t)}{t^3}\,dt\\
 \end{aligned}
 $$
 
-若 $H\ge2\pi$ 且 $L_H>E$，逆平方加权的严格分布函数为 $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$，其中 $0<s\le1$，并取 $Q_H(0)=0$。
+尾质量最小的情形，是让计数在截止处尽可能大，再尽可能推迟下一个增量。设 $H\ge2\pi$，记 $a=b_H/c$，$A_\pm(t)=c\,m(t)\pm b_Ht$。取 $A_-$ 的递增支上满足 $A_-(X)=A_+(H)$ 的 $X\ge H$。这个交点存在，因为 $A_-(H)\le A_+(H)$，且 $A_+(H)\ge0$。由计数的单调性，$A_W(t)-A_W(H)\ge[A_-(t)-A_+(H)]_+$，其中 $[v]_+=\max(v,0)$。将计数增量代入严格尾和，从 $X$ 起积分得到
+
+$$
+S_W(H)\ge 2\int_X^\infty\frac{A_-(t)-A_+(H)}{t^3}\,dt
+=\frac{c}{X}(L_X-a),\qquad M_H:=\frac{H}{X}(L_X-a)>0.
+$$
+
+事实上 $L_X-a=2+A_+(H)/(cX)$。在 $[H,\infty)$ 上只受这两条计数界约束的正测度中，此下界可以达到。在 $H$ 处放置质量 $A_+(H)$，到 $X$ 为止保持计数恒定，此后令计数沿 $A_-$ 增长即可。因 $A_+$ 递增，此构造满足上界。截止处的原子不计入严格尾和。
+
+当 $a<L_H$ 时，还可免去求交点。在尾和积分中只保留 $t\ge qH$，其中 $q=(L_H+a)/(L_H-a)$，并以 $A_-(t)-A_+(H)$ 代替计数增量。积分得
+
+$$
+\frac{HS_W(H)}{c}\ge
+\frac{(L_H-a)^2}{L_H+a}+\frac{2(q\log q-q+1)}{q^2}
+\ge\frac{(L_H-a)^2}{L_H+a}.
+$$
+
+逆平方加权的严格分布函数为 $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$，其中 $0<s\le1$，并取 $Q_H(0)=0$。
 
 $$
 \begin{aligned}
-\left\|Q_H-P_H\right\|_\infty&\le\frac{2E}{L_H-E},\\
+\left\|Q_H-P_H\right\|_\infty&\le\frac{2E}{M_H},\\
 P_H(s)&=s+\frac{s\log(1/s)}{L_H}.
 \end{aligned}
 $$
 
-这里 $P_H(s)=sL_{H/s}/L_H$ 在 $[0,1]$ 上由 $0$ 递增至 $1$，在 $s=0$ 处按连续延拓取值。归一化后，分子误差为 $s\delta_{H/s}-P_H(s)\delta_H$，分母至少为 $L_H-E$。取严格或含端点的分布函数，与连续比较函数的上确界距离相同。因此，加权分布到均匀分布的 Kolmogorov 距离 $D_H$ 满足
+这里 $P_H(s)=sL_{H/s}/L_H$ 在 $[0,1]$ 上由 $0$ 递增至 $1$，在 $s=0$ 处按连续延拓取值。归一化后，分子误差为 $s\delta_{H/s}-P_H(s)\delta_H$，分母 $HS_W(H)/c$ 至少为 $M_H$。若 $L_H>E$，先前的分部求和也给出较简便的下界 $L_H-E$。取严格或含端点的分布函数，与连续比较函数的上确界距离相同。因此，加权分布到均匀分布的 Kolmogorov 距离 $D_H$ 满足
 
 $$
-\left|D_H-\frac{1}{eL_H}\right|\le\frac{2E}{L_H-E}.
+\left|D_H-\frac{1}{eL_H}\right|\le\frac{2E}{M_H}.
 $$
 
 **对数高度平均下的一阶偏差（手工推导）。** 第 2 章固定哈尔窗的线性计数余项（论证见下文）给出常数 $E$，使所有充分大的 $x$ 都满足 $|\delta_x|\le E$。取 $X>1$ 使此界在 $x\ge X$ 成立且 $L_X>E$，记 $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$。对 $0<s\le1$ 令 $u=\log(1/s)$。尾质量的比值给出恒等式
@@ -301,7 +318,7 @@ $$
 0.0283138<D_H<0.0283806.
 $$
 
-这是未作相位筛选的全谱基准。对第 2 章的固定哈尔窗，[附录 C](appendix-c.md) 在黎曼假设下先给出 $b_H=10^9$（并在[附录 C.2](appendix-c.md#带限夹逼和求和常数) 依次收紧至 $1.2\times 10^7$ 与 $22{,}000$），对 $H\ge1$ 有效。即使取 $b_H = 22{,}000$，$L_H>3b_H/c$ 仍要求 $\log(H/(2\pi)) > 264{,}000\pi^2 - 1 \simeq 2{,}605{,}574.56$，远高于此处全谱基准的 $H=10^6$。[Hasanalizade、Shen 与 Wong，《Counting zeros of the Riemann zeta function》（2022），推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
+这是全谱基准。对第二章的固定哈尔窗，黎曼假设下可在所有 $H\ge1$ 取 $b_H=5400$。代入 $c=1/(4\pi^2)$ 得 $a=21{,}600\pi^2$。因此 $L_H\ge43{,}200\pi^2$ 时，严格尾质量至少为主项 $cL_H/H$ 的六分之一，$L_H\ge64{,}800\pi^2$ 时至少为三分之一。两者分别对应 $a/L_H\le1/2$ 与 $a/L_H\le1/3$。[附录 C.2 的显式余项](appendix-c.md#带限夹逼和求和常数) · [Hasanalizade、Shen 与 Wong，《Counting zeros of the Riemann zeta function》（2022），推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
 
 **起始高度 $H=100$ 的入窗读数（`CERT / ARGUED`）。** 记 $s=H/\gamma$。若 $s$ 均匀分布，单位尺度核 $(1+s^2)^{-1}$ 的均值为 $\pi/4$。对第 2 章的实际相位窗，区间运算与全谱尾界给出
 
@@ -438,9 +455,9 @@ $$
 
 2. **相属算子 $\mathrm{I}$ 型二分、正投影迹下界与第十四章记忆秩阶梯的条件对接（ARGUED / MODEL）**：反之，若一个总迹为 $T$ 的有限因子具有严格正的投影迹下界 $\theta_{\min} > 0$，则反复正交分裂必在至多 $\lfloor T/\theta_{\min}\rfloor$ 步内终止，迫使整个因子退化为 $\mathrm{I}_N$ 型矩阵代数（$N \le \lfloor T/\theta_{\min}\rfloor$）。严格区分因子的*内禀*半有限迹 $\tau$ 与*普通*希尔伯特空间迹 $\operatorname{Tr}_{\mathcal{H}}$ 可精确刻画物理排斥条件（追踪议题 `#2894`）：内禀配分函数有限 $\tau(e^{-\beta H}) < \infty$ 并**不能**排除弥散因子（在 $\mathrm{II}_1$ 型中自动成立，在 $\mathrm{II}_\infty$ 型 $\mathcal{R}\overline\otimes\mathcal{B}(\ell^2)$ 中 $H = 1\otimes\operatorname{diag}(n)$ 亦有限），而只要与代数*相属*的 $H \ge 0$ 具有一个非零有限秩谱投影 $P_E = \mathbf{1}_{[0,E]}(H)$（特别是紧预解式或有限普通 Gibbs 迹 $Z(\beta) = \operatorname{Tr}_{\mathcal{H}}(e^{-\beta H}) < \infty$），即强迫 $M = \mathcal{B}(\mathcal{K})\otimes I_{\mathcal{L}}$ 为有限重数（$\dim\mathcal{L} < \infty$）的 $\mathrm{I}$ 型因子且满足 $\operatorname{rank} P_E \le \lfloor e^{\beta E} Z(\beta)\rfloor = \lfloor\exp(S + \beta(E-\overline E))\rfloor$（在 Gibbs 态中）。同理，对相属的 $H = h\otimes I_{\mathcal{L}}$ 与非零 $\Omega$（Schmidt 算子 $S_\Omega$），Buchholz–Wichmann 映射 $\Theta_\beta(a) = e^{-\beta H}a\Omega$ 在一切弥散因子上均不紧；在 $\mathrm{I}$ 型中其为紧算子当且仅当 $e^{-\beta h}$ 紧，为核算子当且仅当 $e^{-\beta h}$ 与 $S_\Omega$ 均为迹类，而普通 Gibbs 迹有限当且仅当进一步有 $\dim\mathcal{L} < \infty$（相反，外部 $H$ 即使在弥散因子上也可给出核映射）。在态空间一侧，$\mathrm{II}_1$ 型无任何正规纯态，且 $d_N \otimes p/s$ 在保持全部 $M_N$ 时钟读数 $F(j)$ 不变的同时将内禀熵平移 $\log s \to -\infty$（但若匹配全部全因子复本矩 $\tau(d^j)$ 则会唯一锁死熵）。每当已指认的物理观察者扇区把整个辅助记忆嵌入 $P_{E_{\max}}\mathcal{H}$ 时，普通迹上限便直接对接[第十四章](ch14-624-channels-and-memory-rank.md)的闭界记忆秩阶梯 $r(D)$：最小希尔伯特空间容量 $\log r(D)$ 从 $r(1568) = 19$ 处的 $2.9444\,\mathrm{nats}$（$4.2479\,\mathrm{bits}$，谐振子基态边临界 $\beta\Delta = 0.05407$）经 $r(392) = 24$ 处的 $3.1781\,\mathrm{nats}$ 与 $r(56)\in[29,31]$ 处的 $[3.3673, 3.4340]\,\mathrm{nats}$ 升至固定旧块 $r = 38$ 处的 $3.6376\,\mathrm{nats}$（$5.2479\,\mathrm{bits}$，$\beta\Delta = 0.02667$），在 $r(D)$ 超出物理秩天花板时给出可证伪排除（从壳体—雷吉动力学导出该物理扇区映射与完整记忆嵌入仍属开放问题，OPEN）。
 
-### 12.4.2 Hadamard–Stieltjes 次指数刚性、精确二次慢时钟指数 $\alpha_*(b) = 2$ 与 $22{,}000\,T$ 哈尔常数 {#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening}
+### 12.4.2 Hadamard–Stieltjes 次指数刚性、精确二次慢时钟指数 $\alpha_*(b) = 2$ 与 固定哈尔窗的计数余项 {#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening}
 
-三条独立分析定理进一步收紧了第 12.1–12.4.1 节的边界，将 $b = 3/8$ 端点慢时钟缺口一口气推进至精确多项式指数 $2$，并将黎曼假设下的显式哈尔常数相对附录 C 最初的 $10^9 T$ 压缩逾 $45{,}000$ 倍（追踪议题 `#2732`、`#2894`）：
+以下三项分别给出时钟权重的渐近约束、$b=3/8$ 端点的精确多项式指数 $2$，以及固定哈尔窗的全高度计数误差。
 
 1. **Hadamard–Stieltjes 测度表示、次指数与正幂夹逼及 44 位精确门槛（ARGUED / NUM / OPEN）**：在黎曼假设下，配对 $\xi$ 乘积给出精确 Stieltjes 表示 $T_j = \int_0^1 k_j(y)\,d\mu_\xi(y)$，其原子位于 $y_n = (1 + \gamma_n^2)^{-1}$、权重正比于 $\gamma_n^{-2}/S_2$（$S_2 = \sum_{\gamma_n>0}\gamma_n^{-2} = 0.023104993115\ldots$）。在清分母后的时钟张成空间 $\mathrm{span}(D_m, D_m k_1, \dots, D_m k_m) = \mathbb{R}_m[y]$ 上，Gauss–Radau/Lobatto 端点求积给出精确端点容量 $W_m = \min_{\deg p\le n,\,p(0)=1}\int p(t^2)^2/B_m(t)\,d\mu(t)$（$\log R_{\min}(m) = -\log W_m + O(1)$），而显式有理味对偶 $L(x) = g(x) + S(x)\bigl((R_m - 1)G + \sum_i \kappa_i/(1 + \ell_i x)\bigr)$ 确立了直至 $m = 60$ 的精确松弛效率门槛（$R_5 = 18.496843$、$R_{41} = 1.013487\times 10^{42}$、$R_{60} = 1.253160\times 10^{58}$；比值 $\log R_{\min}(m)/m$ 在 $20 \le m \le 30$ 内于 $m = 26$ 处见顶 $2.44790$，并在所列 $m = 30$ 至 $60$ 递减）。结合 Littlewood 的条件 $S(T) = O(\log T/\log\log T)$ 零点间隔界与显式有理极点块测试函数，在黎曼假设下（对驻定味松弛）**否定**了指数增长并证得双侧夹逼
 
@@ -458,6 +475,6 @@ $$
 
 （经有限非退化辛子空间定向网上的 Araki 鞅收敛与正规信道数据处理传递至冯诺依曼闭包）。反方向上，配备高斯时钟（位置方差 $\varepsilon^{-2}$）的双标记模混合给出条件互信息下界 $\liminf_{\varepsilon\downarrow 0} \mathcal{R}_{f_\varepsilon}/\varepsilon^2 \ge \bigl[1 - \frac{1-\kappa^2}{\kappa}\operatorname{arctanh}\kappa\bigr]\frac{d^2}{2p(1-p)} > 0$（$\kappa = e^{-2}$），适用于任意非零 Hilbert–Schmidt 高斯缺陷——涵盖精确达到 $\Theta(\varepsilon^2)$ 的全直线显式见证（下界系数 $> 7.6976\times 10^{-5}$）、精确收敛至 $\mathcal{R}_{f_\varepsilon}/\varepsilon^2 \to 4/9$ 的单振子压缩真空，以及**全部**四维（$ZK_1(Z)-2K_0(Z)$）与五维（$e^{-Z}(Z-2)/\sqrt{y}$）正质量 $M > 0$ 标量光锥菱形物理核（二者均具有精确最大开解析带半宽 $b_{\max} = 1/2$ 并在 $M = 0$ 处恒为零）。由此锁定整个 $b \in (1/4, 1/2]$ 上的尖锐多项式指数 **$\alpha_*(b) = 2$**（单重对数因子在一般情形或物理标量核上能否去掉仍属 `OPEN`）。
 
-3. **哈尔计数普查延拓与压缩 $45{,}454$ 倍的显式黎曼假设线性常数 $22{,}000\,T$（ARGUED / CERT / NUM / OPEN）**：将 [@prob-ou-ch12-windowed-haar-rate] 的数值普查延拓至前 $25{,}000$ 枚 Odlyzko 零点，复验了 $(100, 10000]$ 上 `1635 / 10113`（在零点 `#93` 左侧达上确界 `0.0205536595`），将 $[10000, 21942]$ 上的上确界压至 `0.003016215`（零点 `#11947` 右侧），在远端块 $[10^{12}+1, 10^{12}+10000]$ 按 Odlyzko 公布的 $10^{-8}$ 误差保证验得 `1565 / 10000`（最小安全余量 $6.94\times 10^{-6}$ / $1.02\times 10^{-5}$），并夹逼 $0.1629828 < D_{100} < 0.2237214$。在[附录 C](appendix-c.md#带限夹逼和求和常数)中，将无条件陆道和系数从 $10^6$ 收紧至 $5{,}000$（$T \ge 2$）、优化 $32$ 嵌入局域素估值频率分离（$A = 32\log 3 + 72\log 17 < 240$，将 $\log T \ge 10{,}000$ 的带宽从 $\lfloor\log T/12000\rfloor$ 扩至 $\lfloor\log T/500\rfloor$）并将四维边界管测度界从 $42r$ 收紧至 $14r$，可把黎曼假设全局线性界从 $10^9 T$（以及过渡界 $1.2\times 10^7 T$）再压 $545$ 倍至 **$|A_W(T) - c\,m(T)| \le 22{,}000\,T$**（$T \ge 1$），认证所有满足 $\log(H/(2\pi)) > 264{,}000\pi^2 - 1 \simeq 2{,}605{,}574.5619$（充分小数门槛 $2{,}605{,}574.57$）的起始高度；而 $H = 100$ 的全高度严格不等式仍属开放问题（OPEN）。
+3. **哈尔窗的有限普查与全高度误差（ARGUED / CERT / NUM / OPEN）。** 将 [@prob-ou-ch12-windowed-haar-rate] 的数值普查延拓至前 $25{,}000$ 枚 Odlyzko 零点，复验了 $(100, 10000]$ 上 `1635 / 10113`（在零点 `#93` 左侧达上确界 `0.0205536595`），将 $[10000, 21942]$ 上的上确界压至 `0.003016215`（零点 `#11947` 右侧），在远端块 $[10^{12}+1, 10^{12}+10000]$ 按 Odlyzko 公布的 $10^{-8}$ 误差保证验得 `1565 / 10000`（最小安全余量 $6.94\times 10^{-6}$ / $1.02\times 10^{-5}$），并夹逼 $0.1629828 < D_{100} < 0.2237214$。对所有 $T\ge1$，黎曼假设下的手工推导给出 $|A_W(T)-c\,m(T)|\le5400T$。在 $H=100$ 处，尾质量已有显式正下界。归一化计数误差在未核查的整个高度范围上的上确界是否严格低于 $cL_{100}/3$，仍是开放问题。[附录 C.2](appendix-c.md#带限夹逼和求和常数)
 
 回顾全章，共同算术钟像一把冷酷的卡尺，把“靠外加平滑先验顺手解释四问”的幻想量得支离破碎。逆平方幂律、单调效率、高斯行列式、吉布斯三角重标、短回路相干与单次量子后选择无一幸免；哪怕强行校准出八点或二十三点支撑，留出的第七项 $35$ 位码与 $5.57\%$ 以上的 $\mathrm{CP}$ 亏损（八点 $6.0833\%$，属于那份名单，换一组八枚零点即可压到 $10^{-6}$ 以下；二十三点在固定第六项与 $|V_{cb}|^2$ 偏移后的下端，那里的亏损才是被指定的偏移强迫的）也立刻拉响警报。既然从外部给零点贴概率标签的路线处处触壁，我们就必须转向壳体内部：能否直接用十九点贝伦德球壳自带的 $529$ 个三角面构造一个**内禀双钟变分作用量**，让能量极小化本身把系统拉进三窗与参考夸克混合的联合真空？这正是[第十三章](ch13-winding-ladder-and-joint-vacuum.md)要攀登的陡峭阶梯。
