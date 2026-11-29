@@ -129,6 +129,7 @@ This chapter has charted the exact flavor boundaries of the 19-point Behrend she
 
 1. **First-principles flavor action**: every successful CKM reconstruction (six-triangle singlet, 28-winding mirror triangle, five-pulse boundary gate, and $(I + T^{16})^{-1}$) still calibrates its flavor tensors, real rotations, or pulse strengths to reference CKM data rather than deriving them from the shell partition function.
 2. **Unified quark-lepton folding**: deriving all quark, charged-lepton, and neutrino masses together with PMNS mixing from a single low-dimensional folding operator—without collapsing $m_u / m_\ell$ or triggering a $10^{34}\;\mathrm{GeV}^2$ heavy-block quartic trace—remains unsolved.
+:::
 
 How close can the quark and lepton mass lines lie if one three-dimensional flavor space carries both mixing patterns? Allow an arbitrary unitary identification of the two spaces. Match the three up-quark lines bijectively to the charged-lepton lines and the three down-quark lines bijectively to the neutrino lines, with independent permutations. Measure the angle of normalized lines by $\arccos|\langle v,w\rangle|$ and let $\theta$ be the largest of the six matched angles. For the quark and lepton mixing matrices $V,U$ and the two permutations $\pi,\sigma$, the triangle inequality for projective distance gives
 $$
@@ -136,6 +137,11 @@ $$
 \left|\arccos|V_{ij}|-\arccos|U_{\pi(i),\sigma(j)}|\right|.
 $$
 Use the book's four quark readout windows and the NuFIT 6.1 ranges for the lepton mixing moduli. Checking all $36$ matchings gives $\theta>16.808^\circ$ for IC23 and $\theta>17.043^\circ$ for IC24. Thus at least one matched line loses more than $8.36\%$ in squared overlap. Even a freely chosen unitary map between the two flavor spaces leaves this much misalignment of mass lines. The bound uses the stated input windows. A high-scale model must also run its parameters to the scales of those inputs. [NuFIT 6.1 mixing matrix](https://www.nu-fit.org/sites/default/files/v61.tbl-mixing.pdf) · [Quark readouts and frozen model](https://github.com/the-omega-institute/trureturing-books/issues/2687#issuecomment-7247972802)
-:::
+
+The angle bound also tests a construction of flavor mass operators. Let one unitary map $S$ identify the left-handed quark flavor space with its lepton counterpart. In each charged-lepton or neutrino sector write the observed Hermitian mass square as $H_s=A_s+E_s$. Assume $A_s$ is diagonal in the corresponding quark mass basis transported by $S$, using the up basis for charged leptons and the down basis for neutrinos. Let $\delta_s>0$ be the smallest eigenvalue gap of $H_s$. Even with three freely chosen eigenvalues for each $A_s$, the IC23 inputs require
+$$
+\max_{s=e,\nu}\frac{\|E_s\|_{\rm op}}{\delta_s}>0.27681.
+$$
+The IC24 inputs give a necessary lower bound of $0.28021$. Each dimensionless ratio permits a separate mass unit in its sector. The construction only assumes diagonality in the specified bases and permits degeneracies of $A_s$. A proposed action can be tested by computing the corrections that it induces in the two low-energy mass squares and dividing each by its own spectral gap.
 
 We have measured the flavor cliffs; yet the second half of Question 3 looms with an older, starker threat. Once quarks and leptons share a unified ledger, **will the proton decay?** The next chapter confronts the dimension-six $QQQL$ operator head-on and measures the exact algebraic and anomaly-inflow price of baryon triality.
