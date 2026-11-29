@@ -129,6 +129,8 @@ $$
 
 同一对求积规则对每个后续序号都给出全域外界。在第八至第十二项上，被强迫的二进制码依次保留 $32$、$29$、$31$、$29$、$24$ 位，为 `3937814481`、`482997963`、`1894385824`、`464151025`、`14211350`，分别比参考码高 $2483$、$1074$、$11963$、$7115$、$469$ 格；再多一位，就已有两组实际三窗零点给出不同的码。强迫码对一切具有这六项时间的谱权成立，附加味侧约束不会改变它；保留位数的锐性只对仅含六项时间的这一类证明。窗宽随序号单调增大，保留位数却不单调，因为后者还取决于窗口相对二进格点的位置（[第八至第十二项的强迫码](https://github.com/the-omega-institute/trureturing-experiments/blob/ac54bd3d7a08f15c1d8b64b7ba503edd479ebce6/experiments/ch39-omega-research/replay/%E5%85%AD%E9%A1%B9%E7%AE%97%E6%9C%AF%E6%97%B6%E9%97%B4%E5%BC%BA%E8%BF%AB%E7%9A%84%E7%AC%AC%E5%85%AB%E8%87%B3%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%A1%B9%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%A0%81.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ac54bd3d7a08f15c1d8b64b7ba503edd479ebce6/experiments/ch39-omega-research/replay/ch39-six-time-late-forced-codes.py)）。
 
+§12.3 中精度更高的时间码还约束支撑点数。固定参考尺度，要求前六项落入各自的 44 位输入格，并要求后六项各取较高的码。每个符合这些条件的正径向测度都在五个互不相交的区间 $[0,4\times10^{-6})$、$(4\times10^{-6},1.5\times10^{-5})$、$(1/1200,1/600)$、$(1/240,1/175)$ 和 $(99/100,1]$ 内分配正质量。对每个区间，钟核函数与常数的一个有理线性组合在区间外非正，而在全部输入、输出格组成的盒子上，其均值下界严格为正。支撑点数的下界由四升至五。满足三带质量容差的六点钟给出连续径向模型中的上界六。在原 cut-9 筛选上实现该钟仍需合格的零点高度。[精确支撑证书](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7248962732) · [六点钟](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7248747252)
+
 ## 12.3 三高度带谱权浓缩、刚度灵敏度与留出 CP 亏损
 
 同一组带第六项偏移的预设输入 $(T_1, \dots, T_5,\, T_6 + 1.360900010 \times 10^{-8})$ 不只锁死了向前的第七项预言，更回过头来把背后的算术测度 $p$ 与味测度 $\nu$ 剧烈压缩进黎曼零点高度轴上的三条狭长孤岛。在共同尺度 $A = 2{,}903{,}600{,}000$ 上，定义三高度带并集
