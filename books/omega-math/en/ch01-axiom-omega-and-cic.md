@@ -180,6 +180,23 @@ The first inequality of the two-reading criterion bounds every attainable gap. C
 
 For the rational readings of this chapter, the gap interval is $[0,1/(2B)]$. If the same rational pair passes at every positive integer cap, increasing $B$ forces $a=b$.
 
+
+The two channels may have different weight limits. Suppose the first two points have mutual reading one and their readings against the third point are $x,y$. The cap $P$ belongs to the channel measuring $x$ and $Q$ to the channel measuring $y$. Exchanging the readings also exchanges their caps.
+
+::: {.theorem #thm-ch01-unequal-gram-caps title="Three integer tests with unequal channel caps" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff"}
+Let $R$ be a linearly ordered commutative ring with $0<1$ in which products of positive elements are positive. Take $x,y\in R$ with $x\ge y$ and nonnegative integers $P,Q$ with $P+Q\ge1$. Put $d=x-y$, $t=\min(P,Q)$, $u=\min(P,Q+1)$ and $v=\min(Q,P+1)$. The inequality $(p+q)^2+h^2+2h(px+qy)\ge0$ holds for all integers $p,q,h$ with $|p|\le P$ and $|q|\le Q$ if and only if
+
+$$
+2td\le1,\qquad ud\le1-y,\qquad vd\le1+x .
+$$
+
+:::
+
+::: {.proof}
+At $h=1$ the pairs $(p,q)=(-t,t),(-u,u-1),(1-v,v)$ give the three necessary inequalities. Conversely, reverse all signs to arrange $h\ge0$. At $p+q=0$ the first inequality controls the mixed term and integrality gives $h^2-h\ge0$. At $p+q=-m<0$ we have $p\ge-\min(P,Q+m)\ge-mu$. Completing the square then gives nonnegativity by the second inequality. At $p+q=m>0$ we have $q\le\min(Q,P+m)\le mv$, and the third inequality gives the claim in the same way. The full proof is checked by the Lean kernel.
+:::
+
+Take the rational readings $x=3/4,y=1/4$. Both caps initially equal one. Raising the first cap to two admits the weights $(-2,1,1)$ and gives a Gram value of $-1/2$. Raising the second cap instead gives $(P,Q)=(1,2)$, which passes for every integer $h$. The readings agree in the two experiments. The channel that can carry the larger weight determines the outcome.
 Return to the $3/5$ example and include both transported points $w=[x,y,z]$ and $v=[y,x,z]$. Invariance under transport gives $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$ and $\kappa(x,w)=b$, $\kappa(y,v)=a$, where $a=\kappa(x,z)$ and $b=\kappa(y,z)$. Can the original difference of $4/5$ survive? At $t=3/5$ the criterion below gives $13/20$ as the largest contrast allowed by the five-point matrix. A positive semidefinite rational matrix attaining this bound is given by $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ (computed witness).
 
 ::: {.theorem #thm-ch01-five-point-transported-contrast title="Reading contrasts with two transported points" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
