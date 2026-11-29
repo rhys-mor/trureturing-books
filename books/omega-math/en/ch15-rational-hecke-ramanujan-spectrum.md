@@ -411,7 +411,7 @@ The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$
 :::
 
 ::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
-The six free generators of Chapter 14 give the six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
+The free group in Chapter 14 has three free generators. Its Cayley graph with these generators and their inverses as edge labels is a six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
 
 Let $N_0=71644981210233326310635361499670402764$. For each of the first $6025$ even values of $N$ above $N_0$, a finite symmetric rational spectral measure has these properties. The two reflected windows carry exactly $8/N$ at each of $\pm2/5$. With those atoms fixed, the greatest compatible even count is $N_0+12050$. If both windows must be empty, the moments are compatible at $N_0$ and incompatible from $N_0+2$ onward.
 
