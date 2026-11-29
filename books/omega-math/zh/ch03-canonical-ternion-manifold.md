@@ -149,6 +149,14 @@ $$
 第 1 款将乘积 $\mathbf{a}\mathbf{b}$ 的四个整数分量平方展开，交叉项两两精确抵消，化为 $(a_w^2 + a_x^2 + a_y^2 + a_z^2)(b_w^2 + b_x^2 + b_y^2 + b_z^2)$ 并由自然数映射单射性落回 $\mathbb{N}$；由此立见任意三枚非零整四元数的三元积满足 $\lVert\mathbf{a}\bar{\mathbf{b}}\mathbf{c}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 \ge 1$，永不退化为零。第 2、3 款直接利用共轭乘积恒等式 $\mathbf{x}\bar{\mathbf{x}} = \lVert\mathbf{x}\rVert^2\mathbf{1}$ 与 $\bar{\mathbf{z}}\mathbf{z} = \lVert\mathbf{z}\rVert^2\mathbf{1}$，分别得出 $\operatorname{triad}(\mathbf{x}, \mathbf{x}, \mathbf{z}) = \lVert\mathbf{x}\rVert^2\mathbf{z}$ 与 $\operatorname{triad}(\mathbf{x}, \mathbf{z}, \mathbf{z}) = \lVert\mathbf{z}\rVert^2\mathbf{x}$；非零假设保证标量因子 $\lVert\mathbf{x}\rVert^2$ 与 $\lVert\mathbf{z}\rVert^2$ 均非零，按 `RayEquiv` 的定义即与 $\mathbf{z}$、$\mathbf{x}$ 共射线。第 4 款由整四元数乘法结合律直接给出分量逐项相等 $\bigl(((\mathbf{x}\bar{\mathbf{y}})\mathbf{z})\bar{\mathbf{u}}\bigr)\mathbf{v} = (\mathbf{x}\bar{\mathbf{y}})\bigl((\mathbf{z}\bar{\mathbf{u}})\mathbf{v}\bigr)$，再结合 `triad` 的非零闭合性与 `RayEquiv` 自反性即得。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
+::: {.example #ex-ch03-octahedral-joint-coset-distances title="八面体符号选择的联合距离分布（NUM）"}
+在射线消去律中，同一条射线出现两次时可分别选择代表元。只翻转其中一次的符号，原始三元积也随之变号，所得两个代表元由 $\mathrm{RayEquiv}$ 识别。若每条射线各保留一个符号，可比较两套这样的符号选择。八面体旋转的 $24$ 条射线按平方范数的有理平方类 $1$ 和 $2$ 分成两个各有 $12$ 条射线的陪集。由平方范数的乘性，三元积的三个输入与输出合计在每个陪集出现偶数次，因此独立翻转任一整个陪集的符号，仍保留各三元积的符号符合性。两套选择在陪集 $i$ 中有 $m_i$ 处不同，允许这两个翻转所得的最小距离为 $d_0+d_1$，其中 $d_i=\min(m_i,12-m_i)$。
+
+用 $a u^r v^e$ 代表各射线，取 $u=-1-\mathbf{i}-\mathbf{j}-\mathbf{k}$、$v=1+\mathbf{i}$，按 $a=1,\mathbf{i},\mathbf{j},\mathbf{k}$、$r=0,1,2$、$e=0,1$ 的顺序让 $a$ 变化最快。固定两个陪集首项的符号，其余符号翻转从低位到高位编码。以 $\mathbf{i},\mathbf{j},u,v$ 分别作左乘和右乘，再加上取逆，构成轨道的生成操作。每步后重新固定两个首项的符号。用整数四元数乘法枚举，掩码 $0$ 和 $43$ 生成两个不同的轨道，各有 $192$ 个成员。
+
+在各自轨道内，从任一固定成员到目标成员，距离 $0,5,6,7,8,9,10,11,12$ 的计数依次为 $1,6,19,30,33,36,33,24,10$，其余距离的计数为零。逐对试验四种相对陪集符号，就得到这两个相同的分布。以掩码 $0$ 或 $43$ 为起点，两个陪集各有 $6$ 个目标在该陪集的距离为零，同时在两个陪集距离为零的目标只有起点自身。若按独立分布相乘，距离零的计数应为 $6\cdot6/192=3/16$。精确计数为 $1$。计算总距离分布时，要对同一个目标的两个陪集距离求和，再对目标计数。
+:::
+
 有了四平方乘性与流群公理，接下来要锁死读数通道：如何不借实数柯西—施瓦茨不等式、全凭整数恒等式证出射影保真度 $\kappa(\mathbf{a}, \mathbf{b}) \le 1$，并确认它在共同流群平移下精确不变？答案藏在四维拉格朗日恒等式里——$\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ 与 $\langle\mathbf{a}, \mathbf{b}\rangle^2$ 的差值，恰好等于六枚 $2 \times 2$ 普吕克子式（Plücker minors）的整数平方和！这三条定理同样落在零公理 `OmegaInit` 与 `OmegaMath` 内核层中：
 
 ::: {.theorem #thm-ch03-lagrange-and-kappa-invariance title="四维拉格朗日恒等式、射影保真度上界与流群平移不变性" lean="D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lagrange_identity D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_le_one D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"}
