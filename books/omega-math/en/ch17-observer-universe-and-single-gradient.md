@@ -75,6 +75,10 @@ A longer archive can determine the worst-case error. Take two states, 0 and 1, a
 
 An error of 2 suffices for archives of any length. Each consecutive pair of a actions cancels its cost difference, so the prefix before the first b contributes a gap of at most 1. The first b can add at most 2 to the gap and brings the two executions to the same state. The two totals for any archive therefore differ by at most 3, and rounding their midpoint up gives an estimate within 2 of both. The two-step example visits both orderings of the same pair of distinct states before b merges them.
 
+For a four-state clock, let the same action give a constant reading and move the state along $3\to2\to1\to0\to0$. The costs of leaving states 0, 1, 2, and 3 are 1, 3, 3, and 4, respectively, and the allowed starts are 1, 2, and 3. Of the 12 ordered pairs of distinct states, synchronized replays from the allowed starts reach 10. The two missing pairs are $(0,3)$ and $(3,0)$. From any one initial pair, at most three pairs of distinct states occur before the executions meet. Starting at $(3,1)$ visits $(2,0)$ and $(1,0)$ before reaching $(0,0)$.
+
+For archives of length 0, 1, 2, and 3, the spreads between the largest and smallest compatible total costs are 0, 1, 3, and 5. After three steps every execution is at state 0, so each further step adds 1 to every total. For each archive, rounding the midpoint of the compatible extremes up gives an estimate with error at most 3. The three-step totals from states 3 and 1 are 10 and 5, so radius 2 cannot cover both.
+
 In the linear model, a fixed evolution and observation give a tower of growing subspaces. The next theorems bound its growth and characterize when a plateau persists.
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="Strict Growth Bound and Permanent Stability of Observable Krylov Subspaces" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
