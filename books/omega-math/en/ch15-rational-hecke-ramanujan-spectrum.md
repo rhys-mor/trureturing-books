@@ -454,7 +454,7 @@ $$
 
 Fraction-free integer elimination gives $47$ positive leading principal minors followed by a negative $48$th minor. Hence there is a rational polynomial $s$ of degree $47$ with $L(ws^2)<0$. Every nonzero polynomial $s$ of lower degree gives a positive value in this family. As a polynomial in $x$, $w(x^2)s(x^2)^2$ has degree $204$.
 
-The polynomial is nonnegative everywhere outside the two open windows and vanishes at all six prescribed roots. A positive spectral measure matching the tree moments through order $204$ must therefore give positive mass to the open windows away from the prescribed roots. In particular, a six-regular bipartite graph of girth at least $206$ has an adjacency eigenvalue distinct from the prescribed roots in each open window. The normalized graph trace gives the required moments, and bipartite symmetry reflects an eigenvalue into the other window. The certificate allows any masses at the six roots and requires no Ramanujan bound.
+The polynomial is nonnegative everywhere outside the two open windows and vanishes at all six prescribed roots. A positive spectral measure matching the tree moments through order $204$ must therefore give positive mass to the union of the two open windows with the six prescribed roots removed. In particular, a six-regular bipartite graph of girth at least $206$ has an adjacency eigenvalue distinct from the prescribed roots in each open window. The normalized graph trace gives the required moments, and bipartite symmetry reflects an eigenvalue into the other window. The certificate allows any masses at the six roots and requires no Ramanujan bound.
 :::
 
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
