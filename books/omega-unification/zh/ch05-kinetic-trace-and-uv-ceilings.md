@@ -494,6 +494,12 @@ $$
 
 所有 $N\ge10$ 仍有 $J_N=N-9+J_9$，有限谱严格低于该值。八份、十至十六份的无截顶分支由区间比较排除。十七份用二十一个 Jensen 前缀与一份剩余质量，在整个窗口的基例余量大于 $0.00162061$。把份数和前缀长度同时增一时，对应 Jensen 前缀的增量小于 $0.9651$。因此对主序上界每次补一个单位权，就能把严格余量从十七份传到任意更高份数。 [OmegaMath 有限主序](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Analytic/Convexity/FiniteMajorization.lean#L445) · [指数递推](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Calculus/DFiniteJet/Coefficients.lean#L151)
 
+从缺口 $4.56$ 到 $4.62$，四份仍由一热权取等。五份与七份分别延续三热权和八热权接触谱。六份与八份分别有 $J_6=1+J_5$ 和 $J_8=1+J_7$，两者均须以截顶权趋近单位权来逼近上确界。
+
+九份延续十三热权接触谱，直到 $B_9=13T(9/13)$。此时十三个热权均为 $9/13$，另有一个冷权 $a$。在指数两端，合流缺口约为 $4.610658685$ 和 $4.616955869$。预算继续下降时，原冷权进入热谱。唯一取等谱（不计排列）有十三个 $p$ 和一个 $q$，满足 $13p+q=9+a$ 与 $13T(p)+T(q)=B_9$。在合流点，两种描述给出同一谱。对等热权端点的预算导数比较覆盖合流点两侧。全窗有限接触谱的幂和超过 $2+J_7$ 至少 $0.00000217$。
+
+所有 $N\ge10$ 仍有 $J_N=N-9+J_9$，且无有限谱取等。十至十七份的无截顶驻点族由区间比较排除。从十八份起，用二十二个 Jensen 前缀和一份剩余质量，基例余量大于 $0.00405855$。份数与前缀长度同时加一时，对应 Jensen 前缀的增量小于 $0.960849$。因此仍可逐次补单位权作主序归纳。 [OmegaMath 有限主序](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Analytic/Convexity/FiniteMajorization.lean#L445)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
