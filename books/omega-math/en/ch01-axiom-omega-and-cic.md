@@ -159,6 +159,16 @@ For $d<0$, interchange the first two points and take $a=0,b=-d$. The full proof 
 
 The three-point criterion and the five-point criterion below both use Mathlib’s ordered rational numbers. Both Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`. Law II also requires $r\ge0$.
 
+Allow the probe readings to have either sign while keeping symmetry, a unit diagonal, and rational Gram positivity. At fixed mutual reading $r$, write $d=a-b$. The weights $(1,1,0)$ give $-1\le r$, and $(1,-1,-d)$ gives $d^2\le 2(1-r)$. Conversely, when both inequalities hold, choose $a=d/2$ and $b=-d/2$. The quadratic form is then
+
+$$
+\left(w+\frac{d(u-v)}{2}\right)^2
++\frac{1+r}{2}(u+v)^2
++\frac{2(1-r)-d^2}{4}(u-v)^2.
+$$
+
+All three terms are nonnegative, so every rational $d$ satisfying the inequalities is realized on three points. For example, $r=0$, $a=3/5$, and $b=-3/5$ give $d=6/5$, exceeding the bound of $1$ for nonnegative readings above.
+
 At $r=1$ the three-point criterion gives $d=0$. How closely must the two rows agree if the instrument accepts only integer weights of absolute value at most a positive integer $B$? Write $a,b$ for the readings of the first two points against the third, and put
 $$
 Q_1(p,q,h)=(p+q)^2+h^2+2h(pa+qb).
