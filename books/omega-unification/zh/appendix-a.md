@@ -100,6 +100,18 @@ $$
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+### 镜像亏额的校准与平衡拟合 {#sec-ou-appa-mirror-balance}
+
+在[第 7 章的镜像星形布局](ch07-chiral-three-generations.md)中，布局 $B$ 反射布局 $A$，三条原边和三条镜像边的亏额分别为 $a,b$。以下固定该处的基准钟角与读数归一化。
+
+设 $a,b\ge 0$ 且 $a+b\le 10^{-10}$。在增益 $2.30$ 和 $2.40$ 各取布局 $B$ 与布局 $A$ 的最小读数平方之差 $m_B^2-m_A^2$。当 $a\ne b$ 时，这两个有符号差唯一确定有序对 $(a,b)$。平衡线上的差都为零。 [两增益的差分辨识](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250696822) 若在增益 $2.30$ 分别保留布局 $A$ 和 $B$ 在同一已知绝对尺度下的最小读数平方，就能在整个亏额三角形上恢复有序对，包括平衡线。两组参数之差的无穷范数至多是其预测平方读数之差的无穷范数的 $4.59\times10^{10}$ 倍。 [单增益绝对读数与误差界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250724728)
+
+若三项观测共用已知乘法刻度，每项最小读数的平方上再加同一未知实零点，则在增益 $2.30$ 测布局 $A,B$，再在 $2.40$ 测布局 $A$，便能在整个闭三角形上唯一确定有序亏额和零点，包括平衡线和边界。任取两个预先固定的连续标量读数，总有两组不同的亏额能借助各自的公共零点得到相同的数据。 [公共零点与最少读数](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250818033) 若读数的正比例和零点均为未知公共参数，还需在增益 $2.00$ 补测布局 $A$。布局 $A$ 在 $2.40$ 与 $2.30$ 的读数之差恒正，用它归一化另外两个差，就能在同一闭三角形上恢复两组亏额，再求比例和零点。任意三项预先固定的连续标量读数都不能在整个三角形上做到这一点。 [四项读数及其最小性](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250948798)
+
+精确辨识对观测精度的要求很高。在平衡线 $a=b$ 上，用第一组经过校准后在增益 $2.40$ 与 $2.00$ 的平方读数之差作单位。公共正比例和零点都可调整时，两组预测各自允许约 $8.68547\times10^{-14}$ 的逐项误差便达到端点 $a+b=0$ 与 $a+b=10^{-10}$ 的相容门槛。平衡线上其余参数对所需的误差均不超过这个门槛。 [平衡线的精确误差界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251164797) 固定零亏额模型的刻度与零点，在这一误差限下甚至有同一组四项观测，同时与整条平衡线相容，每个候选模型各用一对校准参数。 [共用观测的构造](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251261994)
+
+面对一组给定记录，也能直接检验平衡假设。记布局 $A$ 在低、中、高三个增益的平方读数为 $K,M,H$，镜像布局的中增益读数为 $N$，并设 $H>K$。取 $B=|M-N|/2$、$C=(M+N)/2$。先把每个平衡模型的低、高端校准到 $K,H$，这些模型预测的中间读数填满一个闭区间 $I$。允许重新选共同正比例和零点时，最佳平衡模型的最大逐项误差恰为 $\max\{B,(B+\operatorname{dist}(C,I))/2\}$。 [相容判据](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251381361) 例如取 $S=10^{-10}$，按单位刻度和零零点生成记录。亏额 $(a,b)=(S,0)$ 的最佳平衡拟合允许总亏额从零连续变化到约 $0.51248S$，而 $(0,S)$ 的最佳拟合只有总亏额 $S$。 [相容总亏额的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251555426)
+
 ### 七零点的相位锚定与共享希格斯证书 {#sec-ou-appa-seven-zero-higgs}
 
 | 检验维度 | 精确数学陈述或构造 | 定量结论与适用范围 | 论证层级 |
