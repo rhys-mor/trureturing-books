@@ -100,6 +100,28 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | Explicit quadratic-algebraic nine-cycle construction achieving the minimal 24-state symmetric rank at $D = 392$ |
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | Exact rational-matrix realizations of the 38-state frozen-block and 19-state rank-19-modified minimal memory bounds |
 
+### Optimal error for three heat-trace readings and the light spectrum {#sec-ou-appa-late-heat-inverse}
+
+Use the central nineteen-vertex arc, $r=400$, the closed window of $\pm1/512$ for each clock angle about the $35$th positive zero, and the sharp-threshold two-loop equations of [§5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02). Fix the phases and the original arcs or an admissible edge-preserving lumped-mass mesh with $h\le0.01$. Let $\mathcal E(v,w,u)$ be the infimum of the maximum absolute difference in the three readings over all admissible finite spectra and perturbative gauge crossings. The normalized squared masses of the eighteen prescribed light left modes are $y_j$, with heat trace $B(u)=\sum_{j=1}^{18}e^{-uy_j}$. The following derivation uses rigorous interval calculations for $v\in[1/2,2]$, $w\in[12,13.60]$, and $u\ge37000$. [Interval certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+If both early errors are at most $0.063$, every right mode has capped exposure at most $19/4$. To prove this, bound the contribution of $e^{-wy}-e^{-0.9(w-v)}e^{-vy}$ mode by mode in terms of exposure. If a copy exceeds $19/4$, remove one of highest exposure and bound its contribution by $1$. Total exposure is bounded above by $47.80191$, or by $46.624$ when every copy has exposure at most $9$. The remaining budget bounds the other right modes. Comparing to the light left spectrum and the full graph's mode count then forces an error above $0.063$ in at least one early reading, by interval calculation. [Conditional exposure budget](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102) · [Two checks of the modewise bound](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+Thus every right spectrum passing the early test has squared masses at least $y_c=e^{-9.5}$ and satisfies $S_R(v)<626$. For $y<0.9$, the late heat weight per unit of exposure increases across the allowed exposure range. The right trace is therefore bounded above by $L(u)=(46.624/(19/4))e^{-uy_c}+626e^{-0.9(u-2)}$, with the second term coming from the decay of the $y\ge0.9$ contribution between early and late times. The light left masses give $L(u)<0.47 B(u)$, so $\mathcal E(v,w,u)\ge\min\{0.063,B(u)-L(u)\}>0$. The rank-$198$ witness matches the two early readings exactly and its other $180$ left modes have squared mass above $1$, giving $\mathcal E(v,w,u)\le B(u)+180e^{-u}$. For $u\ge600000$, the interval bounds give $B(u)<0.063$ and yield
+
+$$
+\lvert\mathcal E(v,w,u)-B(u)\rvert<9.816e^{-uy_c},
+\qquad \max_j y_j<0.000067<y_c .
+$$
+
+Take any fixed step $h_0>0$ and $Nh_0\ge600000$. Each light left mode contributes a geometric sequence with ratio $e^{-h_0y_j}$. After subtracting these sequences, the estimate on the remaining coefficients gives a power series analytic for $\lvert z\rvert<e^{h_0y_c}$. The generating function of the sampled sequence thus has a meromorphic continuation to that disk,
+
+$$
+\sum_{n=N}^{\infty}\mathcal E(v,w,nh_0)z^n
+=\sum_{j=1}^{18}\frac{(ze^{-h_0y_j})^N}{1-ze^{-h_0y_j}}+A(z),
+$$
+
+where $A$ is analytic. Every pole $z_y=e^{h_0y}$ in the disk is simple with residue $-m_y z_y$, giving the squared mass $y=(\log z_y)/h_0$ and multiplicity $m_y$. This uses the finite Prony generating function's partial-fraction identity on its common convergence disk. The analytic remainder and pole recovery follow from the displayed formula. [Frozen finite Prony identity](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [Pole argument and numerical bounds](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
 ### Calibration and balanced fits for mirror deficits {#sec-ou-appa-mirror-balance}
 
 In the [mirror star layouts of Chapter 7](ch07-chiral-three-generations.md), layout $B$ reflects layout $A$. The three original edges have deficit $a$ and their mirrors have deficit $b$. Use the baseline clock angles and reading normalization from that construction.
