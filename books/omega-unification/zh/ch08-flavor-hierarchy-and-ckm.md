@@ -641,6 +641,10 @@ W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
 $$
 因此，当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
+若上型轻线也趋向重线所在的平面，可改取 $c=(v+an)/\sqrt{1+a^2}$，以上型轻隙 $g$ 代替前式中的 $\varepsilon$，并取 $q=\pm i$。此时 $J_\pm=\mp(36/125)aCS/(1+a^2)$。设 $(g,h,a,\tan(z/2))=(\alpha\varepsilon,\beta\varepsilon,\kappa\varepsilon,\nu\varepsilon/2)$，四个速率固定且为正。记 $d_{\mathrm{orb}}^2$ 为对共同酉共轭取最小的两部门 Frobenius 残差平方和。仅重定相法线时，最小值为 $S_0=8\min(x^2,y^2)$，其中 $x=ga/(1+a^2)$、$y=hCS$。$S_0$ 给出距离的首项。若 $\alpha\kappa<\beta\nu$，则 $(S_0-d_{\mathrm{orb}}^2)/\varepsilon^6$ 趋向 $(328/9)\alpha^4\kappa^2$；若 $\alpha\kappa>\beta\nu$，则趋向 $(328/9)\beta^4\nu^2$。
+
+两条重线把最优酉矩阵约束在法线重定相的邻域内。横向变化的二次代价由两个重投影的对易子给出。轻平面内的二阶残差与这些对易子正交，故横向线性项直到三阶才出现，最优横向偏移也是三阶。用 $w$ 表示横向生成元把法线送入重线平面的分量，则二次项为 $2w^*Gw$，其中 $G=(P_t+P_b)|_{\operatorname{span}(t,v)}$。在两支上，与 $w$ 配对的线性项分别为 $8\alpha^2\kappa\operatorname{Re}(v^*w)$ 和 $-8\beta^2\nu\operatorname{Im}(s^*w)$。六阶项由配平方得到，且 $v^*G^{-1}v=s^*G^{-1}s=41/9$。在两种严格不等的情形中，改变法线相位的四阶代价约束了相位漂移，因而该漂移不改变六阶系数。
+
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
