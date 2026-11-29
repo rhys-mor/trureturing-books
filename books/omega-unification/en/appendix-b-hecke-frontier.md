@@ -529,6 +529,91 @@ $$
 
 The last line uses Heath–Brown's [real-character large sieve, Theorem 1, p. 237](https://doi.org/10.4064/aa-72-3-235-275) (literature result, not formalized in this book): for each $t,\lambda$, enlarge the outer sum to all positive odd squarefree integers up to $2X$, then integrate. The implied constant depends only on $\varepsilon>0$; no stronger hybrid height estimate is asserted here. The right side retains cross terms within each squarefree kernel and cannot simply be replaced by $\sum_n|c_{\lambda,n}|^2$. For example, fix one $\lambda$, take $N=M^2<X^2$, and set $c_{\lambda,n}=1$ only for $n=1^2,\ldots,M^2$. Then every $r$ has $P_{r,\lambda}(0)=M$, whose square is $M^2$, while the ungrouped coefficient square sum is only $M$. Coherent addition of square factors is a cost that must remain.
 
+**From reciprocal Euler coefficients to a finite zero detector.** The large sieve controls finite polynomials. To make them detect zeros, first cancel the short segment using reciprocal coefficients, retaining the analytic remainder separately. The following is a manual derivation (`ARGUED`). Define a multiplicative function $\mu_g$ with $\mu_g(1)=1$ and local coefficients
+
+| Prime | $\mu_g(p)$ | $\mu_g(p^2)$ | $\mu_g(p^k)$, $k\ge3$ |
+| --- | --- | --- | --- |
+| $p\ne23$ | $-a_p$ | $\chi_K(p)$ | $0$ |
+| $p=23$ | $-1$ | $0$ | $0$ |
+
+These come from inverting each local factor: $1-a_pp^{-s}+\chi_K(p)p^{-2s}$ at unramified primes and $1-23^{-s}$ at $23$. Thus $|\mu_g(n)|\le\tau(n)$, and $L(s,g)^{-1}=\sum_n\mu_g(n)n^{-s}$ for $\operatorname{Re}s>1$. Its support is not restricted to squarefree integers: $5$ is inert in $K$, so $\mu_g(25)=-1$. In contrast, $\mu_g(23^2)=0$ even though $a_{23^k}=1$. Put
+
+$$
+\begin{aligned}
+\xi_{r,\lambda}(n)&=\eta_r(n)\lambda^{\mathrm{prim}}(n),\\
+M_{r,\lambda}(s;D)&=\sum_{d\le D}\frac{\mu_g(d)\xi_{r,\lambda}(d)}{d^s},\\
+h_D(n)&=\sum_{\substack{d\mid n\\d\le D}}\mu_g(d)a_{n/d},\\
+L_{r,\lambda}(s)M_{r,\lambda}(s;D)
+ &=\sum_{n\ge1}\frac{h_D(n)\xi_{r,\lambda}(n)}{n^s}
+ \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+Here $D\ge1$ is an integer. Complete multiplicativity carries the twist through convolution, including its zero values at conductor primes; the full reciprocal coefficients are exactly $\mu_g(n)\xi_{r,\lambda}(n)$. At $r$, every positive prime-power term vanishes; at $23$, the linear term is $-\eta_r(23)\lambda(3)$ and all higher terms vanish. At $5$, $\lambda=1$ retains the reciprocal factor $1-5^{-2s}$, while the other characters give the factor $1$. The full reciprocal product equals $1$, so
+
+$$
+h_D(1)=1,\qquad h_D(n)=0\ (2\le n\le D),\qquad
+|h_D(n)|\le\sum_{d\mid n}\tau(d)\tau(n/d)=\tau_4(n),
+$$
+
+where $\tau_4(n)$ counts ordered quadruples of positive integers with product $n$. The short-segment cancellation is exact, but the infinite series cannot simply be evaluated at a zero outside its half-plane of absolute convergence.
+
+Smoothing supplies this step explicitly. Let $s_0=\beta+i\gamma$ be a zero of $L_{r,\lambda}$ with $1/2<\beta<1$, and take a real $y\ge2$. Hold $D,y$ and the truncation length $N$ below fixed when averaging over auxiliary primes $r$. Write $\int_{(c)}$ for upward integration along $\operatorname{Re}w=c$. Then
+
+$$
+\begin{aligned}
+I_{r,\lambda}(s_0;y,D)
+ &=\frac1{2\pi i}\int_{(1/2-\beta)}
+ L_{r,\lambda}(s_0+w)M_{r,\lambda}(s_0+w;D)
+ \Gamma(w)y^w\,dw,\\
+e^{-1/y}+\sum_{n>D}
+ \frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}
+ &=I_{r,\lambda}(s_0;y,D).
+\end{aligned}
+$$
+
+For the proof, apply [Mellin inversion](https://dlmf.nist.gov/2.5) term by term on $\operatorname{Re}w=2$ to obtain the left side, then shift to $1/2-\beta\in(-1/2,0)$. The only possible Gamma pole between the lines is $w=0$, whose residue is $L_{r,\lambda}(s_0)M_{r,\lambda}(s_0;D)=0$. These Hecke $L$-functions are entire and have polynomial growth in fixed vertical strips; together with [Gamma's vertical decay](https://dlmf.nist.gov/5.11), this removes the horizontal integrals and ensures absolute convergence on the vertical lines. The argument needs only a zero of multiplicity at least one.
+
+The truncation error also has an explicit budget. For an integer $N>D$, define
+
+$$
+\begin{aligned}
+E_{N,y}(\beta)&=\sum_{n>N}\tau_4(n)n^{-\beta}e^{-n/y}\\
+ &\le\frac{16}{e^2}\zeta(2)^4y^2e^{-N/(2y)}.
+\end{aligned}
+$$
+
+Indeed, extract $e^{-N/(2y)}$, then use $n^{-\beta}\le1$, $n^2e^{-n/(2y)}\le(4y/e)^2$, and $\sum_n\tau_4(n)n^{-2}=\zeta(2)^4$. Consequently,
+
+$$
+\begin{aligned}
+|I_{r,\lambda}(s_0;y,D)|&\le\tfrac18,\qquad
+E_{N,y}(\beta)\le\tfrac18,\\
+\left|\sum_{D<n\le N}
+ \frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}\right|
+ &\ge\tfrac14.
+\end{aligned}
+$$
+
+The first line implies the second by $e^{-1/y}\ge1-1/y\ge1/2$ and the triangle inequality. A sufficient choice for the tail condition is $N\ge2y\log(128\zeta(2)^4y^2)$; the integral condition still needs a new analytic estimate and does not follow from reciprocal cancellation. On the shifted line, the argument of both $L$ and $M$ has real part $1/2$, while $|y^w|=y^{1/2-\beta}$, identifying the quantity to estimate.
+
+The coefficients must also avoid depending on the real part of the zero being detected. Fix $1/2<\sigma\le\beta$, put $\alpha=\beta-\sigma\ge0$, and define
+
+$$
+\begin{aligned}
+Q_{r,\lambda}(v,t)&=\sum_{D<n\le v}
+ h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}
+ \eta_r(n)n^{-it},\\
+\sum_{D<n\le N}\frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}
+ &=N^{-\alpha}Q_{r,\lambda}(N,\gamma)
+   +\alpha\int_D^N Q_{r,\lambda}(v,\gamma)v^{-\alpha-1}\,dv.
+\end{aligned}
+$$
+
+Partial summation gives the identity; the nonnegative weights on the right total $D^{-\alpha}\le1$. Thus the detector conditions imply $\max_{D\le v\le N}|Q_{r,\lambda}(v,\gamma)|\ge1/4$, with coefficients $h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}$ independent of $r$ and eligible for the preceding square-class grouping. The cost is a maximum over partial sums. That grouping also requires the full detector length $N<X^2$; checking only the mollifier length $D$ is insufficient. If $L$ is first truncated at $J$ and then multiplied by $M$, the product is supported on $n\le DJ$.
+
+This supplies a pointwise zero detector with explicit remainder conditions, rather than a zero-density bound counting multiplicities. The integral condition, the conversion from maximal partial sums to integrated moments, and the counting of multiple zeros all require further analysis. A single pointwise lower bound cannot be counted as a separate integral contribution for every copy of a zero.
+
 **Which count suffices for selection at finite height?** Fix $1/2<\sigma<1$, $T\ge1$, and $X\ge2$, and set
 
 $$
