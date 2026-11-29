@@ -128,6 +128,16 @@ On the 19-point Behrend shell ($19$ vertices, $135$ chord edges, comprising $18$
 
 The physical intuition behind the two-step operator $\kappa L_q(L_q - cI)$ is immediate: a one-step Laplacian $\kappa L_q$ orders every charged mode monotonically away from zero, making it hard to carve out three light generations across five hypercharges simultaneously; folding the spectrum around the neutral mean $c$ allows modes near $\lambda \approx c$ to dip back down to small singular values without hand-assigning masses charge by charge (see [Chapter 7](ch07-chiral-three-generations.md) for the universal cut $9$ chiral spectrum).
 
+For comparison with the shell tower, consider one-loop finite-momentum subtraction at a fixed mass ratio $R=m_C/m_H>1$. Write $q=\log(Q/M_Z)$, $b=\log R$, and $x=\log(Rm_H^2/(QM_Z))$. The Feynman parameter $z$ enters through $s=\log(z(1-z))$, which turns the normalized angular weight $3(1-2z)^2\,\mathrm{d}z$ into the density $g(s)=6e^s\sqrt{1-4e^s}$ supported on $s<\log(1/4)$. Set $F=g*K_b$, where $K_b(w)=\sinh b/(\cosh w+\cosh b)$. The net doublet-minus-triplet threshold weight is $(4\pi)^{-1}\int_{x-q}^{x+q}F(u)\,\mathrm{d}u$. Strict log-concavity of $F$ makes equality of the endpoint values determine a unique peak $x_q$. [Peak uniqueness and the mass floor](https://github.com/the-omega-institute/trureturing-books/issues/2513#issuecomment-7243555163)
+
+On the left, $g(s)$ and $K_b(s)$ both decay like $e^s$. Their overlapping exponential tails give $F(u)\sim 12\sinh(b)(-u)e^u$. On the right, the support of $g$ is bounded above and $\int e^s g(s)\,\mathrm{d}s=1/10$, giving $F(u)\sim (\sinh b/5)e^{-u}$. At the trial point $x=-\tfrac12\log(60q)+y$, the ratio $F(x+q)/F(x-q)$ tends to $e^{-2y}$ as $q\to\infty$. Trial points with opposite signs of $y$ bracket the peak. Thus at fixed $R$ the peak doublet mass satisfies
+
+$$
+m_{H,\mathrm{peak}}=\sqrt{\frac{QM_Z}{R}}\,(60q)^{-1/4}(1+o(1)).
+$$
+
+At $q=10$ and $R=e$, interval arithmetic gives $1.00582<e^{x_q}\sqrt{60q}<1.00583$. [Tail derivation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/2674#issuecomment-7245533330)
+
 Before marching through the all-phase obstructions and conditional crossings, we anchor the chapter's two algebraic engines in Lean 4 kernel-verified theorems: the Lagrange–Gram sum-of-squares identity that turns every Cauchy–Schwarz defect and dual-projection bound into explicit nonnegativity, and the exact rational Ramanujan margin theorem on the norm-5 Lubotzky–Phillips–Sarnak (LPS) shell that certifies discrete spherical-sum spectral gaps without floating-point drift.
 
 ::: {.theorem #thm-ou-ch04-lagrange-gram title="Lagrange–Gram Sum-of-Squares Identity" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}

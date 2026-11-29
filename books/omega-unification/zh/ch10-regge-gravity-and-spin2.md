@@ -58,6 +58,12 @@ $$
 
 第二对 $24$-单形四维球面的价数直方图逐项相等，任何单铰链泛函 $\sum_h F(2\pi-q_h\theta)$、体积项与拓扑不变量都给出相同的读数。大质量展开 $\log(p/r)=42/x^6+O(x^{-7})$ 则显示，两张对偶图的拉普拉斯算子前五阶迹相同，第六阶迹之差（A 减 B）为 $-252$。物质行列式由此读到了对偶图中六步闭走的排列信息。
 
+在同一对 $24$-单形球面上，固定标量扩散边权的总和，也能使单个高斯标量的几何权重换序。在路径 A 最后细分 $\{0,1,2,5,7\}$ 时，将分别删去顶点 $7,5$ 所得的两个子单形之间的对偶边权改为 $1+\varepsilon$，将分别删去 $2,1$ 所得的两个子单形之间的边权改为 $1-\varepsilon$。其余扩散边权取一。记改权后的拉普拉斯算子为 $L_A(\varepsilon)$，并令 $\Delta_\varepsilon(x)=\log\det(xI+L_B)-\log\det(xI+L_A(\varepsilon))$，其中 $x>0$ 为无量纲平方质量。
+
+对 $0<\varepsilon\le 10^{-4}$，$\Delta_\varepsilon$ 恰有一个正的单零点 $x_*(\varepsilon)$，其下为负，其上为正。因此单个标量的高斯权重在低质量侧偏向 B，在高质量侧偏向 A。在 $\varepsilon=10^{-4}$ 时，精确有理数给出 $182.836<x_*<182.837$。当 $\varepsilon=0$ 时，$\Delta_0(x)$ 在整个正轴为负。
+
+令 $s=1/x$。两行列式之差除以 $x^{24}$ 后得到 $s$ 的多项式。更新矩阵秩为二，所以关于 $\varepsilon$ 的二阶有理 jet 已包含全部系数。次数 $2,3$ 的系数分别为 $4\varepsilon^2$ 与 $432\varepsilon^2$，次数 $4$ 的系数为 $-2\varepsilon+22040\varepsilon^2$。次数 $5$ 至 $23$ 的系数在所给权重区间严格为负，其余系数为零。无扰动时，只有次数 $6$ 至 $23$ 的系数非零，且全为负。笛卡尔符号法则给出唯一的正单根。取 $x=c/\sqrt{\varepsilon}$ 后，首阶由 $4\varepsilon^2s^2-2\varepsilon s^4-42s^6$ 共同决定，从而 $\sqrt{\varepsilon}\,x_*(\varepsilon)\to\sqrt{7/2}$。这个换序描述有限对偶图上的单个标量读数。 [系数、根区间与独立行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/2916#issuecomment-7246408065)
+
 同一个差异也可以用一次扩散读数测出。记 $M_X=\mathrm{Adj}_X$，在无量纲时间 $t$ 取未归一化热迹之差 $D(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-tL_A}$。矩阵幂的迹计数带起点和方向的闭走，故 $e^{5t}D(t)$ 的 $k$ 阶系数为 $(\operatorname{tr}M_B^k-\operatorname{tr}M_A^k)/k!$，首个非零项为 $(7/20)t^6$。按邻接关系逐步计数到 $40$ 阶，提出 $t^6$ 后所得多项式在 $[0,1]$ 上的 Bernstein 系数最小值为 $7/20$。每阶闭走数至多为 $24\cdot5^k$，因此提出 $t^6$ 后的尾项绝对值小于 $10^{-19}$。精确有理数计算给出
 
 $$
