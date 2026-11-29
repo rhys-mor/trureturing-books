@@ -48,13 +48,18 @@ Let $B$ be the chord adjacency matrix and put $m=t-t^2\eta$. The eigenvalues of 
 
 How far must the two zero modes of the circulant move to reduce the largest edge modulus? Fix $h=\eta=1/20$ and suppose a feasible $G$ has edge cap $M=m-\delta$ with $\delta>0$. Put $F=5+10(M^2+h^2)$. Summing squared entries gives $\operatorname{tr}(G^2)\le F<25/2$ since $M<t<5/8$. A matrix of rank at most two and trace five would have $\operatorname{tr}(G^2)\ge25/2$, so the kernel is exactly two-dimensional. For any diagonal unitary $D$ of vertex phases, set $H=D^*GD$. Let $P$ project onto the pentagon Fourier modes $\pm2$, and let $\theta$ be the larger principal angle between that plane and $\ker H$.
 
-The entries of $P$ are $2\cos(4\pi(i-j)/5)/5$, giving $2/5,-1/(5t),t/5$ on the diagonal, edges and chords, respectively. Counting both orientations of the five edges and five chords gives $\operatorname{tr}(PH)\ge2(1-M/t-th)=2\delta/t$. Let $R$ project onto the range of $H$. On that three-dimensional space, the two largest eigenvalues of $RPR$ are the squared sines of the principal angles, and the third is zero, since $RPR$ and $PRP$ have the same nonzero spectrum. If $x$ is the sum of the two largest eigenvalues of $H$, then $\operatorname{tr}(PH)=\operatorname{tr}(H RPR)\le x\sin^2\theta$. Indeed, the Rayleigh quotients of $H$ on the top two eigenvectors of $RPR$ sum to at most $x$. Also $x^2/2+(5-x)^2\le F$. Solving for the upper bound on $x$ gives
+The entries of $P$ are $2\cos(4\pi(i-j)/5)/5$, giving $2/5,-1/(5t),t/5$ on the diagonal, edges and chords, respectively. Counting both orientations of the five edges and five chords gives $\operatorname{tr}(PH)\ge2(1-M/t-th)=2\delta/t$. Equality would force every edge to equal $M$ and every chord to equal $-h$. The resulting circulant has eigenvalues $1+2M-2h$, $1+tM+h/t$ and $\delta/t$ on the three Fourier mode groups above. All are positive, contradicting rank three.
+
+Write $a=\sin^2\theta\ge b$ for the two squared principal sines. Let $R$ project onto the range of $H$ and let $W$ be the restriction of $RPR$ to that range. On the Fourier plane, $PRP$ has eigenvalues $a,b$ because the complementary compression $P(I-R)P$ has the squared principal cosines as eigenvalues there. Thus $W$ has spectrum $(a,b,0)$. Put $c=\sqrt{6F-50}$, where trace five and rank three give $F\ge25/3$. Then
 
 $$
-\sin^2\theta\ge\frac{6\delta}{t(10+\sqrt{6F-50})}.
+\frac{2\delta}{t}<\operatorname{tr}(PH)\le
+\frac{5(a+b)+c\sqrt{a^2-ab+b^2}}{3}.
 $$
 
-For example, $\delta=1/1000$ corresponds to a decrease of $1/5000$ in the largest edge harmonic. Using $t<15451/25000$ gives $M<299/500$, hence $\sqrt{6F-50}<127/100$ and $\sin^2\theta>43/50000$. This necessary condition holds even for the most favorable vertex phases. The existence of a preparation achieving this improvement and the sharp angle bound remain open.
+For the upper bound, subtract the mean eigenvalue from each of $H$ and $W$ on the three-dimensional range. Their squared Hilbert–Schmidt norms are at most $F-25/3$ for the first and exactly $2(a^2-ab+b^2)/3$ for the second. Cauchy–Schwarz gives the displayed bound. Under the trace and squared-trace constraints alone this upper bound is attained. Put $Z=W-(a+b)I/3$. For $Z\ne0$, take $H=5I/3+\sqrt{F-25/3}\,Z/\|Z\|_{\mathrm{HS}}$ on the range. This operator is positive definite because a nonpositive eigenvalue in dimension three and trace five would force the other two eigenvalues to have squared sum at least $25/2>F$. For $Z=0$ the overlap vanishes identically.
+
+For fixed $a$, the right side is largest at $b=a$ since $a^2-ab+b^2\le a^2$, giving $a>6\delta/[t(10+c)]$. If the kernel shares a line with the Fourier plane, then $b=0$ and $a>6\delta/[t(5+c)]$. For example, $\delta=1/1000$ corresponds to a decrease of $1/5000$ in the largest edge harmonic. Using $t<15451/25000$ gives $M<299/500$ and $c<127/100$. Hence $a>43/50000$ at every vertex rephasing, and $a>3/2000$ if a direction is shared. The existence of an improving preparation and the optimal angle bound under all edge and chord caps remain open.
 
 ## D.2 Bounds from Subsets (Hand Derivation) {#sec-ou-appd-subsets}
 
