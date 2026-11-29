@@ -97,6 +97,16 @@ For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=
 
 Even if the pole count is known, full rank does not locate the poles. Give $(0,1/2)$ the probability weights $(1/4,3/4)$ and $(1/4,3/4)$ the weights $(3/4,1/4)$. Both families have the first three moments $(1,3/8,3/16)$, yet their third-degree moments differ by $3/128$. For every $r\ge1$, two disjoint rational supports in $[0,1)$ can each have $r$ poles with strictly positive probability weights and agree on $m_0,\ldots,m_{2r-2}$. The next scalar moment $m_{2r-1}$ distinguishes the two families. [Moment collision for equal pole counts](lean:D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision)
 
+Even a separate measurement of the total coupling strength $\sum_j b_j^2$ can leave the number of hidden states needed for the full response ambiguous. For $r\ge1$, choose any $2r-1$ distinct real clocks $x_k\ge1$ and any $2r+1$ increasing poles $t_0<\cdots<t_{2r}$ in $(-1,1)$. Write $P(z)=\prod_k(z-x_k)$ and $Q(z)=\prod_j(z-t_j)$. For $c>0$, prescribe the difference
+
+$$
+S_{r+1}(z)-S_r(z)=-c\,\frac{P(z)}{Q(z)}.
+$$
+
+The residue on the right at $t_j$ is $-cP(t_j)/Q'(t_j)$. Since $P(t_j)<0$ and the sign of $Q'(t_j)$ is $(-1)^j$, assign the positive even-indexed residues to $S_{r+1}$ and the absolute values of the odd-indexed residues to $S_r$. Partial fractions give the displayed identity. The difference decays as $1/z^2$ at infinity, so the two sums of residues coincide. Choose $c$ small enough that their common sum $M$ satisfies $\max_j|t_j|+\sqrt M<1$. With zero visible block, diagonal hidden blocks and couplings given by the positive square roots of the residues, both systems are strict contractions. Every pole is visible in its full response, so the two systems require $r+1$ and $r$ hidden states respectively. Their readings agree at all the chosen clocks and differ at every other exterior real frequency.
+
+For clocks $(1,2,3)$, poles $(-1/2,-1/4,0,1/4,1/2)$ and $c=1/65536$, the common total residue is $17/2048$. The three shared readings are $97/12288$, $49/12288$ and $11/4096$. At the additional clock $z=4$, the three-pole response is lower than the two-pole response by $1/10967040$.
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
