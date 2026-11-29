@@ -537,6 +537,25 @@ Why does one fewer reading leave an ambiguity? Call this smaller count $m$ and f
 
 For example, set $u_0=1$ and $Z=2$ and place unit weight at each of $z=1/2$ and $3/2$. Ordered minors for the total weight, $F$, $F'$ and $F''$ give a way to transfer some weight from both levels to $z=0,1,2$ while preserving all four data exactly. The fourth vacuum reading $F'''(1)$ then rises by about $0.00643933$. A single cutoff can thus distinguish these two spectra when sufficiently many exact derivatives are available. [Reproducing the two-level example](https://github.com/the-omega-institute/trureturing-books/issues/1824#issuecomment-7238099277)
 
+**A residual proper-time reading on a centered mass grid (hand derivation and interval calculation).** Keep the inverse cutoff at $1$ and the bare vacuum term zero. Take nine squared masses $z_i=1/2+(i-4)h$, $i=0,\ldots,8$, with $0<h<1/8$. Two disjoint positive spectra of real total weight $27$ each can agree on $H(1)$ and its first four derivatives, and on $J_0,J_1$, where $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. These integrals use shared spectral weights. The physical Newton term uses the species-dependent weights in [@def-ou-ch11-four-layer-vacuum].
+
+With $x=e^{-ht}$ and $q=e^{-h}$, the difference of the heat traces is $e^{-(1/2-4h)t}$ times a polynomial containing $(x-1)(x-q)^5$. The remaining factor has degree two. Equivalently the difference is $A_hh^8 e^{-t/2} L_h(t)R_h(t)$, where
+$$
+L_h(t)=\frac{2\sinh(ht/2)}h\left(\frac{2\sinh(h(t-1)/2)}h\right)^5,\qquad
+R_h(t)=\frac{2(\cosh(ht)-1)}{h^2}+b_h\frac{\sinh(ht)}h+a_h.
+$$
+Matching $J_0,J_1$ makes $R_h$ orthogonal to $1,t$ under $d\nu_h=e^{-t/2}t^{-3}L_h(t)\,dt$. The two linear equations are invertible by the positive covariance of $t$ with $\sinh(ht)/h$. Orthogonality forces two sign changes for $t>1$, so the quadratic in $x$ has two positive roots. All polynomial roots are positive. Strict convexity of $2(\sqrt{1+h^2u^2}-1)/h^2$ in $u=\sinh(ht)/h$ makes the sign pattern $+,-,+$ as $t$ increases. The polynomial coefficients strictly alternate. Evaluating at $x=-1$ gives $A_h=27/[(2\cosh(h/2))^5(4-a_hh^2)]$, which gives each sign total weight $27$. Subtracting the affine secant of $t^2$ through the two sign-change times gives a positive gap $\Delta J_2$.
+
+The normalized gap $S(h)=\Delta J_2(h)/h^8$ is even in $h$. Write $Q(t)=R_0(t)=t^2+bt+a$ and $d
+u_0=e^{-t/2}(t-1)^5t^{-2}\,dt$. One can replace $t^2$ by $Q$ in the gap integral by orthogonality. The coefficients of $h^2$ in $d\nu_h/d\nu_0$ and $A_h/A_0$ are $(t^2+5(t-1)^2)/24$ and $a/4-5/8$. The coefficient of $h^2$ in $R_h$ is $(t^4+2bt^3)/12$ plus an affine term. Dividing this polynomial by $Q$ leaves an affine remainder, which integrates to zero against $Q$. The proper-time exponential bounds the integrands and their first four spacing derivatives near zero. Thus
+$$
+S(h)=C+Bh^2+O(h^4),\qquad
+C=\frac{27}{128}\int_1^\infty Q^2\,d\nu_0,\qquad
+B=\frac{27}{128\cdot24}\int_1^\infty
+\bigl(8t^2+(2b-10)t+4a-2b^2-10\bigr)Q^2\,d\nu_0 .
+$$
+Interval arithmetic gives $C\approx6044.30023444$ and $B\approx439216.04467053>0$. The ratio $\Delta J_2(h)/\Delta J_2(h/2)$ approaches $256$ from above with leading excess $(192B/C)h^2$. At $h=1/4096$ and $1/8192$ the ratios are approximately $256.000831601$ and $256.000207900$. Halving the spacing at fixed midpoint thus reduces this excess by about a factor of four.
+
 **Vacuum and heat trace at different cutoffs (hand derivation, `ARGUED`).** Take two positive spectra with the same known positive total weight, zero bare vacuum term and squared masses in $[0,Z]$, where $0<Z<\infty$. Can a vacuum reading $F(u)$ at $u>0$ and a heat trace $H(v)$ at a different $v>0$ identify a single reference layer? Normalize the total weight to one and set $x=e^{-vz}$, $a=e^{-vZ}$ and $f(x)=B(u,-\log(x)/v)$. The heat trace gives the mean of $x$ and the vacuum reading gives the mean of $f(x)$. When $f$ is strictly convex, equality in Jensen's inequality identifies a single layer. The sharp condition for identifying **every** single layer is
 
 $$
