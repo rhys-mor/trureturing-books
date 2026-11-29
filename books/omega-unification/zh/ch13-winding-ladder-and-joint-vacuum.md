@@ -469,6 +469,16 @@ $$
    $$
    同时 Dirichlet 逼近给出 $\mu_*\ge3/2$。第一相位 $-523/50000$ 与 $\pi$ 的已知无理性度上界给出 $\mu_*\le7.103205334137\ldots$，从而对充分小的 $\delta$ 有 $n_{\min}(\delta)=\Omega(\delta^{-1/8.104})$，并且沿某列 $\delta\downarrow0$ 有 $n_{\min}(\delta)=O(\delta^{-2/5})$。两相位的实际同时逼近指数仍待确定。 [OmegaMath 同时 Dirichlet 逼近](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Arith/DiophantineApproximation/SimultaneousPhaseAlignment.lean#L17) · [Zeilberger–Zudilin 的 $\pi$ 无理性度上界](https://doi.org/10.2140/moscow.2020.9.407)
 
+   把四个邻点的轴向间距改为网格步长 $2\pi/n$ 的整数倍，并取与 $\max(2\pi/n,\sqrt{\delta})$ 同阶的长度 $s$，充分条件就对所有充分大的 $n$ 和足够小的 $\delta>0$ 成立。反射点的法向深度仍为 $\delta$ 量级。四邻点的正法向位移为 $s^2$ 量级，所以截平后的切向位移为 $\delta/s$ 量级。网格总有 $\rho_n\le\pi\sqrt2/n$。与 $\rho_n\le c\delta n$ 合用，可使 $\rho_ns/\delta$ 一致小于固定常数，故四个截点仍包住目标。
+
+   令 $d(N)=\min_{1\le n\le N}\rho_n$，并定义 $\widehat\mu_*=\liminf_{N\to\infty}\log(1/d(N))/\log N$。使 $d(N)$ 达到最小的网格在 $(N/2,N]$ 内有一个倍数阶，后者包含原网格。因此 $\min_{n\le N}\rho_n/n$ 夹在 $d(N)/N$ 与 $2d(N)/N$ 之间。将网格可行性判据对 $\delta$ 反解得到
+   $$
+   \limsup_{\delta\downarrow0}
+   \frac{\log n_{\min}(\delta)}{\log(1/\delta)}
+   =\frac{1}{1+\widehat\mu_*}.
+   $$
+   网格舍入和第一相位的一维连分数分别给出 $1\le\widehat\mu_*\le2$。若 $1$、$x_*/(2\pi)$ 和 $y_*/(2\pi)$ 有理独立，则 $\widehat\mu_*=1+1/\omega$。这里 $\omega$ 衡量两个相位的整数线性组合逼近整数的通常指数。小线性型给出有理网格的排除下界，反向由三维对偶格覆盖给出。取有理网格的分母上界为 $N$，对偶线性型的统一下界使对应原格覆盖点 $(1/2,0,0)$，从而得到与 $N$ 同阶的分母。此时 $\omega\ge2$，故增长上极限至少为 $2/5$。旗舰相位的有理独立性与实际逼近指数仍待确定。 [OmegaMath 三维对偶格覆盖](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Arith/Lattices/EuclideanThreeLatticeTransference.lean#L815)
+
    固定 $0<\delta\le4.48\times10^{-9}$。若实际相位落在 $[-0.0116,-0.0092]\times[0.1391,0.1393]$ 或其反射盒内，三项未归一化高阶迹的单次报告误差小于 $0.01662\delta$，即可判别所在盒。若报告的是十九个按序排列的本征值，充分的逐项误差界为 $1.348\times10^{-6}\delta$。两者均使用最大绝对误差。带符号软化坐标在两盒之间相差 $2\delta$，预调节后的三矩距离至少为 $0.01932\delta$。对谱的误差换算用本征值区间 $[0,36]$ 上的三项导数多项式和二阶迹上界 $4290$。反射旗舰的谱差上界为 $\sqrt7\,\delta$，因此可容许误差的线性尺度为锐阶。
 
 ### 13.4.2 非威尔逊单面元作用、有符号绕数门槛、精确总变差最优值与弦度量各向异性 {#sec-ou-ch13-plaquette-signed-tv-and-anisotropy}
