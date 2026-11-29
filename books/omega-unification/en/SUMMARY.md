@@ -38,5 +38,6 @@
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
+  - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
