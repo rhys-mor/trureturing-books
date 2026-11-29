@@ -445,6 +445,20 @@ $$
 
    在零软化时，支撑量 $N_0\cdot(M_0(t)-M_0(t_*))$ 在全环面非负，且仅在 $t_*$ 与 $-t_*$ 消失。区间排除覆盖反射对称之外的区域，剩余邻域的严格性由正定 Hessian 给出。因此精确平均只能支撑在这两点。两点的第一钟相位均为超越数，单位根相位的精确平均在零软化时无解。产生正软化权重的内生规则及所需最小单位根阶仍开放。
 
+   共同阶的增长可用旗舰相位的同时有理逼近刻画。记 $G_n=(2\pi/n)(\mathbb Z/n)^2$，$\rho_n=\operatorname{dist}(t_*,G_n)$。精确平均要求 $\rho_n\le C\delta n$。反过来，若 $n$ 充分大、$n\sqrt{\delta}$ 充分小，且 $\rho_n\le c\delta n$，则网格上至多四个相位对即可给出精确平均，其中 $c,C>0$ 为固定常数。
+
+   必要性来自法向的二次支撑。把每个网格原子在必要时反射，并记其到旗舰的最短位移为 $v$。零软化支撑量在接触点处二次增长，因而精确平均给出 $\mathbb E\|v\|^2=O(\delta)$。沿旗舰处相位导数的左逆投影三矩，Taylor 余量受同一二次矩控制，得到 $\|\mathbb E v\|=O(\delta)$。设 $v_*$ 为模长 $\rho_n$ 的最短网格位移。若 $v-v_*$ 非零，其模长至少为 $2\pi/n$，并且 $\|v-v_*\|\le2\|v\|$。取平均得到 $\|v_*\|\le C\delta n$。
+
+   充分性用最邻近点的反射和它在旗舰一侧的四个轴向邻点。反射点处的法向位移为负，量级为 $\delta$。四邻点的正法向位移量级为 $n^{-2}$。从反射点分别连到四邻点，截取零法向平面的交点。切向交点沿四个轴向伸展 $\delta n$ 的量级，超过反射点的切向偏移 $O(\rho_n+\delta)$，所以其凸包包含旗舰目标。平面上的三点凸组合加上共用的反射点，最多用四个原网格点。
+
+   设 $n_{\min}(\delta)$ 是允许精确平均的最小共同阶，并设 $\mu_*=\limsup_{n\to\infty}\log(1/\rho_n)/\log n$。必要界给出最小阶的下极限指数至少为 $1/(1+\mu_*)$。取逼近指数接近 $\mu_*$ 的网格子序列，令 $\delta$ 为 $\rho_n/n$ 的固定大倍数，充分界给出反向不等式。因此
+   $$
+   \liminf_{\delta\downarrow0}
+   \frac{\log n_{\min}(\delta)}{\log(1/\delta)}
+   =\frac{1}{1+\mu_*}.
+   $$
+   同时 Dirichlet 逼近给出 $\mu_*\ge3/2$。第一相位 $-523/50000$ 与 $\pi$ 的已知无理性度上界给出 $\mu_*\le7.103205334137\ldots$，从而对充分小的 $\delta$ 有 $n_{\min}(\delta)=\Omega(\delta^{-1/8.104})$，并且沿某列 $\delta\downarrow0$ 有 $n_{\min}(\delta)=O(\delta^{-2/5})$。两相位的实际同时逼近指数仍待确定。 [OmegaMath 同时 Dirichlet 逼近](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Arith/DiophantineApproximation/SimultaneousPhaseAlignment.lean#L17) · [Zeilberger–Zudilin 的 $\pi$ 无理性度上界](https://doi.org/10.2140/moscow.2020.9.407)
+
    固定 $0<\delta\le4.48\times10^{-9}$。若实际相位落在 $[-0.0116,-0.0092]\times[0.1391,0.1393]$ 或其反射盒内，三项未归一化高阶迹的单次报告误差小于 $0.01662\delta$，即可判别所在盒。若报告的是十九个按序排列的本征值，充分的逐项误差界为 $1.348\times10^{-6}\delta$。两者均使用最大绝对误差。带符号软化坐标在两盒之间相差 $2\delta$，预调节后的三矩距离至少为 $0.01932\delta$。对谱的误差换算用本征值区间 $[0,36]$ 上的三项导数多项式和二阶迹上界 $4290$。反射旗舰的谱差上界为 $\sqrt7\,\delta$，因此可容许误差的线性尺度为锐阶。
 
 ### 13.4.2 非威尔逊单面元作用、有符号绕数门槛、精确总变差最优值与弦度量各向异性 {#sec-ou-ch13-plaquette-signed-tv-and-anisotropy}
