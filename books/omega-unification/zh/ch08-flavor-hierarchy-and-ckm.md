@@ -398,6 +398,8 @@ $$
 
 当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$ 时，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
+若要比较两组共轭质量平方阵在共同酉变换下能对齐到什么程度，只让法线变相位会漏掉更好的对齐。沿用 $t,v,n,b,s$，取 $a=\varepsilon/2+29\varepsilon^3/48$、$c=(v+an)/\sqrt{1+a^2}$、$h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$ 和 $q=\pm i$。把 $q=-i$ 的矩阵对用同一个 $U$ 共轭，再与 $q=+i$ 的矩阵对比较。记 $B_\pm=B_{\pm i}$，成本为 $F(U)=\|A-UAU^*\|_{\rm HS}^2+\|B_+-UB_-U^*\|_{\rm HS}^2$。对 $0<\varepsilon\le1/2$，在同时保持两个端点重投影的变换中，恒等变换取得最小成本。令 $T=sn^*+ns^*$，取 $\tan(\theta/2)=\varepsilon^3/40$，则横向转动 $\exp(i\theta T)$ 将成本从该最小值再降低超过 $\varepsilon^6/45$。 [稳定子上的精确最小值与横向成本界](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7251886952)
+
 **接近正交且上型轻块近等对角时（手工推导）。** 取正交端点的上、下型重线 $e_0,e_1$ 和顶底平面法线 $e_2$ 为单位基。把下型参考质量基在平面内朝上型重线转过 $\mu\varepsilon$（$\mu>0$）。除去共同因子 $\varepsilon$，记两个秩一轻块的非对角元为 $C,S$，上型对角元为 $p,p_2$，下型在 $e_0$ 上的对角元为 $v$。两轻块有界且耦合模有正下界。平方成本为非对角元模平方之和除以 $\varepsilon^2$，每对指标只计一次。令 $q=|C|^2$、$\ell=(p-p_2)/\varepsilon^{3/2}$，再用
 
 $$
@@ -735,6 +737,8 @@ $$
 同时，按站点稀疏度逐级扫描 #11431 揭露出清晰的最小支撑阶梯：要凑出 $1\,\mathrm{TeV}$ 的 $m_t / m_b$ 至少要用 **$8$ 个站点**（全壳恰有六组，全部强迫 $m_c / m_t > 0.559$；$9$ 站仍 $> 0.208$，$10$ 站仍 $> 0.01$，另有 $12$ 站精确匹配顶、底、粲）；任取 **$14$ 个站点**即可同时拟定顶底与粲顶、奇底双层级（任取 $18$ 站可拟定两张完整矩阵）；但若要求剖面真正满足任意可微密度势的驻态场方程，至少必须点亮 **$16$ 个非零站点**，否则空站上必然留下严格正残差。
 
 为何不同超荷的轻子空间在站点局域顶角下天然互相错位？在[第九章](ch09-proton-stability-and-baryon-triality.md)与[第十三章](ch13-winding-ladder-and-joint-vacuum.md)的联合零点见证 #2,306,888,100,085 上，把荷 $1$ 的三轻模分别与荷 $2$、荷 $-4$ 的三轻模直接配对比较，给出最直观的几何解释（[`ch39-joint-zero-light-subspaces.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-zero-light-subspaces.py)）：即使给十九个站点各自任选一个对角相位来对齐，均匀输入的荷 $1$ 轻态落入另一荷**重空间**的概率仍分别超过 **$38.321\%$** 与 **$37.290\%$**；即使进一步允许任意重排十九个站点，两者仍分别超过 **$31.060\%$** 与 **$31.097\%$**！不同超荷的轻子空间在站点基中天生大幅错开，这正是单希格斯与朴素站点局域汤川必然受挫的几何根源。
+
+允许希格斯剖面遍及十九站，顶底层级仍对耦合强度有要求。在三射线手征轻空间的树级模型中，取任意满足 $\sum_s|h_s|^2=1$ 的复剖面，同站乘法对上型用 $\bar h$、对下型用 $h$，两者共用站点无关的系数 $y_0$。在第 $11429$ 至 $11433$ 及第 $2346312$ 个正零点各自半宽 $0.005$ 的窗内，若同一高度同时命中 $1\,\mathrm{TeV}$ 顶、底汤川耦合的边际误差盒，必有 $|y_0|>15.5594$。在第 $11432$ 窗更有 $|y_0|>60.4017$。这一条件也约束整座夸克塔。沿实希格斯振幅 $v$，每个色、每个部门的四次质量迹中，$v^4$ 的系数为 $|y_0|^4\sum_s|h_s|^4\ge |y_0|^4/19$。合计上下型和三个色，每个狄拉克奇异值计一次，整塔系数减去仅保留三轻代的系数大于 $18503$。从这一树级迹得到一圈希格斯匹配仍需重模质量、积分测度与减法处方。 [任意归一剖面的公共耦合下界](https://github.com/the-omega-institute/trureturing-experiments/blob/76aeb10ed3db607f1180df6f47399f20cf2ff3c8/experiments/ch39-omega-research/replay/%E4%BB%BB%E6%84%8F%E5%B8%8C%E6%A0%BC%E6%96%AF%E5%89%96%E9%9D%A2%E7%9A%84%E4%B8%89%E5%B0%84%E7%BA%BF%E9%A1%B6%E5%BA%95%E5%B1%82%E7%BA%A7%E9%9C%80%E8%A6%81%E5%A4%A7%E7%9A%84%E5%85%AC%E5%85%B1%E8%80%A6%E5%90%88.md) · [整塔与三轻代的四次质量迹差](https://github.com/the-omega-institute/trureturing-experiments/blob/9187f0a5a969a000c7fc954e7efd3159f65a1a3f/experiments/ch39-omega-research/replay/%E8%BD%BB%E5%A4%B8%E5%85%8B%E5%B1%82%E7%BA%A7%E5%AF%B9%E6%95%B4%E5%BA%A7%E5%A1%94%E5%B8%8C%E6%A0%BC%E6%96%AF%E4%BA%8C%E6%AC%A1%E5%92%8C%E5%9B%9B%E6%AC%A1%E8%B4%A8%E9%87%8F%E8%BF%B9%E7%9A%84%E4%B8%8B%E7%95%8C.md)
 
 ## 8.3 有理凯莱折叠、格拉姆幺正扩张与四步牛顿逼近 {#sec-ch08-cayley-folding}
 

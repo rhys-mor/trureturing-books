@@ -71,7 +71,7 @@ d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
 \end{aligned}
 $$
 
-The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. This conditionally preserves a rate; it does not construct trials attaining $C_{\mathrm{Li}}$. The sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its tail moment are still missing, and simplicity remains open.
+The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. The extra moment condition here concerns balancing along $\rho_1$; [@rem-appm-nyman-balanced-rank-one] removes it by using the projected tail direction. The original sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] is still missing, and simplicity remains open.
 :::
 
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="Nyman Trial-Error Certificates at Reciprocal Breakpoints (Manual derivation)"}
@@ -197,7 +197,192 @@ $$
 For fixed $N$, taking the infimum over all rational $q$ and finite $M,p$ likewise gives $\inf U_M(q)=d_N^2$: one direction follows from the certificate bound; for the other, first choose a real trial approaching the distance and then let $\eta\downarrow0$. Rational certification therefore preserves an assumed sharp rate. The trial sequence attaining the first Li mass required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its computational cost remain to be established.
 :::
 
-This integral certificate supplies the $U$ needed by the rectangle criterion below: once the finite rational computation of $U_M(q)$ meets the relevant threshold, it excludes that region. The certificate alone does not guarantee that any specified $q,M$ meets the threshold.
+When the tail moment $S=0$, the upper-tail term and every logarithmic term in this integral certificate vanish together. To decide whether this constraint preserves the sharp rate required by the first Li mass, we need the actual cost at the optimal approximant.
+
+::: {.remark #rem-appm-nyman-balanced-rank-one title="The Exact Rank-One Correction for Zero-Tail Nyman Distance (Manual derivation)"}
+Use the functions and distances of [@prop-ch34-nyman-beurling-frozen-facts], assuming neither RH nor simplicity throughout this calculation. Work below in the real space $H=L^2((0,\infty),\mathbb R)$: the target and basis functions are real, so imaginary coefficients only increase the squared error, and the real span has the same distance as the original complex span. Define the unit tail vector
+
+$$
+t(x)=\begin{cases}0,&0<x<1,\\x^{-1},&x>1.\end{cases}
+\qquad \|t\|_2^2=1,\qquad \langle\chi,t\rangle=0.
+$$
+
+Endpoint values do not affect the $L^2$ classes. Let $P_N$ be the orthogonal projection onto the real Nyman span, and put
+
+$$
+\begin{aligned}
+p_N&=P_N\chi,&u_N&=P_Nt,\\
+\alpha_N&=\|u_N\|_2^2,&\mu_N&=\langle p_N,t\rangle,\\
+W_N&=\{v\in V_N:\langle v,t\rangle=0\},&
+\widetilde d_N&=\operatorname{dist}(\chi,W_N).
+\end{aligned}
+$$
+
+Here $V_N$ denotes the corresponding real span. Since $\rho_k(x)=1/(kx)$ for $x>1$, every $v=\sum_{k\le N}c_k\rho_k$ satisfies $\langle v,t\rangle=\sum_{k\le N}c_k/k$; thus $W_N$ consists exactly of trials with identically zero upper tail. For every $N\ge1$, the exact formulas are
+
+$$
+\begin{aligned}
+P_{W_N}\chi&=p_N-\frac{\mu_N}{\alpha_N}u_N,\\
+\widetilde d_N^2&=d_N^2+\frac{|\mu_N|^2}{\alpha_N},
+\qquad \frac12\le\alpha_N\le1.
+\end{aligned}
+$$
+
+These are **manual derivations, not separately checked in Lean**; the existing frozen projection formula does not automatically give this constrained correction Lean evidence.
+
+**Proof.** For $v\in V_N$, the projection property gives $\langle v,t\rangle=\langle v,u_N\rangle$. Hence $W_N$ is the hyperplane inside $V_N$ perpendicular to $u_N$, and $\langle p_N,u_N\rangle=\mu_N$. To exclude a zero denominator, use $\rho_1\in V_N$, $\langle\rho_1,t\rangle=1$, and
+
+$$
+1=|\langle\rho_1,u_N\rangle|^2
+\le\|\rho_1\|_2^2\alpha_N\le2\alpha_N.
+$$
+
+The last step integrates $0\le\rho_1<1$ on $(0,1)$ and $\rho_1=1/x$ on $(1,\infty)$; contractivity of projection also gives $\alpha_N\le1$. Therefore $p_N-(\mu_N/\alpha_N)u_N\in W_N$, with its difference from $p_N$ perpendicular to $W_N$, while $\chi-p_N$ is perpendicular to all of $V_N$. The two orthogonal decompositions give the stated projection and squared distance. $\square$
+
+This correction acts on the actual function space, independently of uniqueness of coefficient representations. It is also computable from the Gram matrix already introduced. Let $a_N=(1,1/2,\ldots,1/N)^{\top}$, $c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$, and let $G_N^+$ be the Moore–Penrose inverse of the actual real Gram matrix. The projection formula in item 3 of [@prop-ch34-nyman-beurling-frozen-facts] gives $P_N=T_NG_N^+T_N^*$ for the finite synthesis operator $T_Nz=\sum_kz_k\rho_k$. Consequently
+
+$$
+\begin{aligned}
+\alpha_N&=a_N^{\top}G_N^+a_N,&
+\mu_N&=a_N^{\top}G_N^+c_N,\\
+\widetilde d_N^2
+ &=1-c_N^{\top}G_N^+c_N
+   +\frac{|a_N^{\top}G_N^+c_N|^2}{a_N^{\top}G_N^+a_N},\\
+z_N^{\mathrm{bal}}
+ &=G_N^+c_N-\frac{a_N^{\top}G_N^+c_N}{a_N^{\top}G_N^+a_N}G_N^+a_N,\\
+a_N^{\top}z_N^{\mathrm{bal}}&=0,&
+T_Nz_N^{\mathrm{bal}}&=P_{W_N}\chi.
+\end{aligned}
+$$
+
+Here $T_N^*t=a_N$ and $T_N^*\chi=c_N$; substituting into $\alpha_N=\langle t,P_Nt\rangle$ and $\mu_N=\langle t,P_N\chi\rangle$ gives the first two identities. No Gram invertibility is required; when available, $G_N^{-1}$ may replace $G_N^+$. This is a manual consequence of the frozen unconstrained projection formula.
+
+**Why optimal balancing preserves a sharp rate.** Orthogonal decomposition first gives
+
+$$
+\begin{aligned}
+\langle\chi-p_N,t-u_N\rangle&=-\mu_N,&
+\|t-u_N\|_2^2&=1-\alpha_N,\\
+|\mu_N|^2&\le d_N^2(1-\alpha_N),&
+d_N^2\le\widetilde d_N^2&\le\frac{d_N^2}{\alpha_N}\le2d_N^2.
+\end{aligned}
+$$
+
+Expand the inner product using $\chi\perp t$ and the two projection identities, then apply Cauchy–Schwarz. Thus balancing preserves convergence of the distances to zero. For $N_j\ge2$ with $N_j\to\infty$, the exact increment and denominator bounds further give
+
+$$
+\begin{aligned}
+(\widetilde d_{N_j}^2-d_{N_j}^2)\log N_j\longrightarrow0
+\quad\Longleftrightarrow\quad
+\sqrt{\log N_j}\,|a_{N_j}^{\top}G_{N_j}^+c_{N_j}|\longrightarrow0.
+\end{aligned}
+$$
+
+This condition suffices for the two scaled squared distances to have the same $\liminf$, including an infinite value. The equivalence concerns a vanishing difference along the same sequence; equality of lower limits alone is not claimed to require it. The key point is that preserving a finite sharp lower limit with optimal projections does not require this moment estimate as a separate analytic hypothesis.
+
+Indeed, let $\mathcal V=\overline{\bigcup_NV_N}$. Nestedness gives $\alpha_N\uparrow\alpha_\infty\in[1/2,1]$ and $\|u_m-u_n\|_2^2=\alpha_m-\alpha_n$ for $m\ge n$. Hence $u_N$ converges in $H$ to some $u_\infty\in\mathcal V$; the vector $t-u_\infty$ is perpendicular to every $V_N$, so $u_\infty=P_{\mathcal V}t$ and $\|u_\infty-u_N\|_2^2=\alpha_\infty-\alpha_N$.
+
+If $d_N\to0$, then $p_N\to\chi$, so $\chi\in\mathcal V$ and $\langle\chi,u_\infty\rangle=\langle\chi,t\rangle=0$. Since $u_\infty-u_N\perp V_N$, we obtain
+
+$$
+\begin{aligned}
+\mu_N&=-\langle\chi-p_N,u_\infty-u_N\rangle,\\
+|\mu_N|^2&\le d_N^2(\alpha_\infty-\alpha_N),\\
+d_N^2\le\widetilde d_N^2
+ &\le\frac{\alpha_\infty}{\alpha_N}d_N^2,
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+\end{aligned}
+$$
+
+No assumption $\alpha_\infty=1$ is needed. Thus, when the optimal distance tends to zero, the zero-tail constraint preserves its leading asymptotic term. For any $N_j\ge2$ with $N_j\to\infty$, we in fact have the unconditional extended-real identity
+
+$$
+\liminf_j\widetilde d_{N_j}^2\log N_j
+=\liminf_jd_{N_j}^2\log N_j.
+$$
+
+If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument does not invoke external RH.
+
+**Balancing a given trial directly.** The optimal-distance comparison above can also be realized on each original trial without computing $p_N=P_N\chi$ for the correction. Retain $t,u_N,\alpha_N,\mu_N$. For $N\ge1$ and $v=\sum_{k\le N}c_k\rho_k\in V_N$, define
+
+$$
+\begin{aligned}
+S(v)&=\langle v,t\rangle=\sum_{k\le N}\frac{c_k}{k},&
+B_Nv&=v-\frac{S(v)}{\alpha_N}u_N,\\
+R(v)&=\|\chi-v\|_2^2.
+\end{aligned}
+$$
+
+Since $\langle v,u_N\rangle=S(v)$, the map $B_N$ on $V_N$ is the orthogonal projection onto $W_N$, so it cancels the tail moment exactly. Moreover, $\langle\chi,u_N\rangle=\mu_N$. Decomposing the residual into components parallel and perpendicular to $u_N$ therefore gives the exact identity
+
+$$
+R(B_Nv)=R(v)
+ -\frac{|\mu_N-S(v)|^2}{\alpha_N}
+ +\frac{|\mu_N|^2}{\alpha_N}.
+$$
+
+Balancing changes the parallel component from $(\mu_N-S(v))u_N/\alpha_N$ to $\mu_Nu_N/\alpha_N$ and leaves the perpendicular component unchanged. The preceding coarse moment bound thus gives the unconditional estimate $R(B_Nv)\le R(v)/\alpha_N\le2R(v)$. If $d_N\to0$, the smaller remainder in the limiting space gives
+
+$$
+R(B_Nv)\le R(v)
+ +\frac{\alpha_\infty-\alpha_N}{\alpha_N}d_N^2
+ \le\frac{\alpha_\infty}{\alpha_N}R(v),
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+$$
+
+This compares each given trial, and the correction itself uses only $P_Nt$. For $N_j\ge2$ with $N_j\to\infty$, if $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing the lower limit. Since $d_{N_j}^2\le R(v_j)$ and the distances decrease, the full sequence satisfies $d_N\to0$, without external RH. Consequently
+
+$$
+\liminf_jR(B_{N_j}v_j)\log N_j\le L.
+$$
+
+The comparison preserves attainable upper bounds. The identity $B_N(v+a u_N)=B_Nv$ shows that balancing removes a parallel error component from the original trial, so this estimate does not give a lower-limit identity for arbitrary trial sequences. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's lower limit to that constant; the original sharp upper bound remains a hypothesis.
+
+**Approximate directions and exact rational balancing.** The exact $P_Nt$ can itself be approximated by a finite synthesis $\widehat u_N\in V_N$. Suppose $0\le\varepsilon_N<\sqrt{\alpha_N}$ and $\|\widehat u_N-u_N\|_2\le\varepsilon_N$, and define
+
+$$
+\begin{aligned}
+\gamma_N&=\langle\widehat u_N,t\rangle,&
+D_N&=\alpha_N-\sqrt{\alpha_N}\varepsilon_N>0,\\
+\widehat B_Nv&=v-\frac{S(v)}{\gamma_N}\widehat u_N.
+\end{aligned}
+$$
+
+Pairing with $t$ inside $V_N$ equals pairing with $u_N$, so $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\varepsilon_N$, $\gamma_N\ge D_N$, and $S(\widehat B_Nv)=0$ holds exactly. Let $Q_N$ be the orthogonal projection in $H$ onto $u_N^\perp$. Then
+
+$$
+\begin{aligned}
+\frac{\widehat u_N}{\gamma_N}-\frac{u_N}{\alpha_N}
+ &=\frac{Q_N(\widehat u_N-u_N)}{\gamma_N},\\
+\|\widehat B_Nv-B_Nv\|_2
+ &\le |S(v)|\frac{\varepsilon_N}{D_N}
+ \le\sqrt{R(v)}\frac{\varepsilon_N}{D_N},\\
+\sqrt{R(\widehat B_Nv)}
+ &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
+        +\frac{\varepsilon_N}{D_N}\right)\sqrt{R(v)}
+ \qquad(\chi\in\mathcal V).
+\end{aligned}
+$$
+
+The second line retains the original trial's full error on $x>1$, namely $|S(v)|^2\le R(v)$; the third then uses the triangle inequality. Since $\alpha_N\ge1/2$, the factor in parentheses tends to $1$ whenever $\varepsilon_{N_j}\to0$. No extra condition $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ is needed.
+
+For every positive tolerance $\varepsilon_N$, such approximation exists within rational coefficients: if $u_N=\sum_{k\le N}a_k\rho_k$, choose rational $r_k$ using the preceding synthesis norm bound so that $\sum_k|r_k-a_k|\sqrt{2/k}\le\varepsilon_N$, and set $\widehat u_N=\sum_kr_k\rho_k$. When the original trial coefficients $c_k$ are also rational, $\gamma_N=\sum_kr_k/k$ is a strictly positive rational number. Hence $b_k=c_k-S(v)r_k/\gamma_N$ are rational and satisfy $\sum_kb_k/k=0$ exactly. Writing $C_b=1+\sum_k|b_k|$ and $A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$, the original integral certificate becomes
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(b)&=\frac{C_b^2}{M}
+       +\sum_{j=1}^{M-1}\frac{A_j(b)^2}{j(j+1)},\\
+d_N^2&\le R(\widehat B_Nv)\le U_M^{\mathrm{bal}}(b),\\
+0&\le U_M^{\mathrm{bal}}(b)-R(\widehat B_Nv)\le\frac{C_b^2}{M}.
+\end{aligned}
+$$
+
+Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose $\varepsilon_{N_j}\to0$ and balance by exact normalization, and finally take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. They require no logarithm intervals or additional moment hypothesis on the original trials. This is an approximation-existence argument with error budgets; it provides neither a computational complexity bound for the projection nor the original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
+
+At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.
+:::
+
+With or without the zero-tail constraint, the integral certificate supplies the $U$ needed by the rectangle criterion below: once the finite rational computation of $U_M(q)$ meets the relevant threshold, it excludes that region. The certificate alone does not guarantee that any specified $q,M$ meets the threshold.
 
 ::: {.remark #rem-appm-nyman-rectangle-infimum title="Nyman Rectangle Thresholds for Any Positive Lower Height (Manual derivation)"}
 Put $b=\tfrac12+\delta$, where $0<\delta<\tfrac12$, and let $0<h\le T$. On the geometric region

@@ -71,7 +71,7 @@ d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
 \end{aligned}
 $$
 
-有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。这是带条件的速率保留，不是达到 $C_{\mathrm{Li}}$ 的构造；[@prob-appm-nyman-first-li-subsequence-rate] 所需的尖锐试探序列及其尾矩控制仍未给出，单零点问题仍开放。
+有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。上述额外尾矩条件针对沿 $\rho_1$ 的配平；[@rem-appm-nyman-balanced-rank-one] 将用投影尾方向消除此条件。[@prob-appm-nyman-first-li-subsequence-rate] 所需的原始尖锐试探序列仍未构造，单零点问题仍开放。
 :::
 
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="倒数断点上的 Nyman 试探误差证书（手工推导）"}
@@ -197,7 +197,192 @@ $$
 固定 $N$ 时，对全部有理 $q$ 和有限 $M,p$ 取下确界同样得到 $\inf U_M(q)=d_N^2$：一侧来自证书上界，另一侧先取逼近距离的实系数试探，再令 $\eta\downarrow0$。这说明有理认证不会损失所假定的尖锐速率；[@prob-appm-nyman-first-li-subsequence-rate] 所需的首个 Li 质量试探序列仍未构造，其计算复杂度也未得到控制。
 :::
 
-这个积分证书直接提供下面矩形判据所需的 $U$：一旦有限有理计算得到的 $U_M(q)$ 达到对应门槛，就可排除该区域。它本身不保证某个给定的 $q,M$ 达到门槛。
+尾矩 $S=0$ 时，这个积分证书中的高端尾项与全部对数项同时消失。要判断这一约束是否损失首个 Li 质量所要求的尖锐速率，需要计算最优逼近的真实代价。
+
+::: {.remark #rem-appm-nyman-balanced-rank-one title="零尾矩 Nyman 距离的精确秩一修正（手工推导）"}
+沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的函数与距离，全段不以 RH 或单重性为前提。下面在实空间 $H=L^2((0,\infty),\mathbb R)$ 中计算；实值目标与基函数保证复系数的虚部只增加平方误差，故实线性张成空间与原复空间的距离相同。定义单位尾向量
+
+$$
+t(x)=\begin{cases}0,&0<x<1,\\x^{-1},&x>1.\end{cases}
+\qquad \|t\|_2^2=1,\qquad \langle\chi,t\rangle=0.
+$$
+
+端点取值不影响 $L^2$ 类。记 $P_N$ 为到实 Nyman 空间的正交投影，并令
+
+$$
+\begin{aligned}
+p_N&=P_N\chi,&u_N&=P_Nt,\\
+\alpha_N&=\|u_N\|_2^2,&\mu_N&=\langle p_N,t\rangle,\\
+W_N&=\{v\in V_N:\langle v,t\rangle=0\},&
+\widetilde d_N&=\operatorname{dist}(\chi,W_N).
+\end{aligned}
+$$
+
+这里 $V_N$ 表示对应的实张成空间。因为 $x>1$ 上 $\rho_k(x)=1/(kx)$，任意 $v=\sum_{k\le N}c_k\rho_k$ 满足 $\langle v,t\rangle=\sum_{k\le N}c_k/k$；所以 $W_N$ 恰由尾部恒为零的试探函数组成。对每个 $N\ge1$，有精确公式
+
+$$
+\begin{aligned}
+P_{W_N}\chi&=p_N-\frac{\mu_N}{\alpha_N}u_N,\\
+\widetilde d_N^2&=d_N^2+\frac{|\mu_N|^2}{\alpha_N},
+\qquad \frac12\le\alpha_N\le1.
+\end{aligned}
+$$
+
+这些是**手工推导，未另经 Lean 核验**；现有冻结投影公式并不为这条约束修正自动赋予 Lean 证据。
+
+**证明。** 对 $v\in V_N$，投影性质给出 $\langle v,t\rangle=\langle v,u_N\rangle$。因此 $W_N$ 是 $V_N$ 内垂直于 $u_N$ 的超平面，而 $\langle p_N,u_N\rangle=\mu_N$。为排除零分母，使用 $\rho_1\in V_N$、$\langle\rho_1,t\rangle=1$，以及
+
+$$
+1=|\langle\rho_1,u_N\rangle|^2
+\le\|\rho_1\|_2^2\alpha_N\le2\alpha_N.
+$$
+
+最后一步分别用 $(0,1)$ 上 $0\le\rho_1<1$ 与 $(1,\infty)$ 上 $\rho_1=1/x$ 积分；投影为压缩映射又给出 $\alpha_N\le1$。所以 $p_N-(\mu_N/\alpha_N)u_N\in W_N$，且它与 $p_N$ 的差垂直于 $W_N$；$\chi-p_N$ 则垂直于整个 $V_N$。两次正交分解给出所述投影与平方距离。$\square$
+
+这条修正作用于实际函数空间，不依赖某组系数是否唯一。它也可直接用已出现的 Gram 矩阵计算。令 $a_N=(1,1/2,\ldots,1/N)^{\top}$，$c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$，$G_N^+$ 为实际实 Gram 矩阵的 Moore–Penrose 逆。由 [@prop-ch34-nyman-beurling-frozen-facts] 第 3 款中的投影公式，有限合成算子 $T_Nz=\sum_kz_k\rho_k$ 满足 $P_N=T_NG_N^+T_N^*$。于是
+
+$$
+\begin{aligned}
+\alpha_N&=a_N^{\top}G_N^+a_N,&
+\mu_N&=a_N^{\top}G_N^+c_N,\\
+\widetilde d_N^2
+ &=1-c_N^{\top}G_N^+c_N
+   +\frac{|a_N^{\top}G_N^+c_N|^2}{a_N^{\top}G_N^+a_N},\\
+z_N^{\mathrm{bal}}
+ &=G_N^+c_N-\frac{a_N^{\top}G_N^+c_N}{a_N^{\top}G_N^+a_N}G_N^+a_N,\\
+a_N^{\top}z_N^{\mathrm{bal}}&=0,&
+T_Nz_N^{\mathrm{bal}}&=P_{W_N}\chi.
+\end{aligned}
+$$
+
+这里 $T_N^*t=a_N$、$T_N^*\chi=c_N$；用 $\alpha_N=\langle t,P_Nt\rangle$ 与 $\mu_N=\langle t,P_N\chi\rangle$ 即得前两式。公式不要求 Gram 可逆；若可逆，可将 $G_N^+$ 换成 $G_N^{-1}$。这是冻结无约束投影公式的手工后续推导。
+
+**最优配平为何保留尖锐速率。** 正交分解先给出
+
+$$
+\begin{aligned}
+\langle\chi-p_N,t-u_N\rangle&=-\mu_N,&
+\|t-u_N\|_2^2&=1-\alpha_N,\\
+|\mu_N|^2&\le d_N^2(1-\alpha_N),&
+d_N^2\le\widetilde d_N^2&\le\frac{d_N^2}{\alpha_N}\le2d_N^2.
+\end{aligned}
+$$
+
+前一内积等式由 $\chi\perp t$ 及两个投影恒等式展开，随后用 Cauchy–Schwarz。因而配平保留距离趋零。对 $N_j\ge2$、$N_j\to\infty$，精确增量与分母界进一步给出
+
+$$
+\begin{aligned}
+(\widetilde d_{N_j}^2-d_{N_j}^2)\log N_j\longrightarrow0
+\quad\Longleftrightarrow\quad
+\sqrt{\log N_j}\,|a_{N_j}^{\top}G_{N_j}^+c_{N_j}|\longrightarrow0.
+\end{aligned}
+$$
+
+这个条件充分保证两种缩放平方距离具有同一 $\liminf$，包括无穷情形；所述等价针对沿同一序列的差趋零，而非声称下极限相等就必须满足该条件。关键是：保留有限的尖锐下极限时，对最优投影无须将这个矩估计另列为解析假设。
+
+具体地，令 $\mathcal V=\overline{\bigcup_NV_N}$。嵌套性给出 $\alpha_N\uparrow\alpha_\infty\in[1/2,1]$，且当 $m\ge n$ 时 $\|u_m-u_n\|_2^2=\alpha_m-\alpha_n$。所以 $u_N$ 在 $H$ 中收敛到某个 $u_\infty\in\mathcal V$；$t-u_\infty$ 垂直于每个 $V_N$，故 $u_\infty=P_{\mathcal V}t$，并有 $\|u_\infty-u_N\|_2^2=\alpha_\infty-\alpha_N$。
+
+若 $d_N\to0$，则 $p_N\to\chi$，从而 $\chi\in\mathcal V$、$\langle\chi,u_\infty\rangle=\langle\chi,t\rangle=0$。又因 $u_\infty-u_N\perp V_N$，
+
+$$
+\begin{aligned}
+\mu_N&=-\langle\chi-p_N,u_\infty-u_N\rangle,\\
+|\mu_N|^2&\le d_N^2(\alpha_\infty-\alpha_N),\\
+d_N^2\le\widetilde d_N^2
+ &\le\frac{\alpha_\infty}{\alpha_N}d_N^2,
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+\end{aligned}
+$$
+
+这里不需要 $\alpha_\infty=1$。因而最优距离趋零时，零尾矩约束保留其渐近首项。对任意 $N_j\ge2$、$N_j\to\infty$，实际上无条件有扩展实数恒等式
+
+$$
+\liminf_j\widetilde d_{N_j}^2\log N_j
+=\liminf_jd_{N_j}^2\log N_j.
+$$
+
+若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这不以外部 RH 为前提。
+
+**直接配平给定试探。** 上述最优距离比较还能落实到每个原试探函数，而修正不必计算 $p_N=P_N\chi$。沿用 $t,u_N,\alpha_N,\mu_N$，对 $N\ge1$ 与 $v=\sum_{k\le N}c_k\rho_k\in V_N$，定义
+
+$$
+\begin{aligned}
+S(v)&=\langle v,t\rangle=\sum_{k\le N}\frac{c_k}{k},&
+B_Nv&=v-\frac{S(v)}{\alpha_N}u_N,\\
+R(v)&=\|\chi-v\|_2^2.
+\end{aligned}
+$$
+
+因为 $\langle v,u_N\rangle=S(v)$，$B_N$ 在 $V_N$ 上就是到 $W_N$ 的正交投影，故精确消去尾矩。又有 $\langle\chi,u_N\rangle=\mu_N$，所以将残差分成平行与垂直于 $u_N$ 的两部分，得到精确恒等式
+
+$$
+R(B_Nv)=R(v)
+ -\frac{|\mu_N-S(v)|^2}{\alpha_N}
+ +\frac{|\mu_N|^2}{\alpha_N}.
+$$
+
+配平将平行分量从 $(\mu_N-S(v))u_N/\alpha_N$ 换成 $\mu_Nu_N/\alpha_N$，垂直分量不变。前面的粗矩界因而给出恒成立的 $R(B_Nv)\le R(v)/\alpha_N\le2R(v)$。若 $d_N\to0$，更小的极限空间余项则给出
+
+$$
+R(B_Nv)\le R(v)
+ +\frac{\alpha_\infty-\alpha_N}{\alpha_N}d_N^2
+ \le\frac{\alpha_\infty}{\alpha_N}R(v),
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+$$
+
+这是对每个给定试探的比较，实际修正只使用 $P_Nt$。对 $N_j\ge2$、$N_j\to\infty$，若 $L=\liminf_jR(v_j)\log N_j<\infty$，则沿实现下极限的子序列有 $v_j\to\chi$。由 $d_{N_j}^2\le R(v_j)$ 及距离单调性，全序列 $d_N\to0$，无须外部 RH。因此
+
+$$
+\liminf_jR(B_{N_j}v_j)\log N_j\le L.
+$$
+
+该比较保留的是可达上界。由 $B_N(v+a u_N)=B_Nv$ 可见，配平会删去原试探的平行误差分量，不能从此估计推出任意试探序列的下极限恒等式。若原上界达到 $C_{\mathrm{Li}}$，则下文的 Burnol 下界另行将平衡序列的下极限夹定为该常数；这仍以原始尖锐上界为条件。
+
+**近似方向与精确有理配平。** 精确的 $P_Nt$ 也可用有限合成 $\widehat u_N\in V_N$ 逼近。设 $0\le\varepsilon_N<\sqrt{\alpha_N}$ 且 $\|\widehat u_N-u_N\|_2\le\varepsilon_N$，定义
+
+$$
+\begin{aligned}
+\gamma_N&=\langle\widehat u_N,t\rangle,&
+D_N&=\alpha_N-\sqrt{\alpha_N}\varepsilon_N>0,\\
+\widehat B_Nv&=v-\frac{S(v)}{\gamma_N}\widehat u_N.
+\end{aligned}
+$$
+
+在 $V_N$ 内与 $t$ 配对等于与 $u_N$ 配对，故 $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\varepsilon_N$、$\gamma_N\ge D_N$，且 $S(\widehat B_Nv)=0$ 恰好成立。令 $Q_N$ 为 $H$ 上到 $u_N^\perp$ 的正交投影，则
+
+$$
+\begin{aligned}
+\frac{\widehat u_N}{\gamma_N}-\frac{u_N}{\alpha_N}
+ &=\frac{Q_N(\widehat u_N-u_N)}{\gamma_N},\\
+\|\widehat B_Nv-B_Nv\|_2
+ &\le |S(v)|\frac{\varepsilon_N}{D_N}
+ \le\sqrt{R(v)}\frac{\varepsilon_N}{D_N},\\
+\sqrt{R(\widehat B_Nv)}
+ &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
+        +\frac{\varepsilon_N}{D_N}\right)\sqrt{R(v)}
+ \qquad(\chi\in\mathcal V).
+\end{aligned}
+$$
+
+第二行保留了原试探在 $x>1$ 上的完整误差 $|S(v)|^2\le R(v)$，第三行再用三角不等式。由于 $\alpha_N\ge1/2$，只需 $\varepsilon_{N_j}\to0$，括号因子就趋于 $1$；不需要额外的 $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ 条件。
+
+对每个正精度 $\varepsilon_N$，这种近似在有理系数内存在：若 $u_N=\sum_{k\le N}a_k\rho_k$，取有理 $r_k$ 并用前面的合成范数界，使 $\sum_k|r_k-a_k|\sqrt{2/k}\le\varepsilon_N$，即可令 $\widehat u_N=\sum_kr_k\rho_k$。原试探系数 $c_k$ 也为有理数时，$\gamma_N=\sum_kr_k/k$ 为严格正的有理数，故 $b_k=c_k-S(v)r_k/\gamma_N$ 全为有理数且 $\sum_kb_k/k=0$。记 $C_b=1+\sum_k|b_k|$、$A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$，原积分证书化为
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(b)&=\frac{C_b^2}{M}
+       +\sum_{j=1}^{M-1}\frac{A_j(b)^2}{j(j+1)},\\
+d_N^2&\le R(\widehat B_Nv)\le U_M^{\mathrm{bal}}(b),\\
+0&\le U_M^{\mathrm{bal}}(b)-R(\widehat B_Nv)\le\frac{C_b^2}{M}.
+\end{aligned}
+$$
+
+因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出的是近似存在性与误差预算，未给出投影的计算复杂度或达到 $C_{\mathrm{Li}}$ 的原始试探构造。 以上同样是**手工推导，未另经 Lean 核验**。
+
+边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。
+:::
+
+无论是否施加零尾矩约束，积分证书都可提供下面矩形判据所需的 $U$：一旦有限有理计算得到的 $U_M(q)$ 达到对应门槛，就可排除该区域。它本身不保证某个给定的 $q,M$ 达到门槛。
 
 ::: {.remark #rem-appm-nyman-rectangle-infimum title="任意正下限高度的 Nyman 矩形门槛（手工推导）"}
 记 $b=\tfrac12+\delta$，其中 $0<\delta<\tfrac12$，并设 $0<h\le T$。在几何区域

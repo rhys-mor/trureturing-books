@@ -78,6 +78,8 @@ $$
 
 即便不看裸系数，而是把每张三角面的有符号雷吉曲率逐块求和再按物理体积平均，由同一尺度恒等式 $\xi\tau\mathbb{E}S/(2\mathbb{E}V) = L_*/\lambda - 15\sqrt{5}/(2\lambda)$ 立得：其迹曲率期望在任意网格划分下仍严格满足 $\xi\ell_P^2\langle R/4\rangle_{\mathrm{vol}} > 2.6\times 10^{-11}$（固定平直总体积时，高曲率块以高于 $1 - 2^{-410000n}$ 的概率占据超过 $2^{-31}$ 的块数与体积分数，见[分块曲率证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-block-curvature.py)）。无论走纯可见重谱的一圈诱导，还是走标定雷吉体积的直接粗化，都与 $10^{-122}$ 相隔超过一百个数量级。
 
+让希格斯双重态沿八层格的高度方向绕一圈，回到原值还是变号，会改变体积积分能否归一化。在这个四维有限雷吉模型中，形状限于狭窄的非退化区域，整体尺度取遍所有正值。采用恒等联络，若曲率系数与破缺凝聚的耦合恰好抵消（$\beta=\xi v_*^2$，$v_*$ 为真空模长），则当体积系数 $\Gamma$ 从上方趋近临界值 $\Gamma_c$ 时，平均四体积按 $1/(\Gamma-\Gamma_c)$ 发散，在 $\Gamma_c$ 处配分函数也发散。改用沿高度绕一圈为 $-I_2$、其余周期为恒等的固定平坦联络，双重态绕回时变号，逐单纯形仿射插值因此必须付出严格正的平均势能代价。可归一化的阈值随之降到 $\Gamma_c$ 以下。在原临界值处，对任意固定的曲率与铰链耦合，配分函数和各非负整数阶体积矩都有限。一般曲率耦合在新阈值处的行为，以及主作用如何给不同联络赋权并确定净真空能，仍待求解。 [恒等联络的临界体积分布](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/%E6%9B%B2%E7%8E%87%E4%B8%8E%E5%87%9D%E8%81%9A%E7%B2%BE%E7%A1%AE%E6%8A%B5%E6%B6%88%E6%97%B6%E4%B8%B4%E7%95%8C%E5%87%80%E4%BD%93%E7%A7%AF%E6%9C%8D%E4%BB%8EGamma%E6%9E%81%E9%99%90.md) · [反周期输运的势能代价与阈值](https://github.com/the-omega-institute/trureturing-experiments/blob/576a58c3a236509e6a9ff4134e2508b2a5e0efa1/experiments/ch39-omega-research/replay/%E5%8F%8D%E5%91%A8%E6%9C%9F%E8%A7%84%E8%8C%83%E8%BE%93%E8%BF%90%E4%BD%BF%E5%85%AB%E5%B1%82%E6%A0%BC%E7%9A%84%E5%B8%8C%E6%A0%BC%E6%96%AF%E4%BD%93%E7%A7%AF%E9%98%88%E5%80%BC%E4%B8%A5%E6%A0%BC%E4%B8%8B%E9%99%8D.md)
+
 ## 11.2 隐扇区最少实单态计数、固定截止凸障碍与极端紫外敏感性 {#sec-ch11-hidden-singlets-sensitivity}
 
 既然仅靠可见重谱（净偏振总和 $\operatorname{Str} 1 = -310$）缺口太大，最自然的补救便是只向电弱规范中性扇区添加最小耦合的**实规范单态标量**，并问一个纯数学问题：在零点候选 #11661、#11934 与 #12207 的 $16$ 重标量规范谱（$R = 32$、$d = 724$）上，同时匹配 $G^{-1} = M_P^2$ 与 $\Lambda G = 10^{-122}$，最少需要多少份实单态？这种匹配又有多脆弱？
@@ -294,7 +296,7 @@ $$
 
 **手工推导。** 对校准行的任一线性关系求一次对数导数，换元 $t=1/x$ 后乘以 $t^2$，原热核积分便化成按质量平方分组的指数多项式。沿 $t\to\infty$ 依次抽出最慢衰减的指数，得到每组的多项式系数恒为零。若在合并同质量项后，每条谱各有两条本谱独有的正质量线，且两线上均有 $g\ne0$、$\alpha/(zg)$ 互异，则每条线都给出本谱的真空多项式等于牛顿多项式乘以一次单项式后的常数倍。两种比例不同，故这两个多项式都为零。全部校准行连同归一化由此线性无关。由有理点的稠密性，可在所选区间内取有理节点使评估矩阵可逆。固定三谱的研究说明报告了上述谱线条件。 [谱线条件与驻定构造](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7250406586) · [固定可见谱的质量平方区间算法](https://github.com/the-omega-institute/trureturing-experiments/blob/53b87f9bd8d5b6ab5dfa6f02dfdf10351a556a59/experiments/ch39-omega-research/replay/ch39-cutoff-total-variation-attainment.py#L268)
 
-取测度支撑于 $x\in(0,1]$，固定的抵消预算给驻定阶设定上限。记 $A_i=\sum_k|\alpha_{ik}|$，任何实现第 $N$ 阶的共同测度对每条谱 $i$ 都满足 $\|\mu\|_{\rm TV}\ge 2\pi(N+1)/A_i$。令 $t=1/r$，将 $tK_i(1/t)$ 用 $\eta=(t-1)/(t+1)$ 写到单位圆盘上。在 $\operatorname{Re}t>0$，热核积分与 $x\le1$ 将函数模控制在 $A_i\|\mu\|_{\rm TV}/(2\pi)$ 以内。驻定条件使前 $N+1$ 个泰勒系数为 $1,2,\ldots,2$，非负 Fejér 核的加权和为 $N+1$，给出所需下界。把《OMEGA 数学》的截断系数换成 $\log r=0$ 处的实热核导数除以阶乘，圆盘坐标复合保留齐次消失的阶数。Fejér 平均在此控制解析函数的圆周值，半平面的模界由本节的热积分给出。 [《OMEGA 数学》§8.1 的射流](https://github.com/the-omega-institute/trureturing-books/blob/265384e74068a7b43938443a5052bfb37dc7e03b/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring) · [§10.1 的非负平滑核](https://github.com/the-omega-institute/trureturing-books/blob/265384e74068a7b43938443a5052bfb37dc7e03b/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#sec-ch10-flat-fourier-pathology) · [热核换元与 Fejér 估计](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7250406586)
+取测度支撑于 $x\in(0,1]$，固定的抵消预算给驻定阶设定上限。记 $A_i=\sum_k|\alpha_{ik}|$，任何实现第 $N$ 阶的共同测度对每条谱 $i$ 都满足 $\|\mu\|_{\mathrm{TV}}\ge 2\pi(N+1)/A_i$。令 $t=1/r$，将 $tK_i(1/t)$ 用 $\eta=(t-1)/(t+1)$ 写到单位圆盘上。在 $\operatorname{Re}t>0$，热核积分与 $x\le1$ 将函数模控制在 $A_i\|\mu\|_{\mathrm{TV}}/(2\pi)$ 以内。驻定条件使前 $N+1$ 个泰勒系数为 $1,2,\ldots,2$，非负 Fejér 核的加权和为 $N+1$，给出所需下界。把《OMEGA 数学》的截断系数换成 $\log r=0$ 处的实热核导数除以阶乘，圆盘坐标复合保留齐次消失的阶数。Fejér 平均在此控制解析函数的圆周值，半平面的模界由本节的热积分给出。 [《OMEGA 数学》§8.1 的射流](https://github.com/the-omega-institute/trureturing-books/blob/265384e74068a7b43938443a5052bfb37dc7e03b/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring) · [§10.1 的非负平滑核](https://github.com/the-omega-institute/trureturing-books/blob/265384e74068a7b43938443a5052bfb37dc7e03b/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#sec-ch10-flat-fourier-pathology) · [热核换元与 Fejér 估计](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7250406586)
 
 对于一阶驻定，十三点构造的总变差约为 $2.022\times10^9$。把三条谱的读数组成同一个对偶函数，在全截止区间控制其绝对值，可得任何一阶共同测度的总变差都超过 $1.9658\times10^9$。共同标定的代价超过逐谱最优代价中最大者的 $5976$ 倍。 [共同权重及全区间下界](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7245635148)
 
@@ -773,7 +775,7 @@ $$
 
 两核的差商 $(B_u-B_{u+h})/h$ 一致趋于 $H/u^3$，故两个读数所允许的误差相加。以 $B_u$ 为横坐标时，$H$ 严格凹，因为斜率 $u/(e^{uz}[-B'_u(z)])$ 随横坐标严格下降。反过来，对满足上式的谱，向适当端点混入 $O(h)$ 的权重，就能使两次读数的平均值与参考谱完全相合，两项误差恰好互为相反数。对 $\lambda>0$，若误差刚超过预算，再向参考层混入趋零的权重即可。$\lambda=0$ 时严格凹性迫使 $\nu=\delta_s$。在两端按权配出 $B_u(s)$，再把这组端点层以足够小的正比例混入参考层，就能在任意 $\lambda>0$ 下保有正输运距离。例如 $u=s=1,\ Z=3$ 时，$\lambda=1/16$ 就能逼近输运距离约为 $1.79481244$ 的纯端点谱。[极限谱的构造与端点权重复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7243389068)
 
-**合用真空与牛顿读数（手工推导）。** 若总谱权和裸真空常数都未知，同一正标量谱的牛顿项也能提供一条独立约束。取平方质量 $z\in[0,Z]$，设参考谱为 $M_*\delta_s$，其中 $M_*>0$、$0<s<Z$。观察 $w_0=u<w_1<w_2=u+L$ 处的三个真空读数 $b+\int B(w_i,z)\,d\mu(z)$，再读取 $w_2$ 处的归一化牛顿项 $\int A(w_2,z)\,d\mu(z)$，其中 $A(w,z)=w^{-1}E_2(wz)$。对最小耦合实标量，这一读数等于该谱对 $K$ 的贡献乘 $12\pi$。这里 $b$ 不随截止变化，牛顿项已扣除已知背景。令 $h_i=w_i-w_{i-1}$，四项各允许绝对误差 $\varepsilon$。沿 $L\downarrow0$，归一化正谱能一致恢复恰当 $\Delta=4\varepsilon/(h_1h_2)\to0$。在 $\Delta>0$ 且趋于零时，平方质量输运的最坏距离满足
+**合用真空与牛顿读数（手工推导）。** 若总谱权和裸真空常数都未知，同一正标量谱的牛顿项也能提供一条独立约束。取平方质量 $z\in[0,Z]$，设参考谱为 $M_*\delta_s$，其中 $M_*>0$、$0<s<Z$。观察 $w_0=u<w_1<w_2=u+L$ 处的三个真空读数 $b+\int B(w_i,z)\,d\mu(z)$，再读取 $w_2$ 处的归一化牛顿项 $\int A(w_2,z)\,d\mu(z)$，其中 $A(w,z)=w^{-1}E_2(wz)$。对最小耦合实标量，这一读数等于该谱对 $K$ 的贡献乘 $12\pi$。这里 $b$ 不随截止变化，牛顿项已扣除已知背景。令 $h_i=w_i-w_{i-1}$，四项各允许绝对误差 $\varepsilon$。固定 $u,Z$、参考谱及其裸项。候选 $(\mu,b)$ 遍历 $[0,Z]$ 上的有限非零正 Borel 测度与实裸项，各项读数距相应参考读数均至多 $\varepsilon$。 [候选谱类与联合误差界](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7251597737) 沿 $L\downarrow0$，归一化正谱能一致恢复恰当 $\Delta=4\varepsilon/(h_1h_2)\to0$。在 $\Delta>0$ 且趋于零时，平方质量输运的最坏距离满足
 
 $$
 \sup W_1(\mu/\mu([0,Z]),\delta_s)
@@ -793,7 +795,7 @@ $$
 
 用这一线性组合读取误差，会消去正质量层的首阶项，并以严格正的系数读取 $a_0$ 与各星号层的 $b_i$。用位移和的估计吸收余项，得到 $a_0+\sum_*b_i\le C\delta$，进而 $\sum_{z_i>0}|a_i|\le C'\delta$。单态层及端点的绝对位移和就是 $|a_i|$。内部多态层的绝对位移和至多为 $\sqrt{w_i b_i}$，其中 $w_i$ 为该层重数。当存在这样的层时，将其中两态的平方质量分别移动 $\pm\epsilon$，总位移为 $2\epsilon$，读数误差为 $O(\epsilon^2)$。其余情形将任一态移入区间内 $\epsilon$，读数误差与 $\epsilon$ 同阶。这给出两个最优指数。
 
-**共同整数态数已知时的无界识别（`ARGUED`）。** 假定两谱都有恰好 $N>0$ 个单位权态，且总数另已知。固定有 $d$ 个有限占据层的参考谱。令 $\delta_0$ 表示是否占据无质量层，$h$ 为重数至少二的正质量层数，$\ell_0,\ldots,\ell_h$ 为这些层所隔开的正质量单态段长度，包括首段和末段。对任意互异正逆截止，精确识别的物理读数数目恰为
+**共同整数态数已知时的无界识别（`ARGUED`）。** 假定两谱都有恰好 $N>0$ 个单位权态，且总数另已知。固定有 $d$ 个有限占据层的参考谱。令 $\delta_0$ 表示是否占据无质量层，$h$ 为重数至少二的正质量层数，$\ell_0,\ldots,\ell_h$ 为这些层所隔开的正质量单态段长度，包括首段和末段。若裸真空项已知，任意互异正逆截止的精确读数门槛为
 $$
  K=\begin{cases}
  d,&h=0,\\
@@ -801,9 +803,15 @@ $$
  \end{cases}
 $$
 
-将两谱按质量升序配对。向左移动的态给累计差贡献正区间，向右移动则给负区间。异号区间内部不交，并按配对顺序排列。正质量单态可选任一符号，正质量多态层至多贡献有序的 $+,-$，无质量层只能贡献负号。最长交替列恰有 $K$ 项。在两个多态层之间，以及已占据的无质量层到首个多态层之间，单态段长度若为奇数便少用一项。因此上面的积分核定号论证从 $K$ 个读数给出唯一性。要证明少一次不够，按一个最长交替列移动各态。每个贡献两个符号的多态层另设一个对称分裂参数。合流矩阵的带号最大子式将一维核定向，使各分裂参数和无质量位移都为正。隐函数定理给出同总数、同 $K-1$ 次读数的不同精确谱。
+将两谱按质量升序配对。向左移动的态给累计差贡献正区间，向右移动则给负区间。异号区间内部不交，并按配对顺序排列。正质量单态可选任一符号，正质量多态层至多贡献有序的 $+,-$，无质量层只能贡献负号。最长交替列恰有 $K$ 项。在两个多态层之间，以及已占据的无质量层到首个多态层之间，单态段长度若为奇数便少用一项。因此上面的积分核定号论证在裸项已知时从 $K$ 个读数给出唯一性。要证明少一次不够，按一个最长交替列移动各态。每个贡献两个符号的多态层另设一个对称分裂参数。合流矩阵的带号最大子式将一维核定向，使各分裂参数和无质量位移都为正。隐函数定理给出同总数、同 $K-1$ 次读数的不同精确谱。
 
 该论证也容许对照态暂到无穷处，此时核取零。于是 $x=e^{-u_1z}$ 中的紧性与精确唯一性保证，读数误差 $\varepsilon$ 充分小时，所有对照态自动落入某个有界质量区间。其上平方质量的排序绝对位移和与 $x$ 坐标中归一概率的输运具有同一局部阶。用一组带号读数控制正质量多态层的位移平方和与无质量层的非负位移，再用其余首阶项控制单态位移。如果参考谱含正质量多态层，锐阶为 $O(\sqrt{\varepsilon})$，否则为 $O(\varepsilon)$。前一种用分裂两态达到，后一种移动一态即可达到。 [最少读数及合流核证明](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7236934209)
+
+若还需从读数中确定一个未知的、与截止无关的裸真空常数，门槛恰为 $K+1$ 次。设 $Y(u)=b+\int B(u,z)\,d\sigma(z)$。将相邻读数相减，每项差只读出相应有限固有时窗，裸常数消去。$K$ 个窗各给累计态数之差的拉普拉斯变换一个零点。上面的交替符号界最多容许 $K-1$ 个零点，故谱必相同，再代回任一读数求 $b$。少测一次时，$K-1$ 个窗的平移和分裂矩阵仍有相同的有序子式符号。因此可沿合流矩阵的可行方向构造另一座同总态数的谱，并用裸常数吸收第一个读数差，使全部 $K$ 次读数精确相等。例如参考平方质量 $(0,1,2,2,3)$ 的 $K=4$，裸项未知时便需要五次。 [有限窗与合流子式](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7252218441)
+
+如果参考谱也在质量带内变化，质量层可以同时聚在一起。固定正整数 $N$ 与 $0<Z<\infty$。设两谱各有 $N$ 个单位权态，平方质量都在 $[0,Z]$，且各有一个与截止无关的未知裸真空常数。在任给 $N+1$ 个固定互异正逆截止处，若完整真空读数的最大差为 $\varepsilon$，则按质量升序配对的平方质量总位移 $D$ 满足 $D\le C\varepsilon^{1/N}$，其中 $C$ 只依赖态数、质量带和采样位置。指数 $1/N$ 最优。
+
+**手工推导。** 相邻读数相减，裸常数消去。对两谱的累计态数差 $A(z)$ 积分，所得读数差对应的核为 $\int_{u_j}^{u_{j+1}}t^{-2}e^{-zt}\,dt$。相反方向的配对区间内部不重叠，所以 $\int|A|=D$，而 $A$ 至多变号 $N-1$ 次。若有 $r$ 个变号点，前 $r+1$ 个窗口核的有序行列式给出一个系数有统一界的线性组合。它与 $A$ 同号，其绝对值至少为某个正的常数乘以到这 $r$ 个点的距离之积。这个下界来自对有序固有时积分的指数行列式展开。用范德蒙德因子抽出质量差，再用除差约去变号点相互接近时出现的因子。每个变号点周围取半径 $D/(4N\max(1,r))$，这些邻域至多容纳一半的 $\int|A|$，因为 $|A|\le N$。故 $D^{r+1}\le C_r\varepsilon$，再用 $D\le NZ$ 得到所述界。取两组互异实根，所对应的两个首一 $N$ 次多项式只差常数项。将两组根以同一比例 $\eta$ 缩入同一个正质量内点附近，前 $N-1$ 阶幂和配平，位移与 $\eta$ 成正比，读数差至多为 $O(\eta^N)$。 [有限质量带的统一界与锐性](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7252218755)
 
 若有测量误差，还要考虑重层的可见度。由 $e^{-zt}\le e^{-zu}$（$t\ge u$），增添一个单位权重的重层，在所有 $u\ge u_{\min}>0$ 处造成的 $F$ 读数变化至多为 $e^{-u_{\min}z}/(2u_{\min}^2)$。
 
