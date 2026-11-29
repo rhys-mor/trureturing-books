@@ -213,6 +213,24 @@ $$
 Half-integer shell norms check out just as effortlessly: $\mathbb{E}[\chi_{1/2}^2] = \mathbb{E}[4\kappa] = 4 \cdot \frac{1}{4} = 1$, and $\mathbb{E}[\chi_{3/2}^2] = \mathbb{E}[64\kappa^3 - 64\kappa^2 + 16\kappa] = 5 - 8 + 4 = 1$. Because every odd-degree monomial has zero expectation, every integer-spin character is automatically orthogonal to every half-integer character as well.
 :::
 
+The same rational moments can be evaluated over the two-adic field. When three sample points are prescribed, a pool can supply enough distinct values and still force the weight at a prescribed point to vanish.
+
+::: {.example #ex-ch11-two-adic-mixed-pool-obstruction title="A fixed pool that forces a prescribed weight to vanish"}
+Take quaternions of squared norm seven over $\mathbb Q_2$, and write $x=4w^2=28\kappa$ for the scaled square of the scalar coordinate. The spin-$0,1,2$ character products span the polynomials of degree at most four. Reproducing their Gram matrix is therefore equivalent to reproducing the moment functional $L$, whose values on $1,X,\ldots,X^4$ are $1,7,98,1715,33614$.
+
+Take the pool $\{1,9,17,4\}$ and prescribe $1,9,d$ with $d=2065/57$. Each odd value is one modulo eight and lifts to the quaternion $(\sqrt{x},1,1,\sqrt{26-x})/2$. The value $4$ comes from $(1,2,1,1)$.
+
+Put $P=(X-1)(X-9)(X-d)$. Three-node exactness would require $L(P)=0$, whereas direct evaluation gives $L(P)\ne0$. Four-node exactness would require $L((X-r)P)=0$, forcing the fourth value to be $r=L(XP)/L(P)=13452/631$. But $r/4\equiv5\pmod8$, so it cannot be the square of a two-adic scalar.
+
+The pool has two values left, $17$ and $4$. In the five-node rule, the weight at $9$ is the moment of its Lagrange basis polynomial. Its numerator is
+
+$$
+L\bigl((X-1)(X-d)(X-17)(X-4)\bigr)=0.
+$$
+
+Using $25$ and $41$ gives five values that are one modulo eight and all lift to quaternions. Every weight numerator is congruent to $L((X-1)^4)\equiv3\pmod8$, so all five weights are nonzero. The prescribed triple has exact minimum five.
+:::
+
 The factorial moment functional sends the constant character to one and each positive-degree even character to zero. Section 11.1 identifies this rational evaluation with the normalized real Haar mean.
 
 ::: {.theorem #thm-ch11-haar-even-char-expectation title="All-Degree Pi-Free Haar Expectation of Even Characters" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"}
