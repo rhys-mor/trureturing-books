@@ -163,6 +163,21 @@ $$
 Expand each of the six polynomial products $\chi_i(\kappa)\chi_j(\kappa)$ ($0 \le i \le j \le 2$) into integer-coefficient monomials of degree at most $4$, and contract linearly via `haarInner` against the five exact moments $1, \frac{1}{4}, \frac{1}{8}, \frac{5}{64}, \frac{7}{128}$ generated from $\mathbb{E}[\kappa^0] = 1$ and [@thm-ch11-haar-kappa-moment-succ] (displayed line by line in [@ex-ch11-orthonormality-hand-ledger]). Direct integer cross-multiplication in `Omega.IntRatio.Equivalent` reduces all three diagonal entries to $1$ and all three off-diagonal entries to $0$, with zero $\pi$, zero real numbers, and zero axioms. The full proof is checked by the Lean kernel.
 :::
 
+::: {.example #ex-ch11-rational-five-node-completion title="Exact five-node rational quadrature on the squared-norm-seven sphere"}
+**Written derivation (ARGUED).** Can a finite set of rational quaternions reproduce the Gram matrix for the first three integer-spin characters while retaining a prescribed point? On the sphere of squared norm $7$, write $w$ for the scalar coordinate and set $x=4w^2=28\kappa$. Write $v_7$ for the exponent of $7$ in a nonzero rational number. For a prescribed rational point with $v_7(w)\le0$, a rule allowing signed rational weights needs at least five nodes. The following four quaternions complete every such prescription, with the scalar coordinate listed first.
+
+$$
+\begin{gathered}
+\frac{(70,23,17,13)}{29},\quad \frac{(77,43,37,31)}{38},\\
+\frac{(14,25,23,15)}{15},\quad \frac{(35,31,29,19)}{22}.
+\end{gathered}
+$$
+
+The five products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have degrees $0,1,2,3,4$, so matching the Gram matrix amounts to matching the five moments $L(X^k)=7^k C_k$, where $C_0,\ldots,C_4=1,1,2,5,14$. A rule with at most four nodes vanishes on the monic quartic whose roots are its node values of $x$, padded with zeros if needed. In the quartic’s Haar average, the term selecting no roots has valuation $5$. A term selecting a nonempty set $J$ of nonzero roots has valuation $4+\sum_{j\in J}(v_7(x_j)-1)$. The nonzero $x_j$ are squares and thus have even valuation, with at least one nonpositive valuation from the prescription. Selecting exactly the nonpositive-valuation roots gives the unique lowest valuation, at most $3$. The Haar average is therefore nonzero.
+
+The four supplemental points have squared norm $7$, and their coordinates $x_i=49y_i$ satisfy $y_i\equiv1,4,9,16\pmod{49}$. The five node values are distinct. Integrating the Lagrange basis gives the rational weights $\lambda_i=L(\prod_{j\ne i}(X-x_j))/\prod_{j\ne i}(x_i-x_j)$. If the prescribed node has valuation $s=v_7(x)$, its weight numerator has valuation $5$ because dividing by $7^5$ leaves $2-5(1+4+9+16)\equiv6\pmod7$. Each supplemental numerator has valuation $s+3$ because its quartic has exactly one root of nonpositive valuation. The denominators have valuations $4s,s+6,s+6,s+7,s+7$, with the extra factor of $7$ from the difference of the final two $y_i$. The five nonzero weights have valuations $(5-4s,-3,-3,-4,-4)$. [Proof of the five-node construction and rational moment replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774548)
+:::
+
 The ledger below lays out all six polynomial contractions of [@thm-ch11-peter-weyl-chi012-orthonormal] term by term, together with the half-integer shell norms:
 
 ::: {.example #ex-ch11-orthonormality-hand-ledger title="Hand-Verified Rational Orthonormality Ledger for $\chi_0, \chi_1, \chi_2$ and Half-Integer Norms"}
@@ -213,7 +228,25 @@ $$
 Half-integer shell norms check out just as effortlessly: $\mathbb{E}[\chi_{1/2}^2] = \mathbb{E}[4\kappa] = 4 \cdot \frac{1}{4} = 1$, and $\mathbb{E}[\chi_{3/2}^2] = \mathbb{E}[64\kappa^3 - 64\kappa^2 + 16\kappa] = 5 - 8 + 4 = 1$. Because every odd-degree monomial has zero expectation, every integer-spin character is automatically orthogonal to every half-integer character as well.
 :::
 
-Finite quadrature turns this Gram table into a constraint on the nodes. Once the squared quaternion norm and two distinct scalar squares are fixed, the existence of a four-node rule depends on the two-adic valuations of the prescribed scalars.
+::: {.example #ex-ch11-two-adic-five-node-completion title="Five rational nodes forced by a modulo-eight obstruction"}
+Fix a rational quaternion of squared norm $7$ whose scalar coordinate $w$ is twice a fraction with odd numerator and odd denominator. Put $x=4w^2=28\kappa$. Any signed rational rule containing that quaternion needs at least five nodes to reproduce the Gram matrix of $\chi_0,\chi_1,\chi_2$. The same four supplemental quaternions work for every such prescription.
+
+The five character products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have successive degrees zero through four. Their exactness is equivalent to matching the Haar moments $L(X^j)=7^j C_j$ in $X=28\kappa$, where $C_0,\ldots,C_4=1,1,2,5,14$. For any rational quaternion on this sphere, clear denominators in lowest terms. With an odd common denominator its $x$ is $0$ or $4$ modulo $8$. With an even common denominator, reduction of the norm equation modulo $4$ forces all four numerators odd by primitivity. Modulo $8$ the denominator is then twice an odd number, so $x$ is $1$ modulo $8$.
+
+A rule on at most four distinct values must give Haar mean zero to the monic quartic vanishing at those values, with extra factors $X$ if needed. Its Haar mean is $33614-1715e_1+98e_2-7e_3+e_4$, with $e_j$ the elementary symmetric sums of its roots. Modulo $8$, let $k$ count the roots congruent to $1$ and let $u$ be the sum of the other root residues. Since the product of two residues from $\{0,4\}$ vanishes, the five expressions for $k=0,1,2,3,4$ are $6+5u,\ 3+7u,\ 2+2u,\ 4+7u,\ 3$. Only $k=3$ and $u=4$ gives zero. The prescribed $x$ has residue $0$, so four nodes are impossible.
+
+Use the four supplemental quaternions
+
+$$
+(1,5,1,1)/2,\quad (1,2,1,1),\quad (3,3,3,1)/2,\quad (5,1,1,1)/2
+$$
+
+at $x=1,4,9,25$. For each node $x_i$ the weight is $L\bigl(\prod_{j\ne i}(X-x_j)\bigr)/\prod_{j\ne i}(x_i-x_j)$. Integrating the degree-four cardinal polynomials gives exactness. At the prescribed node the numerator is $-2096=-16\cdot131$ and the denominator has $2$-adic valuation $2$. At the node $4$ the numerator is $4$ modulo $8$ and the denominator has valuation $2$. At the odd nodes the numerators are $2$ modulo $8$ and the denominator valuations are $6,7,7$ in order $1,9,25$. Thus all weights are nonzero. In the order $x,1,4,9,25$ their valuations are $(2,-5,0,-6,-6)$.
+
+For the prescription $(14,25,23,15)/15$, four nodes do suffice over $\mathbb Q_7$ for the same algebraic moment functional. In the variable $y=x/49$, use $16/225,1,15,5361/11525$. These are distinct modulo $49$, each has nonzero square residue modulo $7$, and their elementary symmetric sums satisfy $2-5e_1+14e_2-49e_3+343e_4=0$. For each supplemental $y$, the point $(7\sqrt y,6,4,\sqrt{-24-49y})/2$ exists over $\mathbb Q_7$ and has squared norm $7$. Integrate the cardinal cubics. The quartic identity extends exactness to degree four, and each weight numerator is nonzero because its leading moment $5/7^3$ has strictly lower $7$-adic valuation than its other terms.
+:::
+
+With the norm fixed, we can prescribe two nodes at once and ask when a four-node rule exists.
 
 ::: {.example #ex-ch11-two-adic-two-prescriptions title="Two prescribed nodes on the squared-norm-seven sphere"}
 **Hand derivation.** Over $\mathbb Q_2$, take $w^2+a^2+b^2+c^2=7$ and put $x=4w^2=28\kappa$. Given two quaternions with distinct scalar squares, four distinct $x$ values containing both prescriptions reproduce the spin-$0,1,2$ Gram matrix with nonzero weights exactly when both scalar valuations belong to $\{-1,0\}$ and at least one is $-1$. We extend the rational polynomial functional linearly to $\mathbb Q_2$. The character products give a basis in degrees zero through four, so Gram exactness is equivalent to matching the moments $(1,7,98,1715,33614)$.
@@ -265,6 +298,24 @@ The concrete $3 \times 3$ identity Gram matrix of [@thm-ch11-peter-weyl-chi012-o
 
 ::: {.film src="averages-without-pi"}
 **One four-dimensional Gaussian integral, computed two ways, carries exactly $\pi^2$ on both sides; strike it and a factorial ratio remains, which makes the integer-spin characters of every degree exactly orthonormal (2 min 51 s).** Under the violet ARGUED badge, the Cartesian route brings four factors $\sqrt{\pi}$ and the polar route gives $\frac{(m+1)!}{2}$ times the area $2\pi^2$; an amber stroke strikes $\pi^2$ from both sides. This is the classical derivation of §11.1 (a literature result), and the three-column comparison with the circle and the two-sphere is argued as well; the sphere pictures are schematic. Under the cyan computed badge, the ratio $H(a,b,c,d)$ becomes the definition: at $(1,0,0,0)$ the four step ratios give $\frac12+\frac16+\frac16+\frac16=1$, sixteen tiles give $4\times\frac18+12\times\frac1{24}=1$, and the moment ladder $1,\frac14,\frac18,\frac5{64},\frac7{128},\frac{21}{512}$ times $4^k$ gives the Catalan numbers $1,1,2,5,14,42$. The green LEAN ✓ badges rest on the step recurrence [@thm-ch11-haar-kappa-moment-succ], the $3\times 3$ identity Gram table [@thm-ch11-peter-weyl-chi012-orthonormal] (the ledger lines $5-8+4-1=0$ and $14-30+22-6+1=1$ are computed on screen), the vanishing averages of positive-degree even characters [@thm-ch11-haar-even-char-expectation], the product rule of Chapter 10, and [@thm-ch11-all-degree-peter-weyl-orthonormal]; the averaged runs for $(m,n)=(2,3)$ and $(3,3)$ are computed. The roots $\sqrt2$, $2\sqrt2$ and $\sqrt5$ that still force their way in at the end, and the pairs of fractions of Chapter 12, are argued.
+:::
+
+::: {.example #ex-ch11-two-adic-cutoff title="Sharp two-adic quadrature with one prescribed node on the squared-norm-seven sphere"}
+Extend the coefficients of the rational Haar moment functional to $\mathbb Q_2$ and prescribe a quaternion on the sphere of squared norm $7$. Write $w$ for its scalar coordinate and set $x=4w^2=28\kappa$. Exactly four nodes are needed to reproduce the Gram matrix of [@thm-ch11-peter-weyl-chi012-orthonormal] when $v_2(w)=-1$ or $0$. When $v_2(w)=1$, exactly five are needed. The weights are nonzero elements of $\mathbb Q_2$ and nodes are counted by distinct $x$ values.
+
+Let $L$ be the moment functional in $x$. The factorial formula gives $L(1),\ldots,L(X^4)=1,7,98,1715,33614$. The five products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have consecutive degrees zero through four, so moment exactness is equivalent to Gram exactness.
+
+If some coordinate has negative valuation, multiply all coordinates by $2^m$ to make them integral with at least one odd coordinate. The new sum of squares is $7\cdot4^m$. Reduction modulo four forces all four coordinates to be odd, and reduction modulo eight forces $m=1$. Thus $x\equiv1\pmod8$. For integral coordinates, odd $w$ gives $x\equiv4\pmod{32}$. If $w\in4\mathbb Z_2$, the other three squares would sum to seven modulo eight, which is impossible. The remaining case $v_2(w)=1$ gives $x\equiv0\pmod{16}$.
+
+For a rule with at most four nodes, pad the list with zeros and form the monic quartic $P$ with these roots. Exactness requires $L(P)=0$. If $k$ roots are congruent to one modulo eight and the other residues sum to $u$, expansion gives $L(P)$ modulo eight as $6+5u$, $3+7u$, $2+2u$, $4+7u$, or $3$ for $k=0,1,2,3,4$, respectively. The only vanishing profile is $(1,1,1,4)$. This excludes three-node rules and four-node rules containing a node congruent to zero modulo eight.
+
+For a four-node completion write $d\equiv4\pmod{32}$ and $A,B,C\equiv1\pmod8$. If the prescription gives $d$, set $A=1$. If it gives $A$, set $d=4$. With $R=(X-d)(X-A)$ put $E=L(R)$, $D=L(XR)$, and $H=L(X^2R)$. The equation $L(P)=0$ gives $C=(H-DB)/(D-EB)$. The denominator is two modulo four. The numerator minus the denominator equals $L(R(X-B)(X-1))$. Replacing $d$ by $4$ and then $A,B$ by $1$ changes this value by a multiple of $16$ at each step. For $A$ and $B$, the change is a multiple of eight times an even cubic contraction. The resulting value $L((X-4)(X-1)^3)=22992$ is divisible by $16$, so $C\equiv1\pmod8$.
+
+Since $(E,D,H)\equiv(3,5,7)\pmod8$, we have $D^2-EH\equiv4\pmod8$. Thus $C$ is an injective fractional-linear function of $B$. The equations $B=A$ and $C=A$ each exclude at most one choice, and $C=B$ excludes at most two. At least one of $1,9,17,25,33$ works for $B$. Each odd supplemental node $r$ has a quaternion $(\sqrt r,1,1,\sqrt{26-r})/2$ because both radicands are two-adic units congruent to one modulo eight. The quaternion $(1,2,1,1)$ realizes the supplemental node $d=4$ when it is needed.
+
+Use the $L$ values of the four cubic Lagrange basis polynomials as weights. Omitting the even node leaves a monic cubic whose $L$ value is one modulo four. Omitting any odd node gives an $L$ value of two modulo four. All four weights are therefore nonzero. Polynomial division by $P$ extends exactness from cubics through quartics because $L(P)=0$.
+
+When $v_2(w)=1$, take the five nodes $x,1,4,9,25$. The last four come from $(1,5,1,1)/2$, $(1,2,1,1)$, $(3,3,3,1)/2$, and $(5,1,1,1)/2$, respectively. The quartic Lagrange basis polynomials give exact weights. Their numerators in node order are $-2096$ followed by values with residues $2,4,2,2$ modulo eight, so every weight is nonzero.
 :::
 
 ---

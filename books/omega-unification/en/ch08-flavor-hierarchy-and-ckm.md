@@ -403,6 +403,22 @@ The least total degree of a common-unitary invariant polynomial that detects thi
 
 For example, take $\varepsilon=1/7$ and $\tan(z/2)=1/5$. The phase $q=i$ gives $J=-5184/105625$ and $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$, and $q=-i$ gives their opposites. If the tilt shrinks with the gap along $\tan(z/2)=(\sqrt{389}/25)\varepsilon$, the leading term of the imaginary trace is $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$. One small factor comes from the light up-type gap and the other from the tilt. [Trace-generator theorem](https://doi.org/10.1016/0001-8708(76)90027-X) · [Conjugate-phase example and replay](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
+**Tenth-order distance by hand derivation and exact rational arithmetic (ARGUED / NUM).** Now close both light gaps. Keep $t,v,n,b,s$ from the preceding example and set $a=\varepsilon/2+(29/48)\varepsilon^3$, $c=(v+an)/\sqrt{1+a^2}$, $A=P_t+\varepsilon P_c$, and $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$, where $C,S$ use Cayley coordinate $\varepsilon/2$. The CKM squared moduli still agree entry by entry, and the signed quartets have leading terms $\mp(18/125)\varepsilon^2$. Define the common-unitary alignment cost $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$.
+
+For sufficiently small positive $\varepsilon$, the optimal normal phase and squared distance are
+
+$$
+\begin{aligned}
+\lambda_*&=-i\exp\!\left(i\left[\frac{12199}{7680}\varepsilon^2-\frac{459}{640}\varepsilon^3+O(\varepsilon^4)\right]\right),\\
+\min_U F(U)&=2\varepsilon^4-\frac{175}{18}\varepsilon^6+\frac{90443}{1296}\varepsilon^8\\
+&\quad-\frac{3721}{384}\varepsilon^9-\frac{127631991289}{238878720}\varepsilon^{10}+O(\varepsilon^{11}).
+\end{aligned}
+$$
+
+The heavy gaps confine the minimizers near the endpoint stabilizer. After removing a scalar phase, write $U=\exp(K)\operatorname{diag}(1,1,\lambda)$. The leading residual is orthogonal to the commutator with each heavy projection, and cost comparison gives the transverse generator $K=O(\varepsilon^3)$. Let $p_j$ be the order-$j$ coefficient of $(F-2\varepsilon^4)/\varepsilon^6$ at fixed $H=K/\varepsilon^3$. The transverse Hessian $2G$ of $p_0$ is positive definite, so its stationary point extends analytically. After transverse minimization, the sixth-order cost has its unique minimum at $\lambda=-i$. In $\lambda=-ie^{i\delta}$ the curvature there is $40/9$. The seventh-order term vanishes identically, and the eighth- and ninth-order angular derivatives there are $-12199/1728$ and $51/16$, giving the second- and third-order phase shifts.
+
+Write the transverse stationary point as $H_0+\varepsilon H_1+\varepsilon^2 Z+O(\varepsilon^3)$. The first two stationary equations eliminate higher corrections. The order-ten dependence on $Z$ is $Z^{\mathsf T}GZ+2g^{\mathsf T}Z$, with $2g=\nabla p_2(H_0)+D^2p_1(H_0)H_1$. At $-i$, retaining $H_0,H_1$ gives the tenth-order coefficient $-1723421/13824$. Completing the transverse square lowers it by $37699975/93312$. Completing the angular square then lowers it by $148815601/26542080$. Rational Cayley multiplication of the residuals through order eight recovers the tenth-order coefficient. At $\varepsilon=1/128$, the two finite cost decreases divided by $\varepsilon^{10}$ lie in $[402.904,402.905)$ and $[5.563,5.564)$, respectively. [Tenth-order coefficient and the two rational Cayley comparisons](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254775837)
+
 **Near the orthogonal endpoint with nearly equal up-type light diagonals (hand derivation).** Use the endpoint heavy lines $e_0,e_1$ and the normal $e_2$ to the top–bottom plane as an orthonormal basis. Rotate the down-type reference basis toward the up-type heavy line through $\mu\varepsilon$ in that plane, with $\mu>0$. After factoring out $\varepsilon$, write $C,S$ for the off-diagonal entries of the two rank-one light blocks, $p,p_2$ for the up-type diagonal entries, and denote the down-type diagonal entry on $e_0$ by $v$. Assume bounded light blocks with coupling moduli bounded away from zero. The squared cost is the sum of squared off-diagonal moduli divided by $\varepsilon^2$, counting each pair of indices once. Set $q=|C|^2$ and $\ell=(p-p_2)/\varepsilon^{3/2}$. Measure the slack in the down-type cost at the endpoint basis by
 
 $$
