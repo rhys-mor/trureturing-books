@@ -140,6 +140,22 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    With errors in the readings, the spacing of the inverse cutoffs matters. Keep the coordinate $x=e^{-hy}$ fixed and take $m+1$ distinct cutoffs $u_0<u_1<\cdots<u_m$, with $m=2d$ for an interior $d$-level reference and $m=2d-1$ if the reference contains the massless level. Write $a_j=(u_j-u_0)/h$, so $a_0=0$. Each normalized reading is now the moment of $x^{a_j}$. If the two towers differ by at most $\varepsilon$ in each such moment, then $W_1\le C\varepsilon^{1/K}$ in the same $x$ coordinate. The optimal power depends on the allowed mass range and is uniform over the corresponding class of reference and comparison spectra. With both spectra supported on $[b,1]$ for a fixed $0<b<1$, $K=m$. With arbitrarily heavy levels allowed, $K=\max(m,a_m)$ for an interior reference and $K=\max(m,a_{m-1})$ for a reference containing $1$. Within the stated mass range the comparison spectrum may be any positive spectrum of finite nonzero heat trace at $u_0$. The constant can depend on the fixed design and on $b$ when used. For a reference concentrated at $1$, $1-x^{a_1}$ is bounded above and below by constant multiples of $1-x$, giving a linear bound for every $a_1>0$.
 
+   **Measuring curvature with symmetric cutoffs (hand derivation, `ARGUED`).** Set $A=S(u_0)>0$ and push the thermal weight $e^{-u_0y}\,\mathrm d\rho/A$ to the probability $\mu_b$ in $x=e^{-hy}\in[b,1]$. Balancing at two scales fixes $A$ and $m=S(u_0+h)/A\in(0,1)$. Set $L=|\log b|$, $0<p<r_0<u_0/h$, and $a=r_0-p$. Express earlier readings using the tangent remainder $D_q(x)=x^{-q}-m^{-q}+q m^{-q-1}(x-m)$. Suppose $C_b=b^{-a}E D_p\to c>0$ and write $G_b(\xi)=E D_{r_0+\xi/L}$ and $F_b(\xi)=e^{-\xi}G_b(\xi)$. Push the positive measure $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to $z=\log(x/b)$. Its mass and first two moments are $\lambda_b,K_b,J_b$, and its exponential moment is $C_b$. Uniformly on bounded intervals of $\xi$,
+   $$
+   F_b(\xi)=G_b(0)-\frac{\xi K_b}{L}+\frac{\xi^2 J_b}{2L^2}+O(L^{-3}).
+   $$
+   The ratio $D_q/D_p=x^{p-q}(1+O(x^p))$ holds uniformly near zero. Away from zero the ratio is bounded, with the ratio of second derivatives giving its continuous value at $m$. Substitution in the integral incurs an error of $O(b^{\min(a,p)})$. The exponential moment bounds the third moment, allowing the quadratic expansion of $e^{-\xi z/L}$.
+
+   If $G_b(0)\to\lambda>0$ and $K_b\to k>0$, then $k\le(\lambda/a)\log(c/\lambda)$. Let $t>0$ be the unique solution of $(e^{at}-1)/t=(c-\lambda)/k$. Every subsequential second-moment limit $J$ lies in the sharp interval
+   $$
+   \frac{k^2}{\lambda}\le J\le kt .
+   $$
+   After normalization by $\lambda_b$, Jensen's inequality for the exponential gives the restriction on $k$, and the square $(z-K_b/\lambda_b)^2$ gives the second-moment floor by the same completion used above. The upper bound follows from the tangent at $t$ to the strictly convex function $f(z)=\int_0^a e^{sz}\,\mathrm ds$. Multiplying the tangent inequality by $z$ and integrating gives $C_b-\lambda_b\ge f(t)K_b+f'(t)(J_b-tK_b)$. If $\lambda=0$ or $k=0$, Cauchy–Schwarz and bounded higher moments give $J_b\to0$.
+
+   The lower endpoint uses the single point $z=k/\lambda$, with any remaining calibration weight on a level with $z\to\infty$. The upper endpoint puts tilted masses $\lambda-k/t,k/t$ at $0,t$, respectively. A finite spectrum places thermal weights $w,1-w-w\alpha,w\alpha$ at $d=be^z$, $m$, and $1$, with $\alpha=(m-d)/(1-m)$ and $w=b^a C_b/(D_p(d)+\alpha D_p(1))$. A fixed $d\in(0,m)$ gives the limit $z\to\infty$. Mixtures preserve balance and calibration and reach both endpoints and the values between them. At a strict interior point $0<k<(\lambda/a)\log(c/\lambda)$, four nearby limiting readings from such mixtures enclose the target center and slope. Mixing in a vanishing weight of these spectra matches the center and one-sided reading exactly at each sufficiently large mass cap, preserving the second-order limit.
+
+   For fixed $\eta\ne0$, the symmetric difference $L^2(F_b(\eta)+F_b(-\eta)-2G_b(0))/\eta^2$ gives $J_b+O(L^{-1})$. The antisymmetric difference gives $K_b+O(L^{-2})$. Together they permit prediction on bounded cutoff offsets with error $O(L^{-3})$. For example, take $b=2^{-64}$, $p=1$, $r_0=2$, $u_0=4h$, and $m=(1-1/64)^{64}$. Write $r=1+1/64$ and set $C_b=(1+r^{128})/2$. Mix the contacts at the left nodes $(r/2)^{64},(1-2/64)^{64}$ for one spectrum and $2^{-64},(r^2/2)^{64}$ for the other. Equal readings at the center and at $\eta=\log 2$ determine the weights by intersection of two line segments in the plane of those readings. Every node is a rational $64$th power, so the readings are rational and a common denominator yields positive integer multiplicities. The resulting spectra agree at five cutoffs and give symmetric curvature estimates of about $0.979$ and $1.973$.
+
    For example, take two reference levels with one at $1$. Both designs $(a_1,a_2,a_3)=(1,2,10)$ and $(1,4,10)$ use four readings including the baseline. Without a mass cap the first gives the sharp power $1/3$, the second $1/4$. To see why the penultimate exponent matters, put a common fixed fraction of the probability at $1$ in both towers. Place their remaining nodes at positive multiples of a small $r$. The ordered maximal minors of the real-power evaluation matrix have the same sign. Their signed cofactors alternate and give two positive distributions that match all powers below $a_{m-1}$ in the design. Their remaining moment differences are $O(r^{a_{m-1}})$ while their transport distance is proportional to $r$. Without the prescribed endpoint the same construction cancels one more power. Away from zero, the alternating binomial distributions still force the power $1/m$ on the same design by finite differences.
 
    For the upper bound, the cumulative difference changes sign at most $m-1$ times as before. A linear combination of the derivatives $a_jx^{a_j-1}$ can match those signs by vanishing at each crossing. Its integral against the cumulative difference is controlled by the moment errors. The generalized Vandermonde determinant of the real powers bounds the size of this combination away from the crossings. At maximal alternation with the endpoint occupied, all interior reference jumps have been used, so the final sign interval is monotone as $x$ approaches $1$ from the left. This controls its contribution separately when the last crossing approaches zero and removes $a_m$ from the heavy-tail exponent. [Real-power determinant bound, endpoint argument and sharp spectra](https://github.com/the-omega-institute/trureturing-experiments/blob/050c4d63996fcbe02d0698e049fe98142c7ce43e/experiments/ch39-omega-research/replay/ch05-irregular-heat-transport.md)
@@ -172,6 +188,26 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
    For the inclusive event, move the minus node at $3$ to $3-e$. Set $D=3/2+e$ and use the other node $9/2+(9/4)/D$ with weight $D^2/(D^2+9/4)$. For small $e>0$ the minus mean and second moment stay fixed and its event probability tends to $1/2$ from above. Mixing with the all-event minus law fills $(1/2,1]$. At the left deficit endpoint, mix a small share of the law at $2,3,17$ with weights $1/3,1/2,1/6$ into the plus law so its event probability rises by exactly $p_--1/2$. This mixture preserves the mean, the second-moment window and the deficit. Letting $e\downarrow0$ gives finite spectra approaching the bound at the fixed deficit.
 
    If the deficit lies a distance $d>0$ from the closed interval, then $|p_+-13/77|\ge d$. For the plus event indicator $J$, comparison on each side of the threshold gives $R(z)\ge[J(z)-(z-a)/(17-a)]^2$. Integrating and using Jensen's inequality gives $53981/64-E_+z^3\ge d^2$. Thus every feasible reading outside the interval falls at least $d^2/4913$ below the plateau in first-trace units.
+
+   **Third differences at nearby cutoffs (hand derivation, `ARGUED`).** Use the probability measure $\mu_b$ normalized at the first scale and the coordinate $x=e^{-hy}\in[b,1]$, with fixed mean $m\in(0,1)$. Set $L=|\log b|$, $0<p<r_0<u_0/h$, $a=r_0-p$, and let $D_q=x^{-q}-m^{-q}+qm^{-q-1}(x-m)$ be the tangent remainder. Suppose the earlier reading satisfies $C_b=b^{-a}\int D_p\,\mathrm d\mu_b\to c>0$. Push $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to the coordinate $z=\log(x/b)$ and call the resulting measure $\nu_b$. Write its moments of degrees zero through three as $\lambda_b,K_b,J_b,H_b$. The rescaled reading $F_b(\xi)=e^{-\xi}\int D_{r_0+\xi/L}\,\mathrm d\mu_b$ satisfies
+
+   $$
+   F_b(\xi)=\lambda_b-\frac{\xi K_b}{L}+\frac{\xi^2 J_b}{2L^2}
+             -\frac{\xi^3 H_b}{6L^3}+O(L^{-4}).
+   $$
+
+   The error is uniform over spectra on bounded intervals of $\xi$. Near zero, $D_q/D_p=x^{p-q}(1+O(x^p))$. Away from zero the ratio is bounded and extends continuously at $m$. Substitution gives $F_b(\xi)=\int e^{-\xi z/L}\,\mathrm d\nu_b+O(b^{\min(a,p)})$. The exponential moment $\int e^{az}\,\mathrm d\nu_b=C_b$ uniformly bounds the fourth moment, which controls the Taylor remainder.
+
+   Suppose $(\lambda_b,K_b,J_b)\to(\lambda,k,J)$ and $k>0$. Integrating $z(z-J/k)^2\ge0$ gives $\liminf H_b\ge J^2/k$. The limiting lower bound is attained by placing weights $\lambda-k^2/J,k^2/J$ at $z=0,J/k$, respectively. The first weight is nonnegative by $J\lambda\ge k^2$. This law has exponential moment $\lambda+kf(J/k)$, where $f(v)=\int_0^a e^{sv}\,\mathrm ds$. Multiply the tangent inequality for $f$ at $J/k$ by $z$ and integrate to see that this exponential moment is at most $c$. To approximate the two points with finite spectra, pair each node $be^z$ with $1$ to preserve the mean and put the remaining probability at $m$. Assign the unused calibration to a fixed node $d\in(0,m)$ in the original coordinate. Its shifted coordinate tends to infinity and its contribution to each fixed-order moment tends to zero.
+
+   The readings at $-\eta,0,\eta$ give the central value and the antisymmetric first and symmetric second differences. Together with the two balanced readings and earlier calibration, these make six heat traces. A reading at $2\eta$ measures the cubic coefficient. For fixed $\eta>0$,
+
+   $$
+   -\frac{L^3}{\eta^3}\bigl(F_b(2\eta)-3F_b(\eta)+3F_b(0)-F_b(-\eta)\bigr)
+      =H_b+O(L^{-1}).
+   $$
+
+   For example, take $b=2^{-64}$, $p=1$, $r_0=2$, $u_0=4h$, and $\eta=\log 2$. Set $m=(1-1/N)^N$ and $C_b=(3s^N+s^{3N})/4$ with $N=64$ and $s=1+1/N$. Calibrate the left nodes $(s^j/2)^N$ for $j=0,1,2,3$ and $(1-2/N)^N$ individually as above. In the space of three nearby readings, the segment from the contacts with $j=1,3$ intersects the triangle from the contacts with $j=0,2$ and the fixed node. Solving for the mixing weights over the rationals and clearing the raw denominators with a common factor gives positive integer spectra with six exactly equal readings. The third-difference estimates are $5.773$ and $7.172$. Cubic interpolation from the four nearby readings has error $O(L^{-4})$ on bounded offset intervals.
 
 2. **Single-scale value + slope matching for the light Higgs**.
    Matching both value $S$ and first derivative $M_1$ at $u = 1$ for a single light Higgs doublet $H$ forces $\sum_j e^{-y_j} = e^{-y_H}$ (hence $y_j \ge y_H$ for every color triplet) and $\sum_j y_j e^{-y_j} = y_H e^{-y_H}$ (hence weighted mean equals $y_H$), trapping a single color triplet at the **exact light Higgs mass**—experimentally impossible. Matching value alone is achieved by shifting $3$ right copies by $+Q^2\log 3$ so all right modes sit above $Q$ (ratio $3^{1-u}$, with $3$ minimal for uniform-shift copies).
@@ -749,6 +785,17 @@ How can one escape Laplace uniqueness without abandoning exact all-scale trace e
 
 ### Exact All-Scale Balance: $3(L + R) = (6, 6, 6)$
 
+**An isolated crossing in a finite mass band (hand calculation).** The heaviest mass in a balanced spectrum can constrain where the couplings meet. Use the central inputs of §4.1 and continuous sharp one-loop running, with finitely many whole $L,R,H,C$ blocks of mass at least $2\times10^8\,\mathrm{GeV}$. Count each complex scalar or Weyl field once in the internal trace. Require the three heavy thermal traces to agree at every cutoff with a common total of at most $9$. Take inverse-coupling differences against color. Balance at each mass leaves the difference in Dirac counts as the source of differential running in each sector. One signed pair consists of a Dirac block and two opposite complex scalar blocks of the same mass. An $L/R$ pair spends $4$ trace units and an $H/C$ pair spends $1$.
+
+Set $a_i=A_i(M_Z)$, $t=\log(Q/M_Z)/(2\pi)$, $t_x=(5a_1-3a_2-2a_3)/44$, $t_y=(5a_1+3a_2-8a_3)/67$, $\delta=t_y-t_x$ and $z=(t-t_x)/\delta$. On $19/20\le z\le21/20$, the mass floor limits the exposure of a single $L/R$ pair, so two pairs with $L$ Dirac blocks are required. Their mean normalized log mass is $t-(11/2)z\delta$. Equal masses make the heavier of the two as light as possible. The trace budget has room for at most one $H/C$ pair. For $z\ne1$, this pair uses an $H$ Dirac block at $z<1$ and a $C$ Dirac block at $z>1$. The crossing fixes its normalized log mass at
+
+$$
+t-(67/2)|1-z|\delta .
+$$
+This mass is higher than that of the two equal $L/R$ pairs, so it gives the attained minimum for the heaviest mass.
+
+At $z=1$, the required $H/C$ exposure vanishes. Omitting that pair gives a heaviest mass of about $4.14969\times10^8\,\mathrm{GeV}$. From either side, the minimum approaches the crossing scale $M_Ze^{2\pi t_y}\approx6.75468\times10^{14}\,\mathrm{GeV}$. Across the entire window, only $z=1$ allows every heavy mass to lie below $10^{12}\,\mathrm{GeV}$. [Written derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3358#issuecomment-7250912775)
+
 In the ordinary positive trace over internal squared gauge generators, one complex scalar and one Weyl fermion (half a Dirac fermion) each count with weight $1$. Populate **every** mass level of the Behrend arc tower with the isospectral spin composition
 
 $$
@@ -763,6 +810,18 @@ where $L_{\mathrm{Dirac}}$ consists of a conjugate Weyl pair (canceling all gaug
   $$
   \left(\frac{1}{3} + \frac{4}{3}\right)L + 3 \cdot \frac{1}{3} R \;=\; \frac{5}{3}L + R \;=\; (2, 2, 2) \;+\; \frac{2}{3}L.
   $$
+
+**Continuity of the heavy-mass ceiling (hand calculation).** Level-by-level trace equality also constrains the largest mass in a finite spectrum. Use the central inputs of §4.1 and continuous sharp one-loop matching. Allow whole $L,R,H,C$ blocks with masses at least $2\times10^8\,\mathrm{GeV}$ and require the three heavy thermal traces to agree at every cutoff. Subtract the color inverse coupling from the other two and write $t=\log(Q/M_Z)/(2\pi)$. The two differences determine the zeros $t_x,t_y$ of the required $L/R$ and $H/C$ exposures, respectively. Put $\delta=t_y-t_x$ and $z=(t-t_x)/\delta$, and let $f$ be the normalized log mass of the floor.
+
+Throughout $19/20\le z\le21/20$, two sets of one $L$ Dirac block and two $R$ scalars use $8$ common trace units. A single set supplies too little exposure. Giving both sets the same mass minimizes the heavier one, with normalized log mass $t-(11/2)z\delta$. A trace cap of $9$ leaves room for just one $H/C$ set. For $z\ne1$ its mass approaches the crossing scale as $z\to1$, and at $z=1$ the spectrum can omit it.
+
+A trace cap of $10$ allows two $H/C$ sets of opposite sign, each costing one trace unit. The positive set has one $H$ Dirac block and two $C$ scalars. The negative set swaps $H$ and $C$. Place the set with the required sign at the floor and raise the normalized log mass of the other by $(67/2)|1-z|\delta$. That separation supplies the net exposure. For nonzero net exposure, a single set or two of the same sign put at least one mass above the ceiling of this construction. The minimum possible heaviest normalized log mass at each target $z$ is therefore
+
+$$
+\max\bigl\{t-(11/2)z\delta,\ f+(67/2)|1-z|\delta\bigr\}.
+$$
+
+The ceiling is continuous at $z=1$. The interval where the $L/R$ mass sets the ceiling has endpoints in $(0.99032,0.99033)$ and $(1.00738,1.00739)$, respectively. If the spectrum may vary with the target, the least fixed mass ceiling that covers the entire window lies in $(1.55,1.57)\times10^{10}\,\mathrm{GeV}$. A ceiling of $10^{12}\,\mathrm{GeV}$ thus permits the full window at $10$ trace units. At $9$ trace units it permits only $z=1$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3374#issuecomment-7251131460)
 
 Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$). Integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
 
