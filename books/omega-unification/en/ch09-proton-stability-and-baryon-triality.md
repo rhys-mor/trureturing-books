@@ -571,6 +571,14 @@ $$
 $$
 The minimum ranges over all right-handed rank-one projectors. If the left-handed direction has electron weight at least $1/2$ and realizes the inverse zero in the normal-order boxes above, the required breaking norm exceeds $0.48453\,\mathrm{MeV}$ for the rounded charged masses of this section. Write $\eta=1-\langle e|P|e\rangle$, with $\eta>0.024395$ as established above. The off-diagonal block of the mass square has norm at least $(m_\mu^2-m_e^2)\sqrt{\eta(1-\eta)}$. Removing the two charge-violating blocks leaves a matrix of operator norm at most $m_\tau$. Comparing its mass square with the observed one gives the bound. The restriction on near-electron left-handed solutions thus survives free rotation of the right-handed charge.
 
+The charge tilt of a near-electron solution also implies a minimum rate for flavor change in charged-lepton decays of a heavy neutral vector boson. Suppose its left- and right-handed family charges are $gP,gR$, with equal strength and rank-one projectors, and neglect mixing with other neutral currents. At tree level for a vector mass much larger than $m_\tau$, normalize to the sum of all charged-lepton partial widths. Then
+$$
+\frac{\Gamma(X\to e^\pm\mu^\mp,e^\pm\tau^\mp)}
+     {\sum_{i,j}\Gamma(X\to\ell_i^-\ell_j^+)}
+\ge \eta(1-\eta).
+$$
+At fixed $P$ any charged mass axis for the right-handed charge attains the bound. The left-handed electron cross terms contribute $2\eta(1-\eta)$ to the sum of squared entries, and the two chiralities contribute $2$ over all ordered final states. On the near-electron branch in the normal-order boxes above the fraction exceeds $2.3799\%$. At $m_1=10\,\mathrm{meV}$ with the 6.1 IC24 best-fit inputs it exceeds $6.1798\%$. The fraction compares charged-lepton modes. Converting it to a branching fraction for all decays requires the other open channels.
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
