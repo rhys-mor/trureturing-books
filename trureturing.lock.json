@@ -5,6 +5,14 @@
   "commit": "72e305c69d872a8fc5c28d9bcd99f9f0290a07ee",
   "pinned_at": "2026-11-28T22:03:28Z",
   "declarations": {
+    "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
+      "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
+      "name": "D5.S0.Asymptotics.Interference.FiniteAutocorrelation.finite_autocorrelation_normSq",
+      "kind": "theorem",
+      "statement_id": "sha256:1be9e9717ebd62e62d6dabc9b7194b5073aafbe674830219abd3b7de5b7c49cf",
+      "line": 26,
+      "signature": "theorem finite_autocorrelation_normSq {N : Nat} (f : Fin N → ℂ) (z : ℂ) : (Complex.normSq (finiteSignal f z) : ℂ) = finiteAutocorrelation f z"
+    },
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
       "name": "D5.S0.Automata.BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes",
