@@ -201,6 +201,24 @@ $$
 
 The readout fixes the real part of $z$. Its imaginary part can be chosen so that $|z|^2=UV$, giving a complement of rank at most one. Including the pivot $b$ gives rank at most two, with rank one attainable exactly when $U=V=0$. For example, with $A=D=b=1$ and $\alpha=\beta=\delta=0$, the choice $M_{03}=i$ gives a rank-two state with a uniform readout. In $d\ge7$, a uniform readout on the same three-site support also forces $M_{03}$ to vanish, giving minimum rank three. In dimension six, the choice $\alpha=\beta=1$ and $\delta=0$ is infeasible even though all Fourier probabilities $(7,3,1,3,1,3)/18$ are positive. These criteria and witnesses are hand derivations for the finite model.
 
+### D.3.4 Lag-Two Aliasing and the Rank-Two Bound in Dimension Five {#sec-ou-appd-five-dimensional-fourier}
+
+In $\mathbb Z_5$, lag minus three contributes to lag two. For four consecutive coordinates, the independent nonzero-lag coefficients are $\alpha=M_{01}+M_{12}+M_{23}$ and $\beta=M_{02}+M_{13}+\bar M_{03}$. Conjugation determines the other two. These coefficients and the four diagonal populations give at most eight real constraints. The rank bound in Chapter 8 therefore gives a realization of rank at most two for every feasible readout.
+
+When $c=0$ and $b>0$, put $a=A^2$. Then $\alpha=M_{01}$ and $\beta=M_{13}+\bar M_{03}$. Let $P$ be the Gram principal block on coordinates $0,1$, with diagonal $a,b$ and upper off-diagonal $\alpha$. A positive semidefinite extension requires $P\succeq0$ and an endpoint column $v=(M_{03},M_{13})^{\mathsf T}$ of the form $P^{1/2}u$ with $\|u\|\le D$. Set $\eta=(\operatorname{Re}\beta,\operatorname{Im}\beta)^{\mathsf T}$. A common state exists exactly when $P\succeq0$ and
+
+$$
+K=\begin{pmatrix}
+a+b+2\operatorname{Re}\alpha&-2\operatorname{Im}\alpha\\
+-2\operatorname{Im}\alpha&a+b-2\operatorname{Re}\alpha
+\end{pmatrix},\qquad
+\begin{pmatrix}K&\eta\\ \eta^{\mathsf T}&D^2\end{pmatrix}\succeq0 .
+$$
+
+Here $K=LL^{\mathsf T}$, where $L$ is the real matrix of the map from $u$ to $v_2+\bar v_1$. The positive semidefinite test requires $\eta$ to be in the image of $L$ and its shortest preimage to have norm at most $D$, including when $K$ is singular. If $P$ has full rank, the minimum rank is two. If $P=ss^*$ has rank one, take $s=(A,\bar\alpha/A)^{\mathsf T}$. Rank one occurs exactly when $s_2 z+A\bar z=\beta$ has a solution of modulus $D$. All other feasible readouts have minimum rank two.
+
+For instance, with $A=D=b=1$, $\alpha=0$, and $\beta=7/5$, take $M_{03}=4/5$ and $M_{13}=3/5$ for a rank-two realization. All five Fourier probabilities are positive because the inverse Fourier numerator is bounded below by $3-2|\beta|=1/5$. In dimension six, the same populations and lag-two coefficient would require $M_{13}=7/5$, exceeding the Cauchy–Schwarz bound of $1$. These are hand derivations for the finite model.
+
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
 
 The smallest cyclic dimension for fourteen sites is $183$. Fourteen sites need $14\cdot13$ distinct nonzero differences, and the support $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ in $\mathbb Z_{183}$ realizes them all. For fifteen sites, the smallest dimension lies in $[223,255]$. The upper witness in $\mathbb Z_{255}$ is $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$, with $210$ distinct directed differences.

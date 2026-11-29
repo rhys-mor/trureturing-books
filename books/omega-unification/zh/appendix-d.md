@@ -201,6 +201,24 @@ $$
 
 实部由读数固定，虚部可选到 $|z|^2=UV$，使补矩阵至多秩一。含主元 $b$ 的实现因此至多秩二，且当且仅当 $U=V=0$ 时达到秩一。比如 $A=D=b=1$、$\alpha=\beta=\delta=0$ 时，取 $M_{03}=i$ 即实现秩二的均匀读数。在 $d\ge7$，同样的三点支撑与均匀读数须把 $M_{03}$ 也置零，最小秩为三。六维中取 $\alpha=\beta=1$、$\delta=0$ 则仍不可行，尽管 Fourier 概率为 $(7,3,1,3,1,3)/18$，每项均为正。这些判据和见证是有限模型的手工推导。
 
+### D.3.4 五维差二混叠与秩二上界 {#sec-ou-appd-five-dimensional-fourier}
+
+在 $\mathbb Z_5$ 中，差负三并入差二。对四个连续坐标，两个独立的非零差系数为 $\alpha=M_{01}+M_{12}+M_{23}$ 和 $\beta=M_{02}+M_{13}+\bar M_{03}$，另两个系数由共轭确定。加上至多四个对角布居，一共至多八个实约束。第八章的秩界因此给每个可行读数一个至多秩二的实现。
+
+当 $c=0$ 且 $b>0$，写 $a=A^2$，则 $\alpha=M_{01}$、$\beta=M_{13}+\bar M_{03}$。令 $P$ 为坐标 $0,1$ 的 Gram 主块，其对角是 $a,b$，非对角是 $\alpha$。半正定扩张要求 $P\succeq0$，且端点列 $v=(M_{03},M_{13})^{\mathsf T}$ 可写为 $P^{1/2}u$，其中 $\|u\|\le D$。取 $\eta=(\operatorname{Re}\beta,\operatorname{Im}\beta)^{\mathsf T}$，则存在共同状态的充要条件是 $P\succeq0$ 且
+
+$$
+K=\begin{pmatrix}
+a+b+2\operatorname{Re}\alpha&-2\operatorname{Im}\alpha\\
+-2\operatorname{Im}\alpha&a+b-2\operatorname{Re}\alpha
+\end{pmatrix},\qquad
+\begin{pmatrix}K&\eta\\ \eta^{\mathsf T}&D^2\end{pmatrix}\succeq0 .
+$$
+
+这里 $K=LL^{\mathsf T}$，$L$ 是把 $u$ 映到 $v_2+\bar v_1$ 的实矩阵。半正定条件要求 $\eta$ 属于 $L$ 的像且最短原像的范数至多为 $D$，包括 $K$ 奇异时。若 $P$ 满秩，则最小秩为二。若 $P=ss^*$ 为秩一，可取 $s=(A,\bar\alpha/A)^{\mathsf T}$。秩一当且仅当方程 $s_2 z+A\bar z=\beta$ 有模长恰为 $D$ 的解，其余可行读数的最小秩为二。
+
+例如 $A=D=b=1$、$\alpha=0$、$\beta=7/5$ 时，取 $M_{03}=4/5$、$M_{13}=3/5$，得到秩二实现。五个 Fourier 概率均为正，因为反演分子的下界是 $3-2|\beta|=1/5$。六维时同一组布居与差二系数要求 $M_{13}=7/5$，超过 Cauchy–Schwarz 界 $1$。以上为有限模型的手工推导。
+
 ## D.4 十四点与十五点支撑 {#sec-ou-appd-fourteen-fifteen}
 
 十四点的最小循环维数恰为 $183$。十四点需要 $14\cdot13$ 个互异非零有向差，而 $\mathbb Z_{183}$ 中的支撑 $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ 恰好给出全部差。十五点的最小维数落在 $[223,255]$ 内。上界见证是 $\mathbb Z_{255}$ 中的 $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$，其 $210$ 个有向差互异。
