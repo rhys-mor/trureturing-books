@@ -384,6 +384,23 @@ $$
 
 Indeed the reverse triangle inequality gives $m_3|(W^{-1})_{\tau\tau}|\ge w-(1-w)m_3/m_1$. The mass-sum ceiling bounds $m_3$ from above and the atmospheric splitting bounds $m_1/m_3$ from below. The result applies to any Majorana phases. It quantifies the required charge-$18$ mass insertion when the heavy diagonal entry is the sole change to the matching.
 
+The same charge test has an exact six-state version. Keep the heavy $\tau\tau$ entry zero and diagonalize the full symmetric tree mass with a unitary matrix $\mathcal U$. Let $\mu_j>0$ denote its six masses, with $m_i=\mu_i$ for the three light states. The active $\tau\tau$ entries of both the mass and its inverse vanish, giving
+
+$$
+\sum_{j=1}^6 \mu_j\mathcal U_{\tau j}^{\,2}
+=\sum_{j=1}^6 \mathcal U_{\tau j}^{\,2}/\mu_j=0 .
+$$
+
+If the heavy masses lie in $[L,H]$, write $\epsilon=\sum_{j=4}^6|\mathcal U_{\tau j}|^2$ and $\widehat U_{\tau i}=\mathcal U_{\tau i}/\sqrt{1-\epsilon}$ for the normalized light row. Eliminating the heavy terms between the two moments gives
+
+$$
+\left|\sum_{i=1}^3 \widehat U_{\tau i}^{\,2}
+\left(\frac1{m_i}-\frac{m_i}{LH}\right)\right|
+\le\frac{\epsilon}{1-\epsilon}\left(\frac1L-\frac1H\right).
+$$
+
+The right side vanishes for an exactly degenerate heavy spectrum. The inverse moment alone bounds $|\sum_i\widehat U_{\tau i}^{\,2}/m_i|$ by $\epsilon/[(1-\epsilon)L]$. If the normalized light row satisfies the preceding hypothetical inverted-ordering test at $0.12\,\mathrm{eV}$ and $L\ge1\,\mathrm{GeV}$, explaining its inverse-mass mismatch by heavy mixing alone requires $1-\epsilon<8.43\times10^{-11}$. These inequalities use the exact tree mass matrix at arbitrary mixing.
+
 Which dimension-$15$ operators does the continuous symmetry already allow before condensation? A direct count uses the Standard Model light-field sector with $(\Delta B,\Delta L)=(-3,-1)$. The nine antiquarks and the single antilepton carry total charge $-9-9\Delta L_\tau$. Precisely the operators with a tau antilepton are neutral, including $(N_1N_2)(P_3 e^c_\tau)$. For either antilepton multiplet, all three flavors carry the same Standard Model representation, so each supplies one third of its multiplicity. The continuously invariant subspace has complex dimension $430{,}920/3+449{,}415/3=293{,}445$. Thus the dimension-$15$ floor is attained before condensation. The electron and muon flavors span the remaining $586{,}890$ dimensions. Their operators carry charge $-9$, so one insertion of the charge-$+9$ condensate field makes each neutral at dimension $16$. [Flavor decomposition and integer calculation](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7247686974)
 
 **The minimum dimension-$15$ multiplicity with generation-dependent charges (hand derivation).** In the [continuous lift with one singlet](#sec-ou-ch09-nonliftable-b3-and-character-fork), allow the quark $X$ charges to vary by generation and require all three charged Yukawa matrices to be renormalizable and full rank. In the same light-field sector, as few as $24{,}945$ are neutral before condensation. The minimum dimension is still $15$.
