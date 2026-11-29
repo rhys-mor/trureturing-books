@@ -559,6 +559,29 @@ $$
 $$
 Since $0<q^t<q$ and the variance is strictly positive, $m^2<b<qm$. The equation has a unique $r_2\in(0,q)$ with $r_2\ne r_1$ exactly when $r_1>b/m$ or $r_1<(qm-b)/(q-m)$. The inverse cutoff ranges are $(1,v_{\mathrm a})$ and $(v_{\mathrm b},\infty)$, with $v_{\mathrm a}\approx3.24163927$ and $v_{\mathrm b}\approx4.15533504$. For example, $v_1=2$ has the unique partner $v_2\approx4.51648070$. The two spectra's heat slopes there differ by about $6.76623\times10^{-5}$. One slope reading with absolute error at most $3.38\times10^{-5}$ distinguishes the spectra. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7245342426)
 
+**Two halvings with one squared-mass midpoint (hand derivation, `ARGUED`).** Fix inverse cutoff $1$ and zero bare vacuum term. On the nine positive squared masses $m+(i-4)h$ for $0\le i\le8$, take two positive real-weight spectra of total weight $27$ each. In each pair match $H^{(j)}(1)$ for $0\le j\le4$, and match $J_0,J_1$ for $J_p=\int_1^\infty H(t)t^{p-3}\,dt$ defined with the same species weights. Write $G(m,h)$ for the positive $J_2$ gap. If the grids with spacings $h,h/2,h/4$ share the midpoint $m$, can both consecutive gap ratios equal $256$?
+
+Set $X=e^{-ht}$ and $q=e^{-h}$. Matching the total weight and five heat readings gives the factors $(X-1)(X-q)^5$ in the polynomial of weight differences. Matching $J_0,J_1$ fixes its remaining quadratic factor. To expand at small spacing, write this factor as $Xh^2R_h(t)$, where
+$$
+\begin{aligned}
+R_h(t)&=\frac{2(\cosh(ht)-1)}{h^2}+\beta_h\frac{\sinh(ht)}h+a_h,\\
+d\nu_h(t)&=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}h
+\left(\frac{2\sinh(h(t-1)/2)}h\right)^5dt .
+\end{aligned}
+$$
+Choose $a_h,\beta_h$ so that $R_h$ is orthogonal to $1,t$ under $d\nu_h$. The determinant of the linear system comes from the strictly positive covariance of $t$ and $\sinh(ht)/h$. Orthogonality forces two sign changes of $R_h$ on $t>1$, so both quadratic roots are positive values of $X$. The polynomial coefficients alternate in sign. Normalize the two parts to obtain the two spectra. Subtracting the secant through the sign-change points from $t^2$ shows that $G(m,h)>0$. The normalization gives
+$$
+\frac{G(m,h)}{h^8}=\frac{27\int_1^\infty t^2 R_h(t)\,d\nu_h(t)}
+{(2\cosh(h/2))^5(4-a_hh^2)}=C(m)\bigl(1+b(m)h^2+d(m)h^4+O(h^6)\bigr).
+$$
+At $h=0$, $R_0$ is a monic quadratic and the integral in the numerator equals $\int R_0^2\,d\nu_0>0$. The integrals are even in $h$ and analytic near $h=0$, since exponential decay dominates the hyperbolic factors for sufficiently small complex $h$. Interval arithmetic gives a simple zero of $b$ at $m_*\approx3.8035896123922124$ with $A=192b'(m_*)<0$. Let $r_0=G(m,h)/G(m,h/2)-256$ and $r_1=G(m,h/2)/G(m,h/4)-256$. At $m=m_*+kh^2$ the two errors satisfy
+$$
+\frac{r_0}{h^4}=Ak+240d(m_*)+O(h^2),\qquad
+\frac{r_1}{h^4}=\frac{Ak}{4}+15d(m_*)+O(h^2).
+$$
+
+For sufficiently small positive $h$, both errors decrease strictly with $m$ and each has one zero in a fixed neighborhood of $m_*$. Their zeros are separated by $(-180d(m_*)/A)h^2+O(h^4)$, with positive leading coefficient. Between the zeros the maximum absolute error has its unique minimum at $r_0=-r_1$. The optimum midpoint is $m_*-204d(m_*)h^2/A+O(h^4)$ and its error is $36d(m_*)h^4+O(h^6)$. Interval arithmetic puts the two leading coefficients in $(1.47507633,1.47507635)$ and $(29.29986028,29.29986032)$, respectively. If the first halving ratio is calibrated to exactly $256$, the leading error in the second is $5/4$ times the optimum. At each of $h=1/200$ and $1/400$, interval arithmetic brackets a midpoint at which the two errors sum to zero. The squared-mass grid spacing varies while the proper-time inverse cutoff stays fixed.
+
 **Vacuum and heat trace at different cutoffs (hand derivation, `ARGUED`).** Take two positive spectra with the same known positive total weight, zero bare vacuum term and squared masses in $[0,Z]$, where $0<Z<\infty$. Can a vacuum reading $F(u)$ at $u>0$ and a heat trace $H(v)$ at a different $v>0$ identify a single reference layer? Normalize the total weight to one and set $x=e^{-vz}$, $a=e^{-vZ}$ and $f(x)=B(u,-\log(x)/v)$. The heat trace gives the mean of $x$ and the vacuum reading gives the mean of $f(x)$. When $f$ is strictly convex, equality in Jensen's inequality identifies a single layer. The sharp condition for identifying **every** single layer is
 
 $$
