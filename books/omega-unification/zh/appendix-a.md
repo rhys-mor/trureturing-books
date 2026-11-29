@@ -536,7 +536,7 @@ $$
 
 ### 正权采样下的中点配对消去 {#sec-ou-appa-midpoint-cancellation}
 
-沿用 [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4) 的第 $11427$、$11431$、$11436$ 枚正零点和频差 $\Delta$。经典 RH 用于得到单位相位表示，以下书面推导只需 $\Delta>0$。设 $\mu$ 是支撑于 $[-T,T]$ 的非负概率测度，采样时刻可取实数。响应 $K(x)=\int e^{itx}\,d\mu(t)$ 满足 $K(0)=1$ 与 $K(-x)=\overline{K(x)}$，故只需考察正频差。对整数 $m\ge1$，要求 $K^{(k)}(\Delta)=0$（$0\le k<m$）。最小半径和达到它的唯一测度为
+沿用 [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4) 的第 $11427$、$11431$、$11436$ 枚正零点和频差 $\Delta$。由第三章的 [@thm-ou-ch03-imported-rh] 得到单位相位表示。以下书面推导只需 $\Delta>0$。设 $\mu$ 是支撑于 $[-T,T]$ 的非负概率测度，采样时刻可取实数。响应 $K(x)=\int e^{itx}\,d\mu(t)$ 满足 $K(0)=1$ 与 $K(-x)=\overline{K(x)}$，故只需考察正频差。对整数 $m\ge1$，要求 $K^{(k)}(\Delta)=0$（$0\le k<m$）。最小半径和达到它的唯一测度为
 
 $$
 \begin{aligned}
@@ -562,3 +562,18 @@ $$
 取 $q=1-\epsilon/\Delta$、$u=\cos(\Delta|t|)$。函数 $f(u)=\cos(q\arccos u)$ 在 $[\cos a,1]$ 上严格凹。写 $u=\cos y$，则导数 $q\sin(qy)/\sin y$ 随 $y$ 增大而增大，因为 $y\cot y$ 在 $(0,\pi)$ 上严格递减。由于 $\int u\,d\mu=0$，将 $f$ 的端点连弦积分，得到 $\operatorname{Re}K(\Delta-\epsilon)$ 的下界，即上式。$-T$、$T$ 两端各赋权 $1/[2(1-\cos a)]$，剩余权重放在 $0$，便在左端频差达到该下界。对 $0\le b\le\epsilon T$，由 $\cos a\le0$ 和 $\sin a,\sin b\ge0$ 得 $|\cos(a+b)-\cos a|\le\cos(a-b)-\cos a$，右边随 $b$ 增大。因此左端频差也是三点方案在整个误差带上的最坏情形。
 
 例如，要求频差漂移至多 $5\%$ 时，残余振幅至多为参考信号的 $1\%$。最优误差随可用半径增大而不增。区间计算在半径 $1837315.8546057235147$ 与 $1837315.8546057235149$ 处分别给出大于和小于 $0.01$ 的误差，夹住实数时刻的最小半径。限制时刻为整数时，半径 $1837315$ 的最优误差约为 $0.0100001029707020$，而 $1837316$ 处的三点方案给出约 $0.00999998248155974$，所以最小整数半径是 $1837316$。整数时刻的高重数消去仍需另求一般的最小半径。[漂移带推导与相邻整数半径的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7261976501)
+
+同一频差也可在整数时刻精确消去。连续时间的下界向上取整，给出一至四重消去所需的半径下界 $934325,1868649,2802973,3737297$。这四个下界均可达到。把所选正整数时刻与其相反数等权配对，再用零时刻（如选入）及各对的总质量作为未知量。令 $x_j=\Delta t_j$，第 $k$ 条消去方程的系数为 $x_j^k\cos(x_j+k\pi/2)$。在各例选取 $m+1$ 个非负时刻，逐列删去后所得子式带交错号同号且严格离零，归一化即为正权。该取整结论经这三枚零点的区间证书验证，一般整数采样的最小半径仍待求定。[一至四重的精确整数证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262048527)
+
+单个近中点的消去只控制一个频差。对编号 11422 至 11440 的整窗，写 $z_i(t)=e^{it\gamma_i}$。四阶读数用到无序相位乘积 $z_i z_j$（允许 $i=j$），称为占据相位。全部 190 个占据频率 $\gamma_i+\gamma_j$ 已逐项验证互异。若要求每对不同占据的交叉读数都为零，可从上面的二重采样出发，对其余每种非零频差 $d$ 卷积一项在 $\pm\pi/(2|d|)$ 各取一半的时间分布（$d$ 与 $-d$ 共用一项）。各项都在所针对的频差处乘零，在零频处乘一。区间求和给出一个实数采样半径小于 $1884849$ 的充分构造。[整窗的频差与半径证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262048527)
+
+时刻数受另一项约束。把常函数 $1$ 和所有 $z_i\overline{z_j}$（$i\ne j$）放入一个格拉姆矩阵。两个相位比的内积等于一对占据相位 $z_i z_l$、$z_j z_k$ 的交叉读数。与常函数配对时，可在分子和分母同时乘上同一个零点相位，仍得到不同占据的交叉读数。不同的相位比因此正交，每个函数的平方范数都是一。若用 $s$ 个实数时刻采样，该矩阵可由 $s$ 行的加权相位矩阵生成，故 $s\ge 1+19\cdot18=343$。若恰有 343 个时刻，方阵的行也须正交归一，因此各时刻等权。对任意两个时刻之差 $v$，行内积为零要求 $\left|\sum_i e^{iv\gamma_i}\right|^2=18$。能否在这个零点窗用 343 个时刻实现所有条件仍待确定。[《OMEGA MATH》的格拉姆正性](https://github.com/the-omega-institute/trureturing-books/blob/8858ea5af63af2fff72299b73955439e97b4d856/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md) · [整窗的秩证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262096836)
+
+如果只要求每对不同占据的交叉振幅至多为 $\epsilon$，同一矩阵 $G$ 的对角元仍为一，每个非对角元的模至多为 $\epsilon$。记 $D=343$。对非零本征值使用 Cauchy–Schwarz 不等式，得到
+
+$$
+s\ \ge\ \frac{(\operatorname{tr}G)^2}{\operatorname{tr}(G^2)}
+\ \ge\ \frac{D}{1+(D-1)\epsilon^2}.
+$$
+
+逐对容差为 $1\%$ 时仍至少要 332 个时刻。这里的误差逐对约束占据交叉振幅。若只对加权四阶和给定容差，各交叉项可相互抵消，需要另作估计。以上支撑数界是基于经典 RH 单位相位与已核对频差的手工推导。[逐对误差与同时高重数消去的证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262096836)
