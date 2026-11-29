@@ -351,6 +351,28 @@ $$
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
+::: {.example #ex-ch08-quintic-midpoint-fidelity title="Equal leg fidelity at the quintic truncation tolerance"}
+Tighten the tolerance in [@ex-ch08-quaternion-truncation-denominator] to the quintic error. The same finite remainder formula gives $J_5-P=(343/4050,343/8100,343/12150,343/24300)$, so $\epsilon_5=343/4050$. With the ordered product, unit norms and coordinate tolerance, the least shared denominator is $2575$. Requiring the two legs to have equal projective fidelity as in [@thm-ch07-midpoint-half-step-fidelity] raises the minimum to $4375$. The unique ordered pair is
+
+$$
+z=\frac{(1914,2942,2469,852)}{4375},\qquad w=\frac{(1914,2854,2403,1248)}{4375}.
+$$
+
+The maximum coordinate errors of the factors are $369/4375$ and $303/4375$, respectively, and the common projective fidelity is $3663396/19140625$.
+
+Start at $1$ and multiply on the left first by $w$, then by $z$. Right multiplication by $\bar w$ sends the endpoints of the second leg to $1$ and $z$. The two fidelities are therefore the squares of the real parts of $w$ and $z$. With $(A,V)/D$ and $s=D-A$ as above, the real-part numerators are $11A\pm b\cdot V$. The chord bound gives $1\le s\le\lfloor 117649D/8201250\rfloor$ and hence $A>0$. Equality of the squares requires exactly $b\cdot V=0$, or $V=(x,y,-3x-2y)$.
+
+To check the minimum $4375$, it suffices to test $70\le D\le175$. Here $s\le2$ and $\lVert V\rVert_2^2\le696$, so enumerate the integer solutions of $10x^2+12xy+5y^2=2Ds-s^2$ with $-26\le x,y\le26$. Keeping only points with $\gcd(D,s,x,y,-3x-2y)=1$ leaves $88$ for $s=1$ and $16$ for $s=2$.
+
+Over the denominator $25D$, the largest error numerator across both factors is
+
+$$
+E=\max\Bigl\{11s+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times V)_j-sb_j\rvert+11\lvert V_j\rvert\bigr)\Bigr\}.
+$$
+
+Test $E$ against $\lfloor343D/162\rfloor$. Only $(D,s,x,y)=(175,1,4,3)$ passes. With the fidelity condition removed, all denominators in $70\le D\le103$ have $s=1$. Enumerating $\lVert V\rVert_2^2=2D-1$ and applying the same error test leaves only $D=103$ and $V=(-13,0,6)$.
+:::
+
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
 What if an external comparison or classical benchmark demands rational approximations to the radian constant $\pi$ at an arbitrary observer precision $\varepsilon_{\mathrm{self}}$? One still never needs to postulate a completed transcendental real number $\pi$. Rewriting homogeneous circle multiplication from [Chapter 2](ch02-homogeneous-projective-line.md) in affine tangent coordinates turns Machin's classical formula into a four-step finite rational chain and a strictly nested $\pi$-free rational bracket.
