@@ -196,6 +196,20 @@ The truncation error can also serve as a tolerance for choosing a rational appro
 Both $z_1=(5+5i)/7$ and $z_2=(7+7i)/10$ meet these per-step conditions, with maximum coordinate errors of $5/203$ and $7/290$, respectively. Their squared norms are $50/49$ and $49/50$, which multiply to $1$, and $z_1z_2=i$. The real coordinate of the exact two-step value $P^2=(41+840i)/841$ differs from the product by $41/841$, exceeding the per-step tolerance $32/725$. The product can preserve unit norm exactly while exceeding the coordinate tolerance.
 :::
 
+::: {.example #ex-ch08-quaternion-budget-error title="Minimum coordinate error at a fixed quaternion denominator budget"}
+Return to the Cayley midpoint $P=(11,18,12,6)/25$ of [@ex-ch07-midpoint-drift-audit]. Let $\sigma=i/2+j/3+k/6$. The largest coordinate error of the quartic truncation $1+2\sum_{k=1}^4\sigma^k$ from $P$ is $49/450$, by $\sigma^2=-7/18$. Now fix a budget. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$ and require one positive integer at most $1550$ to clear all coordinates of both factors. The smallest possible maximum coordinate error $E$ of the factors from $P$ is $174/1475$, which exceeds the quartic error by $241/26550$. The unique minimizing pair in product order is $(764,1017,534,522)/1475$ and $(512,1215,534,390)/1475$.
+
+To check the lower bound, write $X=25P=(11,b)$ with $b=(18,12,6)$ and express $\bar Pz=(A,V)/D$ in lowest terms. The factor numerators are $X(A,V)$ and $(A,-V)X$, and their least shared denominator is $25D$. Any cancelling prime $p\ne5$ would divide $D$, and $X\bar X=625$ makes $X$ invertible modulo $p$, contradicting primitivity. If $5$ cancels, conjugate the second numerator and add it to the first to get $22(A,V)$. Then $5$ divides every coordinate of $(A,V)$. The unit norm equation gives $5\mid D$, again contradicting primitivity.
+
+Thus $D\le62$. Put $s=D-A$. Distinct factors imply $s\ge1$, and $\lVert z-P\rVert_2^2=2s/D\le4E^2$. For $E\le174/1475$, this forces $s=1$ and $36\le D\le62$. Then $\lVert V\rVert_2^2=2D-1$, and $25DE$ equals
+
+$$
+\max\bigl(11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr).
+$$
+
+For each $D$, vary the first two entries of $V$ from $-11$ to $11$ and take each third entry making the sum of squares $2D-1$, using both signs for nonzero entries. Of the $1580$ signed triples, only $D=59$ with $V=(-9,0,6)$ gives a value at most $\lfloor25D\cdot174/1475\rfloor$. Its value is exactly $174$. Substitution gives the ordered factors above.
+:::
+
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
 
 ::: {.theorem #thm-ch08-dottie-rational-inverse-endpoint title="Rational formal inverse series endpoint convergence to the cosine fixed point" lean="D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
