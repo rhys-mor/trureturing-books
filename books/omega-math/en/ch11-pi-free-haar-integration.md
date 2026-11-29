@@ -341,6 +341,34 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-two-adic-pool-shared-even title="Two four-value pool failures at one even value"}
+On the same squared-norm-seven quaternion sphere over $\mathbb Q_2$, use $x=4w^2$ and the moment functional $L$ above. Let $S$ be a supplement pool of four distinct values nine modulo sixteen. Write $P_{ijk}=(X-i)(X-j)(X-k)$ and define
+
+$$
+R(i,j,k)=\frac{L(XP_{ijk})}{L(P_{ijk})},
+\qquad F(e,i,j,k)=L((X-e)P_{ijk}).
+$$
+
+For distinct $a,b\in S$, put $e=R(a,a,b)$. The denominator is odd and $F(4,a,a,b)\equiv F(4,9,9,9)=5856\pmod{32}$ because replacing each odd root by nine changes the contraction by a multiple of sixteen times an even number. Hence $e\equiv4\pmod{32}$. For the prescription $(a,b,e)$, the four-node condition is affine in the fourth value, with slope two modulo four and sole root $a$. For fewer nodes, padding the support polynomial to degree four with factors of $X$ gives a prohibited residue profile. If the two unused pool values are appended, the quartic contractions obtained by deleting $a$ and $b$ must each be nonzero to keep both prescribed weights.
+
+At a fixed $e$, at most two of these tests can vanish. Two tests that delete different odd values differ by the difference of those values times a cubic contraction, up to sign. For any $s,t\in S$, $L((X-e)(X-s)(X-t))\equiv2\pmod4$, so every vanishing test deletes the same value $m$. If $m$ is the doubled root of the ordered pair, the affine equation $F(e,m,m,j)=0$ has slope two modulo four and admits at most one choice of $j$. If $m$ is the other root, two choices $i,j$ would satisfy
+
+$$
+0=F(e,i,i,m)-F(e,j,j,m)
+ =(j-i)L((X-e)(X-m)(2X-i-j)).
+$$
+
+The last contraction is four modulo eight because $2X-i-j=2(X-i)+(i-j)$ and $16$ divides $i-j$. Hence $i=j$.
+
+The bound is attained at $e=4$ with
+
+$$
+(a,b,c,d)=\left(9,\frac{1435}{51},-\frac{204953}{6399},\frac{16931313}{946249}\right).
+$$
+
+The successive choices $b=R(4,a,a)$, $c=R(4,b,b)$ and $d=R(4,a,c)$ give $F(4,a,a,b)=F(4,b,b,c)=F(4,a,c,d)=0$. The four odd values are distinct and nine modulo sixteen, and lift via $(\sqrt{x},1,1,\sqrt{26-x})/2$. The point $(1,2,1,1)$ realizes $4$. The forced fourth values for $(a,b,4)$ and $(b,c,4)$ collide with $a$ and $b$, respectively. Completing either prescription from the pool gives the same five-value support, with zero weight at $b$. Using $16,144$ as supplements gives five nonzero weights because every deleted quartic still has a root of residue zero modulo eight. These values are realized by $(2,1,1,1)$ and $(6,1,1,\sqrt{-31})$.
+:::
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].
