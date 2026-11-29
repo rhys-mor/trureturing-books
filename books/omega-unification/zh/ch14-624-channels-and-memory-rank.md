@@ -515,7 +515,7 @@ $$
 
    这个系数可以达到。取 $RR^*$ 的单位最大特征向量 $w$，在上一扩张中让 $n$ 沿 $(J_4^*)^{-1}w$，则 $\Delta_4$ 是 $ww^*$ 的正倍数。在 $x=2$ 处，有理矩阵的主子式把最优系数夹在 $115.35151$ 与 $115.35152$ 之间。
 
-   若八个钟点也各有至多 $\varepsilon$ 的算子范数误差，四端口迹差的绝对值至多为 $\eta$，仍可控制同一实频的全矩阵误差。固定可见块和上述参考壳。用 $J_{\rm c}$ 表示四端口的坐标嵌入，故前文的四列矩阵为 $E=B_0J_{\rm c}$。令 $\binom{V}{R}=D(x)^{-1}B_0$。用未重权的参考列 $H_0^jB_0$ 展开 $(xI-H_0)^{-1}E$（从 $0\le j\le3$ 中取基列），所得系数多项式记为 $P_J(t)$。同样，用前三个未重权块 $0\le j\le2$ 的选定基列 $C$ 展开 $CV$，得 $P_C(t)$。设 $q_J(t)=J_{\rm c}-(x-t)P_J(t)$、$g(t)=I-J_{\rm c}R-(x-t)P_C(t)$，并令 $q=q_JR+g$。对矩阵多项式 $f(t)=\sum_jt^jf_j$，记 $\kappa(f)=\frac{x^8-1}{x-1}\sum_j\|f_j\|_{\mathrm F}^2$，其中 $\|\cdot\|_{\mathrm F}$ 为 Frobenius 范数。手工推导给出
+   若八个钟点也各有至多 $\varepsilon$ 的算子范数误差，四端口迹差的绝对值至多为 $\eta$，仍可控制同一实频的全矩阵误差。固定可见块和上述参考壳。用 $J_{\mathrm{c}}$ 表示四端口的坐标嵌入，故前文的四列矩阵为 $E=B_0J_{\mathrm{c}}$。令 $\binom{V}{R}=D(x)^{-1}B_0$。用未重权的参考列 $H_0^jB_0$ 展开 $(xI-H_0)^{-1}E$（从 $0\le j\le3$ 中取基列），所得系数多项式记为 $P_J(t)$。同样，用前三个未重权块 $0\le j\le2$ 的选定基列 $C$ 展开 $CV$，得 $P_C(t)$。设 $q_J(t)=J_{\mathrm{c}}-(x-t)P_J(t)$、$g(t)=I-J_{\mathrm{c}}R-(x-t)P_C(t)$，并令 $q=q_JR+g$。对矩阵多项式 $f(t)=\sum_jt^jf_j$，记 $\kappa(f)=\frac{x^8-1}{x-1}\sum_j\|f_j\|_{\mathrm F}^2$，其中 $\|\cdot\|_{\mathrm F}$ 为 Frobenius 范数。手工推导给出
 
    $$
    \|\Delta\|_{\mathrm{op}}
@@ -524,7 +524,7 @@ $$
          +\sqrt{\kappa(g)\varepsilon}\right)^2 .
    $$
 
-   这个估计直接利用钟点误差。记 $\alpha=x^8-1$、$p(t)=1-t^8$，令 $\mathcal Z_f=\sum_j H^jUf_j$。参考壳上的 $\mathcal Z_q,\mathcal Z_g$ 均为零。由 $VJ_{\rm c}=0$、$RJ_{\rm c}=I$、$P_CJ_{\rm c}=0$ 得 $qJ_{\rm c}=q_J$。在竞争者上亦有 $\mathcal Z_q=\mathcal Z_{q_J}R+\mathcal Z_g$。令 $f^\sharp(t)=\sum_j t^jf_j^*$。将 $\Delta$ 写成正项 $\alpha\mathcal Z_q^*(xI-H)^{-1}\mathcal Z_q$ 与低阶项之和。对任意端口矩阵 $D_{\rm vis}$，$(p(t)D_{\rm vis}+\alpha q^\sharp(t)D_{\rm vis}q(t))/(x-t)$ 是七次以下的多项式，因为 $q(x)=I$。在八根上 $p$ 消失，故逆 Fourier 变换把低阶项的范数压到 $\kappa(q)\varepsilon$，把其四端口迹的绝对值压到 $\kappa(q_J)\varepsilon$。两处均用 $|x-z|\ge x-1$ 及 $\frac18\sum_{z^8=1}\|f(z)\|_{\mathrm F}^2=\sum_j\|f_j\|_{\mathrm F}^2$。同理，$g$ 的次数至多三，故 $\alpha\|(xI-H)^{-1/2}\mathcal Z_g\|_{\mathrm{op}}^2\le\kappa(g)\varepsilon$。对四端口正项取迹，再对 $\mathcal Z_q$ 的分解取范数，即得上界。$\varepsilon=0$ 时恢复上面的锐系数。
+   这个估计直接利用钟点误差。记 $\alpha=x^8-1$、$p(t)=1-t^8$，令 $\mathcal Z_f=\sum_j H^jUf_j$。参考壳上的 $\mathcal Z_q,\mathcal Z_g$ 均为零。由 $VJ_{\mathrm{c}}=0$、$RJ_{\mathrm{c}}=I$、$P_CJ_{\mathrm{c}}=0$ 得 $qJ_{\mathrm{c}}=q_J$。在竞争者上亦有 $\mathcal Z_q=\mathcal Z_{q_J}R+\mathcal Z_g$。令 $f^\sharp(t)=\sum_j t^jf_j^*$。将 $\Delta$ 写成正项 $\alpha\mathcal Z_q^*(xI-H)^{-1}\mathcal Z_q$ 与低阶项之和。对任意端口矩阵 $D_{\mathrm{vis}}$，$(p(t)D_{\mathrm{vis}}+\alpha q^\sharp(t)D_{\mathrm{vis}}q(t))/(x-t)$ 是七次以下的多项式，因为 $q(x)=I$。在八根上 $p$ 消失，故逆 Fourier 变换把低阶项的范数压到 $\kappa(q)\varepsilon$，把其四端口迹的绝对值压到 $\kappa(q_J)\varepsilon$。两处均用 $|x-z|\ge x-1$ 及 $\frac18\sum_{z^8=1}\|f(z)\|_{\mathrm F}^2=\sum_j\|f_j\|_{\mathrm F}^2$。同理，$g$ 的次数至多三，故 $\alpha\|(xI-H)^{-1/2}\mathcal Z_g\|_{\mathrm{op}}^2\le\kappa(g)\varepsilon$。对四端口正项取迹，再对 $\mathcal Z_q$ 的分解取范数，即得上界。$\varepsilon=0$ 时恢复上面的锐系数。
 
    在 $x=2$ 处，按字典序取平方半径 $867$ 的非负整点，乘三作可见点，再按字典序取平方半径 $7803$ 的其余非负整点。对至少一端为隐藏点的边，嵌入后的平方弦距 $d$ 在 $[108,504]$ 时赋权 $(108/d)^3/19$，其余权为零。将克雷洛夫列按幂次、端口次序编号，编号从零起。前三块的基列是 $0$ 至 $51$ 及 $55$，前四块再取 $57,58,59,61$。有理消元和系数平方和给出 $\kappa(q)<93253$、$\kappa(q_J)<5$、$\kappa(g)<93152$，且 $\|R\|_{\mathrm{op}}^2<116$。 [未重权基列与八钟误差证书](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7251905231)
 
