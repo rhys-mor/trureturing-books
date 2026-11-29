@@ -81,6 +81,20 @@ Between these regimes, integer closed-walk counts give series for the trace gap 
 
 Changing the scalar diffusion weight of a single edge changes the number of crossings. Choose the path B dual edge joining the four-simplices $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ and raise its weight from $1$ to $1+\varepsilon$. On the same equilateral triangulation this adds $\varepsilon vv^{\mathsf T}$ to the diffusion operator, where $v$ is the difference of the two coordinate vectors. The unweighted heat-trace gap starts at order six with term $(7/20)t^6$. The weighted gap has slope $-2\varepsilon$ at $t=0$ because the Laplacian trace increases by $2\varepsilon$. For $0<\varepsilon\le 10^{-6}$, rational interval bounds give exactly two simple crossings. Path A leads first, path B leads in between, and path A leads again at late times. The early crossing is asymptotic to $(40\varepsilon/7)^{1/5}$ as $\varepsilon\to 0^+$. At $\varepsilon=10^{-6}$ it lies in $(0.08,0.12)$. The later crossing lies in $(2.9,3)$ throughout this weight range. [Rational certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2532#issuecomment-7243909959)
 
+::: {.example #ex-ou-ch10-weak-imbalance-crossing title="Weak diffusion imbalance on path A"}
+Fix two path A dual edges. The first joins $\{0,1,2,5,6\}$ to $\{0,1,2,5,9\}$ and the second joins $\{0,1,2,4,7\}$ to $\{0,1,2,4,8\}$. Let $u,v$ be the corresponding differences of endpoint coordinate vectors and set $B=uu^{\mathsf T}-vv^{\mathsf T}$. The Laplacians $L_\pm(a)=L_A\pm aB$ give these edges weights $1\pm a$ and $1\mp a$, with every other weight equal to one. Write $H(t,a)=\operatorname{tr}e^{-tL_+(a)}-\operatorname{tr}e^{-tL_-(a)}$ for the difference of unnormalized heat traces.
+
+At $a=0$ the two readings agree at every time. To follow the crossing at weak imbalance, divide $H(t,a)$ by $2a$. The difference is odd and analytic in $a$, so the quotient extends evenly and analytically through zero, where it equals $-t\operatorname{tr}(B e^{-tL_A})$. It has a simple zero $t_0$ in $(1.826915842876926,1.826915842876928)$. The local crossing branch through $t_0$ satisfies
+
+$$
+t_*(a)=t_0+c a^2+O(a^4),\qquad 0.1057824227<c<0.1057824248.
+$$
+
+For the certificate, take the adjacency matrix $M=5I-L_A$ and write $g_j(t)$ for the coefficient of $a^j$ in $\operatorname{tr}e^{t(M-aB)}$. Multiplying the quotient by $e^{5t}$ gives constant term $g_1$ and quadratic term $g_3$. The coefficients $P_{n,j}$ of $a^j$ in $(M-aB)^n$ are integer matrices satisfying $P_{n+1,j}=MP_{n,j}-BP_{n,j-1}$. From $\|M\|_2=5$ and $\|B\|_2=2$ we get $|\operatorname{tr}P_{n,j}|\le24\binom{n}{j}5^{n-j}2^j$. Truncating at $n=72$ for $t\le1.9$, twice the first omitted upper bound controls the tails of the series for $g_1$, $g_1'$ and $g_3$. The same termwise bounds control variation across the narrow bracket. This certifies positive and negative endpoint signs for $g_1$ and a strictly negative $g_1'$ throughout. The analytic implicit function theorem and even symmetry give $c=-g_3(t_0)/g_1'(t_0)$.
+
+At the common dimensionless time $t=1.826942288$, powers of the rational shifted matrices $6I-L_\pm(a)$ give a direct replay of the raw traces. For $a=0.01$, the difference lies in $(-1.217819,-1.217818)\times10^{-9}$. For $a=0.02$, it lies in $(2.436232,2.436233)\times10^{-9}$. Each shifted matrix has nonnegative entries and row sums of $6$, so a scalar series bounds the exponential tail. The opposite orders remain distinguishable with an absolute error of at most $10^{-10}$ in each trace reading.
+:::
+
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
