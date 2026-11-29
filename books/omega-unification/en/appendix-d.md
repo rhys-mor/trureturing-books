@@ -205,7 +205,21 @@ $$
 
 The readout fixes the real part of $z$. Its imaginary part can be chosen so that $|z|^2=UV$, giving a complement of rank at most one. Including the pivot $b$ gives rank at most two, with rank one attainable exactly when $U=V=0$. For example, with $A=D=b=1$ and $\alpha=\beta=\delta=0$, the choice $M_{03}=i$ gives a rank-two state with a uniform readout. In $d\ge7$, a uniform readout on the same three-site support also forces $M_{03}$ to vanish, giving minimum rank three. In dimension six, the choice $\alpha=\beta=1$ and $\delta=0$ is infeasible even though all Fourier probabilities $(7,3,1,3,1,3)/18$ are positive. These criteria and witnesses are hand derivations for the finite model.
 
-A uniform readout in dimension six always admits a state of rank at most two for $A,D>0$ and $b,c\ge0$. Here $\alpha=\beta=\delta=0$, so choose $\gamma=iAD$. Multiplying Gram row $j$ by the $j$th power of a unit phase rotates $\gamma$ to $AD$ and preserves the two zero lags. In the disk criterion of D.3.1, $u=0$ gives residual diagonals $b,c$ and zero off-diagonal entry. This is feasible, so the determinant argument there bounds the minimum rank by two.
+When $\alpha,\beta$ are real, every feasible six-dimensional readout admits a state of rank at most two. Average a common state with its complex conjugate to obtain a real symmetric Gram matrix. The four populations, two real lag coefficients, and $\delta$ impose seven real constraints. If the matrix has rank four, its ten-dimensional real symmetric space has a nonzero perturbation preserving the readouts. Moving to the positive semidefinite boundary along this direction reduces rank to at most three. If the resulting rank is three, write the matrix as $YY^{\mathsf T}$ with three independent columns in $Y$. In the perturbation $iYKY^{\mathsf T}$, the real skew-symmetric matrix $K$ has three free entries. Only the two conditions $\operatorname{Im}\alpha=\operatorname{Im}\beta=0$ constrain them. A nonzero solution gives a direction to the positive semidefinite boundary with rank at most two.
+
+For mirror-symmetric populations $(a,b,b,a)$ with $a>0$ and $b\ge0$, impose $\beta=0$ and $\alpha\in\mathbb R$. Feasibility requires $|\delta|\le a$. Within that range, $\alpha$ runs over $[-H(-\delta),H(\delta)]$, where
+
+$$
+H(\delta)=
+\begin{cases}
+b+a-\delta, & b(a+\delta)\ge a(a-\delta),\\
+-b\delta/a+2\sqrt{b(a^2-\delta^2)/a}, & b(a+\delta)<a(a-\delta).
+\end{cases}
+$$
+
+Average the real matrix with its image under the coordinate reflection $j\mapsto3-j$. The entries then have $M_{01}=M_{23}=x$, $M_{12}=z$, and $M_{03}=\delta$, while zero lag two forces $M_{02}=M_{13}=0$. The two reflection eigenspaces give two-by-two blocks with diagonals $(a\pm\delta,b\pm z)$ and off-diagonal $x$. Thus $|z|\le b$ and $x^2\le\min((a+\delta)(b+z),(a-\delta)(b-z))$. To maximize $\alpha=2x+z$, increase $z$ up to the crossing $z_0=-b\delta/a$ on its left, then maximize $z+2\sqrt{(a-\delta)(b-z)}$ on its right. The maximizer is $z=\max(z_0,b-a+\delta)$, giving $H(\delta)$. Multiplying row $j$ by $(-1)^j$ flips both $\alpha$ and $\delta$, yielding the other endpoint. Convexity fills the interval. Rank one requires saturated endpoint coherence. After rotating to positive real saturation, the condition in D.3.1 is $|u|^2=b$ and $\alpha'+u^2=0$, where $|\alpha'|=|\alpha|$. Thus within the interval, $|\alpha|=b$ gives exactly the rank-one cases, and the other cases have minimum rank two. For example, with populations $(1,3,3,1)$ and $\delta=0$, the Gram rows $(1,0),(1+i,i),(i,1+i),(0,1)$ attain the upper endpoint $\alpha=4$.
+
+When only lag three remains, any $A,D>0$ and $b,c\ge0$ admit every $|\delta|\le AD$ with rank at most two. The endpoint principal minor excludes larger $|\delta|$. In the feasible range, choose $\gamma=\delta+i\sqrt{A^2D^2-\delta^2}$. Multiplying Gram row $j$ by the $j$th power of a unit phase rotates $\gamma$ to $AD$ and preserves the two zero lags. In the disk criterion of D.3.1, $u=0$ gives residual diagonals $b,c$ and zero off-diagonal entry. This is feasible, so the determinant argument there bounds the minimum rank by two.
 
 A pure state must have $|\gamma|=AD$. After rotating to $\gamma=AD$, rank one requires $|u|^2=b$, $c=D^2b/A^2$, and $(D^2-A^2)\bar u+D u^2=0$. Thus a pure state exists exactly when $b=c=0$, or when $b,c>0$ and
 
@@ -213,7 +227,7 @@ $$
 A^2c=D^2b,\qquad D\sqrt b=|D^2-A^2|.
 $$
 
-In the second case the real choice $u=(A^2-D^2)/D$ satisfies the phase equation. All other populations require rank two. For example, $(4,9,9/4,1)$ admits the scalar rows $(2,3,-3/2,1)$ followed by multiplying row $j$ by $i^j$. For $(1,2,2,1)$, the same phase change applied to rows $(1,0),(1,1),(-1,1),(1,0)$ gives a rank-two witness. These are hand derivations for the finite model.
+In the second case the real choice $u=(A^2-D^2)/D$ satisfies the phase equation. All other populations require rank two. For example, $(4,9,9/4,1)$ admits the scalar rows $(2,3,-3/2,1)$ at $\delta=2$. Multiplying row $j$ by $i^j$ then gives the uniform readout $\delta=0$. For $(1,2,2,1)$, the real rows $(1,0),(1,1),(-1,1),(1,0)$ give rank-two witnesses under the same two phase choices. These are hand derivations for the finite model.
 
 ### D.3.4 Lag-Two Aliasing and the Rank-Two Bound in Dimension Five {#sec-ou-appd-five-dimensional-fourier}
 
