@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "cacae62da673ba6f7050c0b416a73ada2e7f4afd",
-  "pinned_at": "2026-11-29T07:06:03Z",
+  "pinned_at": "2026-11-29T07:18:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14428,6 +14428,32 @@
       "statement_id": "sha256:d262113575d5c2b34079d92c043ec0b832cc8457866f21cdbfcc5bfd7e51e791",
       "line": 105,
       "signature": "theorem gramRankLE_iff_hasFeatureRank {M : Type*} (C : TernaryComparison M) (r : ℕ) : C.GramRankLE r ↔ C.HasFeatureRank r"
+    },
+    "D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.exists_integer_gram_gap_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity",
+      "name": "D5.S3.Quantum.AURICOmega.IntegerGramUnitFidelity.exists_integer_gram_gap_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:db5925f93669558947f8b3d512bb0cf84c2a82e4457a7b912d052e0ce60611cf",
+      "line": 157,
+      "signature": "theorem exists_integer_gram_gap_iff (B : ℤ) (hB : 0 < B) (d : R) : (∃ a b : R, 0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧ |a - b| = d ∧ ∀ p q r : ℤ, |p| ≤ B → |q| ≤ B → |r| ≤ B → 0 ≤ ((p : R) + (q : R)) ^ 2 + (r : R) ^ 2 + 2 * (r : R) * ((p : R) * a + (q : R) * b)) ↔ 0 ≤ d ∧ 2 * (B : R) * d ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.integer_gram_nonneg_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity",
+      "name": "D5.S3.Quantum.AURICOmega.IntegerGramUnitFidelity.integer_gram_nonneg_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:db5925f93669558947f8b3d512bb0cf84c2a82e4457a7b912d052e0ce60611cf",
+      "line": 135,
+      "signature": "theorem integer_gram_nonneg_iff (B : ℤ) (hB : 0 < B) (a b : R) : (∀ p q r : ℤ, |p| ≤ B → |q| ≤ B → |r| ≤ B → 0 ≤ ((p : R) + (q : R)) ^ 2 + (r : R) ^ 2 + 2 * (r : R) * ((p : R) * a + (q : R) * b)) ↔ 2 * (B : R) * |a - b| ≤ 1 ∧ (B : R) * |a - b| ≤ 1 - min a b ∧ (B : R) * |a - b| ≤ 1 + max a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg": {
       "module": "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector",

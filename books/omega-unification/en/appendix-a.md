@@ -447,3 +447,16 @@ $$
 1.19159305727<V_d<1.19159305728<1.19159310210<V_2\qquad(d\ge3).
 $$
 Applying the bound to a physical readout requires a mechanism that determines which transport paths it can use. [Tree phase checks and interval spectral replay](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7250901477)
+
+## A.8 Sharp single-link error for four Higgs frames {#sec-ou-appa-four-frame-link-error}
+
+On a single link, the four frames give an exact measure of how far the link can move in either chiral representation. Complete both ordered orthonormal frames to determinant-one bases and write the link as $U\in SU(5)$ in those bases. The squared error on the four visible directions is $E=\sum_{j=1}^4\|(U-I)e_j\|^2$. At operator-norm displacement $\|\rho(U)-I\|_{\mathrm{op}}=2\sin(\theta/2)$ with $0\le\theta\le\pi$, the least possible frame error is
+
+$$
+E_{\min}(\theta)=4k\sin^2\!\left(\frac{\theta}{2k}\right),
+\qquad k=4\text{ for }\bar{\mathbf 5},\qquad k=3\text{ for }\mathbf{10}.
+$$
+
+Dropping the largest of the five squared eigenvalue chords $|\lambda_i-1|^2$ leaves a lower bound on $E$, since the invisible fifth direction can contribute at most that largest chord. In the conjugate fundamental the maximal displacement comes from a single eigenvalue of $U$. In the exterior square it comes from the product of two. Form one group from that eigenvalue or pair, and the other from the remaining eigenvalues. Their products are inverses, with principal phases of absolute size $\theta$. After dropping the largest chord, one group remains intact and has at most $k$ entries. Its absolute angles sum to at least $\theta$. Trim them to sum to $\theta$ and pad with zeros to get $k$ angles. Any two angles sum to at most $\pi$, so averaging them cannot increase their total squared chord length. Repeatedly averaging the largest and smallest angles gives the lower bound at the equal split.
+
+The bound is attained by a diagonal link with $e^{i\theta/k}$ on the first $k$ visible entries, $1$ on any remaining visible entry, and $e^{-i\theta}$ on the hidden entry. At half-turn displacement $\|\rho(U)-I\|_{\mathrm{op}}=2$, the minimum errors are $8-4\sqrt2$ and $3$, respectively. The small-angle limit gives the sharp constant in $\|\rho(U)-I\|_{\mathrm{op}}^2\le kE$. With only the first three directions visible, $\operatorname{diag}(1,1,1,-1,-1)$ has displacement two in both representations at zero frame error. [Hand derivation and rational Cayley replay](https://github.com/the-omega-institute/trureturing-books/issues/3058#issuecomment-7247437146)
