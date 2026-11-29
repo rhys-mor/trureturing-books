@@ -397,6 +397,10 @@ $$
 
 八份保留十二热权接触谱，满足 $11p+q=8+a$、$11T(p)+T(q)=B_8$。其幂和在全窗超过 $2+J_6$ 至少 $0.00159870$。所有 $N\ge9$ 的锐上确界仍为 $N-8+J_8$。九至十五份直接比较，从十六份开始用 Jensen 归纳。[缺口至 3.72 的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7250278929)
 
+从缺口 $3.72$ 到 $3.78$，四份仍由两等热权的谱取等，五份有 $J_5=1+J_4$。六份全窗由带四个 $a$ 的七热权接触谱取等，七份有 $J_7=1+J_6$。
+
+在 $B_8=12T((8+a)/12)$ 时，八份接触谱的十二个热权合流为等权，冷余权为零。预算再降时，有限候选有十二个 $x=W(B_8/12)$ 和冷余权 $8+a-12x$。其幂和与 $2+J_6$ 恰有一处同值，在指数窗两端的缺口约为 $3.76827$ 和 $3.77347$。同值处由有限谱取等。本窗里再增大缺口，$J_8=2+J_6$ 由同预算的有限谱列逼近。所有 $N\ge9$ 的锐上确界仍为 $N-8+J_8$。[缺口至 3.78 的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7250481795)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
