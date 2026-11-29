@@ -577,6 +577,15 @@ $$
 
 The row norm is one, and the function $1/M-M/(LH)$ takes its largest absolute value $1/L-1/H$ at the two endpoints. For the electron lift at the central inverted-ordering inputs of [Chapter 9](ch09-proton-stability-and-baryon-triality.md), $|W_{ee}|=m_{\beta\beta}>18.16703\,\mathrm{meV}$. Exact sterile mass degeneracy is therefore impossible at these inputs. Combining the inequality with $\mathcal H\ge L^2|d_e|^2/(4\pi^2v_0^2)$ quantifies the required splitting. If $\mathcal H\le(1\,\mathrm{TeV})^2$ and $L\ge10^7\,\mathrm{GeV}$, then $H/L>1.01543$. If $L\ge2\times10^7\,\mathrm{GeV}$ with the same budget, then $H/L>1.1383$.
 
+Keeping the sterile mass weights in the isolated Dirac row sharpens the splitting test. Write $r=H/L$ and $b=\min(r,2)$. If the direct heavy moment vanishes, the optimal constant relating the inverse moment to the positive squared-mass moment is
+
+$$
+\left|\sum_j V_{\alpha j}^2/M_j\right|
+\le\frac{b-1}{b^2L^3}\sum_j |V_{\alpha j}|^2M_j^2 .
+$$
+
+It is attained on the isolated row using only masses $L$ and $bL$, with squared mixing entries $b/(1+b)$ and $-1/(1+b)$. In particular widening the allowed spectrum above $2L$ gives no further gain for this ratio. Multiplying by $|d_\alpha|^2$ relates the light diagonal mass to that row's contribution to $\mathcal H$. For the preceding electron benchmark and sensitivity budget, $L\ge10^7\,\mathrm{GeV}$ requires $H/L>1.01567$, and $L\ge2\times10^7\,\mathrm{GeV}$ requires $H/L>1.16504$. Attainment of the row inequality leaves the other rows and their light masses to be matched.
+
 ## 6.2 All-Inertia Spectral-Width Exclusion and the Exact Rank-Five Floor for Neutral Traceless Portals {#sec-ou-ch06-s02}
 
 Turning to the two-flavor continuous-arc and edge-preserving finite-subdivision ($h \le 0.01$) heavy scalar system yields the two sharpest ultraviolet portal theorems of the volume.
