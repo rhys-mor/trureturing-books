@@ -476,6 +476,59 @@ These follow locally, without guessing the conductor from an apparent level. All
 
 Complex conjugation in the original representation has eigenvalues $1,-1$; a finite-order Dirichlet twist can only exchange them. Every function therefore retains archimedean factor $\Gamma_{\mathbb C}(s)$, with analytic conductor of size $\operatorname{cond}(\rho_r\otimes\lambda)(T+2)^2$ at height $T\ge1$. Primitive reduction also retains the actual local factors: $L_{r,\lambda,r}=1$ at $r$, and $(1-\eta_r(23)\lambda(3)23^{-s})^{-1}$ at $23$. The latter need not match the untwisted factor term by term, but the four-character average selects only $4\mid m$, where $\eta_r(23)^m=1$; the two averaged contributions still agree exactly. At $5$, both families still subtract the same $C_5/4$. The original representation's contribution at $r$ remains in the difference and cannot be dropped.
 
+**From ideal-norm coefficients to a quadratic large-sieve moment.** Before asking for a new zero count, make the averaged arithmetic coefficients explicit. The following is a manual derivation (`ARGUED`). View $\lambda^{\mathrm{prim}}$ as a Dirichlet character at its primitive conductor, extended by $0$ on integers not coprime to that conductor; in particular, for $\lambda=1$ it equals $1$ on every positive integer. The ideal series and induction identity above give, for $\operatorname{Re}s>1$,
+
+$$
+\begin{aligned}
+a_n&=\sum_{N\mathfrak a=n}\psi(\mathfrak a),\qquad |a_n|\le\tau(n),\\
+L_{r,\lambda}(s)
+ &=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+ \frac{\psi(\mathfrak a)\eta_r(N\mathfrak a)
+       \lambda^{\mathrm{prim}}(N\mathfrak a)}{(N\mathfrak a)^s}\\
+ &=\sum_{n\ge1}\frac{a_n\eta_r(n)\lambda^{\mathrm{prim}}(n)}{n^s}.
+\end{aligned}
+$$
+
+Here $\tau(n)$ counts positive divisors: the number of ideals of norm $n$ is $\sum_{d\mid n}\chi_K(d)\le\tau(n)$, and $|\psi(\mathfrak a)|=1$. This formula retains primitive local factors. At $r$, all positive prime-power coefficients vanish; at $23$, they are $[\eta_r(23)\lambda(3)]^k$. At $5$, $\lambda=1$ retains $a_{5^{2k}}=1$ and $a_{5^{2k+1}}=0$, whereas the other three characters kill every positive prime-power coefficient. Replacing $\lambda=1$ by the principal character modulo $5$ would incorrectly delete the former local factor.
+
+Quadratic reciprocity gives $\eta_r(n)=(n/r)$. For $X\ge2$ and an integer $1\le N<X^2$, let $\mathcal R_X$ contain the primes $X<r\le2X$ with $r\equiv7\pmod{40}$. For arbitrary complex coefficients $c_{\lambda,n}$ independent of $r$, first define $B_{\lambda,d}$ for every positive squarefree $d$, then $\widehat B_{\lambda,d}$ for those also satisfying $(d,10)=1$:
+
+$$
+\begin{aligned}
+P_{r,\lambda}(t)&=\sum_{n\le N}c_{\lambda,n}\eta_r(n)n^{-it},\\
+B_{\lambda,d}(t)&=\sum_{\substack{m\ge1\\dm^2\le N}}
+                   c_{\lambda,dm^2}(dm^2)^{-it},\\
+\widehat B_{\lambda,d}(t)
+ &=B_{\lambda,d}(t)+B_{\lambda,2d}(t)
+   -B_{\lambda,5d}(t)-B_{\lambda,10d}(t),\\
+P_{r,\lambda}(t)&=
+ \sum_{\substack{d\le N\text{ squarefree}\\(d,10)=1}}
+       \widehat B_{\lambda,d}(t)\left(\frac d r\right).
+\end{aligned}
+$$
+
+Take $B=0$ outside its support. To prove the identity, write $n=dm^2$ uniquely; $m\le\sqrt N<X<r$ makes the character of the square part equal to $1$. Then use the family's fixed values $(2/r)=1$ and $(5/r)=-1$ to combine four squarefree kernels. The original truncated series uses $c_{\lambda,n}=a_n\lambda^{\mathrm{prim}}(n)n^{-u}$ for real $u$; smoothing weights or detector polynomials must retain their full coefficients in $c$. If $N\ge X^2$, the inner sum must restore the restriction $r\nmid m$; coefficients depending on $r$ cannot be passed directly to the same large-sieve formula.
+
+The exact average and an available classical upper bound are therefore
+
+$$
+\begin{aligned}
+K_X(d,e)&=\sum_{r\in\mathcal R_X}\left(\frac{de}{r}\right),\\
+\mathcal M_X(T;N)&=\sum_{\lambda\in\mathcal X_5}
+ \sum_{r\in\mathcal R_X}\int_{-T}^T|P_{r,\lambda}(t)|^2\,dt\\
+ &=\sum_{\lambda\in\mathcal X_5}\int_{-T}^T
+   \sum_{\substack{d,e\le N\text{ squarefree}\\(de,10)=1}}
+   \widehat B_{\lambda,d}(t)\overline{\widehat B_{\lambda,e}(t)}
+   K_X(d,e)\,dt\\
+ &\ll_\varepsilon (XN)^\varepsilon(X+N)
+   \sum_{\lambda\in\mathcal X_5}\int_{-T}^T
+   \sum_{\substack{d\le N\text{ squarefree}\\(d,10)=1}}
+     |\widehat B_{\lambda,d}(t)|^2\,dt.
+\end{aligned}
+$$
+
+The last line uses Heath–Brown's [real-character large sieve, Theorem 1, p. 237](https://doi.org/10.4064/aa-72-3-235-275) (literature result, not formalized in this book): for each $t,\lambda$, enlarge the outer sum to all positive odd squarefree integers up to $2X$, then integrate. The implied constant depends only on $\varepsilon>0$; no stronger hybrid height estimate is asserted here. The right side retains cross terms within each squarefree kernel and cannot simply be replaced by $\sum_n|c_{\lambda,n}|^2$. For example, fix one $\lambda$, take $N=M^2<X^2$, and set $c_{\lambda,n}=1$ only for $n=1^2,\ldots,M^2$. Then every $r$ has $P_{r,\lambda}(0)=M$, whose square is $M^2$, while the ungrouped coefficient square sum is only $M$. Coherent addition of square factors is a cost that must remain.
+
 **Which count suffices for selection at finite height?** Fix $1/2<\sigma<1$, $T\ge1$, and $X\ge2$, and set
 
 $$
@@ -499,6 +552,20 @@ Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
 $$
 
 The first line ensures that at least one $r$ makes all four functions simultaneously nonzero throughout the specified region. If established, the second line would allow this selection for every sufficiently large $X$. For example, it would suffice to show, for each fixed $\sigma,T$, that $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$ with $\delta(\sigma)>0$; no such dihedral zero-density estimate is proved here. A bad-prime count of $o(X)$ alone does not suffice, since the candidate primes themselves number only about $X/\log X$. The parameter also matters: with conductor cap $Y=2300X^2$ for this family, a bound $O_{\sigma,T}(Y^\theta)$ automatically supplies the needed saving only for $\theta<1/2$; at $\theta=1/2$, a sufficient logarithmic saving is still required.
+
+A zero-detection argument must still connect the large-sieve moment to this count. Specifically, suppose one constructs finitely many polynomials $P_{r,\lambda,j}$, nonnegative weights $h_j$, and nonnegative errors $E_{r,\lambda}$, with coefficients allowed to depend on $X,\sigma,T$ but independent of $r$, and proves
+
+$$
+\begin{aligned}
+N_{r,\lambda}(\sigma,T)
+ &\le\sum_j h_j\int_{-U_j}^{U_j}|P_{r,\lambda,j}(t)|^2\,dt
+       +E_{r,\lambda},\\
+Z(X;\sigma,T)&\le\sum_j h_j\mathcal M_X(U_j;N_j)
+                       +\sum_{r,\lambda}E_{r,\lambda}.
+\end{aligned}
+$$
+
+Bounding the sum of the large-sieve upper bounds for these weighted moments and all errors by $o_{\sigma,T}(X/\log X)$ would then suffice for selection; using the coefficient grouping above also requires $N_j<X^2$ for every $j$. The first line must cover all specified zeros with multiplicities, and the detector argument must determine the integration ranges $U_j$. Neither $|a_n|\le\tau(n)$ nor the classical large sieve constructs these detectors, controls truncation errors, or supplies the required saving; these remain new analytic inputs for the dihedral zero-density route.
 
 The quantifiers fix the strip and height before choosing $X,r$. Given a hypothetical zero $s_0=\beta+i\gamma$ with $1/2<\beta<1$, choose $1/2<\sigma\le\beta$ and $T\ge\max\{1,|\gamma|\}$. If the selection condition holds, then $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$, while $L(s_0,\rho)=0$ gives $M_0(s_0)\ge1$. The same character average consequently yields
 
