@@ -381,6 +381,48 @@ $$
 
 所以同一 $W_H$ 无条件控制总缺陷，而不能只用有限表内没有重根或离线点就断言总缺陷为零。这里的代数、反射求和与截断比较均为手工推导，未另经 Lean 核验；也没有给出匹配的距离上界。
 
+**定位缺陷的更快尾界（手工推导）。** 总缺陷的两个分量不必使用同一截断精度。仍不预设 RH 或单重性，令
+
+$$
+\mathcal D_{\mathrm{off}}(H):=D_{\mathrm{off}}-D_{\mathrm{off},H}
+=\frac12\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2}.
+$$
+
+对 $\rho=\beta+i\gamma$，临界带条件 $0<\beta<1$ 给出 $(1-2\beta)^2\le1$ 及 $|\rho|^2|1-\rho|^2\ge\gamma^4$。共轭配对的因子 $2$ 抵消定义中的 $1/2$，故由 [@prop-appm-explicit-unit-zero-count]，
+
+$$
+0\le\mathcal D_{\mathrm{off}}(H)
+\le128\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^4}\qquad(H\ge4).
+$$
+
+这里仍按解析重数线性求和，无须将每个窗口的总重数平方。函数 $f_4(x)=\log(x+3)/x^4$ 在 $x\ge4$ 为正且递减，因为 $f_4'(x)=[x/(x+3)-4\log(x+3)]/x^5<0$。沿用 $\ell_H=\log(H+3)$ 及 $\log(x+3)\le\ell_H+\log(x/H)$（$x\ge H$），保留首个窗口并积分得
+
+$$
+\begin{aligned}
+\int_H^\infty f_4(x)\,dx
+ &\le\frac1{H^3}\int_1^\infty
+       \frac{\ell_H+\log u}{u^4}\,du
+ =\frac{\ell_H/3+1/9}{H^3},\\
+\mathcal D_{\mathrm{off}}(H)\le Z_H
+ &:=128\left[\frac{\ell_H}{H^4}
+              +\frac{\ell_H/3+1/9}{H^3}\right]
+ =O\!\left(\frac{\log H}{H^3}\right).
+\end{aligned}
+$$
+
+所用积分 $\int_1^\infty u^{-4}\,du=1/3$ 与 $\int_1^\infty u^{-4}\log u\,du=1/9$ 分别由直接积分和一次分部积分得到。窗口仍为左开右闭的 $(H+j,H+j+1]$；高度恰为 $H$ 的零点只计入有限部分。取 $H=256=2^8$，由 $\ell_{256}<9$ 得到完全有理的证书
+
+$$
+\mathcal D_{\mathrm{off}}(256)\le Z_{256}
+<128\left[\frac9{2^{32}}+\frac{28}{9\cdot2^{24}}\right]
+=\frac{7249}{301989888}<\frac1{40000}.
+$$
+
+最后一步等价于整数比较 $7249\cdot40000=289960000<301989888$。因此 $D_{\mathrm{off},H}\le D_{\mathrm{off}}\le D_{\mathrm{off},H}+Z_H$，而重数分量仍由 $E_H\le E\le E_H+W_H$ 控制；后者的保守包络只按 $O(\log^2 H/H)$ 衰减。定位尾界较快，是因为缺陷核有两个平方模分母，并不说明单重性也得到同样的误差率。计算有限部分仍须认证零点表完整且重数准确；即使表内定位缺陷为零，也只能据此把总定位缺陷界为 $Z_H$。这项不预设 RH 的尾估计及有理比较均为手工推导，未另经 Lean 核验，不构成独立定位证明。
+
 **试探序列与有限高度单重性（手工推论）。** 回到外部已核验的 RH 定位。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
 
 $$
