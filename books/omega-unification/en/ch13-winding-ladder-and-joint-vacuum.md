@@ -286,6 +286,23 @@ $$
 
 The unique minimizing multiplier is $k=\sqrt{B_2 A_4/(A_2 B_4)}\simeq2.10215$, below the lower endpoint required by the two windows. Restoring dimensions gives the positive fourth moment $\Lambda^4 J=s^4(A_4+k^4B_4)$, whose derivative in $d$ is nonzero everywhere. Taking an absolute value separately in each sector is a choice of model. [Field weights, second and fourth moments, and interval certificate for the multiplier](https://github.com/the-omega-institute/trureturing-experiments/blob/1922a9c010424eadf6b1ec7233be9fcb00911247/experiments/ch39-omega-research/replay/ch39-mass-scale-mixed-supertrace-stationarity.py#L31-L81)
 
+Even with a fixed external scale, an action that depends on the masses through these two moments faces a restriction on joint stationarity. Set $u=s^2,\ v=k^2u$. The readings are $P=A_2u+B_2v$ and $Q=A_4u^2+B_4v^2$. Let $t=B_2v/P$ be the even sector's share of the second moment, and set $a=A_4/A_2^2,\ b=B_4/B_2^2,\ t_0=a/(a+b)$. At fixed $P>0$, completing the square gives
+
+$$
+R(t)=\frac{Q}{P^2}=\frac{ab}{a+b}+(a+b)(t-t_0)^2,\qquad 0<t<1.
+$$
+
+For given $P,Q$, each distinct real root in the open interval gives one positive solution through $u=P(1-t)/A_2,\ v=Pt/B_2$, and these exhaust the solutions. In the independent coordinates $(P,t)$, a differentiable action $F(P,Q)$ has partial derivatives $F_P+2PRF_Q$ and $2P^2(a+b)(t-t_0)F_Q$. At $t=t_0$ only the first must vanish. This is precisely the multiplier $k\simeq2.10215$ found above. At any multiplier in the required window, joint stationarity is therefore equivalent to $F_P=F_Q=0$ at the observed moments. Even when the action selects a unique pair of readings, the scales can admit two solutions. As an independent example, take one odd mode and two even modes, each of unit shape and weight. In dimensionless units, $(P-5)^2+(Q-9)^2$ has exactly two isolated global minima at $(u,v)=(1,2),(7/3,4/3)$, giving $k^2=2,4/7$. [Derivation of the inverse and rational example](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
+
+A sixth moment $W=A_6u^3+B_6v^3$ separates these two minima, giving $17$ and $157/9$, respectively. It also distinguishes every pair of positive solutions for the flagship field table. Set $c=A_6/A_2^3,\ e=B_6/B_2^3$. Subtracting $W/P^3=c(1-t)^3+et^3$ at the two roots $t_0\pm h$ gives
+
+$$
+\frac{W(t_0+h)-W(t_0-h)}{2hP^3}
+=3\bigl[e t_0^2-c(1-t_0)^2\bigr]+(e-c)h^2 .
+$$
+
+For the flagship field table the first term is below $-2.51\times10^{-5}$ and $0<e-c<1.12\times10^{-5}$. Both roots lie in $(0,1)$ only if $h^2<0.207$, so the difference is strictly negative. Three exact moments therefore determine the compatible positive scales for this table. A different spectrum shows why the table matters. Give the odd sector squared shapes $1,3,5$ with multiplicities $1,6,1$, and the even sector squared shapes $2,4$ with multiplicities $4,4$. Both sectors have first three power sums $24,80,288$, so exchanging $u,v$ preserves all three readings. Their fourth power sums are $1112,1088$, and the eighth moment distinguishes the two assignments whenever $u\ne v$. How an action selects the readings dynamically remains open. [Interval calculation for the flagship and two independent examples](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245732039)
+
 Can an external Newton calibration make the vacuum energy stationary in the four-layer model at the flagship zero? Hold $r=k/d^2>0$ fixed and write $\ell=\log d$. The even-charge masses and the seesaw scale $a=\mu^2/M_P^2$ derived from one of them stay fixed. Every odd-charge squared mass $z_i=m_i^2/M_P^2$ varies as $d^{-4}$. Balancing polarizations at each mass cancels the heavy contribution to the vacuum energy and leaves a strictly positive Newton weight $\alpha_i$ at each odd-charge heavy layer. Use a single sharp proper-time cutoff $x=Q^2/M_P^2>0$, zero bare terms and four-layer multiplicity $D=4$. Write $V=8\pi\rho/M_P^4$ for the vacuum reading in [@def-ou-ch11-four-layer-vacuum]. On $K=1$ it equals the curvature. [Mass-by-mass field prescription](https://github.com/the-omega-institute/trureturing-experiments/blob/1922a9c010424eadf6b1ec7233be9fcb00911247/experiments/ch39-omega-research/replay/ch39-joint-vacuum-scale-window.py#L20-L36)
 
 Let $O$ denote the odd-charge heavy layers. At fixed $r$, differentiating $K$ with $E_2'(u)=-E_1(u)$ and varying the lower integration limit in $V=Da^2 I(a/x)/(4\pi)$ gives
