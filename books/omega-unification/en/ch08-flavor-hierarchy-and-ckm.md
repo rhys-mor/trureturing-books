@@ -134,20 +134,7 @@ $$
 
 Multiplication by $e^{it}$ gives a quadratic in $e^{it}$. Three distinct phases determine its three coefficients. Conversely, the complex number on the left determines each real probability triple because its entries sum to one. The compatible preparations are exactly the matrices $F B F^*$ with $B=C+\operatorname{diag}(x)\succeq0$ and $\sum_j x_j=1$, where the readings fix the off-diagonal entries of the zero-diagonal Hermitian matrix $C$.
 
-Which contrasts can the same preparation produce when the two Fourier exposures differ? Keep $p$ uniform. At the calibrated phases $\pm2\pi/3$, prescribe $Q(v_\pm)=(1+2v_\pm,1-v_\pm,1-v_\pm)/3$ with $-1/2\le v_\pm\le1$. Write $m=(v_++v_-)/2$ and $h=(v_+-v_-)/2$. A hand derivation in the four-site model gives the whole feasible region
-
-$$
-\begin{cases}
-h^2\le 3/16+m/2, & -3/8\le m\le1/4,\\
-h^2\le 2m-3m^2, & 1/4\le m\le2/3 .
-\end{cases}
-$$
-
-The three complex readings are $0,v_+,v_-$. Inverting their Fourier transform gives $B_{01}=B_{02}=a=-m/3+ih/\sqrt3$ and $B_{12}=b=2m/3$. Write the diagonal as $(1-2x,x+z,x-z)$. In the basis of coordinate zero and the normalized sum and difference of the last two coordinates, the diagonal becomes $(1-2x,x+b,x-b)$ and the strict upper triangle reads $\sqrt2a,0,z$ in row order. Feasibility is therefore equivalent to finding $|b|\le x\le1/2$ with $D(x)=(1-2x)(x+b)-2|a|^2\ge0$. The principal submatrices give necessity, and $z=0$ gives sufficiency. As $b$ crosses $1/6$, the maximum of this quadratic on the interval moves from its vertex $1/4-b/2$ to the left endpoint $b$. Substitution gives the two boundary arcs.
-
-On the boundary, $x$ is unique and $D(x)=0$. The determinant $(x-b)D(x)-(1-2x)z^2$ must be nonnegative, and $1-2x>0$ forces $z=0$. The leading block has rank one, and the eigenvalue $x-b$ on the difference direction is positive precisely for $m<1/4$. The first arc therefore identifies a unique rank-two state up to the join, where the unique state becomes pure and stays pure along the second arc. For example, $(v_+,v_-)=(5/8,-3/8)$ gives nine positive probabilities and a unique preparation with spectrum $(7/8,1/8,0)$.
-
-Inside the feasible region, choosing $|b|<x<1/2$, $D(x)>0$ and $z=0$ gives full rank. Part of the pure-state curve also enters the interior. For $a\ne0$, a rank-one factorization $B=\psi\psi^*$ requires $\psi_1=\psi_2$, so $z=0$, $x=b$ and $D(b)=0$. Conversely, these conditions give a rank-one block. Including the uniform readings at $a=0$, a pure state exists exactly on $h^2=2m-3m^2$ with $0\le m\le2/3$. At every other feasible point the closure construction above attains minimum rank two. [The unique mixed state and its mass-basis probabilities](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7250918338)
+With uniform up-type readings, the contrasts at the two calibrated Fourier phases can have opposite signs. For $(v_+,v_-)=(5/8,-3/8)$ all nine probabilities are positive and they determine a unique rank-two preparation with spectrum $(7/8,1/8,0)$. [Full feasible region and minimum rank](appendix-d.md#sec-ou-appd-fourier-contrast-region)
 
 Positivity can also determine the missing diagonal. Set $m=\max_{|u_j|=1}(-u^*Cu)$. Remove the overall phase by writing $u=(1,v,w)^T$. At fixed $v$, choose $w$ to minimize the real part of $w(C_{02}+\bar v C_{12})$. This leaves a maximum on one circle.
 

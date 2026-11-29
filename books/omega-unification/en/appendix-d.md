@@ -122,7 +122,30 @@ The lower rank bound also holds for some nonuniform readouts. With the same unno
 
 Six consecutive coordinates give at most ten nonzero directed differences. When $m<10$, the bound in Chapter 8 gives rank at most three. When $m=10$, the square case above gives the same bound. For any $d\ge7$, take weights $(1,1,\epsilon,1,\epsilon,\epsilon)$ with $\epsilon=1/49$ and use the block on $\{0,1,3\}$. At each lag $\ell=1,2,3$, the ordinary difference $\ell$ and the wrapped difference $\ell-d$ together contribute at most three pairs with one weight $\epsilon$ and one pair with two such weights, besides the sole pair in the block. Each off-diagonal modulus in the block is at most $3\sqrt\epsilon+\epsilon$, so the row sums are at most $6\sqrt\epsilon+2\epsilon=44/49$. The uniform Fourier readout therefore forces minimum rank three.
 
+In $d=6$, every feasible pair with reflection-symmetric Fourier probabilities $q_\ell=q_{-\ell}$ admits a state of rank at most two. Averaging a realization with its complex conjugate gives a real symmetric matrix with at most six population and three real lag constraints. The real symmetric matrices on a support of rank $r\ge4$ have $r(r+1)/2\ge10$ free entries, so a perturbation preserving the readouts can reduce the rank to at most three. If the resulting matrix has rank three, write it as $YY^{\mathsf T}$ with three independent real columns. A Hermitian perturbation $iYKY^{\mathsf T}$ with real skew-symmetric $K$ preserves the populations and real parts of the lags. It need only preserve the imaginary parts at lags one and two, since lag three is self-inverse. The three free entries of $K$ give a nonzero solution to these two equations. Moving to the positive semidefinite boundary lowers the rank to at most two.
+
+Even a uniform readout can require rank two in dimension six. Take weights $(1,1,\epsilon,\epsilon,\epsilon,\epsilon)$ with $\epsilon=1/16$. Besides $M_{01}$, lag one contains two pairs with one weight $\epsilon$ and three pairs with two such weights. Uniformity therefore implies $|M_{01}|\le2\sqrt\epsilon+3\epsilon=11/16$. The two diagonal entries are both $1$, so this principal block is positive definite and every realization has rank at least two. Put $z=(-1+i\sqrt{63})/8$. Assign amplitudes $(1,z/4,z/4)$ on the even sites along one direction and on the odd sites along an orthogonal direction. Each group's contribution at lag two is $(z+\bar z)/4+1/16=0$, and all odd lags have zero contribution.
+
 For $d\ge13$, seven, eight, or nine consecutive coordinates contain $\{0,1,4,6\}$, whose directed differences are the distinct residues $\pm1,\ldots,\pm6$. Give these four sites weight $1$ and the others weight $1/625$. The uniform Fourier readout forces rank at least four. For seven and eight sites, $k+m$ is at most $19$ and $22$, respectively, so rank four suffices. For nine sites, $k+m\le25$, and the square case at $25$ again bounds the rank by four. These are hand derivations for the finite model.
+
+### D.2.3 Two Fourier Contrasts in the Four-Site Mass Bases {#sec-ou-appd-fourier-contrast-region}
+
+Use the [four-site mass bases and Fourier coordinates of Chapter 8](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction).
+
+Which contrasts can the same preparation produce when the two Fourier exposures differ? Keep $p$ uniform. At the calibrated phases $\pm2\pi/3$, prescribe $Q(v_\pm)=(1+2v_\pm,1-v_\pm,1-v_\pm)/3$ with $-1/2\le v_\pm\le1$. Write $m=(v_++v_-)/2$ and $h=(v_+-v_-)/2$. A hand derivation in the four-site model gives the whole feasible region
+
+$$
+\begin{cases}
+h^2\le 3/16+m/2, & -3/8\le m\le1/4,\\
+h^2\le 2m-3m^2, & 1/4\le m\le2/3 .
+\end{cases}
+$$
+
+The three complex readings are $0,v_+,v_-$. Inverting their Fourier transform gives $B_{01}=B_{02}=a=-m/3+ih/\sqrt3$ and $B_{12}=b=2m/3$. Write the diagonal as $(1-2x,x+z,x-z)$. In the basis of coordinate zero and the normalized sum and difference of the last two coordinates, the diagonal becomes $(1-2x,x+b,x-b)$ and the strict upper triangle reads $\sqrt2a,0,z$ in row order. Feasibility is therefore equivalent to finding $|b|\le x\le1/2$ with $D(x)=(1-2x)(x+b)-2|a|^2\ge0$. The principal submatrices give necessity, and $z=0$ gives sufficiency. As $b$ crosses $1/6$, the maximum of this quadratic on the interval moves from its vertex $1/4-b/2$ to the left endpoint $b$. Substitution gives the two boundary arcs.
+
+On the boundary, $x$ is unique and $D(x)=0$. The determinant $(x-b)D(x)-(1-2x)z^2$ must be nonnegative, and $1-2x>0$ forces $z=0$. The leading block has rank one, and the eigenvalue $x-b$ on the difference direction is positive precisely for $m<1/4$. The first arc therefore identifies a unique rank-two state up to the join, where the unique state becomes pure and stays pure along the second arc. For example, $(v_+,v_-)=(5/8,-3/8)$ gives nine positive probabilities and a unique preparation with spectrum $(7/8,1/8,0)$.
+
+Inside the feasible region, choosing $|b|<x<1/2$, $D(x)>0$ and $z=0$ gives full rank. Part of the pure-state curve also enters the interior. For $a\ne0$, a rank-one factorization $B=\psi\psi^*$ requires $\psi_1=\psi_2$, so $z=0$, $x=b$ and $D(b)=0$. Conversely, these conditions give a rank-one block. Including the uniform readings at $a=0$, a pure state exists exactly on $h^2=2m-3m^2$ with $0\le m\le2/3$. At every other feasible point the closure construction in [Chapter 8](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction) attains minimum rank two. [The unique mixed state and its mass-basis probabilities](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7250918338)
 
 ## D.3 Pure-State Radius on Three Sites and Minimum Rank on Four Consecutive Sites {#sec-ou-appd-three-site-radius}
 
