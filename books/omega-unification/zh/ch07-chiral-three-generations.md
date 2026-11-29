@@ -233,9 +233,21 @@ $$
 
 固定共同亏额 $\delta$，记 $d=d(\delta)$ 为强增益极限，$B$ 为普通站矩阵，$p$ 为极点行，$e=p^*/\|p\|$。在全部 540 个布局和整个双钟环面上，取满足 $pu=0$、$\|u\|=1$、$\|Bu\|=d$ 的方向。将带权读数限制到 $u,e$ 张成的平面，得 $\lim_{\eta\to\infty}\eta^2(d^2-m(\eta,\delta)^2)=K(\delta)$，其中 $K(\delta)$ 是这些受限极小方向上 $|\langle Bu,Be\rangle|^2/\|p\|^2$ 的最大值。全域系数满足 $K(\delta)\ge0$。它若为正，最小读数在任一有限增益下都严格低于 $d$。固定上述试输入的布局与钟角，则在整个亏额区间内，相应的局部系数介于 $9.02\times10^{-11}$ 与 $9.05\times10^{-11}$ 之间。全域系数的数值与正性仍待确定。 [饱和系数、有限增益判据与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249388689)
 
-在上述固定试读布局中，交换第二、第三空间坐标并把两只钟的角度同时取反，得到它的反射布局。零亏额时，两种布局在每个增益上的最小读数相等。将亏额仍施加于原来的三条星形边后，对每个 $0<\delta\le10^{-8}$，反射布局的最小读数在 $\eta=2.30$ 时更低，在 $\eta=2.40$ 时更高。 [两种布局与端点读数](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249631107) 由特征多项式消去平方增益，可以证明整条非负增益轴上恰有一次交叉。低于该增益时反射布局的读数更低，高于它时则更高。 [全亏额区间的唯一性证明](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249889163)
+固定十九站五荷模型中的两组布局。原布局 $A$ 的掩码为 $[0,8,10,14]$，钟角为 $(6.212359569737882,0.27076340011703853)$ 弧度。交换第二、第三空间坐标得到掩码为 $[1,8,9,14]$ 的布局 $B$，并把两只钟的角度取反。掩码 $A$ 包含极点 $(17,17,17)$ 和 $(1,5,29)$、$(7,23,17)$、$(23,13,13)$ 三站。掩码 $B$ 取这四站的反射。以各自补集取十五条普通行 $O_i$，再把极点行 $p_i$ 按增益 $\eta$ 加回。十五列取五荷与三个循环特征各自的单位最低本征线，共用站点相位参考。两组都只把极点连到 $(1,5,29)$ 的循环轨道的三条原边权从 $1$ 降为 $1-\delta$。记 $m_i$ 为单位输入的最小加权读数。 [十九站矩阵构造](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7238582634) · [布局、钟角与归一化](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249631107)
 
-亏额趋于零时，交叉增益趋于 $2.352813740129\ldots$。在 $\delta=5\times10^{-9}$ 和 $10^{-8}$ 处，交叉增益分别约为 $2.352813952$ 和 $2.352814163$。 [极限增益](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249677845) · [两个正亏额的数值](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249745670) 两条曲线在交叉处的斜率也可区分。固定亏额，反射布局与原布局的最小读数平方之差对增益的导数介于 $2.8\times10^{-10}\delta$ 与 $5.5\times10^{-10}\delta$ 之间。 [交叉处的斜率界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249916981)
+零亏额时，反酉对称给出每个增益上的 $m_A=m_B$。对每个 $0<\delta\le10^{-8}$，$m_B$ 在 $\eta=2.30$ 时较低，在 $\eta=2.40$ 时较高。两者在全部有限非负增益中恰交一次，交叉增益 $\eta_*(\delta)$ 位于 $(2.30,2.40)$。反射布局的读数在交叉点左侧较低，右侧较高（手工推导与向外区间证书，`ARGUED` / `CERT`）。两个固定增益各用 $640$ 个闭亏额格，给出 $\partial_\delta(m_B-m_A)$ 在 $\eta=2.30$ 时小于 $-5.29\times10^{-7}$，在 $\eta=2.40$ 时大于 $1.88\times10^{-7}$，从零亏额积分即得换序。 [端点换序证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249631107) · [唯一性交叉证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249889163)
+
+写 $t=\eta^2$、$x=\lambda-c$，其中 $\lambda=m_i^2$、$c=1.6\times10^{-11}$。令 $q_i$ 为 $O_i^*O_i$ 的移位特征多项式，秩一项 $t p_i^*p_i$ 使特征式成为 $P_i=q_i+t r_i$，其中 $r_i=P_i|_{t=1}-q_i$。强增益谱窗使用投影 $I-ee^*$，其中 $e=p_A^*/\|p_A\|$，这是《OMEGA 数学》§4.3.1 射线投影在复列空间中的形式。消去 $t$ 得 $E=q_A r_B-q_B r_A$，零亏额时 $E=0$。证书在 $192$ 个闭亏额格上包围谱窗，并在 $\lambda\in[1.8,30]\times10^{-12}$ 验证 $\partial_\delta\partial_x E<0$。在 $\lambda=1.1\times10^{-11}$ 与 $2.55\times10^{-11}$，$\partial_\delta E$ 分别大于 $1.24\times10^{-82}$ 和小于 $-1.98\times10^{-83}$。从零亏额积分后，$E$ 在谱窗严格递减，唯一的零点落在 $\lambda\in[1.1,2.55]\times10^{-11}$，且 $r_A<0$ 固定了唯一的 $t=-q_A/r_A$。 [《OMEGA 数学》§4.3.1](https://github.com/the-omega-institute/trureturing-books/blob/50c32cb4df6402ff863d8cc0a7cbcad62e75164f/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L183) · [谱窗和闭格消元](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249889163)
+
+亏额趋于零时，交叉增益趋于 $2.352813740129\ldots$。在 $\delta=5\times10^{-9}$ 和 $10^{-8}$ 两个数值样点，交叉增益分别约为 $2.352813952$ 和 $2.352814163$。 [极限增益](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249677845) · [两个正亏额的数值](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249745670)
+
+交叉点处的斜率差由两个简单特征根求导得到，撇号表示 $x$ 导数。
+
+$$
+\partial_\eta(m_B^2-m_A^2)=-\frac{2\eta E_x}{P'_A P'_B}.
+$$
+
+在上述谱窗的 $192$ 个闭亏额格上，$-\partial_\delta\partial_x E$ 的向外包络为 $[2.5339,4.1559]\times10^{-71}$。在 $\lambda\in[1.1,2.55]\times10^{-11}$、$\eta\in[2.30,2.40]$ 及同一组闭格上，两个 $P'_i$ 均落在 $[6.0403,6.3759]\times10^{-31}$。在固定 $x$ 处从 $E_x(x,0)=0$ 积分，并将这些包络代入上式，得到对每个 $0<\delta\le10^{-8}$，交叉处的斜率差严格介于 $2.8\times10^{-10}\delta$ 与 $5.5\times10^{-10}\delta$ 之间（`ARGUED` / `CERT`）。这一交叉及斜率界适用于这两组固定布局和钟角。 [闭格斜率证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249916981)
 
 保留极点后，若钟角也要从同一次读数中求出，固定钟角的反演就成了联合反演问题。固定已知的共同亏额，写 $A_\theta=(B_\theta;p_\theta)$，普通站矩阵 $B_\theta$ 在前，极点行 $p_\theta$ 在末。对一组读数 $y$，每个相容角对都给出唯一的轻态系数。由于 $A_\theta$ 满列秩，相容条件恰为 $f_y(\theta)=\det[A_\theta,y]=0$。把 $y$ 取为普通站全零、极点为一，按末列展开就得 $f_y=\det B_\theta$。每个普通站盲点都能产生这组极点数据，只须把盲输入除以它的极点振幅。
 
