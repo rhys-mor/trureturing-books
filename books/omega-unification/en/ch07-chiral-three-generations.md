@@ -914,6 +914,8 @@ For the upper bound, assign the five charges nonnegative weights summing to one.
 
 The phase convention has a measurable effect. Suppose the five matrices $D^qFD^{-q}$ must still agree in the original site coordinates after every sitewise rephasing $D$. For any two distinct charges, $F$ then commutes with every $D^{q-r}$. Since the site phases vary independently, $F$ must be diagonal and select exactly three sites. Among all $\binom{19}{3}=969$ triples, sites $(11,12,18)$ uniquely maximize the worst score and form a cyclic orbit. The limiting charge is $-3$, with trace overlap in $(1.19159305727,1.19159305728)$. Extending a distributed readout across phase conventions requires a transport rule relating the charges. Selection of rank three by the action and construction of the four-dimensional interacting Weyl measure remain open. [Sitewise covariance and enumeration of all triples](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7250530119)
 
+For the common rank-three readout at the fixed zero, trees of height at most two give $V_2>1.19159310210$, while $V_d<1.19159305728$ for $d\ge3$. The transport mechanism determines which height bound applies. [Replay and derivation](appendix-a.md#sec-ou-appa-shared-tree-overlap).
+
 ### 7.3.4 Exact Single-Site SMG Spectrum, Fixed-Background 3D Wall Gap, and the 15-Weyl Local Counterexample {#sec-ou-ch07-smg-fock-gap-and-wall-stability}
 
 For the dynamical mirror-gapping horizon of Question 2 (tracking issue `#2466`), exact decomposition of the full $2^{32}$-dimensional Fock space and Kirkwood–Thomas cluster conjugation establish three sharp results and delineate their exact boundaries:
