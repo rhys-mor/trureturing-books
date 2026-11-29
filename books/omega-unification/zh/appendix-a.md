@@ -533,3 +533,32 @@ $$
 在上述偏移范围内，完整读数切换零至三次，中点读数切换一次或两次。因此完整读数比中点读数多切换两次时，两者的次数只能是 $(3,1)$。少切换两次时只能是 $(0,2)$。若两种偏移各自可在同一个闭区间 $[c-r,c+r]$ 内独立变化，这个闭区间就必须落在两种次数都保持固定的某个共同区间 $[a,b)$ 内。取 $c$ 为区间中点可容许任意 $r<(b-a)/2$。右端点的次数会改变，因而闭区间的半径取不到上确界。
 
 多切换两次时，最宽的共同区间是 $[H_J(111534),H_I(111531))$，半宽在 $[2.602645,2.602646]\times10^{-11}$ 内。少切换两次时，共同区间是 $[H_I(111537),L_I(111538))$，半宽在 $[1.377048,1.377049]\times10^{-11}$ 内。无论如何选择共同的标称偏移 $c$，两种偏移若各可能有 $5\times10^{-11}$ 的误差，就无法保证任一方向的两次切换差。[区间证书与复算](https://github.com/the-omega-institute/trureturing-books/issues/3408#issuecomment-7251555039)
+
+### 正权采样下的中点配对消去 {#sec-ou-appa-midpoint-cancellation}
+
+沿用 [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4) 的第 $11427$、$11431$、$11436$ 枚正零点和频差 $\Delta$。经典 RH 用于得到单位相位表示，以下书面推导只需 $\Delta>0$。设 $\mu$ 是支撑于 $[-T,T]$ 的非负概率测度，采样时刻可取实数。响应 $K(x)=\int e^{itx}\,d\mu(t)$ 满足 $K(0)=1$ 与 $K(-x)=\overline{K(x)}$，故只需考察正频差。对整数 $m\ge1$，要求 $K^{(k)}(\Delta)=0$（$0\le k<m$）。最小半径和达到它的唯一测度为
+
+$$
+\begin{aligned}
+T_m &= \frac{m\pi}{2\Delta}, \qquad t_j=\frac{(2j-m)\pi}{2\Delta},\\
+\mu(\{t_j\}) &= 2^{-m}\binom{m}{j} \qquad (0\le j\le m).
+\end{aligned}
+$$
+
+这里借用斯捷潘诺夫方法中让辅助函数及其低阶导数同时为零的一步。写 $y=\Delta t$、$y_j=\Delta t_j$，消去条件等价于 $\int (\Delta t)^k e^{i\Delta t}\,d\mu(t)=0$（$0\le k<m$）。若 $T\le T_m$，在 $[-m\pi/2,m\pi/2]$ 上取 $Q(y)=\prod_{j=1}^{m-1}(y-y_j)$。偶数 $m$ 用 $Q(y)\sin y$，奇数 $m$ 用 $Q(y)\cos y$。每个内节点处两个因子同时变号，端点也是零点。乘以适当的总符号后，乘积非负且仅在 $y_j$ 为零。因为 $Q$ 的次数为 $m-1$，消去条件使这个乘积关于采样测度的积分为零，故所有质量都在节点上。
+
+将节点质量记为 $w_j$，利用 $e^{iy_j}=e^{-im\pi/2}(-1)^j$，得到 $\sum_j(-1)^j w_j y_j^k=0$（$0\le k<m$）。互异节点的 Vandermonde 矩阵给出秩 $m$，等距节点的 $m$ 阶有限差分消去所有次数小于 $m$ 的多项式，因而得到唯一归一化解 $w_j=2^{-m}\binom{m}{j}$。两个端点都有正权重，所以半径不能再短。二项式展开给出该测度的 $K(x)=\cos^m(\pi x/(2\Delta))$，在 $\Delta$ 恰有 $m$ 重零点。[RH 导读 §3.1 的高重数方法](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov)
+
+也可用格拉姆矩阵检查保留下来的信号。以 $L^2(\mu)$ 中的常函数作参考，取 $v_k(t)=(t/T_m)^k e^{i\Delta t}$（$0\le k<m$）为干扰方向。令 $G$ 为这些方向的格拉姆矩阵，$b$ 为它们与参考函数的内积列。当 $G$ 正定时，减去干扰方向的线性组合后，最小平方残差是舒尔补 $1-b^*G^{-1}b$。在上述节点上，Vandermonde 秩保证 $G$ 正定，消去条件使 $b=0$，故单位参考信号完整保留。[《OMEGA MATH》§12.3 的舒尔补配方](https://github.com/the-omega-institute/trureturing-books/blob/8858ea5af63af2fff72299b73955439e97b4d856/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity)
+
+区间计算给出 $\Delta\approx1.6812114283932192\times10^{-6}$，故 $T_1\approx934324.083376$、$T_2\approx1868648.166752$。若三枚输入高度各自独立允许误差至多 $r$，则频差可移动至多 $4r$。保持按名义 $\Delta$ 选定的时刻与权重，当 $0\le r\le\Delta/4$ 时，最坏残余振幅为 $\sin^m(2\pi r/\Delta)$，取各高度误差区间的适当端点即达到上界。二重消去时，要使残余振幅至多 $10^{-8}$，可取 $r\le\Delta\arcsin(10^{-4})/(2\pi)\approx2.6757310965732\times10^{-11}$。[零点区间、精确有限差分与格拉姆矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7261944445)
+
+若目标是在整个漂移带内压低响应，设实际频差满足 $|x-\Delta|\le\epsilon$，其中 $0<\epsilon<\Delta$。仍要求 $K(\Delta)=0$，并取 $\pi/2\le a=\Delta T\le\pi$。在满足这些条件的非负概率测度中，最小的带内最大振幅为
+
+$$
+\frac{\cos((\Delta-\epsilon)T)-\cos a}{1-\cos a}.
+$$
+
+取 $q=1-\epsilon/\Delta$、$u=\cos(\Delta|t|)$。函数 $f(u)=\cos(q\arccos u)$ 在 $[\cos a,1]$ 上严格凹。写 $u=\cos y$，则导数 $q\sin(qy)/\sin y$ 随 $y$ 增大而增大，因为 $y\cot y$ 在 $(0,\pi)$ 上严格递减。由于 $\int u\,d\mu=0$，将 $f$ 的端点连弦积分，得到 $\operatorname{Re}K(\Delta-\epsilon)$ 的下界，即上式。$-T$、$T$ 两端各赋权 $1/[2(1-\cos a)]$，剩余权重放在 $0$，便在左端频差达到该下界。对 $0\le b\le\epsilon T$，由 $\cos a\le0$ 和 $\sin a,\sin b\ge0$ 得 $|\cos(a+b)-\cos a|\le\cos(a-b)-\cos a$，右边随 $b$ 增大。因此左端频差也是三点方案在整个误差带上的最坏情形。
+
+例如，要求频差漂移至多 $5\%$ 时，残余振幅至多为参考信号的 $1\%$。最优误差随可用半径增大而不增。区间计算在半径 $1837315.8546057235147$ 与 $1837315.8546057235149$ 处分别给出大于和小于 $0.01$ 的误差，夹住实数时刻的最小半径。限制时刻为整数时，半径 $1837315$ 的最优误差约为 $0.0100001029707020$，而 $1837316$ 处的三点方案给出约 $0.00999998248155974$，所以最小整数半径是 $1837316$。整数时刻的高重数消去仍需另求一般的最小半径。[漂移带推导与相邻整数半径的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7261976501)
