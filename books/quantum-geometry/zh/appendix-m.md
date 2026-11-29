@@ -423,19 +423,67 @@ $$
 
 最后一步等价于整数比较 $7249\cdot40000=289960000<301989888$。因此 $D_{\mathrm{off},H}\le D_{\mathrm{off}}\le D_{\mathrm{off},H}+Z_H$，而重数分量仍由 $E_H\le E\le E_H+W_H$ 控制；后者的保守包络只按 $O(\log^2 H/H)$ 衰减。定位尾界较快，是因为缺陷核有两个平方模分母，并不说明单重性也得到同样的误差率。计算有限部分仍须认证零点表完整且重数准确；即使表内定位缺陷为零，也只能据此把总定位缺陷界为 $Z_H$。这项不预设 RH 的尾估计及有理比较均为手工推导，未另经 Lean 核验，不构成独立定位证明。
 
-**试探序列与有限高度单重性（手工推论）。** 回到外部已核验的 RH 定位。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
+**从总缺陷预算到有限高度约束（手工推导）。** 精确取等之外，一个小的正缺陷也有几何意义。仍不预设 RH，假设已独立认证全体零点的上界
+
+$$
+0\le\Delta:=S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}
+\le\varepsilon,\qquad \varepsilon\ge0.
+$$
+
+固定 $T>0$。非平凡 ζ 零点不为实数：对 $0<s<1$，交错级数 $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}>0$（将相邻奇偶项配对），而 $\eta(s)=(1-2^{1-s})\zeta(s)$。对任意 $|\operatorname{Im}\rho|\le T$ 的零点，可在它与保持高度、重数的反射 $1-\bar\rho$ 之间选取实部不超过 $1/2$ 的一个，再保留它的不同共轭点。这两项的平方模均至多为 $T^2+1/4$，故其重数 $m$ 满足
+
+$$
+\begin{aligned}
+\Delta&\ge E\ge\frac{2m(m-1)}{T^2+1/4},\\
+m&\le\frac{1+\sqrt{1+2\varepsilon(T^2+1/4)}}2.
+\end{aligned}
+$$
+
+因此 $\varepsilon<4/(T^2+1/4)$ 排除该高度内的所有重零点。这个阈值无需先把零点放上临界线；反射用来选择较小的分母，共轭用来保证两枚不同零点，不能把二者的作用混为一谈。
+
+定位预算则要保留完整四点轨道。设 $\rho=\beta+i\gamma$ 离开临界线，重数为 $m$，并写 $x=\beta-1/2$、$u=\gamma^2>0$、$A=|\rho|^2$、$B=|1-\rho|^2$。四个不同零点 $\rho,\bar\rho,1-\rho,1-\bar\rho$ 的总贡献给出
+
+$$
+\begin{aligned}
+\Delta&\ge2m(m-1)\left(\frac1A+\frac1B\right)
+       +\frac{8mx^2}{AB},\\
+AB&=P(u,x^2),\\
+P(u,y)&:=(u+1/4+y)^2-y>0
+ \quad(0\le y<1/4).
+\end{aligned}
+$$
+
+这里 $D_{\mathrm{off}}$ 定义中的 $1/2$ 已经计入；丢掉非负的重数项仍保留定位代价。分母为正也可直接由 $P(u,y)=(u+1/4-y)^2+4uy>0$ 看出。对 $0\le z\le y<1/4$ 与 $0<u\le v$，通分所需的两个恒等式是
+
+$$
+\begin{aligned}
+yP(u,z)-zP(u,y)
+ &=(y-z)\bigl[(u+1/4)^2-yz\bigr]\ge0,\\
+P(v,z)-P(u,z)&=(v-u)(v+u+1/2+2z)\ge0.
+\end{aligned}
+$$
+
+因而 $y/P(u,y)$ 随 $y$ 递增、随 $u$ 递减。给定 $0<\delta<1/2$，一枚满足 $|x|\ge\delta$、$|\gamma|\le T$ 的零点必有
+
+$$
+\begin{aligned}
+\Delta&\ge m Q(\delta,T)\ge Q(\delta,T),\\
+Q(\delta,T)&:=\frac{8\delta^2}
+ {(T^2+1/4+\delta^2)^2-\delta^2}.
+\end{aligned}
+$$
+
+故 $\varepsilon<Q(\delta,T)$ 保证该高度内所有零点均满足 $|\operatorname{Re}\rho-1/2|<\delta$。上述严格阈值保留了边界：在抽象的带重数对称点组中，高度 $T$ 处的一对临界线二重点达到单重性阈值，高度 $T$、偏移 $\delta$ 的一个单重四点轨道达到定位阈值；这不是关于 ζ 实际存在这些零点的断言。因此仅凭这个预算不能允许预算在阈值处取等。固定 $\delta$ 时，两个阈值分别渐近于 $4/T^2$ 与 $8\delta^2/T^4$。同一总缺陷精度能检测重数，却可能还不足以给出所需的定位精度。
+
+这些均是上述分解的手工推论，未另经 Lean 核验。它们没有提供 $\Delta\le\varepsilon$；计算有限部分时仍须使用完整零点表、实际解析重数和覆盖余下零点的尾界。任意截取而不在反射与共轭下闭合的点组，不能冒充这里的完整轨道。
+
+**试探序列如何提供预算（手工推论）。** 回到外部已核验的 RH，此时 $\Delta=E$。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
 
 $$
 \liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
 $$
 
-则 $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$，从而 $E\le\varepsilon$。一枚重数为 $m$、高度为 $\tau>0$ 的零点与其不同的共轭零点具有相同重数，故
-
-$$
-E\ge\frac{2m(m-1)}{1/4+\tau^2}.
-$$
-
-因此，对 $T>0$，若 $\varepsilon<4/(1/4+T^2)$，则 $|\operatorname{Im}\rho|\le T$ 内每个非平凡零点都单重；若 $\varepsilon=0$，则所有非平凡零点都单重。常数 $4$ 包含一对共轭二重零点的两份贡献。此处需要一个无界尺寸序列的渐近控制，单个有限 $U_j$ 或任何有限张证书都不提供上述前提。反过来，零点全为单重只使 $E=0$，Burnol 下界本身不提供达到 $C_{\mathrm{Li}}$ 的上界。
+则 $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$，从而 $\Delta=E\le\varepsilon$，可应用上面的重数预算。特别地，$\varepsilon<4/(1/4+T^2)$ 保证高度 $T$ 内全部单重，$\varepsilon=0$ 保证全部非平凡零点单重。此处需要一个无界尺寸序列的渐近控制，单个有限 $U_j$ 或任何有限张证书都不提供上述前提。反过来，零点全为单重只使 $E=0$，Burnol 下界本身不提供达到 $C_{\mathrm{Li}}$ 的上界。
 :::
 
 ::: {.remark #rem-appm-li-tail-surplus title="遗漏 Li 尾项与有限尺度射流盈余（手工推导）"}

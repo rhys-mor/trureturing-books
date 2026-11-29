@@ -200,6 +200,29 @@ The truncation error can also serve as a tolerance for choosing a rational appro
 Both $z_1=(5+5i)/7$ and $z_2=(7+7i)/10$ meet these per-step conditions, with maximum coordinate errors of $5/203$ and $7/290$, respectively. Their squared norms are $50/49$ and $49/50$, which multiply to $1$, and $z_1z_2=i$. The real coordinate of the exact two-step value $P^2=(41+840i)/841$ differs from the product by $41/841$, exceeding the per-step tolerance $32/725$. The product can preserve unit norm exactly while exceeding the coordinate tolerance.
 :::
 
+::: {.example #ex-ch08-cayley-first-exact-grid title="First shared denominator for two distinct exact-product factors"}
+At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$. The cubic truncation $(1-2t^2)+i(2t-2t^3)$ has maximum coordinate error $32/725$. Allow two distinct rational complex factors $z,w$ whose coordinate errors from $P$ are each at most $32/725$. The least positive integer $d$ that can clear all four coordinates while $zw=P^2$ is $1160$. The unique unordered pair is $(800+800i)/1160$ and $(881+799i)/1160$. Their signed coordinate errors are $(-40,0)/1160$ and $(41,-1)/1160$. The individual squared norms are $800/841$ and $841/800$, and their product is the exact unit-norm step $P^2=(41+840i)/841$.
+
+To check minimality, write $z=(a+bi)/d$ and $w=(c+ei)/d$. The reduced denominator $841$ of $\operatorname{Im}(P^2)$ must divide $d^2$, so $d=29m$. For each $1\le m\le40$, take the integer pairs $(a,b)$ in $493m\le25a\le557m$ and $468m\le25b\le532m$. Solving $(a+bi)(c+ei)=(41+840i)m^2$ gives the only possible partner.
+
+$$
+(c,e)=\frac{m^2}{a^2+b^2}(41a+840b,\ 840a-41b).
+$$
+
+Retain integer $(c,e)$ in the same box with $(a,b)<(c,e)$ in lexicographic order, which counts each distinct unordered pair once. The $145200$ trials give an empty list for $m<40$ and only the displayed pair at $m=40$.
+
+If each step must preserve unit norm, as the midpoint step does in Chapter 7, keep the same closed error box and the requirement that the two factors differ. The minimum shared denominator rises to $17777=29\cdot613$. The unique unordered pair comes from two opposite Cayley rotations of $P$.
+
+$$
+z=P\frac{612+35i}{613}=\frac{12152+12975i}{17777},\qquad
+w=P\frac{612-35i}{613}=\frac{13552+11505i}{17777}.
+$$
+
+Since $612^2+35^2=613^2$, both factors have unit norm and $zw=P^2$. Their largest coordinate error is $755/17777<32/725$.
+
+The unit-norm condition reduces the grid search to integer square tests. For each $1\le m\le613$ and each integer $a$ in the box, keep $(a,b)$ if $d^2-a^2$ is a perfect square whose positive square root $b$ lies in the box. Then $a^2+b^2=d^2$ and the prefactor in the partner formula reduces to $1/841$. Apply the same integrality, error and lexicographic tests. The $481793$ square tests give no pair for $m<613$ and only the displayed pair at $m=613$.
+:::
+
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
 
 ::: {.theorem #thm-ch08-dottie-rational-inverse-endpoint title="Rational formal inverse series endpoint convergence to the cosine fixed point" lean="D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
