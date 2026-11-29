@@ -121,6 +121,24 @@ $$
 
 Since $p_4(x)<0$ and $xI-H\succ0$, the traces agree exactly when $Z=0$. Then $(I-P)H$ annihilates both $U$ and $X$. Their columns span $K$ because the invertible map $xI_K-T$ sends them to $xU-HU$ and $U$. Thus $H$ preserves $K$ and its orthogonal complement, and the physical coupling $p_4(H)^{1/2}U$ lies in $K$. The compression gives the visible response at every frequency, even with arbitrarily many decoupled states. For example, assign four-clock weight $1/32$ to each pole $\pm1/2$, or assign weights $(1/72,5/144,1/72)$ to $(-3/4,0,3/4)$. With $A=0$ and residues $p_4(t)w$, both have four-clock moments $(1/16,0,1/64,0)$, $S(1)=3/32$ and $S(-1)=-1/16$, satisfying both strict contraction tests. The Gram rank is two. At $x=2$ the three spectral lines give a reading $7/1760$ below the two-state prediction. [Residual identity and exact rational calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7239022824)
 
+With exact four-clock readings, the exterior trace gap $\delta_x=\operatorname{Tr}(S_{\min}(x)-S(x))$ quantifies the compression error. Suppose $\|H\|\le\rho\le1$ is known. At each spectral point $t$, the resolvent weight $1/(x-t)$ lies between $1/(x+\rho)$ and $1/(x-\rho)$. Taking the trace of the residual identity gives
+
+$$
+(x-\rho)\frac{\delta_x}{-p_4(x)}
+\le \|Z\|_{\mathrm{HS}}^2
+\le (x+\rho)\frac{\delta_x}{-p_4(x)} ,
+$$
+
+Here $\|Z\|_{\mathrm{HS}}^2$ is the sum of the squared port residual norms. Write $L=(I-P)H|_K$ and let $E=K\ominus\operatorname{ran}U$ be the subspace of $K$ orthogonal to the port columns. Since $LU=0$, only the projection $Y_x=P_E X$ contributes to $Z=LY_x$. The columns of $[U,X]$ span $K$, so $Y_x$ maps onto $E$. If $E\ne\{0\}$, let $m_x$ and $M_x$ be the smallest and largest eigenvalues of $Y_xY_x^*$ on $E$. Both are positive and can be computed from the four-clock compression $(T,U)$. Thus $\|Z\|_{\mathrm{HS}}^2$ lies between $m_x\|L\|_{\mathrm{HS}}^2$ and $M_x\|L\|_{\mathrm{HS}}^2$, giving
+
+$$
+\frac{x-\rho}{M_x}\frac{\delta_x}{-p_4(x)}
+\le \|L\|_{\mathrm{HS}}^2
+\le \frac{x+\rho}{m_x}\frac{\delta_x}{-p_4(x)} .
+$$
+
+If $E=\{0\}$, then $L=0$. When only an upper bound on the trace gap is available, substitute it into the two upper bounds above. If the estimated trace gap is $\widehat{\delta}_x$ with absolute measurement error at most $\eta$, intersect the error interval with the nonnegative half-line. When the intersection is nonempty, substitute its lower and upper endpoints into the respective bounds. A small $m_x$ amplifies the uncertainty when port readings are used to infer the coupling out of the compression space. In a family of strictly contractive three-state models, the trace gap can tend to zero while the coupling norm stays at $1/4$. [Exact rational calculations for the three-state chain](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7247324811)
+
 One scalar port also admits an exact test at any imaginary frequency $z=i\eta$ with $\eta>0$. Let $\mu$ be the spectral measure of $U=p_4(H)^{-1/2}B$. If the four-clock compression has dimension two, put $Q(t)=\det(tI-T)$. The original and compressed measures have the same integral of the cubic $(Q(z)^2-Q(t)^2)/(z-t)$, and $Q$ vanishes on the compressed spectrum. Hence
 
 $$
@@ -142,6 +160,18 @@ S_4(z)-S_3(z)=\frac{p_4(z)\lambda^2 h^6}{D_3(z)D_4(z)}
 $$
 
 All four original clocks are roots of $p_4$. At $z=i\eta$ the diagonal entries cancel exactly, while the matrix difference has rank one. The columns of $[U_4,H_4U_4]$ span the first three coordinates, so the four-clock Gram rank is three and every three-state realization predicts $S_3$. The full fifth matrix $S_4(i\eta)$ therefore requires exactly four states. Three and four are the smallest dimensions that exhibit this failure. At four-clock Gram rank at most two, either $U$ already spans the compression space, which is then invariant under $H$, or the coupling has at most one independent direction and the scalar integral test applies. [Path resolvent and exact rank calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7242357969)
+
+**Calibrating the imaginary-frequency reading from the four clocks (hand derivation).** Keep the visible block fixed and put $K=\operatorname{ran}[U,HU]$, $T=P_KH|_K$, and $N=K\ominus\operatorname{ran}U$. The four readings determine $(T,U)$ up to unitary coordinates. For $w=z,\bar z$, let $L_w=P_N(wI-T)^{-1}U$. Since $P_NT$ maps $\operatorname{ran}U$ onto $N$, block elimination in $wI-T$ shows that $L_w$ also maps onto $N$. Choose a right inverse $J_w$ for each map and use the complex weight matrix $W=J_zJ_{\bar z}^*$. Write $F=P_{K^\perp}H|_N$, viewed as a map into the full hidden space. The four matching moments cancel the polynomial terms, and the block resolvent gives
+
+$$
+\frac{\operatorname{tr}\bigl(W[S(z)-S_{\min}(z)]\bigr)}{p_4(z)}
+=\operatorname{tr}\bigl(F^*(zI-H)^{-1}F\bigr),
+\qquad
+-\operatorname{Im}\operatorname{tr}\bigl(F^*(zI-H)^{-1}F\bigr)
+=\eta\bigl\|(zI-H)^{-1}F\bigr\|_{\mathrm{HS}}^2.
+$$
+
+Thus at any $z=i\eta$ with $\eta>0$, the imaginary part of the normalized difference suffices. It vanishes exactly when $F=0$. Then $K$ is invariant under $H$ and gives the visible response at every frequency. The smallest possible weight rank is $\dim N=q-\operatorname{rank}(U^*U)$. With a lower rank, $L_zWL_{\bar z}^*$ has a nonzero kernel direction. A hidden state weakly coupled along that direction preserves the four clocks and the weighted trace while changing the full matrix at the fifth frequency. For the three- and four-vertex paths at $z=i$, the normalized calibrated readings differ by $-18i/305$. This scalar uses complex cross-port responses. Access to the entire fifth matrix further determines the increase in minimum hidden dimension.
 
 A reading at $i$ determines that at $-i$ by adjoint symmetry. Interpolating the six known values with $p_6(t)=(1+t^2)p_4(t)$ gives self-adjoint moments $P_0,\ldots,P_5$ and matrices $G_6=(P_{a+b})_{a,b=0}^2$ and $J_6=(P_{a+b+1})_{a,b=0}^2$. The exact feasibility conditions are $G_6\pm J_6\succeq0$, $\ker(G_6\pm J_6)=\ker G_6$, and the two strict visible Schur inequalities at $1$ and $-1$. The least hidden dimension is $\operatorname{rank}G_6$. To construct it, factor $G_6=X^*X$ and obtain $T$ from $X^*TX=J_6$. The common kernel makes this well defined and the two signs give $-I<T<I$. Comparing block columns gives $TX_0=X_1$ and $TX_1=X_2$. The coupling $p_6(T)^{1/2}X_0$ reproduces the six values and hence the five independent readings.
 

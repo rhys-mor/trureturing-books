@@ -563,6 +563,18 @@ $$
 $$
 This bound increases strictly because its derivative is $3/4+9x(1-3x)>0$. When $b^2=ac$, at $x=r=(5-\sqrt{13})/12$, both bounds equal $3/4-r$. Here $t=b/c=a/b>1$, so the three likelihood ratios $p_i/q_i$ are $t^{-2},t,t$. A word with $k$ zeros has likelihood ratio $t^{3-3k}$. Thus $E$ contains every word with a positive probability difference, and the extra words it includes have difference zero. It follows that $D_3$ attains $(4+\sqrt{13})/12$ here. To the left of $r$ the two-draw bound is larger, and to the right the event gap is larger. The six permutations of $(r,1/2-2r,r+1/2)$ therefore give all attaining laws. Recording a single draw three times concentrates the joint law on the diagonal and gives distance $1/2$.
 
+A fourth independent draw changes which preparation is hardest to distinguish. Keep $d=1/2$ and put $t=2x$, so $2p=(t,1-2t,1+t)$. At $t=1/3$, a four-letter word with $i$ zeros and $k$ twos has probabilities $4^k/6^4$ and $4^i/6^4$ under the two laws. Summing the differences for $k>i$ gives $D_4=993/6^4=331/432$.
+
+Could unequal smaller masses bring the distance lower? At each of $s=1/10,1/5,2/7$, select the words with positive probability difference, then hold that event fixed as $t$ varies. Each event gap bounds $D_4$ from below. Multiplying the gaps by $16$ gives, in order,
+$$
+\begin{aligned}
+P_1(t)&=15-12t-18t^2+16t^3-36t^4,\\
+P_2(t)&=11+12t-30t^2+12t^3,\\
+P_3(t)&=11+8t-6t^2-32t^3+36t^4.
+\end{aligned}
+$$
+All three second derivatives are negative on $[0,1/3]$, so each graph lies above its endpoint chord. Split the interval at $2/11$ and $2/7$ and use $P_1,P_2,P_3$ on the successive closed intervals. Substitution gives endpoint values strictly above $331/27$ in every case except $P_3(1/3)=331/27$. The four-draw minimum is therefore $331/432$, attained precisely by the three distinct permutations of $(1/6,1/6,2/3)$. Recording the same draw four times concentrates the law on the diagonal and gives distance $1/2$. [Exact event sums and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3134#issuecomment-7248040044)
+
 What hopping on the lifted shell reproduces the dynamics of all nineteen sites? Copy each point of the coordinate orbit of $(13,13,23)$ three times and each other point once. Join sites whose squared chord distance satisfies $0<d^2\le152$, as in the local routing model of Chapter 14. Of the 39 base edges, 27 join two single sites and 12 connect a single site to one with three copies. There are 63 lifted edges. A ninefold-equivariant lift requires base dynamics invariant under the coordinate cycle $P$.
 
 For a continuous-time walk, every copy of $x$ must have total rate $w_{xy}$ into the fiber over $y$. With symmetric microscopic rates, a unit-rate mixed edge would need total flow three in one direction and one in the reverse. The smallest possible maximum absolute error in these rates is $1/2$, attained by rate $1/2$ on each mixed lifted edge. Exact recovery is possible with a different reversible measure. Write $m_x$ for the number of copies of $x$. If the base rates are reversible for $\pi_x$, assigning each copy mass $\pi_x/m_x$ and each target copy rate $w_{xy}/m_y$ preserves both the projected evolution and detailed balance.
