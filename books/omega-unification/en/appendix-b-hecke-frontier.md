@@ -75,6 +75,45 @@ $$
 =L_{K,23}(s,\psi)=(1-23^{-s})^{-1}.
 $$
 
+The Artin representation gives a direct check. Put $V=\{(z_1,z_2,z_3)\in\mathbb C^3:z_1+z_2+z_3=0\}$ and label the inertia generator $(12)$. Then $V^{I_{23}}=\mathbb C(1,1,-2)$. Inertia is normal in the decomposition group $D_{23}$, while the normalizer of a transposition subgroup in $S_3$ is that subgroup itself. Hence $D_{23}=I_{23}$. Frobenius acts as $1$ on the invariant line, so the local definition gives
+
+$$
+L_{23}(s,\rho)
+=\det\bigl(1-23^{-s}\rho(\operatorname{Frob}_{23})\mid V^{I_{23}}\bigr)^{-1}
+=(1-23^{-s})^{-1}.
+$$
+
+Here $\operatorname{Frob}_{23}$ denotes any lift from $D_{23}/I_{23}$; its action is independent of the lift only on inertia invariants. The transposition determinant on the full two-dimensional space would give the wrong ramified factor.
+
 Here $F$ is the non-normal cubic field; the degree-six splitting field instead satisfies $\zeta_H=\zeta_K L_K(s,\psi)L_K(s,\bar\psi)$. Conjugate ideals have the same norm, making the two Hecke series equal even though their characters differ. The [LMFDB number-field entry](https://www.lmfdb.org/NumberField/3.1.23.1) lists the discriminant and Galois group of the same cubic field; its normalized polynomial $y^3-y^2+1$ follows by setting $y=-1/\alpha$.
+
+**What analytic input is actually missing?** Continue with a manual derivation (`ARGUED`). For $m\ge1$ and $p\ne23$, put $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$; at $p=23$, use the invariant line above and put $b_\rho(23,m)=1$. The unramified coefficients are
+
+| Frobenius type | $b_\rho(p,m)$ |
+| --- | --- |
+| Identity | $2$ |
+| Transposition | $1+(-1)^m$ |
+| Three-cycle | $2$ if $3\mid m$; otherwise $-1$ |
+
+For $\operatorname{Re}s>1$, the Euler product converges absolutely and permits termwise logarithmic differentiation:
+
+$$
+\begin{aligned}
+-\frac{L'(s,\rho)}{L(s,\rho)}
+&=\sum_p\sum_{m\ge1}\frac{b_\rho(p,m)\log p}{p^{ms}},\\
+\Psi_\rho(x)&=\sum_{p^m\le x}b_\rho(p,m)\log p.
+\end{aligned}
+$$
+
+Thus the exact contribution of $23$ is $\lfloor\log x/\log23\rfloor\log23$; higher powers of other primes must also remain in the identity. This identifies a concrete target: an independent proof, valid for every $x\ge2$, of $|\Psi_\rho(x)|\le C\sqrt{x}\log^2(23x)$, with $C$ independent of $x$, would give, by partial summation,
+
+$$
+-\frac{L'(s,\rho)}{L(s,\rho)}
+=s\int_1^\infty\Psi_\rho(x)x^{-s-1}\,dx
+$$
+
+The right side converges absolutely, locally uniformly in $\operatorname{Re}s>1/2$, defining a holomorphic function. It agrees with the left side for $\operatorname{Re}s>1$, so meromorphic continuation excludes zeros throughout the right half of the critical strip. The Hecke functional equation reflects left-half-strip zeros into the right half. Here $L_K(s,\bar\psi)=L_K(s,\psi)$, yielding GRH for this factor. This establishes what a proof of the estimate would accomplish; it does not establish the estimate.
+
+**Why can these weights not be rewritten using residue classes alone?** The first-power trace on the identity, transpositions, and three-cycles is $2,0,-1$; the quadratic character $\chi_K$ instead gives $1,-1,1$, failing to distinguish the two even types. For example, $47\equiv599\equiv1\pmod{23}$, but $f$ has no root modulo $47$ and modulo $599$ has the three roots $323,348,527$, giving traces $-1,2$, respectively. In fact, fix any modulus $q\ge1$ and put $A=\mathbb Q(\zeta_q)$. The intersection $H\cap A$ is an abelian subextension of $H/\mathbb Q$, hence lies in $K$. The identity and a three-cycle both act trivially on this intersection, so each lifts together with the identity of $\operatorname{Gal}(A/\mathbb Q)$ to $HA$. Applying the [Chebotarev density theorem, Milne, Algebraic Number Theory, Theorem 8.31, p. 147](https://www.jmilne.org/math/CourseNotes/ANT.pdf) to the two conjugacy classes gives, within the same class $p\equiv1\pmod q$, infinitely many unramified primes of each trace $2$ and $-1$. Thus no fixed modulus determines the trace from a residue class; no linear combination of finitely many fixed Dirichlet characters can reproduce it exactly either. This obstructs regrouping the coefficients by congruence classes; the new dihedral prime-sum estimate still requires a separate argument.
 
 This example identifies the same factor requiring new zero control in three languages: cubic Dedekind, imaginary-quadratic Hecke, and two-dimensional dihedral Artin. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. These identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
