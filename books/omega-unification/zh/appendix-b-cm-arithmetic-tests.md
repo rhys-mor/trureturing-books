@@ -198,11 +198,83 @@ $$
 
 不能再减去 $\mathcal E_{23}$。完成函数是整函数，所以没有极点主项；$L_\lambda$ 在 $0,-1,\ldots$ 的平凡零点抵消 Gamma 的极点，亦不另加前节未完成函数公式中的 $-W(0)$。根数为常数，其对数导数为零。
 
-真正缺少的是独立的算术不等式
+### 短区间中的直接正性 {#sec-ou-appb-cm-short-support}
+
+任意支撑的正性仍待证明，但在一个具体短区间内，可以直接控制完整二次型。以下为手工推导（`ARGUED`），不使用 RH、Dirichlet GRH 或所求的 CM 零点定位。若 $f\in C_c^\infty(\mathbb R)$ 的支撑包含在某个长度 $0<L\le4\log2$ 的区间中，则
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)
+ \ge\delta_0\|f\|_2^2,\\
+\delta_0&=\log\!\left(\frac{9\cdot23\cdot5^{3/2}}{64\pi^2}\right)-2\gamma
+ >\frac18.
+\end{aligned}
+$$
+
+这里 $\gamma$ 为 Euler 常数；$\delta_0$ 约为 $0.144101477$，严格界不依赖这个小数。
+
+先检查算术项。自相关 $C=f*\widetilde f$ 在 $|u|\ge L$ 时为零，包括端点，因为相隔区间长度的两个支撑只可能在零测集上相交。因此 $\mathcal P_5$ 只可能保留 $p^m<16$ 且 $p^m\equiv1\pmod5$ 的项；其中唯一的素数幂是 $11$。但 $(-23/11)=(-1/11)=-1$，故 $11$ 在二次预解域中惰性，其 $S_3$ Frobenius 为换位，标准表示的迹 $b_\rho(11,1)=0$。边界 $2^4=16$ 亦因 $C(\pm L)=0$ 不贡献。$\mathcal E_5$ 从 $5^2=25$ 开始，已保留的分歧项 $\mathcal E_{23}$ 从 $23^4$ 开始，也均为零。这证明了完整恒等式在此支撑内确实化为 $\mathcal W_{\rho,5}=\mathcal A$，而非只截去了不利项。
+
+Gamma 部分的下界来自区间外的能量。令
+
+$$
+\begin{aligned}
+K(v)&=\frac{e^{-v/2}}{1-e^{-v}}
+     =\frac1{2\sinh(v/2)}\qquad(v>0),\\
+a_0&=\log23+\frac32\log5-2\log(2\pi)-2\gamma-4\log2.
+\end{aligned}
+$$
+
+经典 digamma 积分给出
+
+$$
+\begin{aligned}
+\operatorname{Re}\psi_\Gamma(1/2+it)
+ &=-\gamma-2\log2+
+   \int_0^\infty K(v)(1-\cos(tv))\,dv,\\
+\mathcal A(f)
+ &=a_0\|f\|_2^2+
+   \frac12\int_{\mathbb R}\int_{\mathbb R}
+   K(|u-v|)|f(u)-f(v)|^2\,du\,dv.
+\end{aligned}
+$$
+
+第二行由 Plancherel 与 $\int|f(u+v)-f(u)|^2du=2(C(0)-\operatorname{Re}C(v))$ 得到。对角线处的核值不影响积分；光滑性使差平方在对角线附近抵消核的奇性，核在无穷处指数衰减，故能量有限。
+
+平移支撑区间为 $I=(0,L)$ 不改变二次型。只保留能量中 $I$ 与其补集之间的两份交叉积分，得到
+
+$$
+\begin{aligned}
+\mathcal A(f)&\ge a_0\|f\|_2^2+
+ \int_0^L|f(u)|^2\bigl(h(u)+h(L-u)\bigr)\,du,\\
+h(d)&=\int_d^\infty K(v)\,dv=\log\coth(d/4),\\
+h''(d)&=\frac{\cosh(d/2)}{4\sinh^2(d/2)}>0.
+\end{aligned}
+$$
+
+凸性使 $h(u)+h(L-u)\ge2h(L/2)=2\log\coth(L/8)$。当 $L\le4\log2$ 时，这至少为 $2\log3$，于是 $\mathcal A(f)\ge(a_0+2\log3)\|f\|_2^2=\delta_0\|f\|_2^2$。这里的因子 $2$ 来自支撑两侧的外部贡献；只用 $C(v)=0$ 在 $v\ge L$ 处的尾积分会丢掉所需的正余量。
+
+最后可用有限有理运算核验余量的符号。写 $H_{16}=\sum_{k=1}^{16}1/k$。标准调和数界及正项对数级数给出
+
+$$
+\begin{aligned}
+\gamma&<H_{16}-4\log2-\frac1{34}<\frac{29}{50},\\
+\log(29/8)&>2\sum_{j=0}^3
+ \frac{(21/37)^{2j+1}}{2j+1}>\frac{257}{200},\\
+\frac{9\cdot23\cdot5^{3/2}}{64\pi^2}
+ &>\frac{28175}{7744}>\frac{29}{8}.
+\end{aligned}
+$$
+
+第一行可用 $\log2>6931/10000$，它由同一四项级数取参数 $1/3$ 得到；最后一行只用 $\sqrt5>20/9$ 与 $\pi<22/7$。因此 $\delta_0>257/200-2(29/50)=1/8$。这是一个覆盖整个短支撑测试类的严格下界，未假设零点实部，也未假设 $f$ 为实值或偶函数。
+
+### 任意支撑仍需的算术输入
+
+超出上述短区间，仍缺少独立的算术不等式
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
  \le\mathcal A(f)\qquad\bigl(f\in C_c^\infty(\mathbb R)\bigr).
 $$
 
-若四个因子的零点都在中线上，则左侧谱配对为 $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$。反向的经典 Weil 分离判据要求整个测试类；对四个完成函数的乘积应用它，零点重数为各因子重数之和，没有相互抵消。只验证有限几个测试，或把所求零点定位当作正性证明的前提，均未提供这项输入。偏离临界线的反射对 $\varrho,1-\bar\varrho$ 的贡献是 $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$，并非模平方。类角色的三阶算术信息仍保留在 $\mathcal P_5$ 中的 $S_3$ 幂迹内；外部 Dirichlet GRH 没有估计这整个二次型。[theta 提升的范数恒等式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)也没有把它识别为一个非负范数。即使得到正性，重数仍只是正权重，零点单重性与独立的人类证明路线仍需各自的论证。
+若四个因子的零点都在中线上，则左侧谱配对为 $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$。反向的经典 Weil 分离判据要求整个测试类；对四个完成函数的乘积应用它，零点重数为各因子重数之和，没有相互抵消。只验证有限几个测试、只控制上面的短支撑类，或把所求零点定位当作正性证明的前提，均未提供这项任意支撑输入。偏离临界线的反射对 $\varrho,1-\bar\varrho$ 的贡献是 $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$，并非模平方。类角色的三阶算术信息仍保留在 $\mathcal P_5$ 中的 $S_3$ 幂迹内；外部 Dirichlet GRH 没有估计这整个二次型。[theta 提升的范数恒等式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)也没有把它识别为一个非负范数。即使得到正性，重数仍只是正权重，零点单重性与独立的人类证明路线仍需各自的论证。
