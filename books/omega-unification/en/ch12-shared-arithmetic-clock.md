@@ -515,11 +515,37 @@ pushing the lower exponent threshold up to $\theta_0 = 2/3$ for the rational pol
    Under RH, fix a reference ordinate $s>0$. If a probability law assigns no mass to the open gap $|r^2-s^2|<h$, with $0<h\le1$, and matches the first $m$ ticks exactly, then
    $$
    m\le C_s\bigl(1+\log(1/h)\bigr)^\beta,\qquad
-   \beta=1+\frac{1259}{625\pi}.
+   \beta=1+\frac{2.010707}{\pi}.
    $$
-   The constant $C_s$ is uniform over candidate weights and supports. In the fixed-cut-$9$ model, a fixed angular deficit $\cos(\omega As)\le\cos(\pi/16)-\eta$ at the second clock gives $h=\min\{1,s\eta/[2(1+\omega A)]\}$, where $\omega=\arccos(1-804/1734)-\arccos(1-244/1734)$. Exact matching of long prefixes on those scales requires $A\ge\exp(c_{s,\eta}m^{1/\beta})$. A uniform necessary scale without a fixed angular deficit remains open. [Three-window angular restriction](ch13-winding-ladder-and-joint-vacuum.md)
+   The constant $C_s$ is uniform over candidate weights and supports. In the fixed-cut-$9$ model, a fixed angular deficit $\cos(\omega As)\le\cos(\pi/16)-\eta$ at the second clock gives $h=\min\{1,s\eta/[2(1+\omega A)]\}$, where $\omega=\arccos(1-804/1734)-\arccos(1-244/1734)$. Exact matching of long prefixes on those scales requires $A\ge\exp(c_{s,\eta}m^{1/\beta})$. [Three-window angular restriction](ch13-winding-ladder-and-joint-vacuum.md)
 
-   The rational separator has the factor $h^2-(r^2-s^2)^2$, so it is nonpositive outside the gap. Give it squared zeros at all other distinct reference ordinates through height $T$ and control the tail by interlacing poles. The filter for a block of indices $J$ is $(\sin(\sum_{j\in J}\arctan(r/j))/r)^2$, normalized at $s$. It is rational in $r^2$. The blocks have disjoint indices, which keeps all poles simple. A certified interlacing of $10003$ blocks costs at most $2.0144/T$ per block on average in the harmonic sum, with a group filter bounded by the product of $e^{-2}(T/r)^2$ over its blocks when $r>T$. Zero counting and partial summation bound the logarithm of the remaining tail prefactor by $(2/\pi)T\log T+O_s(T)$. With $T$ at least $\log(1/h)$, using $(1/\pi)T\log T+O_s(T)$ blocks suppresses the negative tail and puts the last pole at order at most $T^\beta$. Partial fractions express the separator in the span of the corresponding tick prefix and the constant function. [OmegaMath cumulative zero count](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.lean#L128)
+   The rational separator has the factor $h^2-(r^2-s^2)^2$, so it is nonpositive outside the gap. Give it squared zeros at all other distinct reference ordinates through height $T$ and control the tail by interlacing poles. For a finite list of positive integer multipliers $d_i$, write $N$ for its length, $\bar d=N^{-1}\sum_i d_i$, and
+   $$
+   C(\mathbf d)=e\bar d\,\sup_{\theta\in\mathbb R}
+   \left(\prod_{i=1}^N\frac{|\sin(d_i\theta)|}{d_i}\right)^{1/N},
+   \qquad C_*=\inf_{\mathbf d} C(\mathbf d).
+   $$
+   For any $c>C_*$, fix a list with $C(\mathbf d)<c$. In each packet of consecutive pole indices, assign $d_i$ symmetric pairs to block $i$. Close each group of $N$ blocks once its harmonic sum reaches $Nc/T$. The closing indices grow at least geometrically with ratio $e^{Nc/T}$, so the total harmonic overshoot is bounded. For sufficiently large $T$, the product of the $N$ squared filters $(\sin(\sum_{j\in J_i}\arctan(r/j))/r)^2$, normalized at $s$, is at most $e^{-2N}(T/r)^{2N}$ for $r>T$. Every squared filter is rational in $r^2$, and disjoint indices keep all possible poles simple.
+
+   Zero counting and partial summation bound the logarithm of the remaining tail prefactor by $(2/\pi)T\log T+O_s(T)$. Taking $T$ at least $\log(1/h)$ and using $(1/\pi)T\log T+O_s(T)$ blocks suppresses the negative tail. The last pole has order $O(T^{1+c/\pi})$, with the constant depending on the fixed list and $s$. Partial fractions express the separator in the span of the corresponding tick prefix and the constant function. [OmegaMath cumulative zero count](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.lean#L128)
+
+   The cost satisfies
+   $$
+   2e^{1/(2870000000\pi)}
+   \le C_*\le\frac{48597724283}{351982350720}
+   e^{21431953643/8001504000}<2.010707.
+   $$
+   For the upper bound, use the positive differences between integer nodes as multipliers. Hadamard's inequality for their Vandermonde matrix gives a bound in terms of the ratio of the arithmetic and geometric means of the differences. Sample nodes on $[0,1]$ from the density $347/2520+(31/4)v-30v^2+117v^3-167v^4$, with $v=x(1-x)$. Apply Jensen's inequality to that ratio on the log scale and approximate a selected configuration by rational nodes.
+
+   For the lower bound, rescale the multipliers to have mean one. The order-$N$ Schwarz inequality on a disk gives $C\ge2$. If a sequence approached $2$, the normalized logarithm of the Schwarz quotient would converge to zero on the upper half disk by the harmonic mean-value property. The imaginary axis then forces the weak limit $D$ of the normalized multipliers to satisfy $\mathbb E[yD\coth(yD)]=\sqrt{1+y^2}$. The partial fractions of $\coth$ give the even moments of $D/\pi$. Möbius inversion produces the unique measure on $[0,1]$ with the resulting weighted moments, and its density is negative near $2/41$. To quantify the contradiction, test the positive real zeros of each finite sine product against a Möbius-weighted sum of smooth functions supported near the reciprocal interval. Jensen's formula bounds the large-multiplier contribution, and Green's identity bounds the change in the zero measure in terms of $\log(C/2)$. The exact cost and the fixed-gap bound at the exponent $1+C_*/\pi$ remain open.
+
+   Without a fixed angular deficit, RH still gives a uniform necessary bound. Set $\omega_-=\arccos(1-804/1734)-\arccos(1-724/1734)$, the frequency of the difference of the two clock phases. The accepted ordinates have cosine of this difference at least $\cos(\pi/8)$. For large $A$, the uniform Landau bound and the cumulative zero count give a reference ordinate $6<s\le V$ whose cosine at frequency $\omega_- A$ is below $1/2$, where $V=O(e^{\omega_- A/2}(1+A)^2)$. The interval $|r^2-s^2|<(1+\omega_- A)^{-1}$ is therefore excluded.
+
+   Choose $T$ to be a sufficiently large constant times $V(1+\log V)^2$. The factors for zeros through $2V$ contribute $O(T)$ to the logarithmic tail bound by the gap size. The other zeros give the same leading term $(2/\pi)T\log T$ as for fixed $s$. In the pole filters, $s/T\to0$ uniformly and the strict margin $c>C(\mathbf d)$ absorbs the change in normalization. The resulting bound $\log m\le\beta\log T+O(1)$ gives
+   $$
+   A\ge\frac{2}{\beta\omega_-}\log m-O(\log\log m).
+   $$
+   This bound is uniform over scales and probability weights for long exact prefixes. The sharp uniform growth rate remains open. [OmegaMath uniform Landau estimate](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572)
 
    For the manuscript scale $A_0=2{,}903{,}600{,}000$ and $|A-A_0|\le0.004$, the maximum error exceeds $1.8\times10^{-38}$ on the first twenty-nine ticks and $3.9\times10^{-38}$ on the first thirty. Set $z=r^2$, $a_i=\gamma_i^2$, and $h=5\times10^{-8}$. The second clock excludes $[a_1-h,a_1+h]$. Thus $(h^2-(z-a_1)^2)\prod_{i=2}^9(z-a_i)^2/\prod_{j=1}^m(z+j^2)$ is nonpositive on the accepted support. Its partial fractions express it as a linear combination of the tick kernels with one subtracted from each. The reference expectation divided by the sum of the absolute coefficients gives the error lower bound. [OmegaMath Fourier uniqueness](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Analysis/FourierTestSeparation.lean#L29)
 
