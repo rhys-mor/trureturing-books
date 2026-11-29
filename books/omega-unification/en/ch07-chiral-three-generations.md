@@ -438,6 +438,18 @@ The lowest squared masses in the positive-flux sectors $k=1,2$ are also distinct
 
 For one reading of the lowest squared mass at known $N$ with absolute error at most $\eta$, the two sectors can be distinguished for every allowed error exactly when $2\eta<\Delta_N$. The two closed intervals of possible readings are then disjoint. At equality either sector can produce the midpoint of the two exact readings.
 
+**Cutoff margin and same-sign resolution.** In the same geometric model replace the response by an odd, real-analytic, strictly increasing $f$ with $|f|\le1/4$ globally. Let $m\in[0,1/4)$ be the required minimum distance from the cutoff over the four sectors and all admissible periods. The lowest squared mass lies at distance $|f(D_{N,k})|$, where $D_{N,k}=N^4q_k$. The charged and nonconstant neutral modes remain above the cutoff. The separation of the two lowest squared masses of the same sign is at most $1/4-m$.
+
+This bound is the supremum over the stated class of responses. Set $A=8\pi^2$. The oriented inputs satisfy $0.99A<D_{N,1}\le A$ and $D_{N,2}>7A/4$. For $0<\delta<1/4-m$, choose $\kappa$ so that the first term $(m+\delta)\tanh(\kappa D)$ exceeds $m$ for $D\ge0.99A$. Add the term $(1/4-m-\delta)\tanh((2D/(3A))^p)$ with $p$ a positive odd integer. The common response preserves the cutoff counts. The second term gives a same-sign separation tending uniformly to $1/4-m-\delta$, and the first contributes a nonnegative difference. Letting $\delta$ tend to zero gives the supremum. The microscopic conditions selecting a response remain open.
+
+If the response must also be globally $L$-Lipschitz, put $a_N=D_{N,1}$, $b_N=D_{N,2}$, and $N_0=32768$. The two input sequences increase to $A$ and $2A$, respectively. The smallest paired input gap is $h=b_{N_0}-a_{N_0}$, and the distance between the two input sets is $d=b_{N_0}-A$. Put $B=1/4-m$. For $L>0$ and $m<\min\{1/4,La_{N_0}\}$, the supremum of the separation uniform over same-period pairs is
+$$
+\min\{B,\ Lh,\ (B+Ld)/2\}.
+$$
+The first two terms follow from the available amplitude and the coarsest period. Adding the increments for the coarsest pair and the refinement limit gives $f(2A)-f(a_{N_0})+f(b_{N_0})-f(A)\le B+Ld$, which yields the third bound.
+
+A piecewise-linear response approaches the bound. First use a ramp to reach the cutoff margin. For a target same-sign separation $S\le Ld$, place the additional rise inside the common interval $[A,b_{N_0}]$. For $S>Ld$, set $s=S/L-d$ and use slope $L$ over $[A-s,b_{N_0}+s]$. This overlaps each same-period input interval for at least $d+s$ and uses total amplitude $2S-Ld$. Leave arbitrarily small strict slack in the margin and separation, then smooth the odd response with a narrow Gaussian. This gives a strictly increasing real-analytic response and preserves the amplitude and slope bounds. The analytic response class cannot realize the required margin if $m\ge La_{N_0}$ or $m\ge1/4$.
+
 **Reflection and the sign of the orientation-dependent coupling.** Replace the coefficient $1/4$ by a real parameter $g$ and denote the squared-mass operator by $K_g$. On a periodic box admitting the exchange of axes $2,3$, let $R$ be that reflection and $W_R$ its site permutation. The permutation conjugates the Laplacian and reverses the sign of the oriented readout, giving
 $$
 K_g(RU)=W_R K_{-g}(U)W_R^{-1}.
