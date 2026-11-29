@@ -190,7 +190,7 @@ The four-angle rule of [@def-ou-ch02-dual-clocks] selects positive zeta zeros wh
 | $1$ | $0.95054808840\ldots$ | $0.12584254589\ldots$ |
 | $2$ | $0.99752136036\ldots$ | $0.15720164049\ldots$ |
 
-The value $1/(2\pi)$ is an asymptotic relative density as the height cutoff tends to infinity. At a specified height one can check the window condition zero by zero and bound the remaining tail by the full spectrum. Chapter 12 uses this method to bound the inverse-square weighted clock reading at $H=100$ and derives its signed first-order bias averaged over logarithmic cutoff heights ([@rem-ou-ch12-windowed-rate], [@prob-ou-ch12-windowed-haar-rate]).
+The value $1/(2\pi)$ is an asymptotic relative density as the height cutoff tends to infinity. In the supremum metric the volume within $r$ of the acceptance boundary is at most $(6+16/\pi)r$, with equality to first order as $r$ tends to zero. This boundary layer controls the mean error when finitely many Fourier modes are used to bracket the window. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) At a specified height one can check the window condition zero by zero and bound the remaining tail by the full spectrum. Chapter 12 uses this method to bound the inverse-square weighted clock reading at $H=100$ and derives its signed first-order bias averaged over logarithmic cutoff heights ([@rem-ou-ch12-windowed-rate], [@prob-ou-ch12-windowed-haar-rate]).
 
 ## 2.4 Splitting Primes on the Shortest Arc and Area-Law Density Collapse {#sec-ou-2-4}
 
