@@ -534,6 +534,13 @@ $$
 $$
 Both left sides increase strictly with $t$ on these inputs. Both roots increase with $x,z,D$ and decrease with the solar splitting, so two opposite corners of each box give the extrema of both endpoints. Every viable point in either box satisfies $1.03985<t/\mathrm{meV}<3.61422$ and $0.0986679<\sum_i m_i/\mathrm{eV}<0.104526$. Conversely, for **every** parameter choice in either box the whole interval $1.25224\le t/\mathrm{meV}\le2.43140$ passes the triangle test. The boxes include combinations that may lie outside the joint fit. The bounds quantify coverage of the stated parameter sets. [NuFIT 6.1 one-dimensional ranges](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
 
+Across both parameter boxes the inverted electron model also requires $15.2460<m_{\beta\beta}/\mathrm{meV}<49.8271$ for light-neutrino exchange. Subtracting the other two magnitudes from the first term in the direct mass triangle gives the lower bound, and adding the three magnitudes gives the upper bound. At each fixed choice of oscillation inputs the preceding inverse-zero formula makes $m_{\beta\beta}$ strictly decreasing in $t=m_3$. An effective mass on that curve thus corresponds to at most one mass sum. In the derivative with respect to $s=t^2$, the ratio of the sole positive term to the magnitude of the first negative term is
+$$
+\frac{\Delta m_{21}^2\,|U_{e1}|^4}{D z^2}
+\left(\frac{s}{s+d}\right)^2<0.0023.
+$$
+Inferring this mass from a decay half-life requires a nuclear matrix element and a specified decay mechanism. Oscillation-parameter uncertainties broaden the one-parameter curve into a band.
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
