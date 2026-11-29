@@ -138,6 +138,96 @@ python3 ch39-three-clock-minimal-memory.py
 lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 ```
 
+### A.4.1 粗糙 Wilson 核的闭质量窗与扭角复算 {#sec-ou-appa-rough-bloch-replay}
+
+第七章 §7.3.1 的 A、B、C 采用固定脚本的 `fields`，其四条链由 `field` 构造。下表给出原周期盒按表示所用的全部闭质量窗及其整盒指数。任一质量矩形由同一参照场的两种表示窗作直积，中心荷按两指数加权计算。
+
+| 参照场 | 共轭基本表示 $\bar{\mathbf{5}}$ | 外平方表示 $\mathbf{10}$ |
+| :--- | :--- | :--- |
+| A | $[3.4540,3.5000]$：$0$ | $[3.4540,3.4740]$：$-1$，$[3.4745,3.4818]$：$-2$，$[3.4823,3.5000]$：$-3$ |
+| B | $[3.4540,3.4700]$：$1$ | $[3.4740,3.4745]$：$10$，$[3.4818,3.4823]$：$11$ |
+| C | $[3.4700,3.5000]$：$5$ | $[3.4740,3.4823]$：$3$ |
+
+在两份固定源码所在目录将下面代码保存为 `ch07-closed-box-replay.py`，使用 Python 3 和 `python-flint 0.8.0` 执行。程序读取 `fields`、`stencil` 和 `positive_roots`，逐纤维在正负切值数根。切值为半个质量子窗宽加链扰动预算，所以每个成功的切值检验覆盖整个闭子窗。程序还检查 A 共轭基本表示的细格惯性以及中心质量的两个整盒端点。[`ch39-uniform-center-obstruction.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-uniform-center-obstruction.py) · [`ch39-rough-overlap-index.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rough-overlap-index.py)
+
+```python
+from itertools import product
+from pathlib import Path
+from runpy import run_path
+
+from flint import acb, arb, arb_poly, ctx
+
+model = run_path(str(Path(__file__).with_name("ch39-uniform-center-obstruction.py")))
+base = model["base"]
+ctx.prec = 320
+model["check_cover"]()
+m0 = arb(139) / 40
+coordinates = list(product(range(0, 10, 2), repeat=4))
+phase = [acb(0, arb.pi() * k / 5).exp() for k in range(10)]
+
+
+def fiber(values):
+    zero, forward = base["stencil"](values)
+    phased = [[coefficient * z for z in phase] for coefficient in forward]
+
+    def at(momentum):
+        powers = (*momentum, -sum(momentum) % 10)
+        terms = [row[k] for row, k in zip(phased, powers)]
+        hopping = sum(terms[1:], terms[0])
+        return zero + hopping + base["adjoint"](hopping)
+
+    return at, zero * (arb(40) / 61)
+
+
+def index_with_gap(matrix, cut):
+    polynomial = arb_poly([c.real for c in matrix.charpoly().coeffs()])
+    try:
+        above = base["positive_roots"](polynomial, cut)
+        below = base["positive_roots"](polynomial, -cut)
+    except AssertionError:
+        return None
+    if above == below:
+        return matrix.nrows() // 2 - above
+    return None
+
+
+def cover(matrix, chirality, low, high, gap, depth=0):
+    middle = (low + high) / 2
+    index = index_with_gap(matrix - chirality * (middle - m0),
+                           gap + (high - low) / 2)
+    if index is not None:
+        return index
+    assert depth < 30, (low, high, gap)
+    left = cover(matrix, chirality, low, middle, gap, depth + 1)
+    assert left == cover(matrix, chirality, middle, high, gap, depth + 1)
+    return left
+
+
+for name, (rows, exponents, fundamental, exterior) in model["fields"].items():
+    transport = base["field"](rows, exponents)
+    for represent, windows, factor in (
+        (lambda u: u.conjugate(), fundamental, 8),
+        (base["wedge"], exterior, 16),
+    ):
+        at, chirality = fiber([represent(u) for u in transport])
+        matrices = [at(momentum) for momentum in coordinates]
+        for low, high, expected in windows:
+            lo, hi = arb(low) / 10000, arb(high) / 10000
+            indices = [cover(h, chirality, lo, hi, arb(factor) / 2**20) for h in matrices]
+            assert sum(indices) == expected
+            if name == "A" and factor == 8:
+                assert set(indices) == {0}
+                assert cover(at((0, 2, 9, 2)), chirality, lo, hi, arb(0)) == -1
+            print(name, factor, low, high, expected, flush=True)
+        if name == "A" and factor == 8:
+            for shift, denominator, expected in ((0, 250, 0), (1, 200, -1)):
+                indices = [index_with_gap(at((p[0] + shift, *p[1:])), arb(1) / denominator)
+                           for p in coordinates]
+                assert all(index is not None for index in indices)
+                assert sum(indices) == expected
+                print("twist", shift, denominator, expected, flush=True)
+```
+
 ## A.5 临界弦长的边束计数 {#sec-ou-appa-clock-bundle-count}
 
 沿用第 2 章 §2.1 的临界弦长模型，取 $D=724$，用顶点重定相尽可能多地保留原边输运。[第 2 章](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
