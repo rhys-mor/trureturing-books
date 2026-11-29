@@ -320,6 +320,26 @@ When $v_2(w)=1$, take the five nodes $x,1,4,9,25$. The last four come from $(1,5
 
 ---
 
+::: {.example #ex-ch11-two-adic-four-pool-irredundance title="Each of the 24 four-value pool tests is necessary"}
+On the squared-norm-seven quaternion sphere over $\mathbb Q_2$, use the node variable $x=4w^2$ and the functional $L$ with moments $(1,7,98,1715,33614)$. Take a supplement pool of four distinct values in $9+16\mathbb Z_2$. For each ordered pair $(a,b)$ in the pool, let $t,u$ be its other two values and set
+$$
+P=(X-a)^2(X-b),\qquad C=L(XP),\qquad D=L(P),\qquad e=C/D.
+$$
+Reducing the coefficients of $P$ and the moments modulo two gives $D\equiv1\pmod2$. Substituting $a,b$ as nine plus multiples of sixteen gives $L((X-4)P)\equiv0\pmod{32}$, so $e\equiv4\pmod{32}$ and $(\sqrt{e/4},2,1,\sqrt{2-e/4})$ realizes $e$. For the prescription $(a,b,e)$, the four-node condition is affine in the fourth value with coefficient two modulo four. Its sole root is $a$. When the two unused pool values are added, the Lagrange weight numerators at $b$ and $a$ are $L((X-e)Q_a)$ and $L((X-e)Q_b)$ respectively, where $Q_v=(X-v)(X-t)(X-u)$. This gives $4\cdot3\cdot2=24$ nonvanishing tests.
+
+Two pools isolate the two possible failures. In both, take $(a,b,t)=(9,1435/51,25)$. Substitution gives $L((X-4)P)=0$, so $e=4$. For $u=1239/191$, $L((X-4)Q_a)=0$ and the weight at $b$ vanishes. For $u=-2963/149$, $L((X-4)Q_b)=0$ and the weight at $a$ vanishes. All pool values are nine modulo sixteen and lift via $(\sqrt{x},1,1,\sqrt{26-x})/2$. The value $4$ is realized by $(1,2,1,1)$.
+
+The remaining contractions have a short check modulo $37$. For each ordered pair and $v\in\{a,b\}$, multiply the test contraction by $D$,
+$$
+N_v=D\,L(XQ_v)-C\,L(Q_v).
+$$
+For each pool, omit its vanishing test and multiply the other 23 numerators. Both products are congruent to $32$ modulo $37$. The pool values have denominators coprime to $37$, so each of those 23 terms is nonzero.
+
+Both prescriptions require five nodes. The collision with $a$ rules out a four-node formula. The alternative supplements $16,144$ are realized by $(2,1,1,1)$ and $(6,1,1,\sqrt{-31})$. Every quartic obtained by deleting one node retains a root of residue zero modulo eight, so all five weights are nonzero. Relabeling the four pool values moves either failure to the corresponding test at any ordered pair. Omitting any one test therefore admits a pool that passes the other 23 yet fails to complete a prescribed triple.
+:::
+
+---
+
 ::: {.example #ex-ch11-two-adic-five-node-pairs title="When two prescriptions require exactly five two-adic nodes"}
 **Hand derivation.** Take the squared-norm-seven quaternion sphere over $\mathbb Q_2$ and prescribe two actual quaternions with distinct scaled scalar squares $a,b$, where $x=4w^2=28\kappa$. If either value is zero modulo eight, or both are four modulo eight, reproducing the spin-$0,1,2$ Haar Gram matrix requires exactly five distinct $x$ values. Any three values from the fixed set $\{1,17,33,49\}$ that avoid the prescriptions complete the rule with five nonzero weights.
 
