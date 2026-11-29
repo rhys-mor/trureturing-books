@@ -136,6 +136,25 @@ $$
 
 Here $s^2\le h$ automatically. On $(-1,\sqrt2-1]$ the expression takes every value in $[8\sqrt2-11,\infty)$. Thus the minimum rank drops from three to two exactly when the probability $h/(3+h)$ at the added site reaches $(5-3\sqrt2)/8$. At equality put $s=\sqrt2-1$ and $u=\sqrt{1-s^2}$. The middle rows $(u,s),(-s,-su)$ give the boundary state explicitly. [Exact phase elimination and boundary checks](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7247934901)
 
+### D.3.1 Feasibility and Minimum Rank at a Saturated Third Fourier Coefficient {#sec-ou-appd-saturated-third-fourier}
+
+For a nonuniform second readout, retain $d\ge7$ and the unnormalized weights $(A^2,b,c,D^2)$ on four consecutive sites. Write $S=A^2+b+c+D^2$ for the normalization of the first readout and $(q_k)$ for the second. Define the coefficient at lag $\ell$ by $S\sum_k q_k e^{-2\pi i k\ell/d}$. Denote the coefficients for positive lags one, two, and three by $\alpha,\beta,\gamma$. The negative coefficients are their conjugates, and all other nonzero lags must have zero coefficients. The saturated case $|\gamma|=AD$ admits a direct criterion (hand derivation). Multiplying row $j$ by the $j$th power of a common phase rotates $\gamma$ to $AD$ and rotates the other coefficients according to their lags. Equality in Cauchy–Schwarz then gives end rows $Ae,De$ for a common unit row $e$.
+
+Write the middle rows as $ue+r$ and $\bar\zeta e+s$, with $r,s$ orthogonal to $e$. Lag two fixes $\zeta=(\beta-Du)/A$. Lag one and the diagonal weights give
+$$
+B=b-|u|^2,\qquad C=c-|\zeta|^2,\qquad
+h=\alpha-A\bar u-D\bar\zeta-u\zeta .
+$$
+The Gram matrix of the residual rows has diagonal $B,C$ and off-diagonal entry $h$. The two readouts therefore have a common state exactly when the intersection of the disks $B,C\ge0$ contains a point with
+$$
+\Delta(u)=BC-|h|^2\ge0.
+$$
+The $|u\zeta|^2$ terms cancel, so $\Delta$ has degree at most three in the two real coordinates of $u$. For equal end weights, $A\bar u+D\bar\zeta=\bar\beta$, and the degree is at most two.
+
+Rank one is attainable if a feasible point has $B=C=0$. Every other feasible pair has minimum rank two. At a point with $\Delta=0$, the residual Gram matrix has rank at most one. From a point with $\Delta>0$, follow a line to the boundary of the disk intersection. At least one of $B,C$ vanishes there, so $\Delta\le0$. Continuity gives a feasible point with $\Delta=0$. Combining the residual Gram factor with the common end direction realizes both readouts with rank at most two.
+
+With all four weights equal to $1$, $\beta=0$, and $\gamma=1$, the determinant becomes $1-|\alpha|^2-2|u|^2-2\operatorname{Re}(\bar\alpha u^2)$ on the disk $|u|\le1$. Maximizing its last term over phase and then maximizing over radius shows that a common state exists exactly when $|\alpha|\le1$. The minimum rank is two for strict inequality and one at equality. For $d=8$ and $\alpha=11i/10$, all eight probabilities in the second readout are positive, while the maximum of $\Delta$ on the intersection is $-1/100$. Hence the two readouts have no common state. [Derivation, rank witnesses, and exact reproduction](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7248124984)
+
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
 
 The smallest cyclic dimension for fourteen sites is $183$. Fourteen sites need $14\cdot13$ distinct nonzero differences, and the support $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ in $\mathbb Z_{183}$ realizes them all. For fifteen sites, the smallest dimension lies in $[223,255]$. The upper witness in $\mathbb Z_{255}$ is $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$, with $210$ distinct directed differences.
