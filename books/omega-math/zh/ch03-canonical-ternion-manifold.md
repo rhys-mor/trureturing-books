@@ -224,8 +224,6 @@ $$
 
 从前两个轨道各任取一个元素，数出第三个轨道在距离 $3,6,7,8,9,10,11,12$ 处的元素数目，两次都得到 $2,6,6,12,18,12,6,2$，其余距离的计数为零。直接比较掩码 $0$ 和 $43$ 与目标轨道的固定符号代表元时，普通汉明距离超过 $12$ 的计数分别为 $14$ 和 $16$。允许陪集整体翻号后，两组完整的距离分布相同。
 
-读数在缩放下不变。六个子式同时为零当且仅当两非零向量共射线，因此 [@thm-ch03-lagrange-and-kappa-invariance] 也给出规范模型的分离。读数平方保证非负，$1$ 与 $\mathbf{i}$ 给出零读数。共同左乘与右乘都让内积和平方范数按同一个正因子伸缩。有限格拉姆半正定性则来自下述投影坐标，二次型等于 $\sum_{i,j}(\sum_k c_k P(\mathbf{a}_k)_{ij})^2$。
-
 另一种做法是保留有号单位旋量。两种载体及其读数的区别如下（手工推导）。
 
 - **射影商载体 `CanonProjTernion`（$\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$）**：锁定首非零项为正，把 $+\mathbf{a}$ 与 $-\mathbf{a}$ 粘成同一射线，伴随旋转 $\operatorname{Ad}(\mathbf{p})$ 一一对应有理三维旋转群；其射线核 $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$（其中 $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$）的特征秩为 **$10$**。

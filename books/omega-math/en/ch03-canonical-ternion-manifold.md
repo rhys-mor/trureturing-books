@@ -224,8 +224,6 @@ For a finite calculation (NUM), put $u=-1-\mathbf{i}-\mathbf{j}-\mathbf{k}$ and 
 
 From any member of either larger orbit, the numbers of members of the smaller orbit at distances $3,6,7,8,9,10,11,12$ are $2,6,6,12,18,12,6,2$, with zero at every other distance. With the anchor signs fixed, ordinary Hamming distance from masks $0$ and $43$ exceeds $12$ for $14$ and $16$ members of the smaller orbit, respectively. Allowing the coset flips makes the two full distance distributions equal.
 
-The reading is scale-invariant. All six minors vanish exactly when the two nonzero vectors lie on the same ray, so [@thm-ch03-lagrange-and-kappa-invariance] gives separation for canonical representatives. Squaring gives nonnegativity, and $1$ and $\mathbf{i}$ give a zero reading. Common left and right multiplication both scale the inner product and squared norms by the same positive factor. The projector coordinates below give finite Gram positivity because the quadratic form equals $\sum_{i,j}(\sum_k c_k P(\mathbf{a}_k)_{ij})^2$.
-
 The signed unit spinors give a second carrier with a different reading (hand derivation).
 
 - **Projective quotient carrier `CanonProjTernion` ($\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$)**: first-nonzero sign locking identifies $+\mathbf{a}$ with $-\mathbf{a}$, matching three-dimensional rational rotations one-to-one; its ray kernel $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$ (with rank-$1$ symmetric projectors $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$) has **feature rank $10$**.
