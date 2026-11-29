@@ -84,7 +84,7 @@ $$
 
 在 $abcd>0$ 时，将 $g_j/\sqrt{m_j}$ 依次记为 $r,w,t,s$。把复向量当作实向量，$B,A,C$ 上两个已知的归一化内积把 $B,C$ 的归一化内积限制在以 $rs$ 为中心、半宽 $\sqrt{(1-r^2)(1-s^2)}$ 的区间。另一方面，$B$ 与 $-iD$ 的归一化内积为 $w$，故 $B,D$ 的归一化内积可以取遍 $[-T,T]$，其中 $T=\sqrt{1-w^2}$。再用 $C,D$ 的已知内积 $t$，从这条路径得到 $B,C$ 的区间 $[-M,M]$，其中 $|t|\le T$ 时 $M=1$，否则 $M=T|t|+|w|\sqrt{1-t^2}$。后一公式来自在 $|h|\le T$ 上最大化 $ht+\sqrt{(1-h^2)(1-t^2)}$。两个区间相交就可在实四维选取 $B,D$，再依次放入 $C,A$，因此有复二维见证。若某个 $a$ 通过秩一检验（零范数时用边不等式，正范数时用相位乘积），最小秩为一。其余可行情形的最小秩为二。若没有 $a$ 通过任一可行性检验，则两套读数无法共同实现。[区间端点与重建](https://github.com/the-omega-institute/trureturing-books/issues/1667)
 
-## D.3 三点支撑的精确纯态半径 {#sec-ou-appd-three-site-radius}
+## D.3 三点支撑的纯态半径与连续四站的最小秩 {#sec-ou-appd-three-site-radius}
 
 在 $\mathbb Z_d$ 的三个站点固定正坐标概率 $p_1,p_2,p_3$，其余站点概率为零。在满足这组坐标概率的纯态中，令 $R$ 为 Fourier 概率 $q$ 到均匀概率 $u$ 的最小欧氏距离。沿三角形依次记三条边的长度为 $A=\sqrt{p_1p_2}$、$B=\sqrt{p_2p_3}$、$C=\sqrt{p_3p_1}$。对等差布局，将中点标为第 2 站。记 $T=\max(0,2\max(A,B,C)-A-B-C)$。
 
@@ -109,6 +109,32 @@ $$
 $$
 
 这恰是纯态可以给出均匀 Fourier 读数的泄漏窗口。原两站等权时，最小泄漏为 $1/9$，取 $\mathbb Z_{12}$ 中的 $\{0,4,8\}$ 与振幅 $(2,2,-1)/3$ 即可达到。原两站权重不等时，窗口上端严格小于一，继续增大第三站的占比也会失去精确均匀性。[三点半径与相位见证](https://github.com/the-omega-institute/trureturing-experiments/blob/ec341972d75f6058bb3708e3692873997fd76d34/experiments/ch39-omega-research/replay/ch08-three-site-pure-radius.md)
+
+**补上第四站（手工推导）。** 在 $d\ge7$ 的 $\mathbb Z_d$ 中，$\{0,1,3\}$ 的六个有向差互异。填上第 $2$ 站后，同一个差上的相干项可以相消。各站要怎样分配权重才容许秩二？取 $0,1,2,3$ 四站的未归一化权重 $(A^2,b,c,D^2)$，其中 $A,D>0$、$b,c\ge0$，其余站权重为零。将权重除以总和作为坐标概率，并要求循环 Fourier 读数严格均匀。最小秩为二当且仅当下列三次多项式在所给闭区间内有实根，否则最小秩为三。
+
+$$
+G(s)=(A-Ds)^2(b-A^2s^2)-(D+As)^2(c-D^2s^2)=0,
+\qquad |s|\le\min(\sqrt b/A,\sqrt c/D).
+$$
+
+把未归一化的 Gram 矩阵写成 $M=XX^*$。对 $X$ 的每一列，Fourier 多项式的模方可展开为逐对自相关项。对列求和，再用 $d$ 个特征标的正交性作反演，就得到固定 $j-i$ 的矩阵元 $M_{ij}$ 之和。由于 $\pm1,\pm2,\pm3$ 在模 $d$ 下互异，读数均匀等价于 $M_{03}=M_{02}+M_{13}=M_{01}+M_{12}+M_{23}=0$。两端行向量非零且正交，故排除秩一。对角矩阵给出一个实现，第八章的支撑界则保证存在秩至多 $\lfloor\sqrt{4+6}\rfloor=3$ 的实现。[有限自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+在秩二情形，选取坐标使两端行为 $(A,0),(0,D)$。差为二的方程使中间两行可写成 $(\bar u,Av),(-D\bar v,z)$，差为一的方程化为 $Au+Dz=v(D\bar u-A\bar z)$。令 $t=|v|$，则 $u,z$ 的模长分别是 $U(t)=\sqrt{b-A^2t^2}$ 和 $Z(t)=\sqrt{c-D^2t^2}$。由三角不等式，
+
+$$
+|AU(t)-DZ(t)|\le t\bigl(DU(t)+AZ(t)\bigr).
+$$
+
+在 $t=0$ 处，左边非负而右边为零，由连续性，必在某个 $r\in[0,t]$ 处取等号。于是可从 $s=\pm r$ 中选取一个使 $(A-Ds)U(r)=(D+As)Z(r)$，平方即得 $G(s)=0$。反过来，对区间内任一根，取模长分别为 $U(|s|),Z(|s|)$ 的实数 $u,z$。由 $G(s)=0$ 的平方等式，总能选取符号使 $(A-Ds)u=-(D+As)z$，包括模长为零的情形。取 $v=s$ 就构造出实现两组读数的实 Gram 行向量。$G$ 的四次项相消。
+
+令四站权重为 $(1,1,h,1)$，其中 $h\ge0$。三次式分解为 $(1+s)[4s^2-3s+1-h(1+s)]$。根 $s=-1$ 在 $h\ge1$ 时可用。在 $-1<s\le1$ 上，另一因子给出
+
+$$
+h=s^2+\frac{(1-s)^3}{1+s}
+  =8\sqrt2-11+\frac{4(1+s-\sqrt2)^2}{1+s}.
+$$
+
+此时自动有 $s^2\le h$。当 $s$ 从 $-1$ 的右侧变到 $\sqrt2-1$ 时，右式遍历 $[8\sqrt2-11,\infty)$。因此，新增站的概率 $h/(3+h)$ 达到 $(5-3\sqrt2)/8$ 时，最小秩恰从三降为二。等号处取 $s=\sqrt2-1$、$u=\sqrt{1-s^2}$，中间两行 $(u,s),(-s,-su)$ 就给出边界态。[相位消元与边界见证的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7247934901)
 
 ## D.4 十四点与十五点支撑 {#sec-ou-appd-fourteen-fifteen}
 
