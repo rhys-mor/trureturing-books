@@ -207,7 +207,28 @@ $$
 
 当 $\alpha,\beta$ 都是实数，每个可行的六维读数都可用至多秩二的状态实现。先将一个共同状态与其复共轭平均，得到实对称 Gram 矩阵。四个布居、两个实差系数与 $\delta$ 共给出七个实约束。若矩阵秩为四，十维实对称空间中存在保持读数的非零扰动，沿此方向移至半正定边界可把秩降至三或更低。若所得矩阵秩为三，写成 $YY^{\mathsf T}$，其中 $Y$ 有三列且满列秩。扰动 $iYKY^{\mathsf T}$ 中的实反对称矩阵 $K$ 有三个自由度，只有保持 $\operatorname{Im}\alpha=\operatorname{Im}\beta=0$ 的两个约束。取非零解并移至半正定边界即可达到秩二或更低。
 
-这个秩界还允许求出一条显式可行区间。取镜像布居 $(a,b,b,a)$，其中 $a>0$、$b\ge0$，并令 $\beta=0$、$\alpha\in\mathbb R$。要求 $|\delta|\le a$。在此范围内，$\alpha$ 恰可取遍 $[-H(-\delta),H(\delta)]$，其中
+对镜像布居 $(a,b,b,a)$，取 $a>0$、$b\ge0$ 和实数 $\alpha,\beta,\delta$，并要求 $|\delta|\le a$。将实矩阵与其坐标反射 $j\mapsto3-j$ 后的像平均。此时 $M_{01}=M_{23}=x$、$M_{02}=M_{13}=y=\beta/2$、$M_{03}=\delta$，且 $M_{12}=z=\alpha-2x$。反射的正负子空间给出对角元 $(a\pm\delta,b\pm z)$、非对角元 $x\pm y$ 的两个二阶块。共同状态存在，当且仅当以下三个区间有公共点。若半径平方为负，相应区间为空。
+
+$$
+\begin{aligned}
+&[(\alpha-b)/2,(\alpha+b)/2],\\
+&-y-(a+\delta)\ \pm\sqrt{(a+\delta)(a+\delta+b+\alpha+2y)},\\
+&y+(a-\delta)\ \pm\sqrt{(a-\delta)(a-\delta+b-\alpha+2y)}.
+\end{aligned}
+$$
+
+第一个区间保证 $|z|\le b$。另两个区间来自两个主子式配方后的不等式。即使 $|\delta|=a$，第一个区间仍保证两个对角元非负，半径为零的区间仍约束对应的非对角元。
+
+秩一要求端点相干项满足 $\gamma=a v$、$|v|=1$、$\operatorname{Re}v=\delta/a$。取 $\lambda^3=v$，用相位坡度将端点相干项转为 $a$。D.3.1 的秩一条件要求两个等模数 $\sqrt b$ 的复数 $u,\zeta$ 满足
+
+$$
+u+\zeta=\beta\bar\lambda^2/\sqrt a,\qquad
+u\zeta=\alpha\bar\lambda-\beta\lambda^2.
+$$
+
+若 $\beta=0$，条件化为 $|\alpha|=b$。若 $\beta\ne0$，两个等模数复数的和为 $s\ne0$ 时，乘积固定为 $bs/\bar s$，且这样的和可取当且仅当 $|s|\le2\sqrt b$。代入并乘以 $\lambda^4$，得到 $\alpha v-\beta v^2=b$。因此秩一条件为 $|\beta|\le2\sqrt{ab}$、$\alpha=(\beta+b)\delta/a$，且 $\beta=b$ 或 $|\delta|=a$。其余可行读数的最小秩为二。
+
+当 $\beta=0$ 时，$\alpha$ 的可行范围可直接写为 $[-H(-\delta),H(\delta)]$，其中
 
 $$
 H(\delta)=
@@ -217,7 +238,7 @@ b+a-\delta, & b(a+\delta)\ge a(a-\delta),\\
 \end{cases}
 $$
 
-将实矩阵再与坐标反射 $j\mapsto3-j$ 的像平均。此时 $M_{01}=M_{23}=x$、$M_{12}=z$、$M_{03}=\delta$，差二为零迫使 $M_{02}=M_{13}=0$。反射的正负子空间给出对角元 $(a\pm\delta,b\pm z)$、非对角元均为 $x$ 的两个二阶块。因此 $|z|\le b$，且 $x^2\le\min((a+\delta)(b+z),(a-\delta)(b-z))$。为了最大化 $\alpha=2x+z$，在交点 $z_0=-b\delta/a$ 左侧取最大的 $z$，右侧最大化 $z+2\sqrt{(a-\delta)(b-z)}$。最优点是 $z=\max(z_0,b-a+\delta)$，给出 $H(\delta)$。把第 $j$ 行乘以 $(-1)^j$ 会同时翻转 $\alpha,\delta$，给出另一个端点。半正定性与读数约束的凸性填满区间。秩一要求端点相干项饱和。旋转到正实饱和后，D.3.1 的条件成为 $|u|^2=b$、$\alpha'+u^2=0$，其中 $|\alpha'|=|\alpha|$。故在这个区间内，$|\alpha|=b$ 恰给出秩一，其余读数最小秩为二。例如布居 $(1,3,3,1)$ 与 $\delta=0$ 时，差一最大为 $4$，Gram 行 $(1,0),(1+i,i),(i,1+i),(0,1)$ 达到该端点。
+两个主子式要求 $x^2\le\min((a+\delta)(b+z),(a-\delta)(b-z))$。为了最大化 $\alpha=2x+z$，在交点 $z_0=-b\delta/a$ 左侧取最大的 $z$，右侧最大化 $z+2\sqrt{(a-\delta)(b-z)}$。最优点是 $z=\max(z_0,b-a+\delta)$，给出 $H(\delta)$。把第 $j$ 行乘以 $(-1)^j$ 会同时翻转 $\alpha,\delta$，给出另一个端点。半正定性与读数约束的凸性填满区间。例如布居 $(1,3,3,1)$ 与 $\delta=0$ 时，差一最大为 $4$，Gram 行 $(1,0),(1+i,i),(i,1+i),(0,1)$ 达到该端点。
 
 只保留差三时，任意正端点布居与非负中间布居都可用至多秩二的状态实现全部 $|\delta|\le AD$。超出该范围时，端点主子式排除共同状态。在可行范围内取 $\gamma=\delta+i\sqrt{A^2D^2-\delta^2}$。把第 $j$ 个 Gram 行乘以单位相位的 $j$ 次方即可把 $\gamma$ 转为 $AD$，并保持差一和差二为零。在 D.3.1 的圆盘判据中，$u=0$ 时两个剩余对角元为 $b,c$，非对角元为零，故可行。该节的行列式论证于是给出秩二上界。
 
