@@ -485,6 +485,14 @@ In pure-scalar trace models, **single-scale equality and multi-scale thermal bal
 
 How can one escape Laplace uniqueness without abandoning exact all-scale trace equality? **Decouple the internal trace weights from the four-dimensional one-loop RG spin weights.**
 
+When the masses can vary independently, the mass floor controls whether extra trace can move the crossing to lower energy. Use the central inputs of §4.1 with $\alpha_s(M_Z)=0.118$, integer copies of the whole $L,R,H,C$ blocks in [@def-ou-ch05-kinetic-trace], equal heavy thermal traces at every cutoff, and continuous sharp one-loop matching. Let $m\ge M_Z$ be the floor. Take as reference the scale $Q_x\in(5.014,5.015)\times10^{13}\,\mathrm{GeV}$ where the required net $L/R$ exposure vanishes. With trace at most $8$ per gauge factor, a crossing strictly below $Q_x$ exists exactly when $m<m_\star$, where $m_\star\in(17444.94,17444.95)\,\mathrm{GeV}$. The earliest crossing $Q_8$ then satisfies
+
+$$
+\frac{Q_8}{Q_x}=\left(\frac{m}{m_\star}\right)^{8/75}.
+$$
+
+Subtracting the color inverse coupling removes the common contribution. Crossing below $Q_x$ requires net exposure from both the $R$ and the $H$ sides. Once $L/R$ uses at least $4$ trace units, $H/C$ can supply at most four net Dirac exposures, maximized when all four masses sit at the floor. The critical floor makes this maximum equal to the exposure required at $Q_x$. Below it, put four $H$ Dirac doublets and eight $C$ complex scalar triplets at the floor, then tune the shared mass of one $R$ Dirac set and two $L$ complex scalar sets to reach the earliest crossing. At the critical floor, that second mass reaches $Q_x$. The $H/C$ fields alone then give a crossing at $Q_x$ with trace $4$. At a floor of $10\,\mathrm{TeV}$, $Q_8\in(4.72,4.73)\times10^{13}\,\mathrm{GeV}$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3229#issuecomment-7249430140)
+
 ### Exact All-Scale Balance: $3(L + R) = (6, 6, 6)$
 
 In the ordinary positive trace over internal squared gauge generators, one complex scalar and one Weyl fermion (half a Dirac fermion) each count with weight $1$. Populate **every** mass level of the Behrend arc tower with the isospectral spin composition
