@@ -650,6 +650,18 @@ $$
 
 内层是小值集合的相位读数。若它对 $U\le V\le2U$ 一致满足 $O((U/L_U)(1+s)^{-1-\eta})$，其中 $\eta>0$ 固定，则这一项为 $O(U/L_U)$。周期模型表明小值项即使为零，截平后的对数线性化余差也需要独立估计。要读回上式的一次偏移矩，还要控制磨光器自身的同频对数模。[下尾公式与截平项的充分条件](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244028521)
 
+小既约分母的截除仍会保留公因子很小的倍数。固定公因子恰为 $2$，保留 $B<U/32$，沿 $X=e^\lambda$ 的渐近分母 $Q$ 取 $U=Q^2$。在前述 $m,n\in[U/64,U/32)$ 的频差条带中，只有 $k=1$、$h=1,2$。令 $(A,B)=2(A_0,B_0)$。频差沿用既约比值，而归一化面积缩小为四分之一。用《OMEGA 数学》§13.3 的欧拉–沃利斯行列式把 $(A_0,B_0)$ 写入相邻渐近向量的整数基，可同时保留互素条件与整除同余。两块的小除数格分别对应 $(m,n)=(2A_0,2B_0)$ 和 $(A_0,2B_0)$。按格的最短向量平均计数误差后，可以保留完整除数权（手工推导，`ARGUED`）。 [《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/cc7adb06b/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant) · [格计数与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247319635)
+
+以 $\mathfrak S=\prod_p(1-1/p)^2(1+2/p-1/p^2)$ 记互素除数密度。在既约坐标中，奇素数的因子相同，素数 $2$ 只允许两列估值的最小值为零。将相应除数权按这两列估值求和，正、负两块的 $2$ 进因子分别是互素基准的 $20/7$ 与 $12/7$ 倍。乘面积因子后，原坐标 $(s,z)=(B/U,A-XB)$ 中以 $U L_U^2$ 归一的密度分别为 $5\mathfrak S/7$ 与 $3\mathfrak S/7$。例如 $Q=1013$ 时两块分别有 $105$、$17$ 对，整数除数权和分别为 $15592$、$1504$（有理区间复算，`CERT`）。 [局部密度与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247319635)
+
+令 $I_1=[1/64,1/(32X)]$、$I_2=[1/(32X),1/32]$，记 $J_h$ 为共同核 $F(\log(t^2 h/(4\pi^2Xs^2)))$ 乘 $\sin(t)/t$ 后在 $s\in I_h$、无量纲时间 $1\le t\le3/2$ 上的积分。这里 $\sin(t)/t$ 来自对称带 $|z|\le Xs$ 上的原相位积分。用 $B(1)=1$ 和 $B(2)\to-2$ 加权，双支窗和除以 $U$ 后的主项为
+
+$$
+4e^{-2}\sqrt X\,\mathfrak S\left(\frac57 J_1-\frac67 J_2\right)L_U^2,
+$$
+
+余项为 $o(L_U^2)$。实际双钟差给出 $|I_2|/|I_1|<1/8$，而 $1/2<F<1$，所以 $J_2/J_1<1/4$，主项严格为正。完整条带仍涉及其余公因子及 $B\ge U/32$ 的带符号贡献。 [固定窗推导](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247319635)
+
 即使二次矩在每个右闭窗中都很小，一次矩仍可达到 $U\log L_U/L_U$ 量级（合成谱，`ARGUED`）。令 $P=2\pi/\lambda$、$t_j=jP$、$d_j=4\log\log t_j/\log t_j$。从此后恒有 $d_j<1/2$ 的指标起，在每个周期末端放一对偏移 $\pm d_j$，两点均在临界带内。在 $t_j-P/2$ 处放两对偏移 $\pm d_j/\sqrt{2}$，相位与末端相反。完整周期的二次矩恰为零，一次矩却为 $(1-\sqrt{2})d_j+a$，只要两组正偏移都大于 $a$。于是二进窗内的二次矩只剩边界贡献，而 $M_{1/L_U}(U,2U)\sim-4(\sqrt{2}-1)U\log L_U/(P L_U)$。用带限核补偿这些偏轴点，可同时保留光滑计数、Selberg 型密度、同频带权硬窗首项和固定无素幂频带的平滑显式公式读数。[构造与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
 
 把阈值推广为 $a_\kappa=\kappa\log L_U/L_U$ 可直接检验下一目标。对每个固定的 $0<\kappa<2\sqrt{2}$ 及充分大的 $U$，二进窗内两组右侧偏移均超过 $a_\kappa$，并且每个完整周期的一次矩为
