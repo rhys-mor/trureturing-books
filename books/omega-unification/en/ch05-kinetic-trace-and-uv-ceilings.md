@@ -104,6 +104,26 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    If the deficit lies a distance $d>0$ from the closed interval, then $|p_+-13/77|\ge d$. For the plus event indicator $J$, comparison on each side of the threshold gives $R(z)\ge[J(z)-(z-a)/(17-a)]^2$. Integrating and using Jensen's inequality gives $53981/64-E_+z^3\ge d^2$. Thus every feasible reading outside the interval falls at least $d^2/4913$ below the plateau in first-trace units.
 
+   **Third differences at nearby cutoffs (hand derivation, `ARGUED`).** Use the probability measure $\mu_b$ normalized at the first scale and the coordinate $x=e^{-hy}\in[b,1]$, with fixed mean $m\in(0,1)$. Set $L=|\log b|$, $0<p<r_0<u_0/h$, $a=r_0-p$, and let $D_q=x^{-q}-m^{-q}+qm^{-q-1}(x-m)$ be the tangent remainder. Suppose the earlier reading satisfies $C_b=b^{-a}\int D_p\,\mathrm d\mu_b\to c>0$. Push $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to the coordinate $z=\log(x/b)$ and call the resulting measure $\nu_b$. Write its moments of degrees zero through three as $\lambda_b,K_b,J_b,H_b$. The rescaled reading $F_b(\xi)=e^{-\xi}\int D_{r_0+\xi/L}\,\mathrm d\mu_b$ satisfies
+
+   $$
+   F_b(\xi)=\lambda_b-\frac{\xi K_b}{L}+\frac{\xi^2 J_b}{2L^2}
+             -\frac{\xi^3 H_b}{6L^3}+O(L^{-4}).
+   $$
+
+   The error is uniform over spectra on bounded intervals of $\xi$. Near zero, $D_q/D_p=x^{p-q}(1+O(x^p))$. Away from zero the ratio is bounded and extends continuously at $m$. Substitution gives $F_b(\xi)=\int e^{-\xi z/L}\,\mathrm d\nu_b+O(b^{\min(a,p)})$. The exponential moment $\int e^{az}\,\mathrm d\nu_b=C_b$ uniformly bounds the fourth moment, which controls the Taylor remainder.
+
+   Suppose $(\lambda_b,K_b,J_b)\to(\lambda,k,J)$ and $k>0$. Integrating $z(z-J/k)^2\ge0$ gives $\liminf H_b\ge J^2/k$. The limiting lower bound is attained by placing weights $\lambda-k^2/J,k^2/J$ at $z=0,J/k$, respectively. The first weight is nonnegative by $J\lambda\ge k^2$. This law has exponential moment $\lambda+kf(J/k)$, where $f(v)=\int_0^a e^{sv}\,\mathrm ds$. Multiply the tangent inequality for $f$ at $J/k$ by $z$ and integrate to see that this exponential moment is at most $c$. To approximate the two points with finite spectra, pair each node $be^z$ with $1$ to preserve the mean and put the remaining probability at $m$. Assign the unused calibration to a fixed node $d\in(0,m)$ in the original coordinate. Its shifted coordinate tends to infinity and its contribution to each fixed-order moment tends to zero.
+
+   The readings at $-\eta,0,\eta$ give the central value and the antisymmetric first and symmetric second differences. Together with the two balanced readings and earlier calibration, these make six heat traces. A reading at $2\eta$ measures the cubic coefficient. For fixed $\eta>0$,
+
+   $$
+   -\frac{L^3}{\eta^3}\bigl(F_b(2\eta)-3F_b(\eta)+3F_b(0)-F_b(-\eta)\bigr)
+      =H_b+O(L^{-1}).
+   $$
+
+   For example, take $b=2^{-64}$, $p=1$, $r_0=2$, $u_0=4h$, and $\eta=\log 2$. Set $m=(1-1/N)^N$ and $C_b=(3s^N+s^{3N})/4$ with $N=64$ and $s=1+1/N$. Calibrate the left nodes $(s^j/2)^N$ for $j=0,1,2,3$ and $(1-2/N)^N$ individually as above. In the space of three nearby readings, the segment from the contacts with $j=1,3$ intersects the triangle from the contacts with $j=0,2$ and the fixed node. Solving for the mixing weights over the rationals and clearing the raw denominators with a common factor gives positive integer spectra with six exactly equal readings. The third-difference estimates are $5.773$ and $7.172$. Cubic interpolation from the four nearby readings has error $O(L^{-4})$ on bounded offset intervals.
+
 2. **Single-scale value + slope matching for the light Higgs**.
    Matching both value $S$ and first derivative $M_1$ at $u = 1$ for a single light Higgs doublet $H$ forces $\sum_j e^{-y_j} = e^{-y_H}$ (hence $y_j \ge y_H$ for every color triplet) and $\sum_j y_j e^{-y_j} = y_H e^{-y_H}$ (hence weighted mean equals $y_H$), trapping a single color triplet at the **exact light Higgs mass**—experimentally impossible. Matching value alone is achieved by shifting $3$ right copies by $+Q^2\log 3$ so all right modes sit above $Q$ (ratio $3^{1-u}$, with $3$ minimal for uniform-shift copies).
 3. **Heavy scalar $L, R$ crossing window: $r \le 189$ strictly excluded, $r = 400$ constructed at two loops**.
