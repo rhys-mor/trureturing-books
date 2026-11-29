@@ -255,6 +255,18 @@ Write $t=(a,s)$ and $u=(b,r)$. Because $I+R+R^2=0$, all nine choices of $u$ cube
 
 In the $S_+$ model, write $a=(0,h)$ and $b=(x,y)$. The pairing equation is $x+y=h$. Each of the three transposition representatives has three partners, and each of the nine cycle representatives has exactly one. In the $S_-$ model, write $a=(h,0)$. The equation is $y=0$. The three transposition representatives share the same three partners. The other six cycle representatives all pass the cube test and have no partner. The separate power tests give the same counts in both models. The difference appears when we test a pair of representatives together.
 
+**Counting partners can hide how the pairs are connected (hand calculation).** Keep the permutation reading on $S_3$ and take the identity class to be $N=\mathbb F_5^2\times\mathbb F_5\times\mathbb F_5^2$. Choose $\lambda=0$ or $\lambda=1$ and multiply by
+
+$$
+(v,c,z)(v',c',z')=(v+v',c+c',z+z'+\lambda vc').
+$$
+
+Bilinearity gives associativity. Write $D(a,b)=(a,-b)$ and $R(a,b)=(2a+b,3a+2b)$, with coordinates modulo five. Let $s$ act by $(Dv,-c,-Dz)$ and $r$ by $(Rv,c,Rz)$. Both maps preserve the product, and $D^2=R^3=I$ and $DRD=R^{-1}$ give the required action on $N$. Comparing permutation components in each $N\rtimes S_3$ gives the same readings and quotient transport.
+
+Put the involutive representatives of the transposition on the left and the order-three representatives of the cycle on the right. Join a pair by an edge when $tu=u^{-1}t$. Since $|N|$ is coprime to six, the Schur–Zassenhaus theorem makes each of these two sets a single $N$-conjugacy orbit of its standard representative. The compatible pairs also form one $N$-conjugacy orbit of the standard pair. Let $A,B$ be the centralizers in $N$ of those two representatives. Conjugation labels the vertices by cosets $nA$ or $nB$, and each edge joins the two vertices given by the same $n$. Moving through a vertex lets us change the label within its coset, so each connected component corresponds to a coset of $\langle A,B\rangle$.
+
+Write $v=(a,b)$ and $z=(d,e)$. The fixed coordinates give $A=\{(a,0,0,0,e)\}$ and $B=\{(0,0,c,0,0)\}$, with trivial intersection. Every left vertex has twenty-five partners and every right vertex has five in both models. When $\lambda=0$, the generated subgroup has 125 elements. There are twenty-five components, each joining all five of its left vertices to all twenty-five of its right vertices. When $\lambda=1$, the commutator of the first and third coordinate directions generates the fourth direction, and the subgroup has 625 elements. There are five components, each with twenty-five left vertices and 125 right vertices. Exactly one fifth of the possible pairs in each component are edges. Counting the partners of each representative gives the same answer in both models.
+
 With a central identity class, a transposition square can also obstruct a choice. Return to the earlier permutation reading with quotient $S_3$. Choosing $(\sigma,+1)$ in each class carries ternary transport back to the original twelve points. The same readings arise on a second set of twelve points
 $$
   G'=\{(\sigma,j)\in S_3\times\mathbb{Z}/4\mathbb{Z}:j\bmod 2=\epsilon(\sigma)\},
