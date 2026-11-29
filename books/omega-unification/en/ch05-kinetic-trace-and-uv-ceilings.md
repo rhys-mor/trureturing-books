@@ -665,6 +665,15 @@ where $L_{\mathrm{Dirac}}$ consists of a conjugate Weyl pair (canceling all gaug
   \left(\frac{1}{3} + \frac{4}{3}\right)L + 3 \cdot \frac{1}{3} R \;=\; \frac{5}{3}L + R \;=\; (2, 2, 2) \;+\; \frac{2}{3}L.
   $$
 
+Allowing independent masses in a finite spectrum shows how much trace is needed to bring the crossing down in energy. Use the central inputs of §4.1, including $\alpha_s(M_Z)=0.118$, and integer copies of the whole $L,R,H,C$ blocks in [@def-ou-ch05-kinetic-trace]. Impose a $1\,\mathrm{TeV}$ mass floor, equal heavy thermal traces at every cutoff, and continuous sharp one-loop matching. The crossing at a trace budget of $4$ is near $5.014\times10^{13}\,\mathrm{GeV}$. The earliest crossing moves below that scale once the common trace budget reaches $8$ per gauge factor. Writing $a_i=A_i(M_Z)$ and $f=\log(1\,\mathrm{TeV}/M_Z)$, the earliest crossing at budget $8$ satisfies
+
+$$
+\log(Q_8/M_Z)=\frac{2\pi(5a_1+3a_2-8a_3)+8f}{75},
+\qquad Q_8\in(3.696,3.697)\times10^{13}\,\mathrm{GeV}.
+$$
+
+After subtracting the color inverse coupling, an earlier crossing needs negative signed exposure from the $R$ side and positive exposure from the $H$ side. Trace equality at each mass means that one net $L/R$ Dirac copy costs at least $4$ trace units and one net $H/C$ copy costs at least $1$. A budget below $8$ therefore leaves room for at most $3$ copies of the second kind after paying for the first. Even placing all three at the floor gives too little exposure. At budget $8$, all four $H$ Dirac doublets must sit at $1\,\mathrm{TeV}$ alongside eight $C$ complex scalar triplets. One $R$ Dirac set and two $L$ complex scalar sets supply the other exposure at a common threshold in $(1.290,1.292)\times10^{12}\,\mathrm{GeV}$. This finite spectrum crosses at $Q_8$ with common inverse coupling in $(32,32.1)$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3207#issuecomment-7249129239)
+
 Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$). Integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
 
 $$
