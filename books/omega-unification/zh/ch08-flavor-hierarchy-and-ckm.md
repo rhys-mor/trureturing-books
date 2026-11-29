@@ -388,6 +388,14 @@ $$
 
 例如取 $\varepsilon=1/7$、$\tan(z/2)=1/5$，$q=i$ 给出 $J=-5184/105625$ 和 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$，$q=-i$ 给出相反的值。若倾角随开隙一起趋零，取 $\tan(z/2)=(\sqrt{389}/25)\varepsilon$，则六次迹的虚部首项为 $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$。两个小因子分别来自上型轻谱隙和倾角。[迹生成定理](https://doi.org/10.1016/0001-8708(76)90027-X) · [共轭相位算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
+若下型次重质量平方也随 $\varepsilon$ 缩小，两种共轭相位的矩阵对相距多远？保留上述实正交基和 $A_\varepsilon$，将 $B_q$ 中的系数 $2/5$ 改为 $\varepsilon/2$，令 $\tan(z/2)=\varepsilon/2$，取 $q=\pm i$。两对在 $\varepsilon=0$ 时重合。对 $0<\varepsilon\le1/4$，两套谱均为单谱，两种相位有相同的 CKM 模平方，Jarlskog 不变量互为相反数。用两项 Frobenius 距离的平方和再开方衡量矩阵对之间的距离，记遍历共同酉共轭所得的最小值为 $d_{\mathrm{orb}}$。则
+
+$$
+\frac{\varepsilon^2}{270}\le d_{\mathrm{orb}}\le\sqrt2\,\varepsilon^2.
+$$
+
+恒等对齐给出上界。下界来自 $W(A,B)=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$。在秩一端点，对易子平方正比于顶底平面的投影，与两个端点矩阵都对易，故 $DW=0$。沿最优对齐的两对矩阵之间的线段，$DW$ 的范数至多为 $45\varepsilon/2$，而两端的 $W$ 值之差的绝对值至少为 $\varepsilon^3/12$。沿线段积分就得到遍历共同酉对齐后仍成立的二次下界。 [全局轨道距离界与有理凯莱坐标复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
+
 **接近正交且上型轻块近等对角时（手工推导）。** 取正交端点的上、下型重线 $e_0,e_1$ 和顶底平面法线 $e_2$ 为单位基。把下型参考质量基在平面内朝上型重线转过 $\mu\varepsilon$（$\mu>0$）。除去共同因子 $\varepsilon$，记两个秩一轻块的非对角元为 $C,S$，上型对角元为 $p,p_2$，下型在 $e_0$ 上的对角元为 $v$。两轻块有界且耦合模有正下界。平方成本为非对角元模平方之和除以 $\varepsilon^2$，每对指标只计一次。令 $q=|C|^2$、$\ell=(p-p_2)/\varepsilon^{3/2}$，再用
 
 $$
