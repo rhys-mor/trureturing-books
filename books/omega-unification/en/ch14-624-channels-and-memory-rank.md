@@ -95,6 +95,16 @@ To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
 
+Even with both poles of the preceding example fixed, two exact readings can leave the residues undetermined when the visible diagonal entry can vary. Write $F(z)=A+u/(z-p)+v/(z-q)$, so the visible inverse resolvent is $z-F(z)$. Suppose two models share distinct poles $p,q$ and agree on $F$ at distinct nonpole frequencies $s,t$. Let $c$ be the change in the visible diagonal entry and $\Delta(z)$ the difference in $F$. Multiplying $\Delta(z)$ by $(z-p)(z-q)$ gives a polynomial of degree at most two with quadratic coefficient $c$ and zeros $s,t$. This gives
+
+$$
+\Delta(z)=\frac{c(z-s)(z-t)}{(z-p)(z-q)}.
+$$
+
+Evaluating the numerator at $p$ and $q$ gives the unique residue shifts that compensate for $c$, namely $c(p-s)(p-t)/(p-q)$ and $c(q-s)(q-t)/(q-p)$. With the visible entry fixed, two readings determine both residues. With the entry adjustable, any third distinct nonpole reading detects a nonzero change.
+
+For the same poles $-1/2,1/2$, take $(A,u,v)=(0,1/32,1/32)$ and $(1/240,1/64,11/320)$. Both give $1/12,1/30$ at frequencies $1,2$. At frequency $3$ the second reading exceeds the first by $1/1050$. In each model the diagonal part has norm $1/2$ and the coupling part has norm $\sqrt{u+v}\le 1/4$, so the full matrix has norm at most $3/4$.
+
 Even if the pole count is known, full rank does not locate the poles. Give $(0,1/2)$ the probability weights $(1/4,3/4)$ and $(1/4,3/4)$ the weights $(3/4,1/4)$. Both families have the first three moments $(1,3/8,3/16)$, yet their third-degree moments differ by $3/128$. For every $r\ge1$, two disjoint rational supports in $[0,1)$ can each have $r$ poles with strictly positive probability weights and agree on $m_0,\ldots,m_{2r-2}$. The next scalar moment $m_{2r-1}$ distinguishes the two families. [Moment collision for equal pole counts](lean:D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision)
 
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
