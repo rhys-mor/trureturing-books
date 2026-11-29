@@ -147,15 +147,15 @@ Every spectrum maximizing the critical curvature uses all $263996$ hidden scalar
 
 Sixteen exact trace moments of the parent vector mass matrix resolve a kinematic question left open by the earlier bounds. At $Q=1.168gf$, the common mass lies in $0.58048<m/(gf)<0.58232$. Hence $2m<Q$ and a pair of hidden scalars can be produced below the cutoff. At $Q=1.166gf$, the same two calibration equations admit a common mass in $0.58349<m/(gf)<0.58534$, so $2m>Q$. The latter solution still has $R_* /(gf)^2>0.00092729$. A small change of the fitted cutoff thus closes the pair channel while retaining a positive-curvature threshold close to the maximum. At the massless endpoint the same quadrature gives $1.37972<q_*<1.38029$ and $134.943<\lambda_*<135.056$.
 
-Stability at positive curvature imposes a lower limit on the vacuum response to a change of hidden masses. Multiply all hidden masses by $h$, keep the physical cutoff nodes and weights fixed, and retune a hidden curvature coupling to keep the Newton normalization at unity. Let $K_{\rm min}$ denote the Newton reading at the original masses with all hidden couplings set to zero. For positive cutoff mixtures, with brackets denoting the cutoff average, the response satisfies
+Stability at positive curvature imposes a lower limit on the vacuum response to a change of hidden masses. Multiply all hidden masses by $h$, keep the physical cutoff nodes and weights fixed, and retune a hidden curvature coupling to keep the Newton normalization at unity. Let $K_{\mathrm{min}}$ denote the Newton reading at the original masses with all hidden couplings set to zero. For positive cutoff mixtures, with brackets denoting the cutoff average, the response satisfies
 $$
 \left.\frac{dC}{d\log h}\right|_{h=1}
 =\frac{1}{2\pi}\left\langle x\sum_i\frac{m_i^2}{M_P^2}E_2(m_i^2/Q^2)\right\rangle
-\ge\frac{R_*}{M_P^2}\bigl(1-\langle K_{\rm min}\rangle\bigr).
+\ge\frac{R_*}{M_P^2}\bigl(1-\langle K_{\mathrm{min}}\rangle\bigr).
 $$
 Indeed $m_i^2\ge-\zeta_i R_*$ for each field. The difference between the calibrated and minimal Newton readings weights $-\zeta_i$ by the same positive kernel. Equality holds when each retained field has $m_i^2=-\zeta_iR_*$, including the common-mass examples.
 
-For a single cutoff in the specified spectrum, $K_{\rm min}<0.0065$. Every fit with $R_* /(gf)^2\ge0.00092701$ thus has $d\log C/d\log h>8.50\times10^{111}$ at the target $C=10^{-122}$. At $Q=1.168gf$ the absolute derivative $dC/d\log h$ lies between $8.56\times10^{-11}$ and $8.65\times10^{-11}$. This derivative varies the hidden masses together at fixed cutoff. Varying the cutoff or adding a bare vacuum term introduces a distinct compensating response.
+For a single cutoff in the specified spectrum, $K_{\mathrm{min}}<0.0065$. Every fit with $R_* /(gf)^2\ge0.00092701$ thus has $d\log C/d\log h>8.50\times10^{111}$ at the target $C=10^{-122}$. At $Q=1.168gf$ the absolute derivative $dC/d\log h$ lies between $8.56\times10^{-11}$ and $8.65\times10^{-11}$. This derivative varies the hidden masses together at fixed cutoff. Varying the cutoff or adding a bare vacuum term introduces a distinct compensating response.
 
 When the number of hidden scalars can vary and their nonminimal couplings are unrestricted, one real singlet suffices for both single-cutoff calibrations with the unit species bound and both bare terms zero. With zero singlets the visible Newton response stays below $0.099$. Let $S(q)$ be the visible vacuum sum less $4\pi10^{-122}/x^2$, where $q=Q/(gf)$. A single field requires $0<S(q)\le1/2$. On the sole feasible interval with $q\ge0.25$, $S(q)$ increases strictly. The interval has width between $2.30\times10^{-6}$ and $3.02\times10^{-6}$, and both endpoints lie in $(0.7966669,0.8017777)$. Fixing $m^2/Q^2=0.61$ gives a solution with $0.62221<m/(gf)<0.62621$ and $3.8933\times10^8<-\zeta<3.9436\times10^8$. Over all single-field solutions the largest positive-curvature mass threshold satisfies $9.81746\times10^{-10}<\max R_* /(gf)^2<1.00736\times10^{-9}$, including any solutions at smaller cutoffs. If $Q\ge gf$ is also required, each field supplies at most $1/2$ of vacuum response and the minimum field count is $\lceil2S(1)\rceil$, between $90312$ and $91112$ inclusive.
 
@@ -209,7 +209,7 @@ A single incoming species already tests the Einstein tree approximation. Prepare
 
 For the coherent $A\to B$ transition, how large must the renormalized curvature-squared coefficient be to satisfy $|a_{BA}|\le1/2$? Keep the same external scalars and take the local metric action $M_P^2 R/(16\pi)+bR^2$ with constant $b>0$. Its scalar metric mode has mass $M_s^2=M_P^2/(96\pi b)$. The spin-zero exchange multiplies the Einstein wave by $M_s^2/(M_s^2-E^2)$. For both open-channel examples above, the smallest $b$ that keeps this transition within $1/2$ throughout $2m<E\le Q$ is
 $$
-b_{\min}=\frac{M_P^2}{96\pi Q^2}\left(1+2|a_{BA}^{\rm Einstein}(Q)|\right).
+b_{\min}=\frac{M_P^2}{96\pi Q^2}\left(1+2|a_{BA}^{\mathrm{Einstein}}(Q)|\right).
 $$
 It lies between $1.30\times10^7$ and $1.91\times10^7$ at $Q=1.168gf$, and between $2.42\times10^7$ and $2.45\times10^7$ at $Q=1.379gf$. [Scalaron exchange in the spin-zero amplitude](https://arxiv.org/pdf/1907.00993)
 
@@ -219,7 +219,7 @@ The positive local matching choice behaves differently near the massless endpoin
 $$
 \lim_{m\to0^+}\frac{m^2}{M_P^2}\,b_{\min}=\frac{1}{384\pi}.
 $$
-The reason is kinematic. The scalar metric pole must lie below the pair threshold once the Einstein value at $Q$ exceeds $1/2$. This gives a floor $b_{\rm pole}=M_P^2/(384\pi m^2)$. Above this floor the condition at energy $E$ consists of $M_P^2/(96\pi E^2)$ plus a nonnegative term bounded uniformly as $m\to0$. The local hidden coefficient grows only as $\log(Q^2/m^2)$. For example, a dual calibration exists at $m=0.001gf$ and $1.379<Q/(gf)<1.382$. The pole floor already exceeds the hidden coefficient magnitude by a factor greater than $84$.
+The reason is kinematic. The scalar metric pole must lie below the pair threshold once the Einstein value at $Q$ exceeds $1/2$. This gives a floor $b_{\mathrm{pole}}=M_P^2/(384\pi m^2)$. Above this floor the condition at energy $E$ consists of $M_P^2/(96\pi E^2)$ plus a nonnegative term bounded uniformly as $m\to0$. The local hidden coefficient grows only as $\log(Q^2/m^2)$. For example, a dual calibration exists at $m=0.001gf$ and $1.379<Q/(gf)<1.382$. The pole floor already exceeds the hidden coefficient magnitude by a factor greater than $84$.
 
 At the exactly massless optimum, the Einstein tree transition reaches $1/2$ between $0.0279Q$ and $0.0281Q$. A finite positive constant $b$ in a tree-level local metric action puts the scalar pole either inside the open interval or beyond the cutoff, where it enhances the transition at $Q$. In this limit the single constant cannot keep the tree amplitude within the partial-wave bound throughout the entire interval. A finite width or a nonlocal loop amplitude changes the pole analysis.
 
