@@ -18,12 +18,14 @@
 
 - [第七章 共同谱隙、站点方差分界与四维格点手征三代](ch07-chiral-three-generations.md)
 - [第八章 轮换破缺、汤川层级障碍与夸克混合重构](ch08-flavor-hierarchy-and-ckm.md)
+  - [味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)
 - [第九章 六维重子算符与重子三重对称选择定则](ch09-proton-stability-and-baryon-triality.md)
 
 # 第四卷 第四问：离散雷吉引力、诱导牛顿常数与暗能量
 
 - [第十章 四维单纯形雷吉作用、自旋二传播子与有限铰链负载](ch10-regge-gravity-and-spin2.md)
 - [第十一章 诱导引力、四层热核真空配平与暗能量敏感性](ch11-induced-gravity-and-dark-energy.md)
+  - [物种标度、非最小耦合与切比雪夫真空边界](ch11-species-nonminimal-and-chebyshev-boundaries.md)
 
 # 第五卷 跨四问耦合、选权动力学与统一总账
 
