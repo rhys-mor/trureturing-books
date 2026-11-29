@@ -322,6 +322,44 @@ The quaternion coordinate of the square is $aA_s(a)b$. For the trivial action, $
 
 The six pairs of return counts are distinct. If the kernel elements are labelled, the full square distributions across the three transpositions also distinguish the six models. [Derivation and exact replay of the power distributions](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7242650832)
 
+The faithful row also has a geometric interpretation. Both choices of carry give double covers of the rotation group $S_4$ of the cube, with the two central signs projecting to the same rotation. Positive carry gives $\mathrm{GL}_2(\mathbb F_3)$, whose matrices permute the four projective lines. Negative carry gives the binary octahedral group, whose unit quaternions permute the four unoriented body diagonals of the cube by conjugation. The four lines can be matched to the four diagonals so that each labelled point induces the same permutation in both models. Squaring distinguishes the covers. With positive carry, each of the three transposition classes supplies four elements of order two, and the identity class contributes $-1$, giving thirteen in all. With negative carry, the real quaternion equation $(q-1)(q+1)=0$ forces $q=\pm1$, leaving only $-1$ of order two. [Explicit realizations and exact computation](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7248014192)
+
+How closely can the two ternary transport tables agree after relabeling? Fix every rotation in $S_4$ and allow its two lifts to be exchanged. Four of the $2^{24}$ choices minimize the discrepancy. Each uses a common sign on even rotations and an independently chosen common sign on odd rotations. In each case exactly $27648$ of the $48^3$ ordered triples have different outputs, a quarter of the table. [Integer enumeration with rotations fixed](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7248610299)
+
+::: {.theorem #thm-ch01-heap-discrepancy-quarter title="Involution counts and ternary discrepancy" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_quarter"}
+Let $G,H$ be finite groups and $p\colon G\to H$ a bijection. Let $D(p)$ count the ordered triples $(x,y,z)\in G^3$ for which
+
+$$
+p(xy^{-1}z)\ne p(x)p(y)^{-1}p(z).
+$$
+
+If $G$ and $H$ have different numbers of elements of order two, then $4D(p)\ge |G|^3$.
+:::
+
+::: {.proof #proof-ch01-heap-discrepancy-quarter}
+Write $n=|G|$. Use $p^{-1}$ if necessary so that the source has more involutions. Relabeling the three inputs and the output shows that $D(p^{-1})=D(p)$. For each source involution $h$, the left differences $L_h(y)=p(hy)p(y)^{-1}$ at $y$ and $hy$ are mutual inverses, both different from the identity. Any strict majority value in this row must therefore be a target involution. For each fixed $y$, every target value occurs once as $h$ runs over the whole group. Its $n$ occurrences in the table can supply a strict majority in at most one row. At least one involution row therefore has no strict majority. Two independent uniform columns in that row disagree with probability at least one half.
+
+Write the columns as $y,yg$ and set $R_g(u)=p(u)^{-1}p(ug)$. The columns disagree exactly when $R_g(y)\ne R_g(hy)$. Choose an independent uniform $x$. If the endpoints differ, at least one differs from $R_g(x)$. Each comparison fails with probability $D(p)/n^3$, since $R_g(x)\ne R_g(y)$ is exactly the failure condition for the triple $(x,y,yg)$, and $hy$ is uniform just as $y$ is. Hence $1/2\le2D(p)/n^3$. The full proof is checked by the Lean kernel.
+:::
+
+The two covers have thirteen and one involution, respectively. Even an arbitrary relabeling therefore gives at least $48^3/4=27648$ failures. The four choices above attain this bound. [Difference argument and direct replay](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249390791)
+
+::: {.theorem #thm-ch01-heap-involution-gap title="A lower bound from the involution-count gap" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap"}
+Let $p:G\to H$ again be a bijection of finite groups of common order $n$. If $\Delta$ is the absolute difference between their numbers of elements of order two, then $2D(p)\ge n^2\Delta$.
+:::
+
+::: {.proof #proof-ch01-heap-involution-gap}
+Take the group with more involutions as the source. Equal counts give the bound immediately. Each target involution supplies a strict majority in at most one source involution row, so at least $\Delta$ of these rows have no strict majority. In each such row at least half of its $n^2$ ordered column pairs give different left differences. For a fixed row $h$, the left differences at $y,z$ disagree exactly when the triple $(hy,y,z)$ fails. Each triple determines its row uniquely, so summing over these rows gives $D(p)\ge n^2\Delta/2$. The full proof is checked by the Lean kernel.
+:::
+
+For $G=(\mathbb Z/2\mathbb Z)^3$ and $H=\mathbb Z/8\mathbb Z$, the counts are seven and one. The quarter bound gives $128$, while the count gap gives $8^2\cdot6/2=192$. Comparing all $8!=40320$ bijections gives the actual minimum of $224$, attained by exactly $2688$ maps. [Enumeration for the groups of order eight](https://github.com/the-omega-institute/trureturing/issues/35659#issuecomment-7251111498)
+
+Finite enumeration also identifies all the relabelings attaining the bound. Exactly $24$ left translations and $24$ right translations are carried to translations of the same kind, giving an index-two subgroup on each side. With the identity mapped to the identity, $576$ candidates intertwine the index-two left action, and exactly $48$ attain the bound. Allowing all $48$ images of the identity gives $2304$ minimizing bijections among the $48!$ possibilities. [Equality conditions and enumeration](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249590871)
+
+How far above the minimum is the next possible discrepancy? Restrict attention to relabelings that send central fibers to central fibers and induce a permutation of $S_4$ preserving its ternary operation. There are $576$ such quotient permutations, each with $2^{24}$ lifts. Among these $576\cdot2^{24}$ relabelings, the next distinct discrepancy is $35392$. Exactly $55296$ maps attain it, each obtained from a minimizer by exchanging the images of the two points in one central fiber. [Enumeration of central-fiber relabelings](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7250274563)
+
+The number of matching rotation labels identifies these same two tiers even when a relabeling splits central fibers. Suppose some permutation of the quotient preserves its ternary operation and at least $28$ labels reach the fibers it assigns. The $2304$ minimizers and the $55296$ single-fiber swaps then exhaust the first and second tiers, respectively. If exactly $19$ or $20$ labels miss their assigned fiber, counting by rows across all parity splits gives lower bounds of $35406$ and $35416$, respectively, both above $35392$. Comparing point labels directly also shows that moving $3$ through $12$ labels relative to any minimizer gives discrepancy strictly above $35392$. Any other nonminimizing map with discrepancy at most $35392$ can therefore match at most $27$ fiber assignments for each quotient automorphism. The second-smallest discrepancy among all $48!$ bijections remains open. [Counting matching rotation labels](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7251299979) · [Counting proof within radius twelve](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7250560927)
+
 The table tests each representative on its own. To give a transport section, the transposition representative must also invert the 3-cycle representative. For the faithful action, take $r=(123)$ and $s=(12)$, write $u=(1,r)$ and $t=(1,s)$, and identify $a\in Q_8$ with $(a,e)$. By the power formulas above, the representatives that cube to the identity are $au$ with $a\in\{1,-\mathbf i,-\mathbf j,-\mathbf k\}$. For $b=1$, the representatives that square to the identity are $at$ with $a\in\{\pm1,\pm\mathbf k\}$.
 
 When $b=1$, the carry factor is always $1$, so $tut^{-1}=u^{-1}$. Hence $(at)u(at)^{-1}=a u^{-1}a^{-1}$. This equals $u^{-1}$ exactly when $A_r(a)=a$, that is, when $a=\pm1$. For example, $u$ and $\mathbf k t$ pass the cube and square tests respectively. Since $A_r(\mathbf k)\ne\mathbf k$, this pair fails the inversion test.

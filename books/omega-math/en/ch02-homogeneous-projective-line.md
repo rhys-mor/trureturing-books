@@ -201,6 +201,20 @@ This single identity turns transcendental angle addition into mental integer ari
 3. **Finite Farey horizon counts**: coupling $\mathbb{QP}^1$ with the precision contract $\varepsilon_{\mathrm{self}} = 1/M$ from [Chapter 1](ch01-axiom-omega-and-cic.md), the horizon $M = 1$ contains exactly the $4$ cardinal anchors $\{[0:1], [1:1], [1:0], [-1:1]\}$, while $M = 2$ contains exactly $8$ coprime points $\{[0:1], [1:2], [1:1], [2:1], [1:0], [-2:1], [-1:1], [-1:2]\}$. In general, writing $\Phi(M) = \sum_{j=1}^M \varphi(j)$ for the totient summatory function, $\mathbb{QP}^1_{\le M}$ contains exactly $4\Phi(M)$ rational points—exactly $184$ points at $M = 12$ (`ARGUED`).
 :::
 
+::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
+Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. Use horizon $M$ from the [Chapter 1 precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision), and restrict slopes and allowed readings to reduced fractions in $[0,1]$ with denominator at most $M$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading. Let $\rho_M$ be the first radius at which this occurs.
+
+Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Integer constraints and exhaustive exact search give the lower bound. Two slopes and a shared reading give the upper bound. Squaring the error gives bounds expressed entirely in rational numbers.
+
+$$
+\left(1+\frac{149}{100(z+1)}\right)^2
+< M^5\rho_M^2
+< \left(1+\frac{18197}{10000z}\right)^2.
+$$
+
+This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4)
+:::
+
 ::: {.film src="the-line-that-closes"}
 **A slope ruler that breaks at $1/0$ closes into a rational circle with finite readings everywhere once directions are kept as homogeneous integer pairs $[P : Q]$ (2 min 49 s).** A white ray tilts toward upright while the amber slope readout climbs through $1/2$, $1$, $2$, $5$, $10$ and turns into a magenta $1/0$ at $Q = 0$; on the lattice, $2 : 4$, $3 : 6$ and $-1 : -2$ light up as the single point $[1 : 2]$, with $\kappa(2, 4) = 16/20 \equiv 4/5$ (computed on screen), and the green labels for scale invariance point to [@thm-ch02-nat-kappa-scale] and [@thm-ch02-int-kappa-scale]. Cyan and magenta cell bars split $[1 : 2]$ into $4/5 + 1/5$ and $[2 : 3]$ into $9/13 + 4/13$, with the green $\kappa + s \equiv 1$ resting on [@thm-ch02-kappa-add-spread]; points on the vertical line slide onto the Cayley circle, $[1 : 2] \mapsto (3/5, 4/5)$ and $[2 : 3] \mapsto (5/13, 12/13)$, with the green $X^2 + Y^2 \equiv 1$ resting on [@thm-ch02-cayley-unit]. The readings of the three anchors $[0 : 1]$, $[1 : 1]$, $[1 : 0]$ come from the table above, and the green label at the antipodal pole is [@thm-ch02-antipodal-closure]; a cyan and a magenta arc join to show $[1 : 2] \odot [1 : 3] = [1 : 1]$ and $5 \times 10 = 50 = 5^2 + 5^2$, with the green label for norm multiplicativity resting on [@thm-ch02-circle-mul-normsq], while the amber squaring walk $[1 : 1] \to [1 : 0] \to [0 : 1]$ is computed on screen (see [@ex-ch02-hand-calculations]). Finally the horizon counts $4$, $8$, $184$ at $M = 1, 2, 12$ are enumerated on screen, and the general count $4\Phi(M)$ and the commutativity limit ([@rem-ch02-abelian-limit]) are marked violet as argued.
 :::

@@ -564,6 +564,17 @@ This counterexample persists across an open positive-measure set under the RH pl
 
 The second blow comes from **electromagnetic Cartan charges and the quadratic index law**: even along the ordinary electromagnetic direction on $5^4$, where two-plane finite flux makes the $\mathbb{Z}_5$ center charge vanish identically, the weak-isospin Cartan generator still acquires determinant charge **$-100$**—and $460$ out of $625$ ordered diagonal flux assignments carry nonzero Cartan charge. For general finite Abelian link fields prior to mode merging, vanishing of all Cartan determinant charges across paired diagonal assignments holds **if and only if the index obeys the exact quadratic law $I(k) = c k^2$** (the parallelogram identity), which smooth Pfaffian backgrounds satisfy and rough backgrounds break.
 
+**Two Cartan readings for period-five flux (hand derivation).** Fix a closed Abelian background and a common regulator mass. Suppose all charge sectors are gapped and their indices obey $I(-a)=I(a)$, $I(a+5)=I(a)$, and $I(0)=0$. For the embedding $(a,-a,a,-a,0)$, use the traceless generator $\operatorname{diag}(1,0,0,0,-1)$ to read the determinant charge $D_a$ of the first axis relative to the fifth. In the sign convention of the replay above, $\bar{\mathbf{5}}$ contributes $-I(a)$ to the first axis, the pairs in $\mathbf{10}$ contribute $I(2a)+I(a)$, and the total on the fifth axis is $4I(a)$. Hence $D_a=I(2a)-4I(a)$. Taking $a=1,2$ and using $I(4)=I(1)$ gives
+
+$$
+\begin{aligned}
+I(1)&=-\frac{4D_1+D_2}{15},\\
+I(2)&=-\frac{D_1+4D_2}{15}.
+\end{aligned}
+$$
+
+Recovering the two independent integer indices of an even period-five table requires at least two scalar linear readings with integer coefficients. For any nonzero coefficient row $(c_1,c_2)\in\mathbb Z^2$, shifting the index pair by $(c_2,-c_1)$ leaves that reading unchanged. If each reading errs by at most $\varepsilon$, each reconstructed index errs by at most $\varepsilon/3$, with equality for equal errors of the same sign. Per irreducible magnetic block, the $5^4$ flux example in the table gives $(D_1,D_2)=(-7,-2)$, or $(-175,-50)$ in the full box. Dividing out the multiplicity of $25$ gives $I(1)=2$ and $I(2)=1$ from the inverse above. The same contrast works at any finite charge period. At a charge maximizing $|I(a)|$ we have $|D_a|\ge 3|I(a)|$, so vanishing of all the doubling readings forces the index to vanish throughout the period. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3137#issuecomment-7248106800)
+
 ### 7.3.2 The Orthogonal Higgs-Frame Threshold and the Pure-Weak Twelve-Fermion Vertex
 
 Can covariantly parallel fundamental Higgs frames rescue the rough gauge domain? The transition between failure and stability is knife-edge sharp:
