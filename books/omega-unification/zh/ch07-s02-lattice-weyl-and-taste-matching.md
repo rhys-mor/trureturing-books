@@ -37,6 +37,36 @@
 
    完整测度流还包含参考测度的连接。它对两条不同链的二阶变分可分为反对称的曲率部分与对称部分，两者的身份不同。曲率部分只由手征投影决定，与参考测度的具体构造无关；这是测度项的可积性条件（文献结果，未在本书形式化：M. Lüscher，*Abelian chiral gauge theories on the lattice with exact gauge invariance*（1999），第 3.4 节，[10.1016/S0550-3213(99)00115-7](https://doi.org/10.1016/S0550-3213%2899%2900115-7)）。由此，参考连接的曲率等于终点三个标准重叠块的贝里（Berry）曲率，完整测度的曲率等于十九点壳投影的贝里曲率，加藤输运项的曲率恰为两者之差。曲率部分也有与体积无关的显式常数：凡方格误差不超过 $1/200$，参考连接的曲率在一代十五个分量上合计不超过 $2.606 \times 10^6\,e^{-0.15069244\,d}$，任一正零点常数壳的完整测度曲率不超过 $1.184 \times 10^{16}\,e^{-0.003047586\,d}$。对称部分则不由手征投影与容许性条件决定：在不限定局域范围的容许参考测度类中，给参考测度乘以一个局域的规范不变相位，就能把对称部分放大到任意倍，并使其衰减慢于任一给定的率。因此对称部分须对所选的参考测度构造另行估计（[曲率部分的显式界与对称部分的任意性](https://github.com/the-omega-institute/trureturing-experiments/blob/c9b3a7d9d302879ba9a8d632ed831bdb31cb1dc3/experiments/ch39-omega-research/replay/%E5%A4%96%E5%B0%94%E6%B5%8B%E5%BA%A6%E6%B5%81%E7%9A%84%E6%9B%B2%E7%8E%87%E9%83%A8%E5%88%86%E6%98%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%B1%80%E5%9F%9F%E8%80%8C%E5%AF%B9%E7%A7%B0%E9%83%A8%E5%88%86%E5%8F%AF%E9%9A%8F%E5%8F%82%E8%80%83%E9%80%89%E6%8B%A9%E4%BB%BB%E6%84%8F%E6%94%BE%E5%A4%A7%E4%B8%94%E8%A1%B0%E5%87%8F%E4%BB%BB%E6%84%8F%E5%8F%98%E6%85%A2.md) · [常数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/c9b3a7d9d302879ba9a8d632ed831bdb31cb1dc3/experiments/ch39-omega-research/replay/ch39-shell-measure-curvature-locality.py)）。对称部分里与相位选取无关的那一部分可以单独定出：它随相位的变动是相位泛函的海森矩阵，不随相位改变的是它的旋度，而旋度恒等于曲率的一阶导数；在凸的或单连通的场区域上，对称部分模去相位海森矩阵后的等价类由旋度完全决定，全局情形未判定。曲率导数同样有与体积无关的显式界：参考端点上，三条链的十五个分量合计不超过 $7.929 \times 10^7\,e^{-0.07534622\,P}$，$P$ 为三个基点的周长，对一切相位选取成立；若直接计算指数而不采用粗放界 $e^{6b} \le 1/(1-6b)$，并完整计入多维链图卡上的全部同链碰撞情形（$10$ 个六预解项加上三方向同落一链时至多 $4$ 个五预解混合导数项，给出 $80\rho^6 e^{6b} + 16\rho^5 e^{4b} < 88\rho^6 e^{6b}$，因参考端点与常数壳上 $80 + 16/(\rho e^{2b})$ 分别小于 $86.344$ 与 $80.138$，均严格小于 $88$），则可将相位无关旋度前因子在全图卡范围内收紧为参考端点 **$6.84 \times 10^7\,e^{-0.075346220\,P}$** 与常数壳 **$1.514 \times 10^{19}\,e^{-0.001523793\,P}$**（追踪议题 `#2840`）。在纯超荷切片上平凡场的一个凸邻域内，若取沿每条射线平行输运的定相，超荷方向的参考对称部分不超过 $2.434 \times 10^{12}\,e^{-0.11301933\,d}$；但这条定相规则规范不变当且仅当十五分量加权的手征密度在该邻域上恒为零，小格点上的数值迹象指向它不为零，尚未证明。所以这些界还不是任何容许参考测度的对称部分常数，对所选构造的显式常数仍待给出（[对称部分的相位无关部分与射线定相](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/%E5%87%B8%E7%89%87%E4%B8%8A%E5%A4%96%E5%B0%94%E6%B5%8B%E5%BA%A6%E6%B5%81%E5%AF%B9%E7%A7%B0%E9%83%A8%E5%88%86%E6%A8%A1%E7%9B%B8%E4%BD%8DHessian%E7%94%B1%E6%9B%B2%E7%8E%87%E5%AF%BC%E6%95%B0%E5%86%B3%E5%AE%9A%E4%B8%94%E7%BA%AF%E8%B6%85%E8%8D%B7%E5%87%B8%E7%89%87%E4%B8%8A%E7%9A%84%E5%B0%84%E7%BA%BF%E5%AE%9A%E7%9B%B8%E5%8F%82%E8%80%83%E9%83%A8%E5%88%86%E4%BB%A5%E7%8E%87%E9%9B%B6%E7%82%B9%E4%B8%80%E4%B8%80%E4%B8%89%E6%8C%87%E6%95%B0%E5%B1%80%E5%9F%9F.md) · [常数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-measure-symmetric-part-ray-gauge.py)）。
 
+在各边长为 $2$ 的四维周期格上，取共同周期自旋边界，超荷链取单位，背景只含规范链。在 $G_6$ 的 $SO(3)\times SU(2)$ 子群中，轴 $0$ 和 $1$ 的周期切口处分别取色链 $\operatorname{diag}(1,-1,-1)$ 和 $\operatorname{diag}(-1,1,-1)$，其余色链取单位。两个矩阵交换，故色场平坦。将站点编号为 $s=8x_0+4x_1+2x_2+x_3$，下表每个四元组给出弱链 $U_{x\mu}=(aI_2+i(b\sigma_x+c\sigma_y+d\sigma_z))/2$。表外弱链均取单位。
+
+$$
+\begin{array}{cc|cc}
+(s,\mu)&(a,b,c,d)&(s,\mu)&(a,b,c,d)\\
+(1,1)&(1,1,-1,-1)&(9,0)&(1,-1,-1,1)\\
+(1,2)&(-1,-1,-1,1)&(9,2)&(0,2,0,0)\\
+(4,3)&(1,1,-1,1)&(14,0)&(-2,0,0,0)\\
+(7,1)&(0,0,0,2)&(14,1)&(-1,-1,1,-1)\\
+(8,0)&(-1,1,1,-1)&(14,2)&(0,0,2,0)
+\end{array}
+$$
+
+在质量为 $-1$ 的标准 Wilson 参考核中，令 $T_\mu$ 为正向协变平移，跨周期切口时计入边界相位。取 $\gamma_{0,1,2}=\sigma_x\otimes(\sigma_x,\sigma_y,\sigma_z)$、$\gamma_3=\sigma_y\otimes I_2$ 和 $\gamma_5=\sigma_z\otimes I_2$，外尔投影取正谱投影 $P=(I+\operatorname{sign}H)/2$。
+
+$$
+\begin{gathered}
+H=\gamma_5\left(-I+\sum_\mu B_\mu+i\sum_\mu\gamma_\mu S_\mu\right),\\
+B_\mu=I-\frac{T_\mu+T_\mu^\dagger}{2},\qquad S_\mu=\frac{T_\mu-T_\mu^\dagger}{2i}.
+\end{gathered}
+$$
+
+三条色本征线给夸克双重态在头两轴上的扭转 $(+,-),(-,+),(-,-)$，轻子双重态对应 $(+,+)$。按 $(+,+),(+,-),(-,+),(-,-)$ 的顺序，有限格复算给出的正谱秩为 $63,64,64,64$，四块的绝对谱隙均严格大于 $1/25$。等价地，每块的 $H-I/25$ 与 $H+I/25$ 均非奇异，正惯性数同为该块所列的秩。站点 $8$ 的 $0$–$3$ 弱面上，两条轴 $0$ 链互为负值，两条轴 $3$ 链均为单位，因此该面等于 $-I_2$，弱面误差的算子范数最大值为 $2$。 [弱链、谱惯性与基本面复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
+
+弱中心 $(I_3,-I_2)$ 逐链固定背景，在每个正谱双重态空间上作用为 $-I$，故在秩为 $r$ 的空间的最高外幂上作用为 $(-1)^r$。弱单态仅见平坦输运，仍有隙且中心作用为恒等。常投影像上的 $SU(2)$ 行列式字符为一。因此三份标准参考块在完整行列式线上给出 $(-1)^{3(63+64+64+64)}=-1$。等变截面在该背景的值必须等于自身的负值，因而只能为零。
+
+保持同一平坦色场，令弱面误差至多为 $\epsilon$。标量边界扭角在每个面上相消，因此不同轴的正、逆平移之间的交换子在所有扭角下范数均至多为 $\epsilon$。展开 $H^2$，由 $B_\mu^2+S_\mu^2=2B_\mu$ 得到单位项、六个反交换子 $\{B_\mu,B_\nu\}$ 和十八个异轴交换子项。令 $F_\mu=I-T_\mu$，则 $B_\mu B_\nu=F_\mu^\dagger B_\nu F_\mu/2+F_\mu^\dagger[F_\mu,B_\nu]/2$。首项半正定，次项范数至多为 $\epsilon$，加上伴随式便得每个反交换子的下界 $-2\epsilon I$。其余十八项各至多损失 $\epsilon$，所以在 $\epsilon\le1/200$ 时有 $H^2\ge(1-30\epsilon)I\ge(17/20)I$。 [小面误差下的 Wilson 谱隙估计](https://github.com/the-omega-institute/trureturing-experiments/issues/259#issuecomment-7254380823)
+
+正谱秩在连通的扭角环面上恒定，四个符号扭转在每份标准块中给出中心字符 $(-1)^{4r}=+1$。一般可容许 $G_6$ 规范场上的四维局域、规范等变手征测度仍待构造。
+
 **固定扇区计数下的指数。** 取一个对称排序的两步比较核，固定 $m=139/40$ 与 $1\le\lambda\le100$。取正整数 $B,M$，其中 $5$ 与 $M$ 互素。在四边长均为 $5M$ 的周期盒上，按 $12,13,14,23,24,34$ 的顺序取常曲率方格转数
 $$
 \frac{(1,Mx,My,Mz,Mw,0)}{M^2},
