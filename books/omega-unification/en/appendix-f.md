@@ -173,3 +173,44 @@ $$
 Interval bisection gives the rational endpoints $a=36786061517111560451456959/9671406556917033397649408$ and $b=294288492136892483611655687/77371252455336267181195264$, both strictly inside the displayed decimal interval. For $f=B/C$, outward-rounded bounds give $10^{-25}<f(a)<1.1\times10^{-25}$ and $-9\times10^{-27}<f(b)<-8\times10^{-27}$, with $-0.587<f^\prime<-0.586$ throughout $[a,b]$. [Full interval certificate and verifier](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774595)
 
 On the tighter interval from the bisection certificate the derivative of $B/C$ is about $-0.586243$ and strictly negative, so the zero is simple and locally unique. Here $C(m_*)\approx7.842479186\times10^{-6}$, the leading term of the second-moment difference $\Delta J_2$ remains $C(m_*)h^8$, and $\Delta J_2(h)/\Delta J_2(h/2)=256+O(h^4)$. Moving slightly across this midpoint changes the sign of the halving ratio's $h^2$ coefficient $192B/C$ from positive to negative. A Newton term with species-dependent weights requires the coefficients of the individual species.
+
+**Controlling the spacing correction with the squared-mass midpoint (hand derivation and interval calculation in the reduced model).** Fix the inverse cutoff at $1$ and take squared masses $z_i=m+(i-4)h$ with $i=0,\ldots,8$ and $0<h<m/4$. Set the bare vacuum term to zero and use the same positive real weights in the heat trace $H(t)$ and the proper-time integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. For sufficiently small spacing, the grid supports two positive spectra of total weight $27$ each that agree in the heat derivatives of orders $0$ through $4$ at $1$ and in $J_0,J_1$. The centered moment equations give a positive difference in their third integral,
+$$
+G(m,h)=h^8\bigl(C(m)+B(m)h^2+D(m)h^4+O(h^6)\bigr).
+$$
+The remainder is uniform near the midpoint $m_*\approx3.803589612392212389374497$ where $C>0$ and $B/C$ has a simple zero. The integral kernel and its spacing derivatives have a common exponentially decaying bound there. [Positive-spectrum construction and moment equations](https://github.com/the-omega-institute/trureturing-books/blob/7833d8d3d269b1a5b1e5e3648f8bcc8086000989/books/omega-unification/en/ch11-induced-gravity-and-dark-energy.md#L562-L588)
+
+Compare spacings $h$ and $h/2$ with a single squared-mass midpoint $m(h)=m_*+\lambda h^2$ for both gaps. Put $b=B/C$ and $d=D/C$. Division of the truncated series gives
+$$
+\frac{G(m,h)}{256G(m,h/2)}
+=1+\frac{3}{4} b(m)h^2+\left(\frac{15}{16}d(m)-\frac{3}{16}b(m)^2\right)h^4+O(h^6).
+$$
+Substitution gives $b(m(h))=b'(m_*)\lambda h^2+O(h^4)$, so the halving ratio is $256+K(\lambda)h^4+O(h^6)$, where $K(\lambda)=240d(m_*)+192b'(m_*)\lambda$. Using the moment derivative recurrence $M_j'(m)=-M_{j+1}(m)$ over the midpoint bracket gives $195.33240196<K(0)<195.33240200$ and $-112.55860971<K'(\lambda)<-112.55860968$. Dividing the underlying intervals locates the unique cancellation detuning at $1.7353839256<\lambda_*<1.7353839262$. The third-integral gap remains eighth order.
+
+At $\lambda=1$ and $\lambda=2$ the halving ratios approach $256$ from above and below, respectively. Solving directly for the spectral weights at $h=1/192,1/384,1/768$ reproduces the signs and gives extrapolated values near $82.77379229$ and $-29.78481741$ for the ratio deviations divided by $h^4$.
+
+## Finite-cap correction for earlier heat traces {#sec-ou-appf-finite-cap-correction}
+
+**Hand derivation (`ARGUED`).** For spectral measures with positive real weights, two balance readings fix the first heat trace $A=S(u_0)>0$ and the mean $m=S(u_0+h)/A\in(0,1)$ of $x=e^{-hy}$ under the normalized spectral weight $e^{-u_0y}/A$, with $h>0$. A mass cap $y\le Y$ gives $x\in[b,1]$, where $b=e^{-hY}$. Fix $0<p<r_0<u_0/h$ and put $a=r_0-p$ and $L=|\log b|$. Suppose the earlier calibration reading gives $\Delta_b=S(u_0-ph)/A-m^{-p}$ with $\Delta_b/b^a\to c>0$. Write the excess reading near the center as
+
+$$
+G_b(\xi)=S(u_0-h(r_0+\xi/L))/A-m^{-(r_0+\xi/L)}.
+$$
+
+Even for spectra whose central readings match exactly at each cap, with $G_b(0)\to\lambda\in(0,c)$, the first correction can have any limiting coefficient in $[0,(\lambda/a)\log(c/\lambda)]$. Uniformly on any fixed bounded interval of offsets,
+
+$$
+e^{-\xi}G_b(\xi)=G_b(0)-\xi K_b/L+O(L^{-2}).
+$$
+
+For the coefficient $K_b$, use the tangent remainder $D_q(x)=x^{-q}-m^{-q}+q m^{-q-1}(x-m)$ and put $z=\log(x/b)$ and $W=e^{-az}$. Since $E D_p=\Delta_b$, reweight the normalized spectrum by $D_p/\Delta_b$ and write $E_*$ for expectation under the new probability. With $C_b=\Delta_b/b^a$ and $\lambda_b=C_b E_*W$, the coefficient is $K_b=C_b E_*(Wz)$. As $x$ approaches zero, $D_q/D_p=x^{p-q}(1+O(x^p))$. On intervals away from zero, the second-order Taylor remainders bound the quotient uniformly and give a continuous extension at $m$. For $q=r_0+\xi/L$ this gives
+
+$$
+e^{-\xi}b^aD_q/D_p=W e^{-\xi z/L}+O(b^{\min(a,p)}).
+$$
+
+Since $Wz^2$ is bounded, expanding the exponential and integrating gives the stated correction with coefficient $K_b$ and $\lambda_b-G_b(0)=O(b^{\min(a,p)})$. Nonnegativity and concavity of $-W\log W$ give $0\le K_b\le(\lambda_b/a)\log(C_b/\lambda_b)$. If $\lambda=0$ or $\lambda=c$, then $K_b\to0$.
+
+To approach the upper endpoint, place the heavy layer at $x=kb$ and fit the mean and calibration by choosing the companion node and both weights. As $b\to0$, the heavy layer carries a fraction tending to $1$ of the calibration remainder. The central excess tends to $ck^{-a}$ and $K_b$ tends to $ck^{-a}\log k$. These limits are uniform on bounded intervals of $k\ge1$. Varying $k$ continuously matches any prescribed sequence of central readings with interior limit $\lambda$. To approach the lower endpoint, mix the spectra with heavy layers at $b$ and a fixed $d\in(0,m)$, choosing the mixture to match the central reading exactly. Both coefficients tend to zero. Mixtures of the two endpoint constructions fill the limiting interval.
+
+An additional reading $G_b(\eta)$ at a fixed $\eta\ne0$ estimates $K_b$ by $L(G_b(0)-e^{-\eta}G_b(\eta))/\eta$ and predicts the remaining normalized readings on any fixed bounded interval with error $O(L^{-2})$. For a finite integer example, take $(m,p,r_0,u_0/h)=(1/2,1,2,4)$, $b=2^{-64}$ and $\Delta_b=b$. For a heavy node $d$, use the companion $t=(m-d)/(1-d(2+b))$ and heavy thermal weight $(t-m)/(t-d)$. Compare the $d=2b$ spectrum with a mixture of the $d=b,1/4$ spectra that matches its central reading, then clear denominators in the raw weights with a common factor. The two spectra have positive integer multiplicities and match four readings exactly. At $\eta=\log 2$, rational root enclosures give slopes of approximately $0.344704$ and $0$.
