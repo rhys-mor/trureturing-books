@@ -145,13 +145,50 @@ For $7\le d\le12$, at most $18$ real constraints give real rank at most five. At
 
 For $20\le d\le24$, there are at most $36$ real constraints. Only full support at $d=24$ can reach $36=8\cdot9/2$, where the real equality argument still gives rank at most seven. At rank seven, $\dim L\ge21-11=10$ gives a drop to rank five. At rank six, $\dim L\ge15-11=4$ allows a single drop. At $d=20$ with $k\le18$, there are at most $28$ real constraints, with equality only at $k=18$. The real rank is then at most six and the nine imaginary constraints again allow rank four. Exchanging the two bases gives these same bounds when the coordinate probabilities have reflection symmetry.
 
+**Rank bounds with zero Fourier probabilities (hand derivation).** Suppose the reflection-symmetric $q$ is positive on $s$ reflection orbits, of which $b$ contain two frequencies. Zeros confine the state's range to the complexification of the real space $W$ of vectors vanishing on the zero coordinates and zero Fourier frequencies. There are at most $k+s-1$ real constraints on symmetric matrices supported in $W$, since both readouts sum to the same trace. The skew perturbations have at most $b$ constraints, one for the difference within each occupied pair. At frequencies fixed by reflection the perturbation's readout vanishes automatically.
+
+If $d\le22$, $k+s\le29$, and $b\le9$, rank four suffices. With fewer than $28$ real constraints, one can first take real rank at most six. If the count reaches $28$, then $k+s=29$ and the real dimension of $W$ is at least $k+2s-2-d\ge s+5>7$, since there are at most two fixed frequencies. Apply the real equality argument inside $W$, using the projection of a coordinate vector with positive population in place of the coordinate vector itself. This again gives real rank at most six. At rank six the skew space has dimension at least $15-9=6$, giving a drop of two. At rank five it has dimension at least $10-9=1$, giving a drop of one. Thus in dimension twenty, rank four suffices even with full coordinate support when $q$ is positive on at most nine reflection orbits.
+
+**When both readouts have reflection symmetry (hand derivation).** If $p_j=p_{-j}$ and $q_\ell=q_{-\ell}$, average a state under conjugation and index reflection to obtain real symmetric blocks on the even and odd reflection subspaces of $W$. Let $u$ count the occupied reflection orbits of $p$. There are at most $u+s-1$ real constraints, so a real extreme point has even and odd block ranks $r_+,r_-$ satisfying
+
+$$
+\frac{r_+(r_++1)}{2}+\frac{r_-(r_-+1)}{2}\le u+s-1.
+$$
+
+Concatenate the real Gram factors of the two blocks into $D$ and perturb to $D(I+iK)D^{\mathsf T}$ with real skew-symmetric $K$. Real even vectors have real Fourier coefficients, and real odd vectors have purely imaginary coefficients. Thus the within-block parts of $K$ preserve both readouts. Two-dimensional rotations of equal frequency reduce each block to half its original rank rounded up. For $d\le22$, we have $u+s-1\le23$. The only rank pairs whose rounded halves sum to more than four are $(3,5)$ and $(5,3)$.
+
+In those cases put the five-column factor first. The $5\times3$ cross block $B$ of $K$ faces at most ten real constraints, one for each pair of opposite nonfixed Fourier indices. The coordinate populations are preserved automatically, so admissible $B$ form a real space of dimension at least five. Choose a five-dimensional subspace. If the smallest singular value were simple throughout its projective space $\mathbb{RP}^4$, its right singular line $\ell$ would form a line bundle. Write $\gamma$ for the tautological line and $x=w_1(\gamma)$. Each matrix is injective on $\ell^\perp$ and changes sign when the representative changes sign, giving a bundle injection $\ell^\perp\to\gamma^{\oplus5}$. The rank-three quotient has total Stiefel–Whitney class $(1+x)^5w(\ell)$. Its degree-four part is $x^4\ne0$ since $\binom{5}{4}$ is odd and $\binom{5}{3}$ is even. The rank-three quotient cannot have this class, so some nonzero $B$ has its two smallest singular values equal.
+
+Scale that $B$ to singular values $1,t,t$ with $0\le t\le1$. In singular-vector coordinates use a quarter-turn on the two directions corresponding to singular value one. With $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, use the following block on the four directions corresponding to $t,t$.
+
+$$
+\begin{pmatrix}\sqrt{1-t^2}\,J&tI_2\\-tI_2&-\sqrt{1-t^2}\,J\end{pmatrix}.
+$$
+
+Use $J$ on the two remaining directions of the five-dimensional block. The resulting $K$ has the prescribed cross block and satisfies $K^2=-I_8$. This makes $I+iK$ positive semidefinite of rank four. Thus with reflection symmetry in both readouts, the rank-four bound holds on arbitrary coordinate supports for $d\le22$.
+
 A uniform Fourier readout can force rank three in dimensions $7$ through $12$ with large weights on $\{0,1,3\}$, and rank four in dimensions $13$ through $19$ with large weights on $\{0,1,4,6\}$. In dimensions $21$, $23$, and $24$, the cores $\{0,1,4,14,16\}$, $\{0,1,3,8,14\}$, and $\{0,1,3,9,20\}$, respectively, force rank five because each core has twenty distinct nonzero directed differences. The principal-block argument permits sufficiently small positive weights on any additional sites. For seven, eight, or nine consecutive coordinates, the largest minimum rank that a uniform readout can force rises from three to four at dimension thirteen. For those three consecutive supports with $d\ge13$, $k+m$ is at most $19$, $22$, and $25$, respectively. The rank bound with the square case at $25$ keeps the largest minimum rank at four.
+
+**Half-periodic readouts in dimensions twenty and twenty-two (hand derivation).** Let $d=2n$ with $n=10$ or $11$, and suppose $q_\ell=q_{-\ell}=q_{\ell+n}$. The half-period condition sets every odd lag coefficient to zero. Average a realization with its conjugate and retain its principal blocks on the even and odd coordinates. Each real block gives a reflection-symmetric Fourier readout on a copy of $\mathbb Z_n$. Apply the rank-three bound above to each block, keeping its own populations and Fourier coefficients. Write the resulting blocks as $UU^*$ and $VV^*$ with three columns in each factor after padding. A block of trace zero uses the zero factor.
+
+Put $B=\operatorname{diag}(U,V)$ and couple the two factors by taking
+
+$$
+B\begin{pmatrix}I_3&C\\ C^*&I_3\end{pmatrix}B^*,
+\qquad C\in\mathbb C^{3\times3}.
+$$
+
+The diagonal blocks alone determine the coordinate populations and the even lag coefficients. The odd lags give at most $n$ real homogeneous constraints on $C$. There are $n$ odd lags, opposite lags have conjugate coefficients, and a self-inverse lag contributes one real condition. Thus the real dimension of the solution space is at least $18-n\ge7$.
+
+Every seven-dimensional real subspace of $\mathbb C^{3\times3}$ contains a nonzero $C$ with at least two largest singular values equal. If the top singular value were simple throughout the unit sphere $S^6$ of such a subspace, its top right singular lines would form a complex line bundle. Since $H^2(S^6;\mathbb Z)=0$, choose a continuous unit vector $v(C)$ in that line. The right singular lines at $C$ and $-C$ coincide, so $v(-C)=e^{i\theta(C)}v(C)$, with a continuous real phase $\theta$ by simple connectivity. Applying this relation twice gives $\theta(C)+\theta(-C)=2\pi k$ for a fixed integer $k$. Then $w(C)=e^{i\theta(C)/2}v(C)$ has antipodal sign $(-1)^k$, and its left singular vector $Cw(C)/\|C\|$ has the opposite sign. One of these unit vectors gives a continuous odd map $S^6\to S^5$, contradicting the Borsuk–Ulam theorem.
+
+Take such a $C$ in the solution space and scale its operator norm to one. The middle matrix has eigenvalues $1\pm\sigma_j(C)$, so it is positive semidefinite with at least two zero eigenvalues. Rank at most four therefore suffices. In particular, the largest minimum rank that a uniform Fourier readout can force is four in both dimensions twenty and twenty-two, since the distinct directed differences of $\{0,1,4,6\}$ force rank four.
 
 **A rank-five witness in dimension twenty-two (hand derivation).** On $S=\{0,1,2,6,9,11\}$ take populations $(1,1,1,1,1,4)/9$ in that order. Let the first five rows of $Y$ be the five orthonormal coordinate vectors and let the sixth row be $-2$ times the first. The state $YY^{\mathsf T}/9$ has just one nonzero off-diagonal pair, joining $0$ to $11$ and giving the lag-eleven coefficient $-4/9$. Its Fourier probabilities $q_\ell=(1-4(-1)^\ell/9)/22$ are strictly positive and reflection symmetric.
 
 In every realization, only the pair $0,11$ contributes to lag eleven. The real part of its entry must be $-2/9$, reaching the Cauchy–Schwarz bound on its modulus. Thus in any Gram decomposition the row for site eleven is $-2$ times the row for site zero. Write the realization as $YHY^{\mathsf T}$ with $H$ indexed by $0,1,2,6,9$ and diagonal entries $1/9$. Lags three, four, six, seven, eight, and ten force $H_{96},H_{62},H_{60},H_{92},H_{91},H_{01}$, respectively, to vanish. Lag one then gives $H_{21}=0$, and lag five gives $H_{61}=0$. Lags two and nine give $H_{20}-2H_{09}=0$ and $H_{90}-2H_{02}=0$, respectively. Hermitian symmetry gives $H_{02}=H_{90}=0$. Thus $H=I_5/9$, and the unique realization has rank five.
 
-Reflection-symmetric readouts therefore force minimum rank five in each dimension from $21$ through $24$. Over arbitrary supports the largest minimum rank is between four and five for reflection-symmetric readouts in dimension $20$ and for uniform readouts in dimension $22$.
+Reflection-symmetric readouts therefore force minimum rank five in each dimension from $21$ through $24$. For general reflection-symmetric readouts in dimension $20$, the largest minimum rank over arbitrary supports is between four and five.
 
 ## D.3 Pure-State Radius on Three Sites and Minimum Rank on Four Consecutive Sites {#sec-ou-appd-three-site-radius}
 
