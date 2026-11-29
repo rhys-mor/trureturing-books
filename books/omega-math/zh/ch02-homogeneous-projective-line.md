@@ -208,7 +208,7 @@ $$
 < \left(1+\frac{18197}{10000z}\right)^2.
 $$
 
-这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
+这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [下界的整数穷举](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4)
 :::
 
 ::: {.film src="the-line-that-closes"}
