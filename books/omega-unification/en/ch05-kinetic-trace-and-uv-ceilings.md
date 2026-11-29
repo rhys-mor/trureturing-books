@@ -48,6 +48,18 @@ Put $g(x)=x^{-p}$ and $f(x)=x^{-r}$. The chord of $g$ through $b,t$ has value $R
 
 For $u_0=3h$, $p=1$, $r=2$, $m=1/2$, $b=1/16$ and $\Delta=1/8$, the reading $S(2h)/A=17/8$ gives the sharp interval $[149/32,2911/448]$ for $S(h)/A$. The endpoint spectra use $(4/9,1)$ and $(1/16,56/111)$, respectively. Interpolating at $1$ with tangency at $4/9$ gives the lower bound by the same argument. With $A=19694080$, both spectra have positive integer multiplicities, so three identical readings allow two different values at the independent cutoff.
 
+**Prediction intervals as a third heat reading leaves the endpoint chord (hand derivation, `ARGUED`).** Suppose the spectral weights are nonnegative and cutoff-independent, and the squared mass ratio satisfies a fixed cap $0\le y\le Y<\infty$. The first two readings give $0<A=S(u_0)<\infty$ and the mean $m=S(u_0+h)/A$ of the thermal probability, with $h>0$, $x=e^{-hy}\in[b,1]$, $b=e^{-hY}$ and $b<m<1$. The third reading corresponds to $g(x)=\operatorname{sgn}(q(q-1))x^q$, where $q\ne0,1$ and $u_0+qh>0$, so $g''>0$. For a function $k$, let $C_k$ be the chord through its values at $b,1$ and set $H_k=C_k-k$. The third reading gives a deficit $\delta=C_g(m)-E g=E H_g$ from its chord bound. At $\delta=0$, the mean uniquely determines the thermal weights at the two endpoints.
+
+For a twice continuously differentiable probe $f$, put $R=H_f/H_g$, using the ratio of one-sided derivatives at each endpoint. Write $r_-,r_+$ for its minimum and maximum on $[b,1]$. For sufficiently small $\delta\ge0$, the sharp interval for the normalized probe reading $E f$ has width
+
+$$
+(r_+-r_-)\delta+O(\delta^2).
+$$
+
+Since $E f=C_f(m)-E H_f$, integrating $r_-H_g\le H_f\le r_+H_g$ bounds the interval from both sides. To approach either bound, add weight $w=\delta/H_g(t)$ at an interior point $t$, subtracting $w(1-t)/(1-b)$ and $w(t-b)/(1-b)$ from the weights at $b,1$ to preserve total weight and mean. At an interior extremum, take $t$ equal to that point. For small deficits the endpoint weights stay nonnegative and the corresponding bound is attained. At a cap endpoint, fix a positive $w$ smaller than either original endpoint weight. The nonzero derivative of $H_g$ there gives a point $t$ at distance $O(\delta)$ from that endpoint. The ratio $R$ is Lipschitz up to the endpoints, so the constructed reading misses the bound by at most $O(\delta^2)$. The opening coefficient is zero exactly when $f\in\operatorname{span}\{1,x,g\}$.
+
+For the fourth heat reading with equally spaced cutoffs, take $b=1/4$, $m=1/2$, $\delta=1/32$ and $u_0=h$. Use integer multiplicities $924,176$ at $x=1/4,7/8$ and $896,105$ at $x=5/16,1$. Both towers give the same first three raw readings $385,385/2,4235/32$, while their fourth readings differ by $3465/512$. With exact calibrations, a fourth reading with absolute error strictly below $3465/1024$ distinguishes these two towers.
+
 Whenever continuous-arc spectra are compressed to finite subdivisions or quadratic moment inequalities are minimized over an internal variable, the core algebraic move is completing the square. Its exact rational form is certified in Lean 4:
 
 ::: {.theorem #thm-ou-ch05-rational-schur title="Rational Schur Completion and Attained Positive-Pivot Minimum" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min"}
