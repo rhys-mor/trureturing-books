@@ -253,20 +253,25 @@ $$
 \ge\frac{(L_H-a)^2}{L_H+a}.
 $$
 
-逆平方加权的严格分布函数为 $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$，其中 $0<s\le1$，并取 $Q_H(0)=0$。
+在截止高度 $H$ 以上按 $\gamma^{-2}$ 赋权，令 $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$，$0<s\le1$。光滑计数 $c\,m$ 给出的分布是 $P_H(s)=s+s\log(1/s)/L_H$。两函数在零点均取零。分子和分母都含有 $H/s$ 以上的尾质量，把这段共同的计数余项合并后再估计。写 $p=P_H(s)$、$r(y)=R_W(H/y)/(cH/y)$，则 $|r|\le a$。在分部求和式中换元 $y=H/t$，得到
 
 $$
 \begin{aligned}
-\left\|Q_H-P_H\right\|_\infty&\le\frac{2E}{M_H},\\
-P_H(s)&=s+\frac{s\log(1/s)}{L_H}.
+(L_H+\delta_H)(Q_H(s)-p)
+={}&p\,r(1)-s\,r(s)\\
+&+2(1-p)\int_0^s r(y)\,dy-2p\int_s^1 r(y)\,dy .
 \end{aligned}
 $$
 
-这里 $P_H(s)=sL_{H/s}/L_H$ 在 $[0,1]$ 上由 $0$ 递增至 $1$，在 $s=0$ 处按连续延拓取值。归一化后，分子误差为 $s\delta_{H/s}-P_H(s)\delta_H$，分母 $HS_W(H)/c$ 至少为 $M_H$。若 $L_H>E$，先前的分部求和也给出较简便的下界 $L_H-E$。取严格或含端点的分布函数，与连续比较函数的上确界距离相同。因此，加权分布到均匀分布的 Kolmogorov 距离 $D_H$ 满足
+因 $0\le p\le1$，右端绝对值至多为 $a(3s+3p-4sp)$。括号内等于 $9/4+(p-s)^2-(p+s-3/2)^2$，而 $0\le p-s\le1/(eL_H)$。记 $D_H$ 为加权分布到均匀分布的 Kolmogorov 距离。严格和含端点的分布函数到连续函数的上确界距离相同，且 $\sup_s(P_H(s)-s)=1/(eL_H)$，故
 
 $$
-\left|D_H-\frac{1}{eL_H}\right|\le\frac{2E}{M_H}.
+\left|D_H-\frac{1}{eL_H}\right|
+\le\|Q_H-P_H\|_\infty
+\le\frac{a}{M_H}\left(\frac94+\frac{1}{e^2L_H^2}\right).
 $$
+
+当 $L_H>3a$ 时，也可用较简便的分母 $L_H-3a$。在只给定两条计数界的正测度中，$a/L_H$ 的首项系数 $9/4$ 最优。固定 $a>0$，取 $s=3/4$。在 $H$ 处放质量 $A_+(H)$，让计数保持到前述交点 $X$，再沿 $A_-$ 增长，到 $(1+1/L_H)H/s$ 处跳回 $A_+$ 并沿它增长。因 $A_-'(t)\ge c(L_H-1-a)$，充分大的 $H$ 满足 $0\le X/H-1\le2a/(L_H-1-a)$。于是 $r(1)=a$、$r(s)=-a$，随 $H\to\infty$，$r(y)$ 在 $(0,s)$ 上逐点趋于 $a$，在 $(s,1)$ 上逐点趋于 $-a$。代入上式，用 $p\to s$ 及 $|\delta_H|\le3a$，得到 $L_H(Q_H(s)-p)/a\to6s-4s^2=9/4$。此构造允许自由放置质量。 [单一测度的锐性构造、固定阈值的精确上下界与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7252998454)
 
 **对数高度平均下的一阶偏差（手工推导）。** 第 2 章固定哈尔窗的线性计数余项（论证见下文）给出常数 $E$，使所有充分大的 $x$ 都满足 $|\delta_x|\le E$。取 $X>1$ 使此界在 $x\ge X$ 成立且 $L_X>E$，记 $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$。对 $0<s\le1$ 令 $u=\log(1/s)$。尾质量的比值给出恒等式
 
@@ -323,10 +328,10 @@ $$
 由于 $B(t)/t$ 在该范围内递减，可取 $c=1/(2\pi)$ 与 $b_H=B(H)/H$。在 $H=10^6$ 时，这一全环面基准推出
 
 $$
-0.0283138<D_H<0.0283806.
+0.02833468<D_H<0.02835970.
 $$
 
-这是全谱基准。对第二章的固定哈尔窗，黎曼假设下可在所有 $H\ge1$ 取 $b_H=12$（收紧早先的 $49$、$175$、$674$、$2730$ 与 $5400$ 界；[证明与证书附录 #3378](https://github.com/the-omega-institute/trureturing-books/issues/3378#issuecomment-7252135566)）。代入 $c=1/(4\pi^2)$ 得 $a=48\pi^2$。因此 $L_H\ge96\pi^2$ 时，严格尾质量至少为主项 $cL_H/H$ 的六分之一，$L_H\ge144\pi^2$ 时至少为三分之一（两者分别对应 $a/L_H\le1/2$ 与 $a/L_H\le1/3$），且当 $H>H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$ 时绝对误差尾包络为正，当 $T>2\pi\exp(48\pi^2+1)$ 时有 $cm(T)>12T$。[附录 C.2 的显式余项](appendix-c.md#带限夹逼和求和常数) · [Hasanalizade、Shen 与 Wong，《Counting zeros of the Riemann zeta function》（2022），推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
+这是全谱基准。对第 2 章的固定哈尔窗，取 $b_H=\sup_{t\ge H}|R_W(t)|/t$。附录 C.2 在黎曼假设下给出 $\limsup_{t\to\infty}|R_W(t)|/t<0.19334$。因 $c=1/(4\pi^2)$，上式推出 $\limsup_{H\to\infty} L_H\|Q_H-P_H\|_\infty<9\pi^2\cdot0.19334<17.174$。同一假设下，所有 $H\ge1$ 均可取统一计数界 $b_H=12$（收紧早先的 $49$、$175$、$674$、$2730$ 与 $5400$ 界；[证明与证书附录 #3378](https://github.com/the-omega-institute/trureturing-books/issues/3378#issuecomment-7252135566)）。代入 $c=1/(4\pi^2)$ 得 $a=48\pi^2$。因此 $L_H\ge96\pi^2$ 时，严格尾质量至少为主项 $cL_H/H$ 的六分之一，$L_H\ge144\pi^2$ 时至少为三分之一（两者分别对应 $a/L_H\le1/2$ 与 $a/L_H\le1/3$），且当 $H>H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$ 时绝对误差尾包络为正，当 $T>2\pi\exp(48\pi^2+1)$ 时有 $cm(T)>12T$。[附录 C.2 的显式余项](appendix-c.md#带限夹逼和求和常数) · [Hasanalizade、Shen 与 Wong，《Counting zeros of the Riemann zeta function》（2022），推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
 
 **起始高度 $H=100$ 的入窗读数（`CERT / ARGUED`）。** 记 $s=H/\gamma$。若 $s$ 均匀分布，单位尺度核 $(1+s^2)^{-1}$ 的均值为 $\pi/4$。对第 2 章的实际相位窗，区间运算与全谱尾界给出
 

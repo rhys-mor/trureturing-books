@@ -833,7 +833,7 @@ The flat-character count above fixes the continuous background. The fermion inte
 In the massless limit, the independent positive-chirality variables and the negative-chirality dual variables give a full Euclidean quadratic operator with off-diagonal blocks $D$ and its negative complex transpose. The nullity has the parity of $\dim\ker D+\dim\operatorname{coker}D$, which equals the total chiral index modulo two. Substituting the field representations into the index formula gives (hand derivation)
 
 $$
-I_{\rm all}=46\,\frac{\langle c^2,[M]\rangle-\sigma}{8}
+I_{\mathrm{all}}=46\,\frac{\langle c^2,[M]\rangle-\sigma}{8}
   +\big\langle 466c^2+96c\ell+12(\ell^2-c_2(E)-c_2(W)),[M]\big\rangle .
 $$
 

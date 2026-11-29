@@ -833,7 +833,7 @@ $$
 在无质量端，独立的正手征变量与负手征对偶变量给出完整欧氏二次算符，非对角块是 Dirac 算符 $D$ 及其负复转置。核维数的奇偶由 $\dim\ker D+\dim\operatorname{coker}D$ 给出，等于总手征指标模二。把该谱的场表示逐项代入指标，得到（手工推导）
 
 $$
-I_{\rm all}=46\,\frac{\langle c^2,[M]\rangle-\sigma}{8}
+I_{\mathrm{all}}=46\,\frac{\langle c^2,[M]\rangle-\sigma}{8}
   +\big\langle 466c^2+96c\ell+12(\ell^2-c_2(E)-c_2(W)),[M]\big\rangle .
 $$
 
