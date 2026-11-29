@@ -219,6 +219,46 @@ Here $K=LL^{\mathsf T}$, where $L$ is the real matrix of the map from $u$ to $v_
 
 For instance, with $A=D=b=1$, $\alpha=0$, and $\beta=7/5$, take $M_{03}=4/5$ and $M_{13}=3/5$ for a rank-two realization. All five Fourier probabilities are positive because the inverse Fourier numerator is bounded below by $3-2|\beta|=1/5$. In dimension six, the same populations and lag-two coefficient would require $M_{13}=7/5$, exceeding the Cauchy–Schwarz bound of $1$. These are hand derivations for the finite model.
 
+### D.3.5 Feasibility and the Pure-State Bound in Dimension Four {#sec-ou-appd-four-dimensional-fourier}
+
+In $\mathbb Z_4$, take populations $(a,b,c,d_0)$ and keep the unnormalized Gram matrix $M$. Put $u=M_{02}$ and $v=M_{13}$. The measured lags are $\alpha=M_{01}+M_{12}+M_{23}+M_{30}$ and $\beta=2\operatorname{Re}(u+v)$. Group the even and odd coordinates into pairs and take normalized sums and differences within each pair. Denote the transformed even and odd principal blocks by $P,Q$ and the even-to-odd block by $X$. With $x=\operatorname{Re}\alpha/2$ and $y=\operatorname{Im}\alpha/2$, we have $x=\operatorname{Re}X_{11}$ and $y=\operatorname{Im}X_{22}$, using block indices starting at $1$.
+
+A common state exists exactly when some $u,v$ satisfy $|u|^2\le ac$, $|v|^2\le bd_0$, $2\operatorname{Re}(u+v)=\beta$, and the three real inequalities
+
+$$
+\begin{aligned}
+m&=P_{11}Q_{11}-x^2\ge0,\\
+n&=P_{22}Q_{22}-y^2\ge0,\\
+\bigl|xy+\operatorname{Im}(P_{12}\bar Q_{12})\bigr|
+ &\le \sqrt{\det P\,\det Q}+\sqrt{mn}.
+\end{aligned}
+$$
+
+With $P,Q$ fixed, positivity is equivalent to $X=P^{1/2}KQ^{1/2}$ for a contraction $K$, including singular principal blocks. For real $\xi,\eta$, the support function in direction $(\xi,\eta)$ is the trace norm of $P^{1/2}\operatorname{diag}(\xi,i\eta)Q^{1/2}$. The linear image of the contraction ball is compact, convex, and centrally symmetric, so the support inequalities can be squared. The squared trace norm of a two-by-two matrix is the sum of its squared singular values plus twice the modulus of its determinant. Expanding for the two signs of $\xi\eta$ gives two conditions of the form $m r^2+2h rs+n s^2\ge0$ for $r,s\ge0$. Together they yield the displayed inequalities.
+
+The two imaginary parts can be eliminated, leaving a search over the real number $r=\operatorname{Re}u$ with $s=\operatorname{Re}v=\beta/2-r$. Impose $|r|\le\sqrt{ac}$ and $|s|\le\sqrt{bd_0}$ and put
+
+$$
+R=\sqrt{ac-r^2},\quad T=\sqrt{bd_0-s^2},\quad
+f=(a-c)/2,\quad g=(b-d_0)/2.
+$$
+
+The first two quantities $m,n$ depend only on $r,s$. When $m,n\ge0$, the third inequality holds for some allowed imaginary parts exactly when $|xy|\le\sqrt{mn}+\Phi$, where
+
+$$
+\Phi=
+\begin{cases}
+\sqrt{(R^2+f^2)(T^2+g^2)}, & |fg|\le RT,\\
+|f|T+|g|R, & |fg|>RT.
+\end{cases}
+$$
+
+For imaginary parts $u_1,v_1$, the third inequality permits $xy$ in an interval centered at $g u_1-f v_1$ with radius $\sqrt{mn}+\sqrt{(R^2-u_1^2)(T^2-v_1^2)}$. The centers fill an interval, and each permitted interval contains its center, so their union is an interval. Symmetry determines one endpoint from the other. At fixed $|u_1|=t$, Cauchy–Schwarz reduces the maximum defining $\Phi$ to maximizing $|g|t+T\sqrt{R^2+f^2-t^2}$ for $0\le t\le R$. Its unconstrained maximizer lies in this interval when $|fg|\le RT$. In the other case the maximum occurs at $t=R$. The formulas also hold when a radius or coefficient vanishes.
+
+The four populations and three real Fourier constraints give a realization of rank at most two whenever feasible. To test rank one, use the same real search interval with both $P,Q$ of rank at most one. This restricts the imaginary parts to $\pm R$ and $\pm T$. If both blocks are nonzero, write $P=pp^*$ and $Q=qq^*$ and check whether $X=zpq^*$ for some $|z|=1$ gives the prescribed $x,y$. If one block vanishes, the test requires $x=y=0$ and rank one for the other block.
+
+For strictly positive populations and a uniform Fourier readout, a pure state exists exactly when $|(a-c)(b-d_0)|\le4\sqrt{abcd_0}$. Here $x=y=\beta=0$. When both blocks have rank one, the real-linear map from $z$ to $(\operatorname{Re}X_{11},\operatorname{Im}X_{22})$ has a unit vector in its kernel exactly when $\operatorname{Re}(P_{12}\bar Q_{12})=0$. This real part is $(a-c)(b-d_0)/4+\operatorname{Im}u\,\operatorname{Im}v$. Let $r=\operatorname{Re}u=-\operatorname{Re}v$. As $r$ increases from $0$ to $\min(\sqrt{ac},\sqrt{bd_0})$, the absolute product of the imaginary parts decreases continuously from $\sqrt{abcd_0}$ to zero, with either sign available. For example, $(9,9,1,1)$ exceeds the pure-state bound. Taking $u=v=3i$ and a zero even-to-odd block gives a rank-two witness with uniform readout. These are hand derivations for the finite model.
+
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
 
 The smallest cyclic dimension for fourteen sites is $183$. Fourteen sites need $14\cdot13$ distinct nonzero differences, and the support $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ in $\mathbb Z_{183}$ realizes them all. For fifteen sites, the smallest dimension lies in $[223,255]$. The upper witness in $\mathbb Z_{255}$ is $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$, with $210$ distinct directed differences.

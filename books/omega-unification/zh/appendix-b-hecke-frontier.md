@@ -38,3 +38,82 @@ $$
 新边界由不满足共轭不变性的角色给出。若 $\psi^\tau\ne\psi$，诱导表示限制回 $G_K$ 后为被 $\tau$ 交换的两条不同特征线。因此它没有 $G_{\mathbb Q}$ 不变的一维子空间，是不可约的二面体型表示，不能使用上述两条狄利克雷特征线的分解。这些 Hecke/Artin 情形仍需临界带零点控制；特殊值非消失与上述二次 $\zeta_K$ 特例都不补上这一步，也不推出零点单重性。
 
 因此，把提升公式中带非零权重的角色直接换成有限阶 $\psi$，不能沿用原假设；若要经变权角色的特殊值逼近有限阶角色，还须另证极限、周期与分母控制。现有特殊值与体积机制服务于约 $76\,000$ 行紧凑证明的 Dirichlet GRH 终局，尚未给出一般 Hecke $L$ 函数的临界带零点控制，也不构造以黎曼零点为谱的自伴算子或单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
+
+## 三次域的二面体例子 {#sec-ou-appb-cubic-hecke}
+
+上述边界可以用一个具体数域检验。以下为手工推导（`ARGUED`），使用 Milne [Class Field Theory, VIII §10](https://www.jmilne.org/math/CourseNotes/CFT.pdf) 的 Artin $L$ 函数诱导性质。取 $f(x)=x^3-x-1$，$\alpha$ 为其实根，$F=\mathbb Q(\alpha)$。有理根只能为 $\pm1$，二者均非根；故 $f$ 不可约。三次多项式的判别式为
+
+$$
+\operatorname{disc}(f)=-4(-1)^3-27(-1)^2=-23.
+$$
+
+它平方自由，故整环指数为 $1$，$\mathcal O_F=\mathbb Z[\alpha]$。分裂域 $H$ 的群是 $S_3$：不可约性给出传递性，非平方判别式排除 $A_3$。其二次子域为 $K=\mathbb Q(\sqrt{-23})$；$H/K$ 为循环三次扩张。
+
+唯一可能分歧的有限素数为 $23$。模 $23$ 有 $f=(x-3)(x-10)^2$，而 $23\nmid6$，故在分裂域中的惯性群由一个换位生成。它与 $A_3=\operatorname{Gal}(H/K)$ 交于单位元，所以 $H/K$ 在有限处无分歧；$K$ 只有复无穷处。约化正定本原二元二次型满足 $a\le\sqrt{23/3}<3$；逐项列出恰得 $(1,1,6),(2,1,3),(2,-1,3)$，故 $h_K=3$。类域论于是将 $H$ 识别为 $K$ 的 Hilbert 类域。取任意非平凡类角色 $\psi$，其阶为 $3$；共轭把理想类取逆，故 $\psi^c=\psi^{-1}\ne\psi$。按上面的下降条件，它不是 Dirichlet 角色的范数拉回。
+
+**三次域、Hecke 与 Artin 三种读法。** $S_3$ 在三根上的置换表示分成平凡线与二维标准表示 $\rho$，而 $\rho=\operatorname{Ind}_{G_K}^{G_{\mathbb Q}}\psi$。两种二维表示在单位元、换位、三循环上的迹均为 $2,0,-1$，故上述识别成立。Artin 因子化与诱导不变性给出
+
+$$
+\zeta_F(s)=\zeta(s)L(s,\rho)
+          =\zeta(s)L_K(s,\psi).
+$$
+
+先在 $\operatorname{Re}s>1$ 比较 Euler 乘积，再由亚纯延拓延伸；$\psi$ 非平凡，故 Hecke 理论给出 $L_K(s,\psi)$ 的整函数性。为看清未分歧的局部因子，令 $t=p^{-s}$：
+
+| $f$ 模 $p\ne23$ 的不可约因子次数 | Frobenius 型 | $L_p(s,\rho)=\zeta_{F,p}/\zeta_p$ |
+| --- | --- | --- |
+| $1+1+1$ | 单位元 | $(1-t)^{-2}$ |
+| $1+2$ | 换位 | $(1-t^2)^{-1}$ |
+| $3$ | 三循环 | $(1+t+t^2)^{-1}$ |
+
+$K$ 中惰性的素数对应换位，其唯一素理想范数为 $p^2$，且 Frobenius 平方为 $1$，给出中间一行。分裂素数对应单位元或三循环；两个素理想上的 $\psi$ 值互逆，给出另两行。
+
+**分歧处不能遗漏。** 在 $23$ 处，$\mathcal O_F=\mathbb Z[\alpha]$ 使上述模素数分解给出两个剩余次数为 $1$ 的素理想，其中一个分歧，故 $\zeta_{F,23}=(1-23^{-s})^{-2}$。在 $K$ 中唯一的素理想 $\mathfrak p=(\sqrt{-23})$ 是主理想，故 $\psi(\mathfrak p)=1$，于是
+
+$$
+\frac{\zeta_{F,23}(s)}{\zeta_{23}(s)}
+=L_{K,23}(s,\psi)=(1-23^{-s})^{-1}.
+$$
+
+也可直接在 Artin 表示上核对。令 $V=\{(z_1,z_2,z_3)\in\mathbb C^3:z_1+z_2+z_3=0\}$，把惯性生成元记为 $(12)$，则 $V^{I_{23}}=\mathbb C(1,1,-2)$。惯性在分解群 $D_{23}$ 中正规，而换位子群在 $S_3$ 中的正规化子就是自身，故 $D_{23}=I_{23}$。Frobenius 在这条不变线上作用为 $1$，于是局部定义给出
+
+$$
+L_{23}(s,\rho)
+=\det\bigl(1-23^{-s}\rho(\operatorname{Frob}_{23})\mid V^{I_{23}}\bigr)^{-1}
+=(1-23^{-s})^{-1}.
+$$
+
+这里 $\operatorname{Frob}_{23}$ 表示 $D_{23}/I_{23}$ 的任一提升；只有在惯性不变空间上，其作用才与提升的选择无关。不能把全体二维空间上的换位行列式当作分歧因子。
+
+这里 $F$ 是非正规三次域；六次分裂域则满足 $\zeta_H=\zeta_K L_K(s,\psi)L_K(s,\bar\psi)$。共轭理想具有相同范数，使两个 Hecke 级数相同，但角色本身仍不相等。[LMFDB 的数域条目](https://www.lmfdb.org/NumberField/3.1.23.1)列出同一个三次域的判别式与 Galois 群；其标准多项式 $y^3-y^2+1$ 可由 $y=-1/\alpha$ 得到。
+
+**新增解析输入具体是什么？** 仍按手工推导（`ARGUED`），令 $m\ge1$。对 $p\ne23$ 置 $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$；在 $p=23$ 则使用上述不变线，置 $b_\rho(23,m)=1$。未分歧系数为
+
+| Frobenius 型 | $b_\rho(p,m)$ |
+| --- | --- |
+| 单位元 | $2$ |
+| 换位 | $1+(-1)^m$ |
+| 三循环 | $2$（$3\mid m$），否则 $-1$ |
+
+对 $\operatorname{Re}s>1$，Euler 乘积绝对收敛，可逐项取对数导数：
+
+$$
+\begin{aligned}
+-\frac{L'(s,\rho)}{L(s,\rho)}
+&=\sum_p\sum_{m\ge1}\frac{b_\rho(p,m)\log p}{p^{ms}},\\
+\Psi_\rho(x)&=\sum_{p^m\le x}b_\rho(p,m)\log p.
+\end{aligned}
+$$
+
+因而 $23$ 的精确贡献为 $\lfloor\log x/\log23\rfloor\log23$；其他素数的高次幂也不能从恒等式中删去。这给出一个明确的待证目标：若能独立证明对所有 $x\ge2$ 有 $|\Psi_\rho(x)|\le C\sqrt{x}\log^2(23x)$，其中 $C$ 与 $x$ 无关，则分部求和所得
+
+$$
+-\frac{L'(s,\rho)}{L(s,\rho)}
+=s\int_1^\infty\Psi_\rho(x)x^{-s-1}\,dx
+$$
+
+右边在 $\operatorname{Re}s>1/2$ 局部一致绝对收敛，定义全纯函数。它在 $\operatorname{Re}s>1$ 与左边相同，故由亚纯延拓排除整个右半临界带中的零点；Hecke 函数的函数方程再把左半带零点反射到右半带。这里 $L_K(s,\bar\psi)=L_K(s,\psi)$，所以得到的是本例因子的 GRH。这只是说明该估计若获证明会完成哪一步，并未建立估计本身。
+
+**为何不能只按剩余类重写这组权重？** 一次幂的迹在单位元、换位、三循环上为 $2,0,-1$；二次角色 $\chi_K$ 则为 $1,-1,1$，不能区分两种偶置换。例如 $47\equiv599\equiv1\pmod{23}$，但 $f$ 模 $47$ 没有根而模 $599$ 的三个根为 $323,348,527$，故其迹分别为 $-1,2$。事实上任取固定模数 $q\ge1$，令 $A=\mathbb Q(\zeta_q)$。交域 $H\cap A$ 是 $H/\mathbb Q$ 的阿贝尔子扩张，故包含于 $K$。单位元与三循环在该交域上都平凡，所以二者均能与 $\operatorname{Gal}(A/\mathbb Q)$ 的单位元一起提升到 $HA$。对这两个共轭类应用 [Milne, Algebraic Number Theory, Theorem 8.31, p. 147 的 Chebotarev 密度定理](https://www.jmilne.org/math/CourseNotes/ANT.pdf)，得到同一类 $p\equiv1\pmod q$ 内各有无穷多个迹为 $2$ 与 $-1$ 的未分歧素数。因此迹不能由任何固定模数的剩余类决定；有限组固定 Dirichlet 角色的线性组合也不可能精确给出它们。这个障碍针对按同余类重组系数的办法；新的二面体素数和估计仍须另找论证。
+
+这个例子在三次 Dedekind、虚二次 Hecke 与二维二面体 Artin 三种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。

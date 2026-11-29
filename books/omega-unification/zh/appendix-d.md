@@ -219,6 +219,46 @@ $$
 
 例如 $A=D=b=1$、$\alpha=0$、$\beta=7/5$ 时，取 $M_{03}=4/5$、$M_{13}=3/5$，得到秩二实现。五个 Fourier 概率均为正，因为反演分子的下界是 $3-2|\beta|=1/5$。六维时同一组布居与差二系数要求 $M_{13}=7/5$，超过 Cauchy–Schwarz 界 $1$。以上为有限模型的手工推导。
 
+### D.3.5 四维混叠的可行性与纯态界 {#sec-ou-appd-four-dimensional-fourier}
+
+在 $\mathbb Z_4$ 中，设布居为 $(a,b,c,d_0)$，沿用未归一化的 Gram 矩阵 $M$。令 $u=M_{02}$、$v=M_{13}$。测得的差系数是 $\alpha=M_{01}+M_{12}+M_{23}+M_{30}$ 和 $\beta=2\operatorname{Re}(u+v)$。把坐标按偶、奇分成两对，在每对内作归一化和差变换。变换后的偶、奇主块分别记为 $P,Q$，偶至奇的块记为 $X$。若 $x=\operatorname{Re}\alpha/2$、$y=\operatorname{Im}\alpha/2$，则 $x=\operatorname{Re}X_{11}$、$y=\operatorname{Im}X_{22}$，块下标从 $1$ 起算。
+
+共同状态存在，当且仅当能选到 $u,v$ 使 $|u|^2\le ac$、$|v|^2\le bd_0$、$2\operatorname{Re}(u+v)=\beta$，并满足下列三个实不等式。
+
+$$
+\begin{aligned}
+m&=P_{11}Q_{11}-x^2\ge0,\\
+n&=P_{22}Q_{22}-y^2\ge0,\\
+\bigl|xy+\operatorname{Im}(P_{12}\bar Q_{12})\bigr|
+ &\le \sqrt{\det P\,\det Q}+\sqrt{mn}.
+\end{aligned}
+$$
+
+固定 $P,Q$ 后，半正定条件等价于 $X=P^{1/2}KQ^{1/2}$，其中 $K$ 是收缩算子，奇异主块也允许。对任意实 $\xi,\eta$，$\xi x+\eta y$ 的支撑函数是 $P^{1/2}\operatorname{diag}(\xi,i\eta)Q^{1/2}$ 的迹范数。收缩算子球的线性像是中心对称的紧凸集，所以可对支撑不等式平方。二阶矩阵迹范数的平方等于两个奇异值的平方和加上两倍行列式的绝对值。按 $\xi\eta$ 的两个符号展开，得到两个形如 $m r^2+2h rs+n s^2\ge0$ 的条件，其中 $r,s\ge0$。二者恰给出上式。
+
+还可消去两个虚部，只搜索实数 $r=\operatorname{Re}u$，并令 $s=\operatorname{Re}v=\beta/2-r$。限制 $|r|\le\sqrt{ac}$、$|s|\le\sqrt{bd_0}$，记
+
+$$
+R=\sqrt{ac-r^2},\quad T=\sqrt{bd_0-s^2},\quad
+f=(a-c)/2,\quad g=(b-d_0)/2.
+$$
+
+前两个不等式中的 $m,n$ 只依赖 $r,s$。当 $m,n\ge0$，第三个不等式在某组允许的虚部上成立，等价于 $|xy|\le\sqrt{mn}+\Phi$，其中
+
+$$
+\Phi=
+\begin{cases}
+\sqrt{(R^2+f^2)(T^2+g^2)}, & |fg|\le RT,\\
+|f|T+|g|R, & |fg|>RT.
+\end{cases}
+$$
+
+若 $u_1,v_1$ 是两个虚部，第三个不等式允许 $xy$ 落在中心为 $g u_1-f v_1$、半径为 $\sqrt{mn}+\sqrt{(R^2-u_1^2)(T^2-v_1^2)}$ 的区间内。中心遍历一个连续区间，每个允许区间包含其中心，所以所有允许值也组成一个区间。其端点由对称性和最大值确定。固定 $|u_1|=t$ 后，Cauchy–Schwarz 给出 $\Phi$ 的剩余极大化式 $|g|t+T\sqrt{R^2+f^2-t^2}$，其中 $0\le t\le R$。无约束的对齐点在这个区间内恰当 $|fg|\le RT$。否则最大值在 $t=R$。公式在半径或系数为零时也成立。
+
+四个对角布居和三个实 Fourier 约束给出至多秩二的实现。要检验秩一，在同一实区间上要求 $P,Q$ 各至多秩一。这把两个虚部限制为 $\pm R$ 和 $\pm T$。若两块均非零，写 $P=pp^*$、$Q=qq^*$，并检查是否有 $|z|=1$ 使 $X=zpq^*$ 实现给定的 $x,y$。若一块为零，只须 $x=y=0$ 且另一块为秩一。
+
+布居全正且 Fourier 读数均匀时，纯态存在恰当 $|(a-c)(b-d_0)|\le4\sqrt{abcd_0}$。此时 $x=y=\beta=0$。两块秩一时，$z$ 到 $(\operatorname{Re}X_{11},\operatorname{Im}X_{22})$ 的实线性映射有单位核向量，当且仅当 $\operatorname{Re}(P_{12}\bar Q_{12})=0$。这个实部等于 $(a-c)(b-d_0)/4+\operatorname{Im}u\,\operatorname{Im}v$。设 $r=\operatorname{Re}u=-\operatorname{Re}v$。随 $r$ 从 $0$ 增至 $\min(\sqrt{ac},\sqrt{bd_0})$，虚部乘积的绝对值从 $\sqrt{abcd_0}$ 连续降至零，两种符号都可取。例如 $(9,9,1,1)$ 超出纯态界。取 $u=v=3i$ 并将偶至奇块置零就得到均匀读数的秩二见证。以上是有限模型的手工推导。
+
 ## D.4 十四点与十五点支撑 {#sec-ou-appd-fourteen-fifteen}
 
 十四点的最小循环维数恰为 $183$。十四点需要 $14\cdot13$ 个互异非零有向差，而 $\mathbb Z_{183}$ 中的支撑 $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ 恰好给出全部差。十五点的最小维数落在 $[223,255]$ 内。上界见证是 $\mathbb Z_{255}$ 中的 $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$，其 $210$ 个有向差互异。
