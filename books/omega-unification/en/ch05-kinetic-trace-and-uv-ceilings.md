@@ -32,6 +32,29 @@ $$
 where $W_X = S_X(u)$ denotes the total thermal weight of sector $X$ at that cutoff.
 :::
 
+**Growth of the heat trace as the mass cap recedes.** For positive real spectral weights fixed across cutoffs, write $S(u)=\int e^{-uy}\,\mathrm d\rho(y)$. Two balance readings give the common values $A=S(u_0)>0$ and $m=S(u_0+h)/A$. Weight the measure by $e^{-u_0 y}/A$ and set $x=e^{-hy}$, so that $m$ is the mean of $x$. A finite reading at a smaller inverse cutoff gives $R=S(u_0-ph)/A=E[x^{-p}]$. Take $0<p<r<u_0/h$, $0<m<1$, and $\Delta=R-m^{-p}>0$. A cap $y\le Y$ gives the lower endpoint $b=e^{-hY}$. Let $U_b$ be the largest target reading $S(u_0-rh)/A$ under these constraints. With the three calibration readings held fixed, as $b$ tends to zero,
+
+$$
+\begin{aligned}
+b^{r-p}U_b={}&\Delta+(p+1)m^{-p}\Delta b^p+m^{-r}b^{r-p}\\
+&+O\bigl(b^{2p}+b^{p+1}+b^r\bigr).
+\end{aligned}
+$$
+
+The first correction has power $\min(p,r-p)$. For $r<2p$ it comes from the lighter level's contribution. For $r>2p$ it comes from the change in the heavier level's weight. At $r=2p$ the two coefficients add.
+
+The expansion follows from the two-level spectrum that attains the upper bound. For sufficiently small $b$, choose a two-point probability on $\{b,t\}$ with mean $m$ and mean inverse power $R$. Strict convexity makes the chord of $x^{-p}$ from $b$ to $t$ strictly increasing at $m$ as $t$ increases. Its value crosses $R$ between $t=m$ and $t=1$, giving a unique $m<t<1$. Let $H$ be a linear combination of $1,x,x^{-p}$ that agrees with $x^{-r}$ at $b,t$ and matches its slope at $t$. The coefficient of the inverse power is the ratio of the two tangent errors at $b$, whose denominator is positive by strict convexity. Divide the second derivative of the error $x^{-r}-H$ by $(x^{-p})''$. The result is the strictly decreasing function $r(r+1)x^{p-r}/[p(p+1)]$ minus a constant. Rolle's theorem gives at most three zeros of the error, counted with multiplicity. Thus the only zeros are simple at $b$ and double at $t$. The error is positive near $x=0$, so it is nonpositive on $[b,1]$. The expectation of $H$ is fixed by $m,R$, and the two-level law attains the bound.
+
+Write $w$ for the tilted heat weight at $b$. The two moment conditions give
+
+$$
+\frac{w}{b^p}=\frac{R-t^{-p}}{1-b^pt^{-p}},\qquad t-m=w(t-b).
+$$
+
+First these yield $w=O(b^p)$ and $t=m+O(b^p)$. Substitution then gives $t-m=m\Delta b^p+O(b^{2p}+b^{p+1})$. Expanding $t^{-p}$ at $m$ gives the first two terms of $w/b^p$. The lighter level contributes $b^{r-p}(1-w)t^{-r}=b^{r-p}(m^{-r}+O(b^p))$. If $R=m^{-p}$, equality in Jensen's inequality for the strictly convex inverse power forces a single level at $x=m$, giving $U_b=m^{-r}$ at every feasible cap.
+
+For example, take $u_0=3h$, $p=1$, $r=2$, and fix $S(2h)=513$, $S(3h)=171$, and $S(4h)=171/2$. For $b=1/8$, a spectrum with multiplicities $18432,625$ at $x=1/8,3/5$ attains the sharp upper bound $S(h)=2679$. An independent reading above this value would rule out the combination of these calibration data, the mass cap, and the fixed-positive-weight model. With the same calibration and a receding cap, the sharp upper bound over positive real weights is asymptotic to $171e^{hY}$.
+
 How many zeta-zero heights can rule out the bare trace ratio $5/3:1:1$? On the nineteen-site shell, each of the five Weyl fields propagates with its own hypercharge, with all spectra in the same energy units. Give each field a nonnegative heat-time measure of freely chosen mass, fixed across the selected heights, and require the heat traces to be finite. For any choice of up to three distinct positive zero heights and any $\varepsilon>0$, one can choose measures for those heights that balance the traces, with each field carrying positive mass and all mass in $0<t<\varepsilon$. Now take the positive zeros numbered 1,500,028, 2,346,292, 2,346,312 and 4,000,011, chosen from the spectra. Simultaneous balance there is impossible if even one field has positive mass at positive heat times. A linear combination across the four heights cancels the spectral moments of orders zero through two, leaving every field’s positive-time contribution with the same strict sign. Four is therefore the minimum number of heights that can exclude balance in this class. Connecting these bare traces to physical couplings still requires a common action that fixes the spectral weights across heights. [Four-height interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)
 
 The same gauge traces can distinguish two mass spectra through the direction of their response to spacelike momentum. Take the heights of positive zeros numbered 2,346,292, 2,346,312 and 4,000,011. At each height, give the five fields $(Q,u^c,d^c,L,e^c)$ equal weight and use the one-loop Dirac vacuum polarization for a vector current. Write $p=Q_E^2$ and measure each squared mass $M$ in the same units as $p$. The change from zero momentum for one mode is $\Pi_M(p)=\int_0^1 z\log(1+pz/M)\,dx$, where $z=x(1-x)$. Sum the modes of each field, weight the fields by $(3,-1,1,-1,-2)$ and the heights by $(1,-1-\gamma,\gamma)$, and take the negative of the sum to define $P(p)$. The heavy Dirac squared-mass traces at the three heights fix $\gamma\approx0.0000256437$. Both mass prescriptions use these same coefficients.
