@@ -337,6 +337,8 @@ $$
 
 七份的十热权支在 $B_7=10T((7+a)/10)$ 合流。合流前有九个 $p$ 和一个 $q$，满足 $9p+q=7+a$、$9T(p)+T(q)=B_7$ 和 $p>q>a$。合流后由十个 $x=W(B_7/10)$ 和冷余权 $7+a-10x$ 组成。两个换序点都取等，窗内其余缺口处的七份锐值 $3+J_4$ 由截顶极限逼近。对所有 $N\ge8$，锐上确界为 $N-7+J_7$，可由同预算的有限谱逼近。[七份有限谱的两次换序与全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7248474801)
 
+从缺口 $2.76$ 至 $2.82$，三份由二等热权换为单热权加集中冷尾。换序缺口在指数窗两端约为 $2.78783$ 和 $2.78956$，两谱在同值处都取等。四份在 $B_4=5T((4-2a)/5)$ 合流为五个等热权，对应缺口约为 $2.80840$ 至 $2.81120$。缺口继续增大时，有限最大谱由五个 $p$、一个 $q$ 和两个 $a$ 组成，其中 $5p+q=4-a$、$5T(p)+T(q)=B_4$、$p>q>a$。在合流处 $q=a$，两侧给出同一谱。对所有 $N\ge5$，本窗的锐上确界为 $N-4+J_4$，由同预算的有限谱列逼近。[三份单热权、四份六热权接触与全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7248547354)
+
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 当指数达到临界值后，无转移端在更宽的预算窗内占优（手工推导，`ARGUED`）。取 $u_c\le u\le4$、$\tau=\tau_0(u)$ 和 $0<\varepsilon\le0.60$，则
