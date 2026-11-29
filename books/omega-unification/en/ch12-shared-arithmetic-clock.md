@@ -302,7 +302,18 @@ $$
 \limsup_{H\to\infty}H\|Q_H-P_H\|_\infty\ge P .
 $$
 
-For example, at $H=7980$ the gate rejects every ordinate through $7992$. Thus $Q_H(665/666)=1$, exceeding the smooth prediction by more than $0.00131733$. These plateau bounds hold unconditionally. Whether the fixed gate has an all-height counting remainder of $o(T)$ remains open. [Derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
+For example, at $H=7980$ the gate rejects every ordinate through $7992$. Thus $Q_H(665/666)=1$, exceeding the smooth prediction by more than $0.00131733$. These plateau bounds hold unconditionally. [Derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
+
+Sampling height uniformly on $[H,2H]$ detects fluctuations beyond those visible on a single plateau. Let $\sigma_H$ be the standard deviation of $R_W(t)$ under this real-height distribution, subtracting the mean separately on each interval. For the strict Chapter 2 gate at its original phase origin, with positive zeros counted with multiplicity, a hand derivation gives
+
+$$
+\liminf_{H\to\infty}\frac{\sigma_H}{\log H}>1.27625239,\qquad
+\liminf_{H\to\infty}H\|Q_H-P_H\|_\infty>50.38442484 .
+$$
+
+Why does a fluctuation survive centering? Take the phases of the two squared sines, the absolute sine, and the threshold in that order, all in radians. Let $\omega$ be the phase velocity, $B_h=\int_W e^{-\mathrm i h\cdot x}\,d\mu(x)$ the Haar coefficient of the window at integer mode $h$, and $\lambda_h=h\cdot\omega$. Equidistribution of the zero phases gives the modulated count $e^{-\mathrm i\lambda_h t}\,dA_W(t)$ leading mean density $B_h\log H/(2\pi)$ on each fixed interval of rescaled heights. Smoothly taper both endpoints and integrate by parts. Passing from the count measure to its centered cumulative remainder introduces a factor $1/(\mathrm i\lambda_h)$. For example, $h=(-78,42,32,18)$ has absolute frequency below $2.918\times10^{-6}$ and contributes an amplitude $|B_h|/(2\pi|\lambda_h|)$ above $0.49719$. Distinct frequencies become orthogonal under real-height averaging. Projecting onto five modes and their conjugates, then letting the taper approach the interval indicator, gives the standard-deviation lower bound with coefficient $C=(2\sum_h |B_h/(2\pi\lambda_h)|^2)^{1/2}$.
+
+The same projection applies to the strict tail. Since $c=1/(4\pi^2)$ and $S_W(H)\sim c\log H/H$, the derivative measure of $H Q_H(H/t)$ at $y=t/H$ multiplies each mode by the additional factor $-y^{-2}/c$. The smooth reference term has zero limit at every nonzero frequency. On $1<y<1+\eta$ for fixed $\eta>0$, the supremum dominates the root mean square. Averaging $y^{-2}$ on this interval gives $1/(1+\eta)$, hence a lower coefficient $C/[c(1+\eta)]$. Letting $\eta\downarrow0$ proves the second bound even on every fixed left neighborhood of $s=1$. Both estimates are unconditional asymptotic bounds. Whether the fixed gate has an all-height counting remainder of $o(T)$ remains open. [Projection argument, five interval bounds, and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7256187960)
 
 **First-order bias averaged over cutoff heights (`ARGUED`).** The linear counting remainder for the fixed Chapter 2 Haar window, derived below, supplies a constant $E$ with $|\delta_x|\le E$ for all sufficiently large $x$. Choose $X>1$ so this bound holds for $x\ge X$ and $L_X>E$. Write $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$. For $0<s\le1$ put $u=\log(1/s)$. The ratio of tail masses gives the identity
 
