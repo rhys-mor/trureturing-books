@@ -157,6 +157,14 @@ The square root is the two-body phase-space factor. The last factor comes from t
 
 For the $Q=1.379gf$ solution, the tree amplitude already exceeds $5.04$ at $E=Q/10$. For $Q=1.168gf$, it exceeds $248$ at $E=Q$. In this second solution the tree value crosses $1/2$ when $10^{-9}<E/(2m)-1<2\times10^{-8}$. At $Q=1.166gf$ the pair channel is kinematically closed throughout $E\le Q$. Thus matching the heat-kernel Newton and vacuum coefficients can coexist with a failure of the tree approximation in an open channel. The quantitative test assumes Einstein exchange alone. The fitted hidden curvature-squared term, rescattering and additional interactions can change the amplitude.
 
+How large must a renormalized curvature-squared coefficient be to bring this transition back within its partial-wave bound? Keep the same external scalars and take the local metric action $M_P^2 R/(16\pi)+bR^2$ with constant $b>0$. Its scalar metric mode has mass $M_s^2=M_P^2/(96\pi b)$. The spin-zero exchange multiplies the Einstein wave by $M_s^2/(M_s^2-E^2)$. For both open-channel examples above, the smallest $b$ that keeps this transition within $1/2$ throughout $2m<E\le Q$ is
+$$
+b_{\min}=\frac{M_P^2}{96\pi Q^2}\left(1+2|a_{BA}^{\rm Einstein}(Q)|\right).
+$$
+It lies between $1.30\times10^7$ and $1.91\times10^7$ at $Q=1.168gf$, and between $2.42\times10^7$ and $2.45\times10^7$ at $Q=1.379gf$. [Scalaron exchange in the spin-zero amplitude](https://arxiv.org/pdf/1907.00993)
+
+For comparison, choose a positive matching value equal to the magnitude of the hidden local determinant coefficient computed above. It exceeds $b_{\min}$ at both cutoffs. At $Q=1.379gf$ the resulting tree wave at the cutoff lies between $0.22$ and $0.25$. At $Q=1.168gf$ it lies between $0.11$ and $0.17$. This choice illustrates the sensitivity of the open channel to a measurable gravitational coefficient. The finite counterterm and the other fields enter its renormalized value. Above the pair threshold the complete scalar loop also has nonlocal, energy-dependent contributions.
+
 What happens when the overall cutoff scale changes at fixed masses and mixture weights? For the same visible spectrum, allow any finite number of additional minimally coupled real singlets of arbitrary finite mass. Fix any normalized positive distribution of $x=Q^2/M_P^2$ with finite positive mean, and dilate every node by $x\mapsto e^s x$. There is exactly one overall scale at which the averaged Newton response equals $1$. At that scale $d\langle K\rangle/ds>0.92237$. Equivalently, the response to a common change in $\log Q$ exceeds $1.8447$. This scale change moves even a continuously distributed cutoff away from Newton calibration.
 
 To obtain the bound, write $X=\langle x\rangle$, $a=(gf/M_P)^2$ and $\bar z=\overline{m_V^2}/M_P^2$. Keeping the matter at $gf$, dropping positive hidden contributions and bounding the negative vector terms gives
