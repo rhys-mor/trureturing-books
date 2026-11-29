@@ -342,7 +342,19 @@ Choose distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$ an
 
 An integer enumeration certifies these minima. Write $R=\bar P z=(A,V)/D$ as a unit quaternion in lowest terms. Then $z=PR$ and $w=\bar R P$, with numerators $X(A,V)$ and $(A,-V)X$ over $25D$. If a prime other than $5$ divides $25D$ and all coordinates of both numerators, $X$ is invertible modulo that prime because $X\bar X=625$. This contradicts the primitivity of $(A,V)/D$. For the prime $5$, conjugating the second numerator and adding it to the first gives $22(A,V)$. All coordinates of $(A,V)$ would then vanish modulo $5$, which contradicts the unit norm equation and primitivity. Thus the least shared denominator is $25D$.
 
-With $s=D-A$, unit norm and the four coordinate bounds give $2s/D=\lVert R-1\rVert_2^2=\lVert z-P\rVert_2^2\le 4\epsilon_N^2$. Distinct factors require $s\ge 1$. To certify the cubic minimum it suffices to check $11\le D\le19$, and for the quartic minimum $43\le D\le63$. On each range $s=1$. Put $b=(18,12,6)$, enumerate the integer vectors with $\lVert V\rVert_2^2=2D-1$, and compare the error numerator
+With $s=D-A$, unit norm and the four coordinate bounds give $2s/D=\lVert R-1\rVert_2^2=\lVert z-P\rVert_2^2\le 4\epsilon_N^2$. Distinct factors require $s\ge 1$.
+
+At the quartic tolerance, requiring the two legs to have equal projective fidelity as in [@thm-ch07-midpoint-half-step-fidelity] raises the least shared denominator from $1575$ to $2450$. Starting at $1$, multiply on the left by $w$ and then by $z$. Right multiplication by $\bar w$ preserves the inner product, so the leg fidelities are $\operatorname{Re}(w)^2$ and $\operatorname{Re}(z)^2$. Set $b=(18,12,6)$. The scalar numerators are $11(D-s)\pm b\cdot V$, and the chord bound gives $s/D\le2401/101250<1$. Their squares therefore agree exactly when $b\cdot V=0$.
+
+Write $V=(x,y,-3x-2y)$. Unit norm gives $10x^2+12xy+5y^2=2Ds-s^2$. The chord bound leaves $43\le D\le98$ and $1\le s\le\lfloor2401D/101250\rfloor$ to check. Here $s\le2$, so $\lVert V\rVert_2^2\le388$ and it suffices to enumerate $-19\le x,y\le19$. There are $50$ primitive solutions at $s=1$ and $10$ at $s=2$. Requiring both quaternion numerators to differ from $DX$ by at most $\lfloor49D/18\rfloor$ in every coordinate leaves only $(D,s,x,y)=(98,1,5,-1)$. The unique ordered pair is
+
+$$
+z=\frac{(1067,1651,1417,361)}{2450},\qquad w=\frac{(1067,1541,1439,647)}{2450}.
+$$
+
+The maximum coordinate errors of the two factors are $241/2450$ and $263/2450$, respectively, and their common projective fidelity is $1138489/6002500$.
+
+Under the coordinate constraints alone, to certify the cubic minimum it suffices to check $11\le D\le19$, and for the quartic minimum $43\le D\le63$. On each range $s=1$. Put $b=(18,12,6)$, enumerate the integer vectors with $\lVert V\rVert_2^2=2D-1$, and compare the error numerator
 
 $$
 \max\Bigl\{11+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times V)_j-b_j\rvert+11\lvert V_j\rvert\bigr)\Bigr\}
