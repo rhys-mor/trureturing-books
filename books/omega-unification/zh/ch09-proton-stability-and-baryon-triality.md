@@ -747,7 +747,17 @@ $$
 
 在两个 $S^1\times S^3$ 的连通和上，基本群由两条闭路自由生成。取弱和乐为单位，令 $\omega=e^{2\pi i/3}$，并在 $j\bmod3$ 编号的色基上定义 $De_j=\omega^j e_j$、$Se_j=e_{j+1}$。两条生成路的色和乐分别取 $(I,I)$、$(D,I)$、$(D,S)$，就依次得到 $1,3,9$ 个源角色。单位矩阵只能共轭到自身，而 $S$ 可循环置换 $D$ 的三个特征值。最后一组满足 $DS=\omega SD$，所以用 $D^pS^q$ 共轭会让两条路分别获得 $\omega^{-q}$ 和 $\omega^p$ 的独立相位。
 
-一般也可以从迹判定 $K$。扭转将每条闭路的迹乘以 $z(\gamma)^2$，因此全部迹相等当且仅当 $z$ 在每条色迹非零的闭路上为一。迹相等也充分，因为两个酉表示在联合和乐的紧闭包上由特征标决定到酉等价。在最后一个例子中，$D,S$ 分别是指标为 $1,3$ 的三维 Weyl 矩阵。冻结的字迹公式给出每个矩阵字的精确迹，总指标非零时迹为零。[Weyl 矩阵字的迹](lean:D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix.trace_word) · [推导与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7250614623)
+若闭路来自曲面，各把手的交换子乘积必须为一。令 $M=\Sigma_g\times S^2$，其中 $\Sigma_g$ 为闭连通定向曲面，仍取 $a=1$。用 $\omega$ 将三元角色写成 $H^1(\Sigma_g;\mathbb F_3)$ 的元素。给定两个独立角色 $x,y$，存在以 $\langle x,y\rangle$ 为 $K$ 的平坦 $G_6$ 连接，当且仅当它们的模三交配对为零（手工推导）。在定向把手基 $a_i,b_i$ 上，这个配对为
+$$
+\langle x\smile y,[\Sigma_g]\rangle
+=\sum_{i=1}^g\bigl(x(a_i)y(b_i)-x(b_i)y(a_i)\bigr).
+$$
+
+要看必要性，假设两个扭转都保持连接。$(x,y)$ 满射到 $\mathbb F_3^2$，故九种取值各有一条闭路。取值 $(p,q)$ 的色和乐在实现两种扭转的酉共轭下，特征值分别为 $\omega^{2p},\omega^{2q}$。不同取值的矩阵两两正交，九个联合特征空间恰好各占一维。取值 $(1,0),(0,1)$ 的色矩阵记作 $A,B$，则每个取值 $(p,q)$ 的和乐都是 $A^pB^q$ 的标量倍。$AB$ 与 $BA$ 同线，故 $AB=\lambda BA$，取行列式得 $\lambda^3=1$。若 $\lambda=1$，这些幂的乘积将两两对易，却又张成整个矩阵代数，矛盾。于是每个把手的交换子贡献 $\lambda$ 的一个幂，指数正是和式中对应的行列式，曲面关系迫使总和为零。反过来，对每个标准生成元 $h$ 指定色和乐 $D^{x(h)}S^{y(h)}$，弱和乐取单位。配对为零时这些矩阵满足曲面群的交换子乘积关系。用 $S,D^2$ 共轭分别实现两种扭转，九维上界随即给出整个 $K$。
+
+例如在亏格二的曲面上，第一个非零角色有 $80$ 种选择。与它独立的 $78$ 个角色中，恰有 $27-3=24$ 个在其交正交补内。每个平面有 $8\cdot6=48$ 组有序基，故 $130$ 个角色平面中恰有 $40$ 个可实现。再固定弱和乐恒为单位，每个这样的平面对应 $18$ 个规范等价类，两种非平凡交换子相位各给出 $3^4/9=9$ 个不同的中心扭转类。[共轭分类与亏格二的精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7253482685)
+
+一般也可以从迹判定 $K$。扭转将每条闭路的迹乘以 $z(\gamma)^2$，因此全部迹相等当且仅当 $z$ 在每条色迹非零的闭路上为一。迹相等也充分，因为两个酉表示在联合和乐的紧闭包上由特征标决定到酉等价。在这两个构造中，$D,S$ 分别是指标为 $1,3$ 的三维 Weyl 矩阵。冻结的字迹公式给出每个矩阵字的精确迹，总指标非零时迹为零。[Weyl 矩阵字的迹](lean:D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix.trace_word) · [推导与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7250614623)
 
 上述平坦角色计数固定了连续背景。连续提升的费米积分还取决于该背景中的零模。若用同一个整数荷圆承担 $\mathrm{Spin}^c$ 结构，惰性零模须与可见手征谱合算。取 $X=20Y-B+3(L_e-L_\mu+L_\tau)$，让 $N=\nu_\tau^c$ 带荷 $-3$，$\Phi$ 带荷 $6$。每个费米子都带奇荷，可以用固定 $\mathrm{Spin}^c$ 结构的行列式线 $\mathcal L$ 扭转半旋量丛。对于任意 $G_6$ 丛，记 $c=c_1(\mathcal L)$、$\ell=c_1(W)$、$\sigma=\sigma(M)$，其中 $M$ 是闭定向四流形，$E,W$ 是色、弱定义丛。
 
