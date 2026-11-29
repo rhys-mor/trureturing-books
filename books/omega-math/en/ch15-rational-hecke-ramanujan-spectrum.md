@@ -373,6 +373,16 @@ Put $g=(64z-121)(64z-441)$. For each of the eight square-free products $w$ of $z
 This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether the girth condition forces nine graph eigenvalues into this window remains open.
 :::
 
+::: {.example #ex-ch15-hecke-reflected-moment-threshold title="The Exact Moment Threshold for Reflected Punctured Windows"}
+Retain a narrow interval in each of the reflected radius-$1/8$ windows. Set $a=11/40$, $c=89/200$, $d=223/500$, and $b=21/40$. Require the spectral measure to avoid $W=(a,c)\cup(d,b)$ and its reflection $-W$, with support in $[-6,6]$. A symmetric probability measure with at most $158$ rational atoms and positive rational weights matches the six-regular tree moments through degree $157$. Matching through degree $158$ is impossible.
+
+The odd tree moments vanish, so averaging the measure with its reflection preserves the moment identities. In the variable $y=x^2$ the allowed support is $[0,a^2]\cup[c^2,d^2]\cup[b^2,36]$, with moment functional $L(y^j)=t_j$. For every square-free product $w$ of $y$, $36-y$, $g_1=(1600y-121)(40000y-7921)$, and $g_2=(250000y-49729)(1600y-441)$, take the largest square matrix $(L(wy^{i+j}))$ with $\deg(w)+i+j\le k$. The first-return recurrence in the next example computes its entries.
+
+At $k=78$ all $16$ matrices are positive definite. Pairing the odd-multiplicity real roots in each closed gap expresses polynomials nonnegative on the support as weighted sums of squares without increasing the degree. The moment vector therefore lies in the interior of the moment-curve hull. Choose at most $79$ rational square nodes with positive rational weights, then split each node's mass evenly between its signed square roots. At $k=79$ the matrix for $yg_1$ has $38$ positive leading principal minors followed by a negative one. It yields a rational polynomial $s$ of degree $38$ with $L(yg_1s^2)<0$. After substitution of $y=x^2$, the degree-$158$ certificate can be negative only in $(-c,-a)\cup(a,c)$.
+
+A six-regular graph of girth at least $159$ has the same return moments as the tree through this degree, so its adjacency spectrum meets the union of these two inner open intervals. A bipartite graph has reflection symmetry and hence an eigenvalue in each interval. Graph adjacency realizability of the finite measure remains open.
+:::
+
 ::: {.example #ex-ch15-hecke-window-order-204 title="An Order-204 Moment Certificate Beyond the Prescribed Spectral Points"}
 Take the same two reflected windows of radius $1/8$ as in [@ex-ch15-hecke-window-moment-lifting]. Set $y=x^2$, $a=121/1600$, and $b=441/1600$. The cubic $q(y)=y^3-5y^2+6y-1$ has one root in each of $(a,b)$, $(1,2)$, and $(3,4)$, as its endpoint signs show. Thus exactly one of the six roots of $q(x^2)$ lies in each window. Allow arbitrary nonnegative masses at all six points and ask whether the rest of the windows can be empty.
 
