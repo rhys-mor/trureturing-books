@@ -39,9 +39,43 @@ Characters failing conjugation invariance give the new boundary. If $\psi^\tau\n
 
 Consequently, replacing the character of nonzero weight in the lift formula directly by finite-order $\psi$ does not preserve its hypotheses. Approaching a finite-order character through special values of varying-weight characters would additionally require proofs controlling limits, periods, and denominators. The existing special-value and volume mechanism serves the Dirichlet-GRH endgame of the roughly $76\,000$-line compact proof; it supplies no general Hecke critical-strip zero control, no self-adjoint operator with the Riemann zeros as its spectrum, and no independent human-readable RH proof on its own. General Dedekind, Hecke, and Artin GRH and simplicity of zeros each require further arguments.
 
+## The Second Moment of Quadratic Twists at a Fixed Scale {#sec-ou-appb-twist-mollified-moment}
+
+Choosing an auxiliary prime requires avoiding twists with a zero in the target region. With a primitive Dirichlet character fixed, a second moment on each dyadic block measures how far the mollified $L$-values depart from $1$. This controls the number of primes whose twists have zeros in a smaller disk. [Auxiliary quadratic twists](appendix-b.md#sec-ou-appb-twist-noncancellation)
+
+::: {.theorem #thm-ou-appb-twist-mollified-moment title="Normalized Second Moment of Quadratic Twists" lean="D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment.sum_sq_mollified_quadTwist_div_le"}
+Let $f\ge1$ and let $\psi$ be a primitive complex Dirichlet character modulo $f$. Take $j\in\{0,1\}$ with $\psi(-1)=-(-1)^j$, $0<a\le1/8$, and a compact set $K\subseteq\{\operatorname{Re}s\ge 1/2+a\}$. For each integer $X\ge2$, let $\mathcal D_X$ consist of the primes $X<d\le2X$ with $d\equiv7\bmod8$ and $(d,f)=1$, and set $\chi_d(n)=(n/d)$. The mollifier has length $U=\lfloor X^{a/3}\rfloor$ and is given by
+
+$$
+M_d(s)=\sum_{m=1}^{U}\mu(m)(\psi\chi_d)(m)m^{-s}.
+$$
+
+There is a $C>0$ such that for all these $X$ and every $s\in K$,
+
+$$
+\frac1X\sum_{d\in\mathcal D_X}
+  \lvert L(s,\psi\chi_d)M_d(s)-1\rvert^2
+  \le C X^{-a^2/2}.
+$$
+:::
+
+::: proof
+Split the theta–Mellin integral at $1/\sqrt{2fX}$, and truncate the retained Gaussian series at $\lfloor X^{1/2+a/16}\rfloor$. Multiply by $M_d$ and group terms by the product of the indices. Möbius cancellation handles the low indices. At the higher indices, estimate the square and twice-square resonances and the remaining terms separately. Combine these contributions with the below-cutoff and Gaussian truncation errors, then normalize using the uniform positive lower bound for the modulus of the Gaussian Mellin factor on $K$. The full proof is checked by the Lean kernel.
+:::
+
+**Counting bad primes in a disk from the pointwise moment (written derivation).** Take $\overline B(c,R)\subseteq\{\operatorname{Re}s\ge1/2+a\}$ and $0<r<R$, and apply the moment bound on the outer circle. Write $F_d(s)=L(s,\psi\chi_d)M_d(s)-1$. The twists are nonprincipal, so $F_d$ is holomorphic in a neighborhood of the closed disk. For each prime with an $L$-zero in the inner disk $\overline B(c,r)$ choose one such zero $w_d$. Then $F_d(w_d)^2=1$. Sum the Cauchy formulas at these points and use $\lvert z-w_d\rvert\ge R-r$ on the outer circle to obtain
+
+$$
+\#\{d\in\mathcal D_X : L(\cdot,\psi\chi_d)
+       \text{ has a zero in }\overline B(c,r)\}
+\le \frac{R}{R-r}\,C X^{1-a^2/2}.
+$$
+
+Each prime contributes at most once. The constant can depend on the fixed character, disk, and $a$. Applying the disk argument to general Hecke characters requires a second-moment bound for the corresponding family. [Cauchy integral derivation](https://github.com/the-omega-institute/trureturing-requests/issues/764#issuecomment-7254549489)
+
 ## A Dihedral Cubic-Field Example {#sec-ou-appb-cubic-hecke}
 
-A concrete number field tests this boundary. The following is a manual derivation (`ARGUED`), using Artin induction for $L$ functions from Milne's [Class Field Theory, VIII §10](https://www.jmilne.org/math/CourseNotes/CFT.pdf). Take $f(x)=x^3-x-1$, let $\alpha$ be its real root, and put $F=\mathbb Q(\alpha)$. The only possible rational roots are $\pm1$, neither of which is a root; hence $f$ is irreducible. Its discriminant is
+A concrete number field tests the boundary of norm descent. The following is a manual derivation (`ARGUED`), using Artin induction for $L$ functions from Milne's [Class Field Theory, VIII §10](https://www.jmilne.org/math/CourseNotes/CFT.pdf). Take $f(x)=x^3-x-1$, let $\alpha$ be its real root, and put $F=\mathbb Q(\alpha)$. The only possible rational roots are $\pm1$, neither of which is a root; hence $f$ is irreducible. Its discriminant is
 
 $$
 \operatorname{disc}(f)=-4(-1)^3-27(-1)^2=-23.
@@ -840,6 +874,12 @@ For the averaged estimate at fixed $\sigma\in(1/2,1)$ and $T$ (`ARGUED`), write 
 With $D=\lfloor X^\delta\rfloor$, $y=X^{1+\delta}$ and $N=\lceil2y\log(128\zeta(2)^4y^2)\rceil$, one has $D=o(N)$ and $N=o(X^2)$ for fixed $0<\delta<1$. The stated tail bound is at most $1/(8e^2)$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
 
 Thus $Z(X;\sigma,T)\ll_{\sigma,T,\eta}X^{1-\delta^2+\eta}$ for every $\eta>0$. The supremal saving in this estimate is $\delta^2$, precisely four times $\delta^2/4$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+Put $\delta=2\sigma-1$. For $T=X^\theta$ with $0\le\theta<1$, apply Jensen in each unit height strip and sum the detector moments over those strips. The Sobolev intervals have bounded overlap. In the Mellin remainder, the approximate functional equation has effective length $XT$ up to $X^\varepsilon$ losses and its weights have bounded total variation after rescaling by that length. With $D\asymp X^\beta$ and $y=X^\alpha$ the three exponents are $1+\theta-\delta\beta$, $\theta+(1-\delta)\alpha$, and $1+2\theta+\beta-\delta\alpha$. The last term uses the pointwise quadratic large sieve integrated in height. [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+For $Z(X;\sigma,T)\ll_{\sigma,\theta,\varepsilon}X^{1-\kappa+\varepsilon}$ the optimal saving from these three exponents is $\kappa=\delta^2-(1+\delta-\delta^2)\theta$ while $\theta\le\min(\delta/(1-\delta),(1-\delta)/\delta)$. At $\theta>\delta/(1-\delta)$ it is $\kappa=\delta-(2-\delta)\theta$, and at $\theta>(1-\delta)/\delta$ it is $\kappa=[2\delta^2-(1+2\delta)\theta]/(1+\delta)$. The latter two regimes put the optimum at $\beta=0$ and at the limiting length $\alpha=2$, respectively. [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+These exponents give simultaneous zero avoidance for a selected auxiliary prime across the four twists in the rectangle $\sigma\le\operatorname{Re}s<1$, $|\operatorname{Im}s|\le T=X^\theta$, whenever $\theta<\delta^2/(1+\delta-\delta^2)$ for $0<\delta\le1/\sqrt2$, or $\theta<2\delta^2/(1+2\delta)$ for $1/\sqrt2\le\delta<1$. The separate pointwise contour condition has ceiling $\theta<\delta$. A residue comparison at the selected prime still requires a separate prime-error estimate (and fixed-target residue quantifiers remain as below). [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 The quantifiers fix the strip and height before choosing $X,r$. Given a hypothetical zero $s_0=\beta+i\gamma$ with $1/2<\beta<1$, choose $1/2<\sigma\le\beta$ and $T\ge\max\{1,|\gamma|\}$. If the selection condition holds, then $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$, while $L(s_0,\rho)=0$ gives $M_0(s_0)\ge1$. The same character average consequently yields
 

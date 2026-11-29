@@ -7,6 +7,8 @@
 - [Chapter 1 The 19-Point Behrend Shell and Twenty-Two Independent Frequencies](ch01-behrend-shell-and-frequencies.md)
 - [Chapter 2 Dual Quaternion Clocks, Non-Commutative Inverse Spectra, and Zero-Driven Haar Integration](ch02-quaternion-clocks-and-haar-zeros.md)
 - [Chapter 3 The Riemann Zero Spectrum: Fejér Collisions, Landau Contours, and Candidate Zero Windows](ch03-riemann-zeros-fejer-and-landau.md)
+  - [3.2.1 Zero Real-Part Weights and Phase Cancellation](ch03-s02-real-part-weights-and-phase-cancellation.md)
+  - [3.4.1.1 Poisson Preparations and Clock Readouts](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
@@ -29,6 +31,7 @@
 # Volume IV Question 4: Discrete Regge Gravity, Induced Newton Constant, and Dark Energy
 
 - [Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads](ch10-regge-gravity-and-spin2.md)
+  - [10.3 Arithmetic Obstructions of Finite Hinge Loads, Integer Ground States, and Cubic Curvature Tests](ch10-s03-finite-hinge-loads.md)
 - [Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity](ch11-induced-gravity-and-dark-energy.md)
   - [Newton Calibration and Vacuum Curvature for the SU(567) Parent Spectrum](ch11-parent-spectrum-calibration.md)
   - [11.4 Honest Balance Sheet for Question 4: Model-Internal Proofs vs. First-Principles Gaps](ch11-04-gravity-balance-sheet.md)
@@ -45,12 +48,18 @@
 
 - [Coda Why Honest Boundaries Outweigh Premature Unification](coda.md)
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
+  - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
   - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
+  - [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
   - [CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
+  - [CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md)
+  - [CM Cell Schur Certificates and Inverse Bounds](appendix-b-cm-schur-inverses.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
 - [Appendix F Finite-Spectrum Heat and Vacuum Ambiguities](appendix-f.md)
+  - [F.4 Finite-Cap Corrections for Earlier Heat Traces](appendix-f-finite-cap-heat-traces.md)
+  - [Smooth Exposure and Mixed Vacuum and Newton Readings](appendix-f-smooth-exposure-and-mixed-readings.md)

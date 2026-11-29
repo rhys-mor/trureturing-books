@@ -177,6 +177,16 @@ $$
 
 因此 $m>1$ 时无共同态。$m=1$ 时，任取一个取到极大值的 $u$，每个可行的 $B$ 都有 $u^*Bu=0$，正性迫使 $Bu=0$，故三个对角元唯一地等于 $x_j=-\bar u_j(Cu)_j$。$m<1$ 时，$B_*+(1-m)I/3$ 正定，沿两个独立的无迹对角方向作小扰动仍给出同一记录。
 
+同一组曝光的对比度还能超过纯参考态吗？在任意三个模 $2\pi$ 互异的校准相位，记纯参考态的读数为 $q_\psi(t)$，均匀读数为 $e=(1,1,1)^T/3$。将每次曝光都改为 $e+s(q_\psi(t)-e)$，负的 $s$ 会反转每个通道相对均值的偏差。例如，若参考态的 Fourier 振幅为 $(4,1,1)^T/\sqrt{18}$，同一制备能实现的倍数恰为 $[-1,9/7]$。从 $1$ 再增强到 $9/7$ 的过程中，每个 $s>1$ 都要求混合态。
+
+这个区间可由最小迹判据手算。将参考态的 Fourier 振幅模长从大到小记作 $a,b,c$，令 $S=a+b+c$、$d=\max(0,a-b-c)$。三次曝光的反演将非对角元固定为 $s\psi_i\bar\psi_j$。在补全计算中消去参考振幅的相位后，对任意 $|u_j|=1$，有 $u^*Bu=1+s(|a u_0+b u_1+c u_2|^2-1)$。三条边同向时合长最大，为 $S$。满足三角不等式时可闭合；否则将两条短边与长边反向，就取到最小合长 $d$。由上面的判据，所有这些二次型非负即足以补全。因此，只要 $b>0$，精确范围就是
+
+$$
+-\frac{1}{S^2-1}\ \le s\le\ \frac{1}{1-d^2}.
+$$
+
+两端均有相位向量使二次型为零，故各自唯一确定一个态。若 $c>0$ 且 $s\ne0$，纯态的三个循环相干项之积须为正，而这里的积是 $s^3a^2b^2c^2$。当 $s>0$ 时，三个相干项的模长又将纯态布居固定为 $sa^2,sb^2,sc^2$，迹为一便要求 $s=1$。于是只有 $s=0,1$ 可用纯态实现，分别取 Fourier 基态和原参考态。其余可行倍数的最低秩都是二，因为从任何满秩补全沿非零无迹对角方向走到正性边界即可降秩。若 $b>0$ 且 $c=0$，区间化为 $|s|\le 1/(2ab)$，每一点都可在两个坐标上取纯态，只需布居满足 $x(1-x)=s^2a^2b^2$ 并选取对应的相对相位。若 $b=0$，所有倍数都给出均匀读数。[端点矩阵及原质量投影的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7256909735)
+
 当制备不唯一时，每个未测的 Fourier 布居究竟能变动多少？以下在四站模型中手推其精确范围。将所问坐标排到首位，记 $x=B_{00}$，并按此顺序写 $(a,b,c)=(B_{01},B_{02},B_{12})$。三个互异的已校准相位已确定这三个复数。对 $0<x\le1$，布居 $x$ 可实现的充要条件是
 
 $$
@@ -441,9 +451,31 @@ $$
 
 固定上型轻线 $c=(4v+3n)/5$ 时，还可以直接比较两组矩阵的轨道距离。用同一个酉矩阵将 $q=-i$ 的两部门对齐到 $q=+i$，沿上述闭隙路径，最小 Frobenius 平方成本为 $2\varepsilon^4-(95/18)\varepsilon^6-\varepsilon^7+O(\varepsilon^8)$。去掉整体相位，把极小元写成 $Q(K)\operatorname{diag}(1,1,e^{i\theta})$，其中 $Q$ 是 Cayley 变换，$K$ 位于端点稳定子李代数的实 Hilbert–Schmidt 正交补。法线相移为 $-(35/27)\varepsilon^3+O(\varepsilon^4)$。将轻线改为等振幅的 $(v+n)/\sqrt2$，三阶项消去，对角生成元在下一阶给出 $\theta=(35/144)\varepsilon^4+O(\varepsilon^5)$。 [固定倾角的手工推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252524168) · [等振幅时的四阶相移](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252536946)
 
-若要比较两组共轭质量平方阵在共同酉变换下能对齐到什么程度，只让法线变相位会漏掉更好的对齐。沿用 $t,v,n,b,s$，取 $a=\varepsilon/2+29\varepsilon^3/48$、$c=(v+an)/\sqrt{1+a^2}$、$h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$ 和 $q=\pm i$。把 $q=-i$ 的矩阵对用同一个 $U$ 共轭，再与 $q=+i$ 的矩阵对比较。记 $B_\pm=B_{\pm i}$，成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。对 $0<\varepsilon\le1/2$，在同时保持两个端点重投影的变换中，恒等变换取得最小成本。令 $T=sn^*+ns^*$，取 $\tan(\theta/2)=\varepsilon^3/40$，则横向转动 $\exp(i\theta T)$ 将成本从该最小值再降低超过 $\varepsilon^6/45$。 [稳定子上的精确最小值与横向成本界](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7251886952) 当 $\varepsilon$ 充分小时，所有共同酉变换中的最优解模整体相位唯一。在端点稳定子的正交指数坐标中，它的法线相位趋向 $-i$，偏离角首项为 $(12199/7680)\varepsilon^2$。 [法线相位与轨道距离的展开](appendix-a.md#sec-ou-appa-ckm-common-alignment)
+若要比较两组共轭质量平方阵在共同酉变换下能对齐到什么程度，只让法线变相位会漏掉更好的对齐。沿用 $t,v,n,b,s$，取 $a=\varepsilon/2+29\varepsilon^3/48$、$c=(v+an)/\sqrt{1+a^2}$、$h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$ 和 $q=\pm i$。把 $q=-i$ 的矩阵对用同一个 $U$ 共轭，再与 $q=+i$ 的矩阵对比较。记 $B_\pm=B_{\pm i}$，成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。对 $0<\varepsilon\le1/2$，在同时保持两个端点重投影的变换中，恒等变换取得最小成本。令 $T=sn^*+ns^*$，取 $\tan(\theta/2)=\varepsilon^3/40$，则横向转动 $\exp(i\theta T)$ 将成本从该最小值再降低超过 $\varepsilon^6/45$。 [稳定子上的精确最小值与横向成本界](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7251886952) 当 $\varepsilon$ 充分小时，所有共同酉变换中的最优解模整体相位唯一。在端点稳定子的正交指数坐标中，它的法线相位趋向 $-i$，偏离角首项为 $(12199/7680)\varepsilon^2$。 [法线相位与轨道距离的展开](appendix-a-core-replay-certificates.md#sec-ou-appa-ckm-common-alignment)
 
 在这条共轭路径中用 $a=\varepsilon/2+\tau\varepsilon^3$ 替换固定系数，可以选定最优变换的极限法线相位。略去整体相位，将极小元写成 $Q(K)\operatorname{diag}(1,1,\lambda)$，其中 $Q$ 是 Cayley 变换，$K$ 取在端点稳定子李代数的七维实 Hilbert–Schmidt 正交补中。$\lambda$ 给出法线相对于顶底平面的相位。令 $p=29/12-4\tau$、$q_0=40/9$。对每个固定实数 $\tau$，当 $\varepsilon\downarrow0$ 时，法线相位为 $-(p+iq_0)/\sqrt{p^2+q_0^2}+O(\varepsilon^2)$。给定开下半圆上的 $x+iy$，恰有一个参数 $\tau=29/48-(10/9)x/y$ 使相位趋于该点。例如，$\tau=23/16$ 给出 $(3-4i)/5$。 [相位反演与七阶消去](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252218535)
+
+若两个轻谱隙同时闭合，最优对齐的相位也随开隙移动。沿用 $t,v,n,b,s$，改取 $a=\varepsilon/2+(29/48)\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$、$A=P_t+\varepsilon P_c$ 和 $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C,S$ 是凯莱坐标 $\varepsilon/2$ 对应的余弦和正弦。此时两套质量平方阵在端点都为秩一。开隙后，九个 CKM 平方模仍相同，有向四元积的首项分别为 $\mp(18/125)\varepsilon^2$。
+
+在所有共同酉变换 $U$ 上，最小化 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。去掉整体相位后，将取优点在端点稳定子附近写成 $U=\exp(K)\operatorname{diag}(1,1,\lambda)$，其中反厄米生成元 $K$ 与稳定子的李代数正交。于是对充分小的正 $\varepsilon$，取优法线相位和平方距离满足
+
+$$
+\begin{aligned}
+\lambda_*&=-i\exp\!\left(i\left[\frac{12199}{7680}\varepsilon^2-\frac{459}{640}\varepsilon^3+O(\varepsilon^4)\right]\right),\\
+\min_U F(U)&=2\varepsilon^4-\frac{175}{18}\varepsilon^6+\frac{90443}{1296}\varepsilon^8
+-\frac{3721}{384}\varepsilon^9+O(\varepsilon^{10}).
+\end{aligned}
+$$
+
+重谱隙把所有取优点限制到端点稳定子附近。各部门在稳定子上的残差与重投影的对易子正交，比较两者的平方成本即得 $K=O(\varepsilon^3)$。在缩放变量 $K/\varepsilon^3$ 中，六阶系数的横向二次型为正定，故驻点随相位和尺度解析变化。沿这条驻点曲线，首阶生成元只混合顶底平面与法线。七阶项中，两次平面与法线之间的混合产生块对角项，与领先残差正交；其余交叉项因同一部门的重线与轻线正交而消失。对八阶成本中的平面内修正配方后，在 $\lambda=-ie^{i\delta}$ 的 $\delta=0$ 处，八阶系数的角导数为 $-12199/1728$，六阶系数的角曲率为 $40/9$，由驻点方程得到上式中的二阶相移。用《OMEGA 数学》§5.1 的凯莱闭合式复算，在 $\varepsilon=1/64$ 时，按该相移构造的有理酉矩阵比零相移和反向相移的两个试探矩阵成本更低。
+
+九阶项只需用到横向生成元的前两项。一阶驻点方程消去了二阶横向修正的系数。按顶底平面与法线分块，九阶内积保留了重投影与两个横向项的混合二重对易子。写 $\lambda=x+iy$，单位圆上的九阶系数为
+
+$$
+\frac{23}{8}x-\frac{5}{16}xy-\frac{123}{128}y^2+\frac{205}{48}y-\frac{107}{24}.
+$$
+
+它在 $-i$ 的值为 $-3721/384$，对 $\delta$ 的导数为 $51/16$。将导数除以角向曲率并取负，便得到三阶相位偏移。以二阶预测为中心，比较附加角度以 $\pm\varepsilon^3$ 为首项的有理 Cayley 试探值。代价之差除以 $2\varepsilon^{12}$ 后，在 $\varepsilon=1/64$ 时落在 $[2.621,2.622)$，在 $\varepsilon=1/128$ 时落在 $[2.904,2.905)$，向导数 $51/16$ 靠近。
 
 **十阶距离的手工推导与精确有理运算（ARGUED / NUM）。** 让两个轻谱隙同时闭合。仍用上述 $t,v,n,b,s$，取 $a=\varepsilon/2+(29/48)\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$、$A=P_t+\varepsilon P_c$、$B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C,S$ 由凯莱坐标 $\varepsilon/2$ 给出。两组 CKM 模平方仍逐项相等，有向四元积的首项分别为 $\mp(18/125)\varepsilon^2$。记共同酉对齐的平方成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。
 
@@ -734,7 +766,19 @@ $$
 
 将试探基代回两部门的原矩阵，可独立取得上界。对保留法线的基，则在二维平面内用加权成本给下界、用实旋转给上界。在表 2 的中心输入与 $\varepsilon=1$ 处，有理区间夹定 $D_{\mathrm{plane}}-D_*$ 约为 $1.124926\times10^{-7}$，二阶近似约为 $7.558872\times10^{-8}$。实际收益超出二阶近似的量介于 $3.690385\times10^{-8}$ 与 $3.690390\times10^{-8}$ 之间。这个双侧界使用中心输入。[二阶推导与整盒横向下降](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [有限尺度区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247212092)
 
+固定极限质量矩阵对时，带符号 $J$ 的歧义有精确区间。保留孤立的顶投影 $P$ 与简单下型谱的投影 $Q_d,Q_s,Q_b$，令 $p_j=\operatorname{tr}(PQ_j)$。若仅上型轻谱隙闭合，可达的极限值为
+$$
+-\frac{\sqrt{p_dp_sp_b}}2\le J\le\frac{\sqrt{p_dp_sp_b}}2.
+$$
+调整下型基的相位，使顶行是实单位向量 $r=(\sqrt{p_d},\sqrt{p_s},\sqrt{p_b})$。将粲行写成 $x+iy$，其中 $x,y\in r^\perp$。于是 $x\times y=\kappa r$，Gram 恒等式与单位范数给出 $\kappa^2\le1/4$。通用四元组给 $J=-\kappa r_dr_sr_b$。取 $a\times b=r$ 的实正交单位对，再置 $x=\cos t\,a$、$y=\sin t\,b$。补全酉矩阵并沿该基打开轻谱隙，便实现整个区间。证明也容许顶行坐标为零。 [OmegaMath Gram 恒等式](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/QuantumBounds/LagrangeGramIdentity.lean#L17) · [通用四元组](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/CKMFlavorJarlskog4D.lean#L359)
+
+两套轻谱隙都闭合时，固定顶、底投影并写 $c=\sqrt{\operatorname{tr}(PQ_b)}$。相容区间为 $[-c(1-c^2)/4,c(1-c^2)/4]$。转动下型轻质量基，在区间端点实现 $p_d=p_s=(1-c^2)/2$。只有 $c=0$ 或 $c=1$ 时极限唯一，值为零。若再给定全部九个相容的模，则粲行与顶行的三角形边长为 $|V_{cj}||V_{tj}|$，其两倍面积给 $|J|$。面积非零时两个取向给相反符号。
+
+同一界也可只用质量算子表示。取 $G_{ij}=\operatorname{tr}(PB^{i+j})$，$0\le i,j\le2$，谱 Vandermonde 分解给 $\det G=\Delta_B^2p_dp_sp_b$。对易子恒等式给 $|\det[A,B]|\le\Delta_A\sqrt{\det G}$，重根处仍成立。若 $B$ 为简单谱，$\det G=0$ 恰当顶线正交于某条下型本征线。 [OmegaMath 对易子恒等式](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/KobayashiMaskawaJarlskogRigidity.lean#L549)
+
 沿这条路径，两对矩阵在秩一端点重合。记 $B_\pm=B_{\pm i}$。对 $0<\varepsilon\le1/4$，以两部门 Frobenius 范数的平方和开根计距离，并在所有共同酉共轭中取最小值 $d_{\mathrm{orb}}$。距端点越近，轨道距离的首项越精确地由下型轻平面决定。 $d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3)$.
+
+在整个区间 $0<\varepsilon\le1/4$ 上还有显式界 $\varepsilon^2/270\le d_{\mathrm{orb}}\le\sqrt2\,\varepsilon^2$。恒等对齐给出上界。为求下界，先注意秩一端点处 $DW=0$。六次迹函数的二阶导数界给出，沿最优对齐后两对矩阵的连线有 $\|DW\|\le45\varepsilon/2$，而端点的带符号迹值相差至少 $\varepsilon^3/12$。沿线段积分便得下界。[全区间的轨道距离界与有理计算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
 
 恒等对齐的代价为 $\sqrt2\,\varepsilon CS=\sqrt2\,\varepsilon^2+O(\varepsilon^4)$。紧致性保证最小值由某个酉矩阵 $U$ 取得。将残差右乘 $U$，再用 $B_+-B_-=O(\varepsilon^2)$，可得 $[U,A],[U,B_-]=O(\varepsilon^2)$。在各自的质量基中，连接重线和轻平面的矩阵元所乘的谱隙至少为 $1-\varepsilon$，因此 $[U,P_t],[U,P_b]=O(\varepsilon^2)$。前者控制与 $t$ 相连的非对角元，后者控制其余非对角元和对角差 $U_{vv}-U_{tt}$。由 $\varepsilon[U,P_c]=[U,A]-[U,P_t]$，再用 $25[U,P_c]_{nv}=7U_{nv}+12(U_{nn}-U_{vv})$，得 $U_{nn}-U_{vv}=O(\varepsilon)$。酉性允许除去一个整体相位，使 $U=I+O(\varepsilon)$，同时 $U_{sn},U_{ns}=O(\varepsilon^2)$。
 
@@ -930,5 +974,21 @@ $$
 ::: {.film src="folding-the-mixing-matrix"}
 **轮换锁死混合、证书筑起禁行墙，有理凯莱旋转与格拉姆幺正扩张给出精确的折叠工具，而共同的味作用律仍然开放（2 分 42 秒）。** 青色的十九个整点沿 $(1, 1, 1)$ 轴俯视，在坐标轮换下绕琥珀色极点 $(17, 17, 17)$ 转过三分之一圈、分成六条三点轨道（屏幕计算）；若 $H_u, H_d$ 都与 $T$ 对易，$|V_{\mathrm{CKM}}|$ 的方格只剩置换图样（紫色，书面论证）。三个单位立方根之间的弦长 $\sqrt{3}$ 与 $0.035 \times 0.98 = 0.0343$ 在屏幕上算出，品红的近对称区被 $0.0414$ 的下界排除（[@ex-ou-ch08-commutator-floor]，手算论证）。同一把对数标尺上，青色可达区与品红缺口对照 8.2 节区间证书给出的禁行界（`NUM`）。取 $s = (1/3, 2/3, 2/3)$，凯莱旋转是一张九分之几的矩阵，每行长度为一；绿色标签对应 [@thm-ou-ch08-cayley-orthogonal] 的正交性与四元数伴随同态律。两组列向量共用格拉姆矩阵 $\begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$，紫色弧 $U$ 把一组转到另一组，绿色标签对应 [@thm-ou-ch08-gram-unitary]；折叠维数下界、二十八圈镜像三角、在 #28325 上校准（琥珀色）的 $(I + T^{16})^{-1}$ 与两枚、五枚、七枚零点的刚性阶梯均为复算证书（[@rem-ou-ch08-rigidity-ladder]）；红色的结尾对应开放问题 [@prob-ou-ch08-common-flavor-law]。
 :::
+
+把第 $11661$、$11934$、$22027$ 个正零点的编号差作为拍数。设在同一标定味基中，每拍都用同一个有理单位四元数的伴随旋转，同时共轭上下型的精确有理厄米质量平方块。写 $X_s=S_s+\mathrm i[a_s]_\times$，其中 $[a]_\times v=a\times v$。若首窗的两块交换子可逆，则 $a_u,a_d,S_sa_t$（$s,t\in\{u,d\}$）中必有两个不共线向量。若两个 $a_s$ 都为零，交换子是奇阶实反对称阵。若这些向量张成一条直线，两个 $S_s$ 都保持该线，两个叉乘项在其上都为零，故两块有共同本征线。
+
+逐窗沿用同样的两个公式取 $v_j,w_j$，令 $F_j=(v_j,w_j,v_j\times w_j)$。旋转把这些标架一并带到下一窗，因此 $R_j=F_jF_0^{-1}$ 是从首窗到第 $j$ 窗唯一可能的旋转。对 $j=1,2$，须验证 $R_j\in SO(3)$ 且确实以 $X\mapsto R_jXR_j^\top$ 输运两块，再确认 $R_1,R_2$ 分别有有理单位四元数提升 $P,Q$。伴随作用保乘法，同一旋转的两个单位提升相差一个符号。共用一拍因此要求
+$$
+PQ=QP,\qquad P^{10366}=\pm Q^{273}.
+$$
+反过来，$273$ 为奇数，可选 $Q$ 的符号使幂相等。由 $34\cdot10366-1291\cdot273=1$ 和交换性，取 $q=P^{-1291}Q^{34}$ 即有 $q^{273}=P$、$q^{10366}=Q$。同一整数恒等式也迫使任一单拍旋转等于 $R_1^{-1291}R_2^{34}$。[《Omega 数学》§5.3 的伴随作用](https://github.com/the-omega-institute/trureturing-books/blob/896373b4c25652831a8bc78dee74bdc75696b823/books/omega-math/zh/ch05-rational-cayley-rotations.md#L189)
+
+例如，首窗取 $X_u=\operatorname{diag}(1,4,9)$ 和
+$$
+X_d=\begin{pmatrix}5&1&-2\mathrm i\\1&5&2\\2\mathrm i&2&5\end{pmatrix}.
+$$
+交换子的对角元为零，行列式的两个循环乘积各为 $480\mathrm i$。后两窗分别用 $\operatorname{Ad}(P)$、$\operatorname{Ad}(Q)$ 同时共轭两块，取 $P=\mathbf i$、$Q=(1+\mathbf i+\mathbf j+\mathbf k)/2$，则第二窗到第三窗的提升为 $S=QP^{-1}=(1-\mathbf i-\mathbf j+\mathbf k)/2$。单位四元数满足 $p+p^{-1}=2\operatorname{Re}p$，故 $P^2=-1$，而 $p=Q,S$ 时有 $p^2=p-1$，从而 $Q^3=S^3=-1$。三段拍差 $273,10366,10093$ 分别模 $2,3,3$ 余一，所以三对各有自己的单拍旋转。这里甚至有 $P^{10366}=Q^{273}=-1$。四元数乘积之差 $PQ-QP=\mathbf k-\mathbf j$ 非零，排除了共用一拍。
+
+把此检验用于三零点拟合，仍须在同一标定下取得精确矩阵，并从壳动力学导出拍数。物理模型还须在同一动力学下满足重块微扰界。
 
 关于轻子–中微子见证、协变泛函演算障碍、多特征标希格斯谱门控以及动力学 $\mathbb{Z}_3$ 破缺球壳四次势的补充边界核验（第 8.4.3–8.4.6 节），收录于[味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)。

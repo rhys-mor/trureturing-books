@@ -2,25 +2,27 @@
 
 [第二章](ch02-quaternion-clocks-and-haar-zeros.md)用一个极其诱人的结果收尾：借助十九点贝伦德球壳的 $22$ 个有理独立频率，沿密度为 $1/(2\pi)$ 的正黎曼零点子序列做无权平均，即可复现整个标准模型规范群的哈尔积分。然而老练的解析数论学家和物理学家都会在同一秒提出尖锐质疑：**无穷远处的等分布极限是一回事，有限截断高度 $T$ 下的定量相位抵消、四阶碰撞矩与真实零点窗口的选点行为则是另一回事！**
 
-本章正式摊开第一卷最底层的解析数论谱底座，并同时把**形式化证明的疆界**与**有限物理窗的实算证据**放在一张对照图上。我们按四步层层推进：
+## 3.1 RH 与狄利克雷 GRH：冻结证明、费耶尔—凯莱判据与 theta 提升 {#sec-ou-3-1}
 
-1. 先明确界定经典黎曼猜想（RH）与狄利克雷广义黎曼猜想（Dirichlet GRH）的**外部形式化事实状态**，用 Lean 4 冻结定理立起费耶尔临界差额与凯莱单位圆判据，再借 theta 提升说明算术核如何接到谱内积，并核对经典特化仍保留的二次素数余项；
-2. 再沿 `trureturing@dev` 冻结的四条核心解析定理，完整走通“调和权配对矩比 $\to$ 倒高度与周期相位亏损 $\to$ 无条件兰道左右竖边积分界 $\to$ 调和加权零点谱的高斯硬碰撞极限 $1/\sqrt{\pi}$”的严密链条，并求出固定原弧模态的截断端点项；
-3. 随后把镜头拉进具体的有限零点窗口，展示第 $11431$ 枚零点在 $[10000, 12999]$ 中的中点隔离、费耶尔对角占比、最大额外配对份额与有限观察半径（$111521$ / $111532$），以及第 $8236$ 与第 $8359$ 枚零点如何踏入三物理窗口筛选；
-4. 最后毫不粉饰地划出**全局调和平均界**与**单枚零点双钟选点**之间仍未合龙的比较定理鸿沟。
+::: {.theorem #thm-ou-ch03-imported-rh title="经典黎曼猜想与狄利克雷广义黎曼猜想" lean="D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
+对于每个满足 $\zeta(s)=0$ 且 $s\notin\{1,-2,-4,\ldots\}$ 的复数 $s$，有 $\operatorname{Re}s=1/2$。对于每个正整数 $N$ 和模 $N$ 的狄利克雷特征 $\chi$，在 $\operatorname{Re}s>1/2$ 有 $L(s,\chi)\ne0$，主特征在 $s=1$ 的情形除外。开临界带 $0<\operatorname{Re}s<1$ 内的每个零点均满足 $\operatorname{Re}s=1/2$。
+:::
 
-## 3.1 RH 与狄利克雷 GRH：外部形式化状态、费耶尔—凯莱判据与 theta 提升 {#sec-ou-3-1}
+::: proof
+算术部分给出同一族 theta 提升的平方协体积上界，以及带格指数修正的对数下界。`Data.exists_family_covolumeSq_le` 由短形式和维数估计给出上界。`integral_forms_long` 由整性、格指数和高度乘积公式给出下界。比较两侧时共同的主高度消去，`star_inequality` 得到 $mR\le(\log b)^2\mathcal B$，其中 $m$ 是提升数，$R$ 含有两个尺度 $x$ 与 $x_1$ 的加权素数余项。
 
-按[前言](README.md#rem-ou-epistemic-contract)立下的六层认识论诚实契约，我们在动用任何带 `RiemannHypothesis` 前提的定理之前，先清点它的外部形式化凭证（`EXT-LEAN`）：
+`IsPolar.exists_window_sub_mul_le` 选取对数 $\log x_1\in[t,t^2]$ 的第二尺度 $x_1$，控制第二尺度的余项组合。用 $m\asymp\sqrt{x}$ 和 $\log b=x^\varepsilon$ 比较剩余误差，`eventually_primeError_le_rpow` 得到充分大 $x$ 上的单侧界 $R_{N_0}(x)\le x^{8\varepsilon-1/2}$。`entireL_ne_zero_of_primeError_le` 选取在假定零点处不消失的二次扭曲，防止对数导数极点抵消，再用 Landau 引理排除该极点。
 
-- 经典黎曼猜想与狄利克雷广义黎曼猜想的 Lean 形式化主仓库由 Lean 社群维护。[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
-- **权威出处与联合认证**：Levent Alpöge 于 2026 年 11 月 20 日公布覆盖经典黎曼猜想（RH）与有理数域 $\mathbb{Q}$ 上全体狄利克雷 $L$ 函数广义黎曼猜想（Dirichlet GRH）的 Lean 4（`v4.33.1`，共 $175{,}187$ 个模块）形式化证明；2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 发表[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，确认经 `comparator` 与 `con-leche --compare` 双重核验，该证明导出的终端命题与纯 Mathlib 陈述 `RiemannHypothesis` 完全一致。
-- **独立重放与公理边界**：组织镜像与可复现构建仓库 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis) 的源码静态扫描与公理审计证实全库零 `sorry`、零 `admit`、零自定义公理，公理闭包仅为 Lean 标准三公理 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$，并已通过多支独立团队在 `leanchecker`、`lean4lean`、`nanoda` 与 `con-leche` 上的全模块重放。
-- **本书的严格书写纪律**：因该外部工程尚未冻结进入 `the-omega-institute/trureturing@dev`，**RH 与狄利克雷 GRH 本身不佩戴本书的绿色 `lean=` 徽章**；同时，其范围严格止于 $\mathbb{Q}$ 上的 $\zeta(s)$ 与狄利克雷 $L$ 函数——戴德金 $\zeta_K$ 函数的扩展黎曼猜想（ERH）、自守 $L$ 函数的全广义黎曼猜想（Grand RH）、零点单重性、蒙哥马利 GUE 对关联、希尔伯特—波利亚算子以及物理大统一假说均保持 `OPEN` 或 `MODEL`。
+`New.grh` 将模 $q$ 的特征提升到模 $18480q$，使单侧判据适用于假定的右侧零点。在开临界带中，函数方程将左侧零点送到反特征的右侧。取模 $1$ 得到 $\zeta$，经典陈述显式排除平凡零点与 $s=1$。完整证明由 Lean 内核检查。
+:::
 
-在 `trureturing@dev` 内部，下列 Lean 4 冻结定理直接把经典 RH 等价地改写为两道几何—分析刚性判据：一侧是实轴上积分曼戈尔特（Mangoldt）余项 $U(x)$ 相对第一李质量包络 $M\sqrt{x}$ 的**对数平方费耶尔差额**，另一侧则是复平面上凯莱变换把临界线 $\operatorname{Re} s = \frac{1}{2}$ 精确卷成单位圆的**零径向亏量准则**。
+[D5 主证明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Main.lean) · [单侧判据](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean) · [社区版终局](https://github.com/leanprover-community/riemann-hypothesis/blob/ffc851e551c2f7463f01e5715d42fc179fef3274/src/New/Reduction/OneSidedBound.lean)
 
-下面的算子条件把逐点临界线条件提升为真正的无限维算子恒等式，但其希尔伯特空间与对角算子都以完整零点数据为输入；该定理本身不构造这组数据及额外的覆盖证明。要由此获得独立的希尔伯特—波利亚路线，仍须从不预设零点位置的算术或几何构造出发，建立相应的谱识别与酉性。外部 RH 证明并未替代这一构造问题。
+以经典 RH 为输入，取 $F(x)=\xi(1/2+ix)$，其中 $\xi$ 是整的完成黎曼 $\zeta$ 函数，记 $L=F'/F$。为了比较零点间隙，将 $E=F+iF'$ 所定义的 de Branges 实边界核除以 $F(x)F(y)$ 和一个正的常数，得到 $K(x,y)=[L(x)-L(y)]/(y-x)$。探针避开零点，对角值取 $-L'(x)$。这里用到的临界线结论见 [@thm-ou-ch03-imported-rh]。
+
+在一个四根模型中，取 $F(z)=(z^2-1)(z^2-4)$，则 $K(x,y)=\sum_{r\in\{-2,-1,1,2\}}1/((x-r)(y-r))$。行探针 $(-5/6,-2/3,-1/2)$ 位于 $(-1,1)$，列探针 $(3/2,5/3,11/6)$ 位于 $(1,2)$。九个元素的最小值为 $16/35$，九个二阶子式的最小值为 $11727/30800$，三阶行列式却为 $-212232312/24631289375$。根 $1$ 对这块矩阵的贡献逐项为负，单独改变其权重只产生秩一改动。权重取 $1650/38041$ 时三阶行列式恰好为零。若行列用同一组探针，得到的 Gram 矩阵半正定，其主子式均非负。[精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262563115)
+
+下列冻结定理将经典 RH 等价地改写为两道判据。一侧是积分曼戈尔特（Mangoldt）余项 $U(x)$ 相对第一李质量包络 $M\sqrt{x}$ 的**最终对数平方费耶尔差额**，另一侧要求**每个非平凡 $\zeta$ 零点的对数径向亏量都为零**。其几何依据是凯莱变换把临界线 $\operatorname{Re}s=1/2$ 映到去掉 $1$ 的单位圆。凯莱算子恒等式以完整零点数据及覆盖条件为输入。独立的希尔伯特—波利亚路线仍须从不预设零点位置的算术或几何构造出发，建立相应的谱识别与酉性。
 
 ::: {.theorem #thm-ou-ch03-fejer-gap title="曼戈尔特费耶尔临界差额与凯莱单位圆临界线判据" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtFejerGap.rh_iff_eventually_fejer_gap D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity.cayley_unitarity_defect_formula_on_zero_hilbert_space"}
 1. **费耶尔临界差额充要判据**（[`rh_iff_eventually_fejer_gap`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtFejerGap.rh_iff_eventually_fejer_gap)）：记第一李质量 $M := \mathrm{firstLiMass} = 2 + \gamma_{\mathrm{EM}} - \ln(4\pi)$，记 $U(x)$ 为完整积分曼戈尔特余项。经典黎曼假设（`RiemannHypothesis`）成立，当且仅当对每个实数 $c < \frac{1}{48}$，存在充分大的门槛使所有充分大的实数 $x$ 均满足
@@ -61,6 +63,26 @@
 
 第三款先用 $\zeta$ 在 $0$ 附近的连续性与非零性给出全部 $|\rho_n|$ 的一致正下界，从而使凯莱系数有界；逐坐标取共轭得到伴随与缺陷公式。当全部 $|c_n|=1$ 时，共轭系数还给出双侧逆，因此这里的等距条件确实推出酉性。反向在每个零点的任一重数坐标上测试范数，并用额外的完整覆盖假设回到 RH 的全部量化域。完整证明由 Lean 内核检查。
 :::
+
+**用三次读数限制失效时刻的直径（手工推导，`ARGUED`）。** 在经典 RH 下，仍用上面的完整余项 $U$ 与第一李质量 $M$。令 $d(y)=ye^{-y/2}$、$A(y)=yd(y)$，取共同漂移 $q(y)=A(y)/(65536M)$。三个标称偏移为 $s_j=-1/4,0,1/4$，相应权重为 $p_j=1/4,1/2,1/4$。在 $t_j(y)=y+q(y)+d(y)(s_j+e_j(y))$ 读数，允许每个 $e_j(y)\to0$，读数增益仍取标称值 $e^{-s_jd(y)/2}$。若合成读数的向上误差 $E(y)\le y^2/192$，在单位对数时间窗内记
+
+$$
+\begin{aligned}
+V(y)&=\sum_j p_j e^{-s_jd(y)/2}U(e^{t_j(y)})+E(y),\\
+S_Y&=\{y\in[Y,Y+1]: M e^{y/2}-V(y)<y^2/32\}.
+\end{aligned}
+$$
+
+在谱亏量的尺度 $A(y)$ 上，门槛、向上误差和共同漂移合计给出预算 $L=1/32+1/192+1/131072$。取同窗内两个失效时刻 $u\le v$，沿 $Y\to\infty$，以 $r$ 记 $(v-u)/d(u)$ 的一个极限值。在缩放频率 $\xi$ 上，三点权重给出 $P(\xi)=(1+\cos(\xi/4))/2$，两时刻的相位平均再给出 $|\cos(r\xi/2)|$。素幂斜坡在起点有向上的导数跳跃。对 $G(t)=e^{-t/2}U(e^t)$，这给出分布不等式 $G''\ge G/4-e^{t/2}$。因此可在推导中把每个读数的位置向两边各平移 $hd(u)$，用中点不等式计入代价 $h^2/4$。零点计数极限给出必要条件 $B_h(r)\le L$，其中
+
+$$
+B_h(r)=\frac{1}{2\pi}\int_0^\infty
+\frac{1-P(\xi)\frac{1+\cos(h\xi)}2|\cos(r\xi/2)|}{\xi^2}\,d\xi-\frac{h^2}{4}.
+$$
+
+失败时刻的归一化间距有界，故可沿子列取到其上极限。仅用相位时取 $h=0$。全域递增的 $B_0$ 先排除其与 $L$ 的交点以外的比值，余下区间再用中点估计的分段线性式。$B_0$ 与 $L$ 相交的线性段为 $B_0(r)=(23/240+3r/20)/\pi$。取 $h=1/16$ 时，相交段变为 $B_{1/16}(r)=(11/105+39r/280)/\pi-1/1024$。解这两个方程，所得 $\limsup_{Y\to\infty}\operatorname{diam}(S_Y)/d(Y)$ 的上界系数从约 $0.124852448524$ 降到约 $0.092380309724$，缩小超过 $26\%$。两侧平移只用于推导，观测仍用原来的三次读数。 [推导、适用条件与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262824801)
+
+由凯莱判据，在经典 RH 下每个零点的凯莱相位都在单位圆上。一个归一化观测态 $v$ 若同时采到几个相位，一步读数 $m_1=\langle v,C_Zv\rangle$ 仍可落在圆内。取内积对第二个变量线性，再读一步 $m_2=\langle v,C_Z^2v\rangle$。三个态 $v,C_Zv,C_Z^2v$ 的 Gram 行列式为 $D=(1-|m_1|^2)^2-|m_2-m_1^2|^2$。在一个临界线模型中，选两个人工纵坐标 $\gamma=\pm1$ 并赋等权。相位是 $(3\pm4i)/5$，读得 $(m_1,m_2,D)=(3/5,-7/25,0)$。再加入 $\gamma=\pm1/2$，四点等权时，读数变成 $(3/10,-16/25,369/1250)$。这三个态的 Gram 秩等于 $\min\{k,3\}$，其中 $k$ 是观测态支持的相异相位数：取值矩阵是带正权的 Vandermonde 矩阵。因而 $D>0$ 只能识别出至少三个相位。例如，在单位圆上给 $-1$ 权重 $9/178$，给实部为 $24/65$ 的一对共轭相位各 $169/356$，便以三个相位复现了上面四相位算例的两个矩。将它与某个物理通道相配，还需要说明该通道怎样选取观测态及其权重。 [有理算例与行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7261950631)
 
 ### 3.1.1 Theta 提升：从算术核到谱内积 {#sec-ou-3-1-1-rallis-bridge}
 
@@ -116,21 +138,13 @@ $$
 把尖锐数据的有限处矩阵系数代入倍增公式，得到陪集和。若提升为零，该公式先迫使实处矩阵系数与源形式的卷积为零；边条件使此卷积在指定类型上具有非零标量，因而源形式也为零。完整证明由 Lean 内核检查。
 :::
 
-**这提供哪一种范数控制？** 以下为手工推导（`ARGUED`），$y$ 仍是上述 $J$ 不变源形式。写 $g_\eta=\operatorname{cosetRep}(\eta)$、$\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,g_\eta)$；陪集项是 $\rho_\eta\langle y',R(g_\eta)y\rangle_S$。若额外知道 $B_\rho=\sum_\eta|\rho_\eta|<\infty$，右平移的酉性与 Cauchy–Schwarz 不等式给出
+**这提供哪一种范数控制？** 以下为手工推导（`ARGUED`），$y$ 仍是上述 $J$ 不变源形式。记 $\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,\operatorname{cosetRep}(\eta))$。若额外知道 $B_\rho=\sum_\eta|\rho_\eta|<\infty$，右平移的酉性与 Cauchy–Schwarz 不等式给出 $\|Ly\|_T^2\le |Ac|B_\rho\|y\|_S^2$。在固定的非零有限维 $J$ 不变源窗口 $W$ 上，单射性给出 $G=L^*L>0$，而 $G$ 的最小与最大特征值分别给出 $\|Ly\|_T^2/\|y\|_S^2$ 的下界和上界。
 
-$$
-\|Ly\|_T^2\le |Ac|B_\rho\,\|y\|_S^2.
-$$
+这个下界依赖所选窗口；随等级、秩或扭曲变化时，控制逆范数还需要一致的估计。凯莱时钟给出另一个可直接计算的区别。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533)
 
-这里保留了额外的绝对可求和条件；不能只凭上述某个矩阵系数和收敛就省略它。另一方面，固定全部数据，并取非零有限维子空间 $W\subset\{y:\operatorname{HasLevel}(y,J)\}$。在其正交归一基 $u_1,\ldots,u_d$ 下，Gram 矩阵 $G_{ij}=\langle Lu_i,Lu_j\rangle_T$ 正定：对非零 $z$，$z^*Gz=\|L\sum_i z_i u_i\|_T^2>0$，严格不等式来自单射性。因此
+同样的配对还可以约束提升窗口与其反酉像的重叠。考虑一个有限模型，用 $G^{-1/2}$ 归一化两支提升，并假设其轨道由 $\mathrm{SU}(2)\times\mathrm{SU}(2)$ 的两个定义表示与一个重数空间张成。在经典 RH 下，选两个相异的正零点纵坐标 $a<b$，用 $-b,-a,a,b$ 的凯莱相位依次标记积基 $00,01,10,11$。相对扇区的相位互为倒数。令归一化两态为 $x=(3\lvert00\rangle\otimes m_0+4\lvert01\rangle\otimes m_1)/5$ 与 $y=(12\lvert11\rangle\otimes v+5\lvert10\rangle\otimes w)/13$，其中 $m_j$ 是正交归一的重数向量。取反酉 $C=(J_2\otimes J_2\otimes B)K$，其中 $K$ 是坐标复共轭，$J_2$ 把第一个基向量送到第二个，把第二个送到第一个的负向量，$B$ 为斜对称酉矩阵。于是 $C$ 与积作用对易且 $C^2=-I$。
 
-$$
-\lambda_{\min}(G)\|y\|_S^2
-\le\|Ly\|_T^2\le\lambda_{\max}(G)\|y\|_S^2
-\qquad(y\in W),\qquad\lambda_{\min}(G)>0.
-$$
-
-这只给出固定 $W$ 上的正下界，并未给出随等级、秩或扭曲变化的一致常数。[附录 B 的紧 Schur 算例](appendix-b.md#ex-ou-appb-schur-norm-budget)已经说明，有限能量本身不控制所需响应的范数；这里同样不能从逐个单射直接跳到像上的一致逆范数界。
+重数为二时，取 $(v,w)=(m_1,m_0)$。此时 $B$ 必为 $J_2$ 的相位倍数，故交叉重叠 $|\langle x,Cy\rangle|$ 恒为 $56/65$。重数为四时，先取 $(v,w)=(m_2,m_3)$，固定实矩阵 $B$，取 $Bm_2=m_0$、$Bm_3=-m_1$，由 $B^2=-I$ 确定另外两列。把 $(v,w)$ 在 $m_2,m_3$ 平面内旋转 $\theta$，两项交叉配对都乘以 $\cos\theta$，故重叠为 $(56/65)|\cos\theta|$。旋转由只作用于重数空间的共同酉变换实现，故对于每个积旋转 $R(g)$，两态之间的全部四个普通配对读数都相同。若要对具体的尖锐 theta 提升使用此读数，仍须实现该积作用及反酉，并给出相容的 theta 核表达。 [有限维算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263693615)
 
 从范数估计走到零点排除，还要保证目标零点不会被辅助扭曲抵消。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)给出素数余项的极点重数公式、无零扭曲的选择与单侧 Landau 引理，并解释为何经典 $\zeta$ 的余项模数取 $1$ 时，选择辅助素数仍可使用模 $8$ 的同余类。坏素数计数中的严格幂次节省保证合格辅助素数不会耗尽；选择先固定离临界线的距离与高度，未给出有效的最小辅助素数界。
 
@@ -239,17 +253,21 @@ $$
 +tR_{d,1}(x_1)\right].
 $$
 
-体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。解析简化与辅助算术的删减必须分别核对。接下来转回本书使用的零点相位和：其定量抵消仍需各自的解析估计。
+体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。
+
+用一个独立的模 $5$ 算例看素数幂怎样进入二次扭曲（`ARGUED`）。取 $X=100$，把偶次素数幂 $p^{2m}\le X$ 按模 $5$ 的余数 $a=1,4$ 分入加权和 $E_a(X)$，每项权重为 $(\log p)(1-p^{2m}/X)$。只计素数平方时，余数 $1$ 类为空。四次幂 $16,81$ 给余数 $1$ 类增加 $\tfrac{21}{25}\log 2+\tfrac{19}{100}\log 3$，六次幂 $64$ 给余数 $4$ 类增加 $\tfrac{9}{25}\log 2$。在差 $E_1-E_4$ 中，平方根 $n=p^m$ 的二次特征 $\chi_5(n)=(n/5)$ 决定符号。因此 $4,16,64$ 的贡献依次取负、正、负，合计 $-\tfrac{12}{25}\log 2$。任意与 $5$ 互素的四次幂都落在余数 $1$ 类，底素数的截断为 $p\le X^{1/4}$。[单侧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262446582)
 
 ## 3.2 调和权配对矩比、倒高度亏损与兰道围道竖边界 {#sec-ou-3-2}
 
-把目光从实轴素数余项转向零点纵坐标自身：若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
+把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
+
+接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 
 $$
 a_\gamma := \frac{m_\gamma \gamma}{\frac{1}{4} + \gamma^2}, \qquad W(T) := \sum_{0 < \gamma \le T} a_\gamma, \qquad w_\gamma := \frac{a_\gamma}{W(T)},
 $$
 
-并定义第 $k$ 阶频率差配对矩 $P_k(T) := \sum_{\gamma, \gamma'} w_\gamma w_{\gamma'} (\gamma - \gamma')^k$。以下冻结定理在 RH 前提下先锁定四阶与二阶配对矩的比值上界，并立即推导出短非中心时间区间的定量相位亏损：
+并定义第 $k$ 阶频率差配对矩 $P_k(T) := \sum_{\gamma, \gamma'} w_\gamma w_{\gamma'} (\gamma - \gamma')^k$。在时刻 $0,1/T,2/T$ 读取同一组相位，可以用三个读数的 Gram 矩阵检验小扰动是否会使它奇异。 [附录 A 给出两个小特征值的复算](appendix-a-core-replay-certificates.md#sec-ou-appa-reciprocal-three-times)。 以下冻结定理在 RH 前提下先锁定四阶与二阶配对矩的比值上界，并立即推导出短非中心时间区间的定量相位亏损：
 
 ::: {.theorem #thm-ou-ch03-harmonic-pair-ratio title="调和加权零点配对矩比与倒高度时间相位亏损界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHHarmonicPairMoment.harmonic_pair_ratio D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHHarmonicPairMoment.harmonic_reciprocal_time_deficit"}
 假设经典黎曼假设（`RiemannHypothesis`）成立，沿用上述截至高度 $T$ 的归一化调和权重 $w_\gamma$、配对矩 $P_2(T), P_4(T)$ 与复相位得分 $Z_T(t) := \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$。则以下两条结论成立：
@@ -272,7 +290,7 @@ $$
 记 $c = 1/(2\pi)$。在第一款中，黎曼—冯·曼戈尔特计数渐近式给出充分大 $T$ 时上段 $(3T/4, T]$ 的计数至少为 $cT\log T / 8$，且该段内 $a_\gamma \ge m_\gamma / (2T)$，结合总质量界 $W(T) \le c(\log T)^2$ 与下段质量下界 $W(T/2) \ge c(\log T)^2 / 16$，知下段与上段的归一化权重分别至少为 $1/16$ 与 $1/(16\log T)$、段间频差至少为 $T/4$。仅保留跨段有序对即得 $P_2(T) \ge T^2 / (4096\log T) > 0$；又因全部正纵坐标不超过 $T$，恒有 $P_4(T) \le T^2 P_2(T)$，两式相除即得 $P_4(T)/P_2(T)^2 \le 4096\log T$。在第二款中，令截断高度 $X := 1/|t| \in [L, T]$。因为 $X^2 t^2 = 1$，四阶余项界对截断和 $Z_X(t)$ 给出 $1 - |Z_X(t)| \ge 1/(32768\log X)$；将全和 $Z_T(t)$ 按高度 $X$ 拆为保留项与尾项并施三角不等式得 $W(T)(1 - |Z_T(t)|) \ge W(X)(1 - |Z_X(t)|)$，代入 $W(X) \ge c(\log X)^2/16$ 与 $W(T) \le c(\log T)^2$ 即得所述亏损下界。完整证明由 Lean 内核检查。
 :::
 
-为了把相位亏损的控制一路推过中间时间 $b/\log T$ 直到对数时间 $\log T$，必须把兰道（Landau）有限矩形围道上的 $-\zeta'(s)/\zeta(s)$ 积分误差一项项钉牢。下面这条 Lean 4 冻结定理**完全不依赖 RH**，无条件给出有限兰道围道左、右两条竖边的显式范数上界：
+在有限模型里，正权平方读数还约束可用的求积节点。[附录 B 的 Weil 矩算例](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-weil-model-nodes)。 为了把相位亏损的控制一路推过中间时间 $b/\log T$ 直到对数时间 $\log T$，必须把兰道（Landau）有限矩形围道上的 $-\zeta'(s)/\zeta(s)$ 积分误差一项项钉牢。下面这条 Lean 4 冻结定理**完全不依赖 RH**，无条件给出有限兰道围道左、右两条竖边的显式范数上界：
 
 ::: {.theorem #thm-ou-ch03-landau-vertical title="有限兰道围道左、右竖边积分的显式上界" lean="D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral D5/S3/Weil/ZetaExplicit/LandauRightVertical.norm_right_vertical_integral"}
 以下两条估计无条件成立（不预设 RH）：
@@ -295,11 +313,11 @@ $$
 在第一款中，借助 $\zeta$ 函数的函数方程将 $-\zeta'(s)/\zeta(s)$ 拆成 $\log(\frac{3}{4} + iu) + r(u)$；由双伽马递推、Binet 估计与反射直线 $\operatorname{Re}(1 - s) = \frac{5}{4}$ 上的绝对收敛级数可得一致界 $|r(u)| \le 80$。提出 $x^{-1/4}$ 后，余项积分至多为 $80(V - 1)$，而对数项用原函数 $e^{iu\log x}/(i\log x)$ 分部积分并利用 $|\frac{d}{du}\log(\frac{3}{4} + iu)| \le 1/u$ 给出 $\frac{20(1+\log V)}{\log x}$。在第二款中，在绝对收敛半平面 $\operatorname{Re} s = c > 1$ 逐项积分冯·曼戈尔特级数：最接近 $x$ 的整数项由区间长度控制（$n = 1$ 时 $\Lambda(1) = 0$）；$[x/2, 2x]$ 内其余整数以 $|\log x - \log n| \ge |x - n|/(2x)$ 化为两段调和和；区间外则 $|\log x - \log n| \ge 1/2$ 由积分判别控制，最后代入 $x^c \le 3x$ 即得统一界。完整证明由 Lean 内核检查。
 :::
 
-[§2.3 的外尔平均](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)用到固定非零弧度频率 $\lambda$ 的零点和。令 $S_\lambda(T)=\sum_{0<\gamma\le T}e^{i\lambda\gamma}$，按解析重数计并纳入上端点。
+记 $N(t)$ 为正零点纵坐标的计数，按解析重数计并纳入上端点。令 $L(t)=\frac{t}{2\pi}(\log\frac{t}{2\pi}-1)+\frac78$，$Q(t)=N(t)-L(t)$。黎曼–冯·曼戈尔特公式给出 $Q(t)=S(t+0)+O(1/t)$，其中 $S(t+0)$ 是计数公式中辐角项的右极限，且 $S(t+0)=O(\log t)$。Littlewood 的积分界给出 $\int_1^T Q(t)\,dt=O(\log T)$。同一零点计数也可用热权与等距能级作比较。假设经典 RH 成立，在逆截止 $\tau>0$ 处令 $Z(\tau)=\sum_{\gamma>0}m_\gamma e^{-\tau\gamma^2}$。归一化热权下，$\tau\gamma^2$ 的累积量 $k_j$ 由 $\log[Z((1-s)\tau)/Z(\tau)]$ 在 $s=0$ 的第 $j$ 阶导数给出。取比值 $R=k_2k_4/k_3^2$。[Brent、Platt 与 Trudgian，*Accurate Estimation of Sums over Zeros of the Riemann Zeta-Function*（2021），§2，引理 2 与式 (12)](https://doi.org/10.1090/mcom/3652)
 
-先看计数误差如何进入这项相位读数。记 $N(t)$ 为同一右闭截断下的零点数，$L(t)=\frac{t}{2\pi}(\log\frac{t}{2\pi}-1)+\frac78$，$Q(t)=N(t)-L(t)$。黎曼–冯·曼戈尔特公式给出 $Q(t)=S(t+0)+O(1/t)$，其中 $S(t+0)$ 是计数公式中辐角项的右极限。Littlewood 的积分界给出 $\int_1^T Q(t)\,dt=O(\log T)$。[Brent、Platt 与 Trudgian，*Accurate Estimation of Sums over Zeros of the Riemann Zeta-Function*（2021），§2，引理 2 与式 (12)](https://doi.org/10.1090/mcom/3652)
+对间距为 $\delta>0$、各层简并度相同的单一无限朗道能级阶梯，令 $q=e^{-\tau\delta}$。层号服从几何分布，由 $\log[(1-q)/(1-qe^s)]$ 求导得 $R=\frac32-\frac{(1-q)^2}{2(1+q)^2}$。例如 $q=1/2$ 时，层号的二至四阶累积量为 $2,6,26$，比值为 $13/9$。作为平方零点纵坐标的光滑比较，在 $(0,\infty)$ 上用有符号密度 $dL$ 代替计数测度 $dN$。令 $h=-\log(1-s)$，$A=\log(1/\tau)+\psi(1/2)-2\log(2\pi)$，其中 $\psi=\Gamma'/\Gamma$。换元 $y=\tau\gamma^2$ 后，光滑热迹为 $G(\tau)=A/(8\sqrt{\pi\tau})$。取 $A\ne0$，在实数 $s=0$ 的一个邻域内，比值 $G((1-s)\tau)/G(\tau)$ 为正，其对数为 $h/2+\log(1+h/A)$。只保留 $h/2$ 会得到 $R=3/2$。取 $A=10$，两项合起来给出二至四阶导数 $59/100,293/250,17507/5000$，比值为 $1032913/686792>3/2$。若这三个读数各自允许乘或除以 $1.0006$，最小比值仍超过 $3/2$。这个算例计算的是光滑计数项。判断实际全谱在有限逆截止处的比值还需控制计数余项。 [热累积量的推导与精确核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262213829)
 
-对 $dN=dL+dQ$ 分部积分，将误差拆成端点读数与频率累积（手工推导，`ARGUED`）。
+[§2.3 的外尔平均](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)用到固定非零弧度频率 $\lambda$ 的零点和。令 $S_\lambda(T)=\sum_{0<\gamma\le T}e^{i\lambda\gamma}$，按解析重数计并纳入上端点。对 $dN=dL+dQ$ 分部积分，将误差拆成端点读数与频率累积（手工推导，`ARGUED`）。
 
 $$
 \begin{aligned}
@@ -345,13 +363,23 @@ $$
 
 事实上，$\operatorname{Re}P_a(u-i\delta)/P_a(u)\le 1+\delta^2/(a^2-1/4)$，而 $\cosh(\lambda\delta)\ge1+\lambda^2\delta^2/2$。两和之差为 $o_X(\log T)$ 就迫使半径为 $1$ 的窗内平方质量同样为 $o(\log T)$。[Titchmarsh，第二版，式 (2.12.5)](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) · [NIST DLMF，式 5.11.2](https://dlmf.nist.gov/5.11.E2)
 
-上面的 RH 估计还给出了定量余项。
+对有限零点窗，平方范数还能给出一个带误差的读数。取一组非平凡零点，赋予总和为一的正权 $w_\rho$，并使 $\rho$ 与 $1-\bar\rho$ 的总权相等。记 $d_\rho=\operatorname{Re}\rho-1/2$。在非零对数尺度 $u$ 上，归一化模态 $e^{(\rho-1/2)u}$ 的平均平方模为 $E(u)=\sum_\rho w_\rho\cosh(2u d_\rho)$，因为一对反射模态贡献互为倒数的平方模。经典 RH 给出 $E(u)=1$。反过来，若测得 $E(u)\le1+\eta$，则 $|d_\rho|\ge a>0$ 处的总权至多为 $\min\{1,\eta/(\cosh(2|u|a)-1)\}$，因为每单位这样的权至少贡献分母所示的能量增量。以 $u=\log16$ 为例，在比较模型中把 $2/3$ 的权放在中线上，其余均分到偏移 $\pm1/4$，就得到 $E=11/8$，恰好达到总权 $1/3$ 的界。这一有限窗读数用于朗道能级模型时，还须把模型的平方振幅读数与这里的正权平均对应起来。[推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7261954724)
 
-把窗口 $(0,T]$ 的指标函数同非负、积分为 $1$ 的核 $K_B(u)=\frac{3B}{8\pi}\bigl(\frac{\sin(Bu/4)}{Bu/4}\bigr)^4$ 卷积，再乘 $e^{i\lambda u}$。在核对应的角频带 $[-B,B]$ 内，Guinand–Weil 显式公式的素幂项采样的是离 $\lambda$ 至多 $B$ 的有符号对数频率 $\pm\log n$。每项包含 $\int_0^T e^{i(\lambda\mp\log n)v}\,dv$，因固定频率与所有素幂频率有正距离，该积分关于 $T$ 一致有界。因此素幂项合计为 $O_\lambda((1+B)e^{B/2})$。测试函数在 $\pm i/2$ 的极点项由核在这两条水平线上的衰减界为 $O_\lambda(e^{B/2})$。[Carneiro、Chandee 与 Milinovich，引理 5](https://arxiv.org/pdf/1309.1526#page=6)
+现在回到经典 RH 下的固定频率和 $S_\lambda(T)$。为了估计其端点主项的余项，把窗口 $(0,T]$ 的指标函数同非负、积分为 $1$ 的核 $K_B(u)=\frac{3B}{8\pi}\bigl(\frac{\sin(Bu/4)}{Bu/4}\bigr)^4$ 卷积，再乘 $e^{i\lambda u}$。在核对应的角频带 $[-B,B]$ 内，Guinand–Weil 显式公式的素幂项采样的是离 $\lambda$ 至多 $B$ 的有符号对数频率 $\pm\log n$。每项包含 $\int_0^T e^{i(\lambda\mp\log n)v}\,dv$，因固定频率与所有素幂频率有正距离，该积分关于 $T$ 一致有界。因此素幂项合计为 $O_\lambda((1+B)e^{B/2})$。测试函数在 $\pm i/2$ 的极点项由核在这两条水平线上的衰减界为 $O_\lambda(e^{B/2})$。[Carneiro、Chandee 与 Milinovich，引理 5](https://arxiv.org/pdf/1309.1526#page=6)
 
 窗口平移 $u$ 只影响两个端点各 $|u|$ 以内的零点。对 $|u|\le T/2$，RH 下的零点计数余项将这些零点的总数界为 $O(|u|\log T+\log T/\log\log T)$，并允许端点计入。对更大的 $|u|$，全局计数给出 $O(|u|\log(2+|u|))$。用 $K_B$ 平均，凭其 $O(1/B)$ 的一阶绝对矩及四次衰减，恢复硬截断的代价为 $O(\log T/B+\log T/\log\log T)$。[Carneiro、Chandee 与 Milinovich，第 1 节及定理 1](https://arxiv.org/pdf/1503.00955)
 
-对显式公式中的伽马密度 $\bigl(\operatorname{Re}(\Gamma^\prime/\Gamma)(1/4+it/2)-\log\pi\bigr)/(2\pi)$ 同样恢复硬截断，误差为 $O(\log T/B)$。在 $t\ge 1$ 时该密度为 $\log(t/(2\pi))/(2\pi)+O(t^{-2})$。分部积分给出上式中的端点项及 $O_\lambda(1)$。剩余的振荡积分 $\int_1^T e^{i\lambda t}\,dt/t$ 一致有界。取 $B=\log\log T$，各项误差合并即得所示余项。因此固定模态的 $|S_\lambda(T)|/\log T$ 收敛到 $1/(2\pi|\lambda|)$。[NIST DLMF，式 5.11.2](https://dlmf.nist.gov/5.11.E2)
+伽马密度 $\bigl(\operatorname{Re}(\Gamma^\prime/\Gamma)(1/4+it/2)-\log\pi\bigr)/(2\pi)$ 的积分也可恢复为硬截断，误差为 $O(\log T/B)$。在 $t\ge 1$ 时该密度为 $\log(t/(2\pi))/(2\pi)+O(t^{-2})$。分部积分给出上式中的端点项，剩余的振荡积分 $\int_1^T e^{i\lambda t}\,dt/t$ 一致有界。取 $B=\log\log T$ 并合并误差，得到所示余项和极限 $|S_\lambda(T)|/\log T\to 1/(2\pi|\lambda|)$。[NIST DLMF，式 5.11.2](https://dlmf.nist.gov/5.11.E2)
+
+把频带移到 $\log4$ 附近，就可以读出单个素幂。假设经典 RH 成立，按重数给正负零点纵坐标赋予同一窗的非负谱权 $w(\gamma)$，保留 $|\gamma|\le8192$。令 $M_T=\sum_\gamma w(\gamma)$、$Y_T(c)=\sum_\gamma w(\gamma)\cos(c\gamma)$。在对数伸缩 $c$ 处，两个理想端口给出 $P_\pm=(M_T\pm Y_T(c))/2$。保持零点制备和伸缩不变，把参考相位增加 $\pi$，两端口的理想读数就会互换。若每次曝光有各自的共同倍率，而每个端口在两次曝光中保持固定效率，则两行曝光、两列端口的实测表 $Z$ 给出
+
+$$
+\widehat r=\frac{\sqrt{Z_{00}Z_{11}}-\sqrt{Z_{01}Z_{10}}}{\sqrt{Z_{00}Z_{11}}+\sqrt{Z_{01}Z_{10}}}.
+$$
+
+两项几何平均带有相同的倍率，所以在无加性误差时 $\widehat r=Y_T(c)/M_T$。例如总量为 $16/5$，两次曝光倍率为 $9/10,11/10$，两端口效率为 $11/10,9/10$。若按行读出的四格乘以 $625$ 为 $891,891,1331,891$，两项几何平均之比便是 $9/11$，故归一化带符号读数为 $-1/10$。在这个总量及该读数附近，若两个曝光倍率和两个端口效率都在 $[9/10,11/10]$ 内，各格加性误差至多为 $2\times10^{-8}$，则 $1/64800000$ 是这个读数的最坏误差半径。
+
+取 $w(\gamma)=|\int b(u)e^{iu\gamma}\,du|^2/\int b(u)^2\,du$，其中 $b(u)=\cos^3(\pi u/B)$ 在 $|u|\le B/2$ 上定义，区间外取零，$B=1/64$。在 $c=\log4+\delta+(1+\sigma)s$ 的三处取数，$s=0,\pm h$，$h=2\log(361/360)$。若 $|\delta|\le1/8192$、$|\sigma|\le1/64$，且三处共十二格均满足上述增益和误差界，则令 $M$ 为零伸缩处由显式公式给出的无限高度总质量。在上述偏移、伸缩区间与系数区间 $[1/3,7/20]$ 组成的紧参数盒上联合拟合，使三个 $M\widehat r_s$ 相对于光滑显式公式预测值的最大绝对残差最小。所得的任一极小点都把 $\Lambda(4)/2$ 的误差压在 $10^{-6}$ 以内。两侧读数定位谱峰的偏移与伸缩，中心读数约束峰高。[条件、误差推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263302299)
 
 同一个端点项在无权和与带权和中的差别，可以从临界线反射直接读出。固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$，记 $\rho=\beta+i\gamma$，$\delta_\rho=\beta-1/2$，并将带权和记作 $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$。按重数配对同高的 $\delta_\rho$ 与 $-\delta_\rho$，得到
 
@@ -729,73 +757,7 @@ $$
 
 取 $N=\lceil\sqrt{L_U}\rceil$，只需加权原读数之和达到 $O_\lambda(U/L_U)$。令 $H=B(1+\cos(\lambda t/m)/2)$，其中 $m$ 为大于 $N$ 的最小偶数。此模型在整周期窗满足上述时间长度条件，$W$ 和前 $N$ 个原读数全部消失。截过上端点 $B$ 后，直接积分得 $C_1/(V-U)=B(-1)^{m/2}/(2\pi d(m^2-1))$，达到二次误差的阶数。实际 $\zeta M$ 的同频均方只提供 $R_1$ 的信息。要应用此判据，仍需处理实际 $H$ 超出固定区间的部分、两个截点附近的时间长度及更高的原读数。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244477073)
 
-对实际 $\zeta$ 零点，保留实部权重时，无须用 RH 作为解析输入也可在高度平均下读出端点项。令 $S(t)$ 为黎曼–冯·曼戈尔特公式中的辐角项，即离开零点高度时 $N(t)=1+\vartheta(t)/\pi+S(t)$，其中 $\vartheta$ 是黎曼–西格尔 $\vartheta$ 函数。从带权和中扣除光滑端点项
-
-$$
-R_X(t)=\sum_{0<\gamma\le t} X^{\rho-1/2}
-       -\frac{e^{it\lambda}}{2\pi i\lambda}\log\frac{t}{2\pi}.
-$$
-
-手工推导（`ARGUED`）给出
-
-$$
-\frac1U\int_U^{2U}\bigl|e^{-it\lambda}R_X(t)-S(t)\bigr|^2\,dt=O_X(1),
-\qquad
-\frac1U\int_U^{2U}|R_X(t)|^2\,dt\sim\frac{\log\log U}{2\pi^2}.
-$$
-
-这次固定带宽 $B=1$。无条件的 Guinand–Weil 公式在复纵坐标 $\gamma-i(\beta-1/2)$ 处取样。恢复尖锐窗口时，同高的镜像零点 $\beta+i\gamma$ 与 $1-\beta+i\gamma$ 使复移位误差的一阶项抵消，只留下按 $(\beta-1/2)^2$ 加权的端点误差。Selberg 零点密度界给出 $\sum_{0<\gamma\le U}(\beta-1/2)^2=O(U/\log U)$。将这些权重按距窗口上端点的距离作立方衰减加权，所得误差的高度平均为 $O(1/\log U)$，逐点上界为 $O(\log U)$。二者相乘给出均方上界，下端点的误差则一致有界。[Carneiro 与 Milinovich，*On Littlewood's Estimate for the Modulus of the Zeta Function on the Critical Line*（2024），引理 4](https://arxiv.org/pdf/2403.17803v1#page=5) · [Simonič，*Explicit Zero Density Estimate for the Riemann Zeta-Function Near the Critical Line*（2019），式 (3)](https://arxiv.org/pdf/1910.08274v2)
-
-实轴上的截断修正可用零点计数公式分部积分。上端点留下 $e^{it\lambda}S(t)$，其余为有界项和 $S_1(t)=\int_0^t S(u)\,du$ 与一个有限测度的卷积。该测度在原点有一个原子，其余部分的密度呈立方衰减。Selberg 对 $S_1$ 的均方界控制后一项，对 $S$ 的二阶矩给出上式的渐近常数。因此，对任意固定 $\varepsilon>0$，误差超过 $\varepsilon\log t$ 的高度在 $[U,2U]$ 中所占比例至多为 $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$。逐高度界仍需控制这些例外处的误差。[Selberg（1946），定理 6、7，见 Chirre 与 Quesada-Herrera 的 *The Second Moment of $S_n(t)$ on the Riemann Hypothesis*（2021），式 (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
-
-当每枚零点只保留纵坐标时，实部权重的差可以用同一个 $S_1$ 的横向积分表示。令 $J(t)=\int_{1/2}^{\infty}\log|\zeta(\sigma+it)|\,d\sigma$。在上述固定非共振频率下，对右闭截断有以下手工推导（`ARGUED`）。
-
-$$
-\sum_{0<\gamma\le T}\bigl(e^{\lambda\delta_\rho}-1\bigr)e^{i\lambda\gamma}
-=\frac{\lambda^2}{\pi}\int_3^T e^{i\lambda t}J(t)\,dt+O_\lambda(\log T).
-$$
-
-同高反射把左侧化为临界线右边的两倍加权计数，单点权重为 $g(x)=\cosh(\lambda x)-1$，其中 $x=\beta-1/2>0$。把 $g$ 在 $x\le0$ 延拓为零，由 $g(0)=g'(0)=0$ 可知临界线上没有分布边界项。对 $\log|\zeta|$ 的分布拉普拉斯用 $e^{i\lambda t}g(x)$ 检验，体积分的系数由 $g''-\lambda^2g=\lambda^2$ 给出。取右边界 $\sigma=2$，其边界项与 $J$ 在 $\sigma\ge2$ 的尾部均可用绝对收敛的欧拉级数积分，非共振使相位积分一致有界。两条水平边界由局部对数导数估计控制在 $O_\lambda(\log T)$，上边界取右极限，纳入该高度的全部重数。[Titchmarsh，《黎曼 ζ 函数理论》第二版，§9.6(A)](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) · [边界项推导](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7239241148)
-
-由柯西–黎曼方程，$J(t)/\pi$ 与 $S_1(t)$ 相差常数。把实部权重的差压到 $O_\lambda(\log T)$，等价于在同一频率下把 $\int_3^T e^{i\lambda t}S_1(t)\,dt$ 控制到这一阶。这一步需要在高度区间内累积相位抵消。
-
-若在一个固定紧频带 $I\subset\mathbb R$ 内平均，可用密度界定量控制这种抵消。对 $U\ge3$，由手工推导（`ARGUED`）得到
-
-$$
-\int_I\max_{0\le T\le U}|C_\lambda(T)|^2\,d\lambda
-\ll_I \frac{U}{(\log U)^2}.
-$$
-
-将纵坐标按单位高度分组，设第 $j$ 组的质量 $B_j$ 为该组内各零点的 $\delta_\rho^2$ 之和。每组有 $O(\log U)$ 枚零点，Selberg 密度界经分层积分给出 $\sum_{\gamma\le U}\delta_\rho^4\ll U/(\log U)^3$，故 $\sum_j B_j^2\ll U/(\log U)^2$。对组内的相位小数部分和双曲余弦权作幂级数展开，得到一族以组号为整数频率的 Fourier 多项式，各项的系数至多为 $B_j$ 乘可求和的因子。Carleson–Hunt 最大不等式控制所有完整分组的部分和，含截断高度的最后一组由自身质量控制，纳入等于上端点的纵坐标。[Simonič，式 (1)、(3)](https://arxiv.org/pdf/1910.08274v2#page=1) · [Oberlin 等，定理 1.1](https://arxiv.org/pdf/0910.1555#page=2) · [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7239462563)
-
-因此，在 $I$ 中存在某个 $T\le U$ 使差项的模超过 $A>0$ 的频率集合，测度至多为 $O_I(U/(A^2(\log U)^2))$。对二进高度应用 Borel–Cantelli 引理，就有 $C_\lambda(T)=O_{\lambda,\varepsilon}(\sqrt T/(\log T)^{1/2-\varepsilon})$，其中 $\varepsilon>0$ 任取，结论对几乎处处的 $\lambda$ 沿所有实数高度成立。球壳的指定模态构成可数集，仍需逐频率的算术估计。
-
-固定频率目标的相位边界可在同一合成谱上精确看见。取 $\gamma_k=2\pi k$、$m_k=\lfloor\log(2\pi k)\rfloor$、$\delta_k=2/\log(2\pi k)$，并在每个 $\gamma_k$ 放置 $m_k$ 重的镜像零点。令 $u=1/\log T$ 且 $T=2\pi N$，则 $\delta_k>u$ 对所有 $\gamma_k\le T$ 成立，从而
-
-$$
-D_\lambda(u,T)=\sum_{k=16}^{N}m_k e^{2\pi i\lambda k}.
-$$
-
-若 $\lambda\notin\mathbb Z$，几何部分和的模不超过 $2/|1-e^{2\pi i\lambda}|$。对单调的 $m_k$ 作 Abel 分部求和，得到 $D_\lambda(u,T)=O_\lambda(\log T)$。若 $\lambda\in\mathbb Z$，相位完全共振，并且
-
-$$
-D_\lambda(u,T)=\sum_{k=16}^{N}\lfloor\log(2\pi k)\rfloor
-=\frac{T}{2\pi}\log T+O(T).
-$$
-
-这个模型每个单位高度仍只有 $O(\log T)$ 个零点。并且 $\mathbf 1_{\{\delta_k>v\}}\le e^{1/2}(2\pi k)^{-v/4}$，在 $0\le v\le1/2$ 内偏轴计数为 $O(T^{1-v/4}\log T)$，保留了本节使用的 Selberg 型密度阶数。由此可见，计数、镜像和密度输入同时允许非整数频率的对数级相位和与整数频率的 $T\log T$ 共振，不能单独推出指定频率的 $O_\lambda(T)$。实际 $\zeta$ 的 $\lambda=\log X$（$\Lambda(X)=0$）仍需额外的纵坐标算术相位信息。[相位边界的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7239588238)
-
-在固定频率上，平滑权重可以抵消锐阈值所保留的相位。写 $D_\lambda(u,T)=\sum_{0<\gamma\le T,\ \beta>1/2+u}e^{i\lambda\gamma}$。上述格点显示了共振如何产生。即使进一步要求 $W_\lambda(T)$ 和 $S_\lambda(T)$ 都以 $O_\lambda(1)$ 误差跟随同一个光滑端点首项，锐阈值仍可保留 $T\log T$ 量级的相位和。
-
-对任意固定 $\lambda>0$，另构造一组镜像谱（手工推导，`ARGUED`）。在每个长 $2\pi/\lambda$ 的周期内，以等距网格上的四枚为一组，按黎曼—冯·曼戈尔特光滑主项分配总数。将相位落在 $(0,\pi/2]$ 的每个网格点的一对零点赋予偏移 $\pm b$，在其反相点放两对偏移 $\pm a$。选取 $a,b$ 使 $\cosh(\lambda b)-1=2(\cosh(\lambda a)-1)$，于是每个反相配置对 $C_\lambda$ 的贡献精确抵消。各周期只微调右端点的一枚临界线上零点，便可给无权和补足光滑首项的周期增量。计数的余项为 $O_\lambda(1)$，偏轴密度仍满足上述 Selberg 型界，且 $C_\lambda(T)=O_\lambda(1/\log T)$。
-
-若 $t_+$ 是周期右端，取 $b=6/(5\log t_+)$，则在充分高的周期内 $a<0.9/\log t_+$。取 $u=1/\log T$ 时，所有完整周期的较大偏移均入选，较小偏移只可能从 $t_+<T^{0.9}$ 的周期入选。第一象限的网格相位和于是留下
-
-$$
-D_\lambda(1/\log T,T)=\frac{1+i}{16\pi^2}\,T\log T+O_\lambda(T).
-$$
-
-实际 $\zeta$ 的逐频率权重差可以直接研究其平滑体积分，而锐阈值界还需要控制相位与偏移大小的关联。下一节的碰撞估计则需要在随高度增长的频带内控制零点和。[反相构造、端点推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
+对于实际零点，实部权重可给出高度平均的端点公式。逐频率的误差和锐阈值模型的推导见[零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)。
 
 ## 3.3 周期相位亏损、兰道窗转移与高斯碰撞极限 $1/\sqrt{\pi}$ {#sec-ou-3-3}
 
@@ -834,7 +796,7 @@ $$
 在第一款中，置周期 $H := 2\pi/|t|$，则在区间 $[T/2, T]$ 内可排入至少 $T/(8H)$ 个完整周期；每个周期内以相位 $0$ 与 $\pi$ 为起点各取宽 $H/16$ 的半开区间，短窗零点计数下界赋予两族相反相位弧各自至少 $\log T / (4096\pi)$ 的调和质量。把总得分投影到自身单位方向，按其实部正负挑选相反符号那一族（投影至多 $1/2$），即得亏损至少 $1/(4096\log T)$。在第二款中，在 $b/\log T \le |t| \le \log T$ 上对 $V = T$ 与 $V = 3T/4$ 分别套用一致兰道包络，差和模长至多 $2C(7 + 1/b)T$，对充分大 $T$ 严格低于 $(3T/4, T]$ 内解析重数计数下界 $T\log T / (16\pi)$ 的一半；用三角不等式与 $a_\gamma \ge m_\gamma/(2T)$ 转移给 $Z_T(t)$ 即得 $1/(32\log T)$。在第三款中，[@thm-ou-ch03-harmonic-pair-ratio] 保证中心窗 $|t| \le 1/T_n$ 的移动费耶尔积分给出高斯主项 $1/(2\sqrt{\pi})$；倒高度、周期相位与兰道转移三段拼接覆盖整个 $1/T_n \le |t| \le \log T_n$，统一亏损 $c/\log T_n$ 使 $|Z_{T_n}(t)|^{2n} \le \exp(-2cn/\log T_n)$ 压垮多项式前因子；再由全线相对截尾界（依托 $\eta_n \log T_n \to \infty$）将极限传回全实轴，最后对 $\eta_n$ 的固定正倍数作割线夹逼即得硬碰撞极限 $1/\sqrt{\pi}$。完整证明由 Lean 内核检查。
 :::
 
-值得一提的是上下游之间的完整衔接（`ARGUED / EXT-LEAN`）：在 `trureturing@dev` 中，[@thm-ou-ch03-landau-vertical] 的左右竖边界结合上边对数平方界已经推出含端点的一致的兰道零点包络（`actual_cutoff_landau_envelope`），从而在 RH 下自动满足 [@thm-ou-ch03-harmonic-collision-limit] 第 2、3 款所需的兰道前提；而 Alpöge 的外部形式化证明（`EXT-LEAN`）又直接给出了 `RiemannHypothesis`。至此，从零点分布到全局调和碰撞极限的纯数论主干已完全打通。
+值得一提的是上下游之间的完整衔接（`ARGUED`）：在 `trureturing@dev` 中，[@thm-ou-ch03-landau-vertical] 的左右竖边界结合上边对数平方界已经推出含端点的一致的兰道零点包络（`actual_cutoff_landau_envelope`），从而在 RH 下自动满足 [@thm-ou-ch03-harmonic-collision-limit] 第 2、3 款所需的兰道前提；而 Alpöge 的外部形式化证明（`EXT-LEAN`）又直接给出了 `RiemannHypothesis`。至此，从零点分布到全局调和碰撞极限的纯数论主干已完全打通。
 
 ## 3.4 有限候选零点窗：第 $11431$ 枚的中点隔离与第 $8236$ / $8359$ 枚的三窗筛选 {#sec-ou-3-4}
 
@@ -873,17 +835,13 @@ $$
 
    记上述有限余弦积分为 $C_{\eta,T}(d)$。在 $T=111521$ 处，孤立中点配对的两个方向共贡献 $4C_{\eta,T}(\Delta)/19^4$。仅扣除这两项后，相对 $B$ 的余量落在 $(-3.05165,-3.05163)\times10^{-5}$，读数落回阈值之下。其余异占据配对的整线系数为零，但在这个有限半径处合计贡献约 $1.5192\times10^{-9}$，大于上面的正余量。
 
+   费耶尔窗比较四阶总读数与阈值。若单独读取这组配对的相位差，在经典 RH 下，归一化零点指数 $e^{t(\rho-1/2)}$ 化为单位相位 $e^{it\gamma}$。比较两侧相位的乘积与中心相位的平方。真中点的相位差恒为零，近中点的相位差则以频差 $\Delta$ 转动（取两个共轭方向之一）。用总和为一的非负权重平均，真中点的响应恒为一。在 $t=\pm\pi/(2\Delta)$ 各取一半权重，两相位恰好相反，近中点响应为零。对整数 $m\ge1$，若要求响应及其前 $m-1$ 阶频差导数同时为零，最小实数采样半径为 $m\pi/(2\Delta)$。该界约束这个频差的滤波响应，物理应用另需给出实现这些时刻与权重的测量模型。[附录 A.12 的书面推导与区间复算](appendix-a.md#sec-ou-appa-midpoint-cancellation)
+
    把仅保留占据对角与孤立中点配对的积分记为 $J_\eta(T)$。在 $\eta=10^{-3}$ 时，它的首次严格过阈整数半径为 $111526$。将带宽增至 $10^{-3}+10^{-9}$ 的过程中，完整读数在 $T=111520$ 处恰有一次越过 $B$，临界带宽 $\eta_*$ 落在 $(0.0010000006020,0.0010000006021)$。在此区间内，完整读数的首次严格过阈整数半径在 $\eta\le\eta_*$ 时为 $111521$，在 $\eta>\eta_*$ 时降为 $111520$，而 $J_\eta$ 始终首次过阈于 $111526$。[增大带宽的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/1996#issuecomment-7239325689)
 
    从 $10^{-3}$ 减小带宽至 $0.000999990$ 时，$J_\eta(111526)$ 先降至 $B$，其临界带宽为 $\eta_J\in(0.000999994536,0.000999994537)$。完整读数 $I_\eta(111521)$ 随后在 $\eta_I\in(0.000999990430,0.000999990431)$ 降至 $B$。在这个区间内，$J_\eta$ 的首次严格过阈整数半径在 $\eta\le\eta_J$ 时升至 $111527$，$I_\eta$ 的则在 $\eta\le\eta_I$ 时升至 $111522$。两次切换之间（$\eta_I<\eta\le\eta_J$），两个首过半径相差六个单位。增减带宽的两个区间都处于整线孤立碰撞带内。球算术利用 $F_T'(a)=\operatorname{Si}(aT)$ 围住相邻整数半径读数的带宽导数，并核验临界带宽两端的余量符号。[减小带宽的区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/1996#issuecomment-7240859714) 局部调和权与提高阈值的复算见[附录 C.5](appendix-c.md#sec-ou-appc-harmonic-switches)。
 
-   固定这些调和权，容许阈值在占据对角附近变化。记 $L_r=I_{0.000999988}(r)$、$H_r=I_{0.001}(r)$。对 $[H_{111530},L_{111540})$ 内的任意严格阈值，把带宽由 $0.001$ 降到 $0.000999988$ 时，完整读数的首过半径至多切换三次（区间算术证书）。半径 $r$ 恰在阈值落入 $[L_r,H_r)$ 时失去首过资格，因为读数随带宽严格递增，而等于阈值就已不再严格过阈。按两端读数的次序计算这些区间的重叠，恰有三次切换的阈值为 $[L_{r+2},H_r)$，其中 $r=111531,111532,111533,111534$。当阈值落在 $[H_{111537},L_{111538})$ 内时，首过半径始终是 $111538$。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3323) 固定十九零点窗内归一化的局部调和权，以 $B+\epsilon$ 为共同阈值。令 $h=0.001$、$\ell=0.000999988$，取 $I_h(111530)-B\le\epsilon<I_\ell(111540)-B$。带宽由 $h$ 降到 $\ell$ 时，整线积分始终只含同一组额外配对，两个有限读数的首过半径却可以有不同的切换次数。区间算术给出相关整数半径上两个读数的带宽导数均为正。对读数 $X=I,J$，半径 $r$ 恰在 $X_\ell(r)-B\le\epsilon<X_h(r)-B$ 时退出首过判定。左端取等时恰在终点切换，右端取等时在起点已经不过阈。两种 Arb 展开均给出切换次数之差（完整减中点）的锐界 $-2$ 和 $2$。如取 $\epsilon=10^{-9}$，完整读数的首过半径始终为 $111538$，中点读数则从 $111538$ 两次切换至 $111540$。[区间证书、取等区间与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3366#issuecomment-7251043392)
-
-   让权重从等权向局部调和权 $q_j$ 线性变化，取 $p_j(\lambda)=(1-\lambda)/19+\lambda q_j$，并以相应的占据对角 $B(\lambda)$ 作阈值。从 $10^{-3}$ 向下调带宽时，切换次序首次反转于 $\lambda_*\in(0.0698340625,0.06983421875)$。在 $0\le\lambda<\lambda_*$ 时，中点读数 $J_\eta$ 先切换。到 $\lambda=\lambda_*$，它在起始带宽、半径 $111526$ 处等于阈值，首次严格过阈的起点半径因而升至 $111527$，完整读数 $I_\eta$ 转而先切换。[首次反转的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241398183)
-
-   当 $J_\eta$ 的起点半径仍为 $111527$ 时，$I_\eta$ 的起点半径在 $\alpha\in(0.12207199,0.12207204)$ 处升至 $111522$，仍是 $I_\eta$ 先切换。到 $\beta\in(0.1341334765625,0.134133515625)$，$I_{10^{-3}}(111522)$ 降至 $B(\beta)$，起点半径升至 $111523$，由 $J_\eta$ 先切换的次序恢复。[完整读数跳变的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241612699)
-
-   随后 $I_\eta$ 的起点半径保持在 $111523$。中点读数的起点半径升至 $111528$ 与 $111529$ 时，仍是 $J_\eta$ 先切换。到 $\lambda=\chi\in(0.4121722900,0.4121722925)$，$J_{10^{-3}}(111529)$ 降至 $B(\chi)$，起点半径升至 $111530$，于是 $I_\eta$ 先切换。这个次序保持到下一次完整读数的起点半径跳变。设 $\lambda_d\in(0.418858349609375,0.4188583740234375)$ 为 $I_{10^{-3}}(111523)=B(\lambda_d)$ 的边界，则从 $\lambda_d$ 起，$I_\eta$ 的起点半径升至 $111524$，$J_\eta$ 仍从 $111530$ 起步并恢复先切换，直至 $\lambda=0.420$。区间算术在整个比较范围内严格分开两处临界带宽，整线孤立配对始终相同。[中点读数跳变的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241765575) [完整读数升至 $111524$ 的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241915865)
+   阈值偏移与带宽切换的区间证书见[附录 A.12](appendix-a.md#sec-ou-appa-phase-window-thresholds)。
 
    通用相对截尾界分别给出 $11{,}330{,}943$（等权）与 $11{,}331{,}843$（局部调和权）的充分半径。
 
@@ -900,7 +858,7 @@ $$
 
    在各自的初始半径上，两种读数都随带宽严格递增，并各在条带内一次达到阈值。左侧的中点读数降至阈值时，或右侧的完整读数降至阈值时，另一读数的过阈余量大于上面对应的差界。带宽导数小于 $0.031$，由中值定理，两处临界带宽在 $\lambda<\lambda_e$ 一侧相差大于 $7.2\times10^{-10}$，在 $\lambda\ge\lambda_e$ 一侧相差大于 $8.1\times10^{-9}$。整线孤立配对在整个条带内保持相同。 [次序反转的区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242089738)
 
-   沿用同一十九零点窗、混合权重与阈值 $B(\lambda)$，继续比较 $0.526\le\lambda\le0.925$（区间证书，`CERT`）。对每个 $\lambda$，两种读数的起始半径各自在 $\eta_0=0.001$ 处取首次严格超过 $B(\lambda)$ 的整数半径。固定这两个半径并缩窄带宽，先降至 $B(\lambda)$ 的读数先切换。表中前三行把带宽降至 $0.000999990$，其余各行降至 $0.000999988$，各行均包含两次切换。
+   沿用同一十九零点窗、混合权重与阈值 $B(\lambda)$，继续比较 $0.526\le\lambda\le0.980$（区间证书，`CERT`）。对每个 $\lambda$，两种读数的起始半径各自在 $\eta_0=0.001$ 处取首次严格超过 $B(\lambda)$ 的整数半径。固定这两个半径并缩窄带宽，先降至 $B(\lambda)$ 的读数先切换。表中前三行把带宽降至 $0.000999990$，其余各行降至 $0.000999988$，各行均包含两次切换。
 
    记 $\lambda_{I,T}$ 为该行满足 $I_{\eta_0}(T)=B(\lambda)$ 的唯一参数，$\lambda_{J,T}$ 同理。下标 $T$ 是跳变前的半径。每行箭头左侧适用于 $\lambda$ 严格小于该行阈值，右侧适用于 $\lambda$ 等于或大于阈值。等号成立时，旧半径已达不到严格过阈的要求。
 
@@ -916,8 +874,9 @@ $$
    | $[0.860,0.86515]$ | $\lambda_{J,111533}\in(0.865044324317,0.865044324320)$ | $(111529,111533)\to(111529,111534)$ | $J\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7244515556) |
    | $[0.86515,0.8655]$ | $\lambda_{I,111529}\in(0.865286675900,0.865286675901)$ | $(111529,111534)\to(111530,111534)$ | $I\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7244856825) |
    | $[0.8655,0.925]$ | $\lambda_{I,111530}\in(0.9216034387834,0.9216034387836)$ | $(111530,111534)\to(111531,111534)$ | $I\to J$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7245365706) |
+   | $[0.925,0.980]$ | $\lambda_{J,111534}\in(0.9776295354790,0.9776295354792)$ | $(111531,111534)\to(111531,111535)$ | $J\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7246490340) |
 
-   在各自起始半径上，$0.526\le\lambda<\lambda_{I,111524}$ 时，中点读数比完整读数高出至少 $2.52\times10^{-10}$。在 $\lambda_{I,111524}\le\lambda<\lambda_{I,111525}$ 时，这一差值至少为 $2.01\times10^{-10}$。在 $\lambda_{I,111525}\le\lambda\le0.566$ 时，完整读数比中点读数高出至少 $6.25\times10^{-11}$。在 $[0.780,0.825]$ 的跳变两侧，中点读数均比完整读数高出至少 $5.59\times10^{-11}$。这些差界在相应的整个带宽区间内成立，整线积分中始终只有同一组孤立中点碰撞。
+   在各自起始半径上，$0.526\le\lambda<\lambda_{I,111524}$ 时，中点读数比完整读数高出至少 $2.52\times10^{-10}$。在 $\lambda_{I,111524}\le\lambda<\lambda_{I,111525}$ 时，这一差值至少为 $2.01\times10^{-10}$。在 $\lambda_{I,111525}\le\lambda\le0.566$ 时，完整读数比中点读数高出至少 $6.25\times10^{-11}$。在 $[0.780,0.825]$ 的跳变两侧，中点读数均比完整读数高出至少 $5.59\times10^{-11}$。在 $[0.925,0.980]$ 内，跳变前完整读数与中点读数之差大于 $5.09\times10^{-11}$，从跳变点起，中点读数与完整读数之差大于 $2.22\times10^{-10}$。这些差界在相应的整个带宽区间内成立，整线积分中始终只有同一组孤立中点碰撞。
 
    当 $\lambda_{I,111526}\le\lambda\le0.670$ 时，若带宽只降至 $0.000999990$，完整读数在起始半径 $111527$ 处始终严格高于 $B(\lambda)$。
 
@@ -936,6 +895,10 @@ $$
 
 等号恰在 $x = y \approx 0.280498$、$z = 6^{1/4}x \approx 0.439003$、其余十六项归零时取到。闭带指示核在 $\Delta \le \eta < \Delta_2$ 取 $q=1$。三角核下的最大份额在 $\eta=\Delta_2$ 取得，因为此时 $q$ 最大，而第二处间距恰落在核的零点上。若改用等权 $x=y=z=1/19$，闭带额外项为 $4/19^4$，占据对角为 $703/19^4$，所以额外项占总和的 $4/707$。
 :::
+
+全谱泊松核把中心与宽度变成抽取零点的概率。[泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)给出其归一化，并比较单中心与多中心的夸克味和时钟检验。
+
+<a id="sec-ou-3-4-next-window"></a>
 
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
@@ -988,13 +951,29 @@ $$
 
 ## 3.5 全局平均界与单零点选点之间的诚实缺口及卷一收束 {#sec-ou-3-5}
 
-走完第一卷全部三章，我们必须以尼采式的清醒审视刚刚架起的整座桥梁——看看哪几跨已经由 Lean 内核与 Arb 区间焊死，又在哪一跨正悬着断口（`OPEN`）：
+只看两只钟的平均读数，能认出是哪几枚黎曼零点吗？以第 $11431$ 枚零点的高度 $g_*=\gamma_{11431}$ 为起点，把高度 $g$ 写成两根指针的相位 $z=e^{i\tau_1(g-g_*)}$ 和 $w=e^{i\tau_2(g-g_*)}$。两钟取球壳的原生差频 $\tau_1=\theta_{724}-\theta_{244}$ 与 $\tau_2=\theta_{804}-\theta_{244}$，其中 $\cos\theta_j=1-j/1734$，$\theta_j\in(0,\pi)$。给编号 $11422$ 至 $11440$ 的十九枚实际零点任意严格为正、总和为一的谱权。混合矩 $m_{ab}$ 是 $z^aw^b$ 的加权平均。方形 $K$ 阶读数取所有满足 $|a|,|b|\le K$ 的整数对，保留每个矩的实部和虚部。[§1.2 的时钟差频](ch01-behrend-shell-and-frequencies.md#sec-ou-1-2)
 
-- **已经焊死的跨段**：（1）十九点贝伦德球壳的完整整数解剖、$22$ 个有理独立频率、射影三元流群与最小 $21$ 维有理格拉姆障碍；（2）四元数双时钟的非交换逆谱唯一性、三探针全局单射、密度 $1/(2\pi)$ 的零点标准模型哈尔积分与 $D = 0$ 威尔逊扩散检验；（3）在外部核验的 RH 基础上，由 Lean 4 内核锁死的费耶尔临界差额、调和配对矩比、倒高度与周期相位亏损、无条件兰道左右竖边积分界以及全局高斯硬碰撞极限 $1/\sqrt{\pi}$；（4）第 $11431$ 枚、第 $8236$ / $8359$ 枚与高段见证 $\#10^{12}+4576$ 的高精度区间复算，以及针对指定环面集合的瓦勒定量偏差界与[附录 C.3](appendix-c.md#sec-ou-appc-shrinking-windows)的收缩窗口渐近式。
-- **尚未闭合的真实断口（`OPEN`）**：第一，尽管足够小的无权逐点傅里叶误差已能为指定几何窗口给出有限聚合密度界（§3.4.3），[@thm-ou-ch03-harmonic-pair-ratio]–[@thm-ou-ch03-harmonic-collision-limit] 控制的仍是截至 $T$ 的**全局调和加权谱平均量**，而总权为 $\eta$ 的稀疏替换对全部傅里叶模式的扰动不超过 $2\eta$；至今尚无比较定理能从全局相位和界中孤立出**单枚**具名真空零点或导出动力学谱权律。第二，第 $11431$ 枚的中点孤立性依赖于选定的搜索区间与邻域宽度，而第 $8236$ / $8359$ 枚与 $\#10^{12}+4576$ 仍依赖外部指定场表、质量标尺与轻重分界。究竟是哪一条物理作用量决定了零点谱权与选点律？
+- **精确读数。**（`ARGUED / CERT`）三阶时，可把全部质量移到任意给定高度以上的至多 $49$ 枚实际零点，重配正权，精确复现全部矩。取 [@thm-ou-ch03-imported-rh] 中的经典 RH 作为输入，得到 $e^{u(\rho-1/2)}=e^{iug}$。据此把兰道公式用于每个固定非零实频率（负频取共轭），相位和为 $O(T)$，而零点计数按 $T\log T$ 的量级增长。各非零频率的平均趋于零，于是由 Weyl 判据得到相位对等分布。若目标在三阶矩向量凸集的边界上，某个非零的非负三角多项式及其两个一阶偏导就要在十九个相位对上同时为零。区间证书排除了这种可能。目标在凸集内部，因而可用稠密的高零点相位对作凸组合来精确配平。四阶时，在所有非负概率测度中，读数唯一确定这十九个相位对及其质量。正 Gram 二次型给出多项式的平方范数。若平方范数为零，多项式就必须在正测度的支撑上消失。利用插值可使这些检验的共同零点恰为十九个相位对，并读出各点的质量。两钟频率比为无理数，这些相位对各自只对应一个高度。窗内及相邻编号的高度经区间验证严格递增，由此识别具名零点。[附录 C.1 的兰道公式](appendix-c.md#尖截断的陆道和) · [双钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262294809)
+- 若仪器以绝对高度 $g=0$ 为唯一相位原点，只读 $\cos((a\tau_1+b\tau_2)g)$ 的谱平均，辨识门槛为六阶（`ARGUED / CERT`）。在这个原点下，共轭把高度 $g$ 送到 $-g$。五阶的 $60$ 个非常数实读数仍可由任意高处至多 $61$ 枚实际正零点精确复现。五阶候选支撑多项式在十九个相位对处的取值和一阶偏导均为零，留下四维系数空间。五个二阶读数在此空间上满足一条严格正系数的线性关系。由于多项式在每点取非负最小值，各二阶读数都非负，故全部为零，四个独立读数已足以迫使多项式恒为零。到了六阶，把相位测度与它的共轭像取平均，所得复矩恰为原来的余弦读数。格拉姆平方范数据此锁定 $38$ 个相位点，对应十九个正高度及其相反数。只考虑正高度时，每对仅余原来的正高度，原质量等于对称化后该点质量的两倍。[五阶的二阶导数证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262453984) · [六阶的插值证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262379487)
+
+  若同一谱可在两个已知相位原点读数，设一个正频模态的复矩为 $X+iY$。原点平移 $t$ 后的实读数为 $X\cos(\lambda t)+Y\sin(\lambda t)$，其中 $\lambda$ 为该模态频率。只要正弦非零，就能用两次读数解出 $Y$。例如，对四阶的所有模态用同一个位移 $t=3\pi/(5\tau_1)$，若两次实读数逐项误差均至多 $\eta$，重建后的每个复矩误差模至多为 $16.818\eta$。[双原点读数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262420979)
+
+- **有限精度。** 对任意有限阶数和任意正误差容限，都能在任意给定高度以上为每个目标相位对找到一枚相位足够接近的实际零点。十九枚替换零点可两两不同，保留各自对应的原权重，所有读数便可同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
+
+  若同时读取高度，有限精度下也可保证一枚具名零点占有正质量（`ARGUED / CERT`）。取第 $11422$ 至 $11440$ 枚正零点的等权分布为参考，或在同一窗口内将 $g/(1/4+g^2)$ 归一化作为调和参考权。候选是全部实际正零点高度上的任意概率测度 $\nu$。用同一个 $\nu$ 读取以 $g_*$ 为原点的单钟矩 $\mathbb{E}_\nu e^{i\ell\log(2)(g-g_*)}$（$1\le\ell\le18$）和 $A=1$ 时的两次预解式 $F(5740),F(21424)$，其中 $F(j)=\mathbb{E}_\nu[g^2/(g^2+j^2)]$。相对于所选参考，每个复矩的模误差至多 $0.020$，每次预解式的绝对误差至多 $4.18\times10^{-9}$，便有 $\nu(\{g_*\})>1/38$。经典 RH 将归一化零点幂化为单钟的单位相位。这一界用到连续编号的局部证书和窗外的解析估计。[§12.1 的共享预解式](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+  两次预解式与常数的线性组合给出有界的非负函数
+
+  $$
+  h(g)=H\frac{(g^2-g_*^2)^2}{(g^2+5740^2)(g^2+21424^2)},\qquad H>0.
+  $$
+
+  它在 $g_*$ 二重消失，在两侧均随远离 $g_*$ 而增大。将它与前十八个复矩对应的实三角多项式组合，可构造中心点指示函数的逐点下界。在连续编号 $11390$ 至 $11470$ 上逐点作区间核验，在两端之外以 $h$ 的单调性和三角多项式的系数绝对值之和控制。用正谱权取平均，再扣除各读数误差，得到上述质量界。两次预解式及单钟矩能否从同一个物理作用量读出，仍是物理选点的一部分。[论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262907687)
+
+- **物理选点（`OPEN`）。** 足够小的无权逐点傅里叶误差能约束指定窗口内的总密度（§3.4.3），总权为 $\eta$ 的稀疏替换对每个傅里叶模式的扰动不超过 $2\eta$。[@thm-ou-ch03-harmonic-pair-ratio]–[@thm-ou-ch03-harmonic-collision-limit] 控制的是截至 $T$ 的全局调和加权谱平均量。双钟的精确辨识则从给定窗口的混合矩出发。第 $11431$ 枚零点的中点孤立性仍依赖搜索区间与邻域宽度，第 $8236$、$8359$ 枚与 $\#10^{12}+4576$ 的模型命中仍依赖外部指定的场表、质量标尺与轻重分界。哪一种物理作用量能给出可观测的矩和动力学谱权，并选中单枚真空零点？
 
 ::: {.film src="zero-windows"}
-**全局平均界已由 Lean 焊死，从平均走到单枚零点的选点仍是缺口（2 分 45 秒）。** 片头把 RH 与狄利克雷 GRH 标为紫色外部形式化事实（`EXT-LEAN`），不佩绿色徽章，其范围之外的全广义黎曼猜想等标为红色 `OPEN`。青色临界线 $\operatorname{Re} s = \frac{1}{2}$ 经 $(s-1)/s$ 卷成单位圆：琥珀色点留在圆上，品红色离线点（$\operatorname{Re} s = 0.85$）落入圆内，$|w|$ 读数为屏幕计算；绿色标签对应 [@thm-ou-ch03-fejer-gap] 的凯莱判据与费耶尔临界差额，下方的费耶尔核曲线 $|\sum_{j<6} e^{ij\theta}|^2 \ge 0$ 是屏幕计算的证明骨架示意。一串示意零点的调和加权相位箭头在 $t = 0$ 对齐成长度 $1$、随后散开；对数 $|t|$ 轴（位置示意）上的三段时间窗与配对矩比带着 [@thm-ou-ch03-harmonic-pair-ratio] 与 [@thm-ou-ch03-harmonic-collision-limit] 的绿色标签。兰道矩形的两条青色竖边对应无条件的 [@thm-ou-ch03-landau-vertical]，紫色虚线顶边表示由竖边与顶边合成包络只是论证；示意高斯曲线标出碰撞极限 $1/\sqrt{\pi} = 0.5641895835\ldots$。第 $11431$ 枚零点窗中的中点弧、$35.60\times$ 偏差条、$94.62\%$ 对角占比、$23.657017\%$ 额外配对上限与观察半径 $111521$ / $111532$ 均为球算术证书（青色 `NUM`），闭式 $4/(12+2\sqrt{6})$ 在屏幕上复算；第 $8359$ 与第 $8236$ 枚的三窗命中依赖紫色 `MODEL` 标出的选定输入；全局平均与单枚零点之间的红色断桥是开放问题。
+**全局平均界已由 Lean 焊死，从平均走到单枚零点的选点仍是缺口（2 分 45 秒）。** 青色临界线 $\operatorname{Re} s = \frac{1}{2}$ 经 $(s-1)/s$ 卷成单位圆：琥珀色点留在圆上，品红色离线点（$\operatorname{Re} s = 0.85$）落入圆内，$|w|$ 读数为屏幕计算；绿色标签对应 [@thm-ou-ch03-fejer-gap] 的凯莱判据与费耶尔临界差额，下方的费耶尔核曲线 $|\sum_{j<6} e^{ij\theta}|^2 \ge 0$ 是屏幕计算的证明骨架示意。一串示意零点的调和加权相位箭头在 $t = 0$ 对齐成长度 $1$、随后散开；对数 $|t|$ 轴（位置示意）上的三段时间窗与配对矩比带着 [@thm-ou-ch03-harmonic-pair-ratio] 与 [@thm-ou-ch03-harmonic-collision-limit] 的绿色标签。兰道矩形的两条青色竖边对应无条件的 [@thm-ou-ch03-landau-vertical]，紫色虚线顶边表示由竖边与顶边合成包络只是论证；示意高斯曲线标出碰撞极限 $1/\sqrt{\pi} = 0.5641895835\ldots$。第 $11431$ 枚零点窗中的中点弧、$35.60\times$ 偏差条、$94.62\%$ 对角占比、$23.657017\%$ 额外配对上限与观察半径 $111521$ / $111532$ 均为球算术证书（青色 `NUM`），闭式 $4/(12+2\sqrt{6})$ 在屏幕上复算；第 $8359$ 与第 $8236$ 枚的三窗命中依赖紫色 `MODEL` 标出的选定输入；全局平均与单枚零点之间的红色断桥是开放问题。
 :::
 
-带着这份毫不含糊的算术装备与问题清单，第一卷就此收束。下一章起，我们正式步入[第二卷：第一问](ch04-gauge-crossings-and-monotone-barriers.md)，把这颗十九点磁球壳直接架到标准模型三支规范耦合的火线上，直面[第四章 磁球壳质量算子、三力交汇阈值与单调质量障碍](ch04-gauge-crossings-and-monotone-barriers.md)。
+第一卷从十九点贝伦德球壳的整数结构、$22$ 个有理独立频率、射影三元流群和最小 $21$ 维有理 Gram 表示，走到四元数双钟的非交换逆谱唯一性、三探针全局单射、最优密度 $1/(2\pi)$ 的零点驱动标准模型哈尔积分和 $D=0$ 的有限威尔逊扩散检验。本章以外部核验的 RH（`EXT-LEAN`）为输入，汇集了 Lean 冻结的费耶尔临界差额、调和配对矩比、倒高度与周期相位亏损和全局高斯硬碰撞极限 $1/\sqrt{\pi}$，以及无条件的兰道竖边积分界。上述中点和模型命中有高精度区间复算，指定环面窗口则有瓦勒定量偏差界及收缩窗口渐近式。由此进入第二卷的第一问，把十九点磁球壳用于检验标准模型的三支规范耦合能否交汇。[附录 C.3](appendix-c.md#sec-ou-appc-shrinking-windows) · [第四章 磁球壳质量算子、三力交汇阈值与单调质量障碍](ch04-gauge-crossings-and-monotone-barriers.md)

@@ -61,525 +61,7 @@ $$
 
 ## A.3 分章核心复算脚本与证书总索引 {#sec-ou-appa-script-index}
 
-下表从 `replay/` 的 1,668 支脚本中精选 34 支最具代表性的核心证书，按全书五卷十五章的逻辑顺序排列。每条链接均指向快照提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 下的真实源码，并与 §A.1 中对应专题档案的推导节一一锚定：
-
-| 对应章节 | 脚本文件（永久快照链接） | 计算引擎 | 核验的核心数学结论或边界证书 |
-| :---: | :--- | :---: | :--- |
-| [第 1–2 章](ch01-behrend-shell-and-frequencies.md) | [`ch39-zero-haar-clocks.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-zero-haar-clocks.py) | `stdlib` / Arb | 贝伦德壳独立原弧与算术 $\mathrm{SU}(2)$ 环面采样的精确极限密度 $1/(2\pi)$ |
-| [第 2 章](ch02-quaternion-clocks-and-haar-zeros.md) | [`ch39-shell-standard-model-haar.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-shell-standard-model-haar.py) | `python-flint` | 22 个独立球壳角、两条阿贝尔和乐与两枚哈尔色矩阵的标准模型群积分 |
-| [第 2–3 章](ch02-quaternion-clocks-and-haar-zeros.md) | [`ch39-short-arc-born-weights.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-short-arc-born-weights.py) | `stdlib` / Arb | 两步开路与三步闭路相干圆弧输运对逆平方谱权的最大调制区间 |
-| [第 3 章](ch03-riemann-zeros-fejer-and-landau.md) | [`ch39-native-hypercharge-filter.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-native-hypercharge-filter.py) | `stdlib` | 手征账本上十二回返生成元的稀疏精确超荷相位过滤轮廓 |
-| [第 3 章](ch03-riemann-zeros-fejer-and-landau.md) | [`ch39-heldout-schur-threshold.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-heldout-schur-threshold.py) | `Fraction` | 第九个留出时间节点相对中心枢轴阈值 $266.6444299$ 的精确有理比较 |
-| [第 4 章](ch04-gauge-crossings-and-monotone-barriers.md) | [`ch39-gauge-diffusion-wilson.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-gauge-diffusion-wilson.py) | `Fraction` | 张量积威尔逊扩散检验与规范统一耦合迹比的精确有理核算 |
-| [第 4–5 章](ch04-gauge-crossings-and-monotone-barriers.md) | [`ch39-ten-two-loop-crossing.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-ten-two-loop-crossing.py) | `python-flint` | 部分两圈退耦处方下由单三角刚度实现精确规范交汇的 Arb 证书 |
-| [第 5 章](ch05-kinetic-trace-and-uv-ceilings.md) | [`ch39-shell-renormalizable-radial-pair.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-shell-renormalizable-radial-pair.py) | `stdlib` / Arb | 具有相同树级质量与一圈阈值但两圈振幅分别为 $0$ 与 $12/5$ 的双标量势反例 |
-| [第 5–6 章](ch05-kinetic-trace-and-uv-ceilings.md) | [`ch39-spin-balanced-rge.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-spin-balanced-rge.py) | `Fraction` / Arb | 自旋配平等谱塔的两圈规范与一圈轻汤川重整化群交汇积分 |
-| [第 6 章](ch06-higgs-portals-and-electroweak-scale.md) | [`ch39-five-singlet-floor.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-five-singlet-floor.py) | `python-flint` | 排除 $d \le 4$ 并确立自旋配平两圈交汇的秩五平坦中性门户舒尔正定证书 |
-| [第 6 章](ch06-higgs-portals-and-electroweak-scale.md) | [`ch39-dense-heat-portal.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-dense-heat-portal.py) | `python-flint` | 第 35 枚零点窗内共同热核门户与全塔树级稳定性边界核验 |
-| [第 7–8 章](ch07-chiral-three-generations.md) | [`ch39-joint-zero-light-subspaces.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-zero-light-subspaces.py) | `stdlib` | 联合近真空零点上五荷轻子空间的规范无关与置换无关重叠下界（$> 31.06\%$） |
-| [第 9 章](ch09-proton-stability-and-baryon-triality.md) | [`ch39-baryon-triality-operator-floor.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-baryon-triality-operator-floor.py) | `stdlib` | 格拉斯曼单项展开核验重子三重性允许的最低 $\Delta B \neq 0$ 算符（维数 15 / 18） |
-| [第 9、13 章](ch09-proton-stability-and-baryon-triality.md) | [`ch39-fixed-vacuum-proton-currents.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-vacuum-proton-currents.py) | `stdlib` / Arb | 105 圈联合真空上六维轻重子电流威尔逊因子下界（$\ge 0.03143984$）与正交/平行双支 |
-| [第 10 章](ch10-regge-gravity-and-spin2.md) | [`ch39-regge-move-readout.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-move-readout.py) | `stdlib` | 有限四维雷吉比较中的精确单纯形面数、角亏与铰链阶数计数 |
-| [第 10–11 章](ch10-regge-gravity-and-spin2.md) | [`ch39-regge-shell-determinant.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-shell-determinant.py) | `python-flint` | 等体积、等总曲率四维球面上球壳诱导高斯标量行列式权重比较 |
-| [第 10–11 章](ch10-regge-gravity-and-spin2.md) | [`ch39-regge-equal-orders.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-equal-orders.py) | `stdlib` / Arb | 构造两座铰链阶数完全相同但标量行列式权重严格不同的四维球面反例 |
-| [第 12 章](ch12-shared-arithmetic-clock.md) | [`ch39-shared-clock-checks.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-shared-clock-checks.py) | `Fraction` / Arb | 共同算术钟第七项 35 位码 `32071996606`、三段谱权与中性壳刚度扰动复算 |
-| [第 12 章](ch12-shared-arithmetic-clock.md) | [`ch39-six-time-height-bands.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-six-time-height-bands.py) | `stdlib` / Arb | 六项固定算术时间在三条零点高度带 $B$ 上强迫 $>99.931\%$ 谱权的伯恩斯坦证书 |
-| [第 12 章](ch12-shared-arithmetic-clock.md) | [`ch39-seventh-time-zero-dictionary.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-seventh-time-zero-dictionary.py) | `stdlib` / Arb | 六项时间固定时第七项在 23 枚零点字典及全体三窗上的锐界与内外界 |
-| [第 13 章](ch13-winding-ladder-and-joint-vacuum.md) | [`ch39-fixed-vacuum-numbered-zero.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-vacuum-numbered-zero.py) | `stdlib` / Arb | 第 $2{,}306{,}888{,}100{,}085$ 等三枚编号零点上的 105 圈真空能差与 $\sim 1\text{ ppm}$ 味误差 |
-| [第 13 章](ch13-winding-ladder-and-joint-vacuum.md) | [`ch39-fixed-vacuum-weight-dimension.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-vacuum-weight-dimension.py) | `python-flint` | 105 圈跨高度固定全局真空的 100 维连续权自由度与前 100 枚零点辨识条件数 |
-| [第 13 章](ch13-winding-ladder-and-joint-vacuum.md) | [`ch39-monotone-winding-action.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-monotone-winding-action.py) | `stdlib` / Arb | 单调绕数权前缀分解、固定竞争相位全阶排斥 $>1/4$ 与单调锥距离 $>13/19200$ |
-| [第 13 章](ch13-winding-ladder-and-joint-vacuum.md) | [`ch39-monotone-finite-flavor-code.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-monotone-finite-flavor-code.py) | `stdlib` / Arb | 单调非增权下的 10 位参考味码（`1011`）全局排斥门槛与 9 位码（`505`）反例 |
-| [第 13 章](ch13-winding-ladder-and-joint-vacuum.md) | [`ch39-joint-vacuum-scale-window.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-vacuum-scale-window.py) | `stdlib` / Arb | 联合零点见证上中心偶倍率 $k = 32$、钟弦分母 $d = 724$ 与 $k/d^2$ 连续补偿窗 |
-| [第 13 章](ch13-winding-ladder-and-joint-vacuum.md) | [`ch39-near-vacuum-weight-resolution.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-near-vacuum-weight-resolution.py) | `stdlib` / Arb | 近真空开窗内 $2\times 10^{-9}$ 权差仅产生 $< 1.690 \times 10^{-75}$ 作用差的病态分辨率界 |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-independent-integer-gain.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-independent-integer-gain.py) | `Fraction` | 联合玻色、三代费米与外平方阈值独立反推整数端口增益 $624$（误差带 $\pm 0.09$） |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-intrinsic-shell-comparisons.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-intrinsic-shell-comparisons.py) | `Fraction` | 由壳极点三条最近邻弦有向比较构造 624 内部通道及三步回返概率 $10/13$ 与 $85/208$ |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-local-shell-return.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-local-shell-return.py) | `stdlib` | 整数壳 216 通道单边受困障碍与三分之一球面格九步统一回程最小下界 |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-refined-mass-obstruction.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-refined-mass-obstruction.py) | `Fraction` | 中转边接入同图质量传播时固定旧块导致的迹凸性障碍（读数均增 $> 3.163\times 10^{-5}$） |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-local-memory-rank.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-local-memory-rank.py) | `stdlib` / Arb | 旧壳修正弦距截止 $D = 56, 1152, 1376, 1568$ 对应的三时钟最小辅助秩阶梯 |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-symmetric-cutoff.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-symmetric-cutoff.py) | `stdlib` | 保持三坐标循环对称时将 24 态首次可达弦距截止精确锁定在 $D = 392$ 的全参数排除 |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
-| [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
-
-### 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
-
-沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
-
-两项早时误差均不超过 $0.063$ 时，每个右态的截断曝光都至多为 $19/4$。证明把 $e^{-wy}-e^{-0.9(w-v)}e^{-vy}$ 按单态曝光估价。若有一份曝光超过 $19/4$，取出最大曝光的一份，并将它的贡献按 $1$ 上界。总曝光用 $47.80191$ 上界，当所有单份曝光至多 $9$ 时可收紧到 $46.624$。用剩余曝光估计其余右态，再与左侧低谱及全图计数比较，区间复算给出两项早时误差中至少一项超过 $0.063$。 [条件曝光预算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102) · [两种估价复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
-
-因此通过早时检验的右谱有统一质量底 $y_c=e^{-9.5}$，且 $S_R(v)<626$。在 $y<0.9$ 的部分，单位曝光的晚时热权在允许曝光窗上递增，故右迹上界为 $L(u)=(46.624/(19/4))e^{-uy_c}+626e^{-0.9(u-2)}$。第二项利用了 $y\ge0.9$ 部分从早时到晚时的衰减。低左态保证 $L(u)<0.47B(u)$，所以 $\mathcal E(v,w,u)\ge\min\{0.063,B(u)-L(u)\}>0$。另一方面，秩 $198$ 的早时见证精确配平 $v,w$，其余 $180$ 个左态的平方质量都大于 $1$，从而 $\mathcal E(v,w,u)\le B(u)+180e^{-u}$。当 $u\ge600000$ 时，区间界给出 $B(u)<0.063$ 且两侧余项合并为
-
-$$
-\lvert\mathcal E(v,w,u)-B(u)\rvert<9.816e^{-uy_c},
-\qquad \max_j y_j<0.000067<y_c .
-$$
-
-取固定步长 $h_0>0$ 和 $Nh_0\ge600000$。每个低左态为采样序列提供一个公比为 $e^{-h_0y_j}$ 的等比项。把这些项从误差序列中减去，余下幂级数由上界知在 $\lvert z\rvert<e^{h_0y_c}$ 内解析。于是采样序列的母函数在该圆盘内延拓为亚纯函数
-
-$$
-\sum_{n=N}^{\infty}\mathcal E(v,w,nh_0)z^n
-=\sum_{j=1}^{18}\frac{(ze^{-h_0y_j})^N}{1-ze^{-h_0y_j}}+A(z),
-$$
-
-其中 $A$ 解析。圆盘内每个极点 $z_y=e^{h_0y}$ 都是简单极点，留数为 $-m_y z_y$，给出平方质量 $y=(\log z_y)/h_0$ 和重数 $m_y$。这一步在共同收敛盘内使用有限 Prony 母函数的部分分式恒等式，误差的解析余项与极点恢复则由上式推得。 [冻结的有限 Prony 恒等式](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [极点推导与常数核验](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
-
-固定相同的 $v,w$。要约束两个钟角，可以只取两个晚时读数，利用最低两个谱窗的不同衰减率。原连续弧中这两个窗各含一个二重态。记其能量为 $E_j$，相应的归一平方质量为 $E_j/400^2$。十九顶点矩阵按三坐标循环分解后，这两个窗分别对应扇区 $1,2$ 的特征标方程。在整个双角盒上，沿两角对之间的线段对这两条方程求差，区间包围使平均雅可比的行列式大于 $0.02093$。把逆矩阵逐项乘上对应方程的能量导数上界，可得
-
-$$
-\begin{pmatrix}|\Delta a|\\|\Delta b|\end{pmatrix}
-\le
-\begin{pmatrix}51.526&56.637\\47.588&57.308\end{pmatrix}
-\begin{pmatrix}|\Delta E_1|\\|\Delta E_2|\end{pmatrix}.
-$$
-
-这两个能量因而唯一确定原弧的两角。保边集总细分在每窗仍恰有两个按重数计的方向，允许分裂。极小极大比较在网格上限 $H$ 下给出相对于原弧的单侧能量偏差 $-D_jH^2\le E_{j,h}-E_j\le U_jH^2$。这里 $D_j,U_j$ 是统一的正系数，因而比较两套未知网格时，每窗的几何误差预算为 $(D_j+U_j)H^2$。 [原弧矩阵与钟输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-quaternion-spectral-polynomial.py) · [扇区分解与全窗导数](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253351893) · [细分能量比较](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7250276136)
-
-设一窗的两平方质量为 $y_-,y_+$，宽至多 $b$。将其平均热权写成 $Z(u)=(e^{-uy_-}+e^{-uy_+})/2$，记有效质量 $m(u)=-\frac{\log Z(u)}{u}$。在此处的实函数上作二阶展开，$(\log Z)''$ 恰为热权方差，至多为 $b^2/4$。因为 $\log Z(0)=0$，积分给出 $0\le-m'(u)\le b^2/8$。于是，在 $T+d$ 用 $m(T)$ 代表这一对质量所产生的热迹误差至多为 $2e^{-(T+d)L}(T+d)db^2/8$，其中 $L$ 是该窗的质量下端。在 $T$ 处代表式精确。 [《OMEGA 数学》的二阶链式法则](https://github.com/the-omega-institute/trureturing-books/blob/d5d55f422772b691e93dcd19c2c60b91f40a8653/books/omega-math/zh/ch07-second-order-jet-calculus.md#thm-ch07-jet2-algebra-and-chain)
-
-令 $x_j=e^{-dm_j(T)}$、$p=T/d$。将两次热迹各除以 $2$，前两窗的代表式分别为 $\sum_j x_j^p$ 和 $\sum_j x_j^{p+1}$。比较两套相容谱时，每个节点差在两式中的系数分别为 $p$ 乘 $x^{p-1}$ 的线段平均与 $p+1$ 乘 $x^p$ 的线段平均。约去 $p,p+1$ 后，第二个系数除以第一个是窗内的正权平均节点。两窗分离，因此可以消去另一窗，剩余系数由节点窗间距及本窗的节点下界控制。右端误差包括十四个更高低态、上式的 $9.816e^{-uy_c}$、第二时刻的窗内漂移和读数精度。由此得到两个有效质量的差，再加几何误差并用上面的矩阵换算角差。
-
-对 $H=0.01$，取 $T=10000000$、$d=600000$ 和逐读数绝对误差 $10^{-67}$，区间核验给出角对直径小于 $3.923\times10^{-6}$ 弧度。对原连续弧，取 $T=20000000$、$d=1700000$ 和逐读数绝对误差 $10^{-140}$，直径小于 $1.248\times10^{-18}$ 弧度。两项界均作用于相容拟合之间的距离。有限读数的精确识别与网格误差的最优常数需要另外判定。 [完整误差传播与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253441351)
-
-### 镜像亏额的校准与平衡拟合 {#sec-ou-appa-mirror-balance}
-
-在[第 7 章的镜像星形布局](ch07-chiral-three-generations.md)中，布局 $B$ 反射布局 $A$，三条原边和三条镜像边的亏额分别为 $a,b$。以下固定该处的基准钟角与读数归一化。
-
-设 $a,b\ge 0$ 且 $a+b\le 10^{-10}$。在增益 $2.30$ 和 $2.40$ 各取布局 $B$ 与布局 $A$ 的最小读数平方之差 $m_B^2-m_A^2$。当 $a\ne b$ 时，这两个有符号差唯一确定有序对 $(a,b)$。平衡线上的差都为零。 [两增益的差分辨识](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250696822) 若在增益 $2.30$ 分别保留布局 $A$ 和 $B$ 在同一已知绝对尺度下的最小读数平方，就能在整个亏额三角形上恢复有序对，包括平衡线。两组参数之差的无穷范数至多是其预测平方读数之差的无穷范数的 $4.59\times10^{10}$ 倍。 [单增益绝对读数与误差界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250724728)
-
-若三项观测共用已知乘法刻度，每项最小读数的平方上再加同一未知实零点，则在增益 $2.30$ 测布局 $A,B$，再在 $2.40$ 测布局 $A$，便能在整个闭三角形上唯一确定有序亏额和零点，包括平衡线和边界。任取两个预先固定的连续标量读数，总有两组不同的亏额能借助各自的公共零点得到相同的数据。 [公共零点与最少读数](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250818033) 若读数的正比例和零点均为未知公共参数，还需在增益 $2.00$ 补测布局 $A$。布局 $A$ 在 $2.40$ 与 $2.30$ 的读数之差恒正，用它归一化另外两个差，就能在同一闭三角形上恢复两组亏额，再求比例和零点。任意三项预先固定的连续标量读数都不能在整个三角形上做到这一点。 [四项读数及其最小性](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250948798)
-
-精确辨识对观测精度的要求很高。在平衡线 $a=b$ 上，用第一组经过校准后在增益 $2.40$ 与 $2.00$ 的平方读数之差作单位。公共正比例和零点都可调整时，两组预测各自允许约 $8.68547\times10^{-14}$ 的逐项误差便达到端点 $a+b=0$ 与 $a+b=10^{-10}$ 的相容门槛。平衡线上其余参数对所需的误差均不超过这个门槛。 [平衡线的精确误差界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251164797) 固定零亏额模型的刻度与零点，在这一误差限下甚至有同一组四项观测，同时与整条平衡线相容，每个候选模型各用一对校准参数。 [共用观测的构造](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251261994)
-
-面对一组给定记录，也能直接检验平衡假设。记布局 $A$ 在低、中、高三个增益的平方读数为 $K,M,H$，镜像布局的中增益读数为 $N$，并设 $H>K$。取 $B=|M-N|/2$、$C=(M+N)/2$。先把每个平衡模型的低、高端校准到 $K,H$，设总亏额为 $s$ 的平衡模型经端点校准后预测的中间读数为 $v(s)$。当 $s$ 从 $0$ 变化到 $S=10^{-10}$，$v(s)$ 填满闭区间 $I$。在给定误差限 $r$ 下，相容的平衡总亏额恰为满足 $r\ge B$ 和 $|C-v(s)|\le2r-B$ 的全部 $s\in[0,S]$。允许重新选共同正比例和零点时，最佳平衡模型的最大逐项误差恰为 $\max\{B,(B+\operatorname{dist}(C,I))/2\}$。 [相容判据](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251381361) 例如取 $S=10^{-10}$，按单位刻度和零零点生成记录。亏额 $(a,b)=(S,0)$ 的最佳平衡拟合允许总亏额从零连续变化到约 $0.51248S$，而 $(0,S)$ 的最佳拟合只有总亏额 $S$。 [相容总亏额的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251555426)
-
-### 七零点的相位锚定与共享希格斯证书 {#sec-ou-appa-seven-zero-higgs}
-
-| 检验维度 | 精确数学陈述或构造 | 定量结论与适用范围 | 论证层级 |
-| :--- | :--- | :--- | :--- |
-| 单点协变相位锚定、精确 CP 与 Takagi 判据 | $u_{q,j}=E_{q,j}e_{x_0}/\sqrt{(E_{q,j})_{x_0x_0}}$（$x_0=(1,5,29)$）；$J=\det[H_u,H_d]/(2i\Delta_u\Delta_d)$；Takagi 三次判别式 | 轻顶点坐标严格规范不变；严格实双特征标 $c=(1,1,0)/\sqrt{2}$ 在全七零点（原始与两步）均给 $J<0$；双扇区 Takagi 简并反例 $S_0+2S_1$（`9,3,3`）对照劈裂见证（判别式 `592`） | ARGUED / NUM |
-| 七零点共享系数夸克见证与门控层级 | A 档（未破缺壳多特征标 $h$ 配二次/极点滤波与谱门控 $G_n$）对照 B 档（双/三辐不对称中性种子） | 两步二次滤波 RMS `0.01493`（全部 $10$ 读数 $<5.3\%$，$J\in(2.925,3.238)\times 10^{-5}$）；原始二次滤波 RMS `0.02422`（$<9\%$）；精确投影使 $HH=LH=HL=0$，$\lVert Q_LYP_R\rVert_{\mathrm{op}}$ 在 $n=1$ 时约为 $12.316$，在 $n=4$ 的二次与极点滤波中分别约为 $4.412$ 与 $314.532$。三类涉重块在 $n=45$ 与 $64$ 时分别验证了上界 $4.14\times10^{-5}$ 与 $2.394\times10^{-8}$ | ARGUED / NUM / OPEN |
-| 共享希格斯带电轻子与跷跷板 PMNS | 复用完全相同的原始夸克 $h$、共享四次 $Y_e$ 与中性标架常矩阵 $B$（或精确 $B(\gamma)=N^{-1}S_*N^{-T}$） | 带电轻子对极点质量比偏差 $<4\%$（对 $1\,\mathrm{TeV}$ 基准 $<7.74\%$）；常矩阵 $B$（物理惰性质量 $1.61\times 10^{10}, 8.95\times 10^{11}, 9.38\times 10^{13}\,\mathrm{GeV}$，$\|Y_\nu\|_{\mathrm{op}}\approx 0.231$，裸惰性迹 $1.85\times 10^{27}\,\mathrm{GeV}^2$）使七项独立活跃中微子读数在全七零点皆 $<15\%$（$J_{\mathrm{PMNS}}\in(-0.03404,-0.03152)$） | ARGUED / NUM / OPEN |
-
-1. **单站点规范协变相位锚定、精确带符号 CP 判据与 Takagi 劈裂二分法（ARGUED / NUM）**：在未破缺的 $\mathbb{Z}_3$ 对称球壳（$P_q = W_q P W_q^\dagger$）上，于站点 $x_0 = (1,5,29)$ 将每条特征标的单重轻投影 $E_{q,j}$ 锚定为
-
-$$
-u_{q,j} \;=\; \frac{E_{q,j}e_{x_0}}{\sqrt{(E_{q,j})_{x_0x_0}}},
-$$
-
-只要 $(E_{q,j})_{x_0x_0} > 0$（全七零点均经区间认证：希格斯锚定幅值下界在原始截断为 $(0.24518, 0.37253, 0.38900)$、在两步截断为 $(0.01627, 0.01466, 0.00350)$；极点 $(17,17,17)$ 在非平凡特征标 $1,2$ 上恒为零），在任意站点重相位 $D_q = \operatorname{diag}(e^{iq\alpha_x})$ 下严格协变变换为 $u'_{q,j} = e^{-iq\alpha_{x_0}}D_q u_{q,j}$。取 $h = \sum_{k=0}^2 c_k u_{3,k}$（$\sum|c_k|^2 = 1$）、$(u,d,e,\nu)$ 对应 $h_f \in \{\bar h, h, h, \bar h\}$，由 $q_L = q_R + q_H$，锚定标量相位在轻顶点坐标 $(Y_f^{\mathrm{light}})_{ab} = (D_L)_{aa} c^f_{\sigma_f(a-b)}\Omega^{(f)}_{ab;\sigma_f(a-b)} (D_R)_{bb}$ 中精确相消，所有质量与混合观测量均严格规范不变（取局域中性算子 $v = \mathbf{1}_{\{x_0\}}$ 可得非零特征线比对；只要至少两个 $c_k \ne 0$ 即有 $|\langle h, Ph\rangle| < 1$ 破缺循环）。对升序无简并平方质量，记 $\Delta_f = \prod_{i<j}(y_{f,j}^2 - y_{f,i}^2)$ 与 $H_f = Y_f^{\mathrm{light}}(Y_f^{\mathrm{light}})^\dagger$，带符号 Jarlskog 不变量满足精确实多项式恒等式
-
-$$
-J_{\mathrm{CKM}} \;=\; \frac{\det[H_u, H_d]}{2i\,\Delta_u \Delta_d}.
-$$
-
-即便取**严格实**双特征标组合 $c = (1,1,0)/\sqrt{2}$ 且全部响应取 $1$，壳层内禀复重叠已在全七零点给出严格负值：$J \in [-8.62, -4.54]\times 10^{-3}$（原始截断）与 $J \in [-5.40, -4.40]\times 10^{-2}$（两步截断），证明 CP 破缺无需复希格斯系数。在对称马约拉纳扇区（记 $t = \operatorname{tr}(SS^\dagger)$、$s = \tfrac12(t^2 - \operatorname{tr}((SS^\dagger)^2))$、$d = |\det S|^2$），三个互异 Takagi 质量当且仅当 $t^2 s^2 - 4s^3 - 4t^3 d - 27d^2 + 18tsd > 0$（正质量另需 $d > 0$）；双特征标并不自动迫使劈裂（按从零起算的矩阵单位，取 $S_0=E_{00}+E_{12}+E_{21}$、$S_1=E_{22}+E_{01}+E_{10}$，则 $S_0+2S_1$ 的平方 Takagi 质量为 $9,3,3$），而支持在 $0,1$ 两扇区的 $S = \left(\begin{smallmatrix}2&1&0\\1&0&1\\0&1&0\end{smallmatrix}\right)$ 给出平方质量多项式 $X^3 - 8X^2 + 12X - 4$（判别式 $592$），对指标作三循环重标号便覆盖其余特征标对。因此对每对特征标，判别式在其允许的完整复对称矩阵空间上是非零实多项式，劈裂在该空间的稠密开集上成立。对预先固定的响应矩阵及自由复系数，须另查限制后的判别式并非恒零，才能得到同样的泛型结论。
-
-若要求两套正谱背景在上、下型换侧劈裂，希格斯所需的特征标数还受左右配对约束。固定未破缺壳的轻空间和各特征标的汤川响应，只改变希格斯系数。设两套背景保留同一条旧左单值线及各型配对的旧右线，且两次劈裂确定相同的左平面圆。若两套系数合计只用两个特征标，手工推导给出两个右圆都重合且同向。其原因是两套系数必须独立，所以每条旧左右配对线也由两枚单特征标响应共同保留。两枚响应在旧线上都有非零幅值时，旧线支撑经三循环闭合，响应各为标量乘以酉，两套质量基遂共享左右配对。若一枚响应在旧线上为零，旧线只占一条特征轴，正二重平面只能在纯特征标背景出现。两型共享旧左线，此时若换侧劈裂，就会有一种夸克在另一纯特征标背景中失去旧线质量。 [第 9.2 节](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv) [两特征标的排除与三特征标构造](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7251304614)
-
-允许任取满足选择律的权重时，三个特征标就能制备恰有一个右圆重合的背景。取旧线为第 $0$ 轴，$D=\operatorname{diag}(4,1,1)$，以 $(c_0,c_-,c_+)$ 标记 $(0,-1,1)$ 三个特征标，令 $b=c_-/\sqrt{3}$、$c=c_+/\sqrt{5}$。矩阵单位 $E_{ij}$ 取从 $0$ 开始的指标。两型可取
-
-$$
-Y_d=c_0D+bE_{12}-cE_{21},\qquad
-Y_u=\overline{c_0}D+\sigma\left(\tfrac32\overline{c}E_{12}-\tfrac12\overline{b}E_{21}\right),\qquad \sigma=\pm1.
-$$
-
-用 $(1,\sqrt{3},\sqrt{5})/3$ 和 $(1,\sigma\,3\sqrt{3}/2,\sigma\,\sqrt{5}/2)/3$ 作两个归一化背景。第一套只劈裂上型，第二套只劈裂下型，两个劈裂平面有相同的左平方质量矩阵。两条右标记线的投影迹 $(\kappa_u,\kappa_d)$ 在 $\sigma=1$ 时是 $(49/50,1)$，在 $\sigma=-1$ 时是 $(1/50,0)$。下型右圆在两例中分别同向和反向，上型的两圆均互异。这里算出的是选择律允许的最少特征标数。十九点壳的谱重叠和滤波能否实现这些权重，仍需另行构造。
-
-左手质量基读数还留下左右配对的问题。以两套背景中的同一夸克部门为例，设汤川矩阵 $Y_1,Y_2$ 作用于共同的左右代空间，各自保留同一条旧单值线。补平面内，一套的奇异值为互异的 $p,q>0$，另一套仍为 $c,c$（$c>0$）。用劈裂侧的一条左本征线作共同标记，通过两套极分解向右传递，所得秩一投影记为 $P_1,P_2$。在二重平面内改变配对，可以保持每套单独的左右质量平方矩阵，同时改变右标记线的重叠 $\kappa=\operatorname{tr}(P_1P_2)$。当右圆重合时，$\kappa=1,0$ 分别给出同向和反向，控制共同味单态的权约束。 [第 9.2 节](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv) [三阶矩的四相位判据](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7251304308)
-
-若能在同一标架中制备 $Y(z)=Y_1+zY_2$，取 $z=1,i,-1,-i$ 并对各自质量平方谱的幂和取等权平均，手工展开给出前两阶与 $\kappa$ 无关，第三阶满足
-
-$$
-M_3=M_3^{\parallel}-3c^2(p^2-q^2)^2(1-\kappa).
-$$
-
-这里 $M_3^{\parallel}$ 按相同奇异值和同向配对计算。每条同向轴上一对奇异值 $a,b$ 贡献 $(a^2+b^2)^3+6a^2b^2(a^2+b^2)$，三条轴的贡献直接相加。四个相位消去三阶展开中的全部非恒定谐波，留下一个两条右标记线的投影迹。结合原背景的奇异值，完整三维组合谱即可恢复 $\kappa$，谱隙 $|p^2-q^2|$ 变小时，同向与反向的谱矩差按其平方缩小。共同壳作用能否提供这种相干叠加及其谱读数，仍需给出动力学构造。
-
-2. **七零点共享系数多特征标夸克见证与重—重块／混合块谱门控分层（ARGUED / NUM / OPEN）**：用精确 Euler–Maclaurin 与 Stirling 余项在 $\pm 3\times 10^{-9}$ 公开盒内将全部七枚 Odlyzko 零点隔离至半径 $10^{-20}$，未破缺壳上一套跨七零点共享的系数同时命中全部六枚 $1\,\mathrm{TeV}$ 夸克汤川、三枚 CKM 模长与带符号 $J_{\mathrm{CKM}}$：
-
-| 共享参数模型（跨全部 $7$ 零点） | 七零点 RMS（无门控 / $n=64$） | 最大相对误差 / 带符号 $J_{\mathrm{CKM}}$ | 无门控 $HH$ 极大值 | $n=4$（$HH$ / 混合 $HL$） | $n=64$（$HH$ / 最大混合 $LH,HL$） |
-| :--- | :---: | :--- | ---: | :---: | :---: |
-| A 档原始二次滤波（$\lambda<9$） | `0.02422` / `0.02420` | $<8.61\%$；$J\in(2.866, 3.001)\times 10^{-5}$ | `15.031` | `0.0163` / `0.0151` | $6.10\times 10^{-21}$ / $3.82\times 10^{-12}$ |
-| A 档两步二次滤波（$|\lambda(\lambda-c)|<9$） | `0.01493` / `0.01493` | $<5.22\%$；$J\in(2.925, 3.238)\times 10^{-5}$ | `132.26` | `0.00338` / **`4.412`** | $5.02\times 10^{-52}$ / $1.27\times 10^{-10}$ |
-| A 档两步极点滤波（$r_{a,b,\ell}$） | `0.03884` / `0.03884` | $J\in(2.854, 3.013)\times 10^{-5}$ | `4220.1` | `1.420` / **`314.53`** | $2.11\times 10^{-49}$ / $2.39\times 10^{-8}$ |
-| B 档双辐 / 三辐（中性极点种子） | `0.5923` / `0.5883` | $|J|\le 4.76\times 10^{-6}$（负）/ $+4.27\times 10^{-7}$（正） | `0.237` / `0.227` | `0.0110` / `0.0079` | $\le 1.23\times 10^{-16}$ / $\le 7.61\times 10^{-10}$ |
-
-由于联络协变谱顶点跳出了第 8.2 与 8.4.3 节的固定输运字典（引入精确投影即在扩充字典中给出 $\ker B \setminus \ker A$ 方向），精确投影 $Y^{\mathrm{proj}} = P_L Y P_R$ 在保持无门控轻块 RMS 不变的同时，使**全部三类**涉重分块（$HH = Q_L Y Q_R$、$LH = P_L Y Q_R$、$HL = Q_L Y P_R$）严格归零。对有限有理门控 $G_n(x) = [1 + (x/9.15)^{2n}]^{-1}$（原始）与 $[1 + (x(x-15)/9)^{2n}]^{-1}$（两步），独立审计揭示出与第 8.2.2 节呼应的关键区分：尽管 $n=1$（两步二次，$HH < 0.693$）与 $n=4$（两步极点，$HH < 1.420$）已把**重—重块**压至 $\sqrt{4\pi} \simeq 3.545$ 以下，其**混合块** $Q_L Y P_R$ 仍高达 $12.316$（$n=1$）、$4.412$（$n=4$ 二次）与 $314.532$（$n=4$ 极点），尚不满足全顶点微扰性；而在 $n=45$ 与 $n=64$ 时三类涉重分块同步压低（$n=45$ 时 $\le 4.14\times 10^{-5}$，$n=64$ 时 $\le 2.394\times 10^{-8}$），使全顶点范数贴合轻块范数（$\le 0.8763$）。在第 7 章原始谱隙 $[8.685, 9.6]$ 上，$n=45$（$HH < 3.40$，单侧轻块改变量 $< 0.92\%$）及 $13{,}400$ 次 Hoeffding 二项式多项式门控（$HH < 3.35$）均已给出全环面一致重—重上界；B 档双/三辐压力测试则显示，多特征标希格斯凝聚在同步拟合层级与 CKM 上远胜中性种子的显式辐破缺。
-
-3. **同一希格斯贯穿夸克、带电轻子与跷跷板中微子（ARGUED / NUM / OPEN）**：在全七零点原封不动地复用上述**原始带夸克希格斯** $h$ 与同一锚定标架，仅对 $Y_e$ 右腿施加单一共享四次滤波（精确轻投影令狄拉克重块与混合块严格归零），即可令全部三枚带电轻子汤川相对极点质量比误差控制在 **$3.56\%$** 以内（相对 $1\,\mathrm{TeV}$ 表 2 跑动中心在 $7.74\%$ 以内）。对投影狄拉克中微子矩阵 $N = Y_\nu^{\mathrm{light}}$ 取单位轻响应（两步中性截断，$\sigma_{\min}(N) \in (0.00191, 0.00216)$，微扰范数 $\|Y_\nu\|_{\mathrm{op}} \in (0.23060, 0.23062)$），并在中性特征标架下固定单一可逆对称常矩阵 $B = -10^9 v^2 M_R^{-1}$，对应的物理惰性 Takagi 质量为 $(1.6052\times 10^{10},\, 8.9496\times 10^{11},\, 9.3792\times 10^{13})\,\mathrm{GeV}$（条件数 $\kappa_2 \approx 5843$），裸惰性四次迹 $4\operatorname{Tr}(M_R^\dagger M_R N^\dagger N) \in (1.8473, 1.8480)\times 10^{27}\,\mathrm{GeV}^2$，同时在全七零点将全部七项独立活跃中微子观测量（$m_1, \Delta m^2_{21}, \Delta m^2_{31}, s_{12}^2, s_{23}^2, s_{13}^2, J_{\mathrm{PMNS}} \in (-0.03404, -0.03152)$ 以及 $m_2, m_3$）控制在 NuFit 6.0 基准的 **$14.21\%$** 以内。若允许显式联络依赖的惰性响应 $B(\gamma) = N^{-1} S_* N^{-T}$（以带电轻子左特征标 0 非零分量 $\ge 0.1220$ 定相），则在每枚测试零点上精确重现参考活跃谱与 PMNS 矩阵。从微观球壳配分函数导出多特征标希格斯方向、响应系数与惰性纹理，以及一般滤波器的全局极优性、对未测零点的迁移与完整希格斯有效势重整化，仍属开放问题（OPEN）。
-
-[返回正文](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-multicharacter-covariant-flavor)
-
-### 近极小截止测度的四点证书 {#sec-ou-appa-cutoff-contact}
-
-四点证书还约束总变差接近下确界的测度。**手工推导。** 固定五个矩，记闭区间最优测度为 $\mu_*$、其总变差为 $T_0$，四个接触点为 $S$，对偶函数为 $F_0$。令 $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$，$d(x)=\operatorname{dist}(x,S)$。若内点有严格的二阶接触、端点间隙向内线性增长，则局部展开和其余紧区间的严格间隙给出 $1-|F_0(x)|\ge\kappa d(x)^2$，其中 $\kappa>0$。由于两个测度的五矩相同，$\int F_0\,d\mu=T_0$，于是
-$$
-\kappa\int d(x)^2\,d|\mu|(x)\le\varepsilon,
-\qquad
-\int d(x)\,d|\mu|(x)\le\sqrt{(T_0+\varepsilon)\varepsilon/\kappa}.
-$$
-**区间计算。** 固定零裸项、无隐场及 $c=10^{-122}$，在整个 $x=Q^2/M_P^2\in[0,1]$ 上，#11661 可取 $\kappa=1$，#11934 可取 $\kappa=59/50$，#12207 可取 $\kappa=13/10$。证书在端点附近使用一阶导数界，在两个内点附近使用带符号的二阶导数界，在其余单调区间用子段两端的对偶间隙给出下界。因此，离四个接触点均至少 $r>0$ 的总变差质量至多为 $\varepsilon/(\kappa r^2)$。[两枚谱的二次间隙复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362) [第三枚谱的二次间隙与稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7245496040)
-
-归一化矩固定了有符号总质量，因此衡量接触点之间的权重交换时，只需控制相邻接触点之间的测试函数差。设 $s_0<s_1<s_2<s_3$ 为接触点，$v(x)$ 为单截止的五矩向量，$A=[v(s_j)]_{j=0}^3$，取包含归一化矩的四行选择算子 $R$，使 $RA$ 可逆，并记 $B=(RA)^{-1}R$。由于 $RA\,Bv(x)=Rv(x)$ 的归一化行在每个 $x$ 都等于 $1$，故 $\sum_j(Bv(x))_j=1$。对满足 $\|f\|_\infty\le1$ 且 $\operatorname{Lip}(f)\le1$ 的测试函数，从 $f(x)$ 减去 $\sum_j(Bv(x))_j f(s_j)$。所得差在接触点归零，且减去的部分由固定五矩决定。离散分部求和从常数 $f(s_0)$ 出发，再用相邻函数差乘以累计权重 $q_k(x)=\sum_{j=k}^3(Bv(x))_j$。从最近接触点积分导数，得到有界 Lipschitz 距离的上界
-
-$$
-d_{\mathrm{BL}}(\mu,\mu_*)\le(1+L)\sqrt{(T_0+\varepsilon)\varepsilon/\kappa},
-\qquad
-L=\sup_{0<x<1}\sum_{k=1}^3(s_k-s_{k-1})|q_k'(x)|.
-$$
-
-三枚谱各用归一化、对数、二次和压力四行构造自己的左逆，再以 Arb 区间逐段控制累计权重的导数。#11661 满足 $L<3.6$、$T_0<316388$，#11934 满足 $L<3.177$、$T_0<328913$，#12207 满足 $L<3.472$、$T_0<315974$。当 $0\le\varepsilon\le1$ 时，有界 Lipschitz 距离分别至多为 $2600\sqrt{\varepsilon}$、$2210\sqrt{\varepsilon}$ 和 $2205\sqrt{\varepsilon}$。[两枚谱的稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362) [第三枚谱的二次间隙与稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7245496040)
-
-[返回正文](ch11-induced-gravity-and-dark-energy.md#sec-ch11-uv-cliff-gram)
-
-### 秩一 CKM 端点的共同酉对齐 {#sec-ou-appa-ckm-common-alignment}
-
-沿[第 8 章](ch08-flavor-hierarchy-and-ckm.md)的共轭路径 $a=\varepsilon/2+29\varepsilon^3/48$，把 $(A,B_-)$ 同时酉共轭后与 $(A,B_+)$ 比较。保持两个端点重投影的稳定子有两个实维度。在 $\mathfrak u(3)$ 的七维正交补中，除三个非对角位置各自的两个实方向外，还需保留 $i\operatorname{diag}(1,-1,0)$。它与顶底平面内的虚混合共同决定高阶成本。
-
-把最优变换写为 $\exp(K)\operatorname{diag}(1,1,-i e^{i\delta_*})$ 乘一个整体相位。下式给出 $\varepsilon\downarrow0$ 时的最优相移和两部门的最小平方成本。
-
-$$
-\begin{aligned}
-\delta_* &= \frac{12199}{7680}\varepsilon^2-\frac{459}{640}\varepsilon^3-\frac{69079717}{29491200}\varepsilon^4+O(\varepsilon^5),\\
-\min_U F(U)&=2\varepsilon^4-\frac{175}{18}\varepsilon^6+\frac{90443}{1296}\varepsilon^8-\frac{3721}{384}\varepsilon^9-\frac{127631991289}{238878720}\varepsilon^{10}+O(\varepsilon^{11}).
-\end{aligned}
-$$
-
-固定法线相位后先在七个横向方向配方，再用角向曲率 $40/9$ 求相位。十阶成本同时包含横向修正与法线相移带来的降幅。 [七方向推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252084909) · [四阶相移与十阶成本](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252253303)
-
-也可以把相位作为输入。将路径改为 $a=\varepsilon/2+\tau\varepsilon^3$，并在七维正交补中用 Cayley 变换 $Q(K)$ 写出最优矩阵 $Q(K)\operatorname{diag}(1,1,\lambda)$（略去整体相位）。给定开下半圆上的相位 $\lambda=x+iy$，在 $\tau_0=29/48-(10/9)x/y$ 附近存在唯一的实解析调谐支，使每个充分小的正 $\varepsilon$ 都精确取得该相位。以 $\lambda=-i$ 为例，须取 $\tau=29/48-(12199/6912)\varepsilon^2+(51/64)\varepsilon^3+O(\varepsilon^4)$。 [固定相位的调谐支与四阶系数](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252254432)
-
-### A.3.1 维数十八的单右味圆权分解 {#sec-ou-appa-ch09-flavor-weights}
-
-沿用第 9.2 节的固定汤川背景，取左圆重合且仅一个右侧的圆重合。把重合右侧记作 $f$，另一侧记作 $a$。后者生成独立的 $SU(2)$。令 $m=n_{e^c}$，场组成满足 $0\le m\le3$、$n_Q+n_u+n_d=9$ 和 $n_Q+2n_u=9+m$，这里 $n_Q$ 计 $Q^\dagger$。轻子味环面要求每条味线恰占一枚反轻子。给定 $m$ 后，这三条线的场种分派给出系数 $\binom3m$。[第 9.2 节的场与味权约束](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
-
-用 $x_1,x_2,x_3$ 标记反色，用 $W,S,T$ 分别记弱、未加点旋量和加点旋量的环面变量。对 $i\in\{Q,f,a\}$，令 $b_i$ 计场数，$z_i$ 计平面味权，$h$ 计三个旧单值线的总占据。每个颜色 $x_j$ 上，$Q^\dagger$ 的物理单粒子单项式为 $v=x_jW^{\pm1}T^{\pm1}$，两符号独立。两种右场均用 $v=x_jS^{\pm1}$。对每个场 $i$ 的每个 $v$，乘入外代数因子
-
-$$
-(1+b_i h v)(1+b_i v z_i)(1+b_i v z_i^{-1}).
-$$
-
-三个线性因子各表示一条味线上的单个费米槽。再乘轻子因子 $\binom3m(W+W^{-1})^{3-m}(T+T^{-1})^{3-m}(S+S^{-1})^m$。取 $b_Q^{n_Q}b_f^{n_f}b_a^{n_a}h^3$ 的系数，得剩余变量的 Laurent 多项式 $F$。
-
-对 $\rho=(2,1,0)$，用带符号的颜色系数和
-
-$$
-\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)
-\left[x^{(3,3,3)+\rho-\sigma\rho}\right]F
-$$
-
-抽取色单态。在总次数九的辅助 $U(3)$ 颜色表示上，限制到 $SU(3)$ 后的平凡表示只可能来自 $\det^3$。Weyl 分母把最高权 $\lambda$ 的特征标变成以 $\sigma(\lambda+\rho)-\rho$ 为指数的交错和。因 $(3,3,3)+\rho$ 严格递减，所取系数正好选中 $\lambda=(3,3,3)$。对 $W,S,T,z_a$ 逐个取权零系数减权二系数。每条 $SU(2)$ 不可约权串中，两项之差只有在平凡表示中等于一。最后取 $z_Q^w z_f^{-w}$ 的系数，记为 $c_w$。同时交换两处平面的正负味轴给出 $c_{-w}=c_w$。同向维数为 $c_0+2\sum_{w>0}c_w$，反向维数为 $c_0$。
-
-逐项复算时，令系数表 $A_0(0)=1$，其余指数处为零。逐个读取所有线性槽因子 $1+y^\nu$，以上一张表计算 $A_{k+1}(\alpha)=A_k(\alpha)+A_k(\alpha-\nu)$。轻子因子的三个幂可按二项式卷积，表外取零。依次应用颜色交错和、四次权差以及 $z_Q,z_f$ 的取系数，就得到下表。另一条复算路径将 $a$ 的两个平面槽合写为 $1+b_avX+b_a^2v^2$，其中 $X=z_a+z_a^{-1}$。由《OMEGA 数学》§11.2 归一化哈尔矩取 $X=2w_0$，$w_0$ 为单位四元数的实分量。于是奇次矩为零，$X^{2k}$ 的平均为 $\binom{2k}{k}/(k+1)$。这与 $[z_a^0]X^{2k}-[z_a^2]X^{2k}$ 一致。这里的味权表来自外代数与手工投影，有理矩递推沿用《OMEGA 数学》的冻结结果。
-
-两列依次写出 $c_0,c_1,\ldots$，表外的更高权为零。作为逐占据核对，在 $(1,4,4,0)$ 中令旧左平面、重合右平面、另一右平面分别占 $(1,1,4)$ 枚。给每个平面槽额外标记本场的平面次数，同一递推给出 $c_1=c_{-1}=32$、$c_0=0$。
-
-| $(n_Q,n_u,n_d,m)$ | 上型重合 | 下型重合 |
-| --- | --- | --- |
-| $(9,0,0,0)$ | 3486 | 3486 |
-| $(7,1,1,0)$ | 2076, 3108 | 2076, 3108 |
-| $(5,2,2,0)$ | 4414, 2747, 1048 | 4414, 2747, 1048 |
-| $(3,3,3,0)$ | 2625, 1538, 650, 30 | 2625, 1538, 650, 30 |
-| $(1,4,4,0)$ | 252, 324 | 252, 324 |
-| $(8,1,0,1)$ | 3132, 3132 | 3132 |
-| $(6,2,1,1)$ | 6882, 4122, 2061 | 3786, 4122 |
-| $(4,3,2,1)$ | 6249, 4581, 1635, 237 | 5610, 3936, 1215 |
-| $(2,4,3,1)$ | 2502, 1752, 546 | 2136, 1164, 438 |
-| $(0,5,4,1)$ | 408 | 339 |
-| $(7,2,0,2)$ | 2760, 2070, 690 | 1725 |
-| $(5,3,1,2)$ | 3945, 2628, 1299, 231 | 1971, 2202 |
-| $(3,4,2,2)$ | 2787, 2058, 744, 96 | 2130, 1164, 438 |
-| $(1,5,3,2)$ | 657, 738 | 450, 444 |
-| $(6,3,0,3)$ | 685, 436, 218, 25 | 358 |
-| $(4,4,1,3)$ | 604, 588, 196, 62 | 252, 322 |
-| $(2,5,2,3)$ | 481, 296, 119 | 294, 150, 39 |
-| $(0,6,3,3)$ | 378 | 250 |
-
-### A.3.2 四阶接触读数的相位矩证书 {#sec-ou-appa-baryon-moment-certificate}
-
-下列计算只使用四阶以内的矩。《OMEGA 数学》§11.2 的坐标平方 $\kappa=w^2/\lVert q\rVert^2$ 有矩 $H(n,0,0,0)=(2n)!/[4^n n!(n+1)!]$。将这些矩与下面给定的 $d_n$ 逐项对照，就可以把 §11.3 的多项式内积用于此次读数。
-
-设同一归一化辅助电流给出实谱值 $b\in[0,1]$ 与单位相位 $J$ 的联合概率律，记 $d_n=\mathbb E[b^n]$、$c_n=\mathbb E[J^4b^n]$。若 $\operatorname{Re}\mathbb E[J^3b^2]=d_2$，则 $\mathbb E[b^2|1-J^3|^2]=0$，所以非零谱上的 $J$ 几乎处处落在三个根 $\zeta^r$ 上，其中 $\zeta=e^{2\pi i/3}$。在这些根上，$(1+2\operatorname{Re}(\bar\zeta^{\,r}J))/3$ 是第 $r$ 根的指示函数，且 $J^4=J$，故可从读数逐根求得正次谱矩。读数容许相位边缘律保持三重旋转对称，当且仅当每根都能用至多 $1/3$ 的质量实现其谱矩。对称要求三根等重，而在 $b=0$ 处给各根补足 $1/3$ 不改变任何正次矩。
-
-例如，取
-$$
-(d_1,d_2,d_3,d_4)=(1/4,1/8,5/64,7/128),\qquad c_n=3d_n/8\quad(1\le n\le4).
-$$
-各根的谱矩为 $\alpha_r d_n$，其中 $\alpha=(7/12,5/24,5/24)$。含 $d_0=1$ 的中性矩与《OMEGA 数学》§11.2 的哈尔矩 $C_n/4^n$ 吻合至四阶。由 §11.3 的特征标正交式，$p=(\chi_0-\chi_1+\chi_2)/3=(16b^2-16b+3)/3$ 满足 $\mathbb E[p^2]=1/3$。$1-p^2$ 在零处消失且处处至多为一，故它在 $J=1$ 上的积分给出该根的质量下界 $(7/12)(2/3)=7/18>1/3$。
-
-在第 $r$ 根取谱测度 $\alpha_r(\tfrac12\delta_{1/4}+\tfrac16\delta_{3/4})$，可实现全部四阶读数并达到相应下界。非零谱对 $\mathbb E[J^4]$ 的贡献为 $1/4$。在零谱上把质量 $7/24$、$1/24$ 分别放在 $J=e^{i\pi/4}$、$J=i$，便使 $\mathbb E[J^4]=0$，而四阶读数仍排除相位边缘律的三重旋转对称。
-
-在这个例子里，即使第四谐波完全抵消，转动三分之一圈仍会让某个事件的概率至少改变 $1/3$。设 $x,y,z$ 为三根依次所占的质量，$s=1-x-y-z$ 为根外质量。三根贡献的第四谐波为 $H=x+\zeta y+\zeta^2 z$，其实部 $t=(3x+s-1)/2$。根外质量须抵消 $H$，故 $s\ge |H|\ge t$，代入即得 $t\ge 3x-1\ge 1/6$。
-
-为何根上与根外各自都要付出至少 $|H|$ 的总变差距离？在一个三点轨道上，把三个权重从小到大记为 $l\le m\le u$。轮换后的总变差为 $u-l$，第四谐波模长的平方为 $(u-l)^2-(u-m)(m-l)$。对一般分布，将三个扇区的测度旋回同一扇区，以三者之和为参考测度，逐点对三个密度使用此式再积分即可。根上和根外是两个旋转不变集，距离相加，故总距离至少为 $2|H|\ge 1/3$。
-
-取等时必有 $s=H=t=1/6$，三根质量为 $(7/18,2/9,2/9)$。根外的第四谐波恰为 $-s$，所以那里的相位几乎处处满足 $J^4=-1$。反过来，沿用上面的非零谱，在零谱处给两个非实立方根各加 $1/12$，再把 $1/6$ 任意分给 $J^4=-1$ 的四个相位。转动后这四点与原集合不交，根上与根外的距离各为 $1/6$。这就给出了全部达到最小距离的相位边缘律。[原子权重与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7251736367)
-
-第四谐波抵消后，第八谐波还能有多小？考虑满足上述读数与锁定条件的全部联合律。三根上的质量下界 $(7/18,5/36,5/36)$ 对第四、第八谐波各贡献 $1/4$。从相位边缘律中扣除这三份质量，余下的 $1/3$ 可按任意相位分布放在零谱上，与上面的两个正谱值合成一个实现该边缘律的联合律。把余量归一化，以 $Z=J^4$ 记其单位圆上的像。抵消要求其均值为 $a=-3/4$。记余量下的期望为 $E$，则 $|E[(Z-a)^2]|\le E[|Z-a|^2]=1-a^2$。由 $\mathbb E[J^8]=1/4+E[Z^2]/3$ 得到闭圆盘
-$$
-\left|\mathbb E[J^8]-\frac7{16}\right|\le\frac7{48}.
-$$
-
-过 $a$ 作方向角为 $\theta/2$ 的弦，在两端分配使重心落在 $a$ 的权重。两个端点的 $(Z-a)^2$ 辐角均为 $\theta$，故恰好达到圆盘在这个方向的边界。混合直径两端对应的分布即可走遍整条直径；在零谱处为每个端点任选一个四次根作为 $J$ 即可实现。因此第八谐波的模最小为 $7/24$。
-
-固定第八谐波后，第十二谐波还能取哪些值？令 $H_k=\mathbb E[J^k]$，记剩余分布的二阶矩为 $b=E[Z^2]=3(H_8-1/4)$。三个必需相位的十二次幂都等于一，故三阶矩为 $w=E[Z^3]=3H_{12}-2$。写 $D=1-a^2$。在容许范围 $|b-a^2|\le D$ 内，每个 $b$ 都给出一个圆盘：
-$$
- C=\frac{2ab-a^3-ab^2}{D},\qquad R=D-\frac{|b-a^2|^2}{D},\qquad |w-C|\le R.
-$$
-
-在 $1,Z,Z^2,Z^3$ 的格拉姆矩阵中，中间两行两列构成的块对角元为一，非对角元为 $a$，行列式为 $D>0$。对这个块取舒尔补，两个对角元均为 $R$，右上角为 $w-C$，故圆盘条件恰好保证格拉姆矩阵半正定。取具有此矩阵的向量 $e_0,\ldots,e_3$。前三个向量与后三个向量的格拉姆矩阵相同，故即使向量线性相关，平移 $e_j\mapsto e_{j+1}$ 也在相应张成空间之间保内积，可延拓为全空间上的酉算子。它在 $e_0$ 处的谱测度给出所需的矩，在零谱处取四次根即可实现该相位分布。
-
-因此 $H_{12}$ 的圆心为 $(2+C)/3$，半径为 $R/3$。在第八谐波圆盘的中心，$b=a^2$，所得圆心为 $101/192$，半径为 $7/48$。移到 $H_8=7/16+7i/96$ 时，圆心变为 $383/768-7i/64$，半径缩至 $7/64$。到达外缘时，$R=0$，第十二谐波随之唯一确定。
-
-四次根的选择还决定第一谐波。保持 $H_4=0$，让 $H_8,H_{12}$ 自由变化。三个必需相位对 $H_1$ 贡献 $1/4$。把剩余质量归一化，记其相位为 $U$，则 $E[U^4]=-3/4$，且 $H_1=1/4+E[U]/3$。令 $X=\operatorname{Re}(U^4)$。两次使用半角公式得到
-$$
- |\operatorname{Re} U|\le f(X),\qquad f(x)=\sqrt{\frac{1+\sqrt{(1+x)/2}}{2}}.
-$$
-内层平方根严格凹，外层函数递增且凹，因此詹森不等式给出 $|\operatorname{Re} E[U]|\le f(-3/4)=c$，其中 $c=\sqrt{(4+\sqrt{2})/8}$。于是 $\operatorname{Re} H_1$ 的值域恰为 $[1/4-c/3,1/4+c/3]$。为看清两个端点，取 $\theta=\arccos(-3/4)/4$。严格凹性迫使等号处 $X$ 恒定；要使实部达到相应极值，四次根只能取 $s e^{\pm i\theta}$，上、下端点分别对应 $s=1,-1$。由 $E[U^4]$ 的虚部为零，这对共轭相位各占一半。将它们置于零谱处，保留六个正谱原子，就能达到端点并保持全部读数。混合这两种分布即得区间内每一点。
-
-把投影方向转过角度 $t$，就能确定 $H_1$ 在复平面上的整个值域。取 $V=e^{-it}U$，写 $x+iy=E[V^4]=-3e^{-4it}/4$，令 $\theta=\arccos(x)/4$。对 $V$ 使用同一半角界与詹森不等式，得到每个方向的支撑半平面
-$$
- \operatorname{Re}(e^{-it}H_1)\le h(t)=\frac{\cos t}{4}+\frac{\cos\theta}{3}.
-$$
-要取等号，$V$ 只能取 $e^{\pm i\theta}$。两点的四次幂实部同为 $x$，虚部分别为 $\pm\sin(4\theta)$，故正号点的权重为 $p=(1+y/\sin(4\theta))/2$。因 $\sin^2(4\theta)-y^2=7/16$ 且 $0<\theta<\pi/4$，两个权重都为正。将这对相位转回 $U=e^{it}V$，按剩余的三分之一质量置于零谱处，即达到支撑线。满足指定四阶矩的圆周概率律在弱收敛下构成紧凸集，其均值也构成紧凸集，故这些半平面的交集恰为所求值域。
-
-例如 $t=\pi/8$ 时，$U$ 在 $e^{i\pi/4}$ 与 $1$ 处的权重分别为 $7/8$ 与 $1/8$。此时 $E[U^4]=-3/4$，边界点为 $H_1=7(1+e^{i\pi/4})/24$。点 $1/2+i/4$ 虽然满足两个坐标轴上的界，其在此方向的投影却比 $h(t)$ 大 $(3\sqrt{2}-4)\cos(t)/12$。
-
-这个边界点还能约束相位分布本身。取正实方向，记 $x=-3/4$、$\theta=\arccos(x)/4$、$c=\cos\theta$、$s=\sin\theta$、$S=\sin(4\theta)$。在 $E[U^4]=x$ 下，令 $\mu$ 为 $U$ 的律，$\mu_0$ 为 $z_\pm=e^{\pm i\theta}$ 上的等权律，$\Delta=c-E[\operatorname{Re}U]$。以弦长为搬运代价时，第一 Wasserstein 距离满足
-$$
-W_1(\mu,\mu_0)\le (1+4s/S)(2/s)\sqrt{2c\Delta}.
-$$
-为看出平方根从何而来，置 $A=\operatorname{Re}U$、$B=\operatorname{Re}(U^2)$。由 $2A^2=1+B$ 和 $E[B^2]=(1+x)/2=\cos^2(2\theta)$ 得 $E[A^2]\le c^2$，故 $E[(A-c)^2]\le2c\Delta$。到两根的距离之积为 $2|A-c|$，较大者至少为 $s$。投影到近根（等距时取正根）的平均代价 $D$ 因而至多为 $2\sqrt{2c\Delta}/s$。设投影后正根质量为 $p$。两根四次幂的虚部分别为 $\pm S$，而 $\operatorname{Im}E[U^4]=0$。四次幂在单位圆上为 $4$-Lipschitz，故 $S|2p-1|\le4D$。再花 $s|2p-1|$ 即可平衡两根的质量。
-
-用两个共轭相位对可检验指数的最优性。取充分小的 $t>0$，角度 $\pm(\theta+t)$ 的一对共占质量 $w=(1-x\tan(2t)/S)/2$，角度 $\pm(\theta-t)$ 的一对共占其余质量，各对内均分。由余弦加法公式，四阶矩恰为 $x\cos(4t)-(2w-1)S\sin(4t)=x$。每个原子到近根的弦长都是 $2\sin(t/2)$，且投影后两根等重，故这就是 $W_1$。另一方面，
-$$
-\Delta=c(1-\cos t)-(xs/S)\tan(2t)\sin t
-       =(c/2-2xs/S)t^2+O(t^4).
-$$
-系数为正，因此任何大于 $1/2$ 的指数都会失效。回到完整相位边缘律，两律之差为 $(\mu-\mu_0)/3$。由 $W_1$ 的 Lipschitz 对偶公式，距离与第一谐波实部缺额均恰好缩至三分之一，指数仍为 $1/2$。
-
-若按弦长的平方计费，残余相位律的稳定性取决于两根之间要搬运多少质量。弦长 $\ell\le2$ 给出 $\ell^2\le2\ell$，故 $W_2^2(\mu,\mu_0)\le2W_1(\mu,\mu_0)$。上面的估计立即给出 $W_2(\mu,\mu_0)=O(\Delta^{1/4})$，常数对所有满足 $E[U^4]=x$ 的残余律一致。
-
-为看出指数为何降至 $1/4$，把两原子的质量取为 $p=1/2+h$ 和 $1-p$，再调整相位以保持四阶矩。记 $\phi=4\theta$，考察方程
-$$
-p e^{ia}+(1-p)e^{ib}=x.
-$$
-在 $(h,a,b)=(0,\phi,-\phi)$ 处，左端实部、虚部对 $(a,b)$ 的雅可比行列式为 $-\sin(2\phi)/4\ne0$。由隐函数定理，零点两侧都有光滑角度 $a(h),b(h)$ 满足该方程。取相位 $e^{ia(h)/4},e^{ib(h)/4}$，所得律的缺额光滑非负且在零点消失，故 $\Delta=O(h^2)$。每个目标原子只能接收一半质量，至少有 $|h|$ 的质量须运向对侧，其弦长趋于 $2s>0$。因此充分靠近零点时 $W_2^2\ge s^2|h|$，任何大于 $1/4$ 的距离指数都会失效。
-
-### 双层泡预选四点的代价下界 {#sec-ou-appa-bubble-four-point}
-
-沿用第 6.1 节的双层泡读数。对于每个见证质量 $a$，令 $q=z(1-z)$，三核 $L,M,H$ 的通式是 $K(P)=\int_0^1\log(m+kz+Pq)\,dz$，$(m,k)$ 依次为 $(a,0),(a,2-2a),(2-a,0)$。动量无关的核常数并入共同偏置。归一化交错余子式权 $w$ 消去 $1,L,M$，其符号为 $s=(-1,1,-1,1)$，且 $\|w\|_1=w\cdot s=1$。于是等幅插值方程 $E=H-c_0-c_1L-c_2M=sd$ 的幅度为 $d=wH$。$M'/L'$ 严格递增，三点干扰列可逆。任意这样的残差导数在正动量平方上至多有两个不同零点，故 $wH$ 不为零，且在有序节点域内与下表的正参考幅度同号。三个以下或恰三个互异点可用干扰列插值重列，重层模方不可单独识别。 [谱比较与零点界](https://github.com/the-omega-institute/trureturing-books/issues/2649#issuecomment-7244637549)
-
-四点上的锐放大率是 $1/d$。线性估计 $wY/d$ 达到上界，沿残差所定的系数方向对严格正模方组取两侧微扰，在充分小的逐点噪声下可使两组回复相同，得到同一下界。两内点之间及其两侧的三段各有一点的残差斜率依次为正、负、正。这用尽两个导数零点，故外点移到窗端时，相应的带号残差值只增不减。在新四点用新交错权对同一残差取平均，得到新幅度至少为旧幅度。这个移动可同时用于两个见证质量。 [第 6.1 节的读数模型](ch06-higgs-portals-and-electroweak-scale.md#sec-ou-ch06-s01)
-
-| $a$ | 参考首内点 $u_B$ | 参考次内点 $v_B$ |
-| ---: | ---: | ---: |
-| $0.001$ | $1.355549$ | $2.33667$ |
-| $0.99$ | $1.419312$ | $2.411461$ |
-
-记各参考布局 $(1,u_B,v_B,3)$ 的插值残差为 $E$、幅度为 $D$，并设 $t=D/(1+99/20000)$。定义 $x=(L(P)-L(1))/(L(3)-L(1))$ 及 $W=M(1)+x[M(3)-M(1)]-M(P)$。由 $M$ 关于 $L$ 严格凸，$1<P<3$ 时 $W>0$。把端值从 $\pm D$ 调整到 $\pm t$ 得 $E_t=E+(t-D)(2x-1)$。所有端值为 $-t,t$ 的重核残差都形如 $E_t+kW$，因为保留端值只容许一个拟合自由度。令 $N^+=E_t-t$、$N^-=-E_t-t$，并置 $U=N^+/W$、$V=N^-/W$。在布局 $(1,u,v,3)$ 的实际幅度 $d$，把上述式子中的 $t$ 换成 $d$，可由同一个 $k$ 满足两个内点的等幅条件，故 $U_d(u)+V_d(v)=0$。该和关于阈值的斜率是 $-2[(1-x(u))/W(u)+x(v)/W(v)]<0$。因此 $d\ge t$ 等价于 $U(u)+V(v)\ge0$。若某布局在两个质量都符合容差 $99/20000$，由于逐质量最优幅度至少为各自的 $D$，便必须同时满足这两个不等式。
-
-$U$ 的每个上水平集都是区间。对水平 $b$，令 $J=E_t-bW$，则 $U(P)\ge b$ 等价于 $J(P)\ge t$，且 $J(1)=-t$、$J(3)=t$。若三个升序内点依次在水平集内、外、内，从左端到这三点的三段便各有一点的斜率依次为正、负、正，迫使两处导数零点。最后一个内点到右端还有一处零点，或因斜率降到负值而迫使第三处零点，均矛盾。反射 $P\mapsto4-P$ 后用 $-E_t-bW$ 得到 $V$ 的同一性质。因而只须在两个端值都严格低于同一个内部试值的闭区间上求一元上界。区间外的值若高于就近端值，该点与内部试值将分居端点两侧，并违反上水平集的区间性。
-
-分别取 $U$ 的闭区间 $[1.2,1.55]$、$V$ 的闭区间 $[2.1,2.65]$。每个质量分别用表中 $u_B,v_B$ 作内部试值。下标 $1,2$ 对应表的两行。区间复算在整个 $1<P<3$ 上给出 $U_1+30U_2<-32/10^6$、$V_1+30V_2<31/10^6$。相加为负，排除同时满足的两项容差条件。故每套固定四点在至少一个见证质量上的相对代价严格大于 $99/20000$，全质量最坏代价对布局取下确界后至少为 $99/20000$。
-
-**有理区间复算。** 用克莱姆法在参考布局解矩阵列 $(1,L,M,s)$。设 $B=\sqrt{(P+k)^2+4Pm}$、$\xi=2m/(P+k+B)$、$\zeta=\xi+k/P$。对数的自变量分解成 $P(z+\xi)(1+\zeta-z)$，故泡核值为 $\log P+I(\xi)+I(\zeta)$，其中 $I(y)=(1+y)\log(1+y)-y\log y-1$。所有输入为精确有理数。各区间四则和平方根均向外舍入到 $10^{-42}$ 网格。夹定对数时，单调地处理两个输入端点，分别按二次幂缩放到 $y\in[1,2]$。以 $z=(y-1)/(y+1)$ 计算 $2\sum_{j=0}^{47}z^{2j+1}/(2j+1)$，尾项在 $[0,2/(97\cdot3^{97}(1-1/9))]$ 内。$\log 2$ 同法。
-
-先验证两个闭区间端值均低于相应的各质量内部试值，并验证各行的 $L(3)-L(1)>1/5$、$0<M(3)-M(1)<L(3)-L(1)$、$0<D<10^{-3}$ 和 $1+|c_1|+|c_2|<4$。对每组闭区间使用分子
-$$
-G=N_1 W_2+30N_2 W_1-b W_1W_2,
-$$
-其中依次取 $N=N^+$、$b=-32/10^6$ 与 $N=N^-$、$b=31/10^6$。先做射流乘法再判号。对每个待验子段的中心 $p$ 和半宽 $h$，令动量为 $p+X$，保留到 $X^7$。乘法是柯西卷积，除法从分母乘商等于分子逐次解系数，平方根从平方回代，正阶对数系数由原射流的导数除以原射流再积分得到。
-
-在复盘 $|P-p|\le p/2$，每个核相对 $P=1$ 的差的模小于 $\log3+1<3$。沿实轴从 $1$ 到 $p$ 后沿直线积分泡导数即可验证，因为 $\Re(m+kz+Pq)\ge(\Re P)q$。因此 $|x|<15$、$|W|<6$、$|N^\pm|<15$，从而 $|G|<4000$。在 $X\in[-h,h]$ 用区间 Horner 法取上端，加柯西尾 $4000(2h/p)^8/(1-2h/p)$ 的上界。若所得上端为负，接受该闭段，否则等分并重复。两组分别接受 22 与 20 个闭段，最大上端乘 $10^{42}$ 依次为 $-1367661072824568946678206024891$ 和 $-1221963436527227817140390235702$。直接对费曼参数作复合 Simpson 积分，在 $P=1.3878$、$2.3744$ 分别复得两个组合值约为 $-3.41555\times10^{-5}$、$2.85725\times10^{-5}$。闭窗结论由有理包络给出。
-
-### 有限动量读数的共同重质量证书 {#sec-ou-appa-common-heavy-masses}
-
-在固定源模型里，还可以问有限次动量读数需要多少个共同重质量。设两源使用同一相位约定，读出 $x=0,1,2,4$ 的完整厄米响应矩阵。已知两个轻质量平方及其留数，重谱由支撑在 $t\ge8$ 的有限正半定矩阵测度 $\Sigma$ 给出，响应是各轻极点与重积分 $\int (t+x)^{-1}\,d\Sigma(t)$ 之和，再加厄米仿射接触 $C_0+xC_1$。若四档数据可实现且 $C_0$ 可重拟合，至多四个不同的有限重质量平方便能重现全部数据，同时保留原接触斜率、轻留数和完整裸源归一化矩阵（手工推导）。只测两条源的裸对角归一化时，同一界仍成立。
-
-令 $D(t)=t(t+1)(t+2)(t+4)$，对 $d\nu=d\Sigma/D$ 记矩 $M_k=\int t^k\,d\nu(t)$。保住 $M_0,M_1,M_2$ 与 $\int D\,d\nu$ 即可。四个 $D(t)/(t+x)$ 都是首一三次多项式，故四档的变化是同一个 $\Delta M_3$，可并入接触常数。为取得有限维表示，先用 $y=1/t$ 把 $d\Sigma$ 推前，再除以 $(1+y)(1+2y)(1+4y)$。新测度的零至四次矩依逆序正是 $M_4,\ldots,M_0$。将乘法算子 $y$ 压到两条源及其一、二次幂像所张成的空间，保持这五个矩。有限维压缩的每个特征值都在 $(0,1/8]$ 内，因为新测度在 $y=0$ 无质量。记压缩为 $Y$、源列为 $U$。取 $T=Y^{-1}\ge8I$ 与 $J=Y^2U$，便有 $M_k=J^*T^kJ$。
-
-再按源空间 $V$、$TV$ 在 $V^\perp$ 中的投影 $W$、以及余空间分块。若 $\dim V=\dim W=2$，记 $T$ 的前两个对角块为 $B,E$，从 $V$ 到 $W$ 的块为可逆的 $C$，从 $W$ 到余空间的块为 $K$。在 $V$ 的正交归一基中，以《OMEGA 数学》§12.3 的 Gram 分块配方展开 $T^2J$ 的 Gram 乘积。截掉余块并把 $E$ 提高到 $E+P$，$J$ 与 $TJ$ 都不受影响。保留四次多项式矩 $\int D\,d\nu$ 的条件是
-
-$$
-P^2+A^*P+PA=K^*K,\qquad A=CBC^{-1}+E+\tfrac72 I.
-$$
-
-存在半正定解 $P$。从零出发解 $\dot P=K^*K-A^*P-PA-P^2$，两解之差随时间作矩阵合同演化，因此保持半正定序。同一合同的变常数公式也给出上下解比较，零是下解，足够大的 $\kappa I$ 是上解。自治流给出单调有界的轨道，极限即所求解。四维压缩加上 $P$ 仍满足重阈。若任一个块的维数小于二，直接压到 $V+TV+T^2V$ 即可，此时空间至多四维并保持零至四次矩。
-
-**只校准一个非零实线性斜率读数，最坏情形就需要四个共同重质量（手工推导）。** 先校准第一条源的对角斜率。取 $t=8,9,11,12$，在每点给裸重谱 $\Sigma$ 放权 $v(t)v(t)^*/20$，其中 $v(t)=(1,t-10)^{\mathsf T}$。重裸权总和 $F=\int D\,d\nu$ 为 $\operatorname{diag}(1/5,1/2)$。在轻质量平方 $1,4$ 处分置秩一留数 $\operatorname{diag}(4/5,0)$、$\operatorname{diag}(0,1/2)$，完整裸归一化即为 $I$。用零接触生成四档数据。
-
-扣除轻项后，两组二阶差商确定 $M_0,M_1$。减去已校准的斜率，$0,1$ 两档的第一对角差为 $-(M_2+6M_1+8M_0)_{11}$，因此也确定 $(M_2)_{11}$。对任何拟合，向量 $(t-10)e_1-e_2$ 的积分平方由这几项矩确定，在原数据上等于零。半正定性迫使拟合的 $d\nu$ 也形如 $v(t)v(t)^*d\mu(t)$。$M_0,M_1$ 的对角元依次给出标量矩 $m_0,\dots,m_3$。$F$ 的三项独立读数是 $D,(t-10)D,(t-10)^2D$ 的积分，依次给出 $m_4,m_5,m_6$。原四点的 Vandermonde 分解给出 $\det[m_{i+j}]_{i,j=0}^3=1/3086941777920000000$。任意三点的 Hankel 矩阵至多秩三。 [四点构造与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7250725895)
-
-推广到混合斜率或斜率的迹时，须控制拟合质量逃向无穷远。用 $y=1/t\in[0,1/8]$ 和以 $F$ 为总和的裸矩阵权紧化三点模型。$y=0$ 只贡献裸权，对 $M_0,M_1,M_2$ 的贡献都为零。若有一点在 $y=0$，有限部分只能是由 $m_0,\ldots,m_3$ 确定的两点高斯求积。其首一消去多项式 $t^2+bt+c$ 由 $m_2+bm_1+cm_0=m_3+bm_2+cm_1=0$ 确定，随后各矩用同一递推求得。记这条两点求积的裸权为 $F_{\mathrm{G}}$。由此算出余量 $F-F_{\mathrm{G}}$ 的行列式为 $-211612239225791/229140054795383680000$，排除了无穷端点。紧性于是保证对充分小的 $\epsilon>0$，只校准 $\operatorname{tr}(HC_1)$，取 $H=\operatorname{diag}(1,\pm\epsilon)$，同一组数据仍至少需要四点。
-
-任意非零厄米读数矩阵 $H$ 在源基合同下，按惯性归为上述两种或秩一情形，允许整体改变读数的符号和尺度。对重留数作可逆合同可保留最少节点数。整体缩小合同矩阵，使变换后的重裸权总和严格小于 $I$，再把正定余量的两个秩一项放回两个轻极点，就能保持完整裸归一化。上面的四点压缩保留整个斜率，因此也给出任一单读数的上界。 [无穷端点与一般斜率读数的复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7250738534)
-
-**逐次测量裸源归一化（手工推导）。** 另取两个轻质量平方 $2,3$ 与四个重质量平方 $8,9,21/2,14$。写 $s=t-8$、$\eta=1098405/957334$。在四个重节点取 $d\nu$ 的秩一权 $10^{-6}v_iv_i^*$，其中 $v_i=(1,y_i-\eta)^{\mathsf T}$，$y_0=93674/101619$，其余 $y_i=(29-s_i)/(63/2)$。乘回 $D(t_i)$ 得裸重权。将单位矩阵扣除这些裸重权后的正定余量按首主元分成两个秩一轻留数，得到总裸 Gram 矩阵 $G=I$。四档响应用此谱和仿射接触生成，只校准 $\Re(C_1)_{12}$。
-
-对任意一个单位纯源 $u$，读出 $u^*Gu$。两个二阶差商固定重权 $d\nu$ 的零、一阶移位矩，斜率固定二阶移位矩的实交叉项。三维自伴扩张保留这三项，同时留下可调的舒尔补。裸归一误差是纯源球面坐标的仿射函数。对六个扩张皆不给出负误差的球面坐标被半空间约束在单位球内部，另两个扩张的裸归一误差矩阵之和正定。对任意 $u$，在异号的扩张参数间连续插值即可配平。扩张的非负性和迹上界给出至多三个有限质量平方，均在 $[8,69)$。 [三维扩张与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7253925426)
-
-若只能在给定实源平面内转动探针，哪些方向只需两个有限质量？在上述合成中心保持相同的读数与校准，令 $u=(\cos\theta,\sin\theta)^{\mathsf T}$，角度以 $\pi$ 为周期。两质量拟合的低质量节点可在一个闭区间内移动。在区间两端分别计算裸归一的缺额（中心减去拟合值）。经正因子缩放后，缺额随节点严格递增，故两端夹住零的方向恰好可拟合，端点取等也包括在内。所得两段闭弧的端点以弧度计，约为 $[0.271015,0.298103]$ 与 $[0.996730,1.006053]$。在这个实平面内均匀选取射线，两弧总长除以 $\pi$ 给出概率 $0.01159012101185\ldots$。其余方向恰需三个有限重质量。[端点符号判据与弧长复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7254490917)
-
-两个单位纯源 $u_\pm=(\eta\pm i,1)^{\mathsf T}/\sqrt{2+\eta^2}$ 给出同一个正定矩阵对 $G$ 的迹配对。它们的裸读数 $m_\pm=u_\pm^*Gu_\pm$ 满足
-
-$$
-\frac{2+\eta^2}{2}(m_++m_-)=\operatorname{tr}(CG),
-\qquad
-C=\begin{pmatrix}1+\eta^2&\eta\\\eta&1\end{pmatrix}.
-$$
-
-四个对偶矩阵多项式共享裸系数 $C$，其余系数只用已知的零、一阶移位矩和二阶移位矩的实交叉项。用 $z=(1+s)^{-1}$ 将质量半轴紧化，逐段验证首主元与行列式为正。这正是《OMEGA 数学》§12.3 的舒尔补判号。每个多项式在一个指定有限区的闭补集上正定，在中心读数上的配对却严格为负。因此四个质量平方区间 $[8,8.32)$、$(8.32,9.72)$、$(9.72,12.25)$、$(12.25,18)$ 都须有谱权。即使容许 $z=0$ 的额外正半定裸权，结论仍成立，因为其配对系数为 $C>0$。四档响应的 $16$ 个实坐标、两个轻留数的 $8$ 个实坐标、一项斜率及两项纯源读数各有独立绝对误差至多 $4.58\times10^{-15}$ 时，四个对偶配对仍为负。因此在这个中心，认证四个有限重质量所需的纯源归一测量恰为两次。 [四区证书与原读数误差界](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7253948528)
-
-**正交极化可分辨不同数目的质量（手工推导）。** 在同一合成中心，沿 $C$ 的两条正交特征射线测裸归一，其带权和仍给出 $\operatorname{tr}(CG)$，因而仍须四处有限质量。改测固定源坐标中的圆极化 $w_\pm=(1,\pm i)^{\mathsf T}/\sqrt2$，两项分别为 $\operatorname{tr}G/2\mp\Im G_{12}$。拟合只须匹配这两个裸读数，以及前述四档、轻留数与实交叉斜率。 [极化方向与共同裸系数](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7254403129)
-
-把 $d\nu$ 的零、一、二阶移位矩和 $g(s)=D(8+s)-D(8)$ 的积分分别记为 $A,B,N,E$。在一处有限节点有 $B=sA$，而 $B-\tfrac{11}{2}A$ 在 $(1,0)^{\mathsf T}$ 与 $(1,4)^{\mathsf T}$ 上异号。若有两处有限节点，记其和、积为 $\sigma,\pi$。中心的 $A,B$ 为实矩阵，由此唯一确定的两个权也为实。节点二次方程给出拟合的二阶矩为 $\sigma B-\pi A$，校准的实交叉项固定 $\pi=(\sigma B_{12}-\Re N_{12})/A_{12}$。正权使两节点跨过 $11/2$，代入二次式即得 $\sigma>61/10$。将 $g$ 除以这一二次式，余式写为 $a+bs$。两节点的裸迹误差是 $f(\sigma)=\operatorname{tr}(aA+bB-E)$，因为轻留数和 $D(8)A$ 已固定。将 $f$ 写成 $\sigma-61/10$ 的三次多项式，四个系数全为负，圆极化两读数的和无法由两个有限节点配平。
-
-在实三维扩张中调节舒尔补，半迹误差穿过零，且全部质量平方落在 $[8,17)$。扩张的裸误差矩阵为实对称，两圆极化各读出误差迹的一半，故纯有限谱恰需三处。若允许无穷端点的裸权，取 $\sigma=1253/200$。由 $A,B$ 解出的两节点权均正定，在端点加 $-f(\sigma)I/2$ 即配平两项归一。端点在四档有限动量处的核均为零，也不贡献 $A,B$，所以此时恰需两处有限质量。这个端点是紧化的边界输入。 [三节点构造、迹多项式与端点权的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7254459653)
-
-**多项极化读数的联合相容性（手工推导）。** 保持同一合成中心的四档响应、两个轻留数及实交叉斜率。单位纯源的投影写为 $(I+n\cdot\boldsymbol\tau)/2$，其中 $n$ 是布洛赫球上的单位向量，$\boldsymbol\tau$ 是泡利矩阵。固定一组满足矩条件的两节点，按 $10^6$ 放大有限部分的裸归一误差，写成 $R=-bI+h\cdot\boldsymbol\tau$。令 $K$ 为同单位的正半定无穷端点权。三个不同方向确定截平面 $m\cdot n=q$，取 $|m|=1$、$|q|<1$。要使三项总误差为零，须有 $R+K=\lambda(m\cdot\boldsymbol\tau-qI)$，此式也使整个截圆上的误差为零。将 $h$ 分成沿 $m$ 的分量 $h_\parallel m$ 与垂直分量 $h_\perp$，端点权的最小本征值经 $\lambda$ 优化后为
-
-$$
-\max_{\lambda\in\mathbb R}\bigl(b-\lambda q-|\lambda m-h|\bigr)
-=b-qh_\parallel-\sqrt{1-q^2}\,|h_\perp|.
-$$
-
-取 $\lambda=h_\parallel-q|h_\perp|/\sqrt{1-q^2}$ 达到此值。右边正是整个截圆上 $b-h\cdot n$ 的最小值。这给出固定两节点时三项可共同拟合的充要条件。若方向共面，三个不同方向足以检验全组。若不共面，四个仿射无关方向的精确读数已恢复整个裸 Gram 矩阵，故前述四区证书适用。因此逐一检验至多四项的子集，足以判定全组能否由两个有限节点和一个正半定端点权共同拟合。
-
-取四个方向 $(-1,0,0)$、$(-3/5,4/5,0)$、$(-3/5,0,4/5)$、$(-3/5,-12/25,-16/25)$。它们仿射无关。在 $\sigma=1253/200$ 的同一对有限节点上，有理计算给出每个三项截圆上 $\max h\cdot n<60$，而 $b>84$。每组三项都可拟合，端点权可随子集选择。四项联合读出 $\operatorname{tr}(CG)$，重用四区对偶多项式即可排除缺失任何一个有限区的谱。四档响应、轻留数、斜率和四项裸归一共 $29$ 个实读数，各自绝对误差至多 $4.58\times10^{-15}$ 时，四个有限区仍须各有谱权。中心原谱恰有四处有限质量。 [截圆、线性配对与原读数误差的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7254782032)
-
-**接触常数和斜率都可重拟合时，三个共同重质量是锐上界（手工推导）。** 四个 $D(t)/(t+x)$ 的三次项相同，二次项系数都是 $7-x$。所以只须保存 $M_0,M_1$ 和 $F=\int D\,d\nu$，四个重响应的改变量 $\Delta M_3+(7-x)\Delta M_2$ 可由接触吸收。
-
-令 $u=t-8$，写 $D(8+u)=D(8)+u h(u)$，其中 $h(u)=3624+566u+39u^2+u^3$。记 $S=\int u\,d\nu$。$S=0$ 时全部重谱都在阈值。否则在 $S$ 的像空间取 $dN=S^{-1/2}u\,d\nu\,S^{-1/2}$，其总质量为单位矩阵。设 $\Lambda=\int h(u)\,dN=\sum_i\lambda_i E_i$。至多两个特征值，且各大于 $h(0)$。在 $u_i=h^{-1}(\lambda_i)$ 放权 $S^{1/2}E_i S^{1/2}/u_i$，在阈值放余下的 $M_0$。这样保存 $S$ 和 $\int u h(u)\,d\nu$，也就保存了 $M_1$ 和 $F$。
-
-阈值余权的正性可用二阶差商检验。令 $f(h(u))=1/u$，$L(u,v)=566+39(u+v)+u^2+uv+v^2$，$q_w(u,v)=(39+u+v+w)/L(u,v)$。二阶差商 $f[h(u),h(v),h(w)]$ 等于 $(1+wq_w(u,v))/(uvw L(u,w)L(v,w))$。对任意两个正节点，$q_w$ 的矩阵半正定。为见此，令 $r=39+u+v$，则 $\partial_u\partial_v\log q_w=(r^2-566+2uv)/L^2-1/(r+w)^2>0$。写 $s=u+v$，乘去正分母后的下界为 $1132199+148980s+5907s^2+78s^3$。在两节点围成的方形上积分即得二阶主子式非负。因此二阶差商矩阵也半正定，重节点取连续极限。在 $\Lambda$ 的特征基中逐项作线性插值，插值项的积分是 $f(\Lambda)$。余项由差商矩阵的对角合同及 Schur 乘积正性给出 $\int f(h(u))\,dN\succeq f(\Lambda)$。乘回 $S^{1/2}$ 即证阈值余权非负。
-
-三点确有必要。将两条对角谱各自归一为概率，分别取 $\delta_9$ 和 $(\delta_8+\delta_{10})/2$。均值同为 $9$，$D$ 矩分别是 $12870$ 与 $13560$。若共用两个质量，概率与均值已唯一确定两点权，因而不能得到不同的 $D$ 矩。两谱可各缩到一半裸归一化，其余由两个轻极点各放 $I/4$ 补足。原圆弧场的真实两源和四档读数仍需由主配分函数给出。 [三点构造与复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7250641486)
-
-**固定两个接触项时的五点锐界（手工推导）。** 轻极点、留数、裸归一化与两项接触均已固定时，四档响应确定 $\nu=\Sigma/D$ 的零至四次矩矩阵。四个 $D(t)/(t+x)$ 张成三次以下多项式，首一的 $D$ 补足四次项。写 $u=t-8$。对 $u\,d\nu$ 的内积，将乘法 $u$ 的二次型压缩到两分量一次以下多项式的商空间，记所得算子为 $T$，$E$ 把源向量送到常值多项式。该空间至多四维，非零时 $T$ 正定。由 $TEz=uz$，$E^*T^kE$ 保住 $d\nu$ 的一至四次矩（$0\le k\le3$）。在每个特征值 $u_j>0$ 置权 $E^*\Pi_jE/u_j$，再在阈值 $u=0$ 补足零次矩。余权 $M_0-E^*T^{-1}E$ 半正定，因为对任意一次以下向量多项式 $p$ 有 $\int(z-up)^*d\nu(z-up)\ge0$，对 $p$ 取最优即得。商空间为零时，仅需阈值一点。
-
-五点见证取 $u=1,\ldots,5$ 和向量 $v=(1,u^2)^{\mathsf T}$，在每点放等比例的秩一权 $vv^*$。任一拟合的二次向量多项式 $(-u^2,1)^{\mathsf T}$ 具有零积分平方范数，故拟合测度也写成 $vv^*d\mu$。三个矩阵元依次确定标量矩的零至四、二至六和四至八阶。单位标量权的五阶 Hankel 行列式等于 Vandermonde 行列式的平方 $82944$，因此至少需要五个节点。把重权整体缩小，再把裸归一化的正定余量分给两个固定轻极点，即得归一化见证。 [压缩、阈值余权与五点有理见证](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252679033)
-
-四档读数有误差时，也可排除四个共同重质量。仍固定轻谱、两接触和完整裸归一化。取 $P=(e_1,ue_1,u^2e_1,ue_2,u^2e_2)$、$q=(-u^2,1)^{\mathsf T}$，由零至四次矩计算 $G=\int P^*d\nu\,P$ 与 $S=\int q^*d\nu\,q$。若只有四个或更少的节点，存在单位 $z$ 在每个节点满足 $(1,u^2)Pz=0$，于是 $Pz$ 与 $q$ 共线。由 $\|P\|^2\le(3/2)\|q\|^2$ 得 $\lambda_{\min}(G)\le3S/2$，允许每点的矩阵权满秩。对实测四档完整厄米读数同样线性反演 $G,S$。在 $x=0,1,2,4$ 与 $u=t-8$ 的本节单位下，任一四节点模型的最大单档算子范数误差至少为 $\max(0,\lambda_{\min}(G)-3S/2)/(11\cdot6063)$（手工推导）。五点有理见证给出的这一误差下界严格为正。 [逆矩系数与有理误差下界](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7253002488)
-
-上面的五点见证是两源四档的特例。固定所有接触、轻谱及完整裸归一化，在互不相同的非负动量处读取完整厄米响应，允许 $t\ge a>0$ 上任意有限半正定重谱。设已知重裸余量 $R$ 的秩为 $r>0$。固定 $R$ 后，$2k$ 档数据最坏恰需 $kr+1$ 个不同的有限重质量平方，$2k-1$ 档恰需 $\min(kr,(k-1)r+2)$ 个（手工推导）。若 $R=0$，没有重谱。每个重权均消去 $\ker R$，所以只需在 $\operatorname{ran}R$ 上求积。偶数档用阈值和内部谱点，奇数档可再用一个有限端点。偶数档和秩一的奇数档以幂向量的格拉姆秩给出下界。多源奇数档先由若干对角测度锁定一组节点，再用格拉姆估计迫使最后一源在这组节点之外贡献其余节点。 [偶数档证明](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252897365) · [奇数档证明](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252785986)
-
-**增加动量读数时的谱识别（手工推导）。** 仍用上面的四个秩一重模，固定两个轻极点及留数，允许整个厄米仿射接触重拟合。记 $x_1,\ldots,x_m$ 为互异非负动量读数点，$s=t-8$，$D_m(s)=\prod_j(s+8+x_j)$，并对重谱作归一化 $d\nu=d\Sigma/D_m$。扣除轻极点后，取加权和，系数为
-
-$$
-c_{jk}=\frac{(-8-x_j)^k}{\prod_{\ell\ne j}(x_\ell-x_j)},\qquad 0\le k\le m-3.
-$$
-
-拉格朗日插值给出 $\sum_j c_{jk}D_m(s)/(s+8+x_j)=s^k$。比较最高两次幂的系数可见 $\sum_j c_{jk}=\sum_j c_{jk}x_j=0$。这 $m-2$ 行独立，恰好消去节点上的仿射函数。因此可重拟合接触的 $m$ 档匹配等价于匹配矩 $M_k=\int s^k\,d\nu$，$0\le k\le m-3$。
-
-五档给出 $A=M_0,B=M_1,N=M_2$。中心各点的归一权写作 $w_i(1,z_i)^{\mathsf T}(1,z_i)$，其中 $w_i>0$，$z_i=y_i-\eta$ 随 $s_i$ 严格递减。以 $(11,\Re 12,22)$ 展开三个矩，行列式中的每个三点项是正权与两个 Vandermonde 行列式的乘积。各项同号且非零，所以三个矩线性无关，两点不能配平。另一方面，取 $B^{-1/2}NB^{-1/2}$ 的两个不同正特征值 $\lambda_j$ 为正节点，谱投影 $E_j$ 给出权 $B^{1/2}E_j B^{1/2}/\lambda_j$，立即匹配 $B,N$。在零点放余权 $A-BN^{-1}B$。中心的块矩 $\left(\begin{smallmatrix}A&B\\ B&N\end{smallmatrix}\right)$ 正定，因为四个求值行 $(1,z_i,s_i,s_iz_i)$ 独立。三个正节点的 $z_i$ 落在同一条非水平直线上，三行张成该直线上的二次多项式求值空间，零节点的 $z_0$ 偏离此线。故余权由舒尔补判为正定。
-
-六档再给出 $M_3$。设 $h(s)=(29-s)/(63/2)-\eta$，$q(s)=(-h(s),1)^{\mathsf T}$。中心满足 $\int s q^*d\nu q=0$、$\int q^*d\nu q>0$。这两项由已知的矩确定。第一式的正性把 $s>0$ 的谱权限制到 $g(s)=(1,h(s))^{\mathsf T}$ 的方向，第二式迫使 $s=0$ 有原子。移位 Gram 矩阵 $\left(\begin{smallmatrix}M_1&M_2\\M_2&M_3\end{smallmatrix}\right)$ 的秩为三，每个正支撑点最多贡献一秩。于是有限谱至少有四点，含阈值 $t=8$。
-
-六档仍允许不同谱。写 $M_k=J^*T^kJ$，$T=\operatorname{diag}(s_i)$，$J$ 的第 $i$ 行是 $\sqrt{w_i}(1,z_i)$。取非零 $v$ 同时垂直于 $J$ 的两列与零本征向量。将 $T$ 扩为
-
-$$
-\widetilde T=
-\begin{pmatrix}
-T & v\\
-v^* & 1+\sum_{s_i>0}|v_i|^2/s_i
-\end{pmatrix},\qquad
-\widetilde J=\begin{pmatrix}J\\0\end{pmatrix}.
-$$
-
-正块的舒尔补为一。零至三阶矩保持，四阶矩增加 $(J^*Tv)(J^*Tv)^*$。由四个求值行的独立性，$[J,TJ]$ 可逆，故该增量非零。用 $D_6$ 乘回谱权并重拟合接触便得到另一条正谱。
-
-第七点 $x$ 的任一非盲纯源足以区分原谱与所有这些六档完成。仍用 $D_6$，在 $s>0$ 写归一谱差为 $gg^*d\rho$。由 $M_1,M_2,M_3$ 相等及 $h$ 的非零斜率，标量差的 $1$ 至 $5$ 阶矩都为零。由 $M_0$ 相等，把 $\rho$ 在 $s=0$ 补上抵消总质量的原子，就能表示整个矩阵谱差，同时令零阶矩为零。记 $c=8+x$，由六阶差商消去仿射接触。将 $g(s)g(s)^*$ 减去 $g(-c)g(-c)^*$ 再除以 $s+c$，商为一次矩阵多项式，其积分为零。因此重拟合后的原响应差为
-
-$$
-\Delta R(x)=\prod_{j=1}^{6}(x-x_j)\,
-g(-c)g(-c)^* \int\frac{d\rho(s)}{s+c}.
-$$
-
-若单位纯源 $u$ 满足 $u^*g(-c)\ne0$，沿它测得相同读数即迫使整矩阵差为零。第一条坐标源总能胜任。垂直于 $g(-c)$ 的那条复射线对所有六档完成给出同一个第七读数。
-
-于是可用七档的 $D_7$ 归一，恢复零至四阶矩。用这组权重重新写 $J$。因 $[J,TJ]$ 可逆，可取 $2\times2$ 矩阵 $C,L$ 使 $T^2J=JC+TJL$。令 $P(s)=s^2I-C-sL$，则中心有 $\int P^*d\nu P=0$。其行列式为首一四次式，并在四个互异 $s_i$ 上为零。积分平方的正性因此迫使任何匹配谱支撑于 $s_i=0,1,5/2,6$。零至三阶矩的 Vandermonde 线性方程逐项确定矩阵权，两个原动量读数随后确定接触。以上结论使用精确合成读数，容许 $t\ge8$ 上任意有限正半定矩阵测度。若模型另设无穷端点裸权，所有有限动量的核在该端点为零。[有理复算与完整推导](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255131820)
-
-
-**裸权和第七档联合约束重谱（手工推导）。** 仍固定 $x=0,\ldots,5$ 的六档完整响应与两个轻留数。在第一坐标源上，令 $B$ 为有限谱的总裸归一减去中心值 $1$，令 $720S$ 为 $x=6$ 的响应减去中心响应。两项新增读数可以偏离中心。上述秩一约束和零至三阶矩匹配把任一完成写成零点的固定中心矩阵权加上 $g(s)g(s)^*d\sigma$。这里 $\sigma$ 是半线上的正标量测度。事实上，$s>0$ 的谱权沿 $g(s)$，其一至五阶标量矩由矩阵矩确定。零点余权与固定中心权相差 $g(0)g(0)^*$ 的标量倍数。中心零点方向与 $g(0)$ 线性无关，正性要求该倍数非负。这样 $\sigma$ 的零至五阶矩与中心三原子测度 $\sigma_*$ 一致。
-
-令 $p(s)=(s-1)(s-5/2)(s-6)$，$c=14$，$d=-p(-c)>0$。由于 $D_6$ 首一，有限裸权超额为 $B=\int p^2\,d\sigma$。六档差商公式在 $x=6$ 给出第一源的原始响应超额 $\Delta R_{11}(6)=720S$，其中
-
-$$
-S=d^{-2}\int\frac{p(s)^2}{s+c}\,d\sigma(s).
-$$
-
-系数 $720=D_6(-c)$ 来自六个动量差的乘积。积分公式用到 $(p(s)^2-d^2)/(s+c)$ 的次数至多为五。$B$ 与 $S$ 均非负，任一为零都使有限谱回到中心。记 $q(s)=s^2-(173677/22782)s+233215/22782$ 和 $N=49/303760000$，分别是中心测度 $s\,d\sigma_*$ 的首一二次正交多项式及其平方范数。对 $B>0$，$(B,S)$ 的可行域恰为
-
-$$
-0<S\le U(B),\qquad U(B)=\frac{B}{c\,d\,[d+(B/N)q(-c)]}.
-$$
-
-因此原始第七档响应超额的上界为 $720U(B)$。
-
-恰有四处有限质量的完成都在上边界。为看出这一点，将 $s\,d\sigma$ 写成三节点测度，用归一正交多项式的基表示乘法算子。其零至四阶矩固定三对角矩阵的前两列，只有最后一个对角元可以相对中心增加 $h$。首一特征多项式变为 $p-hq$。由秩一求逆，零点沿 $g(0)$ 的余权为 $hN/\{[-p(0)][-p(0)+h q(0)]\}$，故正谱恰允许 $h\ge0$。三对角矩阵的五次幂给出 $B=hN$，因为从第一坐标出发且经过改动对角元的唯一五步路径是 $1,2,3,3,2,1$。在 $-c$ 处作同样的秩一求逆，并计入零点余权，得到 $S=U(B)$。[三对角矩阵与有限谱权的复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255355362)
-
-任意正谱在同一 $B$ 下也满足这条上界。令 $F(s)=s[p(s)-(B/N)q(s)]^2$。六次多项式 $[1-F(s)/F(-c)]/(s+c)$ 在半线上压住 $1/(s+c)$，因为 $F(-c)<0$ 且 $F(s)\ge0$。它的积分由固定的零至六阶矩决定，上边界谱在接触点取等。等号迫使支撑落在这四个点，已知矩随即确定权。对 $B'>B$，以 $B/B'$ 的比例混合上边界的 $B'$ 谱和中心谱，可保持 $B$，又使 $S$ 取到从 $U(B)$ 到零之间的任一严格内值。由于 $U$ 严格递增且 $S>0$ 时必在 $U$ 的值域内，两项新增读数各自单测都容许四处质量。
-
-严格内区恰需五处有限质量。令 $d\gamma=d\sigma/(s+c)$，以 $g_j$ 记 $\gamma$ 的矩，由 $g_0=g_{0,*}+S$ 和 $g_{j+1}=\int s^j\,d\sigma-cg_j$ 确定零至七阶矩。令 $H=(g_{i+j})$、$K=(g_{i+j+1})$，其中 $0\le i,j\le3$。上述混合谱的正节点至少有四个，因此 $H,K$ 都正定。$K$ 的秩迫使任何完成有至少四个正节点，再加六档已强制的阈值点。反过来，在 $H$ 内积下，$H^{-1}K$ 是正的自伴算子，前三次作用把常数依次送到 $s,s^2,s^3$。常数向量循环，因此它的谱测度有四个不同正节点并重现零至七阶矩。各权乘以 $s+c$ 后还原为 $\sigma$，再乘回 $D_6(s)g(s)g(s)^*$ 并加回固定阈值权，得到五个秩一模。[《OMEGA 数学》的正分块矩阵消元](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#ex-ch12-schur-worked)
-
-这四个正节点还给出最高质量平方的锐下界 $8+\lambda_{\max}(K,H)$，因为支撑 $s\le R$ 蕴含 $RH-K\succeq0$，而上述谱取等。例如 $B=49/303760000$、$720S=7/23288985500000$ 时，这个下界约为 $14.0457385306358$。若裸读数另计任意正半定无穷端点权，只需四处有限质量即可覆盖 $B_\mathrm{tot}\ge0$、$0\le S\le U(B_\mathrm{tot})$。取达到 $S$ 的上边界有限谱，把剩余的裸权放在端点。$S=0$ 时有限谱取中心。第五处的判据因此依赖裸读数能否单独测得有限谱权。这是精确合成读数的结论。[可行域和广义特征值的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255440574)
-
-**从时间转移到可辨识的谱线（手工推导）。** 若已给定正定厄米转移矩阵 $T$、周期 $N$ 个时间层、格距 $a>0$ 及两局域源算符 $J_i$，记 $Z=\operatorname{tr}T^N$、$C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$。反射偶部取 $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$，对应 $x_k=2[1-\cos(2\pi k/N)]/a^2$。在转移本征基中，设 $p_l=\lambda_l^N/Z$，$v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$。每对 $\lambda_l>\lambda_m$ 给出 $z=\lambda_m/\lambda_l$ 及
-
-$$
-\begin{aligned}
-t_{lm}&=\frac{(1-z)^2}{a^2z},\\
-W_{lm}&=\frac{(p_l-p_m)(z^{-1}-z)}{2a^2}
-       (v_{lm}v_{lm}^*+v_{ml}v_{ml}^*)\succeq0.
-\end{aligned}
-$$
-
-同一极点的矩阵权相加。对有序跃迁作有限几何求和，再平均正负频率，利用 $(1-z\cos\omega)/(1-2z\cos\omega+z^2)=1/2+(1-z^2)/[2(1-2z\cos\omega+z^2)]$，得到非零频率上的 $R(k)=[C(0)-C(N)]/2+\sum W_{lm}/(t_{lm}+x_k)$。等时两种次序的平均消去这个常数，原作用中的额外局域源 Hessian 还须单独确定。零频额外含等能级块的 $N\sum_{\lambda_l=\lambda_m}p_l v_{lm}v_{lm}^*$，取连通响应时再减去热均值的外积乘 $N$。在已有微观转移矩阵时，还能直接计算有限裸权
-
-$$
-\sum_{\lambda_l>\lambda_m}W_{lm}
-=\frac{C(-1)-C(1)+C(N+1)-C(N-1)}{2a^2}.
-$$
-
-两侧对每对有序跃迁展开即相等，简并块自动抵消。式中的负时间和超周期时间须用实际逆幂计算。该普通周期热迹推导覆盖复源及简并能级。[离散热迹恒等式与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255612132)
-
-在上述合成中心，两个轻极点与四个重极点的平方共为 $t_i=2,3,8,9,21/2,14$。若连轻留数也未知，可对正半线上的整个有限半正定矩阵谱测度 $d\mu$ 作动量差商，用 $d\nu=d\mu/\prod_{j=1}^m(t+x_j)$ 提取零至 $m-3$ 阶矩。将中心每条实秩一留数写成 $b_i g_i^*g_i$，其中 $b_i>0$，源行 $g_i$ 的首个非零分量归一为一。令 $G$ 收集六行，$T_0=\operatorname{diag}(t_i)$。求值矩阵 $V=[G,T_0G,T_0^2G]$ 的行列式为 $41852695981515930425/9183216112116451794$。故有唯一首一三次矩阵多项式 $P(t)$ 满足 $g_iP(t_i)=0$，且 $\det P(t)=\prod_i(t-t_i)$。九档不同的正动量确定直至六阶矩，因而确定 $\int P^*d\nu P=0$。正性把谱支撑限制于六个根，前六个矩的 Vandermonde 方程确定全部权，任两档再确定仿射接触。
-
-八档已能固定六维空间中由两源及其一、二次乘法生成的内积和乘法压缩。对第九档 $c>0$，取二次列多项式 $f$，在中心满足 $g_i(t_i+c)f(t_i)=g_i u$。第九档归一 Stieltjes 函数之差在源 $u$ 上恰等于
-
-$$
-\int\frac{[u-(t+c)f(t)]^*d\nu(t)[u-(t+c)f(t)]}{t+c}\ge0.
-$$
-
-展开后除原 Stieltjes 项外仅含前六个矩，这正是《OMEGA 数学》§12.3 有理 Gram 配方在矩空间中的用法。乘回已知因子 $\prod_{j=1}^8(c-x_j)$，便得到重拟合接触后的第九档原始响应差。故第九档只测迹也足以迫使整个差为零。八档本身仍容许正自伴扩张。在八档中心归一权的对角度量 $W$ 中，取 $v$ 垂直于 $[G,T_0G]$ 的列，向乘法矩阵增添一维，取交叉块 $v,v^*W$ 和末对角 $1+v^*WT_0^{-1}v$。舒尔补给出正定性，观测方向走到新增维并返回至少需六步，故零至五阶矩保持。第九档的归一 Stieltjes 差为正倍数的 $zz^*$，$z=G^*W(T_0+c)^{-1}v$。由 $V$ 可逆，二维许用 $v$ 空间到 $z$ 为同构，可以让任一指定纯源看不到差异。周期 $N=18$、$a=1/4$ 已提供九个不同的正动量 $x_k=32[1-\cos(\pi k/9)]$。在只用非零时间动量的这个中心实验中，前八档测矩阵、第九档测迹便可识别六组权及接触，而 $N\le17$ 仍存在不同正谱的精确完成。[六条谱线、矩空间与扩张的有理核验](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255692793) · [《OMEGA 数学》的舒尔配方](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#ex-ch12-schur-worked)
-
-这个谱的转移能级数也有独立约束。格距 $a=1/4$ 时，六个比值 $z_t=(32+t-\sqrt{t(t+64)})/32$ 乘法独立。比如 $z_8=1/2$，其余五个判别式的平方类各有独有奇赋值素因子 $11,67,73,149,13$。合成二次域中可逐个改变根号符号，将对应比值送到其倒数。对任意整数幂积等于一的关系施加这一共轭，便逐个迫使指数为零。为每条已分辨谱线选出一对产生它的能级，以能级为顶点、跃迁为边。任何回路都给出比值乘积关系，六条边因此构成森林，至少要七个不同的转移本征值。取本征值 $1,z_{t_1},\ldots,z_{t_6}$，两源只连接公共本征态与其余六态，按正热因子缩放即可实现本例六个秩一留数，达到七级下界。
-
-若六个平方极点只能独立确定在 $[t_i-e,t_i+e]$，令 $g_a(t)=2\operatorname{arsinh}(a\sqrt t/2)$。至多六个能级的图必须出现一个有向简单回路，故存在符号 $r_i\in\{-1,0,1\}$、至少三个非零，使 $\sum_i r_i g_a(u_i)=0$。整体反向归一后，长度三至六的候选数为 $60,105,90,31$。函数单调，带符号和在箱上的最小、最大值由各端点取得。固定 $a=1/4$，对全部 $286$ 种候选作有向区间检验，首次可闭合的回路是 $r=(-1,1,-1,1,1,-1)$。其阈值由
-
-$$
-\sum_i r_i g_a(t_i-r_i e_*)=0
-$$
-
-唯一确定，且 $0.0112101683337203903358608631<e_*<0.0112101683337203903358608632$。在等号处沿前五步作带符号能隙的累加，连同初点零得到六个互异的顶点，第六步精确回到零。平移后取指数可实现六个正转移本征值，缩放选定边的源元又可实现六个给定秩一权。下阈值内原七级星形仍可取。若共同格距在 $[0.2475,0.2525]$ 变化，首次闭合阈值由格距下端达到，介于 $0.01084850956540$ 与 $0.01084850956545$。这些阈值约束的是已分辨的极点平方误差。应用于原生圆弧场，还需由主配分函数给出正定转移矩阵、实际源响应、谱权和接触约定，并解释热能级差与物理粒子质量的关系。[回路阈值及格距标定的两套证书](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255779774)
-
-### 双真空读数的质量上界 {#sec-ou-appa-vacuum-mass-bound}
-
-沿用 [§11.3.1](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits) 的零裸真空项和固定外部 $M_P$，记 $B_w(z)=\int_w^\infty t^{-3}e^{-zt}\,dt$、$z=m^2/M_P^2$。参考的 $N\ge2$ 个等权正单位态都在 $s>0$，对照的 $N$ 个态取任意有限非负平方质量。比较 $u>0$ 与 $v=u+h$ 处的逐态平均读数，两个偏差分别记为 $e_1,e_2$。令 $f=B_u$、$g=B_v$、$p=(N-1)/N$、$C_h=(f+g)/2$。可将一态移到任意大的有限质量，恰从 $\max(|e_1|,|e_2|)$ 的允许值达到下述阈值开始。对于参考单层，$W_1=N^{-1}\sum_i|z_i-s|$，故质量上界和输运上界同时失效。
-
-为计算阈值，先在紧化区间 $[0,\infty]$ 上取 $f(\infty)=g(\infty)=0$。令 $A_w(z)=\int_w^\infty t^{-2}e^{-zt}\,dt$。$g\circ f^{-1}$ 的斜率为 $A_v/A_u$。因为 $A_v$ 的条件积分均值严格大于短段 $A_u-A_v$ 的均值，$A_v/(A_u-A_v)$ 对 $z>0$ 的对数导数严格为负。故 $A_v/A_u$ 随 $f(z)$ 严格上升，$g\circ f^{-1}$ 严格凸。$g\circ C_h^{-1}$ 的斜率为 $2(A_v/A_u)/(1+A_v/A_u)$，也严格上升。连续性将严格凸性延至闭区间。
-
-若一态在无穷端，其余 $f$ 坐标的均值为 $x$，则 $e_1=px-f(s)$，$e_2\ge p(g\circ f^{-1})(x)-g(s)$。若 $C_h(s)\le pC_h(0)$，取 $t_h$ 使 $pC_h(t_h)=C_h(s)$。在边界谱 $(\infty,t_h,\ldots,t_h)$，Jensen 不等式作用于 $g\circ C_h^{-1}$，给出 $e_2=-e_1>0$。若 $x\le f(t_h)$，首项负误差至少为 $\varepsilon_*=f(s)-pf(t_h)$。若 $x\ge f(t_h)$，第二项正误差至少为 $\varepsilon_*$。若 $C_h(s)>pC_h(0)$，因为短段上 $e^{-st}$ 的 $t^{-3}$ 加权均值严格大于全区间均值，后者又严格大于尾段均值，所以 $C_h(s)/C_h(0)<f(s)/f(0)$。每个边界谱都满足 $e_1\le pf(0)-f(s)<0$。令其余态都取零质量，第二误差严格大于第一误差，因为 $(f(s)-g(s))/(f(0)-g(0))>f(s)/f(0)>p$，且两误差之和仍为负。故此时 $\varepsilon_*=f(s)-pf(0)$。
-
-低于边界最小误差，紧性给出有限质量上界。若有中心根，在任意大的有限 $X$ 放一态，令其余态在 $t(X)$，由 $C_h(t(X))=C_h(t_h)-C_h(X)/(N-1)$ 配平平均。新坐标是旧边界坐标向常坐标 $C_h(s)$ 的严格凸组合。由 $g\circ C_h^{-1}$ 的严格凸性，$0<e_2=-e_1<\varepsilon_*$。若没有中心根，把边界谱的无穷态改为充分大的有限质量，两项误差也进入预算。固定态数保证每个远离参考的态都带 $1/N$ 的权重。对无质量上限的任意正实权谱，任意正误差预算都可在远端加入一份足够小的权重，故没有正的阈值。
-
-[《OMEGA 数学》§7.3 的有限割线](https://github.com/the-omega-institute/trureturing-books/blob/1a5a9ce005a7c851b4b88e5fdd11c872680b2820/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-fidelity-derivation) 对应这里以 $u$ 为基点、对实函数 $w\mapsto-B_w(z)$ 取步长 $h$。其割线 $G_h=(f-g)/h$ 是 $w^{-3}e^{-wz}$ 在短段的平均，导数界 $(3+e^{-1})u^{-4}$ 来自 $ze^{-wz}\le 1/(ew)$，故 $G_h$ 在整个质量半轴一致趋于 $e^{-uz}/u^3$，误差至多 $h(3+e^{-1})/(2u^4)$。若 $f(s)\le pf(0)$，以 $pf(t_0)=f(s)$ 定义 $t_0$，则 $\varepsilon_*(h)/h\to\lambda_*=(e^{-us}-p e^{-ut_0})/(2u^3)>0$。这里严格正号来自 $e^{-uz}$ 作为 $f(z)$ 的函数严格凹，其斜率 $u/\int_u^\infty t^{-2}e^{-(t-u)z}dt$ 随 $z$ 严格上升。
-
-沿 $h\downarrow0$、$\varepsilon_h\to0$ 且 $\varepsilon_h/h\to\lambda$ 的路径，若 $\lambda<\lambda_*$ 而质量无界，则紧化极限至少有一个无穷态。第一读数固定其余态的平均 $f$ 值为 $f(t_0)$，Jensen 不等式使热读数亏差至少为 $2u^3\lambda_*$，与原误差预算矛盾。若 $\lambda\ge\lambda_*$，对每个固定且足够大的 $X$，上述有限态构造的极限坐标严格收缩边界谱，故两项原误差的模除以 $h$ 后趋于严格小于 $\lambda_*$ 的值。每个这样的 $X$ 最终可行。若 $f(s)>pf(0)$，任何单态都有 $f(z_i)\ge N(f(s)-\varepsilon_h)-(N-1)f(0)$，误差趋零时始终给出统一质量上界。
-
-若保留质量带 $[0,Z]$ 并固定 $N$，§11.3.1 的弱极限条件还须加上 $\nu=N^{-1}\sum_{i=1}^N\delta_{z_i}$。沿 $h\downarrow0$、$\varepsilon_h\to0$、$\varepsilon_h/h\to\lambda\in[0,\infty]$，这些条件对等权谱也充分。必要性用 $[0,Z]^N$ 的紧性和核的一致收敛。$\lambda=0$ 只剩参考谱。$\lambda>0$ 时将目标的 $f(z_i)$ 坐标略向共同均值 $f(s)$ 收缩，得到内点和严格的差读数余量，再把每一坐标加上 $C_h(s)-f(s)$ 并用 $C_h^{-1}$ 还原质量。平均读数精确匹配，原误差之模除以 $h$ 后收敛到收缩后热读数亏差的一半（热核取 $e^{-uz}/u^3$）。令收缩量随 $h$ 分阶段趋零，便逼近目标。$\lambda=\infty$ 时略去亏差上界。
-
-取 $u=s=1$、$N=3$，二分求解 $pC_h(t_h)=C_h(s)$。可直接在 $x=1/t$ 下求积 $B_w(z)=\int_0^{1/w}x e^{-z/x}\,dx$，也可用 $B_w(z)=((1-wz)e^{-wz}+(wz)^2 E_1(wz))/(2w^2)$，其中 $E_1(x)=-\gamma-\log x-\sum_{k\ge1}(-x)^k/(k\,k!)$。在 $h=0.1$，$t_h\approx0.716734597894$，$\varepsilon_*\approx0.00157116417526$。令 $X=8$，得 $t(X)\approx0.716785172747$，两原始误差约为 $\pm0.00156848431075$，均在门槛之内。以 $h=0$ 的单核方程计算，$t_0\approx0.706516852279$，$\lambda_*\approx0.019486503024$。本推导适用于正等权的一圈模型。
+[查看复算脚本与证书索引](appendix-a-core-replay-certificates.md)。
 
 ## A.4 本地复现环境、断言规程与标准核验命令 {#sec-ou-appa-reproducibility}
 
@@ -636,7 +118,36 @@ $$
 
 保持这组基点、质量及闭合输运，恢复 $0\le\kappa\le1/8$。长度为 $\ell$ 的海圈项在弱边积分后多出因子 $1+(\kappa/24)^\ell$，来自伴随表示的正交关系。用 $\Delta M_5+\frac{125\sqrt5}{464}\Delta M_4$ 消去第四矩中的共同贡献，再按围线合并系数。自旋系数在 $\mathbb Q(\sqrt5)$ 中用《OMEGA MATH》§12.1 的有理数对精确计算。对条件积分的三次项，逐边要求总中心荷模五为零。三面插入因而全部消失，面海插入和六步海圈只留下能抵消观测围线中心荷的项。更高阶的海对数余项用变动跳块端点上的有限秩估计控制，因而误差界与盒长无关。上述条件积分给第四矩和消元组合的三次余项界 $50101s^3$ 与 $104686s^3$。[基点、弱边与有理余项](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7252962027)
 
-当 $0<s\le7.63385\times10^{-10}$ 时，两端 $\alpha_{10}=1,2$ 的第四矩差严格异号，且消元组合在整个 $[1,2]$ 上大于 $s^2/20000$。连续性给出第四矩等值点，在那里消元组合就是第五矩差。取实际零点时，计重数的第 $44\,119$ 个正非平凡零点纵坐标在 $(36193.71482,36193.71483)$ 内，对应的 $s=(\gamma^2+1/4)^{-1}$ 低于上述上界。实际最早发生第五矩分离的编号仍待确定。对固定 $s,\kappa$，沿盒长序列令调节比和均匀根场律同时取收敛子序列。各矩是有界局部读数，因而第四矩等号与统一的第五矩正差传到极限。沿 $s\downarrow0$ 的构造，两海调节量都增大。[实际零点计数及强度换算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7252962027)
+要在原归档强度下定量分辨五阶，先把观测圈与四张不同三角的边合并计数。若任何一边只出现一次，则相对于中心不变的单边底律，该项积分为零。即使这条边位于局部积分区域之外，它的条件边际仍是全单边条件律的混合，故可用同一个单边总变差界控制替换误差。独立按递归覆盖和两对并集计数，在二十八类观测圈上得到相同结果。分离纯四面项与一面乘三阶海项的四阶部分后，再按真实相交圈对数控制调节导数。在 $0<s\le2.006\times10^{-7}$、$\alpha_{10}\in[1,2]$ 上，得到
+
+$$
+\partial_{\alpha_{10}}\Delta M_4>0.11584\,\alpha_{10}s^2 .
+$$
+
+记 $s_n=(\gamma_n^2+1/4)^{-1}$。两个充分高度 $2232.535207728097\ldots$ 和 $2465.567167760120\ldots$ 的下方分别计得 $1732$ 和 $1952$ 枚正零点。对每个 $0\le\kappa\le1/8$ 和 $L\ge16$ 的无扭周期盒，从第 $1733$ 枚起，第四矩在 $(1.513,1.518)$ 有唯一调节根，且根上的 $\Delta M_5>0$。从第 $1953$ 枚起更有 $\Delta M_5>s_n^2/20000$。两起点单独的差值下界分别为 $4.5102\times10^{-21}$ 和 $1.3542\times10^{-18}$。由于界对盒长一致，固定 $s_n,\kappa$ 后可沿盒长序列取调节比与均匀取根场律的共同收敛子序列。各矩是有界局部读数，第四矩等值和统一的第五矩正差传到该极限。实际最早分离的零点编号仍开放。沿 $s_n\downarrow0$ 的构造，两海调节量都增大。[逐边中心平均、调节导数与零点计数](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7254281868)
+
+取同一面强度 $s=s_n$，其中 $n\ge1733$。几何链以独立弱 Haar 律为底，每条链至多接 $14$ 张三角。令 $C_{ij}$（$i\ne j$）为同时触及链 $i,j$ 的各项对数势的一致范数之和，$C_{ii}=0$。改变链 $j$ 后，链 $i$ 的条件对数权变化的振幅至多 $4C_{ij}$。沿对数权插值，事件概率的导数是指标函数与对数权差的协方差，绝对值至多为振幅的四分之一。因此 $C_{ij}$ 控制条件律的总变差改变。去掉与场无关的项后，正海对数中长度 $2r$ 的闭词（$r\ge2$）至多用到 $8r$ 条基本链，链基址的最大范数跨度至多 $r$。驻点自旋块范数为 $61/40$，另十个跳块的范数至多一，所以可用 $12^{2r}$ 控制长度 $2r$ 的范数积之和。原五步闭合输运计入这个链支撑。[逐词与影响矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7253571509)
+
+用链基址的最大范数距离 $d(i,j)$ 作权。以 $S$ 为 $s$ 的上界，令 $a=32S/(1-32S)$、$q_5=144WS$、$q_{10}=288WS$，并令 $d_5=5$、$d_{10}=10$。由三角和海闭词的几何级数，
+
+$$
+\sup_i\sum_j C_{ij}W^{d(i,j)}
+\le c(W)=28Wa+\sum_{R\in\{5,10\}}64d_R\frac{q_R^2(2-q_R)}{(1-q_R)^2}.
+$$
+
+取 $S=2.006\times10^{-7}$，覆盖从第 $1733$ 枚起的全部强度。复算给出 $c(1)<0.000185$、$c(256)<0.367726$。局部条件比较按 $I+C+C^2+\cdots$ 传播边界变化，故同一组参数下无限体积 Gibbs 态唯一且平移遍历。闭词尾部逐边一致可和，所以周期盒的极限满足该条件律，参数沿序列收敛时亦然。单键条件 Haar 密度大于 $0.87484$，满足正文的谱支撑条件。对一份典型链场，遍历定理把每个有界局部矩变成以原点为中心、边长均趋无穷的长方盒空间平均。若用盒内压缩算子的特征值计数，固定阶矩的边界误差只占趋零的体积分数。Wilson 核的算子范数一致有界，因此这些矩确定归一积分态密度。[唯一态、遍历平均与谱支撑](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7253571509)
+
+对每枚固定零点，有限盒在四矩根处的第五矩正余量传到无限体积。把前述正斜率界在两参数之间积分，所得严格增量下界亦传到极限，给出唯一的无限体积四阶根。[整个强度窗的有理数证书](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7257882074)
+
+归档第 $3200$ 枚处，取更小的上界 $S=71834322/10^{15}$。此时 $c(1024)<0.732117$，且全窗组合下界 $\Delta M_5+(125\sqrt5/464)\Delta M_4>3.56949\times10^{-19}$ 传到极限。比较两个周期盒时，先在二者的共同内部立方体保留同一组完整相互作用，再用 $W=1024$ 的条件比较控制删去的远处闭词。若 $L,L'\ge64$，用较短边长给出的距离界，再除以 $0.10958s^2$ 的保守斜率下界，可得 $|\alpha_L-\alpha_{L'}|<6.693\times10^{-74}$。一盒取无限体积时同样成立。此处固定格距，两海权均为正，手征行列式的相位仍需另行确定。[组合下界](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7253049995) · [根差与距离加权复算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7253644308)
+
+**周期接缝的五阶矩增量。** <span id="sec-ou-appa-wilson-parity-seam"></span> 取第 $3199$、$3200$ 枚零点的面强度 $S>T$，写 $h=(S-T)/2$。用方格锚点的第一坐标 $x_1\in\{0,\ldots,L-1\}$ 标记各层。普通层中，每类第一张三角在 $x_1$ 偶数时取 $S$，奇数时取 $T$。布局 $P$ 的第二张三角在坐标对 $12,23,34$ 上与第一张同相，在 $13,14,24$ 上反相。布局 $Q$ 交换第二张三角的两组相位。偶盒全用普通层规则，奇盒只在 $x_1=L-1$ 把两布局每类的有序面强度改为 $(S,T)$。其余三角强度固定为 $S$，基点按所引布局规定。两布局在同一盒逐有序面型的强度边际相同。令第一海 $\mu_5^{-2}=S$，第二海 $\mu_{10}^{-2}=\alpha S$。两布局各取 $[37/25,31/20]$ 中唯一的四阶等值根，并在该根上以 $G_L=\Delta M_5(P)-\Delta M_5(Q)$ 比较。对固定格距、无扭周期盒、探针与海的 Wilson 质量 $139/40$、原闭合第五步和 $0\le\kappa\le1/8$，所有奇数 $L\ge17$ 满足
+
+$$
+3.519452\times10^{-23}\le L(G_{L+1}-G_L)\le3.526180\times10^{-23}.
+$$
+
+以 $F=\Delta M_4$ 和 $C=\Delta M_5/\sqrt5+(125/464)F$ 计沿根变化。若 $S_O$ 表示固定调节比下读数 $O$ 对接缝比例的导数，沿根的 $C$ 导数是 $S_C-C_\alpha S_F/F_\alpha$。用《OMEGA MATH》的截断乘积与商计算该系数，再用二阶界控制奇盒割线。长度至多十六的周期闭词在每个轴上都不能绕行，因此可将两种标记跳步后的余词按整数位移精确计数。长度十八起允许绕行，统一用几何范数尾处理。沿根有 $\Delta M_5=\sqrt5 C$。以下归一系数和误差均已乘 $\sqrt5$ 并除以 $h^2$。接缝极限系数在 $[0.120473969,0.120486549]$ 内。 取距离权 $11000$，影响行和小于 $0.846925550$。除以 $h^2$ 后，空间比较和根割线的误差分别至多 $1.278811\times10^{-6}$ 和 $1.07450618\times10^{-4}$，两界均在 $L=17$ 处最大。[布局、定向余量与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7258409620) · [有序面标签、原矩单位与外舍入](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7258665737)
 
 ### A.4.1 粗糙 Wilson 核的闭质量窗与扭角复算 {#sec-ou-appa-rough-bloch-replay}
 
@@ -665,7 +176,6 @@ m0 = arb(139) / 40
 coordinates = list(product(range(0, 10, 2), repeat=4))
 phase = [acb(0, arb.pi() * k / 5).exp() for k in range(10)]
 
-
 def fiber(values):
     zero, forward = base["stencil"](values)
     phased = [[coefficient * z for z in phase] for coefficient in forward]
@@ -678,7 +188,6 @@ def fiber(values):
 
     return at, zero * (arb(40) / 61)
 
-
 def index_with_gap(matrix, cut):
     polynomial = arb_poly([c.real for c in matrix.charpoly().coeffs()])
     try:
@@ -690,7 +199,6 @@ def index_with_gap(matrix, cut):
         return matrix.nrows() // 2 - above
     return None
 
-
 def cover(matrix, chirality, low, high, gap, depth=0):
     middle = (low + high) / 2
     index = index_with_gap(matrix - chirality * (middle - m0),
@@ -701,7 +209,6 @@ def cover(matrix, chirality, low, high, gap, depth=0):
     left = cover(matrix, chirality, low, middle, gap, depth + 1)
     assert left == cover(matrix, chirality, middle, high, gap, depth + 1)
     return left
-
 
 for name, (rows, exponents, fundamental, exterior) in model["fields"].items():
     transport = base["field"](rows, exponents)
@@ -728,23 +235,30 @@ for name, (rows, exponents, fundamental, exterior) in model["fields"].items():
                 print("twist", shift, denominator, expected, flush=True)
 ```
 
-
 #### 非负 Wilson 海的近零谱重 {#sec-ou-appa-positive-wilson-window}
 
 **手工推导。** 沿用[第七章的闭合五步 Wilson 核](ch07-chiral-three-generations.md#sec-ch07-rough-measure)，令 $m=139/40$，并假定周期盒底律的单键全条件 Haar 密度至少为 $1/100$。以 $P_\mu=\prod_{R\in\{\bar{\mathbf 5},\,\wedge^2\mathbf 5\}}\det(H_R^2+\mu_R^2 I)$ 重加权，其中各 $\mu_R\ge 0$ 可随盒长变化。平凡链上，每个周期动量的 Wilson 标量部非零，否则 $2(5-m)=61/20$ 将是五项单位根及其逆的和，因而是代数整数。两个核在该场均可逆，底律又给该场的开邻域正概率，故重加权可归一化。
 
-对 $0<\varepsilon\le 1/2$，取 $n=\lceil 32/\varepsilon\rceil-1$、$b=n+2$、$\delta=\varepsilon/64$、$D=128$、$M=\binom{850}{50}$。令 $q(\delta)=(\delta/5)^{50}/[100M(2D+1)^4(128D/\delta)^{8D}]$。当周期盒边长 $L\ge b$ 时，每个表示满足
+对 $0<\varepsilon\le 1/2$，取 $n=\lceil 32/\varepsilon\rceil-1$、$b=n+2$、$\delta=\varepsilon/64$、$D=128$、$M=\binom{850}{50}$。令 $q(\delta)=(\delta/5)^{50}/[100M(2D+1)^4(128D/\delta)^{8D}]$。当周期盒边长 $L\ge b$ 时，两个表示分别取 $d_{\bar{\mathbf5}}=8$ 与 $d_{\wedge^2\mathbf5}=24$，满足
 
 $$
 L^{-4}\,\mathbb E_{P_\mu}\operatorname{Tr}\mathbf 1_{(-\varepsilon,\varepsilon)}(H_R)
-\ge \frac{q(\delta)^{16n^4}}{(2b)^4}.
+\ge d_R\frac{q(\delta)^{16n^4}}{(2b)^4}.
 $$
 
-先构造零动量零模。前四条常值链依次取 $A_0,A_0,B_0,B_0$，其中两种反射的首块为 $\left(\begin{smallmatrix}c&\pm s\\ \pm s&-c\end{smallmatrix}\right)$、尾块为 $\operatorname{diag}(-1,1,1)$，且 $c=21/160$、$s=\sqrt{25159}/160$。第五步为单位，四条基本链各等于自己的逆，零动量动能项抵消。Wilson 标量部在共轭基本的 $e_1$ 和外平方的 $e_1\wedge e_4$ 上都为 $(4-m)-4c=0$。将颜色向量乘以边长 $n$ 的四维乘积正弦窗并归一化。轴向窗差的范数至多 $\pi/(n+1)$，四轴对角窗差至多 $2\pi/(n+1)$。在各方向的自旋矩阵本征空间上，前后移位系数的绝对值之和为一，且两个窗差范数相等。五步总残差至多 $6\pi/(n+1)$。若涉及的基本链都在参照链的 $\delta$ 开球内，外平方的链距至多 $2\delta$，闭合对角积的链距按四段相加。两表示的残差于是至多 $r=6\pi/(n+1)+16\delta\le 47\varepsilon/56$。
+取前四条常值链为 $A_0,A_0,B_0,B_0$。两种反射的首块为 $\left(\begin{smallmatrix}c&\pm s\\ \pm s&-c\end{smallmatrix}\right)$、尾块为 $\operatorname{diag}(-1,1,1)$，且 $c=21/160$、$s=\sqrt{25159}/160$。第五步为单位。动量角点满足 $\epsilon_j=e^{ip_j}\in\{1,-1\}$。令 $a=\epsilon_1+\epsilon_2$、$b'=\epsilon_3+\epsilon_4$ 和 $\eta=\prod_{j=1}^4\epsilon_j$。动能项抵消，首颜色块的零模条件为
+
+$$
+(244-160\eta)^2=441(a+b')^2+25159(a-b')^2.
+$$
+
+外平方中首块与第三颜色轴的乘积将两条反射同时变号，零模条件仍是这条平方等式。另外的标量块有整数输运和，无法取非整数 $5-m-\eta$。枚举十六组符号，只有全正和全负满足等式。全正时的零色子空间在共轭基本中由 $e_1$ 张成，在外平方中由 $e_1\wedge e_4,e_1\wedge e_5,e_2\wedge e_3$ 张成。全负时交换 $e_1,e_2$。每条零色线都配四个自旋，所以奇盒允许的周期动量角点贡献 $(4,12)$ 个零模，偶盒角点贡献 $(8,24)$ 个。
+
+把两种角点的颜色子空间分别记作 $E_+$、$E_-$。乘以边长 $n$ 的同一个四维乘积正弦窗 $w$，试探态为 $w(x)(v_++(-1)^{x_1+x_2+x_3+x_4}v_-)$，其中 $v_\pm\in\mathbb C^4\otimes E_\pm$。一格边缘留空使奇盒内也可使用交错相位。两色空间正交，各方向的链把它们送到正交的像空间，自旋移位系数不混合颜色。在每个方向上，两分量的残差平方相加，轴向窗差给出 $\pi/(n+1)$，四轴对角窗差给出 $2\pi/(n+1)$。因此原来的 $6\pi/(n+1)$ 残差界对整个试探空间成立。若涉及的基本链都在参照链的 $\delta$ 开球内，外平方的链距至多 $2\delta$，闭合对角积的链距按四段相加。两个表示的整个试探空间都有相对残差界 $r=6\pi/(n+1)+16\delta\le47\varepsilon/56$。
 
 正海因子给每条基本链的任意 $\delta$ 开球统一的条件概率下界 $q(\delta)$。固定其余链后，该键只影响一个轴移和一个闭合对角移。计入伴随，四个有向项各占四个自旋分量。依行列式的列多线性，$P_\mu$ 在该键的五十个实矩阵坐标中次数至多 $2(16\cdot5+2\cdot16\cdot10)=800$。次数至多 $800$ 的限制多项式空间在左平移下封闭，维数至多 $M$。正交投影核的对角由平移不变性为常数，因而 $\sup P_\mu\le M\int P_\mu\,\mathrm d\mathrm{Haar}$。另一方面，沿 $\operatorname{diag}(e^{it},e^{-it},1,1,1)$ 的任意共轭子群，两表示的正、负权空间各有维数 $1$、$3$，故两个 Laurent 方向的次数均至多 $D=2\cdot16(1+3)$。任意相对群元可分成四个同一特征基下的这种子群元。四次短弧 Lagrange 插值将全群积分与球内积分比较，每次系数绝对值和至多 $(2D+1)(128D/\delta)^{2D}$，再用 Haar 的双边不变性在半径 $\delta/2$ 的球内平均。该半径的 Haar 体积至少为 $(\delta/5)^{50}$，由五十维矩阵范数球装填得到。结合底律的密度下界即得 $q(\delta)$，海条件分母为零的纤维在重加权边缘律下为零测。[短弧插值、活动链图与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7251401789)
 
-每个试探态至多涉及 $16n^4$ 条基本链，每个支撑点至多用八个轴向单键和两条各含四键的对角路径。依次取条件期望，试探块成功的概率至少为 $q(\delta)^{16n^4}$。在周期盒内铺 $\lfloor L/b\rfloor^4$ 个不交块，成功块上的试探态及其核像均有互不相交的支撑。由 $H_R^2$ 的极小极大原理，每个成功块贡献至少一个落入 $[-r,r]$ 的本征值，再取期望并用 $\lfloor L/b\rfloor/L\ge 1/(2b)$。在格点中均匀取根后，根谱测度的各阶矩是有界局部链函数的期望，局部弱收敛时这些矩收敛，且谱位于同一紧区间。对闭窗 $[-r,r]$ 应用弱收敛的闭集上极限不等式，再把它嵌入开窗，即得极限的同一下界。迹按每格点计，按每内部态计时还须除以 $4\dim R$。
+同一试探空间共用至多 $16n^4$ 条基本链，每个支撑点至多用八个轴向单键和两条各含四键的对角路径。依次取条件期望，试探块成功的概率至少为 $q(\delta)^{16n^4}$。在周期盒内铺 $\lfloor L/b\rfloor^4$ 个不交块，成功块上的试探态及其核像均有互不相交的支撑。由 $H_R^2$ 的极小极大原理，每个成功块贡献至少 $d_R$ 个落入 $[-r,r]$ 的本征值，再取期望并用 $\lfloor L/b\rfloor/L\ge 1/(2b)$。在格点中均匀取根后，根谱测度的各阶矩是有界局部链函数的期望，局部弱收敛时这些矩收敛，且谱位于同一紧区间。对闭窗 $[-r,r]$ 应用弱收敛的闭集上极限不等式，再把它嵌入开窗，即得极限的同一下界。迹按每格点计，按每内部态计时还须除以 $4\dim R$。
 
 ### A.4.2 合流真空积分的输运系数 {#sec-ou-appa-vacuum-confluent-transport}
 
@@ -788,6 +302,7 @@ $$
    $$
 
    配 $\mu = \ell + 2$ 在全壳 $\mathbb{C}^{19}$ 上全局满足 $Q(h) + h^\dagger(L_3 - \mu I)h + 1 \ge 0$，且**恰好**在三条循环相位轨道 $e^{i\beta} P^j U v$（$j = 0, 1, 2$）上归零，给出一个规范零模与**全部 $37$ 个横向实 Hessian 本征值严格为正**（重块 $2I_{32}$ 加 $5$ 个严格正轻本征值），并在全部 $21$ 条拟合 A 档射线上保持 $J_{\mathrm{CKM}} > 2.8\times 10^{-5}$。反之，若局限于四算子局域四次家族（$Q_{\mathrm{site}}$、协变 $Q_{\mathrm{edge}}$、$Q_{\mathrm{bond}}$ 与两类 $Q_{\mathrm{Lap}}$ 之一；当 $\alpha_1 > 144\alpha_2^- + 9\alpha_3^- + C\alpha_4^-$，$C = 36^2$ 或 $36^4$ 时全壳强制有界），全部 $42$ 组测试中的有向 $5\times 5$ 驻点子式（模长均 $> 4.299\times 10^{-6}$）**逐一排除全部 $21$ 条精确拟合射线**成为全壳驻点，即便限制在三维轻投影内，唯一驻点解也始终是**鞍点**（角向加径向坐标下的最小二阶变分 $\le -7.365$）。然而（`PROVED / CERT`，`#3226`），在沿用第八章定向坐标循环 $P(x_1, x_2, x_3) = (x_2, x_3, x_1)$ 与平方拉普拉斯密度 $Q_{\mathrm{Lap}} = \sum_i |(L_3 h)_i|^4$（注：$(h^\dagger L_3 h)^2$ 在独立三元组上与相位无关）下，编号 `#11661` 背景上的显式有理参数点 $(\alpha_1, \alpha_2, \alpha_3, \alpha_4, \mu) = (1, 0, 3, -10^{-500}, 10^{1000})$ **恰有三条由循环作用联系的全局极小公共相位轨道**：每条均严格破缺 $\mathbb{Z}_3$，携带 $37$ 个正横向实 Hessian 特征值，并在冻结单位射线 $G_3$ 读出下给出 $J_{\mathrm{CKM}} \in (9.42094,\, 9.42095)\times 10^{-9}$；另在参数点 $(\alpha_1, \alpha_2, \alpha_3, \alpha_4, \mu) = (1, 1, 0, 0, 10000)$（$\alpha_4 = 0$，对两类 $Q_{\mathrm{Lap}}$ 均成立）强制原始轻子空间上的全局 $\mathbb{Z}_3$ 破缺。在 `#11661` 背景上，同一四算子族的强制参数点 $(1, 0.0004, 25, 0.000001722580783, 1000000)$ 存在一个模公共相位的全壳严格局部极小值，其 $37$ 个横向 Hessian 方向均为正，冻结 $G_3$ 单位射线读出给出 $J_{\mathrm{CKM}} \in (3.07999,\, 3.08002)\times 10^{-5}$（`CERT`，`#3315`）；其十个可观测量的 RMS 落在 $(0.99611170,\, 0.99611175)$ 内（有限尺度见证 $(1, 0.0004, 15, 0.00004, 120)$ 同样给出破缺严格局部极小值与 $J_{\mathrm{CKM}} \in (8.70073,\, 8.70075)\times 10^{-6}$）。完整相图、同时物理拟合及共同微观张量仍为 `OPEN`。在编号背景 $11661$ 处，严格强制四算子族的两种拉普拉斯变体在冻结 $G_3$ 希格斯代表元周围半宽 $0.00003$ 的坐标邻域内（模去公共相位）均无全壳驻点射线；而在该邻域之外，平方拉普拉斯密度变体的一个严格局部极小值给出 $0.85759<\mathrm{RMS}<0.85761$ 与 $0.0000307824<J_{\mathrm{CKM}}<0.0000307826$（`CERT / OPEN`，[证明与证书附录 #3429](https://github.com/the-omega-institute/trureturing-books/issues/3429#issuecomment-7252900870)）。
+
    **同一四次势中的换侧劈裂（手工推导）。** 单个极小轨道可以选定一组质量背景。要用第 9.2 节的共同味群约束，还要在同一标架下比较两组背景。取三条预选的归一希格斯特征模，令它们在第 $r$ 条三点轨道的第 $m$ 站取值 $\phi_{k,r}\omega^{km}/\sqrt{3}$，其中 $\omega$ 为三次本原单位根，$m$ 按坐标轮换编号。前四条轨道的起点为 $(1,5,29),(1,29,5),(7,17,23),(7,23,17)$。在这四轨取 $\phi_0=(3/5,0,4/5,0)$、$\phi_1=\phi_2=(2,-1,0,0)/\sqrt{5}$，其余站取零。振幅虽有相同的轨道剖面，$k=1,2$ 的三点字符正交。各费米特征模采用同一字符约定，前三轨的振幅为下表的 $1/10$，第四轨取正根补足单位范数，其余站取零。两型夸克共用 $L_Q$，所有轻模在第一轨起点取正实值。 [十九点壳的定义](ch01-behrend-shell-and-frequencies.md#def-ou-ch01-behrend-shell)
 
    | 费米腿 | 第一轨 | 第二轨 | 第三轨 |
@@ -872,6 +387,10 @@ $$
 
 在五周期偶表中，要用整数系数的标量线性读数恢复两个独立的整数指数，至少需要两项。对任一非零系数行 $(c_1,c_2)\in\mathbb Z^2$，将指数对平移 $(c_2,-c_1)$ 后，单项读数仍相同。如果每项读数误差至多 $\varepsilon$，每个反演指数的误差至多 $\varepsilon/3$，两项同向等误差时取等。以每个不可约磁块为单位，上表的 $5^4$ 盒磁通样本给出 $(D_1,D_2)=(-7,-2)$，即全盒读数 $(-175,-50)$。除去 $25$ 重简并后，反演给出 $I(1)=2$、$I(2)=1$。同一差值也适用于任意有限电荷周期。在 $|I(a)|$ 最大的电荷上有 $|D_a|\ge 3|I(a)|$，因此全体倍增读数同时为零时，整个周期的指数为零。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3137#issuecomment-7248106800)
 
+还可在同一背景上用两个 Cartan 生成元恢复指数。取对角嵌入 $(1,1,1,-2,-1)$，写 $(x,y,z)=(I(1),I(2),I(3))$。$\bar{\mathbf5}$ 与 $\mathbf{10}$ 的权作用给出相对行列式线系数 $(2y,2y,2y,3x-y+z,-x+z)$。第一减第五与第四减第五生成元给读数 $A=x+2y-z$ 和 $B=4x-y$。五周期偶性给 $z=y$，所以在同一背景上 $x=(A+B)/5$，$y=(4A-B)/5$。任一荷非零时，生成元固定背景并非平凡地作用于行列式线，因此等变测度在这条轨道上的值必须为零。 [OmegaMath 对角费米子权](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/SU5SO10GrandUnification4D.lean#L409)
+
+在调节器质量 $139/40$ 的 $5^4$ 磁通例中，二十五个相同的磁通块给出 $(x,y)=(50,25)$ 与 $(A,B)=(75,175)$，中性部门在该质量也有谱隙。全表示指数为 $(225,250)$，故中心指数 $-225+2(250)$ 模五为零。例中的 Cartan 障碍在平凡中心特征下仍然存在。
+
 ## A.10 横向平方边长比的最短路证书 {#sec-ou-appa-regge-edge-ratios}
 
 沿用[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)的周期格和边比约束。
@@ -889,7 +408,7 @@ $$
 | $[2,3]$ | $6t$ |
 | $[3,t_*]$ | $6+4t$ |
 | $[t_*,t_*+1]$ | $6+3t+t_*$ |
-| $[t_*+1,45]$ | $5+4t$ |
+| $[t_*+1,393/8]$ | $5+4t$ |
 
 枚举保留未被更短且总指数更小的路支配的签名 $(m,n)$。每个终边的最短路距离是 $m+nt$ 的下包络，再取所有横向终边与两类起边的最大值。路径截断由按 $(m,n)$ 字典序求最短路保证。若某终边的最小总指数已经在长度 $n_0$ 处实现，更长的路径不可能改进任何 $t\ge0$ 上的距离。前七段和末段至 $t=39$ 由二轴起边的最短路赋值取等。几何可行性在 $t\le12$ 由正单纯形比较给出，在 $12\le t\le39$ 由 1,057 种局部长度型的 Gram 行列式区间核验。
 
@@ -907,7 +426,9 @@ $t_*$ 是该形状量等于 $1/16$ 的唯一解。更大的 $t$ 下，该单纯�
 
 从 $t_*+1$ 到 $44$，另一个终边实现 $\log_r R(t)=5+4t$。固定起边为原点处沿两个横向轴的边，用第一轴位掩码 $1$、其余轴掩码 $2,4,8$ 编号。取终边为从 $(3,0,0,1)$ 沿掩码 $8$ 的边。其最短路长度为四，总指数为五。以 $5/8$ 与 $3/8$ 混合该边对的两种端点赋值，得到同一取等比。对 2,985 种局部长度型的 Gram 行列式核验覆盖全区间，形状量均大于 $1/16$。
 
-在 $[44,45]$ 上改取终边为从 $(3,1,1,3)$ 沿掩码 $6$ 的边。先混合端点赋值，再用由局部边定出的最短路势调整几个形状量接近下限的单纯形。先以终点给出的逐边上界截断各个调整后的赋值，再同当前赋值逐点取最大。最小值与最大值都保持所有有序比较，起边和终边的比也保持不变。七次调整的区间核验给出所有单纯形的形状量均大于 $0.06250633$。精确最优比 $r^{5+4t}$ 因而延续至 $45$，之后仍开放。
+在 $[44,45]$ 上改取终边为从 $(3,1,1,3)$ 沿掩码 $6$ 的边。先混合端点赋值，再用由局部边定出的最短路势调整几个形状量接近下限的单纯形。先以终点给出的逐边上界截断各个调整后的赋值，再同当前赋值逐点取最大。最小值与最大值都保持所有有序比较，起边和终边的比也保持不变。七次调整的区间核验给出所有单纯形的形状量均大于 $0.06250633$。
+
+较大容差处的证书和上界见[Regge 稳定性附录](appendix-a-regge-stability.md#sec-ou-regge-large-tolerance)。
 
 **锐容差下的边长自由度（手工推导，`ARGUED`）。** 沿用上述局部读数，要求边 Gram 矩阵正定，以及无量纲形状下界 $\chi_\sigma=(24V_\sigma)^2/Q_\sigma^4\ge1/16$，其中 $Q_\sigma$ 是单形 $\sigma$ 内的最大平方边长。在任一单纯形中，若 $q^\sigma_e=1$ 且 $q^\sigma_f=r$，就从边 $e$ 向边 $f$ 画箭头。令 $u=F/r$，有序比较给出 $L_e/L_f\le u$。在锐容差 $F=r$ 上，沿任意有向路径平方边长单调不减，故能沿箭头互达的边必有相同的平方边长。
 
@@ -937,15 +458,35 @@ $$
 
 这些平方边长与 $1$ 的差至多为 $1/1000$，所以上述 Gram 与形状下界适用于整个构造族。起点 $s$ 与距离 $12$ 的边恰好达到比值 $u^{12}$。因此狭窄容差区间内，$C$ 上最大平方边长比精确等于 $(F/r)^{12}$。特别地，$F=r$ 时 $C$ 中所有边的平方边长相同。
 
-**局部比例误差与横向平方边长比（手工推导与精确枚举，`ARGUED / NUM`）。** 允许每个单纯形内的有序平方边长比有乘法误差 $F$，即要求 $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$。其中 $L$ 是一份周期平方边度量，各四单纯形的 Gram 矩阵正定且 $\chi_\sigma\ge1/16$。置 $u=F/r$。以 $E$ 表示沿一条或两条横向坐标轴前进的 $1536$ 条边。对全部可行度量 $L$ 和有序横向边对 $(e,f)\in E^2$，平方边长比 $L_e/L_f$ 的最大值在 $r^{1/6}\le u\le r^{1/3}$ 上恰为 $u^{11}$。对每个 $u>r^{1/3}$，这些横向边对的平方边长比都有同一个严格低于 $u^{11}$ 的上界。
+**有限形状读数的容差（手工推导与精确枚举，`ARGUED / NUM`）。** 对上面的局部读数，选取一份周期平方边度量 $L$，要求各单纯形的 Gram 矩阵正定且 $\chi_\sigma\ge1/16$。每个单纯形内的每对有序边都须满足 $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$。令 $u=F/r$。零指数比较组成的闭路给出 $1\le u^n$，其中 $n>0$ 是闭路长度。故容差因子必须满足 $F\ge r$。全部平方边长取 $1$ 即达到这个阈值。记 $E_{\mathrm{tr}}$ 为沿一条或两条横向坐标轴前进的 $1536$ 条边。在 $r^{1/7}\le u\le r^{1/6}$ 内，对所有可行度量 $L$ 和所有有序边对 $(e,f)\in E_{\mathrm{tr}}^2$ 取最大值，得到 $\max_{L,\,(e,f)\in E_{\mathrm{tr}}^2} L_e/L_f=ru^5$。
 
-每项有序比较给出从 $e$ 到 $f$ 的一条弧，因子为 $r^ku$，其中 $k\in\{0,1,2\}$。沿途的中间边长逐项约去，所以走 $n$ 步、累计指数为 $m$ 的路径给出上界 $r^mu^n$。平移与横向坐标置换只留下从原点出发的两类源边，分别沿一条和两条横向轴。以 $1+6k$ 为整数弧权，这两类源边到横向目标的最大最短距离分别为 $10$ 与 $11$。从而在 $u\ge r^{1/6}$ 时，每个目标都有一条给出 $u^{11}$ 上界的路径。
+把有序比较 $e\to f$ 的上界写成 $r^ku$，其中 $k=1+\log_r(q_e^\sigma/q_f^\sigma)\in\{0,1,2\}$。沿 $n$ 步路径使用 OmegaMath 的端点消去，中间边长约去，得到上界 $r^mu^n$，其中 $m$ 为沿途 $k$ 之和。枚举从原点出发的一轴边和二轴边即可覆盖所有起点，其他起点由平移及横向坐标置换得到。对给定步数，逐条弧更新到达各边的最小总指数。仅使用 $k=0$ 的弧时，一轴起点到所有横向边至多需 $11$ 步，二轴起点到其中 $49$ 条边需要 $12$ 步，其余至多需 $11$ 步。 任取两条不同的横向边，往返的零指数路径便组成所需闭路。到这 $49$ 条边均有总指数为 $1$ 的五步路径。所有横向边对的上界因此为 $\max(u^{11},ru^5)$，在该区间内等于 $ru^5$。
 
-以 $1+4k$ 为弧权时，最短距离为 $11$ 的横向目标分别有 $0$ 个和 $14$ 个。其余目标已有满足 $n+4m<11$ 的路径。这些路径在 $u\ge r^{1/4}$ 时一直给出严格低于 $u^{11}$ 的上界。对这 $14$ 个目标，逐个记录每个累计指数 $m$ 所需的最少步数 $n$，只须搜索 $m\le4$。所得最短路包含 $11$ 步、$m=0$ 的路径和 $5$ 步、$m=2$ 的路径，且全部路径在 $u=r^{1/3}$ 时均满足 $n+3m\ge11$。指数预算以外的路径也满足该式。这 $14$ 个目标都在该点达到上界，并在其后受 $r^2u^5$ 严格压低。例如可取源边 $s=\{(0,0,0,0),(0,1,1,0)\}$ 和目标边 $t=\{(3,0,2,2),(3,1,3,2)\}$。
+固定二轴起点 $s=\{(0,0,0,0),(0,1,1,0)\}$。在区间两端分别以 $1+7k$ 和 $1+6k$ 为弧权，求得到边 $\{(0,0,2,1),(0,0,3,2)\}$ 的整数最短距离为 $12$ 和 $11$。这恰是两端 $ru^5$ 的指数，底数分别为 $r^{1/7}$ 和 $r^{1/6}$。每条路径的因子除以 $ru^5$ 后，其对数关于 $\log u$ 是仿射函数。两端该函数非负，故整段内也非负。取 $L_e$ 为 $s$ 到 $e$ 的最小路径因子的倒数。最短路径不等式保证全部有序比较成立，选定的横向边对恰达到 $ru^5$。
 
-取 $L_e$ 为从 $s$ 到 $e$ 的最小路径因子的倒数。最短路径不等式保证每项比较成立。每条通往 $t$ 的路径都满足 $n\ge11$ 或 $3m\ge11-n$，因此在 $r^{1/6}\le u\le r^{1/3}$ 上有 $L_s/L_t=u^{11}$。以 $1+3k$ 为弧权，$s$ 到全部 $3840$ 条边的最短距离至多为 $13$，故上述整段都有 $a\le L_e\le1$，其中 $a=r^{-5}$。把一个单纯形的平方距离矩阵的非对角元素都替换成 $(1+a)/2$，差矩阵的绝对行和至多为 $2(1-a)$。平方距离矩阵乘以 $-1/2$ 后限制到五个顶点坐标的零和子空间，所得 Gram 二次型的最小特征值至少为 $(5a-3)/4>0$。从该子空间换到四条顶点差向量的基，Gram 行列式乘以 $5$。因此 $\chi_\sigma\ge(5/16)((5a-3)/2)^4>1/16$。在右端点以二进有理区间独立核对了 $614400$ 项有序比较及全部 $6144$ 个单纯形的 Gram 正定性与形状下界。
+右端点的整数最短路径到达全部 $3840$ 条边，最大距离为 $16$。最小路径因子随 $u$ 非减，所以在整段上都有 $r^{-3}\le L_e\le1$。令 $a=r^{-3}$。以单纯形首顶点为基点所得 Gram 矩阵，相对于等边 Gram 矩阵 $G_0$ 的改变量绝对行和至多为 $4(1-a)$。由 $G_0\ge I/2$ 可得二次型下界 $G\ge (1-8(1-a))G_0$，从而 $G$ 正定且 $\chi_\sigma\ge (5/16)(1-8(1-a))^4>1/16$。在右端点，逐单纯形的整数比较和有理区间计算还分别复核了 $614400$ 项有序约束和 $6144$ 个单纯形的 Gram 正定性与形状界。
 
-**横向平方边长比的转折容差（手工推导与精确枚举，`ARGUED / NUM`）。** 沿用上面的局部读数及单一周期度量 $L$，要求四单纯形的 Gram 矩阵正定且 $\chi_\sigma\ge1/16$。设 $u=F/r$，$z=\log_r u$。横向边沿第一坐标以外的一条或两条坐标轴迈步，共有 $1536$ 条。对所有满足这些约束的周期度量 $L$ 和这 $1536$ 条横向边的所有有序边对 $(e,f)$，取平方边长比 $L_e/L_f$ 的最大值。这个最大值在 $2/5\le z\le2/3$ 为 $r^2u^5$，而在 $2/3<z\le1$ 至少为 $u^8>r^2u^5$。
+**较大容差下的横向平方边长比（手工推导与精确枚举，`ARGUED / NUM`）。** 在相邻区间 $r^{1/6}\le u\le r^{1/3}$ 内，对同一组可行度量和有序横向边对取最大值，得到 $\max_{L,\,(e,f)\in E_{\mathrm{tr}}^2} L_e/L_f=u^{11}$。在公共端点 $u=r^{1/6}$，两个表达式满足 $ru^5=u^{11}$。对每个 $u>r^{1/3}$，这些横向边对的平方边长比都有同一个严格低于 $u^{11}$ 的上界。
+
+用整数权 $1+6k$ 求最短路，单轴与双轴起点到横向目标的最大距离分别为 $10$ 与 $11$。可用广度优先搜索复核这两个数，搜索状态记录当前边和累计指数 $m\le4$，再对各状态的步数 $n$ 取 $n+6m$ 的最小值。预算以外的路径已有 $m\ge5$。由于 $r\le u^6$，枚举所得路径在整个区间都给出上界 $u^{11}$。
+
+在子区间 $r^{1/6}\le u\le r^{1/4}$ 内，从上述双轴边 $s$ 到目标 $t_1=\{(3,3,0,1),(3,3,1,2)\}$，用整数权 $1+6k$ 与 $1+4k$ 分别求得最短距离 $11$ 与 $11$。每条路径的对数上界减去 $11\log u$ 是 $\log u$ 的仿射函数，在两端都非负。上述最短路径度量因此满足 $L_s/L_{t_1}=u^{11}$。
+
+在 $u=r^{1/4}$ 处，从 $s$ 到全部 $3840$ 条边的最大整数距离为 $14$，故此子区间内有 $r^{-4}\le L_e\le1$。在该端点，独立区间计算复核了 $614400$ 个有序比较和全部 $6144$ 个单纯形的 Gram 正定性与形状界。
+
+以 $1+4k$ 为弧权时，最短距离为 $11$ 的横向目标分别有 $0$ 个和 $14$ 个。其余目标已有满足 $n+4m<11$ 的路径。这些路径在 $u\ge r^{1/4}$ 时一直给出严格低于 $u^{11}$ 的上界。对这 $14$ 个目标，逐个记录每个累计指数 $m$ 所需的最少步数 $n$，只须搜索 $m\le4$。所得最短路包含 $11$ 步、$m=0$ 的路径和 $5$ 步、$m=2$ 的路径，且全部路径在 $u=r^{1/3}$ 时均满足 $n+3m\ge11$。指数预算以外的路径也满足该式。这 $14$ 个目标都在该点达到上界，并在其后受 $r^2u^5$ 严格压低。从同一源边 $s$ 出发，可取目标边 $t_2=\{(3,0,2,2),(3,1,3,2)\}$。
+
+每条通往 $t_2$ 的路径都满足 $n\ge11$ 或 $3m\ge11-n$，因此在 $r^{1/6}\le u\le r^{1/3}$ 上有 $L_s/L_{t_2}=u^{11}$。以 $1+3k$ 为弧权，$s$ 到全部 $3840$ 条边的最短距离至多为 $13$，故上述整段都有 $a\le L_e\le1$，其中 $a=r^{-5}$。把一个单纯形的平方距离矩阵的非对角元素都替换成 $(1+a)/2$，差矩阵的绝对行和至多为 $2(1-a)$。平方距离矩阵乘以 $-1/2$ 后限制到五个顶点坐标的零和子空间，所得 Gram 二次型的最小特征值至少为 $(5a-3)/4>0$。从该子空间换到四条顶点差向量的基，Gram 行列式乘以 $5$。因此 $\chi_\sigma\ge(5/16)((5a-3)/2)^4>1/16$。在右端点以二进有理区间独立核对了 $614400$ 项有序比较及全部 $6144$ 个单纯形的 Gram 正定性与形状下界。
+
+**横向平方边长比的可实现上界（手工推导与精确枚举，`ARGUED / NUM`）。** 在 $r^{1/3}\le u\le r^{2/5}$ 上，仍对上述可行周期度量和 $E_{\mathrm{tr}}^2$ 中的有序边对取最大值，得到 $\max_{L,e,f} L_e/L_f=r^2u^5$。例如，均匀度量 $L_e=1$ 可行，其每个边长平方比都是 $1$。
+
+把每项约束 $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$ 记成从 $e$ 到 $f$ 的弧，弧因子写成 $r^ku$，其中 $k\in\{0,1,2\}$。沿路径相乘时，中间平方边长逐项约去，给出上界 $r^mu^n$，其中 $n$ 是步数，$m$ 是累计指数。平移与横向坐标置换将源边归成从原点出发的单轴、双轴两类。逐个目标枚举路径可得，对每一类源边的每个横向目标，都有同一条路径同时满足 $n+3m\le11$ 与 $2n+5m\le20$。这两式分别是两个端点的上界；把指数写成 $\log_r u$ 的仿射函数，便得到全段的上界。
+
+从双轴源边 $s=\{(0,0,0,0),(0,1,1,0)\}$ 出发，恰有 $14$ 个横向目标在整数弧权 $1+3k$ 与 $2+5k$ 下的最短距离分别为 $11$ 与 $20$。例如可取 $t=\{(3,0,2,2),(3,1,3,2)\}$。每条从 $s$ 到 $t$ 的路径在两端点的因子都至少为 $r^2u^5$，因而在全段上亦然。取 $L_e$ 为从 $s$ 到 $e$ 的最小路径因子的倒数。最短路不等式保证每项比较成立，所以 $L_s/L_t$ 达到该上界。
+
+以 $2+5k$ 为弧权时，$s$ 到全图的最大最短距离为 $23$。由于各路径因子随 $u$ 非减，全段的平方边长都在 $[a,1]$ 内，其中 $a=r^{-5}$。将单纯形的平方距离矩阵与非对角元素均为 $(1+a)/2$ 的等边矩阵比较，差矩阵的绝对行和至多为 $2(1-a)$。平方距离矩阵乘以 $-1/2$ 后在零和子空间上给出 Gram 二次型，最小特征值至少为 $(5a-3)/4>0$。四条顶点差向量的基将行列式乘以 $5$，所以 $\chi_\sigma\ge(5/16)((5a-3)/2)^4>1/16$。在右端点另以二进有理区间核对了 $614400$ 项有序比较及全部 $6144$ 个 Gram 矩阵，所得最小形状下界大于 $0.28898$。
+
+**横向平方边长比的转折容差（手工推导与精确枚举，`ARGUED / NUM`）。** 设 $z=\log_r u$。对同一组度量和有序横向边对，平方边长比的最大值在 $2/5\le z\le2/3$ 为 $r^2u^5$，而在 $2/3<z\le1$ 至少为 $u^8>r^2u^5$。
 
 给每个局部约束 $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$ 一条从 $e$ 到 $f$ 的弧，弧因子为 $r^ku$，其中 $k\in\{0,1,2\}$。沿路径逐项约去中间平方边长，得到上界 $r^mu^n$，$n$ 是步数，$m$ 是累计指数。由平移及横向坐标置换，只需从原点的一轴边和二轴边出发。对每个起点 $s$，初始化 $h_0(s)=0$，其余值为 $+\infty$；按 $h_{n+1}(f)=\min_{e\to f}(h_n(e)+k)$ 递推。每个横向目标都有至多 $12$ 步且 $m=0$ 的路径，所以在 $z>0$ 时只需比较 $0\le n\le12$，取 $nz+h_n(f)$ 的最小值。枚举保留步数与累计指数均未被其他路径同时改进的路径代价，并按这些仿射函数与 $2+5z$ 的交点分段。在 $[2/5,1]$ 内部，交点只有 $1/2$ 与 $2/3$。在两段 $[2/5,1/2]$ 和 $[1/2,2/3]$ 内，对每一对横向边均有一条路径在两端满足 $nz+m\le2+5z$。
 
@@ -953,13 +494,13 @@ $$
 
 在 $z=1$，弧的整数权为 $1+k$，从两类横向起点到全部 $3840$ 条边的最大最短距离均为 $8$。路径因子随 $z$ 单调不减，因此两类最短路径度量在整个区间均满足 $a\le L_e\le1$，其中 $a=r^{-8}$。在每个四单纯形上，将平方距离矩阵与非对角元皆为 $(1+a)/2$ 的等边矩阵比较，差的绝对行和至多为 $2(1-a)$。将平方距离矩阵乘以 $-1/2$ 并限制到坐标和为零的子空间，所得 Gram 二次型最小特征值至少为 $(5a-3)/4>0$。四条顶点差基的 Gram 行列式还乘以 $5$，故 $\chi_\sigma\ge(5/16)((5a-3)/2)^4>1/16$。因此上述转折容差在形状受限的有限度量域内实际可达。
 
-**横向平方边长比的可实现上界（手工推导与精确枚举，`ARGUED / NUM`）。** 沿用这组局部读数，置 $u=F/r$，并要求每个四单纯形的 Gram 矩阵正定且 $\chi_\sigma\ge1/16$。称沿第一轴以外的一条或两条坐标轴前进的边为横向边。在 $r^{1/3}\le u\le r^{2/5}$ 上，对所有满足上述约束的周期度量 $L$ 和这 $1536$ 条横向边中的所有有序边对 $(e,f)$ 取最大值，得到 $\max_{L,e,f} L_e/L_f=r^2u^5$。例如，均匀度量 $L_e=1$ 可行，其每个边长平方比都是 $1$。
+**横向读数的六步上界（手工推导与精确枚举，`ARGUED / NUM`）。** 仍取上述局部读数，以 $u=F/r$ 和 $z=\log_r u$ 表示容差。在 $2\le z\le3$ 上，沿第一坐标之外的一条或两条轴前进的 $1536$ 条横向边，其最大有序平方边长比恰为 $u^6$。
 
-把每项约束 $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$ 记成从 $e$ 到 $f$ 的弧，弧因子写成 $r^ku$，其中 $k\in\{0,1,2\}$。沿路径相乘时，中间平方边长逐项约去，给出上界 $r^mu^n$，其中 $n$ 是步数，$m$ 是累计指数。平移与横向坐标置换将源边归成从原点出发的单轴、双轴两类。逐个目标枚举路径可得，对每一类源边的每个横向目标，都有同一条路径同时满足 $n+3m\le11$ 与 $2n+5m\le20$。这两式分别是两个端点的上界；把指数写成 $\log_r u$ 的仿射函数，便得到全段的上界。
+将单纯形内的每个比较 $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$ 写为从 $e$ 到 $f$ 的弧，因子为 $r^ku$，其中 $k=1+\log_r(q_e^\sigma/q_f^\sigma)\in\{0,1,2\}$。沿路径相消中间边长，$n$ 步及累计指数 $m$ 给出 $L_s/L_t\le r^{nz+m}$。平移与横向坐标置换把源边归为从原点出发的单轴和双轴两种。对这两个源边以 $2+k$ 为整数弧权求最短路，全部 $3072$ 个目标距离都不超过 $12$。因此每对边都有路径满足 $2n+m\le12$。由 $m\ge0$ 得 $n\le6$，故这条路径对 $z\ge2$ 满足 $nz+m\le6z$。
 
-从双轴源边 $s=\{(0,0,0,0),(0,1,1,0)\}$ 出发，恰有 $14$ 个横向目标在整数弧权 $1+3k$ 与 $2+5k$ 下的最短距离分别为 $11$ 与 $20$。例如可取 $t=\{(3,0,2,2),(3,1,3,2)\}$。每条从 $s$ 到 $t$ 的路径在两端点的因子都至少为 $r^2u^5$，因而在全段上亦然。取 $L_e$ 为从 $s$ 到 $e$ 的最小路径因子的倒数。最短路不等式保证每项比较成立，所以 $L_s/L_t$ 达到该上界。
+由双轴源边 $\{(0,0,0,0),(0,1,1,0)\}$ 到靶边 $\{(2,0,2,3),(2,1,3,3)\}$，用整数弧权 $2+k$ 和 $3+k$ 得到的距离分别为 $12$ 和 $18$。一条 $n=6$、$m=0$ 的路径在两端均取等。每条路径的指数随 $z$ 仿射变化，故最短路径指数在整个区间都是 $6z$。将各边的 $L_e$ 取为从该源边到它的最短路径因子之倒数，最短路径不等式确保所有局部比较成立，也使该边对取等。
 
-以 $2+5k$ 为弧权时，$s$ 到全图的最大最短距离为 $23$。由于各路径因子随 $u$ 非减，全段的平方边长都在 $[a,1]$ 内，其中 $a=r^{-5}$。将单纯形的平方距离矩阵与非对角元素均为 $(1+a)/2$ 的等边矩阵比较，差矩阵的绝对行和至多为 $2(1-a)$。平方距离矩阵乘以 $-1/2$ 后在零和子空间上给出 Gram 二次型，最小特征值至少为 $(5a-3)/4>0$。四条顶点差向量的基将行列式乘以 $5$，所以 $\chi_\sigma\ge(5/16)((5a-3)/2)^4>1/16$。在右端点另以二进有理区间核对了 $614400$ 项有序比较及全部 $6144$ 个 Gram 矩阵，所得最小形状下界大于 $0.28898$。
+形状条件可在各单纯形内直接核验。比较不等式给出局部最大与最小平方边长之比至多为 $Fr\le r^5$。将最大平方边长归一为 $1$，则十条平方边长均在 $[a,1]$，其中 $a=r^{-5}$。平方距离矩阵相对非对角元为 $(1+a)/2$ 的等边矩阵的扰动，其绝对行和至多为 $2(1-a)$。在坐标和为零的子空间上，平方距离矩阵乘以 $-1/2$ 所给的二次型最小特征值至少为 $(5a-3)/4$。换到四条顶点差构成的基，行列式乘以 $5$，因此每个比较可行的正平方边长指派都给出正定 Gram 矩阵，且 $\chi_\sigma\ge5((5a-3)/4)^4>1/16$。
 
 ## A.11 有限速率混合中的曲率符号分辨 {#sec-ou-appa-regge-rate-mixtures}
 
@@ -981,3 +522,85 @@ $$
 在上述两点形状律中取 $k=\lambda_0=1$。两符号可以共用五个裸速率 $(21,29,30,120,160)/20$ 和裸均值 $199/100$。在平移零匹配前两个体积矩、在平移一匹配均值，即可连同总权和裸均值解出各自的五个权重，每个都大于 $0.008$。区间计算给出 $3.26\times10^{-6}<|m_+(4)-m_-(4)|\le\sup_{b\ge0}|m_+(b)-m_-(b)|<4\times10^{-6}$。取逐点中值作观测，即使这些速率和裸均值已知，$2\times10^{-6}$ 的绝对误差也足以掩盖符号。[五速率算例的区间复算与一般误差界](https://github.com/the-omega-institute/trureturing-books/issues/1604#issuecomment-7255686046)
 
 若速率个数固定，且 $m(0)\ge x>0$，则对已知的不对称形状律和固定的 $h>0$，任一正长度的紧平移区间 $I\subset[0,\infty)$ 上，两类可行符号的曲线仍有严格正的一致距离。以零平移配分占比作权，将速率空间补上 $\lambda=\infty$。单速率均值为 $O(1/\lambda)$，故其归一化体积律在该端点趋于零体积点质量，均值曲线在紧平移区间上连续延拓。均值下界保证每侧都保留有限速率的正质量。若两条极限曲线在 $I$ 上一致，则拉普拉斯唯一性给出同一体积律。在正体积部分，有限速率之和的对数仍是 $w=\sqrt v$ 的偶函数，而 $\log M(\pm h w)$ 的首个非零奇次系数可辨号。两个紧集因此不交。固定 $X$ 时，最小距离随速率个数增长的最优渐近阶仍待确定。
+
+## A.12 有限相位窗的阈值偏移与带宽切换 {#sec-ou-appa-phase-window-thresholds}
+
+[第 3.4 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4)选取了第 11422 至 11440 个正零点。同一窗口也可校准[共享算术钟](ch12-shared-arithmetic-clock.md#sec-ch12)的读数误差。取 $A=\gamma_{11431}$，把等权分布的前两次读数作为输入，再让十九个零点的非负权重自由变化，要求总权为一并复现这两次读数。第三次读数的下界在第 11422、11434、11435 个零点上取到，上界在第 11427、11428、11440 个零点上取到。Arb 区间运算逐一核对了全部 $969$ 个三点支撑，所得上下界相差约 $4.52569\times10^{-12}$。整段共享同一编码 $\lfloor 2^{36}F(3)\rfloor=6871704241$，第 37 位在两端不同。
+
+若前两次读数各有至多 $\varepsilon$ 的独立绝对误差，达到编码上边界所需的最小 $\varepsilon$ 介于 $4.83845210063719\times10^{-12}$ 与 $4.83845210063721\times10^{-12}$ 之间。在上界的三个零点上用 $1,k_1,k_2$ 线性插值 $k_3$，所得平面在窗口内其余零点上严格高于 $k_3$。第一次读数下移、第二次读数上移相同的临界量时，三个插值点的权重仍严格为正，第三次读数恰到下一编码。下面考察同一窗口的完整费耶尔读数与中点读数首次超过占据对角的半径。[区间证书与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262310998)
+
+采用局部调和权，将 $\gamma_j/(1/4+\gamma_j^2)$ 在十九零点窗内归一化，并以相应的占据对角为阈值。在 $\eta=10^{-3}$ 时，完整读数与仅保留对角及中点配对的读数分别首次严格过阈于 $111532$ 和 $111535$。把带宽降至 $0.000999992750$ 的过程中，完整读数先切换，次序与等权情形相反。两处临界带宽分别为 $\eta_I^{\mathrm{harm}}\in(0.000999997267,0.000999997268)$ 与 $\eta_J^{\mathrm{harm}}\in(0.000999992819,0.000999992820)$。在 $\eta\le\eta_I^{\mathrm{harm}}$ 时，完整读数的首过半径升至 $111533$。在 $\eta\le\eta_J^{\mathrm{harm}}$ 时，中点读数的首过半径升至 $111536$。两次切换之间（$\eta_J^{\mathrm{harm}}<\eta\le\eta_I^{\mathrm{harm}}$），首过半径只差两个单位，整线孤立配对依旧相同。[局部调和权区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241230555)
+
+让权重从等权向局部调和权 $q_j$ 线性变化，取 $p_j(\lambda)=(1-\lambda)/19+\lambda q_j$，并以相应的占据对角 $B(\lambda)$ 作阈值。从 $10^{-3}$ 向下调带宽时，切换次序首次反转于 $\lambda_*\in(0.0698340625,0.06983421875)$。在 $0\le\lambda<\lambda_*$ 时，中点读数 $J_\eta$ 先切换。到 $\lambda=\lambda_*$，它在起始带宽、半径 $111526$ 处等于阈值，首次严格过阈的起点半径因而升至 $111527$，完整读数 $I_\eta$ 转而先切换。[首次反转的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241398183)
+
+当 $J_\eta$ 的起点半径仍为 $111527$ 时，$I_\eta$ 的起点半径在 $\alpha\in(0.12207199,0.12207204)$ 处升至 $111522$，仍是 $I_\eta$ 先切换。到 $\beta\in(0.1341334765625,0.134133515625)$，$I_{10^{-3}}(111522)$ 降至 $B(\beta)$，起点半径升至 $111523$，由 $J_\eta$ 先切换的次序恢复。[完整读数跳变的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241612699)
+
+随后 $I_\eta$ 的起点半径保持在 $111523$。中点读数的起点半径升至 $111528$ 与 $111529$ 时，仍是 $J_\eta$ 先切换。到 $\lambda=\chi\in(0.4121722900,0.4121722925)$，$J_{10^{-3}}(111529)$ 降至 $B(\chi)$，起点半径升至 $111530$，于是 $I_\eta$ 先切换。这个次序保持到下一次完整读数的起点半径跳变。设 $\lambda_d\in(0.418858349609375,0.4188583740234375)$ 为 $I_{10^{-3}}(111523)=B(\lambda_d)$ 的边界，则从 $\lambda_d$ 起，$I_\eta$ 的起点半径升至 $111524$，$J_\eta$ 仍从 $111530$ 起步并恢复先切换，直至 $\lambda=0.420$。区间算术在整个比较范围内严格分开两处临界带宽，整线孤立配对始终相同。[中点读数跳变的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241765575) [完整读数升至 $111524$ 的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241915865)
+
+固定局部调和权，把共同阈值提高到 $B+\epsilon$，其中 $0\le\epsilon\le4\times10^{-10}$。在起始带宽 $0.001$，完整读数的首过半径从 $111532$ 升至 $111533$，再升至 $111534$，两处临界偏移量分别在 $(8.3834,8.3835)\times10^{-11}$ 和 $(2.2458,2.2459)\times10^{-10}$ 内。中点读数从 $111535$ 升至 $111536$，临界偏移量在 $(2.2057,2.2058)\times10^{-10}$ 内。各临界值都是原起始半径上的读数减去 $B$，等号处已取较大半径。把带宽降至 $0.000999988$ 时，两种读数对每个偏移量都在带宽区间内部切换。球算术表明，各起始半径上的读数随带宽严格增大，并且在下端点低于它适用的最低阈值。[端点余量的区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7248717635)
+
+记 $h=0.001$、$\ell=0.000999988$、$a=I_h(111532)-B$、$b=J_h(111535)-B$。当带宽从 $0.001$ 降至 $0.000999988$ 时，只有在 $a\le\epsilon<b$ 时中点读数先完成第一次切换，在其余偏移量上则是完整读数先切换。在中点读数先切换的范围内，同一带宽下，$I_\eta(111533)-J_\eta(111535)$ 在包含两处临界带宽的区间 $[0.000999995,0.001]$ 内始终大于 $3.57\times10^{-12}$。两个读数的带宽导数均小于 $0.031$，所以这两处临界带宽相差超过 $1.15\times10^{-10}$。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3190)
+
+在上述偏移范围内，第一次与第二次切换的次序可以不同。当 $a\le\epsilon<b$ 时，完整读数与中点读数的起始半径分别为 $111533$ 和 $111535$。把带宽从 $h$ 降到 $\ell$，中点读数先完成第一次切换。若 $\epsilon\ge d=J_\ell(111536)-B\approx1.273323064\times10^{-10}$，两个读数都会完成第二次切换，此时完整读数先切换，两处临界带宽相差超过 $2.48\times10^{-9}$。在 $\epsilon=d$ 处，中点读数恰在 $\ell$ 切换，因为等于阈值不算严格通过。若 $a\le\epsilon<d$，完整读数仍会完成第二次切换，而中点读数在 $\ell$ 处仍以 $111536$ 为首过半径。整线积分始终只保留同一非对角碰撞。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3216)
+
+同一区间 $a\le\epsilon<b$ 内，将带宽降至 $\ell$。若阈值低于 $I_\ell(111535)$，完整读数恰有两次切换，首过半径为 $111535$。阈值达到或超过 $I_\ell(111535)$ 则恰有三次切换，首过半径为 $111536$，相等时第三次切换恰在 $\ell$ 发生。半径 $111536$ 的读数随带宽严格递增，即使在 $\ell$ 处也比阈值区间的上端高出 $1.77569\times10^{-10}$ 以上。[首过半径区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3292#issuecomment-7250260870)
+
+保持十九零点的局部调和权，单独把共同阈值从 $B$ 降为 $B-\delta$，其中 $0\le\delta\le6\times10^{-11}$。在起始带宽 $0.001$ 下，只有当 $\delta$ 超过 $\delta_I=B-I_{0.001}(111531)\in(2.762,2.764)\times10^{-12}$ 时，完整读数的首过半径才从 $111532$ 降至 $111531$。同样，只有当 $\delta$ 超过 $\delta_J=B-J_{0.001}(111534)\in(5.481,5.483)\times10^{-11}$ 时，中点读数的首过半径才从 $111535$ 降至 $111534$。在两个边界上，较小半径处的读数恰等于阈值，因而首过半径仍取较大值。
+
+将带宽降至 $0.000999988$，在 $0\le\delta\le\delta_J$ 时完整读数先切换，在 $\delta_J<\delta\le6\times10^{-11}$ 时中点读数先切换。两种读数在各自的起始半径处均随带宽严格递增，并在区间内各一次达到阈值。比较同一带宽下的两个读数时，共同阈值抵消。只有中点读数的起始半径降至 $111534$ 后，它才在整个带宽区间内低于相应的完整读数，因此缩窄带宽时先达到阈值。整线积分在这一带宽区间内仍只有同一中点碰撞。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7248481700)
+
+回到未作偏移的占据对角阈值。接近纯调和权时，完整读数仍先切换。令 $\lambda$ 为等权与局部调和权线性混合中的调和比例，沿用对应的占据对角作严格阈值。在 $0.980\le\lambda\le1$ 内，中点读数在带宽 $0.001$ 下的首过半径恒为 $111535$。完整读数的首过半径在唯一的 $\lambda_h\in(0.9988720343046,0.9988720343048)$ 处从 $111531$ 升至 $111532$，因为此时 $I_{0.001}(111531)$ 恰好等于阈值。带宽由 $0.001$ 降至 $0.000999988$ 时，完整读数在跳变前、取等处和跳变后都先切换。在整个带宽区间，以各自的起点半径比较，中点读数在跳变前比完整读数高出 $2.21\times10^{-10}$ 以上，自取等起仍高出 $1.35\times10^{-10}$ 以上。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7247844368)
+
+固定十九零点窗内归一化的局部调和权，以 $B+\epsilon$ 为共同阈值。令 $h=0.001$、$\ell=0.000999988$，取 $I_h(111530)-B\le\epsilon<I_\ell(111540)-B$。带宽由 $h$ 降到 $\ell$ 时，整线积分始终只含同一组额外配对，两个有限读数的首过半径却可以有不同的切换次数。区间算术给出相关整数半径上两个读数的带宽导数均为正。对读数 $X=I,J$，半径 $r$ 恰在 $X_\ell(r)-B\le\epsilon<X_h(r)-B$ 时退出首过判定。左端取等时恰在终点切换，右端取等时在起点已经不过阈。两种 Arb 展开均给出切换次数之差（完整减中点）的锐界 $-2$ 和 $2$。如取 $\epsilon=10^{-9}$，完整读数的首过半径始终为 $111538$，中点读数则从 $111538$ 两次切换至 $111540$。[区间证书、取等区间与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3366#issuecomment-7251043392)
+
+回到纯局部调和权（$\lambda=1$），容许阈值在占据对角附近变化。记 $L_r=I_{0.000999988}(r)$、$H_r=I_{0.001}(r)$。对 $[H_{111530},L_{111540})$ 内的任意严格阈值，把带宽由 $0.001$ 降到 $0.000999988$ 时，完整读数的首过半径至多切换三次（区间算术证书）。半径 $r$ 恰在阈值落入 $[L_r,H_r)$ 时失去首过资格，因为读数随带宽严格递增，而等于阈值就已不再严格过阈。按两端读数的次序计算这些区间的重叠，恰有三次切换的阈值为 $[L_{r+2},H_r)$，其中 $r=111531,111532,111533,111534$。当阈值落在 $[H_{111537},L_{111538})$ 内时，首过半径始终是 $111538$。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3323) 固定十九零点窗内归一化的局部调和权，以 $B+\epsilon$ 为共同阈值。令 $h=0.001$、$\ell=0.000999988$，取 $I_h(111530)-B\le\epsilon<I_\ell(111540)-B$。带宽由 $h$ 降到 $\ell$ 时，整线积分始终只含同一组额外配对，两个有限读数的首过半径却可以有不同的切换次数。区间算术给出相关整数半径上两个读数的带宽导数均为正。对读数 $X=I,J$，半径 $r$ 恰在 $X_\ell(r)-B\le\epsilon<X_h(r)-B$ 时退出首过判定。左端取等时恰在终点切换，右端取等时在起点已经不过阈。两种 Arb 展开均给出切换次数之差（完整减中点）的锐界 $-2$ 和 $2$。如取 $\epsilon=10^{-9}$，完整读数的首过半径始终为 $111538$，中点读数则从 $111538$ 两次切换至 $111540$。[区间证书、取等区间与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3366#issuecomment-7251043392)
+
+第 11422–11440 枚零点的有限读数还可用来衡量阈值误差（区间证书，`CERT`）。沿用窗内归一化的局部调和权，将带宽从 $h=0.001$ 降至 $\ell=0.000999988$。记 $H_R(T)=R_h(T)-B$ 与 $L_R(T)=R_\ell(T)-B$，其中 $R=I$ 是完整读数，$R=J$ 是中点读数，$B$ 是占据对角。两种读数各自使用阈值 $B+\varepsilon_R$，并要求两种实际偏移 $\varepsilon_R$ 都落在 $[H_I(111530),L_I(111540))$ 内。半径 $T$ 在降带宽时退出严格过阈的条件是 $\varepsilon_R\in[L_R(T),H_R(T))$。这个区间包含在终点带宽处恰好等于阈值的情形，排除起始带宽处已等于阈值的情形。
+
+在上述偏移范围内，完整读数切换零至三次，中点读数切换一次或两次。因此完整读数比中点读数多切换两次时，两者的次数只能是 $(3,1)$。少切换两次时只能是 $(0,2)$。若两种偏移各自可在同一个闭区间 $[c-r,c+r]$ 内独立变化，这个闭区间就必须落在两种次数都保持固定的某个共同区间 $[a,b)$ 内。取 $c$ 为区间中点可容许任意 $r<(b-a)/2$。右端点的次数会改变，因而闭区间的半径取不到上确界。
+
+多切换两次时，最宽的共同区间是 $[H_J(111534),H_I(111531))$，半宽在 $[2.602645,2.602646]\times10^{-11}$ 内。少切换两次时，共同区间是 $[H_I(111537),L_I(111538))$，半宽在 $[1.377048,1.377049]\times10^{-11}$ 内。无论如何选择共同的标称偏移 $c$，两种偏移若各可能有 $5\times10^{-11}$ 的误差，就无法保证任一方向的两次切换差。[区间证书与复算](https://github.com/the-omega-institute/trureturing-books/issues/3408#issuecomment-7251555039)
+
+### 正权采样下的中点配对消去 {#sec-ou-appa-midpoint-cancellation}
+
+沿用 [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4) 的第 $11427$、$11431$、$11436$ 枚正零点和频差 $\Delta$。由第三章的 [@thm-ou-ch03-imported-rh] 得到单位相位表示。以下书面推导只需 $\Delta>0$。设 $\mu$ 是支撑于 $[-T,T]$ 的非负概率测度，采样时刻可取实数。响应 $K(x)=\int e^{itx}\,d\mu(t)$ 满足 $K(0)=1$ 与 $K(-x)=\overline{K(x)}$，故只需考察正频差。对整数 $m\ge1$，要求 $K^{(k)}(\Delta)=0$（$0\le k<m$）。最小半径和达到它的唯一测度为
+
+$$
+\begin{aligned}
+T_m &= \frac{m\pi}{2\Delta}, \qquad t_j=\frac{(2j-m)\pi}{2\Delta},\\
+\mu(\{t_j\}) &= 2^{-m}\binom{m}{j} \qquad (0\le j\le m).
+\end{aligned}
+$$
+
+这里借用斯捷潘诺夫方法中让辅助函数及其低阶导数同时为零的一步。写 $y=\Delta t$、$y_j=\Delta t_j$，消去条件等价于 $\int (\Delta t)^k e^{i\Delta t}\,d\mu(t)=0$（$0\le k<m$）。若 $T\le T_m$，在 $[-m\pi/2,m\pi/2]$ 上取 $Q(y)=\prod_{j=1}^{m-1}(y-y_j)$。偶数 $m$ 用 $Q(y)\sin y$，奇数 $m$ 用 $Q(y)\cos y$。每个内节点处两个因子同时变号，端点也是零点。乘以适当的总符号后，乘积非负且仅在 $y_j$ 为零。因为 $Q$ 的次数为 $m-1$，消去条件使这个乘积关于采样测度的积分为零，故所有质量都在节点上。
+
+将节点质量记为 $w_j$，利用 $e^{iy_j}=e^{-im\pi/2}(-1)^j$，得到 $\sum_j(-1)^j w_j y_j^k=0$（$0\le k<m$）。互异节点的 Vandermonde 矩阵给出秩 $m$，等距节点的 $m$ 阶有限差分消去所有次数小于 $m$ 的多项式，因而得到唯一归一化解 $w_j=2^{-m}\binom{m}{j}$。两个端点都有正权重，所以半径不能再短。二项式展开给出该测度的 $K(x)=\cos^m(\pi x/(2\Delta))$，在 $\Delta$ 恰有 $m$ 重零点。[RH 导读 §3.1 的高重数方法](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov)
+
+也可用格拉姆矩阵检查保留下来的信号。以 $L^2(\mu)$ 中的常函数作参考，取 $v_k(t)=(t/T_m)^k e^{i\Delta t}$（$0\le k<m$）为干扰方向。令 $G$ 为这些方向的格拉姆矩阵，$b$ 为它们与参考函数的内积列。当 $G$ 正定时，减去干扰方向的线性组合后，最小平方残差是舒尔补 $1-b^*G^{-1}b$。在上述节点上，Vandermonde 秩保证 $G$ 正定，消去条件使 $b=0$，故单位参考信号完整保留。[《OMEGA MATH》§12.3 的舒尔补配方](https://github.com/the-omega-institute/trureturing-books/blob/8858ea5af63af2fff72299b73955439e97b4d856/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity)
+
+区间计算给出 $\Delta\approx1.6812114283932192\times10^{-6}$，故 $T_1\approx934324.083376$、$T_2\approx1868648.166752$。若三枚输入高度各自独立允许误差至多 $r$，则频差可移动至多 $4r$。保持按名义 $\Delta$ 选定的时刻与权重，当 $0\le r\le\Delta/4$ 时，最坏残余振幅为 $\sin^m(2\pi r/\Delta)$，取各高度误差区间的适当端点即达到上界。二重消去时，要使残余振幅至多 $10^{-8}$，可取 $r\le\Delta\arcsin(10^{-4})/(2\pi)\approx2.6757310965732\times10^{-11}$。[零点区间、精确有限差分与格拉姆矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7261944445)
+
+若目标是在整个漂移带内压低响应，设实际频差满足 $|x-\Delta|\le\epsilon$，其中 $0<\epsilon<\Delta$。仍要求 $K(\Delta)=0$，并取 $\pi/2\le a=\Delta T\le\pi$。在满足这些条件的非负概率测度中，最小的带内最大振幅为
+
+$$
+\frac{\cos((\Delta-\epsilon)T)-\cos a}{1-\cos a}.
+$$
+
+取 $q=1-\epsilon/\Delta$、$u=\cos(\Delta|t|)$。函数 $f(u)=\cos(q\arccos u)$ 在 $[\cos a,1]$ 上严格凹。写 $u=\cos y$，则导数 $q\sin(qy)/\sin y$ 随 $y$ 增大而增大，因为 $y\cot y$ 在 $(0,\pi)$ 上严格递减。由于 $\int u\,d\mu=0$，将 $f$ 的端点连弦积分，得到 $\operatorname{Re}K(\Delta-\epsilon)$ 的下界，即上式。$-T$、$T$ 两端各赋权 $1/[2(1-\cos a)]$，剩余权重放在 $0$，便在左端频差达到该下界。对 $0\le b\le\epsilon T$，由 $\cos a\le0$ 和 $\sin a,\sin b\ge0$ 得 $|\cos(a+b)-\cos a|\le\cos(a-b)-\cos a$，右边随 $b$ 增大。因此左端频差也是三点方案在整个误差带上的最坏情形。
+
+例如，要求频差漂移至多 $5\%$ 时，残余振幅至多为参考信号的 $1\%$。最优误差随可用半径增大而不增。区间计算在半径 $1837315.8546057235147$ 与 $1837315.8546057235149$ 处分别给出大于和小于 $0.01$ 的误差，夹住实数时刻的最小半径。限制时刻为整数时，半径 $1837315$ 的最优误差约为 $0.0100001029707020$，而 $1837316$ 处的三点方案给出约 $0.00999998248155974$，所以最小整数半径是 $1837316$。整数时刻的高重数消去仍需另求一般的最小半径。[漂移带推导与相邻整数半径的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7261976501)
+
+同一频差也可在整数时刻精确消去。连续时间的下界向上取整，给出一至四重消去所需的半径下界 $934325,1868649,2802973,3737297$。这四个下界均可达到。把所选正整数时刻与其相反数等权配对，再用零时刻（如选入）及各对的总质量作为未知量。令 $x_j=\Delta t_j$，第 $k$ 条消去方程的系数为 $x_j^k\cos(x_j+k\pi/2)$。在各例选取 $m+1$ 个非负时刻，逐列删去后所得子式带交错号同号且严格离零，归一化即为正权。该取整结论经这三枚零点的区间证书验证，一般整数采样的最小半径仍待求定。[一至四重的精确整数证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262048527)
+
+单个近中点的消去只控制一个频差。对编号 11422 至 11440 的整窗，写 $z_i(t)=e^{it\gamma_i}$。四阶读数用到无序相位乘积 $z_i z_j$（允许 $i=j$），称为占据相位。全部 190 个占据频率 $\gamma_i+\gamma_j$ 已逐项验证互异。若要求每对不同占据的交叉读数都为零，可从上面的二重采样出发，对其余每种非零频差 $d$ 卷积一项在 $\pm\pi/(2|d|)$ 各取一半的时间分布（$d$ 与 $-d$ 共用一项）。各项都在所针对的频差处乘零，在零频处乘一。区间求和给出一个实数采样半径小于 $1884849$ 的充分构造。[整窗的频差与半径证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262048527)
+
+时刻数受另一项约束。把常函数 $1$ 和所有 $z_i\overline{z_j}$（$i\ne j$）放入一个格拉姆矩阵。两个相位比的内积等于一对占据相位 $z_i z_l$、$z_j z_k$ 的交叉读数。与常函数配对时，可在分子和分母同时乘上同一个零点相位，仍得到不同占据的交叉读数。不同的相位比因此正交，每个函数的平方范数都是一。若用 $s$ 个实数时刻采样，该矩阵可由 $s$ 行的加权相位矩阵生成，故 $s\ge 1+19\cdot18=343$。若恰有 343 个时刻，方阵的行也须正交归一，因此各时刻等权。对任意两个时刻之差 $v$，行内积为零要求 $\left|\sum_i e^{iv\gamma_i}\right|^2=18$。能否在这个零点窗用 343 个时刻实现所有条件仍待确定。[《OMEGA MATH》的格拉姆正性](https://github.com/the-omega-institute/trureturing-books/blob/8858ea5af63af2fff72299b73955439e97b4d856/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md) · [整窗的秩证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262096836)
+
+如果只要求每对不同占据的交叉振幅至多为 $\epsilon$，同一矩阵 $G$ 的对角元仍为一，每个非对角元的模至多为 $\epsilon$。记 $D=343$。对非零本征值使用 Cauchy–Schwarz 不等式，得到
+
+$$
+s\ \ge\ \frac{(\operatorname{tr}G)^2}{\operatorname{tr}(G^2)}
+\ \ge\ \frac{D}{1+(D-1)\epsilon^2}.
+$$
+
+逐对容差为 $1\%$ 时仍至少要 332 个时刻。这里的误差逐对约束占据交叉振幅。若只对加权四阶和给定容差，各交叉项可相互抵消，需要另作估计。以上支撑数界是基于经典 RH 单位相位与已核对频差的手工推导。[逐对误差与同时高重数消去的证书](https://github.com/the-omega-institute/trureturing-books/issues/3968#issuecomment-7262096836)

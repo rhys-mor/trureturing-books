@@ -7,6 +7,8 @@
 - [第一章 十九点贝伦德球壳与二十二独立频率](ch01-behrend-shell-and-frequencies.md)
 - [第二章 四元数双时钟、非交换逆谱与零点哈尔积分](ch02-quaternion-clocks-and-haar-zeros.md)
 - [第三章 黎曼零点谱底座：费耶尔碰撞、兰道围道与候选零点窗](ch03-riemann-zeros-fejer-and-landau.md)
+  - [3.2.1 零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)
+  - [3.4.1.1 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
@@ -29,6 +31,7 @@
 # 第四卷 第四问：离散雷吉引力、诱导牛顿常数与暗能量
 
 - [第十章 四维单纯形雷吉作用、自旋二传播子与有限铰链负载](ch10-regge-gravity-and-spin2.md)
+  - [10.3 有限铰链负载的算术障碍、整数基态与三阶曲率检验](ch10-s03-finite-hinge-loads.md)
 - [第十一章 诱导引力、四层热核真空配平与暗能量敏感性](ch11-induced-gravity-and-dark-energy.md)
   - [SU(567) 母群谱的牛顿标定与真空曲率](ch11-parent-spectrum-calibration.md)
   - [11.4 第四问诚实总账：模型内已证与第一性原理缺口](ch11-04-gravity-balance-sheet.md)
@@ -45,12 +48,18 @@
 
 - [终章 为什么零圆满比假大统一更有力量](coda.md)
 - [附录 A 复算仓库结构、核心脚本与证书索引](appendix-a.md)
+  - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
+  - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
   - [CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md)
+  - [CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md)
+  - [CM 格 Schur 证书与逆界](appendix-b-cm-schur-inverses.md)
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
 - [附录 F 有限谱的热迹与真空读数歧义](appendix-f.md)
+  - [F.4 更早热迹的有限上限修正](appendix-f-finite-cap-heat-traces.md)
+  - [平滑暴露与真空、牛顿混合读数](appendix-f-smooth-exposure-and-mixed-readings.md)

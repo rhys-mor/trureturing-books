@@ -28,7 +28,7 @@ $$
   - **正交辅助电流支**。在该扩张的共同标量交换核下，两支源的正交性使六维交换项精确相消。要把这种消去提升为全阶重子三元选择定则，还需第 9.4.3 节的精确对称条件。
   - **平行辅助电流支**。取两支源平行会产生非零的六维 $QQQL$ 项，其无量纲威尔逊因子至少约为 $0.03144$。
 
-联合零点同时命中能量真空、三项物理窗和百万分之二级的夸克混合，却仍允许这两种有不同六维交换系数的紫外扩张。
+联合零点落在三个物理窗内。其 $105$ 圈作用比同高度的自由真空高 $4.857224 \times 10^{-8}$，而 $|V_{ub}|^2$ 和带符号的 $J$ 与参考值的相对偏差均小于百万分之二。在这一背景上，两支紫外扩张给出不同的六维交换系数。
 
 两支的差别可以压缩为一个复数，即两个辅助电流方向的重叠 $c = g_L^\dagger g_D$：正交支取 $c = 0$，平行支取 $|c| = 1$，一维辅助空间只能实现后者。在共同标量核下，交换项的取向依赖恰由 $c$ 给出。
 
@@ -93,7 +93,7 @@ $$
 
 线性组合施于联合读数，条件因子先相乘再取期望。两个中性站即可读出 $d_n=\mathbb E[b^n]$。将上式取共轭、除以 $15$，再配上中性因子 $x^{2n-2}$，便可读出 $c_n=\mathbb E[b^nJ^4]$，其中 $1\le n\le4$。例如，读 $c_4$ 时两个中性站各提供一个 $x^3$。物理应用仍须从原弧场作用导出共享抽样与校准，并将交换振幅和独立接触项共同匹配到 $c_6$。[三站读数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7251476907)
 
-在精确锁定 $\operatorname{Re}\mathbb E[J^3b^2]=d_2$ 时，非零谱的相位只能落在三个三次单位根上。四对读数于是约束每根的质量。例如，取 $(d_1,d_2,d_3,d_4)=(1/4,1/8,5/64,7/128)$ 及 $c_n=3d_n/8$。此时 $J=1$ 的质量至少为 $7/18$，已超过三根等重所允许的 $1/3$。即使调节零谱相位使第四谐波消失，转过三分之一圈仍会产生至少 $1/3$ 的总变差距离。[原子构造、取等情形及第八和第十二谐波的可行圆盘](appendix-a.md#sec-ou-appa-baryon-moment-certificate)
+在精确锁定 $\operatorname{Re}\mathbb E[J^3b^2]=d_2$ 时，非零谱的相位只能落在三个三次单位根上。四对读数于是约束每根的质量。例如，取 $(d_1,d_2,d_3,d_4)=(1/4,1/8,5/64,7/128)$ 及 $c_n=3d_n/8$。此时 $J=1$ 的质量至少为 $7/18$，已超过三根等重所允许的 $1/3$。即使调节零谱相位使第四谐波消失，转过三分之一圈仍会产生至少 $1/3$ 的总变差距离。[原子构造、取等情形及第八和第十二谐波的可行圆盘](appendix-a-core-replay-certificates.md#sec-ou-appa-baryon-moment-certificate)
 
 将此检验用于物理模型，仍须从原配分函数导出同一电流的中性和带荷读数，并将归一化交换振幅与独立接触项共同匹配到维六威尔逊系数 $c_6$。
 
@@ -117,11 +117,15 @@ $$
 
 当 $N\ge3$ 且隐状态至多有三种时，三站是锐界。看一个所有单站和两站都通过的例子。三个隐状态的权重取 $1/4,3/8,3/8$，取向参数 $z$ 依次为 $1,(-1+2i)/3,(-1-2i)/3$。各站给定 $z$ 后独立，条件相位密度为 $1+(z e^{-i\theta}+\bar z e^{i\theta})/4$，处处至少为 $1/2$。对隐状态取平均得 $\mathbb E z=\mathbb E z^2=0$，所以单站和两站的带荷矩全为零。但 $\mathbb E[z|z|^2]=1/9$，三站频率 $(1,1,-1)$ 的矩为 $1/576$，共同转过三分之一圈便改变它。
 
-为何三站足够？把每个傅里叶读数在各隐状态的条件期望写成向量。单站检验使带荷向量的加权均值为零，因此在三种隐状态上只剩一个二维复空间。不同站的两个荷一向量在双线性配对 $\mathbb E[xy]$ 下正交。若至少三站能带荷，这些向量必同属一条满足 $\mathbb E z^2=0$ 的直线。三站检验又给出 $\mathbb E[z|z|^2]=0$，从而 $|z|$ 为常数。此时三个隐值等权排列成正三角形，每个总荷非零的联合矩都消失。若仅一站或两站能带荷，其他站的中性向量只须在三个隐值上比较，三站检验仍足够。对一般的 $r\ge2$，按总荷分组计数可把上界降到 $\lfloor(3r-1)/2\rfloor$ 站；另有正密度例子需要整整 $r$ 站，其中可以包含中性读数。[三站锐界、退化情形与一般站数界](https://github.com/the-omega-institute/trureturing-experiments/blob/689504952cff67dc198284dc47d58df280efa067/experiments/ch39-omega-research/replay/ch39-proton-three-hidden-states.md)
+为何三站足够？把每个傅里叶读数在各隐状态的条件期望写成向量。单站检验使带荷向量的加权均值为零，因此在三种隐状态上只剩一个二维复空间。不同站的两个荷一向量在双线性配对 $\mathbb E[xy]$ 下正交。若至少三站能带荷，这些向量必同属一条满足 $\mathbb E z^2=0$ 的直线。三站检验又给出 $\mathbb E[z|z|^2]=0$，从而 $|z|$ 为常数。此时三个隐值等权排列成正三角形，每个总荷非零的联合矩都消失。若仅一站或两站能带荷，其他站的中性向量只须在三个隐值上比较，三站检验仍足够。对一般的 $r\ge2$，按总荷分组计数先把初步上界降到 $\lfloor(3r-1)/2\rfloor$ 站；另有正密度例子需要整整 $r$ 站，其中可以包含中性读数。[三站锐界、退化情形与一般站数界](https://github.com/the-omega-institute/trureturing-experiments/blob/689504952cff67dc198284dc47d58df280efa067/experiments/ch39-omega-research/replay/ch39-proton-three-hidden-states.md)
 
 对至多四个隐状态，最坏恰需 $\min(N,4)$ 站。一般上界只把潜在反例缩到五站。在最小的五站带荷乘积中，按总荷累加的维数估计迫使至少四个因子同为荷一，必要时先将全部频率取负。这些因子的条件均值向量在三维零均值空间中两两满足 $\mathbb E[xy]=0$。至少三个向量必正比于同一个 $z$，且 $\mathbb E z^2=0$。三站和四站的检验进一步迫使 $z^2$ 正比于 $\bar z$。于是可把两个荷一因子替换成原有一站上的共轭读数，总荷模三不变，站数却减少一，排除了最小五站反例。
 
 四站的必要性只需一个带荷位置即可演示。令隐值 $h=0,1,2,3$ 的权重为 $\binom3h/8$；给定 $h$ 后各站独立，首站密度为 $1+(-1)^h\cos\theta/2$，其余三站均为 $1+h\cos(3\theta)/6$。各密度至少为 $1/2$。少观察任何一个中性站，交错二项式和只作用于次数至多为二的多项式，结果为零。观察全四站时，频率 $(1,3,3,3)$ 的联合矩为 $-1/9216$。该例区分了需要同时观测的站数与带非零模三荷的站数。[四隐状态推导与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/08636e5f1a6fd703af3f27d716e1e0c906de2162/experiments/ch39-omega-research/replay/ch39-proton-four-hidden-states.md)
+
+**更紧的隐状态站数界（PROVED）。** 对异质条件乘积律，最坏情形的锐界为 $B(5)=5$、$B(6)=6$、$B(7)=7$ 与 $B(8)=8$，改进了上文的初步维数上界。取最小带荷见证中中性傅里叶读数复张成空间里的实值元，减去其最小值并用所得非负函数重加权隐状态；迭代可去掉 $m$ 个中性因子及至少 $m$ 个隐状态，并保留一个全带荷最小见证。至多六种隐状态的全带荷情形可用成对正交、三站与四站检验及共线零范向量的荷分次排除，七种与八种隐状态则由二维乘积空间与连续幂窗的 Vandermonde 分离排除。对任意 $r\ge5$，一般上界再降二至 $\lfloor(3r-1)/2\rfloor-2$。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
+
+**任意隐状态数的异质见证（PROVED）。** 取 $r=n+1$ 个状态，权重为 $2^{-n}\binom nh$。带荷站点相对于 Haar 测度的条件密度为 $1+(-1)^h\cos\theta/2$，其余 $n$ 个中性站点各取 $1+h\cos(3\theta)/(2n)$。含 $k$ 个中性站点的带荷谐波所对应的隐状态求和正比于 $\sum_h(-1)^h\binom nh h^k$。当 $k<n$ 时该和为零，当 $k=n$ 时等于 $(-1)^n n!$。故 $B(r)\ge r$ 对 $r\ge2$ 成立。结合先前的上界，得到 $9\le B(9)\le11$ 与 $10\le B(10)\le12$。 [#3774](https://github.com/the-omega-institute/trureturing-books/issues/3774#issuecomment-7259476625)
 
 如果给定隐状态后，各站都从同一个相位分布 $P$ 独立取样，所需站数还能直接用隐状态数 $r$ 控制。设混合律 $\Lambda$ 至多给 $r$ 个不同的 $P$ 分配正权重，且 $N\ge r$。只要一份完整的 $r$ 站边缘分布在共同三分之一转下不变，转动也保持各个条件分布及其权重组成的集合，因而任意阶的联合律都不变。这里每个 $P$ 可以是离散、连续或奇异分布。原初弧相位是否具有这种重复取样表示仍待推导。
 
@@ -157,7 +161,26 @@ b_0\le M\sum_{k>0}d_k|b_k|\le M\bigl[(\sum_j d_j|a_j|)^2-b_0\bigr]\le MSb_0.
 $$
 取等时 $|a_j|\propto d_j$，而 $b_1$ 中的正平方项与相邻乘积迫使各系数同号，故 $p$ 正比于 $P=\sum_{j=0}^N d_j\chi_j$，且上述各 $m_j$ 均等于 $-1/S$。由《OMEGA 数学》§11.3 的特征标正交式，$P$ 对 $t$ 的 Haar 律 $\nu$ 再生端点 $4$ 处的值。因此 $P$ 对 $(4-t)d\nu$ 下的低次多项式正交，并有 $N$ 个内点单根。以这些根及 $4$ 插值时，除以 $(t-4)P$ 所得商项的积分为零，故求积精确到 $2N$ 次。积分插值基函数的平方给出正权，端点权为 $1/(1+S)$。删去端点并重新归一化即达下界，节点和矩唯一确定该角律。对可独立探测的实对称无迹等对角双核，按 $(23,31,12)$ 排列非对角元并取两组三元组的叉积 $c$。若 $c$ 有垂直于循环轴的分量，则 $N\ge2$ 时至多 $N$ 阶联合矩可检出此界。交换子和 $F(x)=x\cdot(Hx\times Kx)$ 的调和部分分别给出自旋 $1$ 和 $3$ 的见证。取两核的一个线性组合，使其非对角三元组 $u\perp c$ 同时含零与非零坐标，记对应二次型为 $f$。在循环排列的 $n_i=e_{i+1}+\mathrm i e_{i+2}$ 上，$f(n_i)=2\mathrm i u_i$，$F(n_i)=-2(c_{i+1}-\mathrm i c_{i+2})$。对 $k\ge1$，$f^k$ 与 $Ff^k$ 在这些点上都有零值与非零值，最高调和分量保留这些取值，分别给出 $k$ 阶自旋 $2k$ 和 $k+2$ 阶自旋 $2k+3$ 的见证。共轭不变的平均在自旋 $j$ 上乘以 $m_j$，故其循环差范数恰保留原来的 $|m_j|$ 倍。将此界用于质子稳定性，仍须从微观作用导出两路电流、共享转动律与独立读数，并匹配到 $c_6$。
 
-三比值雅可比行列式的 $t^{16}$ 系数只依赖读数点的配位数。回到无瞬子顶点的接触探针。在有限简单图上取各点同参、各边同一标量跳跃 $t$，并沿用上文的 $U,V$，记 $u=t^2U=1/M^2$、$v=t^2V=|F|^2u$。在配位数 $z\ge 1$ 的格点，设 $u,v>0$、$\rho\in[0,1]$，固定 $t$ 对 $(\rho,u,v)$ 求导所得的雅可比行列式在静态极限附近为 $z^2 J^{(2)}_{16}\,t^{16} + O(t^{18})$，$t^8$ 到 $t^{14}$ 的系数恒为零：到 $t^8$ 阶为止，三角形、四边形和邻点的度只沿静态曲线的切向平移读数，只有单键的二阶修正贡献横向分量。两点格系数 $J^{(2)}_{16}$ 有精确闭式，正比于 $\rho^2$ 乘一个不可约多项式；对每个 $\rho \in (0, 1]$，除至多六个 $|F|^2$ 的取值外，首个非零阶恰为 $t^{16}$。改用 $(\rho,U,V)$ 坐标时，链式法则使行列式多出因子 $t^4$，故在同样的非例外参数处，固定 $M$、$|F|$ 与 $\rho$ 取静态极限时，行列式按 $(Mt)^{20}$ 衰减。在 $|F|=1$ 上，正 $\rho$ 中唯一的例外落在 $\rho \in (0.929583,\, 0.929584)$ 内。把同一个跳跃放在十九点壳图 $G_{19}$ 的全部 $135$ 条边上时，四类格点的度为 $10, 14, 16, 18$，系数依次是两点格的 $100, 196, 256, 324$ 倍，所以三个比值在 $G_{19}$ 的每个格点上都在一般点附近局部确定 $\rho$。例外取值与正交支上的首个非零阶仍待判定（[三角形图与三点链上的三比值](https://github.com/the-omega-institute/trureturing-experiments/blob/a6a358f5167c57f3eada67026298cf6327e288cf/experiments/ch39-omega-research/replay/%E4%B8%89%E6%AF%94%E5%80%BC%E5%9C%A8%E4%B8%89%E8%A7%92%E5%BD%A2%E5%9B%BE%E4%B8%8E%E4%B8%89%E7%82%B9%E9%93%BE%E4%B8%8A%E4%BA%8E%E5%8F%82%E6%95%B0%E5%8F%96%E4%B8%89%E5%88%86%E4%B9%8B%E4%B8%80%E4%B8%8E%E4%BA%8C%E5%88%86%E4%B9%8B%E4%B8%80%E5%A4%84%E5%88%B0t16%E9%98%B6%E6%89%8D%E5%B1%80%E9%83%A8%E7%A1%AE%E5%AE%9A%E9%87%8D%E5%8F%A0%E6%A8%A1%E9%95%BF.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/a6a358f5167c57f3eada67026298cf6327e288cf/experiments/ch39-omega-research/replay/ch39-proton-overlap-identifiability-graphs.py)；[配位数律与 $G_{19}$ 的判定](https://github.com/the-omega-institute/trureturing-experiments/blob/df7150304d6bb1c02cc294d03a2808751ccab62f/experiments/ch39-omega-research/replay/%E4%B8%89%E6%AF%94%E5%80%BC%E9%9B%85%E5%8F%AF%E6%AF%94%E8%A1%8C%E5%88%97%E5%BC%8F%E5%9C%A8%E4%BB%BB%E6%84%8F%E6%9C%89%E9%99%90%E5%9B%BE%E4%B8%8A%E7%9A%84t16%E7%B3%BB%E6%95%B0%E4%B8%BA%E9%85%8D%E4%BD%8D%E6%95%B0%E5%B9%B3%E6%96%B9%E4%B9%98%E4%B8%A4%E7%82%B9%E6%A0%BC%E7%B3%BB%E6%95%B0%E4%B8%94%E4%B8%80%E8%88%AC%E5%8F%82%E6%95%B0%E5%A4%84%E9%A6%96%E4%B8%AA%E9%9D%9E%E9%9B%B6%E9%98%B6%E4%B8%BAt16%E7%94%B1%E6%AD%A4%E5%88%A4%E5%AE%9AG19%E5%9B%9B%E7%B1%BB%E6%A0%BC%E7%82%B9.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/df7150304d6bb1c02cc294d03a2808751ccab62f/experiments/ch39-omega-research/replay/ch39-proton-overlap-jacobian-coordination-law.py)）。
+剥离两个已知且不同的带电重极点后，在同一谱单位、归一化和相位约定下比较两路同荷响应。设每路只有一条等质量双粒子割。阈值为 $c>0$ 时，取 $\rho_c(s)=\sqrt{1-c/s}\,L_c(s)^2$（$s>c$），阈值以下为零，其中 $L_c$ 至多一次。令 $X=4\kappa$，假定响应满足三次减除色散式
+
+$$
+F_c(X)=P_c(X)+\int_c^\infty K(s,X)\rho_c(s)\,ds,
+\qquad K(s,X)=\frac1{s+X}-\frac1s+\frac X{s^2}-\frac{X^2}{s^3}=-\frac{X^3}{s^3(s+X)}.
+$$
+
+记 $M_n(c)=\int\chi_nF_c\,dH$。写成 $X=2+2\cos(2\phi)$ 后，$\phi\in[0,\pi]$ 上的哈尔权重为 $dH=(2/\pi)\sin^2\phi\,d\phi$。特征标 $\chi_n=\sin((2n+1)\phi)/\sin\phi$ 由两正弦的积化和差式给出 $\chi_n\,dH=[\cos(2n\phi)-\cos(2(n+1)\phi)]\,d\phi/\pi$，故 $k<n$ 时 $X^k$ 的投影为零。减除后的被积函数在无穷远处一致为 $O(s^{-2})$，可交换积分次序。令 $0<r=r(s)<1$ 满足 $r+r^{-1}=s+2$。将 $(1+r e^{\pm 2i\phi})^{-1}$ 两个因子分别按几何级数展开，得到 $k\ge0$ 时 $\pi^{-1}\int_0^\pi\cos(2k\phi)/(s+X)\,d\phi=r(-r)^k/(1-r^2)$。取相邻余弦积分之差，得 $\int\chi_n/(s+X)\,dH=r(-r)^n/(1-r)$。[《OMEGA 数学》§11.2 的哈尔权重](https://github.com/the-omega-institute/trureturing-books/blob/3a39936de2aa668e833ca7aaae0202500b176164/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)
+
+取 $a=1$、$b=2$、$L_a=s-9/5+i/8$、$L_b=1+2i/15$，始终用同一个实投影 $\Delta(s)=4\operatorname{Im}(\rho_a(s)-\rho_b(s))$。在 $1<s<2$ 时，$\Delta$ 的符号就是 $s-9/5$ 的符号，在 $s=2$ 处仍为正。令 $x=s-2>0$，除去高阈值割的正相空间因子后，所比较的两项均为正，故其差与平方差同号，而
+
+$$
+(x+1)(x+1/5)^2-x(16/15)^2=(x-1/15)(x-1/3)(x+9/5).
+$$
+
+三个变号点是 $s_1=9/5$、$s_2=31/15$、$s_3=7/3$。若从 $N\ge3$ 且高于两路局域多项式 $P_c$ 次数的一阶起，四个连续矩都相等，则对各阶矩差作上述实投影并去掉 $(-1)^{N+j}$，得到 $\int_1^\infty w_N(s)r(s)^j\Delta(s)\,ds=0$（$j=0,1,2,3$），其中 $w_N=r^{N+1}/(1-r)>0$。取节点 $0,r(s_1),r(s_2),r(s_3)$，对应零节点的拉格朗日基多项式为 $p(Y)=\prod_{i=1}^3(1-Y/r(s_i))$。[《OMEGA 数学》§11.3 的拉格朗日基公式](https://github.com/the-omega-institute/trureturing-books/blob/3a39936de2aa668e833ca7aaae0202500b176164/books/omega-math/zh/ch11-pi-free-haar-integration.md#L141)
+
+由 $s=(1-r)^2/r$，$r(s)$ 严格递减。$p(r(s))$ 的三个因子在 $\Delta$ 的变号点依次由负转正，所以 $\int_1^\infty w_Np(r)\Delta\,ds>0$，与四个零积分矛盾。这就以精确读数区分了指定的谱对。有限半径壳仍须从动力学导出割形与复顶点，并独立作低动量匹配以确定局域六维系数 $c_6$ 及电流的相对取向。
+
+三比值雅可比行列式的 $t^{16}$ 系数只依赖读数点的配位数。回到无瞬子顶点的接触探针。在有限简单图上取各点同参、各边同一标量跳跃 $t$，并沿用上文的 $U,V$，记 $u=t^2U=1/M^2$、$v=t^2V=|F|^2u$。在配位数 $z\ge 1$ 的格点，设 $u,v>0$、$\rho\in[0,1]$，固定 $t$ 对 $(\rho,u,v)$ 求导所得的雅可比行列式在静态极限附近为 $z^2 J^{(2)}_{16}\,t^{16} + O(t^{18})$，$t^8$ 到 $t^{14}$ 的系数恒为零：到 $t^8$ 阶为止，三角形、四边形和邻点的度只沿静态曲线的切向平移读数，只有单键的二阶修正贡献横向分量。两点格系数 $J^{(2)}_{16}$ 有精确闭式，正比于 $\rho^2$ 乘一个不可约多项式；对每个 $\rho \in (0, 1]$，除至多六个 $|F|^2$ 的取值外，首个非零阶恰为 $t^{16}$。改用 $(\rho,U,V)$ 坐标时，链式法则使行列式多出因子 $t^4$，故在同样的非例外参数处，固定 $M$、$|F|$ 与 $\rho$ 取静态极限时，行列式按 $(Mt)^{20}$ 衰减。在 $|F|=1$ 上，正 $\rho$ 中唯一的例外落在 $\rho \in (0.929583,\, 0.929584)$ 内。把同一个跳跃放在十九点壳图 $G_{19}$ 的全部 $135$ 条边上时，四类格点的度为 $10, 14, 16, 18$，系数依次是两点格的 $100, 196, 256, 324$ 倍，所以三个比值在 $G_{19}$ 的每个格点上都在一般点附近局部确定 $\rho$。例外取值与正交支在下文两点格与十九点壳之外的一般图上的首个非零阶仍待判定（[三角形图与三点链上的三比值](https://github.com/the-omega-institute/trureturing-experiments/blob/a6a358f5167c57f3eada67026298cf6327e288cf/experiments/ch39-omega-research/replay/%E4%B8%89%E6%AF%94%E5%80%BC%E5%9C%A8%E4%B8%89%E8%A7%92%E5%BD%A2%E5%9B%BE%E4%B8%8E%E4%B8%89%E7%82%B9%E9%93%BE%E4%B8%8A%E4%BA%8E%E5%8F%82%E6%95%B0%E5%8F%96%E4%B8%89%E5%88%86%E4%B9%8B%E4%B8%80%E4%B8%8E%E4%BA%8C%E5%88%86%E4%B9%8B%E4%B8%80%E5%A4%84%E5%88%B0t16%E9%98%B6%E6%89%8D%E5%B1%80%E9%83%A8%E7%A1%AE%E5%AE%9A%E9%87%8D%E5%8F%A0%E6%A8%A1%E9%95%BF.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/a6a358f5167c57f3eada67026298cf6327e288cf/experiments/ch39-omega-research/replay/ch39-proton-overlap-identifiability-graphs.py)；[配位数律与 $G_{19}$ 的判定](https://github.com/the-omega-institute/trureturing-experiments/blob/df7150304d6bb1c02cc294d03a2808751ccab62f/experiments/ch39-omega-research/replay/%E4%B8%89%E6%AF%94%E5%80%BC%E9%9B%85%E5%8F%AF%E6%AF%94%E8%A1%8C%E5%88%97%E5%BC%8F%E5%9C%A8%E4%BB%BB%E6%84%8F%E6%9C%89%E9%99%90%E5%9B%BE%E4%B8%8A%E7%9A%84t16%E7%B3%BB%E6%95%B0%E4%B8%BA%E9%85%8D%E4%BD%8D%E6%95%B0%E5%B9%B3%E6%96%B9%E4%B9%98%E4%B8%A4%E7%82%B9%E6%A0%BC%E7%B3%BB%E6%95%B0%E4%B8%94%E4%B8%80%E8%88%AC%E5%8F%82%E6%95%B0%E5%A4%84%E9%A6%96%E4%B8%AA%E9%9D%9E%E9%9B%B6%E9%98%B6%E4%B8%BAt16%E7%94%B1%E6%AD%A4%E5%88%A4%E5%AE%9AG19%E5%9B%9B%E7%B1%BB%E6%A0%BC%E7%82%B9.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/df7150304d6bb1c02cc294d03a2808751ccab62f/experiments/ch39-omega-research/replay/ch39-proton-overlap-jacobian-coordination-law.py)）。
 
 在两点格上，正交支的三个参数也都能在跳跃充分小且非零时由三个读数局部反解。记按 $t$ 重标度前的两个对角接触耦合为 $u,v>0$，令 $w=v/u=|F|^2$。把读数按 $(X_{AB},X_{AA},X_{BB})$、参数按 $(u,v,\rho)$ 排列，$\rho=0$ 处雅可比行列式的首个非零项是
 $$
@@ -203,3 +226,9 @@ $$
 若只读 $X_{AA}$，其共同高跳跃极限 $3/4$ 把交叉差的次数降至至多 $27$，故 $28$ 档足以确定整条曲线。其静态值随 $\rho$ 从 $0$ 到 $1$ 严格地由 $3/4$ 降至 $5/8$，因而给出 $\rho$。
 
 固定任意有限组正强度，取 $(u,v,\rho)=(L,L/2,0)$ 与 $(L^{-1},L^{-1}/2,1/3)$。当 $L\to\infty$，两组在每一档的读数都趋于 $(1,3/4,3/4)$，而重叠模方始终相差 $1/3$。因此整个参数域上连 $\rho$ 的反演也缺乏一致的噪声稳定性。上述识别结果只涉及人为控制的探针，真实配分函数选择哪种取向仍待裁决。[两点格的有限采样推导与精确矩复算](https://github.com/the-omega-institute/trureturing-experiments/blob/20e04e804e291521c842b33a161e30c9112fb255/experiments/ch39-omega-research/replay/ch39-proton-hopping-recovery.md)
+
+**跳跃档数的改进（PROVED / CERT）。** 在 $u,v>0$、$0\le\rho\le1$ 上进一步收紧上文的三比值六档上界与对角四交点见证：三比值设计预选五个正有理档位即可全局反解，因为在 $T_1=1$ 处至多有有限个读数值对应二维纤维，泛型第二档能使包括纤维内点对在内的全部不同参数对碰撞集维数降至至多二。对角读数设计任取预设三档均有不同重叠模方的正规碰撞（即使限制在 $v/u<1$ 内），且一对显式有理参数有五个经有理 Krawczyk 区间盒认证的不同正跳跃交点。因此 $2\le N_{\mathrm{all}}^{\mathrm{opt}}\le5$、$4\le N_{AA}^{\mathrm{opt}}\le7$、$6\le N_{AA}^{\mathrm{arb}}\le28$。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
+
+两站 225 项多项式给出的对角差式清分母后最高为 $27$ 次。在完整参数域 $u,v>0$ 上，不同重叠在高跳跃展开的前四个非常数系数上出现正规碰撞。借助差商、隐函数定理及共同缩放，可在任意预先指定的四个互异正档位上实现碰撞。因此 $u,v>0$ 上的对角预选档数满足 $5\le N_{AA}^{\mathrm{opt}}\le7$。对不同重叠，$27$ 次系数可以非零。一对有理参数有五个不同的正跳跃档位交点，给出 $N_{AA}^{\mathrm{arb}}\ge6$ 的独立见证。在 $\rho>0$ 时，高跳跃混合极限和两个对角读数的一阶系数区分完整曲线，而在 $\rho=0$ 时，混合读数的一阶系数补足标度信息。在两档碰撞集的每个最高维连通实解析层中取一对代表参数。避开这些代表对的有限碰撞档位，便可使碰撞集的维数至少降低一。若能证明两档碰撞集的维数至多为 $1$，则再选有理档位便可得 $N_{\mathrm{all}}^{\mathrm{opt}}\le4$。所需的维数界仍待证明。 [#3774](https://github.com/the-omega-institute/trureturing-books/issues/3774#issuecomment-7259476625)
+
+**紧盒稳定性与定档折叠（PROVED / CERT）。** 与上文全无界域缺乏一致稳定性相对照，在 $u,v>0$、$0\le\rho\le1$ 内任取预先给定的紧盒，只要 $L$ 依紧盒取得充分大，两个档位 $T=L,2L$ 即给出全局逆 Lipschitz 界：缩放线性组合在 $C^1$ 中趋于 $\rho$、$16u^2-v^2$、$\rho uv$ 及在 $\rho=0$ 时等于 $3(16u^2+v^2)$ 的混合斜率，其单射满秩极限在任意非平凡紧盒（含 $\rho=0$ 与 $\rho_*$ 邻域）上给出锐反演 Hölder 指数 $1$。区别于上文的小跳跃折叠，在固定 $T=1$、$(u,v)=(1/4,1/8)$ 处，清分母 $80$ 次行列式中的一个认证正则折叠给出锐局部分支反演 Hölder 指数 $1/2$。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
