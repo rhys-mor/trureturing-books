@@ -455,6 +455,42 @@ A second divided difference establishes positivity of the threshold weight. Defi
 
 To see why three can be necessary, normalize the two diagonal measures to $\delta_9$ and $(\delta_8+\delta_{10})/2$. Both have mean $9$, but their $D$ moments are $12870$ and $13560$. On two shared masses, probability and mean uniquely fix the two weights, so the $D$ moments would coincide. Scale each measure to contribute half its bare normalization, with $I/4$ at each of the two light poles. The physical sources and readings of the circular-arc field still have to come from the primary partition function. [Three-node construction and replay](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7250641486)
 
+**Identifying the spectrum with additional momentum readings (hand derivation).** Use the same four rank-one heavy modes, with both light poles and their residues fixed, and allow the full Hermitian affine contact term to be refitted. Let $x_1,\ldots,x_m$ be distinct nonnegative momentum settings, put $s=t-8$ and $D_m(s)=\prod_j(s+8+x_j)$, and normalize the heavy measure by $d\nu=d\Sigma/D_m$. After subtracting the light poles, take weighted sums with coefficients
+
+$$
+c_{jk}=\frac{(-8-x_j)^k}{\prod_{\ell\ne j}(x_\ell-x_j)},\qquad 0\le k\le m-3.
+$$
+
+Lagrange interpolation gives $\sum_j c_{jk}D_m(s)/(s+8+x_j)=s^k$. Comparing the two leading coefficients gives $\sum_j c_{jk}=\sum_j c_{jk}x_j=0$. These $m-2$ independent rows annihilate exactly the affine functions on the settings. Matching the $m$ readings with a refitted contact term is therefore equivalent to matching the moments $M_k=\int s^k\,d\nu$ for $0\le k\le m-3$.
+
+Five settings give $A=M_0,B=M_1,N=M_2$. The normalized weights at the synthetic center have the form $w_i(1,z_i)^{\mathsf T}(1,z_i)$, with $w_i>0$ and $z_i=y_i-\eta$ strictly decreasing as $s_i$ increases. Write the three moments in coordinates $(11,\Re 12,22)$. Each three-node term in their determinant is a positive weight times two Vandermonde determinants. All terms have the same nonzero sign, so the three moments are linearly independent and two nodes cannot match them. For a three-node fit, use the two distinct positive eigenvalues $\lambda_j$ of $B^{-1/2}NB^{-1/2}$ as positive nodes. Their spectral projections $E_j$ give weights $B^{1/2}E_j B^{1/2}/\lambda_j$ that match $B,N$. Place the remaining weight $A-BN^{-1}B$ at zero. The block moment matrix $\left(\begin{smallmatrix}A&B\\ B&N\end{smallmatrix}\right)$ is positive definite because the four evaluation rows $(1,z_i,s_i,s_iz_i)$ are independent. At the three positive nodes, $z_i$ lies on a single nonhorizontal line, so these three rows span the evaluations of quadratic polynomials along that line. The zero-node value $z_0$ lies off the line. The Schur complement gives a positive definite remaining weight.
+
+Six settings also give $M_3$. Set $h(s)=(29-s)/(63/2)-\eta$ and $q(s)=(-h(s),1)^{\mathsf T}$. The center satisfies $\int s q^*d\nu q=0$ and $\int q^*d\nu q>0$, and the known moments determine both integrals. Positivity in the first identity confines the weights for $s>0$ to the direction $g(s)=(1,h(s))^{\mathsf T}$. The second forces an atom at $s=0$. The shifted Gram matrix $\left(\begin{smallmatrix}M_1&M_2\\M_2&M_3\end{smallmatrix}\right)$ has rank three, and each positive support point contributes at most one rank. A finite spectrum thus has at least four nodes, including the threshold $t=8$.
+
+Six settings still allow different spectra. Write $M_k=J^*T^kJ$ with $T=\operatorname{diag}(s_i)$ and with row $i$ of $J$ equal to $\sqrt{w_i}(1,z_i)$. Take a nonzero $v$ orthogonal to both columns of $J$ and to the zero eigenvector. Extend $T$ to
+
+$$
+\widetilde T=
+\begin{pmatrix}
+T & v\\
+v^* & 1+\sum_{s_i>0}|v_i|^2/s_i
+\end{pmatrix},\qquad
+\widetilde J=\begin{pmatrix}J\\0\end{pmatrix}.
+$$
+
+The positive block has Schur complement one. Moments of orders zero through three are preserved, while the fourth increases by $(J^*Tv)(J^*Tv)^*$. Independence of the four evaluation rows makes $[J,TJ]$ invertible, so this increment is nonzero. Multiplying the resulting spectral weights by $D_6$ and refitting the contact term gives a different positive spectrum.
+
+At a seventh setting $x$, a single pure source outside the blind ray distinguishes the original spectrum from every other six-setting fit. Keep the $D_6$ normalization and write the spectral difference on $s>0$ as $gg^*d\rho$. Equality of $M_1,M_2,M_3$ and the nonzero slope of $h$ force scalar moments of orders $1$ through $5$ of this difference to vanish. Equality of $M_0$ extends the representation to the whole matrix difference by adding an atom to $\rho$ at $s=0$ that cancels its total mass. With $c=8+x$, the divided difference of order six cancels the affine contact terms. Subtract $g(-c)g(-c)^*$ from $g(s)g(s)^*$ and divide by $s+c$. The result is a matrix polynomial of degree one, with zero integral. The difference of the original responses after refitting is therefore
+
+$$
+\Delta R(x)=\prod_{j=1}^{6}(x-x_j)\,
+g(-c)g(-c)^* \int\frac{d\rho(s)}{s+c}.
+$$
+
+Equality of the readings along a unit pure source $u$ with $u^*g(-c)\ne0$ forces the full matrix difference to vanish. The first coordinate source always works. The complex ray perpendicular to $g(-c)$ gives the same seventh reading for every six-setting fit.
+
+The seven settings give moments of orders zero through four after normalization by $D_7$. Write $J$ again with these weights. Invertibility of $[J,TJ]$ gives $2\times2$ matrices $C,L$ with $T^2J=JC+TJL$. For $P(s)=s^2I-C-sL$, the center has $\int P^*d\nu P=0$. Its determinant is monic of degree four and vanishes at the four distinct $s_i$. Positivity of the integral of the square confines every matching measure to $s_i=0,1,5/2,6$. The Vandermonde system for moments zero through three fixes each matrix weight, and two original readings then fix the contact term. This argument uses exact synthetic data and allows any finite positive semidefinite matrix measure on $t\ge8$. If bare weight at infinity is included separately in the model, every finite-momentum kernel vanishes there. [Derivation and exact rational verification](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255131820)
+
 ### The Mass Bound from Two Vacuum Readings {#sec-ou-appa-vacuum-mass-bound}
 
 Keep the zero bare vacuum term and fixed external $M_P$ of [§11.3.1](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits). Write $B_w(z)=\int_w^\infty t^{-3}e^{-zt}\,dt$ and $z=m^2/M_P^2$. The reference has $N\ge2$ positive unit-weight states, all at $s>0$, and the comparison has $N$ states of arbitrary finite nonnegative squared mass. Compare the per-state averages at $u>0$ and $v=u+h$, with errors $e_1,e_2$. Put $f=B_u$, $g=B_v$, $p=(N-1)/N$, and $C_h=(f+g)/2$. The threshold below is the smallest budget for $\max(|e_1|,|e_2|)$ that permits a state of arbitrarily large finite mass. For a single reference layer, $W_1=N^{-1}\sum_i|z_i-s|$, so the mass and transport bounds fail together.
