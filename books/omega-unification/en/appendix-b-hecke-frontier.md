@@ -158,19 +158,50 @@ K_g(u)&=e^{u/2}h(e^u)>0,\qquad K_g(-u)=K_g(u),\\
 \end{aligned}
 $$
 
-Evenness follows from inversion for $h$; the bound $K_g(u)\le\exp(|u|/2-2\pi e^{|u|}/\sqrt{23})$ makes all exponential moments integrable. These properties still do not force the Fourier transform to have only real zeros. Translating this very kernel gives an exact counterexample:
+Evenness follows from inversion for $h$; the bound $K_g(u)\le\exp(|u|/2-2\pi e^{|u|}/\sqrt{23})$ makes all exponential moments integrable. The product also controls the kernel's shape. The following is a manual derivation (`ARGUED`). Put $c=2\pi/\sqrt{23}$, $x_n=cn e^u$, and $\ell(u)=\log K_g(u)$. Then
 
 $$
 \begin{aligned}
-\widetilde K(u)&=K_g(u)+\tfrac14\bigl(K_g(u-4)+K_g(u+4)\bigr),\\
-\widetilde\Xi(w)&=\int_{\mathbb R}\widetilde K(u)e^{iwu}\,du
- =\bigl(1+\tfrac12\cos(4w)\bigr)\Xi_g(w),\\
-w_0&=\frac{\pi+i\log(2+\sqrt3)}4,\qquad
-\widetilde\Xi(w_0)=0.
+\ell(u)&=\frac u2-ce^u
+ +\sum_{n\ge1}\bigl[\log(1-e^{-x_n})+\log(1-e^{-23x_n})\bigr],\\
+\ell''(u)&=-ce^u-\sum_{n\ge1}\bigl[\mathcal C(x_n)+\mathcal C(23x_n)\bigr],\\
+\mathcal C(x)&=\frac{x\bigl((x-1)e^x+1\bigr)}{(e^x-1)^2}>0\qquad(x>0).
 \end{aligned}
 $$
 
-The kernel $\widetilde K$ is still strictly positive, even, and doubly exponentially decaying, but $\cos(4w_0)=-2$ and $0<\operatorname{Im}w_0<1/2$. Its analogously defined $\widetilde\Lambda(s)=\widetilde\Xi(-i(s-1/2))$ still satisfies the reflection functional equation and is strictly positive on the real axis. This comparison kernel does not retain the original Hecke Euler product; it pinpoints why a positive kernel, functional equation, and real-axis nonvanishing are insufficient. GRH for the original factor still requires excluding nonreal zeros of $\Xi_g$ in $|\operatorname{Im}w|<1/2$. The next calculation expresses the same gap as a concrete prime-sum estimate.
+On each compact $u$ interval, the series and its first two derivatives are bounded by series with polynomial factors and geometric decay, permitting termwise differentiation. The identity $\frac{d}{du}\log(1-e^{-x_n})=x_n/(e^{x_n}-1)$ gives the curvature formula. The function $x-1+e^{-x}$ vanishes at $0$ and has positive derivative for $x>0$, giving $\mathcal C(x)>0$. Evenness then yields the global bound
+
+$$
+\ell''(u)<-ce^{|u|}<0\qquad(u\in\mathbb R).
+$$
+
+Thus $K_g$ is strictly log-concave, has its unique maximum at $u=0$, and is strictly decreasing for $u>0$. This is stronger than positivity, but still does not determine Fourier zero locations. A comparison family preserving strict log-concavity demonstrates the gap. For $\varepsilon\ge0$, put
+
+$$
+\begin{aligned}
+G_\varepsilon(u)&=e^{-(u/8)^2-\varepsilon\cosh u}
+                    \bigl(2+\cosh(u/8)\bigr),\\
+(\log G_\varepsilon)''(u)
+&=\frac1{64}\left[-2+\frac{1+2\cosh(u/8)}{(2+\cosh(u/8))^2}\right]
+   -\varepsilon\cosh u\\
+&\le-\frac5{192}-\varepsilon\cosh u<0.
+\end{aligned}
+$$
+
+Here $3(1+2v)\le(2+v)^2$ for $v\ge1$, since the difference is $(v-1)^2$. Each $G_\varepsilon$ is strictly positive and even; for $\varepsilon>0$ it also decays doubly exponentially. With the convention $\widehat G(w)=\int_{\mathbb R}G(u)e^{iwu}\,du$, Gaussian integration at $\varepsilon=0$ gives
+
+$$
+\begin{aligned}
+\widehat G_0(w)&=8\sqrt\pi\,e^{-16w^2}
+                  \bigl(2+e^{1/4}\cos(4w)\bigr),\\
+w_*&=\frac{\pi+i\operatorname{arcosh}(2e^{-1/4})}{4},\qquad
+\widehat G_0(w_*)=0.
+\end{aligned}
+$$
+
+Since $1<2e^{-1/4}<2$, $w_*$ is a simple zero with $0<\operatorname{Im}w_*<1/2$. For every fixed $M>0$, $G_0(u)e^{M|u|}$ is integrable; $0<G_\varepsilon\le G_0$ therefore gives $\widehat G_\varepsilon\to\widehat G_0$ uniformly on complex compact sets. Isolate $w_*$ in a sufficiently small disk contained in $0<\operatorname{Im}w<1/2$. Rouché's theorem then retains one zero in that disk for all sufficiently small $\varepsilon>0$. This is an existence argument and specifies no numerical $\varepsilon$.
+
+The completed function $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ remains entire, satisfies the reflection functional equation, and is strictly positive on the real axis. This family shows that adding strict log-concavity and double exponential decay still does not exclude nonreal strip zeros from these kernel properties alone. The comparison family does not retain the original Hecke Euler product; GRH for the original factor still requires excluding nonreal zeros of $\Xi_g$ in $|\operatorname{Im}w|<1/2$. The next calculation expresses the same gap as a concrete prime-sum estimate.
 
 **What analytic input is actually missing?** Continue with a manual derivation (`ARGUED`). For $m\ge1$ and $p\ne23$, put $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$; at $p=23$, use the invariant line above and put $b_\rho(23,m)=1$. The unramified coefficients are
 
