@@ -820,7 +820,77 @@ All pivots in both blocks are strictly positive, so $H$ is positive definite. Co
 
 ### The Arithmetic Input Still Needed for Arbitrary Support
 
-Beyond this short interval, the missing input remains an independent arithmetic inequality
+Why does positivity on short intervals not immediately combine into positivity for arbitrary support? Sliding windows identify the exact interaction term. The following remains a manual derivation (`ARGUED`), without assuming the desired zero localization. Write the complete arithmetic part as
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)
+ +\sum_{r\in\mathcal D}a_r\operatorname{Re}C(r),\\
+a_{m\log p}&=-\frac{2b_\rho(p,m)\log p}{p^{m/2}}
+ \quad(p\ne5,\ m\ge1,\ p^m\equiv1\pmod5),\\
+a_{2j\log5}&=-\frac{\log5}{5^j}\quad(j\ge1).
+\end{aligned}
+$$
+
+$\mathcal D$ is the set of positive displacements in these two coefficient formulas. The first includes the inertia-invariant contribution at $23$ exactly once; the second retains the primitive local correction at $5$. If $f$ is supported in an interval of length $R$, only $r<R$ can contribute.
+
+Take a real $g\in C_c^\infty(\mathbb R)$ supported in an interval of length $L$, with $\|g\|_2=1$. Put
+
+$$
+\begin{aligned}
+f_t(u)&=g(u-t)f(u),\\
+\kappa_g(v)&=\int_{\mathbb R}g(u+v)g(u)\,du,\\
+\int_{\mathbb R}\|f_t\|_2^2\,dt&=\|f\|_2^2,\qquad
+\int_{\mathbb R}C_{f_t}(v)\,dt=\kappa_g(v)C(v).
+\end{aligned}
+$$
+
+Change of variables and Fubini's theorem give the last two identities. The function $\kappa_g$ is real and even, with $|\kappa_g|\le1$, $\kappa_g(0)=1$, and $\kappa_g(v)=0$ for $|v|\ge L$. The Gamma-energy representation above gives
+
+$$
+\begin{aligned}
+\Gamma_g(f)&=2\int_0^\infty K(v)
+ (1-\kappa_g(v))\operatorname{Re}C(v)\,dv,\\
+\mathcal R_g(f)&=\Gamma_g(f)
+ -\sum_{r\in\mathcal D}a_r(1-\kappa_g(r))
+                   \operatorname{Re}C(r),\\
+\mathcal W_{\rho,5}(f)
+ &=\int_{\mathbb R}\mathcal W_{\rho,5}(f_t)\,dt
+   -\mathcal R_g(f).
+\end{aligned}
+$$
+
+The sign of the Gamma term follows from $\int\mathcal A(f_t)\,dt-\mathcal A(f)=\Gamma_g(f)$; each arithmetic term multiplies $C(r)$ by $\kappa_g(r)$. Also, $1-\kappa_g(v)=\|g(\cdot+v)-g\|_2^2/2\le v^2\|g'\|_2^2/2$, cancelling the singularity of $K(v)$ at zero. At infinity $K$ decays exponentially, and every arithmetic sum is finite, justifying the exchanges and subtraction.
+
+If all tests supported in length $L$ satisfy $\mathcal W_{\rho,5}(h)\ge\varepsilon\|h\|_2^2$, integration yields
+
+$$
+\mathcal W_{\rho,5}(f)\ge\varepsilon\|f\|_2^2-\mathcal R_g(f).
+$$
+
+Thus an independent signed bound $\mathcal R_g(f)\le\varepsilon\|f\|_2^2$ for every $f$ would complete this localization route. It retains both partial overlaps within the window and every arithmetic displacement outside it, where $\kappa_g(r)=0$.
+
+**The cost of taking absolute values term by term.** Set $D_g=2\int_0^\infty K(v)(1-\kappa_g(v))\,dv$. Cauchy–Schwarz gives
+
+$$
+\mathcal R_g(f)\le
+ \left(D_g+\sum_{\substack{r\in\mathcal D\\r<R}}
+ |a_r|(1-\kappa_g(r))\right)\|f\|_2^2.
+$$
+
+$D_g$ is precisely the Gamma energy of the normalized window $g$. Applying the preceding exterior-energy bound on both sides gives
+
+$$
+\begin{aligned}
+D_g&\ge2h(L/2)=2\log\coth(L/8)>4e^{-L/4},\\
+L=\log281\quad&\Longrightarrow\quad
+D_g>\frac4{281^{1/4}}>\frac45>\frac1{1000}.
+\end{aligned}
+$$
+
+The strict inequalities use $\log((1+x)/(1-x))>2x$ for $0<x<1$ and $281<5^4$. Moreover, $D_g$ cannot be reduced as a uniform upper bound for the Gamma interaction alone: take a real $\phi\in C_c^\infty$ with $\|\phi\|_2=1$ and set $f_M(u)=M^{-1/2}\phi(u/M)$. Then $C_{f_M}(v)=C_\phi(v/M)\to1$, and dominated convergence gives $\Gamma_g(f_M)\to D_g$. With only the fixed margin $\varepsilon=1/1000$, closing the displayed absolute-value estimate already requires $L>4\log4000$, before accounting for arithmetic losses.
+
+This rules out combining the existing margin with that separate absolute-value estimate; it constructs no negative test for $\mathcal W_{\rho,5}$. Cancellation in the signed interaction, a stronger local lower bound, or another global estimate could still help. The missing arithmetic conclusion for arbitrary support remains
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)

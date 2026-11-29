@@ -147,6 +147,8 @@ $$
 第 1 款将乘积 $\mathbf{a}\mathbf{b}$ 的四个整数分量平方展开，交叉项两两精确抵消，化为 $(a_w^2 + a_x^2 + a_y^2 + a_z^2)(b_w^2 + b_x^2 + b_y^2 + b_z^2)$ 并由自然数映射单射性落回 $\mathbb{N}$；由此立见任意三枚非零整四元数的三元积满足 $\lVert\mathbf{a}\bar{\mathbf{b}}\mathbf{c}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 \ge 1$，永不退化为零。第 2、3 款直接利用共轭乘积恒等式 $\mathbf{x}\bar{\mathbf{x}} = \lVert\mathbf{x}\rVert^2\mathbf{1}$ 与 $\bar{\mathbf{z}}\mathbf{z} = \lVert\mathbf{z}\rVert^2\mathbf{1}$，分别得出 $\operatorname{triad}(\mathbf{x}, \mathbf{x}, \mathbf{z}) = \lVert\mathbf{x}\rVert^2\mathbf{z}$ 与 $\operatorname{triad}(\mathbf{x}, \mathbf{z}, \mathbf{z}) = \lVert\mathbf{z}\rVert^2\mathbf{x}$；非零假设保证标量因子 $\lVert\mathbf{x}\rVert^2$ 与 $\lVert\mathbf{z}\rVert^2$ 均非零，按 `RayEquiv` 的定义即与 $\mathbf{z}$、$\mathbf{x}$ 共射线。第 4 款由整四元数乘法结合律直接给出分量逐项相等 $\bigl(((\mathbf{x}\bar{\mathbf{y}})\mathbf{z})\bar{\mathbf{u}}\bigr)\mathbf{v} = (\mathbf{x}\bar{\mathbf{y}})\bigl((\mathbf{z}\bar{\mathbf{u}})\mathbf{v}\bigr)$，再结合 `triad` 的非零闭合性与 `RayEquiv` 自反性即得。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
+若重复位置只要求射线相同，可以对它们独立取代表元。比如左吸收中的两个代表元取为 $a\mathbf{x}$ 和 $b\mathbf{x}$，原始输出便是 $ab\lVert\mathbf{x}\rVert^2\mathbf{z}$。同号时，它与 $\mathbf{z}$ 在正有理数缩放下等价。异号时，它与 $-\mathbf{z}$ 等价。右吸收中两个重复位置的标量也以乘积进入结果。在允许任意非零有理数缩放的射线空间里，两种符号给出同一结果。
+
 有了四平方乘性与流群公理，接下来要锁死读数通道：如何不借实数柯西—施瓦茨不等式、全凭整数恒等式证出射影保真度 $\kappa(\mathbf{a}, \mathbf{b}) \le 1$，并确认它在共同流群平移下精确不变？答案藏在四维拉格朗日恒等式里——$\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ 与 $\langle\mathbf{a}, \mathbf{b}\rangle^2$ 的差值，恰好等于六枚 $2 \times 2$ 普吕克子式（Plücker minors）的整数平方和！这三条定理同样落在零公理 `OmegaInit` 与 `OmegaMath` 内核层中：
 
 ::: {.theorem #thm-ch03-lagrange-and-kappa-invariance title="四维拉格朗日恒等式、射影保真度上界与流群平移不变性" lean="D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lagrange_identity D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_le_one D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"}
@@ -250,6 +252,8 @@ $$
 
    两者在第四分量上显式分裂（$+1 \neq -1$），互保真度为 $\frac{(1 + 1 + 1 - 1)^2}{4 \cdot 4} = \frac{1}{4}$。三行整数乘法便见证了规范模型的非交换性。
 :::
+
+这些锚点生成的立方体旋转群共有 $24$ 条射线，可按是否保持由交替顶点组成的一个固定正四面体分成两个陪集。在正有理数缩放下，每条射线有两个带符号的提升。每条射线选定一个提升后，统计同号的有序三元积，即实际输出与其射线的所选提升相同。依次记三个输入全在第一陪集、全在第二陪集、跨陪集的计数。将各陪集内整体翻号视为同一种选择。整四元数的精确穷举（NUM）表明，达到 $(1080,1080,5616)$ 的选择在左乘、右乘和取逆下分为 $192$、$192$ 和 $64$ 个选择的三个轨道。达到 $(1000,1000,5888)$ 的选择构成一个有 $576$ 个选择的轨道。平移保持三元积，取逆交换两个外侧输入，因此同一轨道内的同号计数只可能交换两个同陪集分量。 [整数截面枚举、归一化掩码与轨道复算](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774806)
 
 上述第 4 款中两枚绕正交轴各转四分之一圈的锚点的次序敏感分裂并不止于手工验算：无需约分、无需商集公理 `Quot.sound`，下面这条冻结在零公理基础库 `OmegaInit` 与 `OmegaMath` 中的见证定理直接在射影射线等价关系 `Ternion.RayEquiv` 上锁死了非交换性：
 
