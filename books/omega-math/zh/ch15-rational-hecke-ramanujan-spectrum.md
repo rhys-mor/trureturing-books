@@ -145,6 +145,8 @@ $$
 
 更定量地，对 $T>0$，若独立认证左侧总缺陷不超过 $\varepsilon<4/(T^2+1/4)$，则无需预设 RH 即可排除高度 $T$ 内的重零点：反射选取实部不超过 $1/2$ 的代表，共轭提供两枚不同零点的代价。离线四点轨道还给出定位阈值；固定偏移时它随高度按 $T^{-4}$ 衰减，单重性阈值则按 $T^{-2}$ 衰减。附录保留完整轨道、严格边界与证明；取得总缺陷上界仍是独立输入。
 
+同一列全空间试探误差还把定位与单重性连成两道速率门槛（手工推论）。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，$U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。仅有 $\liminf_jU_j\log N_j<\infty$ 就已迫使 RH 定位：任何右半带零点都会给全部 $d_N^2$ 一个固定正下界，使该乘积趋于无穷；反射再排除左半带。达到更强的 $\liminf_jU_j\log N_j\le2\lambda_1$ 则进一步消去重数代价，迫使全部零点单重。[姊妹卷同一附录](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)给出完整的极限下确界论证；它不调用外部 RH，仍须构造保留整个半直线误差的试探上界。
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="临界线定位之后：非平凡零点是否全部单重？"}
 对每个满足 $0<\operatorname{Re}\rho<1$ 与 $\zeta(\rho)=0$ 的 $\rho$，证明 $\zeta'(\rho)\ne0$，即 $m(\rho)=1$。经典 RH 与狄利克雷 GRH 确定零点位置，尚未解决这个问题；上面的正性与自伴性算例说明，单靠这两种抽象性质不能排除重数。
 :::
