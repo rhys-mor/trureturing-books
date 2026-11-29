@@ -684,6 +684,17 @@ How can one escape Laplace uniqueness without abandoning exact all-scale trace e
 
 ### Exact All-Scale Balance: $3(L + R) = (6, 6, 6)$
 
+**An isolated crossing in a finite mass band (hand calculation).** The heaviest mass in a balanced spectrum can constrain where the couplings meet. Use the central inputs of §4.1 and continuous sharp one-loop running, with finitely many whole $L,R,H,C$ blocks of mass at least $2\times10^8\,\mathrm{GeV}$. Count each complex scalar or Weyl field once in the internal trace. Require the three heavy thermal traces to agree at every cutoff with a common total of at most $9$. Take inverse-coupling differences against color. Balance at each mass leaves the difference in Dirac counts as the source of differential running in each sector. One signed pair consists of a Dirac block and two opposite complex scalar blocks of the same mass. An $L/R$ pair spends $4$ trace units and an $H/C$ pair spends $1$.
+
+Set $a_i=A_i(M_Z)$, $t=\log(Q/M_Z)/(2\pi)$, $t_x=(5a_1-3a_2-2a_3)/44$, $t_y=(5a_1+3a_2-8a_3)/67$, $\delta=t_y-t_x$ and $z=(t-t_x)/\delta$. On $19/20\le z\le21/20$, the mass floor limits the exposure of a single $L/R$ pair, so two pairs with $L$ Dirac blocks are required. Their mean normalized log mass is $t-(11/2)z\delta$. Equal masses make the heavier of the two as light as possible. The trace budget has room for at most one $H/C$ pair. For $z\ne1$, this pair uses an $H$ Dirac block at $z<1$ and a $C$ Dirac block at $z>1$. The crossing fixes its normalized log mass at
+
+$$
+t-(67/2)|1-z|\delta .
+$$
+This mass is higher than that of the two equal $L/R$ pairs, so it gives the attained minimum for the heaviest mass.
+
+At $z=1$, the required $H/C$ exposure vanishes. Omitting that pair gives a heaviest mass of about $4.14969\times10^8\,\mathrm{GeV}$. From either side, the minimum approaches the crossing scale $M_Ze^{2\pi t_y}\approx6.75468\times10^{14}\,\mathrm{GeV}$. Across the entire window, only $z=1$ allows every heavy mass to lie below $10^{12}\,\mathrm{GeV}$. [Written derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3358#issuecomment-7250912775)
+
 In the ordinary positive trace over internal squared gauge generators, one complex scalar and one Weyl fermion (half a Dirac fermion) each count with weight $1$. Populate **every** mass level of the Behrend arc tower with the isospectral spin composition
 
 $$
