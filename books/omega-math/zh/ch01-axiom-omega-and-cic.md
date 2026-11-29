@@ -333,6 +333,44 @@ $$
 
 六对返回次数各不相同。若记下平方落在哪个带标号的核元素上，三个换位的平方分布本身也能区分六例。[幂次分布的推导与有限复算](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7242650832)
 
+忠实作用那一行还有一个几何解释。两种进位都给出立方体旋转群 $S_4$ 的双覆盖，中心的正负单位投影成同一个旋转。正进位得到 $\mathrm{GL}_2(\mathbb F_3)$，其矩阵置换四条射影直线。负进位得到二元八面体群，单位四元数的共轭作用置换立方体的四条无向体对角线。把四条线对应起来后，每个带标号的点都给出同一个置换。平方却能看出覆盖的区别。正进位时，三个换位类各有四个二阶代表，再计入单位类的 $-1$，共有十三个二阶元素。负进位时，实四元数中 $(q-1)(q+1)=0$ 迫使 $q=\pm1$，只有 $-1$ 是二阶元素。 [两个覆盖的具体实现与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7248014192)
+
+这两张三元迁移表在任意换标下究竟能有多接近？先固定 $S_4$ 的每个旋转，只允许交换它的两个提升。在这 $2^{24}$ 种换标中，有四种使差异最小：它们在偶旋转上共用一个符号，在奇旋转上共用另一个独立选择的符号。每种选择都使 $48^3$ 个有序三元组中的 $27648$ 个输出不同，恰占四分之一。[固定旋转的整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7248610299)
+
+::: {.theorem #thm-ch01-heap-discrepancy-quarter title="二阶元素数与三元运算的差异" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_quarter"}
+设 $G,H$ 是有限群，$p\colon G\to H$ 是双射。令 $D(p)$ 为满足
+
+$$
+p(xy^{-1}z)\ne p(x)p(y)^{-1}p(z)
+$$
+
+的有序三元组 $(x,y,z)\in G^3$ 的个数。若两群的二阶元素个数不同，则 $4D(p)\ge |G|^3$。
+:::
+
+::: {.proof #proof-ch01-heap-discrepancy-quarter}
+记 $n=|G|$。必要时改用 $p^{-1}$，使源群有更多二阶元素。将三个输入与输出一同换标可知 $D(p^{-1})=D(p)$。对源群的二阶元素 $h$，左差分 $L_h(y)=p(hy)p(y)^{-1}$ 在 $y$ 与 $hy$ 处互逆，且都不为单位元。因此这一行里占严格多数的值必为目标群的二阶元素。固定 $y$ 让 $h$ 取遍全群，每个目标值恰好出现一次。它在整张表里共出现 $n$ 次，至多能在一行占严格多数。因此至少有一个二阶行没有严格多数值。在这一行内独立均匀选取两列，读到不同值的概率至少为一半。
+
+把两列写作 $y,yg$，令 $R_g(u)=p(u)^{-1}p(ug)$。两列不同等价于 $R_g(y)\ne R_g(hy)$。再独立均匀选一个 $x$，这个事件要求两端至少有一个与 $R_g(x)$ 不同。两个比较的失败概率均为 $D(p)/n^3$，因为 $R_g(x)\ne R_g(y)$ 正是三元组 $(x,y,yg)$ 的失败条件，而 $hy$ 和 $y$ 同为均匀分布。于是 $1/2\le2D(p)/n^3$。完整证明由 Lean 内核检查。
+:::
+
+两个覆盖分别有十三个和一个二阶元素。因此，即使任意打乱旋转标号，差异也至少为 $48^3/4=27648$。前面的四个换标恰好达到它。[差分证明与逐项复算](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249390791)
+
+::: {.theorem #thm-ch01-heap-involution-gap title="二阶元素数差给出的下界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap"}
+仍设 $p:G\to H$ 为有限群之间的双射，记 $n=|G|=|H|$，$\Delta$ 为两群二阶元素个数之差的绝对值。则 $2D(p)\ge n^2\Delta$。
+:::
+
+::: {.proof #proof-ch01-heap-involution-gap}
+取二阶元素较多的一群作源群，两群计数相等时结论直接成立。每个目标二阶元素至多在一个源群二阶行中占严格多数，因此至少 $\Delta$ 个这样的行没有严格多数值。在每一行的 $n^2$ 个有序列对中，至少一半给出不同的左差分。固定行 $h$ 时，列 $y,z$ 的左差分不等恰好表示三元组 $(hy,y,z)$ 失败。每个三元组唯一确定一行，故把这些行的失败数相加便得 $D(p)\ge n^2\Delta/2$。完整证明由 Lean 内核检查。
+:::
+
+取 $G=(\mathbb Z/2\mathbb Z)^3$、$H=\mathbb Z/8\mathbb Z$，二阶元素分别有七个和一个。四分之一界给出 $128$，数差界给出 $8^2\cdot6/2=192$。逐一比较 $8!=40320$ 个双射，实际最小值是 $224$，恰由 $2688$ 个双射达到。[八阶群的完整枚举](https://github.com/the-omega-institute/trureturing/issues/35659#issuecomment-7251111498)
+
+有限枚举还能找出全部达到下界的换标。与换标严格相容的左平移和右平移各有 $24$ 个，各自对应一个指数为二的子群。固定单位元的像后，对全部 $576$ 个与该左平移子群相容的候选换标逐项计算，恰有 $48$ 个取等。单位元有 $48$ 种像可选，因此全部 $48!$ 个双射中共有 $2304$ 个使差异最小。[取等条件与枚举](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249590871)
+
+还可以问，离极小值最近的下一档有多远。限制换标把中央纤维送到中央纤维，并使 $S_4$ 上诱导的置换保持三元运算。这样的商置换有 $576$ 个，每个都有 $2^{24}$ 种提升。在这 $576\cdot2^{24}$ 个换标中，次小差异是 $35392$，恰有 $55296$ 个换标达到。从任一极小换标出发，交换一条中央纤维上两个点的像，就得到这样的换标。[中央纤维的逐项枚举](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7250274563)
+
+即使拆开中央纤维，也能从匹配的旋转标号数认出这两档。只要存在保持三元运算的商置换，使至少 $28$ 个标号落入它指定的纤维，最小和次小差异就仍分别由上述 $2304$ 个极小换标与 $55296$ 个单纤维换位达到。若恰有 $19$ 或 $20$ 个标号落错纤维，逐行计数在所有奇偶分拆上分别给出下界 $35406$ 和 $35416$，都超过 $35392$。直接比较标号还可看出，相对任一极小换标移动 $3$ 至 $12$ 个标号，差异也严格超过 $35392$。因此，其他差异不超过 $35392$ 的非极小换标若存在，对每个商自同构，它至多有 $27$ 个标号落入指定纤维。全部 $48!$ 个双射的次小差异仍待确定。[旋转标号的匹配计数](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7251299979) · [半径十二内的计数证明](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7250560927)
+
 表中的平方与立方分别检验单个代表。要选出迁移截面，还须让换位代表反演三循环代表。在忠实作用下取 $r=(123)$、$s=(12)$，记 $u=(1,r)$、$t=(1,s)$，并把 $a\in Q_8$ 视作 $(a,e)$。由上面的幂次公式，立方为单位元的代表是 $au$，其中 $a\in\{1,-\mathbf i,-\mathbf j,-\mathbf k\}$。当 $b=1$ 时，平方为单位元的代表是 $at$，其中 $a\in\{\pm1,\pm\mathbf k\}$。
 
 当 $b=1$ 时，乘法中的进位因子恒为 $1$，所以 $tut^{-1}=u^{-1}$。于是 $(at)u(at)^{-1}=a u^{-1}a^{-1}$。此式等于 $u^{-1}$ 当且仅当 $A_r(a)=a$，即 $a=\pm1$。例如，$u$ 与 $\mathbf k t$ 分别通过立方与平方检验。由于 $A_r(\mathbf k)\ne\mathbf k$，这对代表不满足反演关系。

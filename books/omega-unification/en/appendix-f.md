@@ -1,5 +1,19 @@
 # Appendix F Finite-Spectrum Heat and Vacuum Ambiguities
 
+Matching the full Euclidean gauge response constrains the short-time heat trace. In four dimensions, take minimally coupled complex scalars and Dirac fields in the same charged representation. Write $x=M_*^2/m^2\in[a,1]$ with $0<a<1$, and weight their spectra $S,D$ by their ultraviolet gauge slopes. Let the scalar reference $S_0$ have total slope one. With $h=z(1-z)$ and $r=p_E^2x/M_*^2$, the slope-normalized one-loop kernels subtracted at zero momentum are
+$$
+K_S(r)=3\int_0^1(1-2z)^2\log(1+rh)\,dz,\qquad K_D(r)=6\int_0^1h\log(1+rh)\,dz.
+$$
+Integration by parts using $[h(1-2z)]'=(1-2z)^2-2h$ gives $K_D=K_S+rK_S'$. If the responses match at every momentum, comparing Taylor coefficients and the common ultraviolet slope gives $\int f\,d(S_0-S)=\int (xf)'\,dD$ for polynomials. Approximating $f$ and its first derivative uniformly extends the identity to continuously differentiable $f$.
+
+The Dirac gauge slope is four times the scalar slope, and its signed polarization count is minus twice the scalar count. Thus the heat trace is $H(t)=\int e^{-t/x}\,d(S-D/2)$, with moments $J_k=\int x^{-k}\,d(S-D/2)$. Taking $f=x^{-2}$ gives $J_2=\int x^{-2}\,dS_0+\tfrac12\int x^{-2}\,dD>0$. With a zero bare vacuum term and $u=M_*^2/Q^2$, integrating the uniform expansion $H(t)=J_0-J_1t+J_2t^2/2+O(t^3)$ gives
+$$
+V(u)=\int_u^\infty H(t)t^{-3}\,dt=\frac{J_0}{2u^2}-\frac{J_1}{u}+\frac{J_2}{2}\log(1/u)+O(1).
+$$
+The logarithmic coefficient is at least half the reference fourth mass moment in units of $M_*^4$, with a strict increase when $D\ne0$.
+
+For a single-mass reference $S_0=\delta_1$, allow continuous spectral weights. Taking $f=1/x,1,\log x/x$ makes $\nu(dx)=x^{-1}S(dx)$ a probability measure and gives the conditions $\mathbb E_\nu X=1/3$ and $\mathbb E_\nu[-\log X]=2$ for $J_0=J_1=0$. The chord of $-\log x$ on $[a,1]$ bounds the second expectation by $\tfrac23[-\log a/(1-a)]$. This bound decreases with $a$, so cancellation requires $a\le b$, where $b\in(0,1/3)$ solves $-\log b=3(1-b)$. For any $a\le b$, set $w=2/[3(1-b)]$ and take $S=wb\delta_b+(1-w)\delta_1$ and $D=w\mathbf 1_{[b,1]}(y)\,dy$. These weights meet both moment conditions, and integrating $(yf(y))'$ from $b$ to $1$ verifies the full response match. The example requires a physical realization of the continuous spectrum. In the proper-time convention the sector's energy density is proportional to $-V$. The total vacuum energy still depends on other sectors, independent gravitational counterterms, absolute normalization, and the dynamical choice of cutoff scale. [Derivation and reproduction of the logarithmic bound and cancellation threshold](https://github.com/the-omega-institute/trureturing-books/issues/3410#issuecomment-7251919401)
+
 **Heat readings at two cutoffs (hand derivation, `ARGUED`).** Take two finite spectra with positive real weights totaling $27$ each, zero bare vacuum term, and squared masses in $[1/2,4]$. The spectra can agree on the heat trace and its first four derivatives at inverse cutoff $1$ and on the heat trace and its first derivative at inverse cutoff $2$ while giving different $F(1)$. Distinct spectra must have nonzero weight differences at nine or more squared masses. The heat-trace difference has zeros of orders at least $1,5,2$ at $0,1,2$, respectively. An $m$-term exponential sum has at most $m-1$ real zeros counted with multiplicity. Dividing by one exponential and differentiating removes one term, and Rolle's theorem reduces the total zero count by at most one. With exactly nine masses in the difference, the zero at $2$ is double. The heat-trace difference has the same strict sign on $(1,2)$ and $(2,\infty)$, so its integral also differs.
 
 Set $q=2/3$ and $z_i=1/2+i\log(3/2)$ for $0\le i\le8$. Use the coefficients of $X^i$ in the following expression as signed weight differences, and take the two parts of opposite sign as the two positive spectra.

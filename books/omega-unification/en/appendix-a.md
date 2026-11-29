@@ -122,6 +122,23 @@ $$
 
 where $A$ is analytic. Every pole $z_y=e^{h_0y}$ in the disk is simple with residue $-m_y z_y$, giving the squared mass $y=(\log z_y)/h_0$ and multiplicity $m_y$. This uses the finite Prony generating function's partial-fraction identity on its common convergence disk. The analytic remainder and pole recovery follow from the displayed formula. [Frozen finite Prony identity](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [Pole argument and numerical bounds](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
 
+Keep $v,w$ fixed. Two late readings can constrain the two clock angles because the lowest two spectral bands decay at different rates. On the original arcs, each band contains one doublet. Write its energy as $E_j$ and its normalized squared mass as $E_j/400^2$. The cyclic permutation of the three coordinates decomposes the nineteen-vertex matrix. These two bands obey character equations in sectors $1,2$, respectively. Compare the equations by averaging the angle derivatives along the segment between two angle pairs. On the full angle box the averaged Jacobian has determinant greater than $0.02093$. Multiplying the entrywise bounds on its inverse by the corresponding bounds on the energy derivatives gives
+
+$$
+\begin{pmatrix}|\Delta a|\\|\Delta b|\end{pmatrix}
+\le
+\begin{pmatrix}51.526&56.637\\47.588&57.308\end{pmatrix}
+\begin{pmatrix}|\Delta E_1|\\|\Delta E_2|\end{pmatrix}.
+$$
+
+The two energies therefore determine both angles on the original arcs. An edge-preserving lumped-mass mesh still has two modes counted with multiplicity in each band, and the pair can split. With mesh step at most $H$, the min–max comparison bounds the energy shift from the original arcs by $-D_jH^2\le E_{j,h}-E_j\le U_jH^2$ for uniform positive coefficients $D_j,U_j$. Thus the geometric error budget in each band for comparing two unknown meshes is $(D_j+U_j)H^2$. [Original arc matrix and clock inputs](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-quaternion-spectral-polynomial.py) · [Sector decomposition and derivative bounds](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253351893) · [Mesh energy comparison](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7250276136)
+
+For squared masses $y_-,y_+$ in one band at distance at most $b$, write their mean heat weight as $Z(u)=(e^{-uy_-}+e^{-uy_+})/2$ and their effective mass as $m(u)=-\frac{\log Z(u)}{u}$. The second derivative $(\log Z)''$ for these real functions is the heat-weighted variance, bounded by $b^2/4$. Since $\log Z(0)=0$, integration gives $0\le-m'(u)\le b^2/8$. Using $m(T)$ for the pair at time $T+d$ therefore changes their combined trace by at most $2e^{-(T+d)L}(T+d)db^2/8$, where $L$ is the band's lower mass-squared bound. At time $T$ the representation is exact. [Second-order chain rule in OMEGA Mathematics](https://github.com/the-omega-institute/trureturing-books/blob/d5d55f422772b691e93dcd19c2c60b91f40a8653/books/omega-math/en/ch07-second-order-jet-calculus.md#thm-ch07-jet2-algebra-and-chain)
+
+Set $x_j=e^{-dm_j(T)}$ and $p=T/d$. After dividing each heat trace by $2$, the two bands are represented by $\sum_j x_j^p$ and $\sum_j x_j^{p+1}$. When comparing two compatible spectra, the coefficients of each node difference in these expressions are $p$ times the segment average of $x^{p-1}$ and $p+1$ times the segment average of $x^p$. After removing $p,p+1$, the second coefficient divided by the first is a positively weighted mean node within the band. The bands are disjoint, so eliminating the other band leaves a coefficient controlled from below by the gap and the lower node bound in the band of interest. The error budget includes the fourteen remaining light modes, the bound $9.816e^{-uy_c}$ above, the within-band drift at the second time, and the reading precision. These estimates bound the differences of the two effective masses. The geometric error and the displayed matrix then give the angular bound.
+
+For $H=0.01$, the choices $T=10000000$, $d=600000$, and absolute error $10^{-67}$ per reading give an angle-pair diameter below $3.923\times10^{-6}$ radians by interval calculation. For the original arcs, $T=20000000$, $d=1700000$, and absolute error $10^{-140}$ per reading give a diameter below $1.248\times10^{-18}$ radians. Both figures bound distances between compatible fits. Exact identification from finite readings and the optimal constant for mesh error require separate arguments. [Full error propagation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253441351)
+
 ### Calibration and balanced fits for mirror deficits {#sec-ou-appa-mirror-balance}
 
 In the [mirror star layouts of Chapter 7](ch07-chiral-three-generations.md), layout $B$ reflects layout $A$. The three original edges have deficit $a$ and their mirrors have deficit $b$. Use the baseline clock angles and reading normalization from that construction.
@@ -326,6 +343,27 @@ $$
 Equality forces $V$ to take values in $e^{\pm i\theta}$. Their fourth powers have common real part $x$ and imaginary parts $\pm\sin(4\theta)$, so the positive-angle atom has weight $p=(1+y/\sin(4\theta))/2$. Both weights are positive since $\sin^2(4\theta)-y^2=7/16$ and $0<\theta<\pi/4$. Rotating back to $U=e^{it}V$ and placing the residual third of the mass at zero spectrum attains the supporting line. The probability laws on the circle with the prescribed fourth moment form a weakly compact convex set. Their means form a compact convex set as well, so the intersection of these half-planes is the entire attainable region.
 
 For example, at $t=\pi/8$ the weights of $U$ at $e^{i\pi/4}$ and $1$ are $7/8$ and $1/8$. This gives $E[U^4]=-3/4$ and the boundary point $H_1=7(1+e^{i\pi/4})/24$. The point $1/2+i/4$ satisfies both coordinate bounds, yet its projection in this direction exceeds $h(t)$ by $(3\sqrt{2}-4)\cos(t)/12$.
+
+Proximity to the boundary also constrains the phase distribution. In the positive real direction write $x=-3/4$, $\theta=\arccos(x)/4$, $c=\cos\theta$, $s=\sin\theta$, and $S=\sin(4\theta)$. Under $E[U^4]=x$, let $\mu$ be the law of $U$, let $\mu_0$ give equal mass to $z_\pm=e^{\pm i\theta}$, and put $\Delta=c-E[\operatorname{Re}U]$. For transport with chord length as cost, the first Wasserstein distance satisfies
+$$
+W_1(\mu,\mu_0)\le (1+4s/S)(2/s)\sqrt{2c\Delta}.
+$$
+To see where the square root enters, put $A=\operatorname{Re}U$ and $B=\operatorname{Re}(U^2)$. Since $2A^2=1+B$ and $E[B^2]=(1+x)/2=\cos^2(2\theta)$, we have $E[A^2]\le c^2$ and hence $E[(A-c)^2]\le2c\Delta$. The two distances to the roots have product $2|A-c|$, and the larger distance is at least $s$. Projection to the nearer root (choosing the plus root at a tie) therefore has mean cost $D\le2\sqrt{2c\Delta}/s$. Write $p$ for the projected mass at the plus root. The fourth powers of the roots have imaginary parts $\pm S$, and $\operatorname{Im}E[U^4]=0$. The fourth power is $4$-Lipschitz on the unit circle, giving $S|2p-1|\le4D$. Rebalancing the projected law costs $s|2p-1|$.
+
+Two conjugate pairs show that the exponent is sharp. For sufficiently small $t>0$, give the pair at angles $\pm(\theta+t)$ total mass $w=(1-x\tan(2t)/S)/2$ and the pair at $\pm(\theta-t)$ the remaining mass, split equally within each pair. The cosine addition formula gives fourth moment $x\cos(4t)-(2w-1)S\sin(4t)=x$ exactly. Each atom lies a chord of length $2\sin(t/2)$ from its nearest root, and projection gives the roots equal mass, so this chord length equals $W_1$. Meanwhile,
+$$
+\Delta=c(1-\cos t)-(xs/S)\tan(2t)\sin t
+       =(c/2-2xs/S)t^2+O(t^4).
+$$
+The coefficient is positive, ruling out every exponent above $1/2$. For the full phase marginals the signed difference is $(\mu-\mu_0)/3$. The Lipschitz dual formula for $W_1$ therefore scales the distance by exactly one third, the same factor as the real first-harmonic deficit. The exponent remains $1/2$.
+
+When transport costs the square of the chord length, stability of the residual phase law depends on how much mass must travel between the roots. Every chord length $\ell\le2$ satisfies $\ell^2\le2\ell$, so $W_2^2(\mu,\mu_0)\le2W_1(\mu,\mu_0)$. The preceding estimate gives $W_2(\mu,\mu_0)=O(\Delta^{1/4})$ uniformly over residual laws with $E[U^4]=x$.
+
+To see why the exponent drops to $1/4$, give the two atoms masses $p=1/2+h$ and $1-p$, then adjust their phases to preserve the fourth moment. Write $\phi=4\theta$ and consider
+$$
+p e^{ia}+(1-p)e^{ib}=x.
+$$
+At $(h,a,b)=(0,\phi,-\phi)$ the real and imaginary parts on the left have Jacobian determinant $-\sin(2\phi)/4\ne0$ with respect to $(a,b)$. The implicit function theorem gives smooth angles $a(h),b(h)$ solving this equation on both sides of zero. With phases $e^{ia(h)/4},e^{ib(h)/4}$ the deficit is smooth, nonnegative, and zero at the origin, so $\Delta=O(h^2)$. Each target atom can receive only half the mass. At least $|h|$ must travel to the opposite target along a chord whose length tends to $2s>0$. Thus $W_2^2\ge s^2|h|$ near zero, ruling out every distance exponent above $1/4$.
 
 ### Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
@@ -687,3 +725,16 @@ $$
 Dropping the largest of the five squared eigenvalue chords $|\lambda_i-1|^2$ leaves a lower bound on $E$, since the invisible fifth direction can contribute at most that largest chord. In the conjugate fundamental the maximal displacement comes from a single eigenvalue of $U$. In the exterior square it comes from the product of two. Form one group from that eigenvalue or pair, and the other from the remaining eigenvalues. Their products are inverses, with principal phases of absolute size $\theta$. After dropping the largest chord, one group remains intact and has at most $k$ entries. Its absolute angles sum to at least $\theta$. Trim them to sum to $\theta$ and pad with zeros to get $k$ angles. Any two angles sum to at most $\pi$, so averaging them cannot increase their total squared chord length. Repeatedly averaging the largest and smallest angles gives the lower bound at the equal split.
 
 The bound is attained by a diagonal link with $e^{i\theta/k}$ on the first $k$ visible entries, $1$ on any remaining visible entry, and $e^{-i\theta}$ on the hidden entry. At half-turn displacement $\|\rho(U)-I\|_{\mathrm{op}}=2$, the minimum errors are $8-4\sqrt2$ and $3$, respectively. The small-angle limit gives the sharp constant in $\|\rho(U)-I\|_{\mathrm{op}}^2\le kE$. With only the first three directions visible, $\operatorname{diag}(1,1,1,-1,-1)$ has displacement two in both representations at zero frame error. [Hand derivation and rational Cayley replay](https://github.com/the-omega-institute/trureturing-books/issues/3058#issuecomment-7247437146)
+
+## A.9 Two Cartan readings for period-five flux {#sec-ou-appa-period-five-cartan-readings}
+
+Fix a closed Abelian background and a common regulator mass. Suppose all charge sectors are gapped and their indices obey $I(-a)=I(a)$, $I(a+5)=I(a)$, and $I(0)=0$. For the embedding $(a,-a,a,-a,0)$, use the traceless generator $\operatorname{diag}(1,0,0,0,-1)$ to read the determinant charge $D_a$ of the first axis relative to the fifth. In the sign convention of the replay above, $\bar{\mathbf{5}}$ contributes $-I(a)$ to the first axis, the pairs in $\mathbf{10}$ contribute $I(2a)+I(a)$, and the total on the fifth axis is $4I(a)$. Hence $D_a=I(2a)-4I(a)$. Taking $a=1,2$ and using $I(4)=I(1)$ gives
+
+$$
+\begin{aligned}
+I(1)&=-\frac{4D_1+D_2}{15},\\
+I(2)&=-\frac{D_1+4D_2}{15}.
+\end{aligned}
+$$
+
+Recovering the two independent integer indices of an even period-five table requires at least two scalar linear readings with integer coefficients. For any nonzero coefficient row $(c_1,c_2)\in\mathbb Z^2$, shifting the index pair by $(c_2,-c_1)$ leaves that reading unchanged. If each reading errs by at most $\varepsilon$, each reconstructed index errs by at most $\varepsilon/3$, with equality for equal errors of the same sign. Per irreducible magnetic block, the $5^4$ flux example in the table gives $(D_1,D_2)=(-7,-2)$, or $(-175,-50)$ in the full box. Dividing out the multiplicity of $25$ gives $I(1)=2$ and $I(2)=1$ from the inverse above. The same contrast works at any finite charge period. At a charge maximizing $|I(a)|$ we have $|D_a|\ge 3|I(a)|$, so vanishing of all the doubling readings forces the index to vanish throughout the period. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3137#issuecomment-7248106800)

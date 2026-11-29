@@ -22,6 +22,7 @@
   - [味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)
 - [第九章 六维重子算符与重子三重对称选择定则](ch09-proton-stability-and-baryon-triality.md)
   - [壳三重代数与离散反常流入](ch09-shell-algebra-and-inflow.md)
+  - [谱分级与辅助流探针](ch09-spectral-grading-and-current-probes.md)
 
 # 第四卷 第四问：离散雷吉引力、诱导牛顿常数与暗能量
 

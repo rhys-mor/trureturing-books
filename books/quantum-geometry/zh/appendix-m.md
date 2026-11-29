@@ -366,87 +366,94 @@ $$
 
 第二行保留了原试探在 $x>1$ 上的完整误差 $|S(v)|^2\le R(v)$，第三行再用三角不等式。由于 $\alpha_N\ge1/2$，只需 $\varepsilon_{N_j}\to0$，括号因子就趋于 $1$；不需要额外的 $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ 条件。
 
-**有理 Gram 残差的有限认证。** 上述全空间范数假设可以用有限数据检验，无须计算目标矩 $c_N=T_N^*\chi$。固定 $N\ge1$，以下简写 $G=G_N$、$a=a_N$。给定对称有理矩阵 $\widehat G$、有理候选向量 $r$ 和有理数 $\delta_G\ge0$、$g>0$，要求
-
-$$
-\|G-\widehat G\|_{\mathrm{op}}\le\delta_G,
-\qquad \widehat G-(g+\delta_G)I\succeq0.
-$$
-
-这里 $\succeq0$ 表示半正定；后一条件可由精确有理 $LDL^{\top}$ 分解认证，严格正的对角枢轴是一个充分检查。它们推出 $G\succeq gI$，因而本段可用普通逆，而不对先前的一般公式添加可逆性假设。令 $\widehat u_N=T_Nr$，则
-
-$$
-\begin{aligned}
-e&=Gr-a,\\
-\|\widehat u_N-u_N\|_2^2&=e^{\top}G^{-1}e\le\mathcal E_N,\\
-\mathcal E_N&:=\frac2g\left(
- \|\widehat G r-a\|_{\ell^2}^2
- +\delta_G^2\|r\|_{\ell^2}^2\right).
-\end{aligned}
-$$
-
-**证明。** 由投影公式 $u_N=T_NG^{-1}a$，合成差的平方范数为 $(r-G^{-1}a)^{\top}G(r-G^{-1}a)=e^{\top}G^{-1}e$。再用 $G^{-1}\preceq g^{-1}I$、$e=(\widehat G r-a)+(G-\widehat G)r$ 和 $(x+y)^2\le2x^2+2y^2$ 即得。认证预算 $\mathcal E_N$ 是有理数；候选 $r$ 也可取有理方程 $\widehat G r=a$ 的精确解，使残差项消失。$\square$
-
-Gram 包络本身也来自前述倒数断点。取整数 $M\ge1$ 和已认证的有理对数区间 $L_j,H_j$，记 $p_{jk}=\lfloor j/k\rfloor$，并对区间序列 $X=(X_j)_{j<M}$ 定义
+**有理 Gram 残差的有限认证。** 上述全空间范数假设可以用有限数据检验，无须计算目标矩 $c_N=T_N^*\chi$。固定 $N\ge1$，简写 $G=G_N$、$a=a_N$。先由倒数断点构造对称有理中点矩阵 $\widehat G$ 及逐项半宽 $E_{kl}=E_{lk}\ge0$。取整数 $M\ge1$ 和已认证的有理对数区间 $L_j,H_j$，令 $p_{jk}=\lfloor j/k\rfloor$，则
 
 $$
 \begin{aligned}
 J_{kl}(X)&=a_ka_l+\sum_{j=1}^{M-1}
  \left[a_ka_l+\frac{p_{jk}p_{jl}}{j(j+1)}
  -(a_kp_{jl}+a_lp_{jk})X_j\right],\\
-J_{kl}(H)&\le G_{kl}\le J_{kl}(L)+\frac1M.
+J_{kl}(H)&\le G_{kl}\le J_{kl}(L)+\frac1M,
+\qquad \delta_G=\max_k\sum_lE_{kl}.
 \end{aligned}
 $$
 
-在每个断点区间乘开 $\rho_k\rho_l=(a_k/x-p_{jk})(a_l/x-p_{jl})$ 并积分，即得求和项；$x>1$ 的积分恰为 $a_ka_l$，$0<x<1/M$ 的积分在 $[0,1/M]$ 内。对数系数非正，故上下界方向如上，端点不影响积分。取这些区间的中点为 $\widehat G_{kl}$，半宽为 $E_{kl}=E_{lk}\ge0$，则可取有理数
+在各断点区间乘开 $\rho_k\rho_l$ 并积分即得求和项；$x>1$ 的积分为 $a_ka_l$，$0<x<1/M$ 的积分在 $[0,1/M]$ 内，对数系数非正。取区间中点与半宽即有 $|G-\widehat G|\le E$；本段矩阵绝对值及不等式按逐项解释。对称性给出 $\|G-\widehat G\|_{\mathrm{op}}\le\delta_G$。固定 $N$ 时，增大 $M$、细化有限个对数区间可任意缩小半宽。
 
-$$
-\delta_G=\max_k\sum_lE_{kl}.
-$$
-
-确实，$|(G-\widehat G)_{kl}|\le E_{kl}$，对称性及 $2|z_kz_l|\le z_k^2+z_l^2$ 给出所需的算子范数界。先增大 $M$、再细化有限个对数区间，就能在固定 $N$ 上任意缩小这些半宽；上述标量检查还须保留正定裕量 $g$。
-
-**有理预条件的双边能量证书。** 同一个条目包络还可直接认证近似正交基中的残差。取任意有理 $N\times N$ 矩阵 $C$，不预设它可逆；以下矩阵与向量的绝对值均逐项取值。定义
+若有理数 $g>0$ 满足 $\widehat G-(g+\delta_G)I\succeq0$，就有 $G\succeq gI$。该条件可用精确有理 $LDL^{\top}$ 分解认证，严格正的对角枢轴是充分检查。对有理候选 $r$，令 $e=Gr-a$，则
 
 $$
 \begin{aligned}
-K&=C^{\top}GC,&\widehat K&=C^{\top}\widehat G C,&
-F&=|C|^{\top}E|C|,\\
-\kappa&=\max_i\sum_j|(\widehat K-I)_{ij}|
-       +\max_i\sum_jF_{ij}<1,\\
-\widehat s&=C^{\top}(\widehat G r-a),&
-d&=|C|^{\top}E|r|.
+\|T_Nr-u_N\|_2^2&=e^{\top}G^{-1}e\le\mathcal E_N,\\
+\mathcal E_N&:=\frac2g\left(
+ \|\widehat G r-a\|_{\ell^2}^2+\delta_G^2\|r\|_{\ell^2}^2\right).
 \end{aligned}
 $$
 
-$\kappa<1$ 是新的充分检查，不要求先给出 $g$。由有理数据再计算
+确实，$u_N=T_NG^{-1}a$；展开合成差后，用 $G^{-1}\preceq g^{-1}I$、$e=(\widehat G r-a)+(G-\widehat G)r$ 及 $(x+y)^2\le2x^2+2y^2$ 即得。有理方程 $\widehat G r=a$ 的精确解可消去近似方程残差，但不能消去包络误差。
+
+**有理预条件的双边能量证书。** 取任意有理 $N\times N$ 矩阵 $C$，先不假设可逆。定义
 
 $$
 \begin{aligned}
-L_C&=\sum_i\max\{|\widehat s_i|-d_i,0\}^2,&
-U_C&=\sum_i(|\widehat s_i|+d_i)^2,\\
-\frac{L_C}{1+\kappa}
- &\le\|T_Nr-u_N\|_2^2\le\frac{U_C}{1-\kappa}.
+K&=C^{\top}GC,&\widehat K&=C^{\top}\widehat G C,&F&=|C|^{\top}E|C|,\\
+\kappa&=\max_i\sum_j|(\widehat K-I)_{ij}|+\max_i\sum_jF_{ij}<1,\\
+\widehat s&=C^{\top}(\widehat G r-a),&d&=|C|^{\top}E|r|,\\
+L_C&=\sum_i\max\{|\widehat s_i|-d_i,0\}^2,&U_C&=\sum_i(|\widehat s_i|+d_i)^2,\\
+\frac{L_C}{1+\kappa}&\le\|T_Nr-u_N\|_2^2\le\frac{U_C}{1-\kappa}.
 \end{aligned}
 $$
 
-**证明。** 条目误差给出 $|(K-\widehat K)_{ij}|\le F_{ij}$。对称矩阵的算子范数由最大绝对行和控制，故 $\|K-I\|_{\mathrm{op}}\le\kappa$，即 $(1-\kappa)I\preceq K\preceq(1+\kappa)I$。因此 $K$ 正定；若 $Cz=0$ 则 $z^{\top}Kz=0$，故方阵 $C$ 可逆，进而 $G$ 正定。令 $e=Gr-a$、$s=C^{\top}e$，则
+**证明。** 由 $|K-\widehat K|\le F$ 及对称矩阵的最大绝对行和界，$(1-\kappa)I\preceq K\preceq(1+\kappa)I$。所以 $K$ 正定，$Cz=0$ 必迫使 $z=0$，方阵 $C$ 及 $G$ 因而可逆。令 $s=C^{\top}e$，则 $e^{\top}G^{-1}e=s^{\top}K^{-1}s$；逆序界与 $|s_i-\widehat s_i|\le d_i$ 给出双边结论，全部端点均为有理数。$\square$
+
+即使 $\widehat G r=a$，仍须保留 $U_C=\sum_i d_i^2$。若 $E=0$，则 $L_C=U_C$，只余 $1\pm\kappa$ 的能量因子。大的 $C$ 同时放大 $F$ 与 $d$；$\kappa\ge1$ 时本检验不给出逆或误差上界。
+
+**部分基中的遗漏投影能量。** 全部方向近似正交并非必要。仍取上述有理方阵 $C$，将列分成两个非空块 $I,J$；记 $T_I=T_NC_I$，$u_I$ 为 $t$ 到 $\operatorname{ran}T_I$ 的正交投影。将 $K,\widehat K,F$ 按同样方式分块，并进行下列有理检查，其中 $d_0>0$：
 
 $$
 \begin{aligned}
-\|T_Nr-u_N\|_2^2&=e^{\top}G^{-1}e=s^{\top}K^{-1}s,\\
-\frac{\|s\|_{\ell^2}^2}{1+\kappa}
- &\le s^{\top}K^{-1}s\le\frac{\|s\|_{\ell^2}^2}{1-\kappa},\\
-|s_i-\widehat s_i|&\le d_i,\qquad
-L_C\le\|s\|_{\ell^2}^2\le U_C.
+K&=\begin{pmatrix}A&B\\B^{\top}&D\end{pmatrix},\\
+\widehat K&=\begin{pmatrix}\widehat A&\widehat B\\\widehat B^{\top}&\widehat D\end{pmatrix},\\
+\ell&=1-\max_i\sum_{j\in I}(|(\widehat A-I)_{ij}|+F_{ij})>0,&
+\delta_J&=\max_{i\in J}\sum_{j\in J}F_{ij},\\
+\widehat D-(d_0+\delta_J)I&\succeq0,&
+\beta^2&=\sum_{i\in I,j\in J}(|\widehat B_{ij}|+F_{ij})^2,\\
+\sigma&=d_0-\beta^2/\ell>0.
 \end{aligned}
 $$
 
-第一行用可逆换基及前面的投影公式，第二行用正定矩阵的逆序界，最后一行用逐项三角不等式；合并即得双边证书。全部端点均可用有理运算计算。$\square$
+这里 $\ell$ 的最大值遍历 $i\in I$，$\beta^2$ 是平方范数的有理上界。于是 $A\succeq\ell I$、$D\succeq d_0I$、$\|B\|_{\mathrm{op}}^2\le\beta^2$，舒尔补 $S=D-B^{\top}A^{-1}B\succeq\sigma I$。配方法推出 $K$ 正定，故又认证了 $C,G$ 可逆，而不要求全矩阵的 $\kappa<1$。令 $h=C^{\top}a=(h_I,h_J)$。对任意有理 $y$，取 $r=C(y,0)$，并令
 
-即使精确解出 $\widehat G r=a$，仍须保留 $U_C=\sum_i d_i^2$；近似方程残差为零并不消除条目误差。若 $E=0$，则 $L_C=U_C$，只余 $1\pm\kappa$ 的能量因子。大的 $C$ 会放大 $F$ 与 $d$，所以此换基没有提供随维数一致的稳定性或复杂度界；$\kappa\ge1$ 时本检验不给出逆或误差上界。这仍是手工推导，未另经 Lean 核验。
+$$
+\begin{aligned}
+f&=Ay-h_I,&q&=h_J-B^{\top}A^{-1}h_I,\\
+\|T_Nr-u_N\|_2^2
+ &=f^{\top}A^{-1}f+q^{\top}S^{-1}q,\\
+\|u_N-u_I\|_2^2&=q^{\top}S^{-1}q.
+\end{aligned}
+$$
 
-若上述任一种有理检查给出 $\mathcal E_N\le\eta_N^2$（预条件情形取 $\mathcal E_N=U_C/(1-\kappa)$），其中 $0<\eta_N<1/2$ 为有理数，则 $\varepsilon_N=\eta_N$ 满足前述逼近条件，且实际尾矩仍可精确计算：
+**证明。** $u_I=T_IA^{-1}h_I$；$T_Nr-u_I\in\operatorname{ran}T_I$ 与 $u_N-u_I$ 正交，故两项平方误差相加。消去保留块后，$T_NC_J-T_IA^{-1}B$ 的 Gram 阵为 $S$，与 $t$ 的配对向量为 $q$，并与保留块一起张成 $V_N$，所以第二项正是遗漏方向上的投影能量。$\square$
+
+这一分解还给出无需求实际 $A^{-1}$ 的有理上界。定义
+
+$$
+\begin{aligned}
+\mathcal E_I&=\frac1\ell\sum_{i\in I}
+ (|(\widehat A y-h_I)_i|+(F_{II}|y|)_i)^2,\\
+\widehat q&=h_J-\widehat B^{\top}y,&d_J&=F_{IJ}^{\top}|y|,\\
+\mathcal E_{\mathrm{blk}}&=\mathcal E_I+
+ \frac3\sigma\left(\|\widehat q\|_{\ell^2}^2+\|d_J\|_{\ell^2}^2
+             +\frac{\beta^2\mathcal E_I}{\ell}\right),\\
+\|T_Nr-u_N\|_2^2&\le\mathcal E_{\mathrm{blk}}.
+\end{aligned}
+$$
+
+确实，$f^{\top}A^{-1}f\le\mathcal E_I$，且 $q=\widehat q+(\widehat B-B)^{\top}y+B^{\top}A^{-1}f$。后三项的平方范数至多 $3(\|\widehat q\|^2+\|d_J\|^2+\beta^2\mathcal E_I/\ell)$，因为 $\|A^{-1}f\|^2\le\mathcal E_I/\ell$；再用 $S^{-1}\preceq\sigma^{-1}I$ 即得。条目误差同时进入 $\ell,\delta_J,\beta^2,\mathcal E_I,d_J$，不能只在保留块计算残差。
+
+在抽象 Gram 算例 $A=D=1$、$B=0$、$h_I=h_J=y=1/2$ 中，保留块残差为零，遗漏能量仍为 $1/4$；它仅说明投影机制，不声称这些数据来自实际 Nyman 基。上述分块条件是充分条件，失败不意味着实际 Gram 奇异。三种认证均为**手工推导，未另经 Lean 核验**；没有给出随维数一致的稳定性、复杂度或原始尖锐试探序列。
+
+若上述任一种有理检查给出 $\mathcal E_N\le\eta_N^2$（全预条件情形取 $\mathcal E_N=U_C/(1-\kappa)$，分块情形取 $\mathcal E_N=\mathcal E_{\mathrm{blk}}$），其中 $0<\eta_N<1/2$ 为有理数，则令 $\widehat u_N=T_Nr$、$\varepsilon_N=\eta_N$ 就满足前述逼近条件，且实际尾矩仍可精确计算：
 
 $$
 \gamma_N=a^{\top}r\ge\alpha_N-\eta_N
@@ -461,7 +468,7 @@ $$
           +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
 $$
 
-因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g$ 可能缩小，Gram 包络误差还会被 $\|r\|_{\ell^2}$ 放大，二者均不能从精度预算中删去。Gram 认证阶段使用有理对数包络；配平后的试探误差证书才没有对数项。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
+因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g,\ell,\sigma$ 可能缩小，Gram 包络误差还会被候选系数与换基放大，这些因素均须保留在精度预算中。Gram 认证阶段使用有理对数包络；配平后的试探误差证书才没有对数项。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
 
 对每个正精度 $\varepsilon_N$，这种近似在有理系数内存在：若 $u_N=\sum_{k\le N}z_k\rho_k$，取有理 $r_k$ 并用前面的合成范数界，使 $\sum_k|r_k-z_k|\sqrt{2/k}\le\varepsilon_N$，即可令 $\widehat u_N=\sum_kr_k\rho_k$。原试探系数 $c_k$ 也为有理数时，$\gamma_N=\sum_kr_k/k$ 为严格正的有理数，故 $b_k=c_k-S(v)r_k/\gamma_N$ 全为有理数且 $\sum_kb_k/k=0$。记 $C_b=1+\sum_k|b_k|$、$A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$，原积分证书化为
 
