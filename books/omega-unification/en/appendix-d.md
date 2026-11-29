@@ -46,6 +46,16 @@ Equality would force equality in the triangle inequality in each maximizing row 
 
 Let $B$ be the chord adjacency matrix and put $m=t-t^2\eta$. The eigenvalues of $I+mA-\eta B$ on the constant mode and the frequency pairs $\pm1,\pm2$ are respectively $1+2m-2\eta>0$, $1+tm+\eta/t>0$ and $1-m/t-t\eta=0$. This realizes edge modulus $m$ at rank three. In the probability readout, a chord harmonic cap of $\eta/5$ thus gives a minimum largest edge harmonic modulus of $L(\eta)/5$. Whether a general complex Gram matrix can improve on the circulant witness at positive leakage remains open.
 
+How far must the two zero modes of the circulant move to reduce the largest edge modulus? Fix $h=\eta=1/20$ and suppose a feasible $G$ has edge cap $M=m-\delta$ with $\delta>0$. Put $F=5+10(M^2+h^2)$. Summing squared entries gives $\operatorname{tr}(G^2)\le F<25/2$ since $M<t<5/8$. A matrix of rank at most two and trace five would have $\operatorname{tr}(G^2)\ge25/2$, so the kernel is exactly two-dimensional. For any diagonal unitary $D$ of vertex phases, set $H=D^*GD$. Let $P$ project onto the pentagon Fourier modes $\pm2$, and let $\theta$ be the larger principal angle between that plane and $\ker H$.
+
+The entries of $P$ are $2\cos(4\pi(i-j)/5)/5$, giving $2/5,-1/(5t),t/5$ on the diagonal, edges and chords, respectively. Counting both orientations of the five edges and five chords gives $\operatorname{tr}(PH)\ge2(1-M/t-th)=2\delta/t$. Let $R$ project onto the range of $H$. On that three-dimensional space, the two largest eigenvalues of $RPR$ are the squared sines of the principal angles, and the third is zero, since $RPR$ and $PRP$ have the same nonzero spectrum. If $x$ is the sum of the two largest eigenvalues of $H$, then $\operatorname{tr}(PH)=\operatorname{tr}(H RPR)\le x\sin^2\theta$. Indeed, the Rayleigh quotients of $H$ on the top two eigenvectors of $RPR$ sum to at most $x$. Also $x^2/2+(5-x)^2\le F$. Solving for the upper bound on $x$ gives
+
+$$
+\sin^2\theta\ge\frac{6\delta}{t(10+\sqrt{6F-50})}.
+$$
+
+For example, $\delta=1/1000$ corresponds to a decrease of $1/5000$ in the largest edge harmonic. Using $t<15451/25000$ gives $M<299/500$, hence $\sqrt{6F-50}<127/100$ and $\sin^2\theta>43/50000$. This necessary condition holds even for the most favorable vertex phases. The existence of a preparation achieving this improvement and the sharp angle bound remain open.
+
 ## D.2 Bounds from Subsets (Hand Derivation) {#sec-ou-appd-subsets}
 
 A subset with more collisions can tighten the bound. For nonempty $T\subseteq S$, let $m(T)$ count its distinct nonzero directed differences. Take an extreme point of the feasible set of rank $r$. Its range intersects the coordinate space on $T$ in dimension at least $r-(k-|T|)$. A nonzero invisible Hermitian perturbation on the intersection would violate extremality. Thus the same extreme point satisfies
