@@ -260,7 +260,7 @@ $$
 \end{aligned}
 $$
 
-这里的完整有限集不等于已经认证完整的零点表；实际证书遗漏的低零点或被截断的解析重数仍须另计。所列尾界只估计线性重数质量；平方重数尾与匹配的算术逼近上界尚未在此估计。上述积分与数值比较均为手工推导，未另经 Lean 核验。
+这里的完整有限集不等于已经认证完整的零点表；实际证书遗漏的低零点或被截断的解析重数仍须另计。所列尾界只估计线性重数质量；平方重数尾在下文另行控制，匹配的算术逼近上界仍未给出。上述积分与数值比较均为手工推导，未另经 Lean 核验。
 
 **所用文献下界。** J.-F. Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*，*Adv. Math.* **170**(1), 56–70, 2002，定理 1.3（[固定工作稿 math/0103058v2](https://arxiv.org/abs/math/0103058v2)，DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)）处理的是连续伸缩空间 $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ 与距离 $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$。因 $V_N\subseteq\mathcal B_{1/N}$，有 $d_N\ge D(1/N)$；将其非负下界平方并沿 $a=1/N$ 取极限下确界，得到
 
@@ -286,6 +286,49 @@ L\ge\sum_{\rho\in G}\frac{m_\rho^2}{|\rho|^2}
 $$
 
 先令 $G$ 穷尽零点，第一项趋于有限数 $C_{\mathrm{Li}}$；再对 $F$ 取上确界，即得结论。各项非负且分母严格为正，所以 $E=0$ 恰好迫使所有 $m_\rho=1$。
+
+**平方重数尾与总缺陷的有限截断（手工推导）。** 同一重数约定还给出可计算的收敛速度。由 [@prop-appm-explicit-unit-zero-count]，对 $x\ge4$，窗口 $(x,x+1]$ 内的解析重数之和至多为 $128\log(x+3)$，无需 RH 或单重性。对任意实数 $H\ge4$，记
+
+$$
+\begin{aligned}
+\mathcal E(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(m_\rho-1)}{|\rho|^2},\\
+\mathcal S_2(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho^2}{|\rho|^2},\qquad \ell_H:=\log(H+3).
+\end{aligned}
+$$
+
+在每个正虚部窗口 $(H+j,H+j+1]$ 内，令 $M_j$ 为重数之和。因重数非负，$\sum m_\rho^2\le M_j^2\le128^2\log^2(H+j+3)$；又有 $|\rho|^2>(H+j)^2$，共轭配对因而给出
+
+$$
+0\le\mathcal E(H)\le\mathcal S_2(H)
+\le32768\sum_{j=0}^\infty
+ \frac{\log^2(H+j+3)}{(H+j)^2}.
+$$
+
+函数 $f_2(x)=\log^2(x+3)/x^2$ 在 $x\ge4$ 时为正且递减，因为
+$f_2'(x)=2\log(x+3)[x/(x+3)-\log(x+3)]/x^3<0$。对 $x\ge H$，还有 $\log(x+3)\le\ell_H+\log(x/H)$。用 $x=Hu$ 及 $\int_1^\infty u^{-2}(\log u)^r\,du=r!$（$r=0,1,2$；逐次分部积分），得到
+
+$$
+\begin{aligned}
+\int_H^\infty f_2(x)\,dx
+ &\le\frac{\ell_H^2+2\ell_H+2}{H},\\
+\mathcal S_2(H)\le W_H
+ &:=32768\left[\frac{\ell_H^2}{H^2}
+       +\frac{\ell_H^2+2\ell_H+2}{H}\right].
+\end{aligned}
+$$
+
+这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。在前述 RH 定位下，可据此将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
+
+若 $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$，则 $E_H\le E\le E_H+W_H$。例如，对整数 $k\ge2$，由 $\ell_{2^k}<k+1$ 得
+
+$$
+W_{2^k}<32768\left[
+ \frac{(k+1)^2}{2^{2k}}+\frac{(k+2)^2+1}{2^k}\right].
+$$
+
+取 $H=2^{40}$，右侧为 $1765/2^{25}+1681/2^{65}<1766/2^{25}<1/10001$；最后一步是整数比较 $1766\cdot10001=17661766<33554432$。这给出总缺陷的显式截断误差，但计算 $E_H$ 仍须认证有限高度内零点表的完整性与实际解析重数；遗漏低零点或少计重数的损失不能归入 $W_H$。即使该有限表全为单重，也只推出 $E\le W_H$，不排除更高处的重零点。上述尾界及收敛论证均为手工推导，未另经 Lean 核验；达到 $C_{\mathrm{Li}}$ 的距离上界仍是下面的开放条件。
 
 **试探序列与有限高度单重性（手工推论）。** 设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
 
