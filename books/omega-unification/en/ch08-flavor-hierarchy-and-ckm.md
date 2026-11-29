@@ -758,18 +758,7 @@ For the first statement, expand `Cayley s` into its integer numerator matrix ove
 :::
 
 ::: {.theorem #thm-ou-ch08-gram-unitary title="Left Unitary Extension from Equal Complex Gram Matrices" lean="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq"}
-Let $m$ be a finite decidable index type, let $n$ be a finite index type, and let $A, B \in M_{m \times n}(\mathbb{C})$ be complex matrices with identical Hermitian Gram matrices:
-
-$$
-B^* B = A^* A.
-$$
-
-Then there exists a unitary matrix $U \in \mathrm{U}(m, \mathbb{C})$ such that
-
-$$
-B = U A.
-$$
-
+Let $m$ be a finite decidable index type, let $n$ be a finite index type, and let $A, B \in M_{m \times n}(\mathbb{C})$ be complex matrices with identical Hermitian Gram matrices $B^* B = A^* A$. Then there exists a unitary matrix $U \in \mathrm{U}(m, \mathbb{C})$ such that $B = U A$.
 :::
 
 ::: {.proof}
@@ -795,6 +784,8 @@ With five naive mechanisms cleared away, what *can* the 19-point Behrend shell's
 
    How sensitive are the six triangles to relative clock phase? The following tolerance bound follows from a hand derivation. Write $Q=z_{724}/z_{804}$ for the unit-charge clock ratio and $Q_*$ for its value at positive zero #11661. Each triangle traverses one clock edge forward and the other backward, so its holonomy is a fixed unit phase times $Q$ or $Q^{-1}$. Rotating both clocks together preserves all six holonomies. Near the midpoint of the co-rotating segment, let $x,y\in[-w,w]$ be the two angular offsets, with $w=10^{-8}$ radians. Each holonomy lies at chord distance $2|\sin((x-y)/2)|$ from its reference value. For a fixed chord tolerance $0\le\eta\le2$, set $s=\min\{2w,2\arcsin(\eta/2)\}$. Cutting two right triangles with legs $2w-s$ from the square leaves area $4ws-s^2$. By the two-clock equidistribution in Chapter 7, the fraction of all positive zeros that fall in this square and meet the tolerance tends to $(4ws-s^2)/(4\pi^2)$, counting multiplicity. The exact co-rotating segment has density zero, while a chord tolerance of $2\sin(w/2)$ already covers three quarters of the square. Translating this tolerance into a numerical CKM error requires control of the chosen Yukawa map. [Chapter 7, §7.1](ch07-chiral-three-generations.md#sec-ch07-spectral-gap) · [Square location, derivation and reproduction](https://github.com/the-omega-institute/trureturing-books/issues/2902#issuecomment-7247551937)
 
+   Which clock ratios can the mean real holonomy distinguish? Write $Q=z_{724}/z_{804}=e^{i\phi}$. Multiplying the oriented edge phases from the integer coordinates and conjugating the terms containing the inverse clock ratio puts all six real parts in the form $\Re(KQ)$. For three faces $K$ is the unit phase of $13872+23i\sqrt{867}$. For the other three it is the conjugate. Their mean is $A\cos\phi$, where $A=\sqrt{221952/222481}$. On the model's positive branch $S(Q)=\exp(i\arccos(A\cos\phi)/3)$, two ratios give the same singlet exactly when they coincide or are complex conjugates. A hand derivation also gives the sharp bound on the full circle. For clock ratios at chord distance at most $0\le\eta\le2$, the largest singlet chord distance is $2\sin(\arcsin(A\eta/2)/3)$. Fold the input angles onto $[0,\pi]$. The derivative of the singlet angle decreases symmetrically away from $\pi/2$, so an arc centered there attains the bound. [Integer phases, extremum and reproduction](https://github.com/the-omega-institute/trureturing-books/issues/2902#issuecomment-7247710637)
+
    Why must this extra flavor carrier be an electroweak singlet rather than a second dynamical weak Higgs doublet? Adding a second complex weak doublet at $125.25\;\mathrm{GeV}$—even with zero new Yukawa couplings—pushes the two-loop inferred strong coupling $\alpha_s(M_Z)$ above **$0.1251$** on #11661, #11934, and #12207, breaking the Question 1 unification window!
 2. **28-winding mirror triangle vs. 42-winding baseline**: allowing arbitrary real orthogonal flavor rotations and taking CP phase solely from closed quark triangles across candidate zeros, the original five-zero baseline requires exactly **$42$ windings** to reproduce reference CKM ($41$ windings cap the quartic phase angle at $1.115814\;\mathrm{rad}$ vs. the reference $1.139034\;\mathrm{rad}$). Switching to the **mirror triangle $(28325, 48067, 58214)$** cuts the exact minimum to **$28$ windings**—and both #48067 and #58214 independently clear all three physical windows (two-loop $\alpha_s \approx 0.11844, 0.11833$; fixed-calibration $|V_{ub}| \approx 0.00205, 0.00460$).
 3. **Two-boundary-site five-pulse protocol and the finite rational response $(I + T^{16})^{-1}$**: gating Cayley rotations ([@thm-ou-ch08-cayley-orthogonal]) by the charge-1 light-space projector, any sequence of real pulses at a single fixed vertex forces $J = 0$. Using **two boundary ray endpoints**, however, **five calibrated pulses** rebuild full reference CKM on #28325 and transfer directly to $|V_{ub}| \approx 0.003799$ on #48067 and $0.003746$ on #58214 (with an irreducible $> 1.0548$ first-to-last intensity asymmetry across seven zeros). Upgrading pulses to a purely edge-local **finite rational shell response** with $T = \frac{3}{4} L_n (L_n - cI)$ and
@@ -804,13 +795,7 @@ With five naive mechanisms cleared away, what *can* the 19-point Behrend shell's
    $$
 
    constructed from native edges and three boundary sites with a single rational strength set calibrated on #28325, matches the ideal CKM gates across **all seven triple-window zeros to within $10^{-11}$**, while holding light-to-heavy probability leakage strictly below **$1.70 \times 10^{-30}$**!
-4. **Minimal directional coupling floor $|\lambda| > 0.03010$**: if a fixed radial-preserving Hermitian shell action generates the quark flavor directions, decomposing its antisymmetric directional piece as $\lambda\, i[\Pi_1, \Pi_2]$ (from the two clock-edge unit-normal projectors $\Pi_1, \Pi_2$) enforces
-
-   $$
-   |\lambda| \;>\; 0.03010
-   $$
-
-   across the entire CKM parameter box—accounting for arbitrary real symmetric terms, arbitrary mass-basis rephasings, and all Hermitian logarithm branches—with the exact central-CKM optimum trapped in $(0.03898381516, 0.03898381517)$. Every purely real symmetric fixed shell action is therefore ruled out.
+4. **Minimal directional coupling floor $|\lambda| > 0.03010$**: if a fixed radial-preserving Hermitian shell action generates the quark flavor directions, decomposing its antisymmetric directional piece as $\lambda\, i[\Pi_1, \Pi_2]$ (from the two clock-edge unit-normal projectors $\Pi_1, \Pi_2$) enforces $|\lambda| \;>\; 0.03010$ across the entire CKM parameter box—accounting for arbitrary real symmetric terms, arbitrary mass-basis rephasings, and all Hermitian logarithm branches—with the exact central-CKM optimum trapped in $(0.03898381516, 0.03898381517)$. Every purely real symmetric fixed shell action is therefore ruled out.
 
 The table below collects all four positive CKM reconstructions alongside their required calibrations and structural floors:
 
