@@ -95,6 +95,16 @@ To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
 
+If the instrument records reciprocals $f=1/S$, three observations give an error bound for a one-pole fit. Take $x<y<z$ above the pole interval and write $\theta=(y-x)/(z-x)$. With the visible block fixed at zero, the reciprocal response of a positive one-pole model is a straight line. If the fit is within $\varepsilon$ at both endpoints, its value at $y$ is within $\varepsilon$ of the chord through the endpoint data. Including the error at the middle reading gives a lower bound on the uniform error over the three clocks
+
+$$
+\varepsilon_* = \frac12\left|f(y)-(1-\theta)f(x)-\theta f(z)\right|.
+$$
+
+Shifting the endpoint chord vertically by half the signed chord defect attains this bound in absolute value at all three clocks. When the shifted line has an admissible pole and residue, this gives the minimum one-pole error.
+
+The example above has reciprocal readings $(12,30,140/3)$ at clocks $(1,2,3)$, and at $2$ the endpoint chord gives $88/3$. The shifted line is $(52z-15)/3$, which corresponds to a pole at $15/52$ with residue $3/52$. The hidden block and coupling norms are each below $1/2$, so the full matrix is still a strict contraction. Error bands centered on the exact reciprocal readings first accommodate a one-pole fit at half-width $1/3$.
+
 Even if the pole count is known, full rank does not locate the poles. Give $(0,1/2)$ the probability weights $(1/4,3/4)$ and $(1/4,3/4)$ the weights $(3/4,1/4)$. Both families have the first three moments $(1,3/8,3/16)$, yet their third-degree moments differ by $3/128$. For every $r\ge1$, two disjoint rational supports in $[0,1)$ can each have $r$ poles with strictly positive probability weights and agree on $m_0,\ldots,m_{2r-2}$. The next scalar moment $m_{2r-1}$ distinguishes the two families. [Moment collision for equal pole counts](lean:D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision)
 
 A sweep of the two diagonal port responses, followed by one full matrix reading, can leave the coupling between the ports undetermined. Take poles $-1<a<b<1$ and a real frequency $c>b$ for the full reading. Let $u=\lambda(c-a)$ and $v=\lambda(c-b)$ with $\lambda>0$. The first system has rank-one residues along $(1,1)$ and $(1,-1)$ with diagonal entries $u$ and $v$, respectively. The second has residues $uI_2$ and $vI_2$. Divide each residue by its corresponding $z-a$ or $z-b$ and sum. The diagonal responses agree at every frequency off the poles. At $c$ the first system's off-diagonal entry is $\lambda-\lambda=0$, so the full matrices agree. At any real $z>b$, the first response minus the second has off-diagonal entry
