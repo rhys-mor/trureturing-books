@@ -285,12 +285,16 @@ The largest deviation occurs in the imaginary coordinate of $w$. Using the attai
 :::
 
 ::: {.example #ex-ch08-midpoint-denominator-jump title="The denominator jump as the midpoint tolerance tightens"}
-**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Require distinct rational unit quaternions with ordered product $zw=P^2$, and measure error by the largest absolute difference from $P$ across the eight factor coordinates. The table gives the least shared denominator, the smallest positive integer that clears all eight coordinates, at tolerance $\epsilon$.
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Require distinct rational unit quaternions with ordered product $zw=P^2$, and measure error by the largest absolute difference from $P$ across the eight factor coordinates. Cap the shared denominator, the least positive integer that clears all eight coordinates, at $17461325$. The table gives its minimum at tolerance $\epsilon\le1/1000$. Each row begins at its entry tolerance and ends just before the next entry. The final row includes $1/1000$. Below the first entry, no ordered pair meets the cap. Exactly one ordered pair attains the minimum in each row. Its relative quaternion is determined by the parameter $V$ in the last column.
 
-| Tolerance $\epsilon$ | Least shared denominator |
-| --- | ---: |
-| $1162/1162275\le\epsilon<17428/17428025$ | $17434125$ |
-| $17428/17428025\le\epsilon\le1/1000$ | $17428025$ |
+| Entry tolerance $\epsilon$ | Least shared denominator | Parameter $V$ of the unique ordered pair |
+| ---: | ---: | ---: |
+| $17438/17453975$ | $17453975$ | $(520,146,1051)$ |
+| $317/317285$ | $17450675$ | $(518,145,1052)$ |
+| $17433/17444650$ | $17444650$ | $(519,147,1051)$ |
+| $5811/5812450$ | $17437350$ | $(519,145,1051)$ |
+| $1162/1162275$ | $17434125$ | $(517,144,1052)$ |
+| $17428/17428025$ | $17428025$ | $(518,146,1051)$ |
 
 Changing the bound at $17428/17428025$ from inclusive to strict raises the minimum denominator by $6100$. Exactly one ordered pair attains the minimum under the strict bound.
 
@@ -299,15 +303,15 @@ z=\frac{(7653658,12569999,8354118,4192144)}{17434125},\qquad
 w=\frac{(7688350,12558625,8350950,4169000)}{17434125}.
 $$
 
-To derive the two intervals by integer arithmetic, write the relative quaternion $\bar Pz$ in lowest terms as $(D-s,V)/D$, with $V=(x,y,u)$. Set $X=25P$ and $T=(D-s,V)$. The factor numerators over $25D$ are $XT$ and $\bar TX$. If a prime $p\ne5$ cancels from the denominator and both numerators, then $p\mid D$, and $X\bar X=625$ implies that $p$ divides every coordinate of $T$. Adding the first numerator to the conjugate of the second gives $22T$. Thus if $p=5$ cancels, it divides every coordinate of $T$, and $\lVert T\rVert_2^2=D^2$ gives $5\mid D$. Both cases contradict lowest terms, so the least shared denominator is $25D$.
+To derive these intervals by integer arithmetic, write the relative quaternion $\bar Pz$ in lowest terms as $(D-s,V)/D$, with $V=(x,y,u)$. Set $X=25P$ and $T=(D-s,V)$. The factor numerators over $25D$ are $XT$ and $\bar TX$. If a prime $p\ne5$ cancels from the denominator and both numerators, then $p\mid D$, and $X\bar X=625$ implies that $p$ divides every coordinate of $T$. Adding the first numerator to the conjugate of the second gives $22T$. Thus if $p=5$ cancels, it divides every coordinate of $T$, and $\lVert T\rVert_2^2=D^2$ gives $5\mid D$. Both cases contradict lowest terms, so the least shared denominator is $25D$.
 
-At tolerance $1/1000$, the displayed pair supplies the cap $D\le697365$. The bound $\lVert z-P\rVert_2^2=2s/D\le4/10^6$ and distinctness give $s=1$. With $q=\lVert V\rVert_2^2$, we have odd $q=2D-1$ and $999999\le q\le1394729$. Put $b=(18,12,6)$. The largest absolute error numerator over $25D$ is
+The denominator cap gives $D\le698453$. The bound $\lVert z-P\rVert_2^2=2s/D\le4/10^6$ and distinctness give $s=1$. With $q=\lVert V\rVert_2^2$, we have odd $q=2D-1$ and $999999\le q\le1396905$. Put $b=(18,12,6)$. The largest absolute error numerator over $25D$ is
 
 $$
 C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr\}.
 $$
 
-Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
+Sweep integer $x,y$ in $[-1181,1181]$. For each pair, intersect the four intervals in $u$ imposed by $C(V)\le17461$. Each odd squared norm in the stated range gives $D=(\lVert V\rVert_2^2+1)/2$ and a primitive relative quaternion $(D-1,V)/D$. Keeping the points with $40C(V)\le D$ gives $13$ pairs $(D,V)$ with distinct values of $D$. In order of increasing $D$, record each strict decrease in $C(V)/(25D)$. Sorting these records by increasing error gives the six table rows. With $T=(D-1,V)$, the ordered factors in each row are $XT/(25D)$ and $\bar TX/(25D)$. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
 :::
 
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
