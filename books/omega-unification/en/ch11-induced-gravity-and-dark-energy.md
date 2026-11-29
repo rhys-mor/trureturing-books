@@ -551,6 +551,24 @@ Reweighting the spectrum by $e^{-z}$ turns the heat readings into polynomial mom
 
 Interval arithmetic gives a positive width slope at $h_0+0.0049$ and a negative slope at $h_0+0.0052$. The width at the left reading and its tangent bound the maximum from below and above. At that left reading, two positive spectra with the same five heat readings and total weight give vacuum values of about $0.646063618280118$ and $0.646167277824559$. A direct $F(1)$ measurement with absolute error at most $0.000051829772$ distinguishes them. [Proof of strict concavity and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7244278452)
 
+**Successive halvings of squared-mass spacing at one midpoint (hand derivation in the reduced model).** Fix inverse cutoff $1$ and zero bare vacuum term. Construct two positive real-weight spectra on the nine positive squared masses $m+(i-4)h$ for $0\le i\le8$. Both spectra have total weight $27$ and match the five readings $H^{(j)}(1)$ for $0\le j\le4$ and the reduced integrals $J_0,J_1$, where $J_p=\int_1^\infty H(t)t^{p-3}\,dt$ uses the same species weights for every integral. Write $G(m,h)$ for the positive gap in $J_2$. The weights can vary between grids, which share the squared-mass midpoint $m$.
+
+Set $X=e^{-ht}$ and $q=e^{-h}$. The weight-difference polynomial contains $(X-1)(X-q)^5$. The remaining monic quadratic is determined by $J_0,J_1$. It is orthogonal to $1,t$ under the positive density proportional to $e^{-(m-4h)t}(1-X)(q-X)^5t^{-3}$. Orthogonality forces two sign changes for $t>1$, so both roots in $X$ belong to $(0,q)$. The polynomial coefficients alternate. Normalizing the two parts gives the required spectra. Subtract the secant through the two sign-change points from $t^2$ to obtain $G>0$. Writing the quadratic in centered hyperbolic form and solving the two orthogonality equations gives $S(m,s)=G(m,h)/h^8=C(m)(1+b(m)s+d(m)s^2+O(s^3))$ with $s=h^2$ and $S$ analytic near $s=0$. Interval arithmetic brackets a simple zero of $b$ at $m_*\approx3.8035896123922124$ and gives $A=192b'(m_*)<0$ and $d_*=d(m_*)>0$.
+
+Write $r_j=G(m,h/2^j)/G(m,h/2^{j+1})-256$. Set
+$$
+\Phi(m,u)=\frac{256}{u}\left(\frac{S(m,u)}{S(m,u/4)}-1\right),
+\qquad r_j=u\Phi(m,u),\quad u=\frac{s}{4^j},
+$$
+with analytic continuation at $u=0$. For sufficiently small $h>0$ the first two errors strictly decrease with $m$ in a fixed interval around $m_*$. The leading shifts of their zeros are $-240d_*s/A$ and $-60d_*s/A$, respectively. The midpoint where $r_0=-r_1>0$ therefore uniquely minimizes the larger absolute error of the first two. It is $m_{\rm opt}(s)=m_*-204d_*s/A+O(s^2)$, with error $36d_*h^4+O(h^6)$.
+
+The same midpoint uniquely minimizes the supremum over all halvings. At $m=m_{\rm opt}(s)$,
+$$
+\partial_u\bigl(u\Phi(m,u)\bigr)
+=d_*s\left(-204+480\frac{u}{s}\right)+O(s^2).
+$$
+The remainder is uniform on $0\le u\le s/4$, where the bracket is at most $-84$. Since $u\Phi(m,u)$ vanishes at $u=0$, the errors $r_1,r_2,\ldots$ are negative and strictly increase to zero. Thus only the first two halvings attain the maximum absolute error. The largest later error is the third, and its magnitude divided by the optimum error tends to $21/64$, since $r_2/h^4\to-189d_*/16$. Independent weight solves at spacings $1/250$ and $1/500$ exhibit the same limit.
+
 **Residual ambiguity with two later heat readings (hand derivation in the reduced model).** Suppose the derivatives of orders $0$ through $4$ of the heat trace are known at inverse cutoff $1$, with two further heat values at distinct inverse cutoffs $v_1,v_2>1$. Some choices of the two cutoffs leave distinct positive spectra even after measuring $F(1)$. Take $q=2/3$, squared masses $z_i=1/2-i\log q$ for $0\le i\le8$, zero bare vacuum term and common total weight $27$. Set $r_j=q^{v_j}$. The heat difference is $e^{-t/2}P(q^t)$, where the coefficients of $P$ are weight differences. The total weight and heat readings force $P$ to be a constant multiple of $(X-1)(X-q)^5(X-r_1)(X-r_2)$. Its coefficients alternate in sign. Normalizing the positive and negative parts to total weight $27$ gives a five-layer spectrum and a four-layer spectrum.
 
 On $t>1$, use the probability density proportional to $e^{-t/2}(1-q^t)(q-q^t)^5t^{-3}$. Let $m,b$ be the first and second moments of $q^t$ under this law. Substituting the heat difference into the proper-time integral gives the condition for equal $F(1)$
