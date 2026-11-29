@@ -462,6 +462,18 @@ $$
 
 令 $r=mn/U^2$、$w=U(\lambda-\log(A/B))$。在归一时间 $t$ 下，两支的公共极限核含有 $F(\log(t^2/(4\pi^2r)))\cos(tw)$，其中 $F$ 为均值为零、方差为 $2$ 的高斯分布函数。按小除数分行计数，正块的每个弱极限在 $r\le 1/2500$ 都保有正质量，负块的支撑则在 $r\ge 1/2250$。若一整段端点上的窗读数在某子列趋于零，取两块测度的弱极限，再对端点求导，解析性会迫使极限读数在所有 $t>0$ 都为零。可是当 $t$ 趋近于零时，较小 $r$ 对应的高斯左尾衰减较慢，且 $\cos(tw)$ 一致趋于 $1$。正块因此必在这段解析延拓上占优。$Q=1013$ 时，正块仅取 $1/60\le B/U\le1/56$ 的 23 对，完整整数权为 1096，均满足 $2500mn<U^2$（`CERT`）。单一端点 $v=3/2$ 的相消，以及截面外的贡献，仍各有待估计。[推导与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247009707)
 
+纳入全部公因子后，$B<U/32$ 截面的两块带符号和仍有正的首项（手工推导，`ARGUED`）。沿实际双钟差的渐近分母平方 $U=Q^2$，保留上述原磨光权、两支核、$m,n\in I$、$B<U/32$ 及 $|\lambda-\log(A/B)|\le1/U$ 的频差带。此时只有 $k=1$、$h=1$ 或 $2$。记 $T_Q(v)$ 为包含全部公因子的带相位积分 $U^{-1}\int_U^{vU}(\cdots)\,dt$。在 $s=B/U,\ z=A-XB$ 坐标中，单位行列式换基把原条带放进半径 $O(Q)$ 的整数圆。公因子 $g$ 保持不变，除以 $g$ 后的原始向量落进半径 $O(Q/g)$ 的圆。两列约分后互素，因此二元型除数和在 $g\le Q^{1/2}$ 时给出整数权 $O(UL_U^2d_2(g)^2/g^2)$。更大的 $g$ 可逐点估计。把各层窗权除以 $L_U^2$ 后，对 $g>G$ 的逐项绝对质量至多为 $O((1+\log(2G))^3/G+Q^{-3/8}/L_U^2)$，一致于 $G\ge1$ 和 $1\le v\le2$。[《OMEGA 数学》§13.3 的单位行列式](https://github.com/the-omega-institute/trureturing-books/blob/4bcaf61536bde359e352567e7f464ee4d108de8f/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant) · [de la Bretèche–Browning，定理 1](https://doi.org/10.4064/aa125-3-6)
+
+直接计算全截面密度时，小除数条件 $hd\mid A,\ e\mid B$ 在整数基下给出指数 $hde$ 的子格。按最短向量分行并用同一二元型估计控制短向量的频数，给出累计计数误差 $O(UL_U)$。将小除数与其互补因子配对后，两块的完整除数密度分别为 $1$ 和 $1/2$，其中密度以 $UL_U^2\,ds\,dz$ 归一化。原相位在 $|z|\le Xs$ 上积分给出 $2Xs\sin t/t$，此处 $t$ 是除以 $U$ 后的时间。乘上原磨光权的极限系数 $1$ 与 $-2$，得到
+
+$$
+\frac{T_Q(v)}{L_U^2}\longrightarrow 4e^{-2}\sqrt X\,(J_1(v)-J_2(v)),\qquad
+J_h(v)=\int_{I_h}\int_1^v
+F\!\left(\log\frac{t^2h}{4\pi^2Xs^2}\right)\frac{\sin t}{t}\,dt\,ds ,
+$$
+
+其中 $I_1=[1/64,1/(32X)]$、$I_2=[1/(32X),1/32]$。由 $1<X<18/17$、$1/2<F<1$ 和窗内 $\sin t/t>0$ 得 $J_2(v)<J_1(v)/4$（$v>1$）。因此即使加入所有公共倍数，该截面在每个固定窗端点 $1<v\le2$ 仍有正的 $(\log U)^2$ 主项。对 $Q=1013$，两块的完整整数权为 $86864$ 与 $7956$（`CERT`）。完整条带的相消目标还涉及 $B\ge U/32$ 的带符号贡献。[密度、原权和整数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247451150)
+
 用磨光器估计一次偏移矩时，相位加权的对数模必须处理小值。固定的深度区间可以单独估计。固定双钟差 $\lambda=\theta_{804}-\theta_{724}$ 和 $a=1/L_U$，取 $H(t)=|\zeta(1/2+a+it)M(1/2+a+it)|^2$ 及 Baluyot 原权的长度参数 $y=U^{1/4}$。在 $U\le V\le 2U$ 上，先对深度 $0\le s\le1$ 积分 $e^{i\lambda t}\mathbf1_{H(t)<e^{-2s}/4}$，再对高度积分。把 $H$ 截在 $[A,B]=[e^{-2}/4,1/4]$，记为 $H_c$，则该带符号积分 $I$ 恰为 $\int_U^V e^{i\lambda t}\tfrac12\log(B/H_c)\,dt$。这一步也涵盖 $H=0$，此时深度积分的权为 $1$。[Baluyot，印刷页 17，式 (1.2.6)–(1.2.7)](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=183460&itemId=33320#page=26)
 
 令 $H_c=(A+B)/2+(B-A)\cos u/2$，其中 $u\in[0,\pi]$。把 $\cos u$ 作为《OMEGA 数学》§5.4 单位四元数轨道的首步内积，则 $T_n(\cos u)=\cos(nu)$ 是第 $n$ 步的读数。记 $C_n=\int_U^V e^{i\lambda t}\cos(nu(t))\,dt$、$W=\int_U^V e^{i\lambda t}\,dt$。取 $q_0=(1-e^{-1})/(1+e^{-1})$，则 $H_c/B=|1+q_0e^{iu}|^2/(1+q_0)^2$。展开对数并用 $|C_n|\le V-U$，得到手工推导（`ARGUED`）。[《OMEGA 数学》§5.4 的切比雪夫闭式](https://github.com/the-omega-institute/trureturing-books/blob/ff56d868871dc26a32772455db67e22b8358a81d/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
