@@ -273,6 +273,23 @@ Inverting $z \mapsto z + \sin z$ on the complex disk $\lvert w\rvert < \frac{7}{
 Notice the sharp epistemological distinction between [@thm-ch08-cayley-circle-unit] and [@thm-ch08-dottie-rational-inverse-endpoint]. The former lives inside the zero-axiom `OmegaMath` kernel without ever mentioning $\pi$ or $\mathbb{R}$. The latter bridges into the classical analytic shadow layer: it reveals that the rational coefficient DNA of $\theta^*$ already resides in $\mathbb{Q}[[X]]$, while inside native rational fidelity coordinates $\kappa \in [0, 1]$, the self-dual midpoint anchor simplifies immediately to the linear rational equation $\kappa = 1 - \kappa \iff \kappa^* = \frac{1}{2}$.
 
 
+::: {.example #ex-ch08-quaternion-commuting-denominator title="Minimum shared denominator for commuting quaternion midpoint factors"}
+Use $\sigma=i/2+j/3+k/6$ and the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit], with coordinates in the order $1,i,j,k$. The canonical quartic polynomial $1+2\sum_{r=1}^{4}\sigma^r$ differs from $P$ by at most $49/450$ in each coordinate, with equality in one coordinate, as follows directly from $\sigma^2=-7/18$. Choose distinct rational unit quaternions $z,w$ with $zw=wz=P^2$ and each coordinate within $49/450$ of its counterpart in $P$. The least positive integer that clears all eight coordinates is at least $8775$. Only the following pair reaches this bound, in either order.
+
+$$
+\frac{(2999,6612,4408,2204)}{8775},\qquad
+\frac{(4679,5952,3968,1984)}{8775}.
+$$
+
+Their maximum coordinate errors are $862/8775$ and $818/8775$, respectively. If only the ordered product $zw=P^2$ is required, $(832,1066,594,547)/1575$ followed by $(532,1286,594,437)/1575$ also meets the unit norm and tolerance conditions. These two factors have different products in the two orders.
+
+Set $U=3i+2j+k$, so $U^2=-14$. Both factors commute with the nonreal quaternion $P^2$. The vector part of a quaternion commutator is twice the cross product of the vector parts, so both factors lie in $\mathbb{Q}+\mathbb{Q}U$. Write $R=\overline P z=(A+BU)/D$ with $\gcd(A,B,D)=1$ and $D>0$. Then $z=PR$ and $w=\overline R P$. Over the common denominator $25D$, their numerators are $X(A+BU)$ and $(A-BU)X$, where $X=11+6U$. If a prime $p\ne5$ divides the denominator and every coordinate of both numerators, then $X\overline X=625$ implies $p\mid A,B,D$. For $p=5$, adding the conjugate of the second numerator to the first gives $22(A+BU)$, hence $5\mid A,B$. The norm equation $A^2+14B^2=D^2$ then gives $5\mid D$. Both cases contradict primitivity, so the least shared denominator is $25D$.
+
+The value $R=1$ gives equal factors and $R=-1$ exceeds the tolerance. Parameterize the other rational points by $\lvert B\rvert/(D+A)=m/n$ with positive coprime integers $m,n$. Before reduction the scalar numerator, vector coefficient numerator and denominator are $n^2-14m^2$, $\pm2mn$ and $n^2+14m^2$. Their greatest common divisor divides $14$. Any common prime other than $2$ divides $m$ or $n$, so coprimality and the denominator force it to be $7$ and to occur to the first power. The prime $2$ can occur only when $n$ is even, with multiplicity one.
+
+The larger absolute error of the two scalar coordinates is $(308m^2+168mn)/(25(n^2+14m^2))$. The tolerance requires $49n^2-3024mn-4858m^2\ge0$. If $n\le63m$, the left side is at most $63mn-4858m^2\le-889m^2$, so $n>63m$. A shared denominator at most $8775$ gives $D\le351$ and $n^2+14m^2\le14\cdot351$. Thus $m=1$ and $64\le n\le70$. None of the first six integers is a multiple of $7$, so a reduction factor of at most $2$ cannot give $D\le351$. The value $n=70$ gives $A=349$, $B=\pm10$ and $D=351$. Substituting into $z,w$ gives the two displayed orders of the same pair.
+:::
+
 ::: {.example #ex-ch08-cayley-product-tolerance title="Coordinate tolerance and squared-norm defect for two Cayley steps"}
 At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$, and the largest coordinate error of the cubic truncation is $\epsilon=32/725$. Choose two rational complex factors $z,w$, each with least common denominator at most $28$ and both coordinates within $\epsilon$ of $P$. Require both coordinates of the product to lie within $\epsilon$ of $P^2=(41+840i)/841$ as well.
 
