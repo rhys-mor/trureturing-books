@@ -86,6 +86,15 @@ A single visible port illustrates the distinction between the smallest memory th
 
 Take poles $(-1/4,1/4)$ with weights $16w=(1/2,1/2)$. Independently, take poles $(-1/2,0,1/2)$ with weights $16w=(1/8,3/4,1/8)$. Both give $(m_0,m_1,m_2)=(1/16,0,1/256)$. Symmetry gives $\sum_j b_j^2=1/16$, so the full coupled matrix has operator norm at most $1/2+1/4=3/4$. One pole would require $m_0m_2=m_1^2$. Here $m_0m_2>0$ and $m_1=0$, so the minimum memory for these readings is exactly two. All three poles in the second system have positive residues and appear in its full response. At a fourth frequency, $z=-1$, the two values of $S(-1)$ are already distinct, $-257/3840$ and $-53/768$ respectively. More generally, for $r$ distinct poles of nonzero weight, the $r$-by-$r$ Hankel matrix formed from $m_0,\ldots,m_{2r-2}$ has rank $r$. [Finite-moment rank theorem](lean:D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank)
 
+Two real samples above the pole interval have a separate ambiguity. Write $r_j=b_j^2$, fix $x,y\ge1$ with $x<y$, and use weights $u_j=r_j/((x-t_j)(y-t_j))$. With $U=\sum_j u_j$, the pole $c=\sum_j u_jt_j/U$ lies in $(-1,1)$ and has a positive fitted residue $m=U(x-c)(y-c)$. The one-pole response $S_1(z)=m/(z-c)$ agrees with $S$ at both $x$ and $y$. For every real $z\ge1$,
+$$
+S(z)-S_1(z)=\frac{(z-x)(z-y)}{(z-c)^2}
+\sum_j\frac{u_j(t_j-c)^2}{z-t_j}.
+$$
+To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(z-x)(z-y)/(z-t)$. The weighted linear terms agree when the poles are replaced by their mean. In the remaining reciprocals, subtract $1/(z-c)+(t-c)/(z-c)^2$ from $1/(z-t)$. The linear term again sums to zero, leaving the squared deviations above. For distinct contributing poles their sum is strictly positive. The original response lies below the fit between $x$ and $y$ and above it at other real samples in $[1,\infty)$. Any positive one-pole response has an affine reciprocal, so its two distinct samples already fix the fit.
+
+For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
