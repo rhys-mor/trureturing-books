@@ -194,7 +194,18 @@ $$
 | 十八重层单调对数斜率 | 第 $11431$ 枚零点，十八重层共用正单调 $m(\lambda)$ | 最小对数斜率 $K_{\min} = 106.75467$（凸时跨度尖阈值 $>142.00327$、有限减法 $>82.58089$） | $10^{13}\text{–}10^{17}\;\mathrm{GeV}$ |
 | 普朗克 / 约化普朗克标定 | 两步质量单位或最重态直接钉在 $M_P$ 或 $\bar{M}_P$ | 极差 $> 2.037$（尖阈值）、$> 3.334$（有限减法） | 完整双时钟环面、全部正零点 |
 
-十九站壳上的三射线手征重谱给出一个直接的电导检验。固定原来的电弱输入、几何刚度 $u=\sqrt{8}$、角半径比和一圈有限阈值处方，保留两份重狄拉克权重以及原希格斯与中性矢量塔。所有边的电导均非负，极点的三条软辐边可独立调节。若其余 132 条边的电导均至少为 1，则三支耦合要在 $\mu\ge M_Z$ 交汇，必须有 $\alpha_s(M_Z)<0.07711401567$。将软边删去、硬边取单位电导，抗磁不等式用这张图的无磁热迹控制各相位的磁热迹。未作减除的阈值积分具有非负核，减去 $M_Z$ 处的贡献只会减小各项暴露量，因此换一枚零点也越不过此界。若只削弱九条硬边，剩下的三个候选都近乎孤立一个站。在同一组物质背景上要求电弱耦合在 $\mu\ge M_Z$ 交汇，每个候选所需的强耦合都小于 $0.086053$。因此，要进入书中采用的区间 $[0.1171,0.1189]$，132 条硬边中至少十条的电导须低于 1。削弱十条是否足够仍是开放问题。[抗磁比较与电导必要界](https://github.com/the-omega-institute/trureturing-experiments/blob/6398355d776b45ab10454acf024e0c22d60cea46/experiments/ch39-omega-research/replay/%E6%89%8B%E5%BE%81%E4%B8%89%E5%B0%84%E7%BA%BF%E9%98%88%E5%80%BC%E7%9A%84%E6%8A%97%E7%A3%81%E7%95%8C%E8%BF%AB%E4%BD%BF%E5%8E%9F%E7%A1%AC%E8%BE%B9%E5%89%8A%E5%BC%B1.md#%E8%BF%91%E4%B9%8E%E5%AD%A4%E7%AB%8B%E7%9A%84%E7%AB%99%E4%BB%8D%E8%BF%9B%E4%B8%8D%E4%BA%86%E7%AA%97) 若还要求交汇尺度至少为 $10^{13}\,\mathrm{GeV}$，对五种荷各记 $\delta_q$ 为十六个重费米模的有限阈值总和减去其无磁参考值，无磁参考将物质边相位置零，同样删去这三条手征边界行，并采用相同的电导、交汇尺度及该荷的刚度。即使全部 135 条电导都可取任意非负值、希格斯相位也可任取，同时满足强耦合窗和交汇尺度下界仍要求 $\max_q\delta_q-\min_q\delta_q>6.67$，故至少一种荷有 $|\delta_q|>3.335$。[五种荷的相位响应界](https://github.com/the-omega-institute/trureturing-experiments/blob/65f630f6e568a1dfac930c04898a9ec84c0c70fe/experiments/ch39-omega-research/replay/ch39-chiral-phase-response-gap.py#L8)
+在十九站壳上，即使可以调节每条边的电导和每种物质的边相位，三射线手征重谱仍无法让三支逆耦合同时在目标强耦合窗和高能标窗内交汇。这里固定原电弱输入、角半径比、刚度 $u=\sqrt{8}$、两份重狄拉克权重及原一圈有限阈值。费米块删去三条手征边界行，希格斯块删去极点行。135 条边各取任意有限非负电导，各场共用这一组电导，物质场可独立选择各自的边相位。中性矢量取同一电导的无磁拉普拉斯谱，扣除一个常数模。若图断开，其余零模仍计入有限阈值。对每一枚黎曼零点，即使逐点另选电导，三支交汇也必须满足
+
+$$
+\begin{aligned}
+\alpha_s(M_Z)\ge 0.1171 &\quad\Longrightarrow\quad \mu_G<4.804\times10^{12}\,\mathrm{GeV},\\
+\mu_G\ge 10^{13}\,\mathrm{GeV} &\quad\Longrightarrow\quad \alpha_s(M_Z)<0.089552.
+\end{aligned}
+$$
+
+原因在于，同一组电导同时决定物质谱和中性矢量谱。把两条交汇方程取适当的线性组合后，中性矢量的贡献足以抵消物质项的正贡献，只余删去边界行带来的差额。区间计算将该差额限制在 $0.774194$ 以下，而两窗同时成立要求该组合大于 $1.4865$。[书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/ded00c5c6511fa69975dc77f040d37217866819c/experiments/ch39-omega-research/replay/%E4%BB%BB%E6%84%8F%E5%85%B1%E5%90%8C%E7%94%B5%E5%AF%BC%E4%B8%8B%E4%B8%89%E5%B0%84%E7%BA%BF%E6%89%8B%E5%BE%81%E9%87%8D%E8%B0%B1%E4%B8%8D%E8%83%BD%E5%90%8C%E6%97%B6%E8%BF%9B%E5%85%A5%E5%8F%8C%E7%AA%97.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ded00c5c6511fa69975dc77f040d37217866819c/experiments/ch39-omega-research/replay/ch39-arbitrary-conductance-crossing-exclusion.py#L75)
+
+从硬边上就能看出低能强耦合的约束。单要使 $\alpha_s(M_Z)$ 进入 $[0.1171,0.1189]$，132 条硬边中就至少有十条电导须低于 1。再加上高能标要求，五种荷各自十六个重费米模的总阈值相对其无磁参考的改变量，最大与最小之差须超过 $6.67$。上述排除限于指定的质量块、谱权与阈值处方。由同一极小圆弧主联络导出物理谱及其相互作用的四个原问题仍然开放。[硬边电导界](https://github.com/the-omega-institute/trureturing-experiments/blob/6398355d776b45ab10454acf024e0c22d60cea46/experiments/ch39-omega-research/replay/%E6%89%8B%E5%BE%81%E4%B8%89%E5%B0%84%E7%BA%BF%E9%98%88%E5%80%BC%E7%9A%84%E6%8A%97%E7%A3%81%E7%95%8C%E8%BF%AB%E4%BD%BF%E5%8E%9F%E7%A1%AC%E8%BE%B9%E5%89%8A%E5%BC%B1.md#%E8%BF%91%E4%B9%8E%E5%AD%A4%E7%AB%8B%E7%9A%84%E7%AB%99%E4%BB%8D%E8%BF%9B%E4%B8%8D%E4%BA%86%E7%AA%97) · [五种荷的相位响应界](https://github.com/the-omega-institute/trureturing-experiments/blob/65f630f6e568a1dfac930c04898a9ec84c0c70fe/experiments/ch39-omega-research/replay/ch39-chiral-phase-response-gap.py#L8)
 
 十八高模的尖阈值问题可以求出精确的最小跨度。固定第 $11431$ 枚零点与低能中心输入，在上述能窗内，若允许质量超过普朗克尺度，三支尖阈值一圈逆耦合可在 $\mu\approx1.1849224103\times10^{16}\,\mathrm{GeV}$ 相等，共同值约为 $7.831865820$。在所有共同非减、对数凸的质量律中，最小跨度 $\log(m_{\max}/m_{\min})$ 落在 **$(276.274221403,276.274221406)$**。达到最小值的谱点质量样本唯一，由对数坐标下的一折点曲线实现。
 
