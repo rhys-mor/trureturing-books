@@ -93,7 +93,7 @@ $$
 $$
 Convexity of $xE_2(a/x)$ gives the same bound for any shape. At calibration it requires $X<0.000371016$. In the dilation derivative, each massive matter term adds a nonnegative contribution to $d\langle K\rangle/ds-\langle K\rangle$. The negative vector contribution has magnitude at most $321476\,\bar z\log(1+X/\bar z)/(4\pi)$, giving the stated slope. The Newton response tends to zero at vanishing scale and grows without bound at large scale. Every crossing of $1$ has strictly positive derivative, proving uniqueness.
 
-How does a change of mass affect this stationary solution? Write $s=\log(m/(gf))$ and $u=\log t$. At the stationary calibration, with the Newton weight readjusted, $7.85\times10^{-10}<\partial C/\partial s<8.59\times10^{-10}$. The mass derivative has a definite positive sign throughout the interval containing the stationary minimizers after multiplying the target residual by $k(t)-k_0$. Consequently the critical common mass in $0.045<m/(gf)<0.047$ is unique for this low node and this interval of upper cutoffs.
+How does the stationary curvature solution change when the common mass varies and the two node weights are readjusted to preserve Newton calibration? Write $s=\log(m/(gf))$ and $u=\log t$. At the stationary calibration, with the Newton weight readjusted, $7.85\times10^{-10}<\partial C/\partial s<8.59\times10^{-10}$. The mass derivative has a definite positive sign throughout the interval containing the stationary minimizers after multiplying the target residual by $k(t)-k_0$. Consequently the critical common mass in $0.045<m/(gf)<0.047$ is unique for this low node and this interval of upper cutoffs.
 
 Near its critical value $s_*$ the two cutoff solutions separate according to
 $$
