@@ -88,6 +88,22 @@ Divide each factor by $\sqrt{m_j}$ and multiply the second by $-i$ to recover th
 
 When $abcd>0$, denote $g_j/\sqrt{m_j}$ in order by $r,w,t,s$. Regard the complex vectors as real vectors. Along $B,A,C$, the two known normalized inner products put the normalized $B,C$ inner product in the interval with center $rs$ and half-width $\sqrt{(1-r^2)(1-s^2)}$. Along the other path, the normalized $B,-iD$ inner product is $w$, so the normalized $B,D$ inner product can range over $[-T,T]$, where $T=\sqrt{1-w^2}$. Combining this with the known $C,D$ inner product $t$ gives the $B,C$ interval $[-M,M]$, with $M=1$ if $|t|\le T$ and $M=T|t|+|w|\sqrt{1-t^2}$ otherwise. The endpoint is the maximum of $ht+\sqrt{(1-h^2)(1-t^2)}$ over $|h|\le T$. If the intervals intersect, one can place $B,D$ in real dimension four, then place $C$ and $A$ in that space. This gives a witness in complex dimension two. The minimum rank is one if some $a$ passes the pure-state test, using the edge inequalities for a zero norm and the phase product for positive norms. Every other feasible pair has minimum rank two. If no $a$ passes a feasibility test, the pair is infeasible. [Interval endpoints and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/1667)
 
+### D.2.2 Rank Bound When the Constraint Count Is a Square {#sec-ou-appd-square-constraint-rank}
+
+Let the coordinate support have $k$ sites and $m$ distinct nonzero directed differences. If $k+m=r^2$ and $r<k$, every feasible readout admits a realization of rank at most $r-1$. The bound in Chapter 8 gives a realization of rank at most $r$. If its rank is $r$, choose an $(r+1)$-dimensional space $V$ containing its image and a coordinate vector $e_j$ with positive population. The set $\mathcal F$ of realizations supported in $V$ is compact because the populations fix the trace.
+
+Suppose $\mathcal F$ contains no matrix of rank below $r$. The unit vectors $w\in V$ that lie in the kernel of some matrix in $\mathcal F$ form a nonempty closed set. Each such $w$ comes from a rank-$r$ matrix supported on $V\cap w^\perp$. Any nonzero Hermitian perturbation on this $r$-dimensional space that preserves the measurements would reach a lower rank at the positive semidefinite boundary. The measurement map on this space is therefore injective. Its domain has $r^2$ real dimensions, matching the number of measurements, so it is invertible. For nearby $w$, choose orthonormal bases of $V\cap w^\perp$ continuously. The maps stay invertible, and their solutions for the same readouts vary continuously and stay positive definite on their supports. The set of kernel directions is therefore open. The unit sphere of $V$ is connected, yet the set excludes $e_j$ because its population is positive. This gives the contradiction.
+
+In particular, for $d\ge11$, six consecutive coordinates have directed differences $\pm1,\ldots,\pm5$, so $k+m=16$ and every feasible readout admits rank at most three. Take the unnormalized coordinate weights $(1,1,\epsilon,1,\epsilon,\epsilon)$ with $\epsilon=1/36$ and require a uniform Fourier readout. The diagonal matrix gives a realization. In the principal block on $\{0,1,3\}$, the three off-diagonal moduli satisfy
+
+$$
+|M_{01}|\le3\sqrt\epsilon+\epsilon,\qquad
+|M_{13}|\le2\sqrt\epsilon+\epsilon,\qquad
+|M_{03}|\le\sqrt\epsilon+\epsilon .
+$$
+
+Each bound follows from Cauchy–Schwarz on the other entries at the same directed difference, since the uniform readout makes the whole coefficient vanish. The off-diagonal absolute row sums are at most $5\sqrt\epsilon+2\epsilon=8/9$, below the diagonal value $1$. The principal block is positive definite, so the readout forces minimum rank three even with all six populations positive. These are hand derivations for the finite model.
+
 ## D.3 Pure-State Radius on Three Sites and Minimum Rank on Four Consecutive Sites {#sec-ou-appd-three-site-radius}
 
 Fix positive coordinate probabilities $p_1,p_2,p_3$ on three sites of $\mathbb Z_d$, with zero probability elsewhere. Let $R$ be the smallest Euclidean distance from the uniform Fourier probability vector $u$ to a pure state's Fourier readout $q$ at these fixed probabilities. Label the edges around the triangle and set $A=\sqrt{p_1p_2}$, $B=\sqrt{p_2p_3}$, $C=\sqrt{p_3p_1}$. In a progression, site 2 is the midpoint. Write $T=\max(0,2\max(A,B,C)-A-B-C)$.
@@ -197,6 +213,17 @@ $$
 
 Apply D.3.2 where $|\gamma|<AD$ and D.3.1 where $|\gamma|=AD$. The minimum over the feasible candidates gives the minimum rank for the six-dimensional readout. This follows from Fourier inversion because all other nonzero lags retain distinct indices.
 
+The rank-one test for arbitrary populations has finitely many phase candidates. Take $\gamma=\delta\pm i\sqrt{A^2D^2-\delta^2}$ and rotate it to $AD$ by a phase ramp. Use $\alpha',\beta'$ for the rotated coefficients. Rank one in D.3.1 requires $|u|^2=b$, $|\beta'-Du|^2=A^2c$, and $h=0$. When $\beta'\ne0$, write $u=(\beta'/|\beta'|)(x+iy)$ to obtain
+
+$$
+x=\frac{|\beta'|^2+D^2 b-A^2c}{2D|\beta'|},
+\qquad y^2=b-x^2.
+$$
+
+Check $h=0$ for the at most two real values of $y$. When $\beta'=0$, first require $A^2c=D^2b$. If $b>0$, check the roots of $D u^3+A\alpha' u+(D^2-A^2)b=0$ on the circle of radius $\sqrt b$. This is $h=0$ multiplied by $Au$. If $b=0$, check $\alpha'=0$ directly.
+
+When all four sites are populated, $k=4$ and $m=5$, so the rank bound for nine measurements is two. With a zero population, at most three population constraints and five lag constraints give the same bound. Hence for feasible readouts, failure of the finite phase test gives minimum rank two. [Rank bound in D.2.2](#sec-ou-appd-square-constraint-rank)
+
 When $c=0$ and $b>0$, the zero population forces row and column $2$ to vanish. Then $\alpha=M_{01}$ and $\beta=M_{13}$. Take the Schur complement at the pivot $b$ of coordinate $1$. The endpoint diagonals become $U=A^2-|\alpha|^2/b$ and $V=D^2-|\beta|^2/b$. The off-diagonal entry becomes $z=M_{03}-\alpha\beta/b$. A common state exists exactly when
 
 $$
@@ -205,9 +232,33 @@ $$
 
 The readout fixes the real part of $z$. Its imaginary part can be chosen so that $|z|^2=UV$, giving a complement of rank at most one. Including the pivot $b$ gives rank at most two, with rank one attainable exactly when $U=V=0$. For example, with $A=D=b=1$ and $\alpha=\beta=\delta=0$, the choice $M_{03}=i$ gives a rank-two state with a uniform readout. In $d\ge7$, a uniform readout on the same three-site support also forces $M_{03}$ to vanish, giving minimum rank three. In dimension six, the choice $\alpha=\beta=1$ and $\delta=0$ is infeasible even though all Fourier probabilities $(7,3,1,3,1,3)/18$ are positive. These criteria and witnesses are hand derivations for the finite model.
 
-When $\alpha,\beta$ are real, every feasible six-dimensional readout admits a state of rank at most two. Average a common state with its complex conjugate to obtain a real symmetric Gram matrix. The four populations, two real lag coefficients, and $\delta$ impose seven real constraints. If the matrix has rank four, its ten-dimensional real symmetric space has a nonzero perturbation preserving the readouts. Moving to the positive semidefinite boundary along this direction reduces rank to at most three. If the resulting rank is three, write the matrix as $YY^{\mathsf T}$ with three independent columns in $Y$. In the perturbation $iYKY^{\mathsf T}$, the real skew-symmetric matrix $K$ has three free entries. Only the two conditions $\operatorname{Im}\alpha=\operatorname{Im}\beta=0$ constrain them. A nonzero solution gives a direction to the positive semidefinite boundary with rank at most two.
+For mirror-symmetric populations $(a,b,b,a)$ with $a>0$ and $b\ge0$, the first two lag coefficients can be arbitrary complex numbers. Let $R$ reflect the coordinates by $j\mapsto3-j$. The operation $M\mapsto R\bar M R$ both reverses the directed lags and conjugates them, preserving the measured lags and the mirror-symmetric populations. Averaging a common state with its image gives a real symmetric matrix in the basis
 
-For mirror-symmetric populations $(a,b,b,a)$ with $a>0$ and $b\ge0$, take real $\alpha,\beta,\delta$ with $|\delta|\le a$. Average the real matrix with its image under the reflection $j\mapsto3-j$. The entries become $M_{01}=M_{23}=x$, $M_{02}=M_{13}=y=\beta/2$, $M_{03}=\delta$, and $M_{12}=z=\alpha-2x$. The two reflection eigenspaces give two-by-two blocks with diagonals $(a\pm\delta,b\pm z)$ and off-diagonal $x\pm y$. A common state exists exactly when these three intervals intersect. A negative squared radius denotes an empty interval.
+$$
+\frac{e_0+e_3}{\sqrt2},\quad\frac{e_1+e_2}{\sqrt2},\quad
+\frac{i(e_0-e_3)}{\sqrt2},\quad\frac{i(e_1-e_2)}{\sqrt2}.
+$$
+
+In the original coordinates, write $x=M_{01}=M_{23}$, $y=M_{02}=M_{13}=\beta/2$, $z=M_{12}=\alpha-2x$, and $\tau=\operatorname{Im}M_{03}$. A common state exists exactly when some complex $x$ and real $\tau$ make the following matrix positive semidefinite.
+
+$$
+\begin{pmatrix}
+a+\delta & \operatorname{Re}(x+y)& \tau & -\operatorname{Im}(x-y)\\
+\operatorname{Re}(x+y)&b+\operatorname{Re}z&\operatorname{Im}(x+y)&\operatorname{Im}z\\
+\tau&\operatorname{Im}(x+y)&a-\delta&\operatorname{Re}(x-y)\\
+-\operatorname{Im}(x-y)&\operatorname{Im}z&\operatorname{Re}(x-y)&b-\operatorname{Re}z
+\end{pmatrix}\succeq0 .
+$$
+
+To test rank one, use the at most two endpoint phases with $|v|=1$ and $\operatorname{Re}v=\delta/a$. For $\beta=0$, the test is $|\alpha|=b$. For $\beta\ne0$, it requires $|\beta|\le2\sqrt{ab}$ and at least one candidate with
+
+$$
+\alpha v-\bar\beta v^2=b\,\beta/\bar\beta .
+$$
+
+The equal-modulus condition of D.3.1 gives this test. With $\lambda^3=v$, the sum of the middle amplitudes in that condition is $\beta\bar\lambda^2/\sqrt a$. Their product is $b$ times the ratio of that sum to its conjugate. Substituting the product into the lag-one equation yields the identity. For $a=b=1$, $\delta=0$, $\alpha=1+i$, and $\beta=i$, the phase $v=i$ passes. With $\omega=e^{2\pi i/3}$, the scalar rows $(1,-\omega,i\omega,-i)$ give a pure-state witness. Changing $\alpha$ to zero excludes both candidate phases, and the Gram rows $(1,0),(0,-i\omega),(i\omega,0),(0,1)$ give a rank-two witness.
+
+If $\alpha,\beta$ are real, a further average with ordinary conjugation permits real $x,y,z$ and $\tau=0$. The two blocks then have diagonals $(a\pm\delta,b\pm z)$ and off-diagonal $x\pm y$. A common state exists exactly when these three intervals intersect. A negative squared radius denotes an empty interval.
 
 $$
 \begin{aligned}
@@ -240,7 +291,7 @@ $$
 
 The determinants require $x^2\le\min((a+\delta)(b+z),(a-\delta)(b-z))$. To maximize $\alpha=2x+z$, increase $z$ up to the crossing $z_0=-b\delta/a$ on its left, then maximize $z+2\sqrt{(a-\delta)(b-z)}$ on its right. The maximizer is $z=\max(z_0,b-a+\delta)$, giving $H(\delta)$. Multiplying row $j$ by $(-1)^j$ flips both $\alpha$ and $\delta$, yielding the other endpoint. Convexity fills the interval. For example, with populations $(1,3,3,1)$ and $\delta=0$, the Gram rows $(1,0),(1+i,i),(i,1+i),(0,1)$ attain the upper endpoint $\alpha=4$.
 
-When only lag three remains, any $A,D>0$ and $b,c\ge0$ admit every $|\delta|\le AD$ with rank at most two. The endpoint principal minor excludes larger $|\delta|$. In the feasible range, choose $\gamma=\delta+i\sqrt{A^2D^2-\delta^2}$. Multiplying Gram row $j$ by the $j$th power of a unit phase rotates $\gamma$ to $AD$ and preserves the two zero lags. In the disk criterion of D.3.1, $u=0$ gives residual diagonals $b,c$ and zero off-diagonal entry. This is feasible, so the determinant argument there bounds the minimum rank by two.
+When only lag three remains, any $A,D>0$ and $b,c\ge0$ admit exactly the range $|\delta|\le AD$. The endpoint principal minor excludes larger $|\delta|$. In the feasible range, choose $\gamma=\delta+i\sqrt{A^2D^2-\delta^2}$. Multiplying Gram row $j$ by the $j$th power of a unit phase rotates $\gamma$ to $AD$ and preserves the two zero lags. In the disk criterion of D.3.1, $u=0$ gives residual diagonals $b,c$ and zero off-diagonal entry, giving a realization.
 
 A pure state must have $|\gamma|=AD$. After rotating to $\gamma=AD$, rank one requires $|u|^2=b$, $c=D^2b/A^2$, and $(D^2-A^2)\bar u+D u^2=0$. Thus a pure state exists exactly when $b=c=0$, or when $b,c>0$ and
 

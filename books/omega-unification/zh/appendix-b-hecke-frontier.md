@@ -395,4 +395,120 @@ $$
 
 未作差的平均中，各零点重数同号相加，任一扭曲有零点便留下极点；有符号差却因角色置换将这些留数全部抵消。即使零点偏离临界线，后一恒等式仍成立，因而不能把这个恒零观测当作二面体 GRH 的零点排除估计。
 
+**非盲的八重平均还需要什么非抵消条件？** 回到 $\eta_7=\chi_{-7}$ 与 $\rho_7=\rho\otimes\eta_7$，把上面的角色平均用于 $\Delta_7$，便能精确定位零点检测的剩余义务。以下仍为手工推导（`ARGUED`）。对 $e\in\{0,1\}$、$\lambda\in\mathcal X_5$，置
+
+$$
+L_{e,\lambda}(s)=L(s,\rho\otimes\eta_7^e\otimes\lambda),\qquad
+D_{e,\lambda}(s)=-\frac{L'_{e,\lambda}(s)}{L_{e,\lambda}(s)}.
+$$
+
+仍将各角色乘积原始化。在 $5$ 处，$\eta_7(5)=-1$ 交换换位 Frobenius 的两个特征值，所以两组的 $\lambda=1$ 局部因子均为 $(1-5^{-2s})^{-1}$；其余三个 $\lambda$ 在 $5$ 处分歧，两组的惯性不变空间均为零。因而每一组都须减去同一个 $C_5/4$，对 $\operatorname{Re}s>1$ 有
+
+$$
+\mathcal P_{\rho\otimes\eta_7^e,5}(s)
+=\frac14\left(\sum_{\lambda\in\mathcal X_5}D_{e,\lambda}(s)-C_5(s)\right).
+$$
+
+$7$ 处则不同。这里 $\lambda(7)=\lambda(2)$，而 $\eta_7$ 的非平凡惯性作用消去第二组的全部不变向量，故
+
+$$
+\begin{aligned}
+L_{0,\lambda,7}(s)&=(1-\lambda(2)^2 7^{-2s})^{-1},\qquad
+L_{1,\lambda,7}(s)=1,\\
+C_7(s)&=\frac14\sum_{\lambda\in\mathcal X_5}
+ \left(-\frac{L'_{0,\lambda,7}(s)}{L_{0,\lambda,7}(s)}\right)
+ =\frac{2\log7}{7^{4s}-1}.
+\end{aligned}
+$$
+
+最后一个等式选出 $4\mid m$ 的幂，每个幂迹为 $2$，与 $\Delta_7$ 中的取整项一致。在 $23$ 处，$\eta_7(23)=1$，两组的局部因子均为 $(1-\lambda(3)23^{-s})^{-1}$，逐项作差为零。于是保留全部原始局部因子的八重恒等式为
+
+$$
+\begin{aligned}
+\mathcal D_7(s)&=\mathcal P_{\rho,5}(s)-\mathcal P_{\rho_7,5}(s)\\
+&=\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(D_{0,\lambda}(s)-D_{1,\lambda}(s)\bigr)\\
+&=\mathcal Q_7(s)+C_7(s),\\
+\mathcal Q_7(s)&=
+ \sum_{\substack{p,\ m\ge1,\ p\nmid805\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ \frac{(1-\eta_7(p)^m)b_\rho(p,m)\log p}{p^{ms}}
+ \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+$C_5/4$ 是两边相消的修正；$C_7$ 是真正保留下来的分歧贡献。若只研究未分歧的和 $\mathcal Q_7$，便必须从八重平均中减去 $C_7$。这些恒等式先在绝对收敛半平面成立，再由对数导数的有限和给出亚纯延拓。这两个修正均在 $\operatorname{Re}s>0$ 全纯，不能改变开临界带中的零点留数。
+
+由 Hecke 归纳，$L_{e,\lambda}=L_K(s,\psi\cdot((\eta_7^e\lambda)\circ N_{K/\mathbb Q}))$；第二个角色的阶整除 $4$，不会抵消阶为 $3$ 的 $\psi$，所以八个函数均全纯。对 $0<\operatorname{Re}s_0<1$，令 $m_{e,\lambda}(s_0)$ 为零点重数，置
+
+$$
+\begin{aligned}
+M_e(s_0)&=\sum_{\lambda\in\mathcal X_5}m_{e,\lambda}(s_0),\\
+\operatorname*{Res}_{s=s_0}\mathcal D_7(s)
+&=\operatorname*{Res}_{s=s_0}\mathcal Q_7(s)
+ =-\frac{M_0(s_0)-M_1(s_0)}4.
+\end{aligned}
+$$
+
+因此 $s_0$ 留下极点当且仅当两组的总重数不同；相等时所有简单极部相消。两组不能再由表示同构配对：在 $7$ 处，第一组各表示的惯性不变维数为 $2$，第二组均为 $0$。这种区别却不证明零点集合互不相交；上式中的抵消也不要求公共零点的角色指标相同。
+
+即使独立证明 $\Delta_7(x)=O(\sqrt{x}\log^2x)$，分部求和也只使 $\mathcal D_7(s)=s\int_1^\infty\Delta_7(x)x^{-s-1}\,dx$ 在 $\operatorname{Re}s>1/2$ 全纯，从而迫使该区域的 $M_0=M_1$。要据此排除 $L_{0,1}=L(s,\rho)$ 的一个零点 $s_0$，还须证明 $M_0(s_0)\ne M_1(s_0)$；第二组在此全部非零是一个充分条件。[@thm-ou-appb-twist-polar-bridge] 的选择定理控制 Dirichlet 角色的二次扭曲；为这个二面体族构造同类的同时非零选择，还需要新的论证。
+
+**更换辅助素数要支付多少导子？** 要避开一枚给定零点，可以让辅助二次角色变化，同时保留上述模 $5$ 的四角色平均。以下为手工推导（`ARGUED`）。取素数 $r\equiv7\pmod{40}$，令 $\eta_r=\chi_{-r}$、$\rho_r=\rho\otimes\eta_r$，并置
+
+$$
+L_{r,\lambda}(s)=L(s,\rho_r\otimes\lambda),\qquad
+\lambda\in\mathcal X_5.
+$$
+
+这里 $-r$ 是基本判别式，$\eta_r$ 的本原导子恰为 $r$；$r\ne5,23$，且 $\eta_r(5)=-1$。$\mathbb Q(\sqrt{-r})$ 在 $r$ 处分歧，而 $KC$ 只可能在 $5,23$ 处分歧，故辅助域不包含于 $KC$，不会触发前面的恒盲判据。这个族的精确本原 Artin 导子为
+
+$$
+\begin{aligned}
+\operatorname{cond}(\rho\otimes\lambda)
+ &=23\cdot5^{2\mathbf1_{\lambda\ne1}},\\
+\operatorname{cond}(\rho_r\otimes\lambda)
+ &=23r^2\cdot5^{2\mathbf1_{\lambda\ne1}}
+ =\begin{cases}23r^2,&\lambda=1,\\575r^2,&\lambda\ne1.\end{cases}
+\end{aligned}
+$$
+
+逐处核对即可证明，而无需用表面 level 猜导子。所有有限分歧都温和，Artin 导子指数等于惯性不变空间的余维。在 $23$ 处，两个扭曲角色都未分歧，原有不变线保留，指数为 $1$。在 $r$ 处，$\rho\otimes\lambda$ 未分歧，非平凡的标量二次惯性使两个维度都失去不变向量，指数为 $2$。在 $5$ 处，$\lambda=1$ 时未分歧；其余三个本原角色均非平凡地作用于惯性，指数为 $2$。其余素数处指数为零。等价地，Hecke 角色 $\psi\cdot((\eta_r\lambda)\circ N_{K/\mathbb Q})$ 的有限导子理想为 $r\mathcal O_K$（$\lambda=1$）或 $5r\mathcal O_K$（$\lambda\ne1$）：在未分歧的局部扩张中剩余域范数满射，故这些温和角色不会在拉回后消失。两种理想的范数为 $r^2,25r^2$，再乘 $|D_K|=23$ 与上式一致。
+
+原表示的复共轭有特征值 $1,-1$，有限阶 Dirichlet 扭曲至多交换二者。因此所有函数的无穷因子仍为 $\Gamma_{\mathbb C}(s)$；以高度 $T\ge1$ 计，解析导子的规模为 $\operatorname{cond}(\rho_r\otimes\lambda)(T+2)^2$。本原化也保留真实局部因子：在 $r$ 处 $L_{r,\lambda,r}=1$，在 $23$ 处为 $(1-\eta_r(23)\lambda(3)23^{-s})^{-1}$。后者与未扭曲因子未必逐项相同，但四角色平均只保留 $4\mid m$，此时 $\eta_r(23)^m=1$，两组的平均贡献仍完全相同。$5$ 处两组仍减去同一个 $C_5/4$；$r$ 处原表示的贡献仍留在差中，不能删去。
+
+**有限高度的选择需要什么计数界？** 固定 $1/2<\sigma<1$、$T\ge1$ 与 $X\ge2$，令
+
+$$
+\begin{aligned}
+\mathcal R_X&=\{r:X<r\le2X,\ r\text{ prime},\ r\equiv7\pmod{40}\},\\
+N_{r,\lambda}(\sigma,T)
+ &=\sum_{\substack{L_{r,\lambda}(s)=0\\\sigma\le\operatorname{Re}s<1,\ |\operatorname{Im}s|\le T}}
+      m_{r,\lambda}(s),\\
+Z(X;\sigma,T)&=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+                         N_{r,\lambda}(\sigma,T).
+\end{aligned}
+$$
+
+这些函数仍为整函数：范数拉回角色的阶整除 $4$，不能抵消三阶角色 $\psi$。上式按解析重数计数，每个有坏零点的辅助素数至少贡献 $1$；所以坏素数个数至多为 $Z(X;\sigma,T)$。由固定同余类的素数定理，$\#\mathcal R_X\sim X/(16\log X)$。因此有限尺度的充分条件与一种足够的渐近目标分别为
+
+$$
+\begin{aligned}
+Z(X;\sigma,T)&<\#\mathcal R_X,\\
+Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
+\end{aligned}
+$$
+
+第一行保证至少有一枚 $r$ 同时使全部四个函数在指定区域无零点；第二行若获建立，则所有充分大 $X$ 都能如此选择。例如，对每个先固定的 $\sigma,T$，若有 $\delta(\sigma)>0$ 与 $C_{\sigma,T}$ 使 $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$，就足够；这里并未建立这样的二面体零密度估计。不能只说坏素数为 $o(X)$，因为候选素数本身也只有约 $X/\log X$ 枚。也不能混淆参数：在此族导子上限 $Y=2300X^2$ 下，形如 $O_{\sigma,T}(Y^\theta)$ 的界只有 $\theta<1/2$ 才自动给出所需节省；$\theta=1/2$ 还须另有足够的对数节省。
+
+量词是先固定半带与高度，再选 $X,r$。给定假想零点 $s_0=\beta+i\gamma$、$1/2<\beta<1$，取 $1/2<\sigma\le\beta$、$T\ge\max\{1,|\gamma|\}$；若上述选择条件成立，则 $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$，而 $L(s_0,\rho)=0$ 给出 $M_0(s_0)\ge1$。同样的角色平均于是给出
+
+$$
+\operatorname*{Res}_{s=s_0}
+ \bigl(\mathcal P_{\rho,5}-\mathcal P_{\rho_r,5}\bigr)
+ =-\frac{M_0(s_0)-M_r(s_0)}4
+ =-\frac{M_0(s_0)}4\ne0.
+$$
+
+这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。固定 $\sigma,T$ 的选择不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。[@thm-ou-appb-twist-polar-bridge] 提供的是 Dirichlet 族的选择；将上述二面体计数与同一参数的算术误差控制补齐，才构成这里所需的推广。
+
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
