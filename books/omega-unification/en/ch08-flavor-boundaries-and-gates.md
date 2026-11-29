@@ -160,6 +160,14 @@ If a unified model requires one triple of lines to **align exactly**, the other 
 
 The single-sector constraint also has margin across the input windows. Suppose all three up-quark and charged-lepton pairs lie within $5^\circ$. Over the four quark windows and the IC24 lepton modulus intervals, at least one down-quark and neutrino pair must then exceed $27.597^\circ$. If the down quarks and neutrinos instead lie within $5^\circ$, at least one pair in the other sector exceeds $25.560^\circ$. To obtain these bounds, extend the column sums to the full modulus intervals and subtract the cost of relaxing exact alignment. If the three coordinate lines each move by at most $\epsilon\le 30^\circ$, choose a diagonal unitary $D$ so that the diagonal entries of $D^\dagger S$ are nonnegative. Its real trace is at least $3\cos\epsilon$. All three eigenvalues lie in the right semicircle, and the real parts of the two extreme eigenvalues sum to at least $3\cos\epsilon-1$. The arc containing the spectrum therefore has half-angle at most $\arccos((3\cos\epsilon-1)/2)$. The expectation in any unit vector lies in the convex hull of that arc, so the images of any line under $S$ and $D$ differ by at most this half-angle. For $\epsilon=5^\circ$ the relaxation costs less than $6.125^\circ$.
 
+How often would unbiased sampling find such a match? At the same central inputs, draw a Haar unitary and independently permute each quark basis uniformly. Accept the draw if all six angles lie within $19^\circ$. The success probability is below $0.000022664$, so independent rejection sampling takes over $44124$ draws on average. The projective bounds and matrix certificates exclude $35$ of the $36$ matchings at this radius. For the remaining one, requiring just the first two lines of one basis to pass already bounds the probability. Write $c=\cos^2(19^\circ)$ and $s=1-c$. The first two squared moduli $(x,y)$ of the first Haar column have density $2$ on the unit simplex. Conditional on this column, the squared overlap of the second column with the second coordinate axis is uniform on $[0,1-y]$. The probability that both lines pass is therefore
+
+$$
+2\int_0^s\frac{(s-y)^2}{1-y}\,dy=s^2-2cs-2c^2\log c .
+$$
+
+Multiplying by the chance of drawing the unique feasible permutation pair gives the bound. Dynamics that favor a particular matching or orientation require their own sampling distribution.
+
 Can continuous running turn exact high-scale alignment into the low-scale mismatch? Take $\tau=\log\mu$ and assume that all four Hermitian mass squares $H_s(\tau)$ are differentiable with simple spectra throughout the interval. At the high end suppose the up-quark and charged-lepton lines coincide pairwise under a single fixed unitary identification, as do the down-quark and neutrino lines. Follow each line continuously. For $s=u,d,e,\nu$ define
 $$
 B_s=\int\frac{\|[\dot H_s]_{\rm off}\|_{\rm op}}
