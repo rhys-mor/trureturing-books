@@ -182,6 +182,31 @@ If the factors may differ but a single positive integer $d\le28$ must clear all 
 Over the least joint denominator $d$, write the factors as $(a+bi)/d$ and $(c+ei)/d$, so $\gcd(a,b,c,e,d)=1$. The numerators $a,c$ and $b,e$ range over the real and imaginary intervals given above, respectively. Set $X=ac-be$ and $Y=ae+bc$. Clearing denominators, the error is at most $5158/613089$ exactly when both $729|841X-41d^2|$ and $729|841Y-840d^2|$ are at most $5158d^2$. Among the $133$ unordered pairs, the imaginary inequality leaves $20$. Of those, only the displayed pair meets the real inequality, and its absolute imaginary error attains the tolerance. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243647573)
 :::
 
+::: {.example #ex-ch08-commuting-midpoint-denominator-law title="The least shared denominator at the midpoint Cayley truncation accuracy"}
+Take the midpoint $P=(11+6V)/25$ from the Chapter 7 example [@ex-ch07-midpoint-drift-audit], where $V=3i+2j+k$. For a tolerance $0<\epsilon\le49/450$, choose distinct rational unit quaternions $z,w$ with $zw=wz=P^2$, requiring every coordinate of each factor to differ from the corresponding coordinate of $P$ by at most $\epsilon$. Let $n_\epsilon$ be the smallest positive multiple of $14$ satisfying
+
+$$
+25\epsilon(n_\epsilon^2+14)\ge308+168n_\epsilon.
+$$
+
+The least shared clearing denominator is $L(\epsilon)=25(n_\epsilon^2+14)/14$. The unique minimizing unordered pair is $P(D-2\pm(n_\epsilon/7)V)/D$, where $D=(n_\epsilon^2+14)/14$. The denominator therefore increases in steps as the tolerance tightens, and $\epsilon^2L(\epsilon)$ tends to $2016/25$.
+
+With $\sigma=V/6$, let $T_k=1+2\sum_{j=1}^k\sigma^j$ be the Cayley polynomial evaluated at the midpoint parameter. The identity $T_k-P=-2\sigma^{k+1}(1-\sigma)^{-1}$ gives the truncation tolerance $\epsilon=\lVert T_k-P\rVert_\infty$ and the following exact endpoints.
+
+| Degree $k$ | Tolerance $\epsilon$ | $n_\epsilon$ | Least shared denominator $L(\epsilon)$ |
+| :---: | :---: | :---: | :---: |
+| $4$ | $49/450$ | $70$ | $8775$ |
+| $5$ | $343/4050$ | $84$ | $12625$ |
+| $6$ | $343/8100$ | $168$ | $50425$ |
+| $8$ | $2401/145800$ | $420$ | $315025$ |
+
+**Manual derivation.** Both factors commute with $P^2$. The vector part of $P^2$ is nonzero and parallel to $V$. The quaternion commutator formula in terms of the cross product puts both factors in $\mathbb Q+\mathbb QV$. Write them as $P(A\pm BV)/D$, where $A^2+14B^2=D^2$, $\gcd(A,B,D)=1$, $D>0$, and $B\ne0$. On the grid with denominator $25D$, any common cancelling prime other than $5$ must divide $A,B,D$, by multiplying the numerators by $\overline{25P}$ and using $|25P|^2=625$. If $5$ cancelled, adding one numerator to the conjugate of the other would give $22(A+BV)$, so $5$ would divide $A,B$. The unit equation would then force $5$ to divide $D$. Primitivity makes the shared denominator exactly $25D$.
+
+Reduce $\lvert B\rvert/(D+A)=m/n$ to lowest terms. Then $(A,|B|,D)=(n^2-14m^2,2mn,n^2+14m^2)/g$, where $g=\gcd(n,14)$. A prime common to the three unreduced entries must divide $n$ and $14$. Each of $2$ and $7$ occurs to the first power in $n^2+14m^2$ when it divides $n$. Writing $x=n/m$, the maximum scalar error across both factors is $f(x)=(308+168x)/(25(x^2+14))$, and the maximum vector-coordinate error is $(504+66x)/(25(x^2+14))$. The bound $f(x)\le49/450$ gives $49x^2-3024x-4858\ge0$, forcing $x>63$. In this range the scalar error dominates and $f$ decreases strictly to zero.
+
+Let $x_\epsilon>63$ satisfy $f(x_\epsilon)=\epsilon$. Then $x_\epsilon\le n_\epsilon<x_\epsilon+14$. If $m\ge2$ or $g\le7$, then $D\ge2(x_\epsilon^2+14)/14$. This exceeds $(n_\epsilon^2+14)/14$ because $x_\epsilon^2-28x_\epsilon-182>0$. The remaining parameters have $m=1$ and $14\mid n$, so the denominator increases strictly with $n$ and its minimum occurs only at $n=n_\epsilon$. Finally, $f(x_\epsilon)=\epsilon$ and the rounding interval for $n_\epsilon$ give $168/25<\epsilon n_\epsilon<168/25+(95/6)\epsilon$, yielding the stated limit.
+:::
+
 ::: {.example #ex-ch08-cayley-half-truncation title="Truncation error table at $\eta = 1/2$ mapping to $(3/5, 4/5)$"}
 At $\eta = \frac{1}{2}$, the untruncated zero-axiom rational Cayley map ([@thm-ch08-cayley-circle-unit], $p = 1, q = 2$) lands directly on the exact Pythagorean rational point $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ with zero error. Evaluating instead the canonical degree-$\le N$ polynomial representatives $U_N(\eta)$ and $V_N(\eta)$ of the $J_N(\mathbb{Q})$ congruence at the nonzero point $\eta = \frac{1}{2}$ (evaluation at a nonzero point does not factor through the quotient ideal) produces alternating geometric rational errors across $N = 2, 4, 6, 8, 12$ (manual derivation):
 
