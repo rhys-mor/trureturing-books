@@ -155,6 +155,34 @@ $$
 
 四个权均为 $1$、$\beta=0$、$\gamma=1$ 时，行列式化为 $1-|\alpha|^2-2|u|^2-2\operatorname{Re}(\bar\alpha u^2)$，而圆盘交集为 $|u|\le1$。对末项选取使其最大的相位，再在允许半径上取最大值，即得两套读数可同时实现的充要条件 $|\alpha|\le1$。严格小于 $1$ 时最小秩为二，等于 $1$ 时为一。取 $d=8$ 与 $\alpha=11i/10$，第二套读数的八个概率仍全为正，但 $\Delta$ 在交集上的最大值为 $-1/100$，排除了共同状态。 [推导、秩见证与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7248124984)
 
+### D.3.2 非饱和 Fourier 读数的可行性与最小秩 {#sec-ou-appd-nonsaturated-fourier}
+
+若 $|\gamma|>AD$，端点主子式已经排除共同状态。若 $|\gamma|<AD$，令 $g=\gamma/A$、$t=\sqrt{D^2-|g|^2}>0$。两个端点的 Gram 行可取为 $(A,0,0)$ 和 $(\bar g,t,0)$。把中间行写成 $(u,v,r)$ 和 $(p,q,s)$，其中 $r,s$ 是垂直于端点平面的部分。差二确定 $A\bar p=\beta-gu-tv$。记
+$$
+B=b-|u|^2-|v|^2,\qquad C=c-|p|^2,\qquad
+h=\alpha-A\bar u-u\bar p-gp .
+$$
+差一要求 $rs^*=h-tq-v\bar q$。若以实列向量 $x,y$ 分别表示复数 $q,h$，则映射 $q\mapsto tq+v\bar q$ 由下列实矩阵表示。
+$$
+L=\begin{pmatrix}
+t+\operatorname{Re}v&\operatorname{Im}v\\
+\operatorname{Im}v&t-\operatorname{Re}v
+\end{pmatrix}.
+$$
+垂直部分可实现的条件是 $B,C\ge0$ 且存在 $x$，使 $|x|^2\le C$ 及 $|y-Lx|^2\le B(C-|x|^2)$。消去 $x$ 后，充要条件是能选到 $u,v$，使 $B,C\ge0$ 且
+$$
+\begin{pmatrix}
+LL^{\mathsf T}+B I_2&y\\
+y^{\mathsf T}&C
+\end{pmatrix}\succeq0 .
+$$
+
+当 $B>0$，正规方程给出 $|y-Lx|^2+B|x|^2$ 的最小值 $B\,y^{\mathsf T}(LL^{\mathsf T}+BI_2)^{-1}y$。半正定条件恰要求此最小值至多为 $BC$。当 $B=0$，同一条件要求 $y$ 属于 $L$ 的像，且 $Lx=y$ 的最短解范数平方至多为 $C$。这覆盖 $L$ 奇异时的退化。
+
+秩二要求垂直部分消失，等价于可以取 $B=0$ 和 $Lx=y,\ |x|^2=C$。$L$ 可逆时核对唯一解的范数。$L$ 奇异时，最短解与核正交，故可沿核把范数补到 $\sqrt C$。其余可行读数的最小秩是三。对于 $B=0$，剩余 Gram 矩阵已至多秩一。对于 $B>0$，从可行点向盘边界移动，剩余行列式在边界不大于零，因此中途可取到零，使剩余秩至多为一。若盘退化为一点，其行列式已为零。把剩余方向和两个独立端点方向合并即可构造实现。
+
+例如 $A=D=b=1,\ c=0,\ \beta=0,\ \gamma=1/2$ 时，$B=1-4|\alpha|^2/3$。因此 $|\alpha|<\sqrt3/2$ 时最小秩为三，等号时为二，超过该界时不存在共同状态。取 $d=8,\ \alpha=19/20$，八个 Fourier 概率仍全为正，但 $B=-61/300$。以上判据和例子属于有限模型的手工推导。 [推导、奇异分支见证与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7248348825)
+
 ## D.4 十四点与十五点支撑 {#sec-ou-appd-fourteen-fifteen}
 
 十四点的最小循环维数恰为 $183$。十四点需要 $14\cdot13$ 个互异非零有向差，而 $\mathbb Z_{183}$ 中的支撑 $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ 恰好给出全部差。十五点的最小维数落在 $[223,255]$ 内。上界见证是 $\mathbb Z_{255}$ 中的 $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$，其 $210$ 个有向差互异。

@@ -155,6 +155,34 @@ Rank one is attainable if a feasible point has $B=C=0$. Every other feasible pai
 
 With all four weights equal to $1$, $\beta=0$, and $\gamma=1$, the determinant becomes $1-|\alpha|^2-2|u|^2-2\operatorname{Re}(\bar\alpha u^2)$ on the disk $|u|\le1$. Maximizing its last term over phase and then maximizing over radius shows that a common state exists exactly when $|\alpha|\le1$. The minimum rank is two for strict inequality and one at equality. For $d=8$ and $\alpha=11i/10$, all eight probabilities in the second readout are positive, while the maximum of $\Delta$ on the intersection is $-1/100$. Hence the two readouts have no common state. [Derivation, rank witnesses, and exact reproduction](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7248124984)
 
+### D.3.2 Feasibility and Minimum Rank for Nonsaturated Fourier Readouts {#sec-ou-appd-nonsaturated-fourier}
+
+If $|\gamma|>AD$, the endpoint principal minor rules out a common state. For $|\gamma|<AD$, put $g=\gamma/A$ and $t=\sqrt{D^2-|g|^2}>0$. The end Gram rows can be taken as $(A,0,0)$ and $(\bar g,t,0)$. Write the middle rows as $(u,v,r)$ and $(p,q,s)$, with $r,s$ orthogonal to the endpoint plane. Lag two fixes $A\bar p=\beta-gu-tv$. Put
+$$
+B=b-|u|^2-|v|^2,\qquad C=c-|p|^2,\qquad
+h=\alpha-A\bar u-u\bar p-gp .
+$$
+Lag one requires $rs^*=h-tq-v\bar q$. In real coordinates $x,y$ for $q,h$, the map $q\mapsto tq+v\bar q$ is represented by
+$$
+L=\begin{pmatrix}
+t+\operatorname{Re}v&\operatorname{Im}v\\
+\operatorname{Im}v&t-\operatorname{Re}v
+\end{pmatrix}.
+$$
+The orthogonal residual is realizable when $B,C\ge0$ and some $x$ has $|x|^2\le C$ and $|y-Lx|^2\le B(C-|x|^2)$. Eliminating $x$ gives the following equivalent test. There must be a choice of $u,v$ with $B,C\ge0$ and
+$$
+\begin{pmatrix}
+LL^{\mathsf T}+B I_2&y\\
+y^{\mathsf T}&C
+\end{pmatrix}\succeq0 .
+$$
+
+For $B>0$, the normal equations give the minimum of $|y-Lx|^2+B|x|^2$ as $B\,y^{\mathsf T}(LL^{\mathsf T}+BI_2)^{-1}y$. The matrix condition requires this minimum to be at most $BC$. For $B=0$, the same condition requires $y$ to lie in the range of $L$ and the shortest solution of $Lx=y$ to have squared norm at most $C$. This covers singular $L$.
+
+Rank two requires the orthogonal residual to vanish. This holds exactly when one can choose $B=0$ and solve $Lx=y,\ |x|^2=C$. For invertible $L$, check the norm of the unique solution. For singular $L$, the shortest solution is orthogonal to the kernel, so a kernel vector can raise its norm to $\sqrt C$. Every other feasible pair has minimum rank three. For $B=0$, the residual Gram matrix already has rank at most one. For $B>0$, move from a feasible $x$ toward the boundary of the disk. The residual determinant is nonpositive at the boundary, so it vanishes somewhere along the segment. If the disk consists of a single point, the determinant already vanishes. Joining the resulting residual factor to the two independent end rows constructs a state of rank at most three.
+
+For example, with $A=D=b=1,\ c=0,\ \beta=0,\ \gamma=1/2$, the residual diagonal is $B=1-4|\alpha|^2/3$. Thus the minimum rank is three for $|\alpha|<\sqrt3/2$ and two at equality. Above that threshold there is no common state. For $d=8$ and $\alpha=19/20$, all eight Fourier probabilities are positive, while $B=-61/300$. These criteria and examples are hand derivations for the finite model. [Derivation, singular witnesses, and exact reproduction](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7248348825)
+
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
 
 The smallest cyclic dimension for fourteen sites is $183$. Fourteen sites need $14\cdot13$ distinct nonzero differences, and the support $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ in $\mathbb Z_{183}$ realizes them all. For fifteen sites, the smallest dimension lies in $[223,255]$. The upper witness in $\mathbb Z_{255}$ is $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$, with $210$ distinct directed differences.
