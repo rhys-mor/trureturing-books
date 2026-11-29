@@ -107,6 +107,12 @@ Allowing zero hidden masses determines which spectrum minimizes the largest requ
 
 To see why the optimum lies at this endpoint, write $V_{\rm vis}(q)$ for the visible vacuum sum with its common factor $x^2/(4\pi)$ removed. The required hidden sum $V_{\rm vis}(q)-4\pi\,10^{-122}/x^2$ is strictly increasing for $1.379\le q\le1.382$ and crosses $263996/2$ once. No admissible hidden mass can contribute more than $E_3(0)=1/2$. Together with the exclusion of larger cutoffs, this makes $q_*$ the largest feasible cutoff. For a fixed upper budget $\lambda$ on negative couplings, the largest Newton response at any cutoff is obtained with all $263996$ masses zero and all $\zeta_i=-\lambda$. This upper response is strictly increasing in the cutoff throughout the feasible range of budgets. Equality at the smallest budget therefore fixes both the masses and the couplings. If strictly positive masses are required, the same value is an infimum approached by common positive masses as $q$ increases to $q_*$.
 
+Approaching the smallest negative coupling has an infrared cost in the local curvature expansion. Along the common positive-mass solutions that approach $q_*$, write $y=m^2/Q^2$ and $\lambda=-\zeta$. Including the real determinant factor, the magnitude of the hidden local $R^2$ coefficient integrated from $Q^{-2}$ to infinite proper time is
+$$
+|b_{R^2}^{\rm hid}|=\frac{263996(1/6+\lambda)^2}{64\pi^2}\,E_1(y).
+$$
+As $m\to0^+$ along this calibrated family, $|b_{R^2}^{\rm hid}|/\log(Q^2/m^2)$ tends to a value between $7.60\times10^6$ and $7.66\times10^6$. At the massless optimum the proper-time integral of the local coefficient has a logarithmic infrared divergence. The finite proper-time interval above still has a finite contribution. Interpreting the full massless determinant on a nonconstant background calls for its nonlocal curvature dependence or a specified infrared regulator.
+
 The required negative curvature coupling limits the range of positive backgrounds on which the symmetric scalar vacuum can be used. For a single-cutoff solution define the first scalar mass threshold
 $$
 R_* = \min_{\zeta_i<0}\frac{m_i^2}{-\zeta_i}.
