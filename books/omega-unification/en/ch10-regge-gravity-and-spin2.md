@@ -123,6 +123,29 @@ $$
 
 At $t=1/10$, an absolute error of up to $7.5\cdot10^{-7}$ on each trace reading still distinguishes which assignment has the higher trace.
 
+**Uniform local heat-trace crossing at weak imbalance (hand derivation and rational interval certificate, ARGUED / NUM).** For the two swapped edges above, put $B=uu^{\mathsf T}-vv^{\mathsf T}$, $L_\pm(a)=L_A\pm aB$, and $H(t,a)=\operatorname{tr}e^{-tL_+(a)}-\operatorname{tr}e^{-tL_-(a)}$. Let $M=5I-L_A$ and $g_j(t)=[a^j]\operatorname{tr}e^{t(M-aB)}$. The normalized gap $G(t,a)=e^{5t}H(t,a)/(2a)$ extends evenly and analytically through $a=0$, where it equals $g_1(t)$. At zero imbalance the raw heat traces agree at all times, so the normalized gap selects the limiting crossing. Rational intervals give a unique simple zero $t_0$ of $g_1$ in $(1.826915842876926,1.826915842876928)$. For $0<|a|\le1/50$, the local reversal occurs at a simple zero $t_*(a)$ satisfying
+
+$$
+t_0+0.1057a^2<t_*(a)<t_0+0.1059a^2.
+$$
+
+Let $P_{n,j}=[a^j](M-aB)^n$. Starting from $P_{0,0}=I$ and all other coefficients zero, use $P_{n+1,j}=MP_{n,j}-BP_{n,j-1}$ through $n=72$ and $j=7$ (negative indices give zero). From $\|M\|=5$ and $\|B\|=2$ we obtain $|\operatorname{tr}P_{n,j}|\le24\binom{n}{j}5^{n-j}2^j$. For $j=1,3,5,7$ and time derivative orders $m\le5$, the series tail on $0\le t\le1.9$ is bounded by twice the first omitted majorant term. Termwise derivatives of $24(2t)^je^{5t}/j!$ and $e^{5t}<3^{10}$ bound the fourth-order time Taylor remainder over the whole interval.
+
+Let $s=a^2$. At the two endpoints take $t=t_0+cs$ with $c=0.1057,0.1059$. Using $g_1(t_0)=0$, cancel the factor $s$ before interval evaluation to obtain
+
+$$
+\begin{aligned}
+\frac{G(t,a)}{s}
+&=c g_1'(t_0)+g_3(t_0)\\
+&\quad+s\left(\frac{c^2}{2}g_1''(\xi)+c g_3'(\zeta)+g_5(t)\right)\\
+&\quad+s^2g_7(t)+R,
+\end{aligned}
+$$
+
+where $\xi,\zeta$ lie between $t_0$ and $t$. The absolute sum of odd weight terms of degree nine and higher is bounded by $2\cdot24(2\cdot1.9)^9 3^{10}(1/50)^6/9!<0.0000825892$. Rational intervals give $(0.00284974,0.00323962)$ and $(-0.00426553,-0.00387727)$ at $c=0.1057$ and $0.1059$, respectively. Throughout $[1.826915842876926,1.826915842876928+0.1059/2500]$, for all $|a|\le1/50$, we have $\partial_tG\in(-35.59108311,-35.56975634)$. The crossing exists and is unique within this local time interval for each nonzero imbalance.
+
+At $a=1/50$, independently rebuild dual adjacency by four-vertex intersections and clear denominators in the nonnegative matrices $6I-L_\pm$ of row sum $6$. Compute integer matrix powers through order $72$. Bound the trace-series tail by $24(6t)^{73}/[73!(1-6t/74)]$ and divide by a scalar interval for $e^{6t}$. The raw heat-trace gap at $t=1.826958123$ lies in $(5.4285,5.4286)\times10^{-12}$, while at $t=1.826958202$ it lies in $(-6.6987,-6.6986)\times10^{-12}$. An absolute error of at most $10^{-12}$ per trace reading still distinguishes the opposite orderings.
+
 **The high squared-mass crossing at weak bias (rational calculation).** Use the equal-valence pair in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ by inserting vertex $7$ to obtain the common parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively by inserting vertex $8$, then each subdivides $\{0,1,2,5,7\}$ by inserting vertex $9$. Label each child of the final subdivision by the old vertex it omits. In path A, set the weight of the dual edge joining children $7$ and $5$ to $1+h^2+\eta h^5$, and that of the edge joining $2$ and $1$ to $1-h^2$. All other edges have weight $1$. For $0<h,\eta\le 1/100$, the largest squared mass $x$ at which the Gaussian weights of a single scalar coincide satisfies
 
 $$
