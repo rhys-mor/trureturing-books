@@ -273,6 +273,19 @@ $$
 
 **交换性判据（书面推导）。** 在单位射线 $[1]$ 处，取非零有理四元数代表元 $a=(s,u)$ 与 $b=(t,v)$，其中 $s,t$ 为标量部分，$u,v$ 为向量部分。反序乘积 $ab$ 与 $ba$ 有相同的非零平方范数，因此若共射线，二者只可能相等或互为相反数。由哈密顿乘法，$ab-ba=(0,2u\times v)$，$ab+ba=2(st-u\cdot v,\,sv+tu)$。若 $u\times v\ne0$，则 $sv+tu=0$ 蕴含 $s=t=0$。所以 $[ab]=[ba]$ 当且仅当 $u\times v=0$，或 $a,b$ 都是纯四元数且 $u\cdot v=0$。后一种情形可用 $\mathbf{i}\mathbf{j}=\mathbf{k}$ 与 $\mathbf{j}\mathbf{i}=-\mathbf{k}$ 验算，规范化后两种次序都给出 $(0,0,0,1)$。由 $ab-ba$ 的平方范数还可直接读出反序积的互保真度 $\kappa_{\mathrm{proj}}(ab,ba)=\bigl(1-2\lVert u\times v\rVert^2/(\lVert a\rVert^2\lVert b\rVert^2)\bigr)^2$。独立地以非零有理数缩放两个输入，两个原始乘积同乘一个非零因子，故规范坐标与这一读数均保持不变。
 
+**任意中间射线处交换外侧输入（书面推导）。** 取非零有理四元数 $x,y,z$，记 $P=x\bar y z$、$Q=z\bar y x$、$N=\lVert x\rVert^2\lVert y\rVert^2\lVert z\rVert^2$ 及 $\Delta=\det G_{\mathrm{raw}}(x,y,z)/N$。这里的 $\Delta$ 是[第六章](ch06-bargmann-gram-spherical-trigonometry.md#def-ch06-bargmann-and-gram3)的归一化格拉姆行列式。反序积满足
+
+$$
+\frac{\langle P,Q\rangle}{N}=1-2\Delta,\qquad
+\kappa_{\mathrm{proj}}(P,Q)=(1-2\Delta)^2.
+$$
+
+令 $n=\lVert y\rVert^2$、$u=\operatorname{Im}(x\bar y)$、$v=\operatorname{Im}(z\bar y)$。右乘 $\bar y$ 将所有内积乘以 $n$，并将 $y$ 送到标量 $n$。因此平移后的格拉姆行列式等于 $n^3\det G_{\mathrm{raw}}(x,y,z)$。沿中间向量减去 $x\bar y$ 和 $z\bar y$ 的标量部分后，同一行列式又等于 $n^2\lVert u\times v\rVert^2$。此外，$(P-Q)\bar y$ 是 $x\bar y$ 和 $z\bar y$ 的交换子，平方范数为 $4\lVert u\times v\rVert^2$。由此得到 $\lVert P-Q\rVert^2=4\det G_{\mathrm{raw}}(x,y,z)$。两个乘积的平方范数都等于 $N$，代入便得上式。缩放输入会给两个原始乘积同时乘上同一个非零因子，因而有号比较也在输入射线上良定。
+
+两种次序在射影商上相等，当且仅当 $\Delta=0$ 或 $\Delta=1$。前一种情形下，三个输入线性相关，且 $P=Q$。后一种情形下，三个输入两两正交，且 $P=-Q$。二者分别是格拉姆体积为零与阿达马行列式上界取等的情形。固定两条相异的外侧射线时，第一类中间射线构成 $\operatorname{span}_{\mathbb Q}\{x,z\}$ 中的射影直线。若 $x$ 与 $z$ 正交，其正交补还给出第二条与之不相交的射影直线。例如取 $x=1$、$z=\mathbf{i}$、$y=\mathbf{j}$，两个积分别为 $\mathbf{k}$ 与 $-\mathbf{k}$。若改取 $y=1+\mathbf{j}$，则 $\Delta=1/2$，两个次序的互保真度为零。
+
+三点环路的符号会影响这一判据。取 $x=1$、$y=1+\mathbf{i}+\mathbf{j}$，再分别取 $z=1-\mathbf{i}+\mathbf{j}$ 或 $z=1-\mathbf{i}-\mathbf{j}$。两组三元组的有序边保真度均为 $(1/3,1/9,1/3)$，但巴格曼环路数分别为 $1/9$ 与 $-1/9$，从而给出 $\Delta=4/9$ 与 $\Delta=0$。第一组三元组的反序积互保真度为 $1/81$，第二组的反序积相等。
+
 ## 3.4 实连续统阴影的完备化边界：从秩五单射嵌入到单位四元数同构 {#sec-ch03-real-shadow-completion}
 
 经典侧的 `TernaryComparison` 配备实值读数，并要求消去、结合、对称、分离、非负、双侧不变及对实系数的有限格拉姆半正定。考虑载体预连通且局部紧、三元迁移连续、对每个 $x$ 映射 $y\mapsto\kappa(x,y)$ 在 $y=x$ 连续的非交换模型。要求有一个映入 $\mathbb R^d$ 的映射，在某点的一个邻域上连续且单射，并要求读数可由映入 $\mathbb R^r$ 的特征映射的内积给出。在这个模型类中，模型存在当且仅当 $d\ge3$ 且 $r\ge5$。有号实单位四元数以读数 $(1+\langle u,v\rangle)/2$ 和正实部半球上的虚部坐标，实现 $(d,r)=(3,5)$。见经典侧冻结声明 [`exists_model_tfae`](lean:D5/S3/Quantum/AURICOmega/DimensionRankRealization.exists_model_tfae)。
