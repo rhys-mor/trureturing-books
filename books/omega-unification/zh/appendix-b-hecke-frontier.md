@@ -395,4 +395,62 @@ $$
 
 未作差的平均中，各零点重数同号相加，任一扭曲有零点便留下极点；有符号差却因角色置换将这些留数全部抵消。即使零点偏离临界线，后一恒等式仍成立，因而不能把这个恒零观测当作二面体 GRH 的零点排除估计。
 
+**非盲的八重平均还需要什么非抵消条件？** 回到 $\eta_7=\chi_{-7}$ 与 $\rho_7=\rho\otimes\eta_7$，把上面的角色平均用于 $\Delta_7$，便能精确定位零点检测的剩余义务。以下仍为手工推导（`ARGUED`）。对 $e\in\{0,1\}$、$\lambda\in\mathcal X_5$，置
+
+$$
+L_{e,\lambda}(s)=L(s,\rho\otimes\eta_7^e\otimes\lambda),\qquad
+D_{e,\lambda}(s)=-\frac{L'_{e,\lambda}(s)}{L_{e,\lambda}(s)}.
+$$
+
+仍将各角色乘积原始化。在 $5$ 处，$\eta_7(5)=-1$ 交换换位 Frobenius 的两个特征值，所以两组的 $\lambda=1$ 局部因子均为 $(1-5^{-2s})^{-1}$；其余三个 $\lambda$ 在 $5$ 处分歧，两组的惯性不变空间均为零。因而每一组都须减去同一个 $C_5/4$，对 $\operatorname{Re}s>1$ 有
+
+$$
+\mathcal P_{\rho\otimes\eta_7^e,5}(s)
+=\frac14\left(\sum_{\lambda\in\mathcal X_5}D_{e,\lambda}(s)-C_5(s)\right).
+$$
+
+$7$ 处则不同。这里 $\lambda(7)=\lambda(2)$，而 $\eta_7$ 的非平凡惯性作用消去第二组的全部不变向量，故
+
+$$
+\begin{aligned}
+L_{0,\lambda,7}(s)&=(1-\lambda(2)^2 7^{-2s})^{-1},\qquad
+L_{1,\lambda,7}(s)=1,\\
+C_7(s)&=\frac14\sum_{\lambda\in\mathcal X_5}
+ \left(-\frac{L'_{0,\lambda,7}(s)}{L_{0,\lambda,7}(s)}\right)
+ =\frac{2\log7}{7^{4s}-1}.
+\end{aligned}
+$$
+
+最后一个等式选出 $4\mid m$ 的幂，每个幂迹为 $2$，与 $\Delta_7$ 中的取整项一致。在 $23$ 处，$\eta_7(23)=1$，两组的局部因子均为 $(1-\lambda(3)23^{-s})^{-1}$，逐项作差为零。于是保留全部原始局部因子的八重恒等式为
+
+$$
+\begin{aligned}
+\mathcal D_7(s)&=\mathcal P_{\rho,5}(s)-\mathcal P_{\rho_7,5}(s)\\
+&=\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(D_{0,\lambda}(s)-D_{1,\lambda}(s)\bigr)\\
+&=\mathcal Q_7(s)+C_7(s),\\
+\mathcal Q_7(s)&=
+ \sum_{\substack{p,\ m\ge1,\ p\nmid805\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ \frac{(1-\eta_7(p)^m)b_\rho(p,m)\log p}{p^{ms}}
+ \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+$C_5/4$ 是两边相消的修正；$C_7$ 是真正保留下来的分歧贡献。若只研究未分歧的和 $\mathcal Q_7$，便必须从八重平均中减去 $C_7$。这些恒等式先在绝对收敛半平面成立，再由对数导数的有限和给出亚纯延拓。这两个修正均在 $\operatorname{Re}s>0$ 全纯，不能改变开临界带中的零点留数。
+
+由 Hecke 归纳，$L_{e,\lambda}=L_K(s,\psi\cdot((\eta_7^e\lambda)\circ N_{K/\mathbb Q}))$；第二个角色的阶整除 $4$，不会抵消阶为 $3$ 的 $\psi$，所以八个函数均全纯。对 $0<\operatorname{Re}s_0<1$，令 $m_{e,\lambda}(s_0)$ 为零点重数，置
+
+$$
+\begin{aligned}
+M_e(s_0)&=\sum_{\lambda\in\mathcal X_5}m_{e,\lambda}(s_0),\\
+\operatorname*{Res}_{s=s_0}\mathcal D_7(s)
+&=\operatorname*{Res}_{s=s_0}\mathcal Q_7(s)
+ =-\frac{M_0(s_0)-M_1(s_0)}4.
+\end{aligned}
+$$
+
+因此 $s_0$ 留下极点当且仅当两组的总重数不同；相等时所有简单极部相消。两组不能再由表示同构配对：在 $7$ 处，第一组各表示的惯性不变维数为 $2$，第二组均为 $0$。这种区别却不证明零点集合互不相交；上式中的抵消也不要求公共零点的角色指标相同。
+
+即使独立证明 $\Delta_7(x)=O(\sqrt{x}\log^2x)$，分部求和也只使 $\mathcal D_7(s)=s\int_1^\infty\Delta_7(x)x^{-s-1}\,dx$ 在 $\operatorname{Re}s>1/2$ 全纯，从而迫使该区域的 $M_0=M_1$。要据此排除 $L_{0,1}=L(s,\rho)$ 的一个零点 $s_0$，还须证明 $M_0(s_0)\ne M_1(s_0)$；第二组在此全部非零是一个充分条件。[@thm-ou-appb-twist-polar-bridge] 的选择定理控制 Dirichlet 角色的二次扭曲；为这个二面体族构造同类的同时非零选择，还需要新的论证。
+
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
