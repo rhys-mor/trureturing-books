@@ -150,4 +150,11 @@ $$
 $$
 With $V'$ the reordered quark mixing matrix, the six overlap magnitudes are the absolute diagonal entries of $S$ and $U^\dagger S V'$. This constructs a map achieving the upper bound. Its microscopic origin remains to be supplied by a unified action. [Lepton best-fit inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
 
+Can continuous running turn exact high-scale alignment into the low-scale mismatch? Take $\tau=\log\mu$ and assume that all four Hermitian mass squares $H_s(\tau)$ are differentiable with simple spectra throughout the interval. At the high end suppose the up-quark and charged-lepton lines coincide pairwise under a single fixed unitary identification, as do the down-quark and neutrino lines. Follow each line continuously. For $s=u,d,e,\nu$ define
+$$
+B_s=\int\frac{\|[\dot H_s]_{\rm off}\|_{\rm op}}
+                   {\min_{i\ne j}|\lambda_{s,i}-\lambda_{s,j}|}\,|d\tau| ,
+$$
+where the off-diagonal part is taken in the instantaneous mass basis. The IC24 inputs of this section require $\max\{B_u+B_e,B_d+B_\nu\}>17.043\,\pi/180$. Differentiating the normalized eigenvector equation bounds the perpendicular speed by the off-diagonal derivative divided by the spectral gap. The angle between two lines at the low end cannot exceed the sum of their path lengths from their common starting line. For illustrative endpoints $10^3$ and $10^{16}\,\mathrm{GeV}$, assigning the stated mixing windows to the low end requires an integrand above $0.0049686$ somewhere in at least one sector. Changing only the mass eigenvalues leaves the lines fixed. Degeneracies, threshold jumps and different input scales require separate treatment of the line motion.
+
 We have measured the flavor cliffs; yet the second half of Question 3 looms with an older, starker threat. Once quarks and leptons share a unified ledger, **will the proton decay?** The next chapter confronts the dimension-six $QQQL$ operator head-on and measures the exact algebraic and anomaly-inflow price of baryon triality.
