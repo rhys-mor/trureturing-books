@@ -58,6 +58,25 @@ Once matter fields from the Behrend shell are coupled to the triangulation, howe
 
 The second pair of 24-simplex four-spheres have identical valence histograms. Every single-hinge functional $\sum_h F(2\pi-q_h\theta)$, the volume term, and any topological invariant therefore give the same readings. The large-mass expansion $\log(p/r)=42/x^6+O(x^{-7})$ shows that the dual Laplacians agree through the fifth trace, with a sixth-trace difference of $-252$ (A minus B). The matter determinant thus detects how six-step closed walks are arranged in the dual graphs.
 
+**Mass crossings after weighting two diffusion edges (rational certificate).** Take the equal-valence pair of $24$ simplices in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ with a new vertex $7$ to obtain the common $16$-simplex parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively with a new vertex $8$, then both subdivide $\{0,1,2,5,7\}$ with a new vertex $9$. Label each child in the final subdivision by the old vertex it omits. In path A, give the dual edge between children $7$ and $5$ weight $1+h^2+\eta h^5$, and give the edge between $2$ and $1$ weight $1-h^2$. All other weights are $1$. Take $0<h\le1/100$ and $\eta\ge0$.
+
+Write $P_\eta=\det(xI+L_{A,\eta})$ and $Q=\det(xI+L_B)$, and use $y=1/(hx)$ as the computational coordinate. A single edge update has rank one, so $P_\eta=P_0+\eta(P_1-P_0)$. Positive definiteness gives $P_1-P_0>0$. Divide $Q-P_0$ and $P_1-P_0$ by $x^{24}h^6y$ to obtain the polynomials $N$ and $D$. Path A has the larger Gaussian weight exactly where $N-\eta D>0$.
+
+The power traces give a recurrence for reproducing the coefficients. After adding $a,b$ to the two unit edge weights in path A, write $p_k+a u_k+b v_k+ab m_k$ for the coefficient of $s^k$ in $\det(I+sL)$, and write $q_k$ for the corresponding coefficient for path B. Evaluate at $(a,b)=(0,0),(1,0),(0,1),(1,1)$ and subtract to recover the four terms. In each evaluation the determinant coefficients start at $e_0=1$ and satisfy $k e_k=\sum_{j=1}^k(-1)^{j-1}\operatorname{tr}(L^j)e_{k-j}$. Substituting $s=hy$ gives the coefficients of $y^{k-1}$ in $N,D$.
+
+$$
+\begin{aligned}
+n_{k-1}&=(q_k-p_k)h^{k-6}+(v_k-u_k)h^{k-4}+m_k h^{k-2},\\
+d_{k-1}&=u_k h^{k-1}-m_k h^{k+1},\qquad 1\le k\le23 .
+\end{aligned}
+$$
+
+Terms with negative powers of $h$ have zero coefficients. Factoring out the lowest power of $h$ and bounding the remaining powers on $0\le h\le1/100$ gives $d_j>0$ for $0\le j\le22$ and $n_j<0$ for $4\le j\le22$. It also gives $n_1-(53/100)d_1>0$ and $n_2-(53/100)d_2>0$. The constant term is $-2\eta$. For $0<\eta\le53/100$, the sign of the cubic coefficient can only move the end of the consecutive positive coefficients. For higher bias, the cubic coefficient is negative. At $\eta=53/100$ it equals $-2+22040h^2-(53/100)(419002h^3-22040h^5)$, which increases across the interval and is still negative at the right endpoint. Thus the coefficients have at most two sign changes for every positive bias. Descartes' rule bounds the number of positive roots, counted with multiplicity, by $2$.
+
+Substituting $y=5/14$ into $N-(53/100)D$ and bounding powers on ten equal subdivisions of the $h$ interval proves positivity there. Since $N/D$ tends to zero as $y\to0^+$ and to a negative value as $y\to\infty$, it attains its maximum $\eta_*(h)>53/100$ on the positive axis. For every $0<\eta<\eta_*(h)$ there are exactly two simple roots, and path A leads between them. At the critical bias the gap is everywhere nonpositive, so each interior root has even multiplicity. The root bound leaves exactly one double root. Path B leads everywhere at higher bias. At $h=1/100$ and $\eta=53/100$, direct determinants bracket the two squared masses in $(250,280)$ and $(280,325)$.
+
+At $\eta=0$ the constant term vanishes and the remaining coefficients change sign just once, giving one finite crossing at positive squared mass. Since $N/D=2y+O(y^2)$, at fixed $h$ the larger squared-mass crossing satisfies $hx\sim2/\eta$ as $\eta\to0^+$. This prediction concerns one Gaussian scalar on this finite pair of dual graphs.
+
 A single diffusion reading can detect the same difference. Write $M_X=\mathrm{Adj}_X$ and use the unnormalized heat-trace gap $D(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-tL_A}$ at dimensionless time $t$. Traces of adjacency powers count closed walks with a marked start and direction, so the coefficient of $t^k$ in $e^{5t}D(t)$ is $(\operatorname{tr}M_B^k-\operatorname{tr}M_A^k)/k!$. The first nonzero term is $(7/20)t^6$. Counting walks through order $40$ and factoring out $t^6$ gives a polynomial whose smallest Bernstein coefficient on $[0,1]$ is $7/20$. At most $24\cdot5^k$ walks return at each order, so the factored tail has absolute value below $10^{-19}$. Exact rational arithmetic gives
 
 $$
