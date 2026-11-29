@@ -187,6 +187,13 @@ The reason is kinematic. The scalar metric pole must lie below the pair threshol
 
 At the exactly massless optimum, the Einstein tree transition reaches $1/2$ between $0.0279Q$ and $0.0281Q$. A finite positive constant $b$ in a tree-level local metric action puts the scalar pole either inside the open interval or beyond the cutoff, where it enhances the transition at $Q$. In this limit the single constant cannot keep the tree amplitude within the partial-wave bound throughout the entire interval. A finite width or a nonlocal loop amplitude changes the pole analysis.
 
+Does the spectrum that best tolerates positive curvature have enough phase space to produce a hidden scalar pair below its own cutoff? The first $24$ exact moments of the vector mass matrix separate two nearby scales. On the common-mass calibrated branch the pair threshold $2m=Q$ occurs at $1.166501< Q/(gf)<1.166599$. The unique solution maximizing $R_*$ occurs at $1.167216<Q/(gf)<1.167535$. At this maximum,
+$$
+0.996438<2m/Q<0.997889,\qquad
+0.00093070<R_* /(gf)^2<0.00093183 .
+$$
+The pair channel is therefore open at the maximizing cutoff. Its narrow phase space still permits the coherent Einstein tree transition to exceed $213$ there, while the sum of squared transitions from one definite incident species exceeds $5.28$. These values use the flat-space scattering approximation specified above.
+
 What happens when the overall cutoff scale changes at fixed masses and mixture weights? For the same visible spectrum, allow any finite number of additional minimally coupled real singlets of arbitrary finite mass. Fix any normalized positive distribution of $x=Q^2/M_P^2$ with finite positive mean, and dilate every node by $x\mapsto e^s x$. There is exactly one overall scale at which the averaged Newton response equals $1$. At that scale $d\langle K\rangle/ds>0.92237$. Equivalently, the response to a common change in $\log Q$ exceeds $1.8447$. This scale change moves even a continuously distributed cutoff away from Newton calibration.
 
 To obtain the bound, write $X=\langle x\rangle$, $a=(gf/M_P)^2$ and $\bar z=\overline{m_V^2}/M_P^2$. Keeping the matter at $gf$, dropping positive hidden contributions and bounding the negative vector terms gives
