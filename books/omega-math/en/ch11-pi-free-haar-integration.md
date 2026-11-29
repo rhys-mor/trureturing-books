@@ -213,6 +213,23 @@ $$
 Half-integer shell norms check out just as effortlessly: $\mathbb{E}[\chi_{1/2}^2] = \mathbb{E}[4\kappa] = 4 \cdot \frac{1}{4} = 1$, and $\mathbb{E}[\chi_{3/2}^2] = \mathbb{E}[64\kappa^3 - 64\kappa^2 + 16\kappa] = 5 - 8 + 4 = 1$. Because every odd-degree monomial has zero expectation, every integer-spin character is automatically orthogonal to every half-integer character as well.
 :::
 
+::: {.example #ex-ch11-two-adic-three-prescriptions title="A four-node test for three prescribed quaternions"}
+The five moments also give a finite test on the squared-norm-seven quaternion sphere over $\mathbb Q_2$. Put $x=4w^2=28\kappa$ for scalar coordinate $w$, and extend the rational functional to $\mathbb Q_2$ as $L$. Its first five moments in $x$ are $(1,7,98,1715,33614)$. The character products span the polynomials of degree at most four, so reproducing these moments gives the same spin-$0,1,2$ Gram matrix as in the preceding calculation.
+
+If the least quaternion coordinate valuation is $-m<0$, scaling by $2^m$ gives squared norm $7\cdot2^{2m}$. Reduction modulo four forces four odd coordinates, and reduction modulo eight gives $m=1$. Thus $x\equiv1\pmod8$. If the coordinates are integral, an even scalar gives $x\equiv0\pmod8$ and an odd scalar gives $x\equiv4\pmod{32}$. Conversely, $x\equiv1\pmod8$ lifts to $(\sqrt{x},1,1,\sqrt{26-x})/2$. For $x\equiv4\pmod{32}$, take $w=\sqrt{x/4}$ and lift to $(w,2,1,\sqrt{2-w^2})$. Each unit radicand is one modulo eight.
+
+The monic quartic with the four nodes as roots must have zero contraction under $L$. With $k$ roots of residue one modulo eight and sum $s$ of the other roots, its contraction reduces to $6+5s,3+7s,2+2s,4+7s,3$ for $k=0,1,2,3,4$, respectively. Here $s$ is zero or four modulo eight, so only $(1,1,1,4)$ is possible. With fewer than four distinct values, padding the support polynomial to degree four by factors of $X$ introduces an excluded zero residue.
+
+Now prescribe three actual quaternions with distinct values $a,b,c$, and let $P(X)=(X-a)(X-b)(X-c)$. In the two eligible profiles $(1,1,1)$ and $(1,1,4)$, the cubic contraction $L(P)$ is one and two modulo four, respectively. Thus the fourth value is forced to be $r=L(XP)/L(P)$.
+
+- For three odd values, write them as $1+8t_i$. The constant term in this expansion of $L((X-4)P)$ is $L((X-4)(X-1)^3)=22992\equiv16\pmod{32}$. The linear terms contribute $-8\sum_i t_i\,L((X-4)(X-1)^2)$ and the cubic contraction is two modulo four. Higher terms vanish modulo 32. The forced $r$ lifts exactly when an odd number of the prescriptions are nine modulo sixteen, which gives $r\equiv4\pmod{32}$ and separates it from the odd values.
+- For two odd values and one even value, $L((X-1)P)\equiv22992\equiv0\pmod{16}$. To see this, replace the even root by four and each odd root by one. Each odd replacement changes the contraction by a multiple of eight times an even cubic contraction, since the remaining roots are $0,1,1$ modulo two. Dividing by $L(P)\equiv2\pmod4$ gives $r\equiv1\pmod8$. The lift exists and completes the rule exactly when $r$ differs from both prescribed odd values.
+
+For a distinct lift, keep all three prescribed quaternions and give each of the four values $x_i$ the weight $L(\prod_{j\ne i}(X-x_j))/\prod_{j\ne i}(x_i-x_j)$. Each numerator is one modulo four at the even value and two modulo four at an odd value. The weights give exactness through cubics by interpolation, and $L((X-r)P)=0$ gives quartic exactness.
+
+For $(a,b,c)=(1,9,17)$, the forced $r=3780/169$ lifts. For $(1,17,33)$, the forced $r=2100/433$ has residue twenty modulo thirty-two, which excludes a lift. The mixed triple $(1,9,16548/761)$ has an admissible even value and forces $r=1$, so it also requires more than four distinct nodes.
+:::
+
 The factorial moment functional sends the constant character to one and each positive-degree even character to zero. Section 11.1 identifies this rational evaluation with the normalized real Haar mean.
 
 ::: {.theorem #thm-ch11-haar-even-char-expectation title="All-Degree Pi-Free Haar Expectation of Even Characters" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"}
