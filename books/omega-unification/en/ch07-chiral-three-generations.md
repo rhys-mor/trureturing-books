@@ -882,6 +882,20 @@ For the upper bound, assign the five charges nonnegative weights summing to one.
 
 The phase convention has a measurable effect. Suppose the five matrices $D^qFD^{-q}$ must still agree in the original site coordinates after every sitewise rephasing $D$. For any two distinct charges, $F$ then commutes with every $D^{q-r}$. Since the site phases vary independently, $F$ must be diagonal and select exactly three sites. Among all $\binom{19}{3}=969$ triples, sites $(11,12,18)$ uniquely maximize the worst score and form a cyclic orbit. The limiting charge is $-3$, with trace overlap in $(1.19159305727,1.19159305728)$. Extending a distributed readout across phase conventions requires a transport rule relating the charges. Selection of rank three by the action and construction of the four-dimensional interacting Weyl measure remain open. [Sitewise covariance and enumeration of all triples](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7250530119)
 
+How much overlap can one three-dimensional readout guarantee when all five charges use the same tree, but the tree can change? At the positive zero numbered $2\,306\,888\,100\,085$, root the shell’s spanning trees at the pole $p=14$. Let $P_q$ project onto the modes with two-step mass below $9$, and let $J_q(T)$ be diagonal with the charge-$q$ phases transported from the pole along $T$. For a rank-three orthogonal projection $F$ in the pole frame, the reading is $\operatorname{tr}(FJ_q(T)^*P_qJ_q(T))$. Under site rephasing by a diagonal matrix $D$, path factors telescope to $J'_q=D^qJ_qD_{pp}^{-q}$. Since $P'_q=D^qP_qD^{-q}$, the phases cancel in $J_q^*P_qJ_q$. Let $V_d$ be the maximum over $F$ of the minimum reading over the five charges and all trees of height at most $d$.
+
+For charge $-3$, the replay checks a family of trees of height at most three with ten fixed-path sites and nine leaves. Each leaf can take one of three phases $1,u,v$. The positive weights $\operatorname{Im}(\bar u v),-\operatorname{Im}v,\operatorname{Im}u$ give mean phase zero after normalization, since $\operatorname{Im}(\bar u v)-u\operatorname{Im}v+v\operatorname{Im}u=0$. With independent choices at the leaves, $\mathbb E[\bar z_i z_j]=\overline{\mathbb E[z_i]}\,\mathbb E[z_j]=0$ for distinct leaves. Entries between leaves and fixed-path sites also vanish on averaging. The fixed-path block is positive semidefinite with trace below $0.004403$. The diagonals at $(11,12,18)$ exceed $0.39719$, while the other leaf diagonals lie below $0.301$. The worst reading is at most the average. In the average matrix’s eigenbasis, each unit of projection weight outside its top three directions lowers the reading from their eigenvalue sum by at least the gap between the third and fourth eigenvalues. Equality therefore requires the projection onto those three sites. Its reading is independent of the tree, and the charge-by-charge intervals put $-3$ lowest, so it attains the bound.
+
+For trees of height at most two, replace $e_{11}$ in that projection by $(e_{11}+t e_p)/\sqrt{1+t^2}$ with $t=1/3000$. If $z$ is the charge-$q$ phase at site $11$, the reading changes by
+$$
+\frac{2t\operatorname{Re}(\bar z(P_q)_{11,p})+t^2((P_q)_{p,p}-(P_q)_{11,11})}{1+t^2}.
+$$
+Only the direct path and thirteen two-edge paths to that site enter the calculation. The interval checks over those paths and all five charges give
+$$
+1.19159305727<V_d<1.19159305728<1.19159310210<V_2\qquad(d\ge3).
+$$
+Applying the bound to a physical readout requires a mechanism that determines which transport paths it can use. [Tree phase checks and interval spectral replay](https://github.com/the-omega-institute/trureturing-books/issues/3321#issuecomment-7250901477)
+
 ### 7.3.4 Exact Single-Site SMG Spectrum, Fixed-Background 3D Wall Gap, and the 15-Weyl Local Counterexample {#sec-ou-ch07-smg-fock-gap-and-wall-stability}
 
 For the dynamical mirror-gapping horizon of Question 2 (tracking issue `#2466`), exact decomposition of the full $2^{32}$-dimensional Fock space and Kirkwood–Thomas cluster conjugation establish three sharp results and delineate their exact boundaries:
