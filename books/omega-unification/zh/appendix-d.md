@@ -207,7 +207,35 @@ $$
 
 当 $\alpha,\beta$ 都是实数，每个可行的六维读数都可用至多秩二的状态实现。先将一个共同状态与其复共轭平均，得到实对称 Gram 矩阵。四个布居、两个实差系数与 $\delta$ 共给出七个实约束。若矩阵秩为四，十维实对称空间中存在保持读数的非零扰动，沿此方向移至半正定边界可把秩降至三或更低。若所得矩阵秩为三，写成 $YY^{\mathsf T}$，其中 $Y$ 有三列且满列秩。扰动 $iYKY^{\mathsf T}$ 中的实反对称矩阵 $K$ 有三个自由度，只有保持 $\operatorname{Im}\alpha=\operatorname{Im}\beta=0$ 的两个约束。取非零解并移至半正定边界即可达到秩二或更低。
 
-对镜像布居 $(a,b,b,a)$，取 $a>0$、$b\ge0$ 和实数 $\alpha,\beta,\delta$，并要求 $|\delta|\le a$。将实矩阵与其坐标反射 $j\mapsto3-j$ 后的像平均。此时 $M_{01}=M_{23}=x$、$M_{02}=M_{13}=y=\beta/2$、$M_{03}=\delta$，且 $M_{12}=z=\alpha-2x$。反射的正负子空间给出对角元 $(a\pm\delta,b\pm z)$、非对角元 $x\pm y$ 的两个二阶块。共同状态存在，当且仅当以下三个区间有公共点。若半径平方为负，相应区间为空。
+对镜像布居 $(a,b,b,a)$，其中 $a>0$、$b\ge0$，前两阶差系数可以是任意复数。令 $R$ 为坐标反射 $j\mapsto3-j$。操作 $M\mapsto R\bar M R$ 同时反转有向差并作共轭，保持三阶读数及镜像布居。将共同状态与其在该操作下的像平均，在基
+
+$$
+\frac{e_0+e_3}{\sqrt2},\quad\frac{e_1+e_2}{\sqrt2},\quad
+\frac{i(e_0-e_3)}{\sqrt2},\quad\frac{i(e_1-e_2)}{\sqrt2}
+$$
+
+下得到实对称矩阵。令 $x=M_{01}=M_{23}$、$y=M_{02}=M_{13}=\beta/2$、$z=M_{12}=\alpha-2x$ 和 $\tau=\operatorname{Im}M_{03}$，这些矩阵元以原坐标表示。共同状态存在，当且仅当可选复数 $x$ 与实数 $\tau$，使下列矩阵半正定。
+
+$$
+\begin{pmatrix}
+a+\delta & \operatorname{Re}(x+y)& \tau & -\operatorname{Im}(x-y)\\
+\operatorname{Re}(x+y)&b+\operatorname{Re}z&\operatorname{Im}(x+y)&\operatorname{Im}z\\
+\tau&\operatorname{Im}(x+y)&a-\delta&\operatorname{Re}(x-y)\\
+-\operatorname{Im}(x-y)&\operatorname{Im}z&\operatorname{Re}(x-y)&b-\operatorname{Re}z
+\end{pmatrix}\succeq0 .
+$$
+
+在这组基下，五个 Fourier 实约束和两个布居对的和在复共轭下不变，两个布居对的差则变号。实对称扰动保持前七个约束，可将秩四降至至多三。若秩为三，在实 Gram 因子的像上取纯虚反对称扰动，只须保持两个布居差为零，三个自由度足够再次降秩。因此复差系数的镜像布居也只需至多秩二。
+
+要检验秩一，只须取满足 $|v|=1$、$\operatorname{Re}v=\delta/a$ 的至多两个端点相位候选。若 $\beta=0$，要求 $|\alpha|=b$。若 $\beta\ne0$，条件为 $|\beta|\le2\sqrt{ab}$ 且至少一个候选满足
+
+$$
+\alpha v-\bar\beta v^2=b\,\beta/\bar\beta .
+$$
+
+这是 D.3.1 的等模数条件。取 $\lambda^3=v$，令两个中间振幅的和为 $\beta\bar\lambda^2/\sqrt a$，其乘积等于 $b$ 乘以该和与其共轭之比。将乘积代入差一方程即可得到上式。取 $a=b=1$、$\delta=0$、$\alpha=1+i$ 和 $\beta=i$，相位 $v=i$ 满足条件。令 $\omega=e^{2\pi i/3}$，标量行 $(1,-\omega,i\omega,-i)$ 给出纯态见证。保持其余数据并令 $\alpha=0$ 时，两个端点候选都失败，而 Gram 行 $(1,0),(0,-i\omega),(i\omega,0),(0,1)$ 给出秩二见证。
+
+若 $\alpha,\beta$ 都是实数，可再与普通共轭平均，令 $x,y,z$ 为实数且 $\tau=0$。这时两个二阶块的对角元为 $(a\pm\delta,b\pm z)$，非对角元为 $x\pm y$。共同状态存在，当且仅当以下三个区间有公共点。若半径平方为负，相应区间为空。
 
 $$
 \begin{aligned}

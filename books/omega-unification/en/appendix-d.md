@@ -207,7 +207,35 @@ The readout fixes the real part of $z$. Its imaginary part can be chosen so that
 
 When $\alpha,\beta$ are real, every feasible six-dimensional readout admits a state of rank at most two. Average a common state with its complex conjugate to obtain a real symmetric Gram matrix. The four populations, two real lag coefficients, and $\delta$ impose seven real constraints. If the matrix has rank four, its ten-dimensional real symmetric space has a nonzero perturbation preserving the readouts. Moving to the positive semidefinite boundary along this direction reduces rank to at most three. If the resulting rank is three, write the matrix as $YY^{\mathsf T}$ with three independent columns in $Y$. In the perturbation $iYKY^{\mathsf T}$, the real skew-symmetric matrix $K$ has three free entries. Only the two conditions $\operatorname{Im}\alpha=\operatorname{Im}\beta=0$ constrain them. A nonzero solution gives a direction to the positive semidefinite boundary with rank at most two.
 
-For mirror-symmetric populations $(a,b,b,a)$ with $a>0$ and $b\ge0$, take real $\alpha,\beta,\delta$ with $|\delta|\le a$. Average the real matrix with its image under the reflection $j\mapsto3-j$. The entries become $M_{01}=M_{23}=x$, $M_{02}=M_{13}=y=\beta/2$, $M_{03}=\delta$, and $M_{12}=z=\alpha-2x$. The two reflection eigenspaces give two-by-two blocks with diagonals $(a\pm\delta,b\pm z)$ and off-diagonal $x\pm y$. A common state exists exactly when these three intervals intersect. A negative squared radius denotes an empty interval.
+For mirror-symmetric populations $(a,b,b,a)$ with $a>0$ and $b\ge0$, the first two lag coefficients can be arbitrary complex numbers. Let $R$ reflect the coordinates by $j\mapsto3-j$. The operation $M\mapsto R\bar M R$ both reverses the directed lags and conjugates them, preserving the measured lags and the mirror-symmetric populations. Averaging a common state with its image gives a real symmetric matrix in the basis
+
+$$
+\frac{e_0+e_3}{\sqrt2},\quad\frac{e_1+e_2}{\sqrt2},\quad
+\frac{i(e_0-e_3)}{\sqrt2},\quad\frac{i(e_1-e_2)}{\sqrt2}.
+$$
+
+In the original coordinates, write $x=M_{01}=M_{23}$, $y=M_{02}=M_{13}=\beta/2$, $z=M_{12}=\alpha-2x$, and $\tau=\operatorname{Im}M_{03}$. A common state exists exactly when some complex $x$ and real $\tau$ make the following matrix positive semidefinite.
+
+$$
+\begin{pmatrix}
+a+\delta & \operatorname{Re}(x+y)& \tau & -\operatorname{Im}(x-y)\\
+\operatorname{Re}(x+y)&b+\operatorname{Re}z&\operatorname{Im}(x+y)&\operatorname{Im}z\\
+\tau&\operatorname{Im}(x+y)&a-\delta&\operatorname{Re}(x-y)\\
+-\operatorname{Im}(x-y)&\operatorname{Im}z&\operatorname{Re}(x-y)&b-\operatorname{Re}z
+\end{pmatrix}\succeq0 .
+$$
+
+In this basis, the five real Fourier constraints and the two population pair sums are even under conjugation. The two population pair differences are odd. A real symmetric perturbation preserving the seven even constraints reduces rank four to at most three. On the image of a real Gram factor of rank three, an imaginary skew-symmetric perturbation needs to preserve only the two population differences. Its three free entries again suffice to reach rank at most two. Thus the rank bound of two holds for mirror-symmetric populations with complex lag coefficients as well.
+
+To test rank one, use the at most two endpoint phases with $|v|=1$ and $\operatorname{Re}v=\delta/a$. For $\beta=0$, the test is $|\alpha|=b$. For $\beta\ne0$, it requires $|\beta|\le2\sqrt{ab}$ and at least one candidate with
+
+$$
+\alpha v-\bar\beta v^2=b\,\beta/\bar\beta .
+$$
+
+The equal-modulus condition of D.3.1 gives this test. With $\lambda^3=v$, the sum of the middle amplitudes in that condition is $\beta\bar\lambda^2/\sqrt a$. Their product is $b$ times the ratio of that sum to its conjugate. Substituting the product into the lag-one equation yields the identity. For $a=b=1$, $\delta=0$, $\alpha=1+i$, and $\beta=i$, the phase $v=i$ passes. With $\omega=e^{2\pi i/3}$, the scalar rows $(1,-\omega,i\omega,-i)$ give a pure-state witness. Changing $\alpha$ to zero excludes both candidate phases, and the Gram rows $(1,0),(0,-i\omega),(i\omega,0),(0,1)$ give a rank-two witness.
+
+If $\alpha,\beta$ are real, a further average with ordinary conjugation permits real $x,y,z$ and $\tau=0$. The two blocks then have diagonals $(a\pm\delta,b\pm z)$ and off-diagonal $x\pm y$. A common state exists exactly when these three intervals intersect. A negative squared radius denotes an empty interval.
 
 $$
 \begin{aligned}
