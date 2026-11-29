@@ -253,6 +253,38 @@ The four-point matrix in the example already gives the upper bound. Write $q=h^{
 The ten symmetries of a regular pentagon realize the entire closed interval. Take $g$ to be the one-step rotation and $h$ a reflection. Order each coset of the rotation subgroup by rotation power. In each five-point block put one on the diagonal, $t$ between neighbors and zero elsewhere. Put zero between the blocks. Common left and right translations permute the cosets and preserve pentagon adjacency. The smallest eigenvalue of each block is $1-(1+\sqrt5)t/2$, so positive semidefiniteness holds at the upper endpoint as well. Both probe readings vanish, and $gh$ and $hg$ lie two steps apart on one pentagon, giving $k=0$. The full proof is checked by the Lean kernel.
 :::
 
+The pentagon realizes the readings for which the two orders are completely distinguishable. If we let the discrepancy $J=1-K(gh,hg)$ vary as well, must we change groups and probes to find all possible pairs of overlap $t=K(1,g)$ and discrepancy $J$? For $n>0$, picture two dials with $n$ positions each. One operation $a$ advances the left dial by a single step. Another operation $s$ interchanges the dials. For $n\ge2$, starting at zero, advancing and then interchanging leaves the step on a different dial from interchanging and then advancing.
+
+Write $A_n=\mathbb Z/n\mathbb Z$ for $n>0$ and set $A_0=\mathbb Z$. The group of these operations is $W_n=(A_n\times A_n)\rtimes C_2$, where the nonidentity element of $C_2$ interchanges the coordinates. A group element records two dial positions and the parity of the number of interchanges. Throughout, a kernel is real, symmetric, entrywise nonnegative, one on the diagonal, invariant under common left and common right translation, and positive semidefinite on every finite list of points.
+
+::: {.lemma #lem-ch29-coordinate-transfer title="Preserving the readings on two dials" lean="D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.fixed_cyclic_reduction"}
+Let $n\ge0$ be an integer. Suppose $K$ is such a kernel on any group $G$ and $g,h\in G$ satisfy $g^n=1$. There exists a kernel $L$ of the same kind on $W_n$ whose fixed probes $a,s$ satisfy
+
+$$
+L(1,a)=K(1,g),\qquad L(1,s)-L(a,s)=0,\qquad L(as,sa)=K(gh,hg).
+$$
+
+If every entry of $K$ is rational, this same $L$ can be chosen with rational entries.
+:::
+
+::: proof
+Put $q=h^{-1}gh$ and write $P(i,j)=K(1,g^i q^j)$ at lattice site $(i,j)$. By left and right invariance the difference reading $P(i'-i,j'-j)$ is the original kernel entry between $g^i q^j$ and $g^{i'}q^{j'}$. Thus each finite table on the lattice is a Gram table. Average the tables before and after interchanging the axes, then put zero between elements of opposite interchange parity. The new table splits into two positive semidefinite blocks. Both $L(1,s)$ and $L(a,s)$ cross between them, while the reading between $(1,0)$ and $(0,1)$ retains $K(gh,hg)$. Averaging and filling with zeros preserve rational entries. The full proof is checked by the Lean kernel.
+:::
+
+For $n=6$, the rotation of the regular hexagon above satisfies $g^6=1$, so two six-position dials can also give $(t,J)=(3/4,3/4)$. Conversely, given a pair of dial readings, can we require the first source probe to return to its starting point for the first time after exactly $n$ steps?
+
+::: {.theorem #thm-ch29-coordinate-order-readings title="A period and an exact order give the same range of readings" lean="D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.attainable_cyclic_tfae"}
+Fix a natural number $n$ and real numbers $t,J$. For any fixed type universe of source groups, the following three conditions are equivalent.
+
+1. Some group has a kernel as above and probes $g,h$ with $g^n=1$, $K(1,g)=t$ and $1-K(gh,hg)=J$.
+2. Some group realizes the same pair of readings with a first probe of order exactly $n$. Here order zero denotes infinite order.
+3. There is such a kernel $L$ on $W_n$ whose fixed probes $a,s$ satisfy $L(1,a)=t$, $L(1,s)=L(a,s)$ and $1-L(as,sa)=J$.
+:::
+
+::: proof
+Condition 1 gives condition 3 by [@lem-ch29-coordinate-transfer]. Conversely, the unit step on the first dial has order exactly $n$ in $W_n$. The dials themselves therefore witness condition 2, transported along a group isomorphism into the chosen type universe if needed. Condition 2 implies condition 1. For $n=1$ the first step is the identity, leaving only $(1,0)$. For $n=0$ every $g$ satisfies $g^0=1$, so the two integer axes suffice to reproduce a pair of readings from any source group. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.remark #rem-ch29-local-windows-common-history title="Local memory windows and a common history: a conditional model and its literature boundary"}
 **Conditional model (`MODEL`) and the application boundary of the general theorem.** The pictures above start with actual vectors in one space and read their Gram entries; those data already have a common realization. A different question arises when only local memory tables are supplied, with no vectors given: can they be assembled into one history? Fix a finite horizon $N\ge0$ and memory width $M\ge0$, with indices $0,\ldots,N$. Let one real symmetric table $A$ have $A_{ii}=1$, retaining only entries with $|i-j|\le M$; more distant overlaps are free to be completed. For each $k=0,\ldots,N$, set
 
