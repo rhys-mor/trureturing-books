@@ -68,6 +68,63 @@ H_{j,p}&=L_{j,p}+\frac{2r_j^{2p+1}}{(2p+1)(1-r_j^2)}.
 $$
 
 积分几何级数得 $\log\frac{j+1}{j}=2\sum_{n\ge0}r_j^{2n+1}/(2n+1)$；尾项全为正，将分母换成 $2p+1$ 并求几何和，即得上述上下界。这里 $0<r_j\le1/3$，区间宽度随 $p\to\infty$ 趋零。作为边界核对，$q=0$ 时 $S=0$、$C=A_j=1$，裂项和给出 $U_M=1/M+\sum_{j<M}1/(j(j+1))=1=R(0)$，包括 $N=0$ 或 $M=1$ 的情形。
+
+**有理证书保留解析试探速率（手工推导）。** 固定有理向量后的精度还不足以处理随 $N$ 改变的试探函数；系数舍入也须纳入同一个平方误差预算。将 $R(c)$ 按上式定义到实系数 $c\in\mathbb R^N$。对任意 $N\ge1$、这样的 $c$ 与有理精度 $\eta>0$，存在有理向量 $q$ 及有限整数 $M,p$，使采用上述 $L_{j,p},H_{j,p}$ 的证书满足
+
+$$
+d_N^2\le R(q)\le U_M(q),\qquad
+|U_M(q)-R(c)|\le\eta.
+$$
+
+先控制全半轴上的舍入误差。换元 $u=kx$，再分别用 $(0,1)$ 上的 $\rho_1<1$ 与 $(1,\infty)$ 上的 $\rho_1=1/x$，得到
+
+$$
+\|\rho_k\|_2^2=\frac{\|\rho_1\|_2^2}{k}\le\frac2k,
+\qquad
+\left\|\sum_{k=1}^N(q_k-c_k)\rho_k\right\|_2
+\le\sum_{k=1}^N|q_k-c_k|\sqrt{\frac2k}
+\le2\sum_{k=1}^N|q_k-c_k|.
+$$
+
+选有理数 $B\ge\max\{1,\sqrt{R(c)}\}$，令
+
+$$
+\tau=\min\left\{1,\frac{\eta}{2(2B+1)}\right\},
+\qquad |q_k-c_k|\le\frac{\tau}{2N}.
+$$
+
+有理数稠密性保证这样的 $q$ 存在。两个残差的差范数至多 $\tau$，展开平方范数即得
+
+$$
+|R(q)-R(c)|\le2B\tau+\tau^2
+\le(2B+1)\tau\le\frac\eta2.
+$$
+
+再用这个 $q$ 计算 $C,S,A_j$，选整数 $M\ge\max\{1,4C^2/\eta\}$。记 $T_M=\sum_{j=1}^{M-1}|A_jS|$，选整数 $p\ge0$ 满足 $9^p\ge6(1+T_M)/\eta$。因为 $r_j\le1/3$，每个对数区间宽度满足
+
+$$
+H_{j,p}-L_{j,p}
+\le\frac{3}{4(2p+1)9^p}\le\frac{3}{4\cdot9^p}.
+$$
+
+因而先前的积分余项估计给出
+
+$$
+0\le U_M(q)-R(q)
+\le\frac{C^2}{M}+\frac{3T_M}{2\cdot9^p}
+\le\frac\eta2.
+$$
+
+合并两项便有 $-\eta/2\le U_M(q)-R(c)\le\eta$，证明所述逼近；高端尾项 $S^2$ 始终保留。若原试探系数为复数，取实部只会减小误差：由于目标与基函数均为实值，$R(c)=R(\operatorname{Re}c)+\|\sum_k\operatorname{Im}(c_k)\rho_k\|_2^2$。故研究上界时，限制为实系数不损失任何可达速率。
+
+特别地，对 $N_j\to\infty$、$N_j\ge2$ 的任意实系数试探序列，选择正有理数 $\eta_j$ 使 $\eta_j\log N_j\to0$（例如 $\eta_j=1/N_j$），上述构造给出同维数的有限有理证书 $U_j$，且
+
+$$
+\liminf_{j\to\infty}U_j\log N_j
+=\liminf_{j\to\infty}R(c^{(j)})\log N_j.
+$$
+
+固定 $N$ 时，对全部有理 $q$ 和有限 $M,p$ 取下确界同样得到 $\inf U_M(q)=d_N^2$：一侧来自证书上界，另一侧先取逼近距离的实系数试探，再令 $\eta\downarrow0$。这说明有理认证不会损失所假定的尖锐速率；[@prob-appm-nyman-first-li-subsequence-rate] 所需的首个 Li 质量试探序列仍未构造，其计算复杂度也未得到控制。
 :::
 
 这个积分证书直接提供下面矩形判据所需的 $U$：一旦有限有理计算得到的 $U_M(q)$ 达到对应门槛，就可排除该区域。它本身不保证某个给定的 $q,M$ 达到门槛。
