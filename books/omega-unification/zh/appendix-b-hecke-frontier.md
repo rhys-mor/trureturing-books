@@ -529,6 +529,91 @@ $$
 
 最后一行使用 Heath–Brown 的[实角色大筛定理 1，p. 237](https://doi.org/10.4064/aa-72-3-235-275)（文献结果，未在本书形式化）：对每个 $t,\lambda$，把外层扩大到 $2X$ 以下的正奇平方自由整数，再积分。隐常数只依赖 $\varepsilon>0$；这里没有额外声称更强的高度混合估计。右边保留了同一平方自由核内的交叉项，不能擅自换成 $\sum_n|c_{\lambda,n}|^2$。例如固定一个 $\lambda$，令 $N=M^2<X^2$，只在 $n=1^2,\ldots,M^2$ 取 $c_{\lambda,n}=1$；则每个 $r$ 的 $P_{r,\lambda}(0)=M$，平方为 $M^2$，而未合并系数的平方和仅为 $M$。平方因子的相干累加正是必须保留的代价。
 
+**从倒数 Euler 系数到有限零点检测。** 大筛控制的是有限多项式；要让它看见零点，先用倒数系数消去短段，再把解析余项单独留下。以下为手工推导（`ARGUED`）。定义乘性函数 $\mu_g(1)=1$，其局部系数为
+
+| 素数 | $\mu_g(p)$ | $\mu_g(p^2)$ | $\mu_g(p^k)$，$k\ge3$ |
+| --- | --- | --- | --- |
+| $p\ne23$ | $-a_p$ | $\chi_K(p)$ | $0$ |
+| $p=23$ | $-1$ | $0$ | $0$ |
+
+这是将每个局部因子取倒数所得：未分歧处为 $1-a_pp^{-s}+\chi_K(p)p^{-2s}$，$23$ 处则为 $1-23^{-s}$。因此 $|\mu_g(n)|\le\tau(n)$，且在 $\operatorname{Re}s>1$ 有 $L(s,g)^{-1}=\sum_n\mu_g(n)n^{-s}$。它并非只支撑在平方自由数上：$5$ 在 $K$ 中惯性，故 $\mu_g(25)=-1$。相反，$\mu_g(23^2)=0$，尽管 $a_{23^k}=1$。令
+
+$$
+\begin{aligned}
+\xi_{r,\lambda}(n)&=\eta_r(n)\lambda^{\mathrm{prim}}(n),\\
+M_{r,\lambda}(s;D)&=\sum_{d\le D}\frac{\mu_g(d)\xi_{r,\lambda}(d)}{d^s},\\
+h_D(n)&=\sum_{\substack{d\mid n\\d\le D}}\mu_g(d)a_{n/d},\\
+L_{r,\lambda}(s)M_{r,\lambda}(s;D)
+ &=\sum_{n\ge1}\frac{h_D(n)\xi_{r,\lambda}(n)}{n^s}
+ \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+这里 $D\ge1$ 为整数。完全乘性使扭曲通过卷积，包括导子素数处的零值；全倒数的系数也恰为 $\mu_g(n)\xi_{r,\lambda}(n)$。在 $r$ 处所有正次幂项消失；在 $23$ 处一次项为 $-\eta_r(23)\lambda(3)$，高次项为零；在 $5$ 处 $\lambda=1$ 保留倒数因子 $1-5^{-2s}$，其余角色给出因子 $1$。全倒数乘积为 $1$，故
+
+$$
+h_D(1)=1,\qquad h_D(n)=0\ (2\le n\le D),\qquad
+|h_D(n)|\le\sum_{d\mid n}\tau(d)\tau(n/d)=\tau_4(n),
+$$
+
+其中 $\tau_4(n)$ 计有序四元正整数乘积为 $n$ 的种数。这个短段消去是精确的，但绝对收敛域之外不能直接把无穷级数代入零点。
+
+用平滑可明确补出这一步。设 $s_0=\beta+i\gamma$ 是 $L_{r,\lambda}$ 的零点，$1/2<\beta<1$，并取实数 $y\ge2$。在对辅助素数 $r$ 求平均时，$D,y$ 与下文的 $N$ 均固定。记 $\int_{(c)}$ 为沿 $\operatorname{Re}w=c$ 向上积分，则
+
+$$
+\begin{aligned}
+I_{r,\lambda}(s_0;y,D)
+ &=\frac1{2\pi i}\int_{(1/2-\beta)}
+ L_{r,\lambda}(s_0+w)M_{r,\lambda}(s_0+w;D)
+ \Gamma(w)y^w\,dw,\\
+e^{-1/y}+\sum_{n>D}
+ \frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}
+ &=I_{r,\lambda}(s_0;y,D).
+\end{aligned}
+$$
+
+证明先在 $\operatorname{Re}w=2$ 用 [Mellin 反演](https://dlmf.nist.gov/2.5)逐项得到左边，再移线到 $1/2-\beta\in(-1/2,0)$。两线之间唯一可能的 Gamma 极点为 $w=0$，其留数是 $L_{r,\lambda}(s_0)M_{r,\lambda}(s_0;D)=0$。这里的 Hecke $L$ 函数整性及其在固定竖带内的多项式增长，结合 [Gamma 的竖向衰减](https://dlmf.nist.gov/5.11)，使水平边积分消失并保证竖线积分绝对收敛。这个论证只需零点至少一重。
+
+截断误差也有显式预算。对整数 $N>D$，定义
+
+$$
+\begin{aligned}
+E_{N,y}(\beta)&=\sum_{n>N}\tau_4(n)n^{-\beta}e^{-n/y}\\
+ &\le\frac{16}{e^2}\zeta(2)^4y^2e^{-N/(2y)}.
+\end{aligned}
+$$
+
+确实，先拆出 $e^{-N/(2y)}$，再用 $n^{-\beta}\le1$、$n^2e^{-n/(2y)}\le(4y/e)^2$ 及 $\sum_n\tau_4(n)n^{-2}=\zeta(2)^4$。所以若
+
+$$
+\begin{aligned}
+|I_{r,\lambda}(s_0;y,D)|&\le\tfrac18,\qquad
+E_{N,y}(\beta)\le\tfrac18,\\
+\left|\sum_{D<n\le N}
+ \frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}\right|
+ &\ge\tfrac14.
+\end{aligned}
+$$
+
+最后一行由 $e^{-1/y}\ge1-1/y\ge1/2$ 与三角不等式推出。尾项条件的一个充分选择是 $N\ge2y\log(128\zeta(2)^4y^2)$；积分条件仍需新的解析估计，倒数消去并不保证它。沿移后竖线，两函数自变量的实部均为 $1/2$，而 $|y^w|=y^{1/2-\beta}$，明确给出了要估计的量。
+
+还须避免让系数随被检测零点的实部改变。固定 $1/2<\sigma\le\beta$，置 $\alpha=\beta-\sigma\ge0$，并定义
+
+$$
+\begin{aligned}
+Q_{r,\lambda}(v,t)&=\sum_{D<n\le v}
+ h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}
+ \eta_r(n)n^{-it},\\
+\sum_{D<n\le N}\frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}
+ &=N^{-\alpha}Q_{r,\lambda}(N,\gamma)
+   +\alpha\int_D^N Q_{r,\lambda}(v,\gamma)v^{-\alpha-1}\,dv.
+\end{aligned}
+$$
+
+分部求和给出等式；右边非负权的总量为 $D^{-\alpha}\le1$。因此上述检测条件推出 $\max_{D\le v\le N}|Q_{r,\lambda}(v,\gamma)|\ge1/4$，其中系数 $h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}$ 与 $r$ 无关，可进入前述平方类分组。代价是须控制部分和的最大值。该分组还要求完整检测长度 $N<X^2$，不能只检查 mollifier 的长度 $D$；若先将 $L$ 截到 $J$ 再与 $M$ 相乘，乘积的支撑上界为 $DJ$。
+
+这给出带明确余项条件的逐零点检测，还没有给出按重数的零密度界。积分条件、最大部分和到积分矩的转换及多重零点的计数，都必须由后续分析证明；不能把一次点值下界当成每重零点各贡献一次的积分下界。
+
 **有限高度的选择需要什么计数界？** 固定 $1/2<\sigma<1$、$T\ge1$ 与 $X\ge2$，令
 
 $$
