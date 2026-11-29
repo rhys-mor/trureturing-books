@@ -88,3 +88,88 @@ The larger root ranges over $b/m<y<q$, and its partner $r=m-(b-m^2)/(y-m)$ incre
 Write $R=(qm-b)/(q-m)$ and $Y=b/m$. On the nine-mass, two-cutoff locus (allowing the two earlier cutoffs to vary across pairs), a fixed additional heat reading at $v>1$ separates every distinct pair precisely when $q^v\in[R,Y]$. Outside that interval some pair agrees at the additional cutoff. Inside the open interval the disjoint normalized pairs have a positive uniform gap. At either endpoint each pair is separated, with zero infimum of the gaps. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
 
 For $q=2/3$ the fixed reading maximizing the guaranteed gap has inverse cutoff in $(3.71386466244758,3.71386466244760)$. Its guaranteed gap is about $3.63735724535\times10^{-5}$ for the disjoint spectra of total weight $27$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+## Trace budgets and crossing scales for independently variable masses {#sec-ou-appf-trace-budgets}
+
+Now allow the heavy masses of a finite spectrum to vary independently. At each mass take nonnegative integer copies of whole complex-scalar and vectorlike Dirac blocks in the $L,R,H,C$ representations of [@def-ou-ch05-kinetic-trace]. Each complex scalar and each Weyl constituent counts once in the internal trace, so a Dirac field counts twice. Use the central inputs of §4.1, including $\alpha_s(M_Z)=0.118$, with continuous sharp one-loop matching and equal heavy thermal traces at every cutoff.
+
+First impose a $1\,\mathrm{TeV}$ mass floor. The crossing at a trace budget of $4$ is near $5.014\times10^{13}\,\mathrm{GeV}$. The earliest crossing moves below that scale once the common trace budget reaches $8$ per gauge factor. Writing $a_i=A_i(M_Z)$ and $f=\log(1\,\mathrm{TeV}/M_Z)$, the earliest crossing at budget $8$ satisfies
+
+$$
+\log(Q_8/M_Z)=\frac{2\pi(5a_1+3a_2-8a_3)+8f}{75},
+\qquad Q_8\in(3.696,3.697)\times10^{13}\,\mathrm{GeV}.
+$$
+
+After subtracting the color inverse coupling, an earlier crossing needs negative signed exposure from the $R$ side and positive exposure from the $H$ side. Trace equality at each mass means that one net $L/R$ Dirac copy costs at least $4$ trace units and one net $H/C$ copy costs at least $1$. A budget below $8$ therefore leaves room for at most $3$ copies of the second kind after paying for the first. Even placing all three at the floor gives too little exposure. At budget $8$, all four $H$ Dirac doublets must sit at $1\,\mathrm{TeV}$ alongside eight $C$ complex scalar triplets. One $R$ Dirac set and two $L$ complex scalar sets supply the other exposure at a common threshold in $(1.290,1.292)\times10^{12}\,\mathrm{GeV}$. This finite spectrum crosses at $Q_8$ with common inverse coupling in $(32,32.1)$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3207#issuecomment-7249129239)
+
+Keeping the trace budget at $8$ per gauge factor, how high can the common mass floor rise while still allowing a crossing? Set $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $Q$ is the crossing scale and $m\ge M_Z$ is the mass floor. Equality of the finite thermal traces forces each pair to balance at each distinct mass. Subtract the color inverse coupling from each of the other two. The matching conditions then require net Dirac exposures
+
+$$
+x=\frac{22}{3}(t-t_x),\qquad y=\frac{67}{3}(t_y-t),
+$$
+
+where $t_x<t_y$ are the zeros of the $L/R$ and $H/C$ exposures. The reference scale $Q_x\approx5.0145\times10^{13}\,\mathrm{GeV}$ corresponds to $t_x$. When both exposures are nonzero, $L/R$ uses at least $4$ trace units and can supply only one net Dirac exposure. This leaves at most four for $H/C$, each bounded by $2(t-f)/3$. Thus for $t_x<t<t_y$,
+
+$$
+f\le\min\left\{t-11(t-t_x),\ t-\frac{67}{8}(t_y-t)\right\}.
+$$
+
+The first term decreases and the second increases. The largest floor occurs where they meet. To attain it, put one $L$ Dirac set, two $R$ complex scalar sets, four $H$ Dirac doublets and eight $C$ complex scalar triplets together at the floor. They cross in $(1.54315,1.54316)\times10^{14}\,\mathrm{GeV}$. At $t_y$, even assigning the full trace to $L/R$ gives a maximum floor in $(4.14969,4.14970)\times10^8\,\mathrm{GeV}$. Beyond $t_y$, the first term keeps decreasing. The largest floor for a crossing strictly above $Q_x$ therefore lies in $(6.58248,6.58249)\times10^8\,\mathrm{GeV}$.
+
+Below $t_x$, the second term still bounds the floor and is strictly smaller than its value at the intersection. At $Q_x$ itself, the required $L/R$ exposure vanishes and all eight trace units can go to $H/C$. Placing eight $H$ Dirac doublets and sixteen $C$ complex scalar triplets at the same mass attains the largest floor for any crossing, in $(9.35292,9.35293)\times10^8\,\mathrm{GeV}$. For floors above the limit for later crossings and at or below this value, every crossing occurs at $Q_x$. Since the inverse couplings run linearly in $t$ between sharp thresholds, checking the endpoint readings verifies positive running for each attaining spectrum. [Written derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3270#issuecomment-7250110285)
+
+**Separated crossing intervals under nine trace units (hand derivation).** Raise the common trace budget to $9$. In the inverse-coupling differences against color, the balanced $L/R$ and $H/C$ sectors supply independent net exposures. Pairing one Dirac block with two opposite complex scalar blocks at the same mass costs $4$ trace units in the first sector and $1$ in the second. Write $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $m$ is the common mass floor. Set $a_i=A_i(M_Z)$, $t_x=(5a_1-3a_2-2a_3)/44$ and $t_y=(5a_1+3a_2-8a_3)/67$. A crossing at either scale needs exposure from just one sector, $H/C$ at $t_x$ and $L/R$ at $t_y$.
+
+Write $\delta=t_y-t_x>0$, $d=(t_x-f)/\delta$ and $z=(t-t_x)/\delta$. With capacities of $k,j$ pairs, a crossing requires $4k+j\le9$, $11|z|\le k(z+d)$ and $67|1-z|\le2j(z+d)$. On $0\le d\le6$ there are no crossings at $z<0$. The point $z=0$ is attainable exactly when $d\ge67/18$. The other crossings come from the two maximal mixed allocations $(k,j)=(1,5)$ and $(2,1)$, whose intervals in $z$ are
+
+$$
+\left[\frac{67-10d}{77},\frac{d}{10}\right],
+\qquad
+\left[\frac{67-2d}{69},\min\!\left(\frac{2d}{9},\frac{67+2d}{65}\right)\right].
+$$
+
+An interval is empty if its left endpoint exceeds its right endpoint. The two intervals first appear at $d=670/177$ and $d=201/52$. The first always ends at or below $3/5$, and the second always begins at or above $55/69$. The second at $d=9/2$ touches $z=1$ and then extends above it, where the $H/C$ pair switches from an $H$ Dirac block to a $C$ Dirac block. Every point of either interval is attained. Setting the normalized log masses of the two sets of pairs to $t-11|t-t_x|/k$ and $t-67|t-t_y|/(2j)$ gives exactly the exposures required, with all three inverse couplings above $8$ along the flow. For example, at a floor of $2\times10^8\,\mathrm{GeV}$ the two crossing intervals are approximately $[9.59\times10^{13},1.74\times10^{14}]\,\mathrm{GeV}$ and $[4.37\times10^{14},7.94\times10^{14}]\,\mathrm{GeV}$, alongside the isolated crossing at $z=0$. The largest floor for any crossing is about $3.13634\times10^9\,\mathrm{GeV}$. For a crossing strictly later than $z=0$ it is about $2.66178\times10^9\,\mathrm{GeV}$. In the fixed arc tower above, the two-loop inputs include the arc geometry. [Written derivation and rational interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3307#issuecomment-7250365538)
+
+## A squared-mass midpoint with vanishing quadratic correction {#sec-ou-appf-vacuum-midpoint}
+
+Fix the inverse cutoff at $1$ and take nine squared masses $z_i=m+(i-4)h$, with $i=0,\ldots,8$ and $0<h<m/4$. Set the bare term to zero. Use the same positive weights in the heat trace $H(t)$ and in the proper-time integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. Here $J_0$ is the vacuum integral with its overall factor suppressed, and $J_1$ uses those same weights. For sufficiently small $h$, the construction below gives two disjoint spectra of total weight $27$ each. They agree in the heat derivatives of orders $0$ through $4$ at $t=1$ and in $J_0,J_1$. Their $J_2$ gap is still positive, and the squared-mass midpoint controls how quickly its halving ratio converges.
+
+Put $x=e^{-ht}$ and $q=e^{-h}$. The total weight and the five heat readings give $(x-1)(x-q)^5$ times a quadratic factor in the weight-difference polynomial. Use
+
+$$
+\begin{aligned}
+d\nu_h(t)&=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}h
+   \left(\frac{2\sinh(h(t-1)/2)}h\right)^5dt,\\
+R_h(t)&=\frac{2(\cosh(ht)-1)}{h^2}
+   +b_h\frac{\sinh(ht)}h+a_h .
+\end{aligned}
+$$
+
+The quadratic factor is $xh^2R_h$, and the matches in $J_0,J_1$ make $R_h$ orthogonal to $1,t$ under $\nu_h$. The positive density and strictly increasing $\sinh(ht)/h$ make the linear system invertible. If $R_h$ changed sign fewer than twice, some affine function times $R_h$ would have fixed sign, contradicting orthogonality. This gives two roots in $0<x<q$. All eight roots are positive, so the polynomial coefficients alternate in sign. Split them by sign and normalize the two spectra to total weight $27$. Evaluating the polynomial at $x=-1$ gives the absolute coefficient sum and hence
+
+$$
+\frac{\Delta J_2(h)}{h^8}
+=\frac{27}{(2\cosh(h/2))^5(4-a_hh^2)}
+ \int_1^\infty t^2R_h(t)\,d\nu_h(t)
+=C(m)+B(m)h^2+O(h^4).
+$$
+
+The moments and normalization are even in $h$. For fixed $|h|\le r<m/4$, differentiating up to four times leaves an integrable bound of $e^{-(m-4r)t}$ times a polynomial. Let $Q(t)=t^2+bt+a$ be the limit of $R_h$, let $d\nu_0=e^{-mt}(t-1)^5t^{-2}\,dt$, and put $N=\int_1^\infty Q^2\,d\nu_0$. The relative quadratic corrections to the density and the normalization are $(t^2+5(t-1)^2)/24$ and $a/4-5/8$, respectively. Replace $t^2$ by $Q$ in the gap integral and divide the quadratic-order term $t^4/12+bt^3/6$ by $Q$. Orthogonality removes its affine remainder and gives
+
+$$
+\begin{aligned}
+C(m)&=\frac{27N}{128}>0,\\
+\frac{B(m)}{C(m)}&=\frac{1}{24N}\int_1^\infty
+ \bigl(8t^2+(2b-10)t+4a-2b^2-10\bigr)Q^2\,d\nu_0 .
+\end{aligned}
+$$
+
+Integration by parts reduces the moments to elementary terms and $E_1(m)=\int_1^\infty e^{-mt}\,dt/t$, which can be bounded using its alternating series tail. The values of $B/C$ are about $72.66615$ at $m=1/2$ and $-0.79370$ at $m=8$. Interval bisection encloses a zero $m_*$ in
+
+$$
+3.8035896123922123893744968<m_*<3.8035896123922123893744971.
+$$
+
+Interval bisection gives the rational endpoints $a=36786061517111560451456959/9671406556917033397649408$ and $b=294288492136892483611655687/77371252455336267181195264$, both strictly inside the displayed decimal interval. For $f=B/C$, outward-rounded bounds give $10^{-25}<f(a)<1.1\times10^{-25}$ and $-9\times10^{-27}<f(b)<-8\times10^{-27}$, with $-0.587<f^\prime<-0.586$ throughout $[a,b]$. [Full interval certificate and verifier](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774595)
+
+On the tighter interval from the bisection certificate the derivative of $B/C$ is about $-0.586243$ and strictly negative, so the zero is simple and locally unique. Here $C(m_*)\approx7.842479186\times10^{-6}$, the leading term of the second-moment difference $\Delta J_2$ remains $C(m_*)h^8$, and $\Delta J_2(h)/\Delta J_2(h/2)=256+O(h^4)$. Moving slightly across this midpoint changes the sign of the halving ratio's $h^2$ coefficient $192B/C$ from positive to negative. A Newton term with species-dependent weights requires the coefficients of the individual species.

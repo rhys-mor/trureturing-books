@@ -163,6 +163,21 @@ $$
 Expand each of the six polynomial products $\chi_i(\kappa)\chi_j(\kappa)$ ($0 \le i \le j \le 2$) into integer-coefficient monomials of degree at most $4$, and contract linearly via `haarInner` against the five exact moments $1, \frac{1}{4}, \frac{1}{8}, \frac{5}{64}, \frac{7}{128}$ generated from $\mathbb{E}[\kappa^0] = 1$ and [@thm-ch11-haar-kappa-moment-succ] (displayed line by line in [@ex-ch11-orthonormality-hand-ledger]). Direct integer cross-multiplication in `Omega.IntRatio.Equivalent` reduces all three diagonal entries to $1$ and all three off-diagonal entries to $0$, with zero $\pi$, zero real numbers, and zero axioms. The full proof is checked by the Lean kernel.
 :::
 
+::: {.example #ex-ch11-rational-five-node-completion title="Exact five-node rational quadrature on the squared-norm-seven sphere"}
+**Written derivation (ARGUED).** Can a finite set of rational quaternions reproduce the Gram matrix for the first three integer-spin characters while retaining a prescribed point? On the sphere of squared norm $7$, write $w$ for the scalar coordinate and set $x=4w^2=28\kappa$. Write $v_7$ for the exponent of $7$ in a nonzero rational number. For a prescribed rational point with $v_7(w)\le0$, a rule allowing signed rational weights needs at least five nodes. The following four quaternions complete every such prescription, with the scalar coordinate listed first.
+
+$$
+\begin{gathered}
+\frac{(70,23,17,13)}{29},\quad \frac{(77,43,37,31)}{38},\\
+\frac{(14,25,23,15)}{15},\quad \frac{(35,31,29,19)}{22}.
+\end{gathered}
+$$
+
+The five products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have degrees $0,1,2,3,4$, so matching the Gram matrix amounts to matching the five moments $L(X^k)=7^k C_k$, where $C_0,\ldots,C_4=1,1,2,5,14$. A rule with at most four nodes vanishes on the monic quartic whose roots are its node values of $x$, padded with zeros if needed. In the quartic’s Haar average, the term selecting no roots has valuation $5$. A term selecting a nonempty set $J$ of nonzero roots has valuation $4+\sum_{j\in J}(v_7(x_j)-1)$. The nonzero $x_j$ are squares and thus have even valuation, with at least one nonpositive valuation from the prescription. Selecting exactly the nonpositive-valuation roots gives the unique lowest valuation, at most $3$. The Haar average is therefore nonzero.
+
+The four supplemental points have squared norm $7$, and their coordinates $x_i=49y_i$ satisfy $y_i\equiv1,4,9,16\pmod{49}$. The five node values are distinct. Integrating the Lagrange basis gives the rational weights $\lambda_i=L(\prod_{j\ne i}(X-x_j))/\prod_{j\ne i}(x_i-x_j)$. If the prescribed node has valuation $s=v_7(x)$, its weight numerator has valuation $5$ because dividing by $7^5$ leaves $2-5(1+4+9+16)\equiv6\pmod7$. Each supplemental numerator has valuation $s+3$ because its quartic has exactly one root of nonpositive valuation. The denominators have valuations $4s,s+6,s+6,s+7,s+7$, with the extra factor of $7$ from the difference of the final two $y_i$. The five nonzero weights have valuations $(5-4s,-3,-3,-4,-4)$. [Proof of the five-node construction and rational moment replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774548)
+:::
+
 The ledger below lays out all six polynomial contractions of [@thm-ch11-peter-weyl-chi012-orthonormal] term by term, together with the half-integer shell norms:
 
 ::: {.example #ex-ch11-orthonormality-hand-ledger title="Hand-Verified Rational Orthonormality Ledger for $\chi_0, \chi_1, \chi_2$ and Half-Integer Norms"}
