@@ -366,7 +366,64 @@ $$
 
 The second line retains the original trial's full error on $x>1$, namely $|S(v)|^2\le R(v)$; the third then uses the triangle inequality. Since $\alpha_N\ge1/2$, the factor in parentheses tends to $1$ whenever $\varepsilon_{N_j}\to0$. No extra condition $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ is needed.
 
-For every positive tolerance $\varepsilon_N$, such approximation exists within rational coefficients: if $u_N=\sum_{k\le N}a_k\rho_k$, choose rational $r_k$ using the preceding synthesis norm bound so that $\sum_k|r_k-a_k|\sqrt{2/k}\le\varepsilon_N$, and set $\widehat u_N=\sum_kr_k\rho_k$. When the original trial coefficients $c_k$ are also rational, $\gamma_N=\sum_kr_k/k$ is a strictly positive rational number. Hence $b_k=c_k-S(v)r_k/\gamma_N$ are rational and satisfy $\sum_kb_k/k=0$ exactly. Writing $C_b=1+\sum_k|b_k|$ and $A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$, the original integral certificate becomes
+**Finite certification from a rational Gram residual.** The full-space norm hypothesis above can be checked from finite data without computing the target moments $c_N=T_N^*\chi$. Fix $N\ge1$ and abbreviate $G=G_N$, $a=a_N$. Given a symmetric rational matrix $\widehat G$, a rational candidate vector $r$, and rational numbers $\delta_G\ge0$, $g>0$, require
+
+$$
+\|G-\widehat G\|_{\mathrm{op}}\le\delta_G,
+\qquad \widehat G-(g+\delta_G)I\succeq0.
+$$
+
+Here $\succeq0$ means positive semidefinite; the second condition can be certified by an exact rational $LDL^{\top}$ factorization, with strictly positive diagonal pivots providing a sufficient check. These conditions imply $G\succeq gI$, allowing an ordinary inverse in this paragraph without adding invertibility to the earlier general formulas. Set $\widehat u_N=T_Nr$. Then
+
+$$
+\begin{aligned}
+e&=Gr-a,\\
+\|\widehat u_N-u_N\|_2^2&=e^{\top}G^{-1}e\le\mathcal E_N,\\
+\mathcal E_N&:=\frac2g\left(
+ \|\widehat G r-a\|_{\ell^2}^2
+ +\delta_G^2\|r\|_{\ell^2}^2\right).
+\end{aligned}
+$$
+
+**Proof.** The projection formula gives $u_N=T_NG^{-1}a$, so the squared norm of the synthesis difference is $(r-G^{-1}a)^{\top}G(r-G^{-1}a)=e^{\top}G^{-1}e$. Now use $G^{-1}\preceq g^{-1}I$, $e=(\widehat G r-a)+(G-\widehat G)r$, and $(x+y)^2\le2x^2+2y^2$. The certificate budget $\mathcal E_N$ is rational; one may also take $r$ to be the exact solution of the rational system $\widehat G r=a$, making the residual term vanish. $\square$
+
+The Gram enclosure itself also comes from the preceding reciprocal breakpoints. Take an integer $M\ge1$ and certified rational logarithm intervals $L_j,H_j$, write $p_{jk}=\lfloor j/k\rfloor$, and for an interval sequence $X=(X_j)_{j<M}$ define
+
+$$
+\begin{aligned}
+J_{kl}(X)&=a_ka_l+\sum_{j=1}^{M-1}
+ \left[a_ka_l+\frac{p_{jk}p_{jl}}{j(j+1)}
+ -(a_kp_{jl}+a_lp_{jk})X_j\right],\\
+J_{kl}(H)&\le G_{kl}\le J_{kl}(L)+\frac1M.
+\end{aligned}
+$$
+
+Expanding $\rho_k\rho_l=(a_k/x-p_{jk})(a_l/x-p_{jl})$ on each breakpoint interval and integrating gives the summand; the integral over $x>1$ is exactly $a_ka_l$, and that over $0<x<1/M$ lies in $[0,1/M]$. The logarithm coefficient is nonpositive, giving the displayed directions of the bounds; endpoints do not affect the integral. Choose the midpoints of these intervals as $\widehat G_{kl}$ and their half-widths as $E_{kl}=E_{lk}\ge0$. A rational operator-norm bound is then
+
+$$
+\delta_G=\max_k\sum_lE_{kl}.
+$$
+
+Indeed, $|(G-\widehat G)_{kl}|\le E_{kl}$; symmetry and $2|z_kz_l|\le z_k^2+z_l^2$ give the required operator bound. Increasing $M$ and then refining the finitely many logarithm intervals makes these half-widths arbitrarily small at fixed $N$; certification must also retain a positive margin $g$.
+
+If the rational checks additionally give $\mathcal E_N\le\eta_N^2$ for rational $0<\eta_N<1/2$, then $\varepsilon_N=\eta_N$ meets the preceding approximation hypothesis, and the actual tail moment remains exactly computable:
+
+$$
+\gamma_N=a^{\top}r\ge\alpha_N-\eta_N
+ \ge\frac12-\eta_N>0.
+$$
+
+Here $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\eta_N\le\eta_N$. The preceding normalization identity allows the actual $\gamma_N$ to replace the conservative denominator $D_N$ directly; when $\chi\in\mathcal V$,
+
+$$
+\sqrt{R(\widehat B_Nv)}
+ \le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
+          +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
+$$
+
+Thus, for the preceding trials with finite scaled-error lower limit, certifying $\mathcal E_{N_j}\to0$ along dimensions tending to infinity suffices to retain a sharp attainable upper bound without computing $P_N\chi$. No gap uniform in dimension is supplied: $g$ may shrink, while $\|r\|_{\ell^2}$ amplifies the Gram enclosure error, and both must remain in the accuracy budget. The Gram certification stage uses rational logarithm enclosures; it is the balanced trial-error certificate that has no logarithmic terms. These residual and enclosure formulas remain manual derivations, not separately checked in Lean.
+
+For every positive tolerance $\varepsilon_N$, such approximation exists within rational coefficients: if $u_N=\sum_{k\le N}z_k\rho_k$, choose rational $r_k$ using the preceding synthesis norm bound so that $\sum_k|r_k-z_k|\sqrt{2/k}\le\varepsilon_N$, and set $\widehat u_N=\sum_kr_k\rho_k$. When the original trial coefficients $c_k$ are also rational, $\gamma_N=\sum_kr_k/k$ is a strictly positive rational number. Hence $b_k=c_k-S(v)r_k/\gamma_N$ are rational and satisfy $\sum_kb_k/k=0$ exactly. Writing $C_b=1+\sum_k|b_k|$ and $A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$, the original integral certificate becomes
 
 $$
 \begin{aligned}
@@ -377,7 +434,7 @@ d_N^2&\le R(\widehat B_Nv)\le U_M^{\mathrm{bal}}(b),\\
 \end{aligned}
 $$
 
-Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose $\varepsilon_{N_j}\to0$ and balance by exact normalization, and finally take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. They require no logarithm intervals or additional moment hypothesis on the original trials. This is an approximation-existence argument with error budgets; it provides neither a computational complexity bound for the projection nor the original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
+Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose $\varepsilon_{N_j}\to0$ and balance by exact normalization, and finally take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. The final certificates require no logarithm intervals or additional moment hypothesis on the original trials. The argument supplies finite sufficient checks and approximation existence, without a complexity bound for the projection as the dimension grows or the original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
 
 At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.
 :::

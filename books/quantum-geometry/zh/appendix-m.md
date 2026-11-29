@@ -366,7 +366,64 @@ $$
 
 第二行保留了原试探在 $x>1$ 上的完整误差 $|S(v)|^2\le R(v)$，第三行再用三角不等式。由于 $\alpha_N\ge1/2$，只需 $\varepsilon_{N_j}\to0$，括号因子就趋于 $1$；不需要额外的 $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ 条件。
 
-对每个正精度 $\varepsilon_N$，这种近似在有理系数内存在：若 $u_N=\sum_{k\le N}a_k\rho_k$，取有理 $r_k$ 并用前面的合成范数界，使 $\sum_k|r_k-a_k|\sqrt{2/k}\le\varepsilon_N$，即可令 $\widehat u_N=\sum_kr_k\rho_k$。原试探系数 $c_k$ 也为有理数时，$\gamma_N=\sum_kr_k/k$ 为严格正的有理数，故 $b_k=c_k-S(v)r_k/\gamma_N$ 全为有理数且 $\sum_kb_k/k=0$。记 $C_b=1+\sum_k|b_k|$、$A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$，原积分证书化为
+**有理 Gram 残差的有限认证。** 上述全空间范数假设可以用有限数据检验，无须计算目标矩 $c_N=T_N^*\chi$。固定 $N\ge1$，以下简写 $G=G_N$、$a=a_N$。给定对称有理矩阵 $\widehat G$、有理候选向量 $r$ 和有理数 $\delta_G\ge0$、$g>0$，要求
+
+$$
+\|G-\widehat G\|_{\mathrm{op}}\le\delta_G,
+\qquad \widehat G-(g+\delta_G)I\succeq0.
+$$
+
+这里 $\succeq0$ 表示半正定；后一条件可由精确有理 $LDL^{\top}$ 分解认证，严格正的对角枢轴是一个充分检查。它们推出 $G\succeq gI$，因而本段可用普通逆，而不对先前的一般公式添加可逆性假设。令 $\widehat u_N=T_Nr$，则
+
+$$
+\begin{aligned}
+e&=Gr-a,\\
+\|\widehat u_N-u_N\|_2^2&=e^{\top}G^{-1}e\le\mathcal E_N,\\
+\mathcal E_N&:=\frac2g\left(
+ \|\widehat G r-a\|_{\ell^2}^2
+ +\delta_G^2\|r\|_{\ell^2}^2\right).
+\end{aligned}
+$$
+
+**证明。** 由投影公式 $u_N=T_NG^{-1}a$，合成差的平方范数为 $(r-G^{-1}a)^{\top}G(r-G^{-1}a)=e^{\top}G^{-1}e$。再用 $G^{-1}\preceq g^{-1}I$、$e=(\widehat G r-a)+(G-\widehat G)r$ 和 $(x+y)^2\le2x^2+2y^2$ 即得。认证预算 $\mathcal E_N$ 是有理数；候选 $r$ 也可取有理方程 $\widehat G r=a$ 的精确解，使残差项消失。$\square$
+
+Gram 包络本身也来自前述倒数断点。取整数 $M\ge1$ 和已认证的有理对数区间 $L_j,H_j$，记 $p_{jk}=\lfloor j/k\rfloor$，并对区间序列 $X=(X_j)_{j<M}$ 定义
+
+$$
+\begin{aligned}
+J_{kl}(X)&=a_ka_l+\sum_{j=1}^{M-1}
+ \left[a_ka_l+\frac{p_{jk}p_{jl}}{j(j+1)}
+ -(a_kp_{jl}+a_lp_{jk})X_j\right],\\
+J_{kl}(H)&\le G_{kl}\le J_{kl}(L)+\frac1M.
+\end{aligned}
+$$
+
+在每个断点区间乘开 $\rho_k\rho_l=(a_k/x-p_{jk})(a_l/x-p_{jl})$ 并积分，即得求和项；$x>1$ 的积分恰为 $a_ka_l$，$0<x<1/M$ 的积分在 $[0,1/M]$ 内。对数系数非正，故上下界方向如上，端点不影响积分。取这些区间的中点为 $\widehat G_{kl}$，半宽为 $E_{kl}=E_{lk}\ge0$，则可取有理数
+
+$$
+\delta_G=\max_k\sum_lE_{kl}.
+$$
+
+确实，$|(G-\widehat G)_{kl}|\le E_{kl}$，对称性及 $2|z_kz_l|\le z_k^2+z_l^2$ 给出所需的算子范数界。先增大 $M$、再细化有限个对数区间，就能在固定 $N$ 上任意缩小这些半宽；认证还须保留正定裕量 $g$。
+
+若上述有理检查进一步给出 $\mathcal E_N\le\eta_N^2$，其中 $0<\eta_N<1/2$ 为有理数，则 $\varepsilon_N=\eta_N$ 满足前述逼近条件，且实际尾矩仍可精确计算：
+
+$$
+\gamma_N=a^{\top}r\ge\alpha_N-\eta_N
+ \ge\frac12-\eta_N>0.
+$$
+
+这里用了 $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\eta_N\le\eta_N$。沿用前面的归一化恒等式，可以直接以实际 $\gamma_N$ 替代保守分母 $D_N$；当 $\chi\in\mathcal V$ 时，
+
+$$
+\sqrt{R(\widehat B_Nv)}
+ \le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
+          +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
+$$
+
+因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g$ 可能缩小，Gram 包络误差还会被 $\|r\|_{\ell^2}$ 放大，二者均不能从精度预算中删去。Gram 认证阶段使用有理对数包络；配平后的试探误差证书才没有对数项。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
+
+对每个正精度 $\varepsilon_N$，这种近似在有理系数内存在：若 $u_N=\sum_{k\le N}z_k\rho_k$，取有理 $r_k$ 并用前面的合成范数界，使 $\sum_k|r_k-z_k|\sqrt{2/k}\le\varepsilon_N$，即可令 $\widehat u_N=\sum_kr_k\rho_k$。原试探系数 $c_k$ 也为有理数时，$\gamma_N=\sum_kr_k/k$ 为严格正的有理数，故 $b_k=c_k-S(v)r_k/\gamma_N$ 全为有理数且 $\sum_kb_k/k=0$。记 $C_b=1+\sum_k|b_k|$、$A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$，原积分证书化为
 
 $$
 \begin{aligned}
@@ -377,7 +434,7 @@ d_N^2&\le R(\widehat B_Nv)\le U_M^{\mathrm{bal}}(b),\\
 \end{aligned}
 $$
 
-因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出的是近似存在性与误差预算，未给出投影的计算复杂度或达到 $C_{\mathrm{Li}}$ 的原始试探构造。 以上同样是**手工推导，未另经 Lean 核验**。
+因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。最终证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出有限认证及近似存在性，尚无随维数变化的投影计算复杂度界，也未给出达到 $C_{\mathrm{Li}}$ 的原始试探构造。以上同样是**手工推导，未另经 Lean 核验**。
 
 边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。
 :::

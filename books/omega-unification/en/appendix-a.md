@@ -265,12 +265,14 @@ $$
 
 Draw a chord through $a$ at angle $\theta/2$ and weight its endpoints so their barycenter is $a$. At both endpoints $(Z-a)^2$ has argument $\theta$, giving equality in that direction. Mixing laws for opposite boundary points traces the entire diameter. Each endpoint lifts to any fourth root as the phase $J$ at zero spectrum. The smallest attainable modulus of the eighth harmonic is therefore $7/24$.
 
-If the eighth harmonic falls at the center of its disk, how much freedom remains in the next reading? Now $E[Z^2]=a^2$. The three mandatory phases all have twelfth power one, so writing $w=E[Z^3]$ gives $\mathbb E[J^{12}]=(2+w)/3$. Consider the Gram matrix of $1,Z,Z^2,Z^3$ with inner product $E[\bar f g]$. Subtracting the orthogonal projections of the first and last vectors onto the middle pair leaves $1-aZ$ and $Z^3-aZ^2$. Each has squared norm $1-a^2$, and their inner product is $w-a^3$. Thus the Gram matrix is positive semidefinite exactly when $|w-a^3|\le 1-a^2$.
+Once the eighth harmonic is fixed, which twelfth harmonics remain possible? Write $H_k=\mathbb E[J^k]$. The residual second moment is $b=E[Z^2]=3(H_8-1/4)$. The three mandatory phases all have twelfth power one, so the residual third moment is $w=E[Z^3]=3H_{12}-2$. Put $D=1-a^2$. Each admissible $b$, with $|b-a^2|\le D$, determines a disk:
+$$
+ C=\frac{2ab-a^3-ab^2}{D},\qquad R=D-\frac{|b-a^2|^2}{D},\qquad |w-C|\le R.
+$$
 
-Every point in this disk is attainable. Choose four vectors $e_0,\ldots,e_3$ with that Gram matrix. The first three and the last three have identical Gram matrices, so the shift $e_j\mapsto e_{j+1}$ on the span of the first three extends to a unitary on the span of all four. Its spectral measure at the unit vector $e_0$ has the required first three moments. Taking fourth roots at zero spectrum recovers the phases. Substituting $a=-3/4$ gives the full disk for the twelfth harmonic,
-$$
-\left|\mathbb E[J^{12}]-\frac{101}{192}\right|\le\frac{7}{48}.
-$$
+In the Gram matrix of $1,Z,Z^2,Z^3$, the middle pair has diagonal entries one, off-diagonal entries $a$, and determinant $D>0$. Its Schur complement has both diagonal entries equal to $R$ and upper off-diagonal entry $w-C$. The disk condition is therefore equivalent to positivity of the full Gram matrix in the semidefinite sense. Choose vectors $e_0,\ldots,e_3$ with this matrix. The first three and last three have identical Gram matrices, so the shift $e_j\mapsto e_{j+1}$ is an isometry between their spans even when the vectors are dependent. It extends to a unitary on the full Gram space. Its spectral measure at $e_0$ supplies the required moments, and taking fourth roots at zero spectrum realizes the phase law.
+
+Thus the disk for $H_{12}$ has center $(2+C)/3$ and radius $R/3$. At the center of the eighth-harmonic disk, $b=a^2$, giving center $101/192$ and radius $7/48$ for the twelfth harmonic. Moving to $H_8=7/16+7i/96$ shifts the center to $383/768-7i/64$ and reduces the radius to $7/64$. At the outer rim, $R=0$ and the twelfth harmonic is uniquely determined.
 
 ### Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
