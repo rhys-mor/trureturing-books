@@ -833,6 +833,24 @@ A quartic potential also fails to isolate the tree orbit. Fix the two root edges
 
 Allowing all invariant terms through degree sixteen, fixing the edges reachable by the root chains leaves $209$ variable edges. Exhausting the possible contractions gives $45$ nonzero closed traces. These have a Jacobian of full row rank, hence a local level set with $164$ gauge-inequivalent directions through the unit-weight point. Odd-degree homogeneous invariants still vanish throughout this positive edge-weight family. The least isolating degree $d$ for the tree orbit satisfies $18\le d\le38$.
 
+How can the tree vacuum distinguish color from weak isospin? In the three active five-dimensional spaces $A,B,C$, keep the identity pairing between $A$ and $C$ and prescribe $D=\operatorname{diag}(p,p,p,q,q)$ between $B$ and $C$, with $p=1+\epsilon$, $q=1-\epsilon$ and $0<\epsilon<1$. The tree root and the two alternating forms fix the singlet space pointwise. The singular subspaces of the first form separate $B$ from $A\oplus C$. Since $q>0$, the full kernel of the second form satisfies $(A\oplus C)\cap\ker\Omega_2=A$. Preserving the pairings requires $g_C=\overline{g_A}$ and $g_B=D^{-1}g_A D$. Unitarity of the latter makes $g_A$ commute with $D^2$, and the determinant in the parent group is $\det g_A$. The full stabilizer of this specified vacuum is therefore the Standard Model gauge group $S(\mathrm U(3)\times\mathrm U(2))$.
+
+Choose one color coordinate and one weak coordinate. Write $x,y,z$ for the corresponding gauge-field amplitudes in $A,B,C$, using the conjugate-representation generator in $C$. With the kinetic normalization above, the squared-mass matrix $H$ in units of $(gf)^2$ has quadratic form $|x-z|^2+(|qy-pz|^2+|py-qz|^2)/2$. Both real generators for each coordinate pair have the same spectrum and decouple from the other channels. Let $\lambda$ be the smallest root of
+
+$$
+\lambda^3-(4+2\epsilon^2)\lambda^2+(3+7\epsilon^2)\lambda-4\epsilon^2=0.
+$$
+
+Each of the six complex $X,Y$ vectors has $M/(gf)=\sqrt{\lambda}=2\epsilon/\sqrt{3}+O(\epsilon^3)$. As $\epsilon\to0$ they restore all the broken generators of $\mathrm{SU}(5)$. Every other massive vector retains a positive mass gap.
+
+For each real generator set $u=(1,1,1)^T$, $s=(1,-1,1)^T$ and $a=(1,0,0)^T$. The tree-level exchange kernel for these three currents at zero momentum is $H^{-1}/f^2$, where
+
+$$
+H^{-1}=\frac{uu^T}{4\epsilon^2}+\frac{ss^T}{4}+aa^T.
+$$
+
+Only the current along $u$ has an $\epsilon^{-2}$ enhancement. Two independent currents with the same quantum numbers connect copies $A$ and $B$. Their exchange coefficients in units of $f^{-2}$ are $2/(1+q^2)$ when the weak coordinate lies in $B$ and $2/(1+p^2)$ when the color coordinate lies in $B$. Computing a proton lifetime from these interactions also requires the projections of the light quarks and leptons onto the parent fermions, their flavor mixing and the hadronic matrix elements.
+
 What does the three-family parent matter itself contribute to the running? Suppose that its complete Weyl multiplets are active from $Q$ and use $T(F)=1/2$ for the fundamental of $\mathrm{SU}(N)$. For the two surviving embeddings, the least possible total Weyl index is $2N-7$ at $I=3$ and $3N-9$ at $I=1$. The first minimum is attained by the preceding spectrum, the second by three copies of $\wedge^2F+(N-4)\overline F$. Scalars and fermions contribute separately to screening. At each scale, keep the scalar tower and take the larger of the two guaranteed fermion contributions, from the active parent matter or from the weak thresholds. Positivity through $4500Q$ then requires $N\ge716$ at $I=3$ and $N\ge2604$ at $I=1$. If the heavy geometric fermions are separate fields in addition to the parent matter, counting their contributions once each raises these bounds to $N\ge888$ and $N\ge3731$, respectively. In particular the index-three $\mathrm{SU}(567)$ branching fails this running test when its chiral sector is active from $Q$.
 
 Allow additional chiral matter and suppose a $\mathrm{Spin}(2r)$ completion of odd rank $r\ge31$ contains a Weyl fermion in a complex irreducible representation $R$. Its screening places a bound on the threshold itself. Normalize the Dynkin index of the vector representation to $1$. Then $T(R)\ge2^{r-4}$, with equality for a half-spinor. The last coordinate of a complex highest weight is nonzero, so every coordinate has absolute value at least $1/2$. Even sign changes give $2^{r-1}$ distinct weights. Each contributes at least $1/4$ to the trace of the square of the first Cartan generator, while the vector representation contributes $2$ in total. [Root systems and half-spinor weights](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
