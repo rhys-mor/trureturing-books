@@ -217,7 +217,7 @@ $$
 :::
 
 ::: {.proof #pf-ch01-finite-group-contrast-boundary}
-令 $w=h^{-1}g$。对任意实值、归一化、双边平移不变的半正定核，在有理对比度的等号边界上，只要 $d\ne0$ 时 $K(h,w)\ge0$，就只剩上述五对读数，且 $d\ne0$ 时 $K(h,w)=0$。所以即使允许任意非负实数作为核值，也只能得到这五对。反过来，六元循环群上的核写成 $K(a,b)=(1+\cos(\pi(b-a)/3))/2$。常数、余弦与正弦三个坐标给出它的格拉姆表示。依次取 $(g,h)=(3,3),(3,0),(1,2),(1,5),(0,3)$，即实现全部五对。[反射重叠与带符号的边界](lean:D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd)
+在有限群 $G$ 上令 $w=h^{-1}g$。对实值、归一化、双边平移不变的半正定核，在有理对比度的等号边界上，只要 $d\ne0$ 时 $K(h,w)\ge0$，就只剩上述五对读数，且 $d\ne0$ 时 $K(h,w)=0$。因此在有限群上，核值放宽到任意非负实数后，仍只有这五对读数。反过来，六元循环群上的核写成 $K(a,b)=(1+\cos(\pi(b-a)/3))/2$。常数、余弦与正弦三个坐标给出它的格拉姆表示。依次取 $(g,h)=(3,3),(3,0),(1,2),(1,5),(0,3)$，即实现全部五对。[反射重叠与带符号的边界](lean:D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd)
 
 完整证明由 Lean 内核检查。
 :::
