@@ -95,6 +95,16 @@ To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
 
+Even with both poles of the preceding example fixed, two exact readings can leave the residues undetermined when the visible diagonal entry can vary. Write $F(z)=A+u/(z-p)+v/(z-q)$, so the visible inverse resolvent is $z-F(z)$. Suppose two models share distinct poles $p,q$ and agree on $F$ at distinct nonpole frequencies $s,t$. Let $c$ be the change in the visible diagonal entry and $\Delta(z)$ the difference in $F$. Multiplying $\Delta(z)$ by $(z-p)(z-q)$ gives a polynomial of degree at most two with quadratic coefficient $c$ and zeros $s,t$. This gives
+
+$$
+\Delta(z)=\frac{c(z-s)(z-t)}{(z-p)(z-q)}.
+$$
+
+Evaluating the numerator at $p$ and $q$ gives the unique residue shifts that compensate for $c$, namely $c(p-s)(p-t)/(p-q)$ and $c(q-s)(q-t)/(q-p)$. With the visible entry fixed, two readings determine both residues. With the entry adjustable, any third distinct nonpole reading detects a nonzero change.
+
+For the same poles $-1/2,1/2$, take $(A,u,v)=(0,1/32,1/32)$ and $(1/240,1/64,11/320)$. Both give $1/12,1/30$ at frequencies $1,2$. At frequency $3$ the second reading exceeds the first by $1/1050$. In each model the diagonal part has norm $1/2$ and the coupling part has norm $\sqrt{u+v}\le 1/4$, so the full matrix has norm at most $3/4$.
+
 Even if the pole count is known, full rank does not locate the poles. Give $(0,1/2)$ the probability weights $(1/4,3/4)$ and $(1/4,3/4)$ the weights $(3/4,1/4)$. Both families have the first three moments $(1,3/8,3/16)$, yet their third-degree moments differ by $3/128$. For every $r\ge1$, two disjoint rational supports in $[0,1)$ can each have $r$ poles with strictly positive probability weights and agree on $m_0,\ldots,m_{2r-2}$. The next scalar moment $m_{2r-1}$ distinguishes the two families. [Moment collision for equal pole counts](lean:D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision)
 
 A sweep of the two diagonal port responses, followed by one full matrix reading, can leave the coupling between the ports undetermined. Take poles $-1<a<b<1$ and a real frequency $c>b$ for the full reading. Let $u=\lambda(c-a)$ and $v=\lambda(c-b)$ with $\lambda>0$. The first system has rank-one residues along $(1,1)$ and $(1,-1)$ with diagonal entries $u$ and $v$, respectively. The second has residues $uI_2$ and $vI_2$. Divide each residue by its corresponding $z-a$ or $z-b$ and sum. The diagonal responses agree at every frequency off the poles. At $c$ the first system's off-diagonal entry is $\lambda-\lambda=0$, so the full matrices agree. At any real $z>b$, the first response minus the second has off-diagonal entry
