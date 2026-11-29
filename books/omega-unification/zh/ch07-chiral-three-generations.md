@@ -424,7 +424,7 @@ $$
 \le\operatorname{tr}(H^2S).
 $$
 
-$H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以右端仅当 $S$ 为向量 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线上的正交投影时才达到 $\|H\|_{\rm op}^2$。这条射线在上述对易子的像平面之外，因此该投影的所有因子都只差整体相位。每个因子的加权和取模都等于 $\|H\|_{\rm op}$，故上界可达，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+$H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以右端仅当 $S$ 为向量 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线上的正交投影时才达到 $\|H\|_{\mathrm{op}}^2$。这条射线在上述对易子的像平面之外，因此该投影的所有因子都只差整体相位。每个因子的加权和取模都等于 $\|H\|_{\mathrm{op}}$，故上界可达，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
 
 **七个词的条件数（`ARGUED`）。** 从振幅反求七个系数时，误差会放大多少？先固定各词的尺度，令 $u=U/\operatorname{tr}U$、$d=D/\operatorname{tr}D$，以 $Wc$ 表示系数为 $c\in\mathbb C^7$、按 $I,u,d,u^2,ud,du,d^2$ 排列的振幅。系数取欧氏范数，振幅取 Frobenius 范数。在上型第 $2{,}345{,}666$ 个零点与下型第 $964{,}890$ 个零点的两个制备盒内，$W$ 的最小奇异值大于 $0.000155736$，最大与最小奇异值之比介于 $17092.48$ 与 $17092.53$ 之间。用区间包住七个词，再对舍入后的词计算Gram 矩阵，以精确的行列式符号即可核对这些界。因此，词空间中两个振幅的系数差满足 $\|\Delta c\|_2\le\|\Delta X\|_F/\sigma_{\min}(W)$。给定协方差后，每个容许因子 $X=Wc$ 都满足 $\|c\|_2\le\sqrt{\operatorname{tr}S}/\sigma_{\min}(W)$，因为 $\|X\|_F^2=\operatorname{tr}S$。协方差仍允许每个非零因子取任意整体相位。[条件数证书与推导](https://github.com/the-omega-institute/trureturing-books/issues/1771#issuecomment-7236486034)
 

@@ -16,18 +16,18 @@ $$
 
 在 $p=3$ 处，同样的假设允许反例（手工推导）。取 $\varpi^8=3$，令 $Z=X^9/9$、$n=X^{27}/27$、$m=X^{36}/(27\cdot36)$。此时 $Z'=X^8$、$n'=X^{26}$ 且 $m'=nZ'$。同余筛选保留次数 $36$，缩放后 $\mu=X^{36}/4$。前两个系数为零，除以 $P$ 的余项在第 $36$ 次的系数为 $1/12$，范数为 $3$。这里 $[X^9]Z=1/9$，而紧凑版的较强归一化要求 $[X^9]Z=-1/3$。
 
-## 紧凑形式参数与统一的翻译分解 {#sec-ou-appb-inert-normal-form}
+## 紧凑形式参数与平移的统一分解 {#sec-ou-appb-inert-normal-form}
 
 系数上界用于给余项除去一层尺度。要构造指数正规形，还要对同一首项给出下界，并把所得级数用于全部平移。
 
 ::: {.theorem #thm-ou-appb-inert-normal-form title="惯性素数处的紧凑 theta 正规形" lean="D5/S3/Zeros/GRH/New/Curve/FormalParameterInertNormalForm.exists_formal_parameter_inert"}
-设 $d\equiv7\pmod8$ 为素数，$C$ 为 $\mathbb Q(\sqrt{-d})$ 的 CM 格。固定素数 $p\ge5$ 的一个 $p$ 进处，设 $\chi_K(d,p)=-1$，并记 $q=p^2$。记 $\mathcal O$ 为 $\mathbb C_p$ 的赋值环。存在 $\varpi\in\mathbb C_p$、$\pi\in\mathcal O$ 与 $S,E\in\mathcal O[[X]]$，使 $\|\varpi\|=p^{-1/(q-1)}$、$\|\pi\|=p^{-1}$、$S(0)=0$、$S-S^q=X+\pi E$。同一 $S$ 由 $C$ 的 $\phi$ 级数环中的某个 $T$ 实现，即 $T(\varpi X)=\varpi S(X)$。
+设 $d\equiv7\pmod8$ 为素数，$K=\mathbb Q(\sqrt{-d})$，且 $\omega=(1+\sqrt{-d})/2$。设 $C$ 是紧凑版的 CM 数据，其周期格 $\Lambda$ 在 $K$ 的整数环作用下稳定，标记点 $t$ 在 $\mathbb C/\Lambda$ 中有阶 $2$，且 $\omega t,\overline\omega t\notin\Lambda$。归一化条件为 $g_2=12\wp(t)^2-4$ 与 $a_1^2=12\wp(t)$。固定素数 $p\ge5$ 的一个 $p$ 进嵌入 $\iota_p:\mathbb C\to\mathbb C_p$，设 $\chi_K(d,p)=-1$，并记 $q=p^2$。记 $\mathcal O$ 为 $\mathbb C_p$ 的赋值环。存在 $\varpi\in\mathbb C_p$、$\pi\in\mathcal O$ 与 $S,E\in\mathcal O[[X]]$，使 $\|\varpi\|=p^{-1/(q-1)}$、$\|\pi\|=p^{-1}$、$S(0)=0$、$S-S^q=X+\pi E$。同一 $S$ 由 $C$ 的 $\phi$ 级数环中的某个 $T$ 实现，即 $T(\varpi X)=\varpi S(X)$。
 
-存在 $u_0,u_1,u_2\in\mathcal O$ 与 $R\in\mathcal O[[X]]$，满足 $u_0=0$、$\|u_1\|=1$。令 $\psi=u_0X^2+u_1S^{p+1}+u_2S^{p+q}+\pi R$，则 $\psi(0)=0$。对每个与 $p$ 互素的自然数 $n$，存在 $N,\kappa\in\mathbb C_p$，满足 $\|N\|=1$ 和 $\|\kappa\|=p^{1-1/(p-1)}$。对每个满足 $ny\in C.\Lambda$ 的复数 $y$，存在 $V\in\mathcal O[[X]]$，使一次扭曲 theta 平移的 $p$ 进泰勒级数在 $\varpi X$ 处，等于形式级数 $\exp(\kappa\psi)V$ 在 $NX$ 处的值。
+存在 $u_0,u_1,u_2\in\mathcal O$ 与 $R\in\mathcal O[[X]]$，满足 $u_0=0$、$\|u_1\|=1$。令 $\psi=u_0X^2+u_1S^{p+1}+u_2S^{p+q}+\pi R$，则 $\psi(0)=0$。对每个与 $p$ 互素的自然数 $n$，存在 $N,\kappa\in\mathbb C_p$，满足 $\|N\|=1$ 和 $\|\kappa\|=p^{1-1/(p-1)}$。对每个满足 $ny\in C.\Lambda$ 的复数 $y$，存在 $V\in\mathcal O[[X]]$，使将 $C$ 所附归一化 theta 函数的一次扭曲平移的泰勒系数逐项经 $\iota_p$ 映射，所得形式级数在 $\varpi X$ 处，等于形式级数 $\exp(\kappa\psi)V$ 在 $NX$ 处的值。
 :::
 
 ::: proof
-对 $\phi$ 的 $p$ 进泰勒级数，取次数模 $q-1$ 余 $1$ 的部分并作代入逆，得到正规化的形式参数。上述局部估计控制两项系数与除后余项。把对数级数的二阶导数与平移的 Weierstrass 函数对应后，后者的 $p-1$ 次系数除以单位 $p+1$，给出归一化指数级数的 $p+1$ 次系数。局部估计与该系数的范数下界合成 $\|u_1\|=1$。平移的乘积恒等式把同一 $\psi$ 用于每个许可的 $y$。完整证明由 Lean 内核检查。
+在 $\phi(X)=(\wp'(X+t)-a_1(\wp(X+t)-\wp(t)))/2$ 的 $p$ 进泰勒级数中，取次数模 $q-1$ 余 $1$ 的部分 $T$。其代入逆 $Z$ 的 $q$ 次系数决定尺度 $\varpi$，再以 $S(X)=T(\varpi X)/\varpi$ 得到正规化的形式参数。上述局部估计控制两项系数与除后余项。把对数级数的二阶导数与平移的 Weierstrass 函数对应后，后者的 $p-1$ 次系数除以单位 $p+1$，给出归一化指数级数的 $p+1$ 次系数。局部估计与该系数的范数下界合成 $\|u_1\|=1$。平移的乘积恒等式把同一 $\psi$ 用于每个许可的 $y$。完整证明由 Lean 内核检查。
 :::
 
-对 $d=839$，上述两条定理给出惯性素数 $11$ 处的系数界与紧凑正规形，包括首个保留系数的单位性。若采用 $N_0=1680$ 并允许 $11$ 惯性，深度对和标记素数算子仍需各自的下界。
+取 $d=839$ 并采用满足上述归一化条件的 CM 数据时，两条定理给出惯性素数 $11$ 处的系数界与紧凑正规形，包括首个保留系数的单位性。若采用 $N_0=1680$ 并允许 $11$ 惯性，深度对和标记素数算子仍需各自的下界。
