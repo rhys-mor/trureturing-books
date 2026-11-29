@@ -56,7 +56,20 @@ Omitting an action can also change the length of the witness found by the search
 
 Even with three states, ambiguity can require visiting every pair of distinct states. Take another system with allowed starts 0 and 1 and reading zero on every legal step. Action a is legal only at 0 and 1 and sends them to 0 and 2, respectively. Action b is legal only at 0 and 2 and sends them to 1 and 2. Both actions cost zero. Action c is legal only at 1 and 2, leaves each state in place, and costs 0 and 1, respectively. From the two distinct starts, a common nonempty word has to begin with a. The only possible second action is b, and c becomes legal on both sides at the third step. The one- and two-step archives have equal costs from both starts, while the three-step archive gives totals 0 and 1.
 
-If the reader may estimate the total cost from the archive, a longer archive can determine the worst-case error. Take two states, 0 and 1, and allow both as starts. Both actions are legal everywhere and always give the same reading. Action a swaps the states and costs 1 at state 0 and 0 at state 1. Action b sends both states to 0 and costs 0 at state 0 and 2 at state 1. On archives of at most one step, an integer estimate can always stay within 1 of the true total. Applying a and then b gives totals of 3 and 0 from the two starts, so any integer estimate is off by at least 2 on one execution.
+Once we allow estimation error, we also have to ask whether the cost difference can accumulate each time the same loop is traversed. A reachable loop that adds a fixed nonzero difference rules out any finite uniform error bound.
+
+::: {.theorem #thm-om-ch17-weighted-archive-clock-radius title="Uniform Error Criterion for Archive Clocks" lean="D5/S3/ObserverMemory/Algorithms/WeightedArchiveClock.visible_weighted_archive_radius_iff"}
+Use the same deterministic system. Give a list of allowed initial states and a list of length $n$ that includes every state. For a given nonnegative integer $r$, one integer-valued function of the archive estimates the total cost within $r$ on every legal execution from an allowed start if and only if both conditions hold.
+
+1. At every ordered pair reachable by a synchronized path from two allowed starts, every synchronized path that returns each execution to its own starting state has equal total costs on the two sides.
+2. On every synchronized path of length at most $n(n-1)$ from two allowed starts, the absolute difference between the two total costs is at most $2r$.
+:::
+
+::: {.proof}
+The same archive gets the same estimate, so any two compatible totals differ by at most $2r$. A reachable loop with a nonzero cost difference can be repeated until the absolute difference exceeds any fixed bound. If every such loop contributes zero, a segment between repeated pairs of distinct states can be deleted while preserving the cost difference. Once the two executions meet, their remaining costs agree and that suffix can be dropped. This leaves a witness of length at most $n(n-1)$ for every difference. For each archive with a legal replay, the smallest compatible total plus $r$ covers every compatible total. The full proof is checked by the Lean kernel.
+:::
+
+A longer archive can determine the worst-case error. Take two states, 0 and 1, and allow both as starts. Both actions are legal everywhere and always give the same reading. Action a swaps the states and costs 1 at state 0 and 0 at state 1. Action b sends both states to 0 and costs 0 at state 0 and 2 at state 1. On archives of at most one step, an integer estimate can always stay within 1 of the true total. Applying a and then b gives totals of 3 and 0 from the two starts, so any integer estimate is off by at least 2 on one execution.
 
 An error of 2 suffices for archives of any length. Each consecutive pair of a actions cancels its cost difference, so the prefix before the first b contributes a gap of at most 1. The first b can add at most 2 to the gap and brings the two executions to the same state. The two totals for any archive therefore differ by at most 3, and rounding their midpoint up gives an estimate within 2 of both. The two-step example visits both orderings of the same pair of distinct states before b merges them.
 
