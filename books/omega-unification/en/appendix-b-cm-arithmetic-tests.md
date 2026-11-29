@@ -198,11 +198,83 @@ $$
 
 Do not subtract $\mathcal E_{23}$ again. The completions are entire, so there is no pole main term. The trivial zeros of $L_\lambda$ at $0,-1,\ldots$ cancel the Gamma poles; the term $-W(0)$ in the preceding uncompleted formula is not added here. Root numbers are constant and have zero logarithmic derivative.
 
-The missing input is an independent arithmetic inequality
+### Direct Positivity in a Short Interval {#sec-ou-appb-cm-short-support}
+
+Positivity for arbitrary support remains open, but the complete quadratic form can be controlled directly in a concrete short interval. The following is a manual derivation (`ARGUED`), using neither RH, Dirichlet GRH, nor the desired CM zero localization. If $f\in C_c^\infty(\mathbb R)$ has support contained in an interval of length $0<L\le4\log2$, then
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)
+ \ge\delta_0\|f\|_2^2,\\
+\delta_0&=\log\!\left(\frac{9\cdot23\cdot5^{3/2}}{64\pi^2}\right)-2\gamma
+ >\frac18.
+\end{aligned}
+$$
+
+Here $\gamma$ is Euler's constant; $\delta_0$ is approximately $0.144101477$, and the rigorous bound does not depend on this decimal.
+
+First check the arithmetic terms. The autocorrelation $C=f*\widetilde f$ vanishes for $|u|\ge L$, including the endpoints, since supports separated by their interval length can intersect only in a null set. Thus $\mathcal P_5$ can retain only prime powers $p^m<16$ with $p^m\equiv1\pmod5$; the only such prime power is $11$. But $(-23/11)=(-1/11)=-1$, so $11$ is inert in the quadratic resolvent, its $S_3$ Frobenius is a transposition, and the standard trace $b_\rho(11,1)=0$. The boundary $2^4=16$ also contributes nothing because $C(\pm L)=0$. The correction $\mathcal E_5$ starts at $5^2=25$, and the retained ramified term $\mathcal E_{23}$ starts at $23^4$, so both vanish. This proves that the complete identity on this support is indeed $\mathcal W_{\rho,5}=\mathcal A$, retaining all local factors.
+
+The Gamma lower bound comes from energy outside the interval. Put
+
+$$
+\begin{aligned}
+K(v)&=\frac{e^{-v/2}}{1-e^{-v}}
+     =\frac1{2\sinh(v/2)}\qquad(v>0),\\
+a_0&=\log23+\frac32\log5-2\log(2\pi)-2\gamma-4\log2.
+\end{aligned}
+$$
+
+The classical digamma integral gives
+
+$$
+\begin{aligned}
+\operatorname{Re}\psi_\Gamma(1/2+it)
+ &=-\gamma-2\log2+
+   \int_0^\infty K(v)(1-\cos(tv))\,dv,\\
+\mathcal A(f)
+ &=a_0\|f\|_2^2+
+   \frac12\int_{\mathbb R}\int_{\mathbb R}
+   K(|u-v|)|f(u)-f(v)|^2\,du\,dv.
+\end{aligned}
+$$
+
+The second line follows from Plancherel and $\int|f(u+v)-f(u)|^2du=2(C(0)-\operatorname{Re}C(v))$. The kernel's value on the diagonal does not affect the integral. Smoothness makes the squared difference cancel its singularity near the diagonal, and exponential decay at infinity makes the energy finite.
+
+Translating the supporting interval to $I=(0,L)$ leaves the form unchanged. Retain just the two parts of the energy crossing between $I$ and its complement to obtain
+
+$$
+\begin{aligned}
+\mathcal A(f)&\ge a_0\|f\|_2^2+
+ \int_0^L|f(u)|^2\bigl(h(u)+h(L-u)\bigr)\,du,\\
+h(d)&=\int_d^\infty K(v)\,dv=\log\coth(d/4),\\
+h''(d)&=\frac{\cosh(d/2)}{4\sinh^2(d/2)}>0.
+\end{aligned}
+$$
+
+Convexity gives $h(u)+h(L-u)\ge2h(L/2)=2\log\coth(L/8)$. For $L\le4\log2$, this is at least $2\log3$, so $\mathcal A(f)\ge(a_0+2\log3)\|f\|_2^2=\delta_0\|f\|_2^2$. The factor $2$ comes from the exterior on both sides of the support. Using only the tail integral where $C(v)=0$ for $v\ge L$ would lose the positive margin needed here.
+
+Finally, finite rational arithmetic certifies the sign of the margin. Write $H_{16}=\sum_{k=1}^{16}1/k$. The standard harmonic-number bound and positive logarithm series give
+
+$$
+\begin{aligned}
+\gamma&<H_{16}-4\log2-\frac1{34}<\frac{29}{50},\\
+\log(29/8)&>2\sum_{j=0}^3
+ \frac{(21/37)^{2j+1}}{2j+1}>\frac{257}{200},\\
+\frac{9\cdot23\cdot5^{3/2}}{64\pi^2}
+ &>\frac{28175}{7744}>\frac{29}{8}.
+\end{aligned}
+$$
+
+For the first line use $\log2>6931/10000$, obtained from the same four-term series with parameter $1/3$; the last line uses only $\sqrt5>20/9$ and $\pi<22/7$. Hence $\delta_0>257/200-2(29/50)=1/8$. This is a rigorous bound for the entire short-support test class, with no assumption on zero real parts and no restriction to real or even $f$.
+
+### The Arithmetic Input Still Needed for Arbitrary Support
+
+Beyond this short interval, the missing input remains an independent arithmetic inequality
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
  \le\mathcal A(f)\qquad\bigl(f\in C_c^\infty(\mathbb R)\bigr).
 $$
 
-If all four factors have their zeros on the central line, the spectral pairing is $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$. The converse classical Weil separation criterion requires the whole test class; applied to the product of the four completions, zero multiplicities add without cancellation. Checking finitely many tests, or assuming the desired zero localization to prove positivity, does not supply this input. An off-line reflected pair $\varrho,1-\bar\varrho$ contributes $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$, rather than a squared modulus. The class character's order-three arithmetic remains in the $S_3$ power traces inside $\mathcal P_5$; external Dirichlet GRH has not bounded this whole quadratic form. Nor has [the theta-lift norm identity](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) identified it with a nonnegative norm. Even positivity leaves multiplicities as positive weights: simplicity of zeros and an independent human-proof route still require their own arguments.
+If all four factors have their zeros on the central line, the spectral pairing is $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$. The converse classical Weil separation criterion requires the whole test class; applied to the product of the four completions, zero multiplicities add without cancellation. Checking finitely many tests, controlling only the short-support class above, or assuming the desired zero localization to prove positivity does not supply this input for arbitrary support. An off-line reflected pair $\varrho,1-\bar\varrho$ contributes $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$, rather than a squared modulus. The class character's order-three arithmetic remains in the $S_3$ power traces inside $\mathcal P_5$; external Dirichlet GRH has not bounded this whole quadratic form. Nor has [the theta-lift norm identity](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) identified it with a nonnegative norm. Even positivity leaves multiplicities as positive weights: simplicity of zeros and an independent human-proof route still require their own arguments.
