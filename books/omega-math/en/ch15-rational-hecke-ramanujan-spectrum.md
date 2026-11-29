@@ -84,6 +84,16 @@ The matrix is the specialization of [@thm-ch15-toeplitz-circle] to two distinct 
 
 :::
 
+::: {.example #ex-ch15-hecke-window-moment-110 title="Order-110 Tree Moments Still Admit Six Prescribed Spectral Points"}
+Take the closed windows $[-21/40,-11/40]$ and $[11/40,21/40]$. For even $N$, let a finite symmetric probability measure have mass $1/N$ at each of $\pm6$ and mass $m/N$ at each of the six roots of $x^6-5x^4+6x^2-1$. The remaining atoms lie in $[-2\sqrt5,2\sqrt5]$ and avoid both windows and the six prescribed roots. There is an open interval containing $1/100$ such that, for every $r$ in it and all sufficiently large even $N$, the choice $m=\lfloor Nr\rfloor$ permits a measure matching the six-regular tree's root adjacency moments through order $110$.
+
+Set $y=x^2$, $a=121/1600$, $b=441/1600$, $K=[0,a]\cup[b,20]$, and $g(y)=(y-a)(y-b)$. The cubic $y^3-5y^2+6y-1$ has one root each in $(a,b)$, $(1,2)$, and $(3,4)$, so each window contains exactly one prescribed root. Let $S_j$ be the $j$th power sum of the three cubic roots and $t_j$ the number of length-$2j$ walks returning to the tree root. After subtracting the prescribed masses, the residual moments $t_j-2\cdot36^j/N-2(m/N)S_j$ converge to $L_r(y^j)=t_j-2rS_j$ for $0\le j\le55$.
+
+For the weights $1,g,20-y,(20-y)g,y,yg,y(20-y),y(20-y)g$, take the largest integer $d$ satisfying $2d+\deg w\le55$ and form the matrix $[L_r(wy^{i+j})]_{0\le i,j\le d}$. The respective dimensions are $28,27,28,27,28,27,27,26$. Exact rational elimination (NUM) gives positive leading principal minors throughout at $r=1/100$. To reproduce the entries, count $6\cdot5^{k-1}\binom{2k-2}{k-1}/k$ first returns at length $2k$ and recursively decompose each return at its first return time. The power sums start from $(3,5,13)$ and satisfy $S_{j+3}=5S_{j+2}-6S_{j+1}+S_j$.
+
+The same eight weights express each nonnegative polynomial on $K$ as a sum of weighted squares within the degree cap. Odd-multiplicity roots in the closed gap come in pairs, and the product of each pair of factors is a nonnegative combination of $g$ and the two squared endpoint factors. Exterior positive linear factors are nonnegative combinations of $y$ and $20-y$, interior roots contribute squares, and positive irreducible quadratics are sums of squares. Strict positive definiteness persists near $1/100$ and under the subsequent finite-$N$ corrections. The normalized residual moment vector therefore lies in the interior of the convex hull of the moment curve. It admits finitely many nodes in the two component interiors avoiding the three prescribed squared roots. Divide each node's mass equally between its two square roots. Integer multiplicities and algebraic integrality of the residual atoms, and realization by graph adjacency spectra, remain open.
+:::
+
 ## 15.3 Complete Algebraic Proof of the Universal Norm-5 Eigenvalue Identity
 
 Let us now bring the abstract PSD criterion down to concrete, rock-solid integer algebra. On the fundamental spin-$1$ shell $V_1$ of $\mathrm{SO}(3, \mathbb{Q})$ (the Chebyshev character shell of [Chapter 10](ch10-peter-weyl-rational-spin-shells.md)), the homogeneous ray fidelity relative to $\mathbf{o} = (1, 0, 0, 0)$ is
