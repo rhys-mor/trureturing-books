@@ -289,9 +289,11 @@ Choose distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$ an
 An integer enumeration certifies these minima. Write $R=\bar P z=(A,V)/D$ as a unit quaternion in lowest terms. Then $z=PR$ and $w=\bar R P$, with numerators $X(A,V)$ and $(A,-V)X$ over $25D$. If a prime other than $5$ divides $25D$ and all coordinates of both numerators, $X$ is invertible modulo that prime because $X\bar X=625$. This contradicts the primitivity of $(A,V)/D$. For the prime $5$, conjugating the second numerator and adding it to the first gives $22(A,V)$. All coordinates of $(A,V)$ would then vanish modulo $5$, which contradicts the unit norm equation and primitivity. Thus the least shared denominator is $25D$.
 
 With $s=D-A$, unit norm and the four coordinate bounds give $2s/D=\lVert R-1\rVert_2^2=\lVert z-P\rVert_2^2\le 4\epsilon_N^2$. Distinct factors require $s\ge 1$. To certify the cubic minimum it suffices to check $11\le D\le19$, and for the quartic minimum $43\le D\le63$. On each range $s=1$. Put $b=(18,12,6)$, enumerate the integer vectors with $\lVert V\rVert_2^2=2D-1$, and compare the error numerator
+
 $$
 \max\Bigl\{11+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times V)_j-b_j\rvert+11\lvert V_j\rvert\bigr)\Bigr\}
 $$
+
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 

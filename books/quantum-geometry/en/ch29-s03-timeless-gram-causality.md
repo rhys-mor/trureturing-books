@@ -292,7 +292,7 @@ Take a kernel $K$ as above on a group in any type universe, probes $g,h$, and a 
 :::
 
 ::: proof
-At times $2k$ and $2k+1$ the path visits $(k,-k)$ and $(k+1,-k)$. The displacement between two sites agrees with that of a path of the same length starting at zero, up to interchange of the dials and simultaneous sign reversal. Both operations preserve the dial kernel, so each difference table is a Gram table. Extending by zero on reflections gives two diagonal Gram blocks and zero between them. Switching the order of the probes gives a relative rotation of two steps up to sign, hence the reading $F(2)$. All entries come from the dial kernel or are zero.
+At times $2k$ and $2k+1$ the path visits $(k,-k)$ and $(k+1,-k)$. The displacement between two sites agrees with that of a path of the same length starting at zero, up to interchange of the dials and simultaneous sign reversal. Both operations preserve the dial kernel, so each difference table is a Gram table. Extending by zero on reflections gives two diagonal Gram blocks and zero between them. Switching the order of the probes gives a relative rotation of two steps up to sign, hence the reading $F(2)$. All entries come from the dial kernel or are zero. The full proof is checked by the Lean kernel.
 :::
 
 For $n>0$ the dihedral carrier has $4n$ elements. Its unit rotation has order $2n$. For $n=0$ the hypothesis $g^0=1$ holds for every source probe, and the two readings lie on the integer line.
@@ -302,7 +302,7 @@ Fix any type universe for the source groups, and let $t,J$ be real. Some group i
 :::
 
 ::: proof
-Apply [@thm-ch29-order-dihedral-transfer] with $n=0$ to obtain the profile. Conversely, putting a given profile on the translations of the integer line and zero on its reflections gives a kernel on the infinite dihedral group. A copy of that group in the chosen type universe carries the same kernel and the same two readings.
+Apply [@thm-ch29-order-dihedral-transfer] with $n=0$ to obtain the profile. Conversely, putting a given profile on the translations of the integer line and zero on its reflections gives a kernel on the infinite dihedral group. A copy of that group in the chosen type universe carries the same kernel and the same two readings. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.remark #rem-ch29-local-windows-common-history title="Local memory windows and a common history: a conditional model and its literature boundary"}
