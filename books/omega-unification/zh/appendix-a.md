@@ -110,7 +110,7 @@ $$
 
 精确辨识对观测精度的要求很高。在平衡线 $a=b$ 上，用第一组经过校准后在增益 $2.40$ 与 $2.00$ 的平方读数之差作单位。公共正比例和零点都可调整时，两组预测各自允许约 $8.68547\times10^{-14}$ 的逐项误差便达到端点 $a+b=0$ 与 $a+b=10^{-10}$ 的相容门槛。平衡线上其余参数对所需的误差均不超过这个门槛。 [平衡线的精确误差界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251164797) 固定零亏额模型的刻度与零点，在这一误差限下甚至有同一组四项观测，同时与整条平衡线相容，每个候选模型各用一对校准参数。 [共用观测的构造](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251261994)
 
-面对一组给定记录，也能直接检验平衡假设。记布局 $A$ 在低、中、高三个增益的平方读数为 $K,M,H$，镜像布局的中增益读数为 $N$，并设 $H>K$。取 $B=|M-N|/2$、$C=(M+N)/2$。先把每个平衡模型的低、高端校准到 $K,H$，这些模型预测的中间读数填满一个闭区间 $I$。允许重新选共同正比例和零点时，最佳平衡模型的最大逐项误差恰为 $\max\{B,(B+\operatorname{dist}(C,I))/2\}$。 [相容判据](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251381361) 例如取 $S=10^{-10}$，按单位刻度和零零点生成记录。亏额 $(a,b)=(S,0)$ 的最佳平衡拟合允许总亏额从零连续变化到约 $0.51248S$，而 $(0,S)$ 的最佳拟合只有总亏额 $S$。 [相容总亏额的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251555426)
+面对一组给定记录，也能直接检验平衡假设。记布局 $A$ 在低、中、高三个增益的平方读数为 $K,M,H$，镜像布局的中增益读数为 $N$，并设 $H>K$。取 $B=|M-N|/2$、$C=(M+N)/2$。先把每个平衡模型的低、高端校准到 $K,H$，设总亏额为 $s$ 的平衡模型经端点校准后预测的中间读数为 $v(s)$。当 $s$ 从 $0$ 变化到 $S=10^{-10}$，$v(s)$ 填满闭区间 $I$。在给定误差限 $r$ 下，相容的平衡总亏额恰为满足 $r\ge B$ 和 $|C-v(s)|\le2r-B$ 的全部 $s\in[0,S]$。允许重新选共同正比例和零点时，最佳平衡模型的最大逐项误差恰为 $\max\{B,(B+\operatorname{dist}(C,I))/2\}$。 [相容判据](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251381361) 例如取 $S=10^{-10}$，按单位刻度和零零点生成记录。亏额 $(a,b)=(S,0)$ 的最佳平衡拟合允许总亏额从零连续变化到约 $0.51248S$，而 $(0,S)$ 的最佳拟合只有总亏额 $S$。 [相容总亏额的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251555426)
 
 ### 七零点的相位锚定与共享希格斯证书 {#sec-ou-appa-seven-zero-higgs}
 
