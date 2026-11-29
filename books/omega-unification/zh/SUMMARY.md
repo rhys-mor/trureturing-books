@@ -45,6 +45,7 @@
 
 - [终章 为什么零圆满比假大统一更有力量](coda.md)
 - [附录 A 复算仓库结构、核心脚本与证书索引](appendix-a.md)
+  - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
@@ -53,4 +54,3 @@
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
 - [附录 F 有限谱的热迹与真空读数歧义](appendix-f.md)
-- [附录 G 雷吉稳定域与四引力子检验](appendix-g.md)

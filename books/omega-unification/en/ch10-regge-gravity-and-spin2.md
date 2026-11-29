@@ -960,11 +960,11 @@ Pushing Section 10.3.5 to the full Brillouin zone, the nonlinear cubic vertex, a
 
 ### 10.3.7 Five-Variable Parameter-Rectangle Certificates, Exact Four-Graviton Einstein–Hilbert Vertex, Coordinate-Time Reduced Reflection Positivity, and $\alpha = 2$ Exclusion Neighborhoods {#sec-ou-ch10-two-rectangle-four-graviton-and-reduced-rp}
 
-Two parameter rectangles around the zero-shift witnesses are temporally stable across the Brillouin zone. [Appendix G.1](appendix-g.md#regge-stability-rectangles) gives the exact certificates, the four-graviton vertex, and the conditions for reduced reflection positivity.
+Two parameter rectangles around the zero-shift witnesses are temporally stable across the Brillouin zone. [Appendix A’s parameter-rectangle certificates](appendix-a-regge-stability.md#regge-stability-rectangles) gives the exact certificates, the four-graviton vertex, and the conditions for reduced reflection positivity.
 
 ### 10.3.8 Global Euclidean Conformal Inertia, Connected Zero-Shift Band, Global $\alpha = 2$ Exclusions, and On-Shell Four-Graviton Exchange {#sec-ou-ch10-global-ghp-band-alpha2-and-klt}
 
-The full-zone tests determine the Euclidean conformal inertia and the zero-shift stability band, and give exclusion conditions on the shifted background. [Appendix G.2](appendix-g.md#regge-global-stability) also gives the leading on-shell four-graviton identity and its finite-spacing corrections.
+The full-zone tests determine the Euclidean conformal inertia and the zero-shift stability band, and give exclusion conditions on the shifted background. [Appendix A’s full-zone stability tests](appendix-a-regge-stability.md#regge-global-stability) also gives the leading on-shell four-graviton identity and its finite-spacing corrections.
 
 | Audit Axis | Benchmark (#11366 vs #11431 or Window Extremum) | Established Model-Internal Result or Bound | Remaining First-Principles Gap |
 | --- | --- | --- | --- |

@@ -45,6 +45,7 @@
 
 - [Coda Why Honest Boundaries Outweigh Premature Unification](coda.md)
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
+  - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
@@ -53,4 +54,3 @@
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
 - [Appendix F Finite-Spectrum Heat and Vacuum Ambiguities](appendix-f.md)
-- [Appendix G Regge Stability Regions and Four-Graviton Tests](appendix-g.md)
