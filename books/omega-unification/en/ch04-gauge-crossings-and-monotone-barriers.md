@@ -882,7 +882,17 @@ $$
 \det\frac{\partial(H,S)}{\partial(a,q)}>0.055.
 $$
 
-The two gauge differences vanish at the crossing, so fixing $H$ fixes all three final inverse couplings. Eliminating the variation of the low-energy color inverse coupling leaves the two electroweak rows to determine how the thresholds must shift. The initial $\tau$ coupling enters the hypercharge and weak rows with different coefficients, while the same top-Yukawa response integral controls the feedback in both rows. These bounds also hold for the responses averaged along the straight segment between two sets of inputs and thresholds. Thus among any two candidates with the same $H$, the larger $q$ gives the smaller $S$. This holds at coincident thresholds and on the boundary of the input box. Each feasible pair $(H,S)$ uniquely determines $a,q$ and both masses. In the one-loop gauge model, both readings are independent of $q$.
+The two gauge differences vanish at the crossing, so fixing $H$ fixes all three final inverse couplings. Eliminating the variation of the low-energy color inverse coupling leaves the two electroweak rows to determine how the thresholds must shift. The initial $\tau$ coupling enters the hypercharge and weak rows with different coefficients, while the same top-Yukawa response integral controls the feedback in both rows. These bounds also hold for the responses averaged along the straight segment between two sets of inputs and thresholds. Thus among any two candidates with the same $H$, the larger $q$ gives the smaller $S$. This holds at coincident thresholds and on the boundary of the input box. Each feasible pair $(H,S)$ uniquely determines $a,q$ and both masses.
+
+When both masses are measured but the fields cannot be identified, their geometric mean can replace the signed mass ratio. Fix the same crossing scale $T$ and write $m=(s_1+s_2)/2=\log(\sqrt{M_1M_2}/M_Z)$. After the color row is eliminated, the two electroweak rows give the threshold shifts that compensate for a change in $q$. Averaging the rows of this system's inverse gives a positive weight for each electroweak component, so the geometric mean retains sensitivity to $q$. For two crossings with the same $H$ and $\Delta q\ne0$, an analytic derivation with rational enclosures gives $0.0065<-\Delta m/\Delta q<0.104$. More generally, at the same $T$, any two feasible readouts satisfy
+
+$$
+|\Delta q|\le105|\Delta H|+154|\Delta m|,
+\qquad
+|\Delta a|\le0.10|\Delta H|+0.13|\Delta m|.
+$$
+
+Thus $(H,m)$ uniquely recovers feasible values of $a,q$ and the two labeled masses, even when the order of activation differs between the two candidates. With one-loop gauge running, $H$, $S$ and $m$ are all independent of $q$. [Derivation and replay for the geometric mean](https://github.com/the-omega-institute/trureturing-books/issues/3122)
 
 For example, take $T=37$, central electromagnetic and weak mixing inputs, and initial squared top and bottom couplings $(0.9,0.01)$. The common inverse coupling at $a=0.1180$ and $q=0$ lies in $(26.47986683824,26.47986683836)$. At $q=0.002$, the same $H$ occurs exactly once for $a\in(0.11800008,0.11800015)$, and the secant at fixed $H$ $\Delta S/\Delta q$ lies in $(-0.05,-0.03)$. [Coefficient sources, full-domain derivation, and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3032#issuecomment-7247324082)
 
