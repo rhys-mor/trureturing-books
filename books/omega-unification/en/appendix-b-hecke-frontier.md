@@ -234,4 +234,111 @@ The right side converges absolutely, locally uniformly in $\operatorname{Re}s>1/
 
 **Why can these weights not be rewritten using residue classes alone?** The first-power trace on the identity, transpositions, and three-cycles is $2,0,-1$; the quadratic character $\chi_K$ instead gives $1,-1,1$, failing to distinguish the two even types. For example, $47\equiv599\equiv1\pmod{23}$, but $f$ has no root modulo $47$ and modulo $599$ has the three roots $323,348,527$, giving traces $-1,2$, respectively. In fact, fix any modulus $q\ge1$ and put $A=\mathbb Q(\zeta_q)$. The intersection $H\cap A$ is an abelian subextension of $H/\mathbb Q$, hence lies in $K$. The identity and a three-cycle both act trivially on this intersection, so each lifts together with the identity of $\operatorname{Gal}(A/\mathbb Q)$ to $HA$. Applying the [Chebotarev density theorem, Milne, Algebraic Number Theory, Theorem 8.31, p. 147](https://www.jmilne.org/math/CourseNotes/ANT.pdf) to the two conjugacy classes gives, within the same class $p\equiv1\pmod q$, infinitely many unramified primes of each trace $2$ and $-1$. Thus no fixed modulus determines the trace from a residue class; no linear combination of finitely many fixed Dirichlet characters can reproduce it exactly either. This obstructs regrouping the coefficients by congruence classes; the new dihedral prime-sum estimate still requires a separate argument.
 
+**An auxiliary twist can erase the target factor.** The quadratic mask in [@thm-ou-ch03-quadratic-prime-error] suggests another attempt: compare a representation with its quadratic twist and observe only terms with $p^m\equiv1\pmod q$. Everything below is a manual derivation (`ARGUED`); the group criterion, field interpretation, and local calculations do not inherit that Dirichlet theorem's badge.
+
+Let $C=\mathbb Q(\zeta_q)$, let $M/\mathbb Q$ be quadratic, and put $G=\operatorname{Gal}(HCM/\mathbb Q)$. Let $\pi:G\to S_3$ and $u:G\to\operatorname{Gal}(C/\mathbb Q)$ be restriction maps, put $\epsilon=\operatorname{sgn}\circ\pi$, and let $\eta:G\to\{\pm1\}$ have fixed field $M$. Write $\chi$ for the standard character and $b=1+\chi$ for the permutation character. Then
+
+$$
+\begin{aligned}
+&\bigl[\forall g\in G,\ m\in\mathbb N,\quad u(g)^m=1\ \Longrightarrow
+ (1-\eta(g)^m)\chi(\pi(g)^m)=0\bigr]\\
+&\hspace{2em}\Longleftrightarrow\quad
+ \ker u\cap\ker\epsilon\subseteq\ker\eta
+ \quad\Longleftrightarrow\quad M\subseteq KC,\\
+&\bigl[\forall g\in G,\ m\in\mathbb N,\quad u(g)^m=1\ \Longrightarrow
+ (1-\eta(g)^m)b(\pi(g)^m)=0\bigr]\\
+&\hspace{2em}\Longleftrightarrow\quad
+ \ker u\subseteq\ker\eta
+ \quad\Longleftrightarrow\quad M\subseteq C.
+\end{aligned}
+$$
+
+Necessity in the first criterion uses only $m=1$ on the intersection of the two kernels: an even permutation has standard trace $2$ or $-1$, both nonzero. For sufficiency, apply the inclusion to $g^m$; an odd $\pi(g)^m$ already has standard trace zero. For the permutation character, if $u(g)=1$ and $\pi(g)$ fixes a letter, exponent $m=1$ forces $\eta(g)=1$. Otherwise it is a three-cycle; at $m=3$ its permutation trace is $3$, while $\eta(g)^3=\eta(g)$, again giving the same conclusion. The reverse implication applies the kernel inclusion to $g^m$. Galois correspondence reverses inclusions, and the fixed field of $\ker u\cap\ker\epsilon$ is $KC$, giving the two field conditions. Exponent $m=0$ is included; its mask is always zero.
+
+Now take $q=5$, put $\chi_5=(\frac5{\cdot})$, and choose $M=\mathbb Q(\sqrt{-115})$. The unique quadratic subfield of $C$ is $\mathbb Q(\sqrt5)$, so $M\not\subseteq C$, whereas $\sqrt{-115}=\sqrt{-23}\sqrt5$ gives $M\subseteq KC$. Its primitive character is $\eta=\chi_K\chi_5$, of conductor $115$. For $p\nmid115$, the condition $p^m\equiv1\pmod5$ implies $\chi_5(p)^m=1$, hence
+
+$$
+\begin{aligned}
+\eta(p)^m&=\chi_K(p)^m
+ =\operatorname{sgn}(\operatorname{Frob}_p^m),\\
+(1-\eta(p)^m)b_\rho(p,m)&=0.
+\end{aligned}
+$$
+
+All prime powers remain: an even power of a transposition has standard trace $2$, but its mask is zero; an odd power has trace zero itself. The full permutation representation can still leave a signal. For example, $11\equiv1\pmod5$, and $f$ modulo $11$ has only the root $6$, so Frobenius is a transposition and $\eta(11)=-1$. The standard mask is $0$, but the permutation mask is $2$, entirely from the trivial line.
+
+**Ramified terms determine the correct comparison.** For any finite-dimensional complex representation $\sigma$ with finite image, use the uniform definition $b_\sigma(p,m)=\operatorname{Tr}(\sigma(\operatorname{Frob}_p)^m\mid V_\sigma^{I_p})$. At ramified primes the twist difference must use each representation's own inertia invariants; it cannot be replaced by $(1-\eta(p)^m)b_\rho(p,m)$. The standard representation satisfies $\rho\otimes\chi_K\simeq\rho$: multiplying its character by the sign leaves it unchanged, since odd permutations have standard trace zero. Thus $\rho\otimes\eta\simeq\rho\otimes\chi_5$, including at ramified primes. The character $\chi_5$ is unramified at $23$, with $\chi_5(23)=-1$, giving
+
+$$
+\begin{aligned}
+L_{23}(s,\rho\otimes\eta)&=(1+23^{-s})^{-1},\\
+b_\rho(23,m)-b_{\rho\otimes\eta}(23,m)&=1-(-1)^m.
+\end{aligned}
+$$
+
+The order of $23$ modulo $5$ is $4$, so every selected exponent has $4\mid m$ and the difference is again zero. All powers of $5$ are excluded by the progression condition; its original local factor is $(1-5^{-2s})^{-1}$, whereas the twist has no inertia invariants and local factor $1$. Both primes have been accounted for individually, without discarding ramified contributions.
+
+Consequently, for every real $x\ge1$, the exact comparison over all prime powers is
+
+$$
+\begin{aligned}
+\Delta_{\sigma,5}^{\eta}(x)
+&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ \bigl(b_\sigma(p,m)-b_{\sigma\otimes\eta}(p,m)\bigr)\log p,\\
+\Delta_{\rho,5}^{\eta}(x)&=0,\qquad
+\Delta_{1\oplus\rho,5}^{\eta}(x)=\Delta_{1,5}^{\eta}(x).
+\end{aligned}
+$$
+
+At $23$, incorrectly using the scalar formula with $\eta(23)=0$ would leave the spurious standard contribution $\lfloor\log x/(4\log23)\rfloor\log23$. The actual standard twist difference is zero; that contribution does occur in the trivial summand. Termwise cancellation also means that applying common finite-sum weights, such as $p^{-m}-x^{-1}$, still cannot reveal the standard summand. This does not assert that the original Dirichlet remainder's main term and normalization constants automatically agree. For this observation to detect the dihedral factor, one must at least exclude $M\subseteq K\mathbb Q(\zeta_q)$, then supply noncancellation, prime-error bounds, and geometric estimates. A nonzero full permutation mask alone is insufficient.
+
+**Which zeros survive the average of four twists?** The termwise vanishing above also has an exact logarithmic-derivative explanation. This remains a manual derivation (`ARGUED`). Take the character group modulo $5$, $\mathcal X_5=\{1,\nu,\chi_5,\bar\nu\}$, where $\nu(2)=i$ and $\nu^2=\chi_5$. In tensor products of representations, each character means its associated primitive Galois character, and products are reduced to their primitive characters. In particular, $1$ is the trivial character and retains the original Euler factor at $5$. Put
+
+$$
+\begin{aligned}
+L_\lambda(s)&=L(s,\rho\otimes\lambda),\qquad
+D_\lambda(s)=-\frac{L'_\lambda(s)}{L_\lambda(s)},\\
+\mathcal P_{\sigma,5}(s)
+&=\sum_{\substack{p,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+  \frac{b_\sigma(p,m)\log p}{p^{ms}}
+  \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+At $p\ne5$, $\lambda$ is unramified, so its local power trace is $\lambda(p)^m b_\rho(p,m)$; this includes the inertia-invariant line at $23$. Character orthogonality gives $\frac14\sum_{\lambda\in\mathcal X_5}\lambda(p)^m=\mathbf1_{p^m\equiv1\ (\mathrm{mod}\ 5)}$. The prime $5$ requires separate treatment: $\rho$ is unramified there with transposition Frobenius, so $L_{1,5}(s)=(1-5^{-2s})^{-1}$; the other three characters ramify at $5$ and leave no inertia invariants after twisting. Consequently the exact average is
+
+$$
+\begin{aligned}
+C_5(s)&=-\frac{L'_{1,5}(s)}{L_{1,5}(s)}
+       =\frac{2\log5}{5^{2s}-1},\\
+\mathcal P_{\rho,5}(s)
+&=\frac14\left(\sum_{\lambda\in\mathcal X_5}D_\lambda(s)-C_5(s)\right).
+\end{aligned}
+$$
+
+Subtracting $C_5/4$ removes precisely all powers of $5$; knowing that $5$ is outside the residue class does not justify omitting the correction. The prime $23$ remains intact: its four local factors are $(1-\lambda(3)23^{-s})^{-1}$, whose averaged negative logarithmic derivative contributes $\log23/(23^{4s}-1)$, selecting exactly the exponents $4\mid m$.
+
+Now let $\widetilde D_\lambda$ correspond to $\rho\otimes\eta\otimes\lambda$. Since $\rho\otimes\chi_K\simeq\rho$ and $\eta=\chi_K\chi_5$, we have $\widetilde D_\lambda=D_{\chi_5\lambda}$. Multiplication by $\chi_5$ permutes $\mathcal X_5$ and moves the restored local factor at $5$ from $\lambda=1$ to $\lambda=\chi_5$: the primitive product of two ramified characters can be unramified at $5$. Both averages require the same subtraction $C_5/4$, giving
+
+$$
+\mathcal P_{\rho,5}(s)-\mathcal P_{\rho\otimes\eta,5}(s)
+=\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(D_\lambda(s)-D_{\chi_5\lambda}(s)\bigr)=0.
+$$
+
+This identity first holds in the half-plane of absolute convergence; its right side then supplies meromorphic continuation. It excludes no zero of any individual $L_\lambda$. Indeed, induction invariance gives $L_\lambda=L_K(s,\psi\cdot(\lambda\circ N_{K/\mathbb Q}))$. The character $\psi$ has order $3$, whereas the norm-pullback character has order dividing $4$, so their product is nontrivial; the $L$ function of a nontrivial finite-order Hecke character is entire. For $s_0$ in the open critical strip, let $m_\lambda(s_0)\ge0$ be its zero multiplicity for $L_\lambda$, taking $0$ at a nonzero value. The local factorization $L_\lambda(s)=(s-s_0)^{m_\lambda(s_0)}u_\lambda(s)$, $u_\lambda(s_0)\ne0$, gives residue $-m_\lambda(s_0)$ for $D_\lambda$; $C_5$ is holomorphic in $\operatorname{Re}s>0$. Hence
+
+$$
+\begin{aligned}
+\operatorname*{Res}_{s=s_0}\mathcal P_{\rho,5}(s)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}m_\lambda(s_0),\\
+\operatorname*{Res}_{s=s_0}
+ \bigl(\mathcal P_{\rho,5}-\mathcal P_{\rho\otimes\eta,5}\bigr)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(m_\lambda(s_0)-m_{\chi_5\lambda}(s_0)\bigr)=0.
+\end{aligned}
+$$
+
+In the average before subtraction of the twisted family, all zero multiplicities add with the same sign: a zero of any twist leaves a pole. The signed difference cancels every such residue by permuting the characters. This identity would hold even for a zero off the critical line, so the identically zero observation cannot serve as a zero-exclusion estimate for dihedral GRH.
+
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
