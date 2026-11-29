@@ -134,6 +134,19 @@ $$
 
 Multiplication by $e^{it}$ gives a quadratic in $e^{it}$. Three distinct phases determine its three coefficients. Conversely, the complex number on the left determines each real probability triple because its entries sum to one. The compatible preparations are exactly the matrices $F B F^*$ with $B=C+\operatorname{diag}(x)\succeq0$ and $\sum_j x_j=1$, where the readings fix the off-diagonal entries of the zero-diagonal Hermitian matrix $C$.
 
+Does it matter **which channel is suppressed** at each exposure? At the phases $t_k=2\pi k/3$ for $k=0,1,2$, prescribe probability $(1-v)/3$ for channel $m_k\in\{0,1,2\}$ and $(2+v)/6$ for each of the others, with $0\le v\le1$. The complex reading in the four-site model is $-v\omega^{m_k}/2$. Writing $(c_{-1},c_0,c_1)=(B_{01},B_{12},B_{20})$, inversion gives $c_h=-(v/6)\sum_k\omega^{m_k-hk}$. These entries give a hand calculation of joint feasibility.
+
+If $M=m_0+m_1+m_2$ vanishes modulo three, the labels have the form $m_k=a+bk\bmod 3$, and conversely. Reading subscripts modulo three, only $c_b$ can be nonzero, with modulus $v/2$. Give its two coordinates populations $(1\pm\sqrt{1-v^2})/2$ and choose their relative phase to produce $c_b$. The resulting pure state realizes all three readings. Any two prescribed labels extend uniquely to such an affine labeling, so **every pair of exposures admits a pure state**.
+
+If $M$ is nonzero modulo three, exactly two exponents in each Fourier sum agree modulo three. Hence $|c_h|^2=v^2/12$, and multiplying the three sums gives $\prod_h c_h=-v^3(1-\omega^M)/72$. Write $x,y,z$ for the populations of $B$, with sum one. Expanding the determinant gives
+
+$$
+\det B=xyz-\frac{v^2}{12}-\frac{v^3}{24}
+\le \frac{8-18v^2-9v^3}{216}.
+$$
+
+Uniform populations attain the bound, and all three order-two principal minors then equal $1/9-v^2/12>0$. For these eighteen label patterns, a common state therefore exists exactly when $v\le v_*$, where $v_*$ is the unique positive root of $9v_*^3+18v_*^2=8$. At the root only uniform populations attain zero determinant, giving a unique rank-two state. For $0<v<v_*$ the cyclic product $\prod_h c_h$ has a nonzero imaginary part. A pure state's cyclic product equals the product of its populations, so the earlier rank bound gives minimum rank two throughout this interval. At $v=0$ any Fourier basis state gives uniform readings. For example, take $(m_0,m_1,m_2)=(0,0,1)$ and $v=3/5$. The suppressed probability is $2/15$ and the other two are $13/30$ each. Every pair has a pure witness, while the determinant of any joint completion is at most $-53/27000$. [Exact checks in the mass bases and the boundary state](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7253598259)
+
 Which contrasts can the same preparation produce when the two Fourier exposures differ? Keep $p$ uniform. At the calibrated phases $\pm2\pi/3$, prescribe $Q(v_\pm)=(1+2v_\pm,1-v_\pm,1-v_\pm)/3$ with $-1/2\le v_\pm\le1$. Write $m=(v_++v_-)/2$ and $h=(v_+-v_-)/2$. A hand derivation in the four-site model gives the whole feasible region
 
 $$
