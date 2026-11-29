@@ -75,6 +75,31 @@ Between these regimes, integer closed-walk counts give series for the trace gap 
 
 Changing the scalar diffusion weight of a single edge changes the number of crossings. Choose the path B dual edge joining the four-simplices $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ and raise its weight from $1$ to $1+\varepsilon$. On the same equilateral triangulation this adds $\varepsilon vv^{\mathsf T}$ to the diffusion operator, where $v$ is the difference of the two coordinate vectors. The unweighted heat-trace gap starts at order six with term $(7/20)t^6$. The weighted gap has slope $-2\varepsilon$ at $t=0$ because the Laplacian trace increases by $2\varepsilon$. For $0<\varepsilon\le 10^{-6}$, rational interval bounds give exactly two simple crossings. Path A leads first, path B leads in between, and path A leads again at late times. The early crossing is asymptotic to $(40\varepsilon/7)^{1/5}$ as $\varepsilon\to 0^+$. At $\varepsilon=10^{-6}$ it lies in $(0.08,0.12)$. The later crossing lies in $(2.9,3)$ throughout this weight range. [Rational certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2532#issuecomment-7243909959)
 
+**The high squared-mass crossing at weak bias (rational calculation).** Use the equal-valence pair in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ by inserting vertex $7$ to obtain the common parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively by inserting vertex $8$, then each subdivides $\{0,1,2,5,7\}$ by inserting vertex $9$. Label each child of the final subdivision by the old vertex it omits. In path A, set the weight of the dual edge joining children $7$ and $5$ to $1+h^2+\eta h^5$, and that of the edge joining $2$ and $1$ to $1-h^2$. All other edges have weight $1$. For $0<h,\eta\le 1/100$, the largest squared mass $x$ at which the Gaussian weights of a single scalar coincide satisfies
+
+$$
+-\frac{3\eta}{10}< hx-\left(\frac{2}{\eta}-6h+2h^3\right)<-\frac{\eta}{5}.
+$$
+
+Set $P_\eta=\det(xI+L_{A,\eta})$ and $Q=\det(xI+L_B)$. Both determinants are positive, so the sign of $Q-P_\eta$ gives the scalar weight ordering of A relative to B. The rank-one update gives $P_\eta=P_0+\eta(P_1-P_0)$. Put $y=1/(hx)$ and divide $Q-P_0$ and $P_1-P_0$ by $x^{24}h^6y$ to obtain polynomials $N,D$. The weights coincide where $N-\eta D=0$.
+
+Newton's recurrence reproduces the coefficients. Add $a,b$ to the two edge weights in A and write the coefficient of $s^k$ in $\det(I+sL)$ as $p_k+a u_k+b v_k+ab m_k$. Write $q_k$ for the corresponding coefficient in B. Compute each set of coefficients from the power traces at $(a,b)=(0,0),(1,0),(0,1),(1,1)$ and take differences. The recurrence starts at $e_0=1$ and reads $k e_k=\sum_{j=1}^k(-1)^{j-1}\operatorname{tr}(L^j)e_{k-j}$. Substituting $s=hy$ gives
+
+$$
+\begin{aligned}
+[y^{k-1}]N&=(q_k-p_k)h^{k-6}+(v_k-u_k)h^{k-4}+m_k h^{k-2},\\
+[y^{k-1}]D&=u_k h^{k-1}-m_k h^{k+1},\qquad 1\le k\le23 .
+\end{aligned}
+$$
+
+The coefficients of the negative powers vanish. With $N=4y+432hy^2+O(y^3)$ and $D=2+(228h-4h^3)y+O(y^2)$, put $A_0=N/y$, $c=-6h+2h^3$, $B_0=(A_0-2D)/y$, and $E=(B_0-cA_0)/y$. Each polynomial division has zero remainder. At a crossing $\eta=yA_0/D$, which gives
+
+$$
+\frac{hx-2/\eta-c}{\eta}=\frac{ED}{A_0^2}.
+$$
+
+On the closed rectangle $0\le h\le1/100$, $0\le y\le3/500$, collect like powers in each polynomial, bound each monomial using its endpoint values, and sum. This gives $3.999<A_0<4.03$, $1.999<D<2.02$, and $-2.03<E<-1.99$. These rational bounds give the stated error. The same method gives $\partial_y(N-\eta D)>3$. The gap equals $-2\eta$ at $y=0$ and exceeds $0.003$ at $y=3/500$, so the unique simple root in this interval gives the largest $x$. At $h=\eta=1/100$, direct determinant differences at the two ends of $(19993.7002,19993.8002)$ are positive and negative respectively, bracketing the crossing.
+
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
