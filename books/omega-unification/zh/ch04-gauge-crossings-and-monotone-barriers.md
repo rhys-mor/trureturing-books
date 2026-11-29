@@ -717,6 +717,17 @@ $$
 
 两组等读数候选有相同的两道开启时刻。由于两项规范差皆为零，相同的 $H$ 固定全部末端规范分量。色行先把两个目标能标的间距压到 $0.14$ 以内，再从两条电弱行消去低能色逆耦合的变化。比较这两行时保留共同的顶汤川变分积分和 $\tau$ 变分积分，可以在候选初值线段和末端短时间段上直接认证消元后的行列式。阈值重合与闭窗端点均在证书范围内。在同谱的一圈规范截断中，三条规范方程均与 $q$ 无关，这些读数便无法识别 $q$。上述反演由手工推导与有理包络给出。 [《OMEGA 数学》的差值流群](https://github.com/the-omega-institute/trureturing-books/blob/a8cabfc9b1a903b60f80710339fdfd3593d5eff4/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#def-ch04-origin-free-heap) · [马青有理包络](https://github.com/the-omega-institute/trureturing-books/blob/a8cabfc9b1a903b60f80710339fdfd3593d5eff4/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-machin-brackets) · [全域推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3059#issuecomment-7247604185)
 
+若相交能标已知，但低能强耦合和 $\tau$ 汤川初值都未知，可以加测两道阈值的质量比。回到完整 $\mathbb Z_6$ 商群的四复色八重态算例，沿用原规范输入盒与连续阶跃匹配。在两圈规范方程中保留顶、底和 $\tau$ 项，其平方初值分别取 $[0,1]$、$[0,0.01]$ 和 $[0,0.002]$，按一圈共同演化，其余汤川耦合为零。固定 $T\in[34,40]$、低能电磁和弱混合输入以及顶、底平方初值。每组 $a=\alpha_s(M_Z)$、$q=|y_\tau(0)|^2$ 都有唯一的内部阈值解。记公共逆耦合为 $H$，按弱单态、弱五重态的顺序取 $S=s_1-s_2=\log(M_1/M_2)$。手工推导与有理证书给出
+
+$$
+\left.\frac{\partial S}{\partial q}\right|_{T,H}<-0.0008,\qquad
+\det\frac{\partial(H,S)}{\partial(a,q)}>0.055.
+$$
+
+两项规范差固定为零时，再固定 $H$ 就固定了全部三个末端逆耦合。消去低能色逆耦合的变分后，电弱两行给出阈值的补偿量。$\tau$ 初值对超荷和弱倒耦合的直接作用不同，比较两行时可用同一个顶汤川变分积分控制回传。这个比较还适用于两组阈值及初值之间线段上的平均响应。因此任意两组等 $H$ 的候选解，较大的 $q$ 都对应较小的 $S$，即使阈值重合或位于输入盒边界也成立。给定可行的 $(H,S)$，就唯一确定 $a,q$ 和两道质量。一圈规范模型中的两项读数均与 $q$ 无关。
+
+例如取 $T=37$、低能电磁及弱混合中心输入、顶和底平方初值 $(0.9,0.01)$。$a=0.1180$、$q=0$ 的公共逆耦合落在 $(26.47986683824,26.47986683836)$。改取 $q=0.002$ 时，同一 $H$ 在 $a\in(0.11800008,0.11800015)$ 恰取得一次，等 $H$ 的差商 $\Delta S/\Delta q$ 落在 $(-0.05,-0.03)$。[系数出处、全域推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3032#issuecomment-7247324082)
+
 作为对本书原生球壳谱的外部参照，将第 15.3.2 节路线 A 的乘积群旁观者模型（`3R`/`3C` 实／复色八重态配弱双重态 $Q_f$ 与 Nelson–Barr 矢量类夸克）置于两圈锐阈值重整化群与联合无反常补全（详见第 9.4.3 节）下检验，确立两条硬约束。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2463) · [两圈排除与一圈界](https://github.com/the-omega-institute/trureturing-books/pull/2628)
 
 把底夸克和 $\tau$ 轻子的对角汤川耦合也纳入一圈跑动后，仍可在原低能规范输入盒上反演。记 $p_t=|y_t(0)|^2\in[0,1]$、$p_b=|y_b(0)|^2\in[0,0.01]$、$q=|y_\tau(0)|^2\in[0,0.002]$。其余汤川项取零，匹配仍为连续阶跃。对固定低能输入，原时长方形内每个 $T\in[34,40]$ 仍有唯一内部阈值对，且 $0.32<\partial_T H<0.63$。两道开启时刻 $s_1=T-u$、$s_2=T-v$ 随 $T$ 增加，并在窗内恰好重合一次。给定全部低能输入，公共读数在闭像 $[H(34),H(40)]$ 内唯一确定能标和两道质量。[三代汤川方程及阈值变分](https://github.com/the-omega-institute/trureturing-books/issues/2866#issuecomment-7246063797) · [闭窗证书](https://github.com/the-omega-institute/trureturing-books/issues/2888#issuecomment-7247024769)
