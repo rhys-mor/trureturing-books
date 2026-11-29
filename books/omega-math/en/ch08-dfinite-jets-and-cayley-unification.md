@@ -343,6 +343,22 @@ The least squared-norm defect $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ is $1/
 The calculation uses integers. Write a factor as $(a+bi)/d$ with $1\le d\le28$ and $\gcd(a,b,d)=1$. The numerator ranges are $493d\le725a\le557d$ and $468d\le725b\le532d$. For factors $(a+bi)/d$ and $(c+ei)/f$, the defect has numerator $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$ and denominator $(df)^2$. A positive defect at most $1/648^2$ requires $648\le df\le784$, so that integer must equal $1$. The eleven unordered denominator pairs in this range yield just the factor pair above with numerator $1$. Of the seven unordered pairs with squared norm exactly $1$, six give $i$ and one gives $(36+323i)/325$. These products have largest coordinate errors $41/841$ and $16951/273325$, respectively. Thus with the same factor bounds, $41/841$ is the first output tolerance that allows exact unit norm. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243061281)
 :::
 
+::: {.example #ex-ch08-quaternion-truncation-denominator title="Cubic and quartic truncation tolerances at the quaternion midpoint"}
+Return to the midpoint $P=X/25$ in [@ex-ch07-midpoint-drift-audit], with $X=(11,18,12,6)$ and pure imaginary Cayley parameter $\sigma=i/2+j/3+k/6$. Set $J_N=1+2\sum_{k=1}^N\sigma^k$. The finite geometric sum and $\sigma^2=-7/18$ give $J_N-P=-2\sigma^{N+1}(1+\sigma)/(1+7/18)$, so the maximum coordinate error $\epsilon_N=\lVert J_N-P\rVert_\infty$ is $49/225$ for the cubic and $49/450$ for the quartic.
+
+Choose distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$ and maximum coordinate distance at most $\epsilon_N$ from $P$ for each factor. Halving the tolerance raises the least positive integer clearing all coordinates of both factors from $475$ to $1575$. The two grids admit $4$ and $1$ ordered pairs, respectively. The unique quartic pair in product order is $(832,1066,594,547)/1575$ and $(532,1286,594,437)/1575$.
+
+An integer enumeration certifies these minima. Write $R=\bar P z=(A,V)/D$ as a unit quaternion in lowest terms. Then $z=PR$ and $w=\bar R P$, with numerators $X(A,V)$ and $(A,-V)X$ over $25D$. If a prime other than $5$ divides $25D$ and all coordinates of both numerators, $X$ is invertible modulo that prime because $X\bar X=625$. This contradicts the primitivity of $(A,V)/D$. For the prime $5$, conjugating the second numerator and adding it to the first gives $22(A,V)$. All coordinates of $(A,V)$ would then vanish modulo $5$, which contradicts the unit norm equation and primitivity. Thus the least shared denominator is $25D$.
+
+With $s=D-A$, unit norm and the four coordinate bounds give $2s/D=\lVert R-1\rVert_2^2=\lVert z-P\rVert_2^2\le 4\epsilon_N^2$. Distinct factors require $s\ge 1$. To certify the cubic minimum it suffices to check $11\le D\le19$, and for the quartic minimum $43\le D\le63$. On each range $s=1$. Put $b=(18,12,6)$, enumerate the integer vectors with $\lVert V\rVert_2^2=2D-1$, and compare the error numerator
+
+$$
+C(V)=\max\Bigl\{11+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times V)_j-b_j\rvert+11\lvert V_j\rvert\bigr)\Bigr\}
+$$
+
+with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
+:::
+
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
 Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$, and require each coordinate of either factor to differ from its counterpart in $P$ by at most $1/1000$. The least positive integer that clears all eight coordinates is $17428025$. Exactly one ordered pair attains it.
 
@@ -353,15 +369,9 @@ $$
 
 The largest absolute coordinate errors of the two factors are $17416/17428025$ and $17428/17428025$, respectively.
 
-Write the relative quaternion in lowest terms as $R=\bar Pz=(D-s,V)/D$. Then $z=PR$ and $w=\bar RP$. Put $X=25P$ and $T=(D-s,V)$. Over the denominator $25D$, the factor numerators are $XT$ and $\bar TX$. If a prime $p\ne5$ cancels from the denominator and both numerators, then $X\bar X=625$ implies that $p$ divides $D$ and every coordinate of $T$. If $p=5$, adding the first numerator to the conjugate of the second gives $22T$, so $5$ divides every coordinate of $T$ and, by unit norm, also divides $D$. Both cases contradict lowest terms, so the least shared denominator is $25D$.
+Use the relative quaternion $R=(D-s,V)/D$ from [@ex-ch08-quaternion-truncation-denominator]. The shared denominator is $25D$, and for $s=1$ the largest coordinate error is $C(V)/(25D)$.
 
 The relative quaternion with $D=698453$, $s=1$ and $V=(520,148,1051)$ gives a largest absolute coordinate error of $17453/17461325$, so it suffices to consider $D\le698453$. From $\lVert z-P\rVert_2^2=2s/D$ and the four coordinate bounds, we get $s\le 2D/10^6<2$. Distinctness forces $s=1$. Thus the squared length $q=x^2+y^2+u^2$ of $V=(x,y,u)$ is odd and satisfies $999999\le q=2D-1\le1396905$.
-
-Put $b=(18,12,6)$. After multiplying the coordinate errors of both factors by $25D$, the largest absolute value is
-
-$$
-C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr\}.
-$$
 
 To reproduce the finite calculation, sweep integer $x,y$ in $[-1181,1181]$. At each pair, intersect the four intervals in $u$ obtained from $C(V)\le17461$. For each integer $u$ in that intersection with odd $q$ in the stated range, substitute $D=(q+1)/2$ and test $40C(V)\le D$. The test leaves 13 triples, and the smallest $D$ is $697121$, attained only at $V=(518,146,1051)$. Substitution in the factor products gives the ordered pair above.
 :::
