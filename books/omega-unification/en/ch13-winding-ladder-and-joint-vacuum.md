@@ -417,6 +417,16 @@ In the original stress-test box, $I(0)-I(a/x)\le a/x$ bounds the finite-cutoff c
 
 A small spectrum makes this cutoff dependence visible. Take $r=a=1$ and $D=4$. Give the four low layers at $z=0,1,2,3$ Newton weights $(1/3,2,1,2/3)$ and net polarizations $(-4,12,-12,4)$. Add one odd-charge layer at $z=d^{-4}$ with four real scalars and one Dirac fermion, giving net polarization zero and Newton weight one. All Newton weights are positive, so $\partial_x[xE_2(z/x)]=e^{-z/x}$ makes $K$ increase from zero to infinity. Doubling $d$ from $1$ to $2$ lowers the unique calibrated root $x$ from $3.08609$ to $2.67179$ and the curvature from $0.16783$ to $0.15821$. More general actions coupling the heavy fields require their own stationarity equations.
 
+Even port responses measured throughout a parameter neighborhood can leave the stationary point undetermined. Take the nineteen-port, ten-frequency example in Chapter 14 and vary two independent dimensionless parameters $s,r$. Add $(a+s+r)ww^*/g$ in the hidden block coupled to the first port. Shift the hidden energies at the second and third ports from zero to $-63s/64,-63r/64$ respectively. Compare the two fixed offsets $a=0$ and $a=1/8$. Throughout $|s|,|r|<1/16$ the full matrix $M$ has norm at most $11/64+1/8+1/4+1/16<1$. The rank-one correction at the first port vanishes at every sample. The second and third ports each read their own parameter, so the two models give the same ten matrix functions entry by entry. [Ten-frequency example and coupling vectors](ch14-624-channels-and-memory-rank.md#sec-ou-ch14-gram-witnesses-krylov-transition)
+
+At real frequency $1$ the first port's Schur complement stays fixed, and the rank-one update multiplies the hidden determinant by $1-a-s-r$. The two-by-two blocks at the second and third ports each start with determinant $1-1/64$, then acquire factors $1+s,1+r$ respectively. Thus the determinant of $I-M$ divided by its value at $a=s=r=0$ is exactly
+
+$$
+D_a(s,r)=(1-a-s-r)(1+s)(1+r).
+$$
+
+For the action $-\log D_a$, both partial derivatives vanish precisely when $1-a-s-r=1+s=1+r$, giving $s=r=-a/3$. All three factors are positive. The negative logarithms of the last two together have positive definite Hessian, and the first contributes a positive semidefinite Hessian. The unique minima on the neighborhood are therefore $(0,0)$ and $(-1/24,-1/24)$ for identical ten-frequency data. In the second model both derivatives at the origin equal $1/7$. Here $s,r$ control hidden energies in a freely constructed finite model. Determining $k,d$ at the flagship zero still requires a microscopic shell action. [Exact replay over both scalar fields](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7254278439)
+
 ### 13.4.1 Uniform Flagship Curvature Floor, Entropy-Lowered Proton-Current Floor, and Weight-Free Charge-1 Spectral Obstructions {#sec-ou-ch13-hessian-pinsker-spectral-obstruction}
 
 Independent interval and Fenchel-dual certification of the $529$-triangle winding polytope $\mathcal{P}_{105}$ at the exact flagship phase $t_* = (-0.01046,\, -0.01046 - (x-y)_{\mathrm{ref}})$ sharpens three structural boundaries of this chapter (tracking issue `#2465`):
