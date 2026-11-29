@@ -257,6 +257,10 @@ $$
 
 零耦合且形状均值为零时，令 $c=\mathbb ET^2/2$，把共同的二次项吸收到 $\widetilde\lambda_i=\lambda_i-c\beta^2$。若 $K(s)=e^{-cs^2}M(s)$ 的首个非常数项为奇次 $m$，带号坐标 $u=\beta^m$ 在零点给出正比于 $v^{m/2}$ 的未归一化权重对数变分，与至多线性增长的混合变分独立；一般 $2r$ 个读数仍能恢复符号。
 
+五次首项说明了选点为何会依赖混合（手工推导，`ARGUED`）。设 $K(s)=1+\kappa s^5+O(s^6)$，$\kappa\ne0$。给定 $k>0$ 和任意四个互异正平移，固定第一个补偿速率 $x>0$。存在间距 $d_*>0$，使零耦合、速率为 $x,x+d_*$、裸权重相等的混合具有如下性质：在它的每个邻域内，都有耦合分别为 $+h,-h$ 的两个模型，在四处给出完全相同的平均体积，且 $h>0$ 可任意小。一个满足假设的形状律在 $-2,0,1,3$ 上的概率依次为 $(4,8,5,1)/18$，给出 $c=5/6$、$\kappa=1/18$。周期格点的低阶奇矩仍待确定。
+
+为看清第四个读数何时丢失符号，沿等权混合改变速率间距 $d$。前三项均值对两个速率和权重比的雅可比可逆，因而负支可重拟合这三项。取 $u=\beta^5$，在 $u=0$ 处，第四项正负支读数差对 $u$ 的导数等于完整雅可比行列式的两倍除以前三项的混合子式。子式始终同号。令 $t=b+x$，将列中消去的同阶项扣除后，小间距处完整行列式的符号由幂次 $(-2,-3,-4,-7/2)$ 决定，大间距处则由 $(-2,k,k-1,-7/2)$ 决定，两处的公共符号因子相同。[指数和零点界](lean:D5/S3/Analytic/ExponentialSum/DescartesRule.zero_bound)保证四列互异幂在四个节点上的行列式非零。两组幂次的排列奇偶相反，故第四项读数差在两个有限间距处异号。对每个充分小的 $h>0$，连续性给出使它恰为零的中间间距。[行列式推导、有理区间与体积积分复算](https://github.com/the-omega-institute/trureturing-books/issues/1785#issuecomment-7247138485)
+
 **三阶形状律的选点（手工推导，`ARGUED`）。** 若 $\mathbb ET=0$ 且 $\mathbb ET^3\ne0$，取 $u=\beta^3$。任取 $2r$ 个互异平移 $b_j>-\lambda_1$，均值映射在 $(a_1,\ldots,a_{r-1},\widetilde\lambda_1,\ldots,\widetilde\lambda_r,u)$ 中都有局部 $C^1$ 逆。这里 $-\lambda_1$ 是零耦合配分函数的可积下界，达到或低于它时最慢速率项的积分发散。允许的零平移和负平移也可用正平移的证明。把所有 $b_j$ 增加同一个常数，把所有速率等量减小，使两者均为正，密度和参数变分都保持不变。
 
 在正平移的证明中，三阶曲率列来自 $v^{3/2}=\frac{3}{4\sqrt\pi}\int_0^\infty(e^{-zv}-1+zv)z^{-5/2}\,dz$。两个扣减项落在原有配分函数与混合变分的张成空间内，剩余的平移速率列给出同号的合流行列式。归一化后使用同样的 Rolle 零点界，便得到任意允许选点的满秩性。局部逆由 $u$ 恢复 $\beta$ 的符号，读数个数达到维数下界。[完整推导与精确有理复算](https://github.com/the-omega-institute/trureturing-books/issues/1847#issuecomment-7238512079)
@@ -267,15 +271,27 @@ $$
 
 这个有限极限也可能很大。取 $k=1$，令 $T$ 以概率 $2/3$、$1/3$ 分别取 $-1$、$2$，并在 $b_j=(j-1/(2j))^2-2$（$1\le j\le6$）处读取均值。若三原子混合的补偿速率限制在 $[15/8,5]$，则任一 $\rho>0$ 的窗口 $|\beta|,|\beta'|\le\rho$ 内的统一界 $\lvert u-u'\rvert\le C\|m-m'\|_\infty$ 都要求 $C>3\,811\,441$（手工推导，`ARGUED`）。让三个速率从区间内部合拢到 $5$，并记 $\tau_j=(b_j+5)^{-1}$。把各读数变分除以 $\tau_j^2$ 后，五个混合方向张成采样的次数不超过四的多项式，曲率方向正比于 $\sqrt{\tau_j}$。五阶差商消去这五个混合方向。将它在原读数上的权重绝对值之和除以剩余的曲率信号，即得合流时的放大率。[完整推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7239159894)
 
-记 $\mathcal A(\beta;x,a)$ 为这个六点布局中读数无穷范数对 $u=\beta^3$ 的局部放大率。在基点 $(\beta;x,a)$ 处，三枚补偿速率 $x_i$ 和两个独立权重给出雅可比的五个混合方向。当雅可比可逆时，消去这五列的余子式向量 $\ell_\beta$ 与 $u$ 的读数变分列 $c_\beta$ 给出 $\mathcal A=\|\ell_\beta\|_1/|\ell_\beta c_\beta|$。《OMEGA 数学》§8.1 的射流给出 $K(s)=e^{-s^2}\mathbb E e^{sT}=1+s^3/3-s^4/4+O(s^5)$。将 $s=\beta\sqrt v$ 代入后，配分积分中对 $u$ 的变分包含零点项 $v^{3/2}/3$ 和关于 $\beta$ 的一次项 $-\beta v^2/3$。 [射流代数](https://github.com/the-omega-institute/trureturing-books/blob/74e53372782e78594192a0a4e943fdcf4141d5b6/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring)
+记 $\mathcal A(\beta;x,a)$ 为这个六点布局中读数无穷范数误差对 $u=\beta^3$ 的局部放大率。在基点 $(\beta;x,a)$ 处，三枚补偿速率 $x_i$ 和两个独立权重给出雅可比的五个混合方向。当雅可比可逆时，消去这五列的余子式向量 $\ell_\beta$ 与 $u$ 的读数变分列 $c_\beta$ 给出 $\mathcal A=\|\ell_\beta\|_1/|\ell_\beta c_\beta|$。固定严格正的概率权重，让三枚互异的补偿速率从区间内部合流于 $5$，记放大率的极限为 $\mathcal A_5(\beta)$。
 
-在 $\beta=0$，对任意三枚互异的 $x_i\in[15/8,5]$ 及严格正的概率权重，$\mathcal A(0;x,a)$ 都严格小于合流于 $5$ 的极限 $\mathcal A_5(0)\in(3\,811\,441.155351,\,3\,811\,441.155352)$（手工推导，`ARGUED`）。零耦合配分函数的三个极点和两个交错零点生成五个平方 Cauchy 列。用余子式消去这五列并选定余子式向量的符号后，在所有 $b_j+y>0$ 时，附加速率 $y$ 的取值列留下 $\prod_i(y-x_i)^2$ 乘以严格正的因子。把 $v^{3/2}/3$ 写成带两项扣减的平移速率积分，两项扣减都被消去，剩下同号的曲率信号。用 $181$ 个有理闭盒比较归一化信号与余子式噪声，给出严格不等式。内点速率可以从下方任意逼近 $5$，所以 $\mathcal A_5(0)$ 正是零耦合局部放大率的上确界，前述统一常数须满足 $C\ge\mathcal A_5(0)$。 [完整推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242364436)
+《OMEGA 数学》§8.1 的射流给出 $K(s)=e^{-s^2}\mathbb E e^{sT}=1+s^3/3-s^4/4+O(s^5)$。代入 $s=\beta\sqrt v$，配分积分中对 $u$ 的变分便有零耦合项 $v^{3/2}/3$ 和关于 $\beta$ 的一次项 $-\beta v^2/3$。 [射流代数](https://github.com/the-omega-institute/trureturing-books/blob/74e53372782e78594192a0a4e943fdcf4141d5b6/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring)
+
+在 $\beta=0$，对任意三枚互异的 $x_i\in[15/8,5]$ 及严格正的概率权重，$\mathcal A(0;x,a)$ 都严格小于 $\mathcal A_5(0)\in(3\,811\,441.155351,\,3\,811\,441.155352)$（手工推导，`ARGUED`）。零耦合配分函数的三个极点和两个交错零点生成五个平方 Cauchy 列。用余子式消去这五列并选定余子式向量的符号后，若对所有 $j$ 有 $b_j+y>0$，附加速率 $y$ 的取值列留下 $\prod_i(y-x_i)^2$ 乘以严格正的因子。把 $v^{3/2}/3$ 写成带两项扣减的平移速率积分，两项扣减都被消去，剩下同号的曲率信号。
+
+对互异速率，先用 Borchardt 恒等式约去信号和噪声权重和共有的 Cauchy 行列式因子，其中含有速率合流时消失的 Vandermonde 因子。将约简后的两量同除以一次 Cauchy 矩阵删去第六行后的永久式，再各自除以相应的正合流极限。逐行比较及 $181$ 个有理闭盒给出归一化信号超过归一化噪声权重和的量严格大于 $r/2000$，其中 $r=\max_i(5-x_i)>0$。内点速率可以从下方任意逼近 $5$，所以 $\mathcal A_5(0)$ 正是零耦合局部放大率的上确界，前述统一常数须满足 $C\ge\mathcal A_5(0)$。 [完整推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242364436)
+
+在上端点的合流极限中，对整个 $0<|\beta|\le10^{-3}$ 有严格的二阶界（手工推导，`ARGUED`）
+
+$$
+0.159\beta^2<1-\frac{\mathcal A_5(\beta)}{\mathcal A_5(0)}<0.160\beta^2.
+$$
+
+合流时，在曲率列上加上 $\beta/3$ 倍的二阶速率导数列，消元后的信号保持原值，修正列关于 $\beta$ 的一次系数恰为零。用二十阶截断射流计算余子式的系数，再用拉普拉斯矩和加权级数范数控制实积分与行列式的余项。有理证书保证余子式和曲率信号保号，并在除以 $\beta^2$ 后仍给出严格余量，因此合流极限在整个窗口中于零耦合严格最大。 [射流代数](https://github.com/the-omega-institute/trureturing-books/blob/b0a22a8bfe4517c58a91aae98f7f38208adb1f4a/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring) · [完整推导与精确有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242521262)
 
 沿耦合改变基点时，固定三枚互异的内点补偿速率 $x_i\in(15/8,5)$ 和严格正的概率权重。混合列对 $\beta$ 的一次项为零。曲率列的 $-\beta v^2/3$ 项在消去混合方向后，由附加速率列在各 $y=x_i$ 处的二阶导数给出。每个导数含有 $\prod_{l\ne i}(x_i-x_l)^2$ 乘以严格正的因子，因而这一项使正的曲率信号随 $\beta$ 起初下降。于是 $\partial_\beta\log\mathcal A(0;x,a)>0$，充分小的正耦合会增大该混合自身的局部放大率（手工推导，`ARGUED`）。例如 $x=(2,7/2,19/4)$、$a=(1/5,3/10,1/2)$ 时，有理区间将零点斜率夹在 $(0.66109971477969,\,0.66109971477970)$ 内。 [完整推导与斜率复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242657644)
 
-沿 $x_i=5-hd_i$ 合流，固定互异的 $d_i>0$ 和严格正的概率权重，零点斜率除以 $h^4$ 趋于有限正值。合流曲线 $\mathcal A_5(\beta)$ 在 $0<|\beta|\le10^{-3}$ 上满足 $0.159\beta^2<1-\mathcal A_5(\beta)/\mathcal A_5(0)<0.160\beta^2$。利用这条曲线在零点的严格负二阶导数和混合列的合流延拓，对充分小的 $h>0$，该混合在此窗口内的唯一最大点为 $\beta_h>0$，且 $\beta_h/h^4$ 趋于有限正值。最大点带来的对数增益为 $O(h^8)$，而零耦合时距上端点极限的亏量至少为 $h$ 的一个正倍数，因此沿这类固定偏移族，$\mathcal A(\beta_h;x,a)$ 仍严格低于 $\mathcal A_5(0)$（手工推导，`ARGUED`）。 [合流曲线的二阶界](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242521262) · [固定偏移族的比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242657644)
+沿 $x_i=5-hd_i$ 合流，固定互异的 $d_i>0$ 和严格正的概率权重，零点斜率除以 $h^4$ 趋于有限正值。利用合流曲线在零点的严格负二阶导数和混合列的合流延拓，对充分小的 $h>0$，该混合在 $|\beta|\le10^{-3}$ 内的唯一最大点为 $\beta_h>0$，且 $\beta_h/h^4$ 趋于有限正值。最大点带来的对数增益为 $O(h^8)$，零耦合时距上端点极限的亏量至少为 $h$ 的一个正倍数。因此沿这类固定偏移族，$\mathcal A(\beta_h;x,a)$ 仍严格低于 $\mathcal A_5(0)$（手工推导，`ARGUED`）。 [固定偏移族的比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242657644)
 
-在上面的六点模型中，固定共同耦合 $|\beta|\le10^{-3}$，令 $x_i=5-r\xi_i$，其中 $0\le\xi_i\le1$、$\max_i\xi_i=1$，并固定概率权重 $a_i\ge0$、$\sum_i a_i=1$。每枚速率重复两次，用 Hermite–Newton 差商表示五个混合方向。记 $Z_j$ 为第 $j$ 点的配分函数，令 $X_j=(13/4)/(b_j+5)$，将读数变分的第 $j$ 行乘以 $Z_j^2 X_j^{-4}$。记 $S(r)$ 为五列消元后的曲率信号绝对值，$N(r)$ 为折回原读数坐标后的绝对余子式噪声权重之和。于是 $\mathcal A=N/S$，而 $F(r)=S(r)/S(0)-N(r)/N(0)$ 比较信号和噪声相对于合流端点的增长。对整个耦合窗口和 $0\le r\le1$，有 $F'(r)>0.00328$。其中 $9/10\le r\le1$ 上还有 $F'(r)>0.0811$。由 $F(0)=0$，当三枚速率都在 $[4,5]$ 且至少一枚小于 $5$ 时，得到 $\mathcal A(\beta;x,a)<\mathcal A_5(\beta)\le\mathcal A_5(0)$。重节点和零权处取保留五个混合列的差商延拓（手工推导，`ARGUED`）。 [径向界的推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7246536267) · [合流曲线的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242521262)
+还可以固定共同耦合 $|\beta|\le10^{-3}$，沿 $x_i=5-r\xi_i$ 改变速率，其中 $0\le\xi_i\le1$、$\max_i\xi_i=1$，并固定概率权重 $a_i\ge0$、$\sum_i a_i=1$。每枚速率重复两次，用 Hermite–Newton 差商表示五个混合方向，重节点和零权处取保留这五列的差商延拓。记 $Z_j$ 为第 $j$ 点的配分函数，令 $X_j=(13/4)/(b_j+5)$，将读数变分的第 $j$ 行乘以 $Z_j^2 X_j^{-4}$。记 $S(r)$ 为五列消元后的曲率信号绝对值，$N(r)$ 为折回原读数坐标后的绝对余子式噪声权重之和。于是 $\mathcal A=N/S$，而 $F(r)=S(r)/S(0)-N(r)/N(0)$ 比较信号和噪声相对于同耦合下合流端点的增长。
 
 合流点的一阶亏量只依赖两个量。令 $\Sigma=\sum_i(5-x_i)$、$\mu=\sum_i a_i(5-x_i)$，则当 $r=\max_i(5-x_i)\to0$ 时，一致地有
 
@@ -286,9 +302,11 @@ $$
 
 《OMEGA 数学》§8.1 的射流给出补偿形状因子与速率平移的系数。在差商基中，前四个混合列的一阶变动各可由下一列消去。在整个耦合窗口，有 $p_1\in(0.15979612,0.15979728)$、$q_1\in(-0.15639491,-0.15639469)$，且 $p_1+q_1>0.0034$。由 $0\le\mu\le r\le\Sigma$，一阶项严格大于 $0.0034r$（$r>0$）。 [一阶系数的推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242909893)
 
-加入附加速率列后，信号行列式在每枚速率上带有平方因子。在其中一枚速率处求二阶导数，仍留下与另外两枚速率的平方差，可控制一次耦合项。二次耦合项用平移积分估计，平方因子消去常数与线性扣减项，二次扣减使平移量趋于零时的积分保持可积。零耦合径向展开的前二十八阶由伯恩斯坦系数验证为正。将方向排为 $(1,s,t)$，其中 $s\le t$。按 $s$ 分段，带上端同时收紧差商矩和平方 Cauchy 尾界中的两枚速率因子，带下端通过 $s+t\ge2s$ 给出一、二阶导数余量。扣除耦合误差及径向尾项后，归一化信号的增长仍快于噪声。平方 Cauchy 分解与耦合矩界同时保证六个噪声余子式保号。
+对整个耦合窗口，$0\le r\le1$ 上有 $F'(r)>0.00328$，其中 $9/10\le r\le1$ 上还有 $F'(r)>0.0811$（手工推导，`ARGUED`）。由 $F(0)=0$，当三枚速率都在 $[4,5]$ 且至少一枚小于 $5$ 时，得到 $\mathcal A(\beta;x,a)<\mathcal A_5(\beta)\le\mathcal A_5(0)$。 [十分之九径向界的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7246012259) · [单位径向界的推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7246536267)
 
-对整个速率盒 $x_i\in[15/8,5]$，零耦合的平方 Cauchy 比较给出 $\log(\mathcal A_5(0)/\mathcal A(0;x,a))\ge r/(2000+25/8)$。差商延拓使亏量在整个速率盒的统一零点邻域内光滑。由紧性，亏量对耦合与速率亏量的混合偏导一致有界，因此耦合从零移到 $\beta$ 只造成 $O(|\beta|r)$ 的变动。故存在对速率与权重一致的 $\epsilon>0$，使 $\mathcal A(\beta;x,a)<\mathcal A_5(\beta)$ 在整个速率盒内的 $r>0$、$|\beta|\le\epsilon$ 上成立（手工推导，`ARGUED`）。整个速率盒与整个耦合窗口的联合比较，以及两组独立混合在该窗口内的最优全局常数，仍待判定。 [零耦合的严格比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242364436) · [近零耦合的一致比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242909893)
+加入附加速率列后，信号行列式在每枚速率上带有平方因子。在其中一枚速率处求二阶导数，仍留下与另外两枚速率的平方差，可控制一次耦合项。二次耦合项用平移积分估计，平方因子消去常数与线性扣减项，二次扣减使平移量趋于零时的积分保持可积。零耦合径向展开的前二十八阶由伯恩斯坦系数验证为正。将方向排为 $(1,s,t)$，其中 $s\le t$。按 $s$ 分段，带上端同时收紧差商矩和平方 Cauchy 尾界中的两枚速率因子，带下端通过 $s+t\ge2s$ 给出一、二阶导数余量。扣除耦合误差及径向尾项后，归一化信号的增长仍快于噪声。平方 Cauchy 分解与耦合矩界同时保证六个噪声余子式保号。 [径向导数的分段估计](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7246536267)
+
+还可以用较窄的耦合邻域覆盖整个速率盒 $x_i\in[15/8,5]$。零耦合时，平方 Cauchy 比较中的归一化噪声至多为 $1$。结合信噪差的 $r/2000$ 余量，得到 $\log(\mathcal A_5(0)/\mathcal A(0;x,a))\ge r/(2000+25/8)$。差商延拓使亏量在整个速率盒的统一零点邻域内光滑。由紧性，亏量对耦合与速率亏量的混合偏导一致有界，因此耦合从零移到 $\beta$ 只造成 $O(|\beta|r)$ 的变动。故存在对速率与权重一致的 $\epsilon>0$，使 $\mathcal A(\beta;x,a)<\mathcal A_5(\beta)$ 在整个速率盒内的 $r>0$、$|\beta|\le\epsilon$ 上成立（手工推导，`ARGUED`）。把同耦合比较推广到整个速率盒与整个 $|\beta|\le10^{-3}$ 窗口，以及确定两组独立混合在该窗口内的全局锐常数，仍待判定。 [零耦合的严格比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242364436) · [近零耦合的一致比较](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7242909893)
 
 **三阶曲率的有限误差（手工推导，`ARGUED`）。** 若 $\mathbb ET=0$ 且 $\mathbb ET^3\ne0$，即使两组混合的体积衰减速率分属不同中心，仍能在带噪读数中稳定地分辨 $u=\beta^3$。把补偿速率限制在任意预先固定的正紧区间 $[a,A]$，取任意 $2r$ 个互异的平移 $b_j>-a$。对两组各至多 $r$ 个原子的归一化正混合，只要两组耦合都充分接近零，就有 $\lvert u-u'\rvert\le C\|m-m'\|_\infty$。常数和零耦合邻域可对两组混合统一选取，涵盖速率任意靠拢和权重趋零。
 

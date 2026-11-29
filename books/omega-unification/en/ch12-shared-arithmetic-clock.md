@@ -228,19 +228,36 @@ S_W(x)&=-\frac{A_W(x)}{x^2}+2\int_x^\infty\frac{A_W(t)}{t^3}\,dt\\
 \end{aligned}
 $$
 
-When $H\ge2\pi$ and $L_H>E$, the strict distribution function is $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$ for $0<s\le1$, with $Q_H(0)=0$.
+To minimize the tail mass, place as much mass as possible at the cutoff and delay the next increase in the count as long as the lower bound permits. For $H\ge2\pi$ write $a=b_H/c$ and $A_\pm(t)=c\,m(t)\pm b_Ht$. Let $X\ge H$ solve $A_-(X)=A_+(H)$ on the increasing branch of $A_-$. This crossing exists because $A_-(H)\le A_+(H)$ and $A_+(H)\ge0$. Monotonicity gives $A_W(t)-A_W(H)\ge[A_-(t)-A_+(H)]_+$, where $[v]_+=\max(v,0)$. Integrating this count increment in the strict tail gives
+
+$$
+S_W(H)\ge 2\int_X^\infty\frac{A_-(t)-A_+(H)}{t^3}\,dt
+=\frac{c}{X}(L_X-a),\qquad M_H:=\frac{H}{X}(L_X-a)>0.
+$$
+
+Indeed $L_X-a=2+A_+(H)/(cX)$. This lower bound is attained among positive measures subject only to the two counting bounds on $[H,\infty)$. Put an atom of mass $A_+(H)$ at $H$, keep the count constant through $X$, then follow $A_-$. The increasing upper bound $A_+$ admits this construction, and the strict tail excludes the atom at the cutoff.
+
+When $a<L_H$ one can also bound the mass without solving for $X$. Keep only $t\ge qH$ in the integral of the count increment, where $q=(L_H+a)/(L_H-a)$, and bound the increment below by $A_-(t)-A_+(H)$. Integration gives
+
+$$
+\frac{HS_W(H)}{c}\ge
+\frac{(L_H-a)^2}{L_H+a}+\frac{2(q\log q-q+1)}{q^2}
+\ge\frac{(L_H-a)^2}{L_H+a}.
+$$
+
+The strict distribution function is $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$ for $0<s\le1$, with $Q_H(0)=0$.
 
 $$
 \begin{aligned}
-\left\|Q_H-P_H\right\|_\infty&\le\frac{2E}{L_H-E},\\
+\left\|Q_H-P_H\right\|_\infty&\le\frac{2E}{M_H},\\
 P_H(s)&=s+\frac{s\log(1/s)}{L_H}.
 \end{aligned}
 $$
 
-Here $P_H(s)=sL_{H/s}/L_H$ increases from $0$ to $1$, using its continuous extension at $s=0$. After normalization the error numerator is $s\delta_{H/s}-P_H(s)\delta_H$, and the denominator is at least $L_H-E$. The supremum distance to a continuous comparison function is the same for the strict and inclusive distribution functions. The Kolmogorov distance $D_H$ to the uniform law therefore satisfies
+Here $P_H(s)=sL_{H/s}/L_H$ increases from $0$ to $1$ on $[0,1]$, using its continuous extension at $s=0$. After normalization the error numerator is $s\delta_{H/s}-P_H(s)\delta_H$, and the denominator $HS_W(H)/c$ is at least $M_H$. When $L_H>E$, the partial summation estimate also gives the simpler lower bound $L_H-E$. The supremum distance to a continuous comparison function is the same for the strict and inclusive distribution functions. The Kolmogorov distance $D_H$ to the uniform law therefore satisfies
 
 $$
-\left|D_H-\frac{1}{eL_H}\right|\le\frac{2E}{L_H-E}.
+\left|D_H-\frac{1}{eL_H}\right|\le\frac{2E}{M_H}.
 $$
 
 **First-order bias averaged over cutoff heights (`ARGUED`).** The linear counting remainder for the fixed Chapter 2 Haar window, derived below, supplies a constant $E$ with $|\delta_x|\le E$ for all sufficiently large $x$. Choose $X>1$ so this bound holds for $x\ge X$ and $L_X>E$. Write $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$. For $0<s\le1$ put $u=\log(1/s)$. The ratio of tail masses gives the identity
@@ -268,6 +285,23 @@ $$
 
 where $G=\sum_{k\ge0}(-1)^k/(2k+1)^2$ is Catalan's constant. This coefficient also bounds $\limsup_{H\to\infty}L_H(K_H-\pi/4)$ from below. [Geometric cutoffs and a counterexample for the pointwise coefficient](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7240605519)
 
+**Recovering the first-order distribution from the unit-scale clock (`ARGUED`).** If $L_H(K_H-\pi/4)$ converges through all real cutoff heights $H\to\infty$, the logarithmic average above fixes its limit at $C=G-\pi/4$. This one reading as a function of height also determines the first-order bias at every radial threshold. Write $p(s)=s\log(1/s)$ with $p(0)=0$, and take $a=E/L_X<1$. The largest clock and distribution errors over all $H\ge X$ satisfy
+
+$$
+\begin{aligned}
+\eta_X&=\sup_{H\ge X}|L_H(K_H-\pi/4)-C|,\\
+\Delta_X&=\sup_{H\ge X,\,0\le s\le1}|L_H(Q_H(s)-s)-p(s)|,\\
+\eta_X&\le \Delta_X/2,\qquad
+(1-a)\Delta_X\le \frac{2(1+a)}{C}\eta_X+(2+1/e)a .
+\end{aligned}
+$$
+
+The first bound follows by integrating against $-f'$. The reverse bound uses readings at different heights. Put $y=\log H$ and $g(y)=\delta_H$. Substitute $s=e^{-u}$ in the tail-mass identity and integrate against $-f'$. The resulting kernel $k(u)=2e^{-3u}/(1+e^{-2u})^2$ has first moment $C$. The weighted difference $r(y)=\int_0^\infty k(u)(g(y+u)-g(y))\,du$ equals $(L_H+\delta_H)(K_H-\pi/4)-C$, so $\|r\|_\infty\le(1+a)\eta_X+aC$ on $y\ge\log X$.
+
+Write $B(u)=\int_u^\infty k(v)\,dv$. Since $(\log k)'\le-1$, we have $B\le k$, and $\int_0^\infty B=C$. With $J(y)=\int_0^\infty B(u)g(y+u)\,du$, exchanging integrals gives $J(y+h)-J(y)=\int_y^{y+h}r(t)\,dt$, including at jumps. Subtract the defining equations for $r$ at two points a distance $h\ge0$ apart and split the kernel into $k-B$ and $B$. The first part is nonnegative with mass $\int_0^\infty k-C$. The second gives the increment of $J$. Taking suprema and moving the first term to the left gives $C\sup_y|g(y+h)-g(y)|\le(h+2)\|r\|_\infty$. Substitute this in the tail ratio and use $e^{-h}(h+2)\le2$ and $p(s)\le1/e$ to obtain the reverse bound.
+
+For fixed $E$, we have $a\to0$ as $X\to\infty$. Thus pointwise convergence of the scaled clock bias through all cutoffs is equivalent to uniform convergence of the scaled distribution bias to $p(s)$, in which case $L_HD_H\to1/e$. Establishing this pointwise limit for the actual Haar window remains open. At a single cutoff, adding an atom whose kernel value equals the old mean preserves the reading and introduces a jump in the distribution. [Cutoff estimate and reproducible one-cutoff example](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7244192850)
+
 For all positive zeros without phase filtering, the counting estimate of Hasanalizade, Shen, and Wong gives for $t\ge e$
 
 $$
@@ -284,7 +318,7 @@ $$
 0.0283138<D_H<0.0283806.
 $$
 
-This benchmark uses the full spectrum without phase filtering. For the fixed Haar window of Chapter 2, [Appendix C](appendix-c.md) initially gives $b_H=10^9$ under RH (subsequently sharpened to $1.2\times 10^7$ and $22{,}000$ in [Appendix C](appendix-c.md#bounds-for-the-brackets-and-fourier-sums)), valid for $H\ge1$. Even with $b_H = 22{,}000$, $L_H>3b_H/c$ requires $\log(H/(2\pi)) > 264{,}000\pi^2 - 1 \simeq 2{,}605{,}574.56$, far above the whole-spectrum example $H=10^6$. [Hasanalizade, Shen, and Wong, Counting zeros of the Riemann zeta function (2022), Corollary 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
+This benchmark uses the full spectrum. For the fixed Chapter 2 Haar window under RH one may take $b_H=5400$ for every $H\ge1$. Substituting $c=1/(4\pi^2)$ gives $a=21{,}600\pi^2$. The strict tail mass is therefore at least one sixth of the leading term $cL_H/H$ when $L_H\ge43{,}200\pi^2$, and at least one third when $L_H\ge64{,}800\pi^2$. These fractions correspond to $a/L_H\le1/2$ and $a/L_H\le1/3$, respectively. [Explicit remainder in Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) · [Hasanalizade, Shen, and Wong, Counting zeros of the Riemann zeta function (2022), Corollary 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
 
 **The windowed reading at $H=100$ (`CERT / ARGUED`).** Write $s=H/\gamma$. A uniform $s$ gives the unit-scale kernel $(1+s^2)^{-1}$ a mean of $\pi/4$. For the actual phase window of Chapter 2, interval arithmetic and the full-spectrum tail estimate give
 
@@ -421,9 +455,9 @@ Placing this chapter's quadratic resolvent clock alongside the Type $\mathrm{II}
 
 2. **Affiliated-Operator Type $\mathrm{I}$ Dichotomy, Positive Projection Floor, and Conditional Link to Chapter 14's Memory-Rank Staircase (ARGUED / MODEL).** Conversely, a strictly positive floor $\theta_{\min} > 0$ on traces of nonzero projections in a finite factor of trace mass $T$ forces repeated orthogonal splitting to terminate and collapses the factor to Type $\mathrm{I}_N$ with $N \le \lfloor T/\theta_{\min}\rfloor$. Distinguishing the *intrinsic* semifinite factor trace $\tau$ from the *ordinary* Hilbert-space trace $\operatorname{Tr}_{\mathcal{H}}$ sharpens the physical criterion (tracking issue `#2894`): an intrinsic finite partition function $\tau(e^{-\beta H}) < \infty$ does **not** exclude diffuse factors (holding automatically in Type $\mathrm{II}_1$ and for $H = 1\otimes\operatorname{diag}(n)$ in Type $\mathrm{II}_\infty$ $\mathcal{R}\overline\otimes\mathcal{B}(\ell^2)$), whereas a single nonzero finite-rank spectral projection $P_E = \mathbf{1}_{[0,E]}(H)$ of an *affiliated* $H \ge 0$ (in particular compact resolvent or finite ordinary Gibbs trace $Z(\beta) = \operatorname{Tr}_{\mathcal{H}}(e^{-\beta H}) < \infty$) forces $M = \mathcal{B}(\mathcal{K})\otimes I_{\mathcal{L}}$ to be Type $\mathrm{I}$ with $\dim\mathcal{L} < \infty$ and $\operatorname{rank} P_E \le \lfloor e^{\beta E} Z(\beta)\rfloor = \lfloor\exp(S + \beta(E-\overline E))\rfloor$ (in the Gibbs state). Likewise, for an affiliated $H = h\otimes I_{\mathcal{L}}$ and $\Omega \ne 0$ (Schmidt operator $S_\Omega$), the Buchholz–Wichmann map $\Theta_\beta(a) = e^{-\beta H}a\Omega$ fails compactness on every diffuse factor, and on Type $\mathrm{I}$ is compact iff $e^{-\beta h}$ is compact, nuclear iff both $e^{-\beta h}$ and $S_\Omega$ are trace class, and has finite ordinary Gibbs trace iff additionally $\dim\mathcal{L} < \infty$ (whereas an external $H$ can be nuclear even on a diffuse factor). On the state side, Type $\mathrm{II}_1$ admits no pure normal states, and $d_N \otimes p/s$ preserves all $M_N$-clock readings $F(j)$ while shifting intrinsic entropy by $\log s \to -\infty$ (though matching *all* full-factor replica moments $\tau(d^j)$ locks the entropy). Whenever an identified physical observer sector embeds the entire auxiliary memory into $P_{E_{\max}}\mathcal{H}$, the ordinary-trace ceiling confronts [Chapter 14](ch14-624-channels-and-memory-rank.md)'s inclusive memory-rank staircase $r(D)$ directly: minimum Hilbert-space capacity $\log r(D)$ climbs from $2.9444\,\mathrm{nats}$ ($4.2479\,\mathrm{bits}$, harmonic ground-edge critical $\beta\Delta = 0.05407$) at $r(1568) = 19$ through $3.1781\,\mathrm{nats}$ at $r(392) = 24$ and $[3.3673, 3.4340]\,\mathrm{nats}$ at $r(56)\in[29,31]$ to $3.6376\,\mathrm{nats}$ ($5.2479\,\mathrm{bits}$, $\beta\Delta = 0.02667$) for the fixed old block $r = 38$, generating a falsifiable exclusion whenever $r(D)$ exceeds the physical rank ceiling (deriving that physical sector identification and full-memory embedding from shell–Regge dynamics remains open, OPEN).
 
-### 12.4.2 Hadamard–Stieltjes Subexponential Rigidity, Sharp Quadratic Slow-Clock Defect $\alpha_*(b) = 2$, and $22{,}000\,T$ Haar Bound {#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening}
+### 12.4.2 Hadamard–Stieltjes Subexponential Rigidity, Sharp Quadratic Slow-Clock Defect $\alpha_*(b) = 2$, and the Fixed Haar Window Count {#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening}
 
-Three independent analytical theorems sharpen Sections 12.1–12.4.1, close the $b = 3/8$ slow-clock endpoint gap down to the sharp polynomial exponent $2$, and slash the RH Haar constant by more than $45{,}000\times$ relative to Appendix C's original $10^9 T$ (tracking issues `#2732`, `#2894`):
+The three estimates below constrain clock weights asymptotically, give the sharp polynomial exponent $2$ at the $b=3/8$ endpoint, and bound the fixed Haar window count at every height.
 
 1. **Hadamard–Stieltjes Clock Representation, Subexponential-vs.-Power-Law Flavor Contrast, and Exact 44-Bit Threshold (ARGUED / NUM / OPEN).** Under RH, the paired $\xi$-product yields the exact Stieltjes representation $T_j = \int_0^1 k_j(y)\,d\mu_\xi(y)$ on atoms $y_n = (1 + \gamma_n^2)^{-1}$ weighted by $\gamma_n^{-2}/S_2$ ($S_2 = \sum_{\gamma_n>0} \gamma_n^{-2} = 0.023104993115\ldots$). On the cleared clock span $\mathrm{span}(D_m, D_m k_1, \dots, D_m k_m) = \mathbb{R}_m[y]$, Gauss–Radau/Lobatto endpoint quadrature defines the exact endpoint capacity $W_m = \min_{\deg p\le n,\,p(0)=1}\int p(t^2)^2/B_m(t)\,d\mu(t)$ ($\log R_{\min}(m) = -\log W_m + O(1)$), and the explicit rational flavor dual $L(x) = g(x) + S(x)\bigl((R_m - 1)G + \sum_i \kappa_i/(1 + \ell_i x)\bigr)$ proves exact relaxed efficiency thresholds through $m = 60$ ($R_5 = 18.496843$, $R_{41} = 1.013487\times 10^{42}$, $R_{60} = 1.253160\times 10^{58}$; the ratios $\log R_{\min}(m)/m$ peak at $m = 26$ with $2.44790$ across $20 \le m \le 30$ and decrease across the listed values from $m = 30$ to $60$). Combining Littlewood's conditional $S(T) = O(\log T/\log\log T)$ zero-gap bound with explicit rational pole-block test functions settles the exponential-growth question in the **negative**, proving under RH (for the stationary flavor relaxation):
 
@@ -441,6 +475,6 @@ $$
 
 (passing from the directed net of finite nondegenerate symplectic restrictions to the von Neumann closure by Araki martingale convergence and normal-channel data processing). Conversely, a two-label modular mixture with a Gaussian clock (position variance $\varepsilon^{-2}$) yields the conditional mutual information lower bound $\liminf_{\varepsilon\downarrow 0} \mathcal{R}_{f_\varepsilon}/\varepsilon^2 \ge \bigl[1 - \frac{1-\kappa^2}{\kappa}\operatorname{arctanh}\kappa\bigr]\frac{d^2}{2p(1-p)} > 0$ ($\kappa = e^{-2}$) for every nonzero Hilbert–Schmidt Gaussian defect—including an explicit full-line witness achieving exact $\Theta(\varepsilon^2)$ (lower coefficient $> 7.6976\times 10^{-5}$), an exact one-oscillator squeezed-vacuum limit $\mathcal{R}_{f_\varepsilon}/\varepsilon^2 \to 4/9$, and **both** the 4D ($ZK_1(Z)-2K_0(Z)$) and 5D ($e^{-Z}(Z-2)/\sqrt{y}$) massive scalar null-diamond kernels at every fixed $M > 0$ (both of which have exact maximal open strip half-width $b_{\max} = 1/2$ and vanish identically at $M = 0$). This pins down the sharp polynomial exponent **$\alpha_*(b) = 2$** everywhere on $b \in (1/4, 1/2]$ (whether the single logarithm is removable in general or for the physical scalar kernels remains `OPEN`).
 
-3. **Extended Haar Census and $45{,}454\times$ Sharper Explicit RH Linear Constant $22{,}000\,T$ (ARGUED / CERT / NUM / OPEN).** Extending the numerical check of [@prob-ou-ch12-windowed-haar-rate] across the first $25{,}000$ Odlyzko ordinates confirms `1635 / 10113` on $(100, 10000]$ (supremum `0.0205536595` approaching zero `#93` from below), lowers the supremum on $[10000, 21942]$ to `0.003016215` (immediately right of zero `#11947`), records `1565 / 10000` on the remote block $[10^{12}+1, 10^{12}+10000]$ under Odlyzko's published $10^{-8}$ tolerance (minimum safety margins $6.94\times 10^{-6}$ / $1.02\times 10^{-5}$), and encloses $0.1629828 < D_{100} < 0.2237214$. In [Appendix C](appendix-c.md#bounds-for-the-brackets-and-fourier-sums), replacing the $10^6$ Landau prefactor by an unconditional $5{,}000$ ($T \ge 2$), optimizing the 32-embedding prime-valuation frequency separation ($A = 32\log 3 + 72\log 17 < 240$, expanding the $\log T \ge 10{,}000$ bandwidth from $\lfloor\log T/12000\rfloor$ to $\lfloor\log T/500\rfloor$), and tightening the 4D boundary tube bound from $42r$ to $14r$ slashes the global RH bound from $10^9 T$ (and the intermediate $1.2\times 10^7 T$) by a further $545\times$ to **$|A_W(T) - c\,m(T)| \le 22{,}000\,T$** ($T \ge 1$), certifying every starting height with $\log(H/(2\pi)) > 264{,}000\pi^2 - 1 \simeq 2{,}605{,}574.5619$ (sufficient decimal threshold $2{,}605{,}574.57$), while the strict all-height $H = 100$ inequality remains open (OPEN).
+3. **Finite census and all-height error for the Haar window (ARGUED / CERT / NUM / OPEN).** Extending the numerical check of [@prob-ou-ch12-windowed-haar-rate] across the first $25{,}000$ Odlyzko ordinates confirms `1635 / 10113` on $(100, 10000]$ (supremum `0.0205536595` approaching zero `#93` from below), lowers the supremum on $[10000, 21942]$ to `0.003016215` (immediately right of zero `#11947`), records `1565 / 10000` on the remote block $[10^{12}+1, 10^{12}+10000]$ under Odlyzko's published $10^{-8}$ tolerance (minimum safety margins $6.94\times 10^{-6}$ / $1.02\times 10^{-5}$), and encloses $0.1629828 < D_{100} < 0.2237214$. Under RH the hand derivation gives $|A_W(T)-c\,m(T)|\le5400T$ for all $T\ge1$. At $H=100$ the tail mass has an explicit positive lower bound. Whether the supremum of the normalized count error over the entire remaining height range is strictly below $cL_{100}/3$ remains open. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums)
 
 Taken together, the shared arithmetic clock acts as an unforgiving caliper: it eliminates naive power laws, monotone efficiencies, Gaussian determinants, Gibbs triangle weights, short walks, and single-shot post-selection as dynamical origins of the three-band spectrum, while the calibrated eight- and 23-zero supports stay pinned between a rigid 35-bit seventh-time prediction and a held-out $\mathrm{CP}$ deficit of at least $5.57\%$ ($6.0833\%$ on the eight-zero support, a property of that list which another set of eight zeros lowers below $10^{-6}$; the lower end on 23 zeros once the sixth time and the $|V_{cb}|^2$ offset are fixed, where the deficit is forced by the specified offset). Since external probability reweighting breaks at every turn, we must pivot inside the shell itself: can an intrinsic Wilson action built directly from the $529$ triangular plaquettes of the 19-point shell pull the dual clocks into a joint three-window flavor vacuum by pure energy minimization? That steep winding staircase is the subject of [Chapter 13](ch13-winding-ladder-and-joint-vacuum.md).

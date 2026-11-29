@@ -54,6 +54,14 @@ $$
 
 原壳的热平衡能否选出这十四枚零点？给前 $N$ 枚正黎曼零点相同的计数权。在每个高度 $h_j$ 上，取原十九站磁拉普拉斯在荷 $q\in\{0,1,-4,2,-3,6\}$ 下的热迹 $\operatorname{Tr}e^{-tL_q(h_j)}$。用各高度共用的非负权混合荷与逆温度 $t\ge0$，再对各高度归一化。在所有 $N\ge36$ 的前缀与这些热混合中，前十四枚的总占据概率最大约为 45.28133%。只有恰取前 36 枚、单取荷 2 并集中在唯一的热时间 $t\approx3.40584$ 时才达到这个值。若 $14\le N\le35$，荷 2 在第十四枚的基态能量严格低于该前缀的其余各枚，单取此荷并降温，就能使第十四枚自身的占据概率趋于 1。原作用怎样选出前十四枚并赋予等权，仍待解释。 [零点热占据的谱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/fe9c4139476514c9361752a06b097e65c009747f/experiments/ch39-omega-research/replay/ch39-fourteen-thermal-occupation.py) · [热占据最大值与取等条件](https://github.com/the-omega-institute/trureturing-experiments/blob/c769c557c681b714cede5abd38a5e5da5b8aa928/experiments/ch39-omega-research/replay/ch39-fourteen-thermal-maximum.py)
 
+把截止推向无穷，首先要问所有正零点上的权重能否求和。在裸平方质量为 1 的单代费米模型中，取前 $N$ 枚零点等权计数，按逐站颜色约束投影后的费米迹赋权。只要色型先验在各高度共用，即使随 $N$ 重新选定，任一固定有限零点集的占据仍随 $N\to\infty$ 趋于零。[有限截止占据界](https://github.com/the-omega-institute/trureturing-experiments/blob/e5e981a62a1b2828bc5be73da7ab4a30b9fe6494/experiments/ch39-omega-research/replay/ch39-canonical-height-cutoff.py#L12)
+
+三条极点辐边提供了另一种制备。原十九站壳在高度 $h$ 将这三条边的电导从 1 减为 $1-\delta_h$，其中 $\delta_h=(23/25)2^{-20}/(h^2+\alpha)$，$\alpha=30+1/4+2/15$。在边关联物质作用中取两份完整世代，共同裸平方质量为 $M>0$。每份选一个无迹整数色三元组，两组三元组的平方范数之和取 60，按两份的次序及各自不同的颜色排列计重。在同一高度、同一色型下，取三十个物质分量的行列式乘积，以满电导的值减去三条边按原图软化后的值，作为这一设置的权重。对边集展开行列式乘积，含软边共 $k$ 次的项在差值中留下因子 $1-(1-\delta_h)^k$。各项系数非负，含软边的项给出严格正的响应。固定 $M$ 时，所有设置的总响应以一个与高度无关的常数乘 $\delta_h$ 为上界，因而可在全部正零点上归一化。[软辐边行列式差与全谱尾界](https://github.com/the-omega-institute/trureturing-experiments/blob/d0ce7289633623ca7aef40c48e3b741918b4b11a/experiments/ch39-omega-research/replay/ch39-soft-spoke-height-law.py#L13)
+
+按重数计正零点高度，令 $S_\alpha=\sum_{h>0}(h^2+\alpha)^{-1}$。经典黎曼猜想与完成函数 $\xi$ 的对称乘积给出 $S_\alpha=\xi'(1/2+\sqrt\alpha)/(2\sqrt\alpha\,\xi(1/2+\sqrt\alpha))$。当 $M\to\infty$，归一化的高度分布依总变差收敛到 $1/[S_\alpha(h^2+\alpha)]$，前十四枚的总占据趋于 **62.3421852361%**。
+
+这一行列式差记录两份中至少一份发生软边删除。固定高度及色型，若两份探针独立标记删除，实验也可以只记录两份均有删除的事件。将色型求和后，随裸平方质量 $M$ 从零增大，两种读数的最高占据都依次从第 3 枚移到第 2 枚，再到第 1 枚。前一读数的两次换位约在 $M=1.80268,3.56721$，后一读数约在 $M=1.00623,1.88434$。每个临界质量上恰有相邻的两枚并列。因此在同一 $M=3/2$，记录至少一份删除时第 3 枚最可能，要求两份均有删除时第 2 枚最可能。由原作用选出物质探针、色迹条件和可观测的删除事件，并让同一高度律满足全书四个统一问题，仍是开放问题。[全正质量的众数与换位证书](https://github.com/the-omega-institute/trureturing-experiments/blob/2bbb2b67b122de27d3ba0ada4204790af5ee4e53/experiments/ch39-omega-research/replay/ch39-soft-spoke-mass-modes.py#L97)
+
 两只钟也可以由同一个黎曼零点的高度驱动。只取单位模的边相位，在十九站壳的所有简单三角环与四边环上，荷 1 至 11 共产生 84 个非零复谐波（共轭成对计一次）。要用同一组零点概率把各环的这些分量同时平均为零，最高零点编号至少须为 275。一个整系数三角多项式在前 274 枚正零点处取值全为正，而谐波全消去时它的均值应为零。加入第 275 枚后，Arb 区间求解验证了一个精确解，在其中 169 枚零点上赋予严格正权。这里的概率按消去条件选取，其动力学来源仍待解释。 [实际零点上的短环相位平均](https://github.com/the-omega-institute/trureturing-experiments/blob/d5bc784991cf5f55692789b784c713e7102a30c3/experiments/ch39-omega-research/replay/ch39-actual-clock-face-cutoff.py)
 
 若按原十九站磁拉普拉斯 $L_q$ 逐边传播，一步取 $P_q=I-L_q/36$，在同一制备下用两绕返回减去一绕返回并合计所有起点，得到 $D_k=\operatorname{Tr}(P_2^k-P_1^k)$。荷一目标要求负号，而 $D_0=D_1=D_2=0$，从第三至第十一步即使任意选取两钟相位也始终为正。首次能取负的是第十二步，第 396 个正零点就给出一例。在证书所列的另六个零点高度上，任意非负混合高度、热时间或传播步数，即使各高度分别选权，也达不到所需负号。在其中第 2,346,228 个零点，即便按任意经典概率选择起点，仍得不到负号。若预先按选定的概率和相对正负号制备实两站叠加态的混合，一步传播即可得到五场目标方向的同一个正倍数。原作用仍须选出这些制备权。 [全相位步数界与六高度全时核验](https://github.com/the-omega-institute/trureturing-experiments/blob/6f7a975ec769527cc54aa000ce29b06d06a52102/experiments/ch39-omega-research/replay/ch39-native-winding-heat-order.py) · [单站概率与两站干涉](https://github.com/the-omega-institute/trureturing-experiments/blob/6a73fcb699e6399e04aae3333d05cbb55a9fd01c/experiments/ch39-omega-research/replay/ch39-native-winding-preparation.py)
@@ -409,6 +417,14 @@ $$
 
 写等预算边界的深度为 $q=u^2H(u)$，其中 $u=s-s_*$。用《OMEGA 数学》的有限卷积与零常数项复合，逐阶消去三个剩余矩，得到边界的五阶射流。它的区间界给出 $Z(u)=u\sqrt{H(u)}$ 的逆位移 $\psi$ 满足 $\psi''>0$、$\psi'''>0$。令 $z=\sqrt q$，则 $\psi(\pm z)$ 的平均值为正，半差严格大于二次参照的 $\psi'(0)z$。因此实际切片的指数差等于较大的均值因子乘较大的双曲正弦。定量界来自这两项的导数上下界。沿深度积分给出 $0.4608<(A_x-A_{x,2})/(J_*\delta^{5/2})<0.5156$，适用于 $0<\delta\le\rho_*$。最深切片取自 $x_4=1$ 的连续闭包。在最高预算处，$\rho_*\approx4.679656772\times10^{-6}$，用原热响应直接二分得闭包切片的归一化差位于 $(1.22010471100,1.22010471106)$。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [区间证书与原矩复算](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7247111259)
 
+预算扩至 $B\in[1\,030\,993.790,1\,030\,994.000]$ 时，仍能用各自峰值处的二次参照比较全部切片。**手工推导与有向区间计算。** 在每个预算的完整边界上，逆位移满足 $1.004<\psi''<1.042$ 与 $0.247<\psi'''<0.717$。因此对 $0<q\le\rho_*$ 有 $1.119<D(q)/(J_*q^{3/2})<1.328$，进而对 $0<\delta\le\rho_*$ 有 $0.4476<(A_x-A_{x,2})/(J_*\delta^{5/2})<0.5312$。
+
+为在变动的预算下比较同一阶导数，先用垂直代价斜率把每个预算格的射流夹到实际等预算图附近，再以六阶系数控制五阶系数从格中点到两端的变化。写 $G(u)=\rho_*-g(s_*+u)=u^2H(u)$，则 $H'''/3!$ 是五阶系数沿峰值到所取点的位移按密度 $20(1-v)v^3$ 作的平均。这个平均给出 $Z=u\sqrt H$ 的逆函数公式中的统一正下界 $3(Z'')^2-Z'Z'''>0.1968$。在中间预算 $B=1\,030\,993.895$ 处，以原热响应直接二分，闭包切片的归一化差在 $(1.220177235928,1.220177235932)$ 内。 [统一导数界与原矩复算](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7247609841)
+
+在同一谱、配对与五矩条件下，固定较大的预算 $B=1\,030\,994.000$，可以用逆位移的凸性控制整个可行边界。**手工推导与有向区间计算。** 令 $u=s-s_*$，将等预算边界的深度写成 $G(u)=\rho_*-g(s_*+u)=u^2H(u)$。有限射流把三个剩余矩逐阶消去。先用代价的垂直单调性把区间收紧到实际边界附近，再用六阶格约束五阶导数在格内的变化。因为 $H(u)=\int_0^1(1-v)G''(vu)\,dv$，五阶导数界控制 $Z(u)=u\sqrt{H(u)}$ 的三阶导数。由此得其逆位移 $\psi$ 满足 $1.016<\psi''<1.030$、$0.0294<\psi'''<0.947$，覆盖从阈值到 $x_4=1$ 连续闭包的两侧。
+
+在深度 $q$ 处，$\psi''>0$ 抬高两端位移的均值，$\psi'''>0$ 增大两端位移的半差。两者分别经指数与双曲正弦进入同一平方截止面积元下的切片差，给出 $1.065<D(q)/(J_*q^{3/2})<1.385$。归一化面积差相应介于 $0.4260$ 与 $0.5540$，适用 $0<\delta\le\rho_*$。这一预算的最大深度约为 $8.300830822\times10^{-5}$。直接用原热响应二分闭包切片，归一化差在 $(1.220249763881,1.220249763884)$ 内。 [推导、区间证书与原矩复算](https://github.com/the-omega-institute/trureturing-books/issues/2822#issuecomment-7247335283)
+
 若要求移动截止时牛顿标定始终精确等于 $K=1$，真空读数还能翻负吗？固定这些驻定解的有符号权重 $p_j$，记单点牛顿、真空响应为 $k,w$，则 $K=\sum_jp_jk(x_j)$、$W=\sum_jp_jw(x_j)$，沿标定面有 $C=W$。在对数坐标 $u_j=\log(x'_j/x_j)$ 中，记 $a_j=p_jDk(x'_j)$、$b_j=p_jDw(x'_j)$，其中 $D=x\,d/dx$。在内部正规点 $a\ne0$，允许的速度满足 $a\cdot v=0$。各坐标限速 $|v_j|\le1$ 时，最大的一阶真空下降率为 $\min_\lambda\sum_j|b_j-\lambda a_j|$。任取 $\lambda$ 即给出上界。取 $b_j/a_j$ 按 $|a_j|$ 加权的中位数（仅计 $a_j\ne0$），令非零剩余量对应的速度取其符号的相反数，中位数处的速度即可补足约束并达到上界。
 
 当一阶最优速度刚好触及盒面时，二阶补偿只能向盒内移动。把 $a,b$ 固定在起点，记 $S=\min_\lambda\sum_j|b_j-\lambda a_j|$，$F_*=\{v\in[-1,1]^n:a\cdot v=0,\ b\cdot v=-S\}$，并记 $\mathcal M=[\lambda_-,\lambda_+]$ 为全部加权中位数构成的区间。若 $a\ne0$ 且 $K,W$ 三次连续可微，半径 $r$ 的原盒内、沿 $K=1$ 的最小真空读数仍展开为 $c-Sr+Br^2+O(r^3)$。二阶系数为
@@ -571,6 +587,19 @@ K_c&=\lim_{\eta\downarrow0}\frac{\omega_{s_c}(\eta)}{\sqrt{\eta}}\\
 $$
 
 在 $a$ 和 $s_c+h$ 放置两层，调节权重，使归一化热迹和真空读数相对于参考层的差分别为 $-\varepsilon$ 和 $+\varepsilon$。当 $h\downarrow0$ 时，这些对照谱的比值趋于 $K_c$。热迹偏低时，承载重侧位移的权重会减少轻侧可用的权重。对轻侧位移使用带该权重的 Cauchy–Schwarz 界，就能抵消热迹偏低带来的增量。随着 $\delta\downarrow0$，$K_c=\Theta(\delta^{-1/2})$。 [临界展开](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7241441212) · [固定接触层的锐常数](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7241652592) · [全误差锐界的手工推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7241841089)
+
+**多层谱的最后一次热迹应取在哪里？** 仍取零裸真空项，两谱均为平方质量带 $[0,Z]$ 上的概率测度。参考谱恰占 $d\ge2$ 个不同内层。固定真空积分 $F(u)$ 和 $0<v_1<\cdots<v_{2d-2}\le u$ 处的热迹，再在 $v>v_{2d-2}$ 处测一次热迹。与单层情形一样，能否识别每一份参考谱取决于一个固有时均值。此时先前的热迹读数改变了均值的权重。令
+
+$$
+w(t)=\frac{1}{t^2}\prod_{j=1}^{2d-2}(t-v_j),\qquad
+R(z)=\frac{\int_u^\infty t\,w(t)e^{-tz}\,dt}{\int_u^\infty w(t)e^{-tz}\,dt}.
+$$
+
+识别每一份上述参考谱的充要条件是 $v\le R(Z)$。例如 $u=7/2$、$Z=5$、$(v_1,v_2)=(1,3)$ 时，阈值约为 $3.74756038$。取 $v=4$，在五个平方质量 $b+j\log 2$（$0\le j\le4$）上分别放置带号重数 $(1,-27,202,-432,256)$。以 $X=2^{-t}$ 为变量，其热迹差是 $e^{-bt}$ 乘以 $256(X-1)(X-1/2)(X-1/8)(X-1/16)$。因此正负两侧各有 $459$ 个态，三次热迹都相同。真空积分差在 $b=1.63043661513$ 和 $1.63043661514$ 处异号。两者之间有一个平移量使两层谱和三层谱的真空读数也精确相同。各自除以总态数后，额外热迹 $H(2)$ 在三层侧高出约 $0.0000940071$。
+
+**手工推导。** 记 $S=\{0,v_1,\ldots,v_{2d-2},v\}$。算子 $L=\prod_{s\in S}(\partial_z+s)$ 消去已知总权的常数行和所有热迹行，留下 $LB(u,z)=\int_u^\infty(t-v)w(t)e^{-tz}\,dt$。$R'(z)$ 是相应方差的相反数。若 $v\le R(Z)$，则 $LB$ 在开区间严格为正。用 $S$ 对应的 $2d$ 个指数函数在每个参考质量处插值 $B$ 的值与一阶导数。除去一个指数因子再求导，逐次使用 Rolle 定理，可知 $k$ 项非零指数和按重数至多有 $k-1$ 个零点，故插值唯一。若余差在所指定的二重零点外另有零点，或其中一个零点的重数更高，由 $\partial_z+s=e^{-sz}\partial_z e^{sz}$ 逐次应用 Rolle 定理，就会得到 $LB$ 的一个内点零点。因此余差在支撑外严格同号。读数相同迫使对照谱只占这些质量，再由指数行确定权重。
+
+若 $v>R(Z)$，由于 $w(t)\sim t^{2d-4}$，当 $z\downarrow0$ 时归一化权重移出每个有界区间，故 $R(z)\to\infty$。于是 $LB$ 在两个内点异号。把 $\prod_{s\in S}(X-e^{-hs})$ 的升幂系数依次放在 $b+jh$，就能在任意平移量 $b$ 下保持总权和全部热迹配平。对固定 $b>0$，真空差除以 $h^{2d}$ 后趋于 $LB(u,b)$，因为积分内每个因子 $(e^{-ht}-e^{-hs})/h$ 趋于 $s-t$，绝对值至多为 $|t-s|$。取充分小的 $h>0$，网格在带内，两处真空差仍异号。平移至一个零点，交错系数的两侧就给出读数相同的 $d$ 层谱和 $d+1$ 层谱。[插值推导、区间夹逼与独立积分复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7246767765)
 
 **固定整数重数的锐界（`ARGUED`）。** 参考谱各质量层有正整数个态，对照谱也允许任意正整数重数。按平方质量递增排列参考谱的正质量层。设其中 $h$ 层有至少两个态，其余是单态层。用这 $h$ 层隔开单态层，得到长度依次为 $\ell_0,\ldots,\ell_h$ 的连续段，允许空段。任意预先选定的互异正逆截止中，确定参考谱所需的读数恰为 $r+1$ 次。参考谱含零质量时取 $\delta=1$，否则取 $\delta=0$。
 
