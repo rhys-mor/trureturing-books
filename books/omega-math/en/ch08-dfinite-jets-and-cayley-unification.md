@@ -270,6 +270,23 @@ The least squared-norm defect $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ is $1/
 The calculation uses integers. Write a factor as $(a+bi)/d$ with $1\le d\le28$ and $\gcd(a,b,d)=1$. The numerator ranges are $493d\le725a\le557d$ and $468d\le725b\le532d$. For factors $(a+bi)/d$ and $(c+ei)/f$, the defect has numerator $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$ and denominator $(df)^2$. A positive defect at most $1/648^2$ requires $648\le df\le784$, so that integer must equal $1$. The eleven unordered denominator pairs in this range yield just the factor pair above with numerator $1$. Of the seven unordered pairs with squared norm exactly $1$, six give $i$ and one gives $(36+323i)/325$. These products have largest coordinate errors $41/841$ and $16951/273325$, respectively. Thus with the same factor bounds, $41/841$ is the first output tolerance that allows exact unit norm. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243061281)
 :::
 
+::: {.example #ex-ch08-quaternion-both-perturbation-signs title="The least shared denominator for both signs of a quaternion midpoint perturbation"}
+Apply the coordinate tolerance for exact-product factors to the quaternion midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Take a rational unit quaternion $R\ne1$. Require every coordinate in each ordered pair $(PR,\bar RP)$ and $(P\bar R,RP)$ to lie within $1/1010$ of the corresponding coordinate of $P$. Both products equal $P^2$. Write $E_+$ and $E_-$ for the maximum absolute coordinate errors over the two factors in each pair, respectively.
+
+The least positive integer clearing all these coordinates is $17824625$. It is attained exactly by $R$ of the form $R=(712984,\pm525,\pm150,\pm1062)/712985$, with the same sign on all three vector coordinates. For the positive representative, the respective errors are $E_+=17633/17824625$ and $E_-=17637/17824625$.
+
+To reproduce the finite integer calculation, set $X=25P=(11,b)$ with $b=(18,12,6)$ and write $R=T/D$ in lowest terms, with $D>0$. The first pair has numerators $XT,\bar TX$ over $25D$. A prime $p\ne5$ that divides $25D$ and all coordinates of both numerators must satisfy $p\mid D$. Then $\bar X X=625$ forces $p$ to divide every coordinate of $T$. If $p=5$, the identities $XT+\overline{\bar TX}=22T$ and $\|T\|_2^2=D^2$ force $5$ to divide both $T,D$. Both cases contradict lowest terms. The same argument applies to $\bar R$, so each pair has least shared denominator $25D$.
+
+Under the trial cap $25D\le18000000$, write $T=(D-s,V)$. The bounds $\|PR-P\|_2^2=2s/D\le4/1010^2$ and $R\ne1$ give $s=1$ and $510050\le D\le720000$. Then $q=\|V\|_2^2=2D-1$. The identity $\max(|a+c|,|a-c|)=|a|+|c|$ gives the numerator of the larger of the two errors over $25D$.
+
+$$
+M(V)=\max\left\{11+|b\cdot V|,\
+\max_{1\le j\le3}\bigl(|(b\times V)_j|+|b_j|+11|V_j|\bigr)\right\}.
+$$
+
+For $V=(x,y,u)$, sweep $|x|,|y|\le1199$ and intersect the four integer intervals for $u$ given by $M(V)\le17821$. Keep vectors with positive first nonzero coordinate and odd $q$ in $1020099\le q\le1439999$. At $D=(q+1)/2$, test $1010M(V)\le25D$. The test leaves $628$ classes up to sign, with a single class at the least $D=712985$. Its factors already meet the tolerance within the trial range, so larger denominators cannot improve this endpoint.
+:::
+
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
 What if an external comparison or classical benchmark demands rational approximations to the radian constant $\pi$ at an arbitrary observer precision $\varepsilon_{\mathrm{self}}$? One still never needs to postulate a completed transcendental real number $\pi$. Rewriting homogeneous circle multiplication from [Chapter 2](ch02-homogeneous-projective-line.md) in affine tangent coordinates turns Machin's classical formula into a four-step finite rational chain and a strictly nested $\pi$-free rational bracket.
