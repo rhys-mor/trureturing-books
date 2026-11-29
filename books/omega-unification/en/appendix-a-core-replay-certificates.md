@@ -634,6 +634,58 @@ These four positive nodes also give the sharp lower bound $8+\lambda_{\max}(K,H)
 
 A fixed-period reading of the six-pole synthetic center requires at least seven transfer levels. At exactly seven levels, doubling the period with the same transfer matrix and sources recovers the six transition pairs. The thermal-trace formula, measurement counts, and error bounds appear in [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md#sec-ou-appa-transfer-spectrum).
 
+## Binary diagonal probes for coordinate ports {#sec-ou-appa-binary-diagonal-probes}
+
+**Finite precision for binary diagonal probes.** In the coordinate-port model, suppose the positive Gaussian kernel satisfies $mI\preceq K\preceq MI$. Choose a shortest nonzero hopping path $P$ between the ports $s,t$. It has $d$ edges with product of magnitudes $p$. The complement $Q$ has size $k=n-d-1$. Allow a shift of zero or $\lambda>0$ on each nonport diagonal. For $T\subseteq Q$, set $A_T=K+\lambda\sum_{j\in T}E_{jj}$. Then
+
+$$
+\max_{T\subseteq Q}|(A_T^{-1})_{st}|
+\ge\frac{p}{M^{d+1}}\left(\frac{\lambda}{2M+\lambda}\right)^k .
+$$
+
+The cofactor $\det(A_T)(A_T^{-1})_{st}$ is multiaffine in the shifts. Its mixed difference over $Q$ fixes every vertex outside the path by a diagonal factor. The marked determinant cycle then follows the chordless shortest path, so the mixed difference has magnitude $\lambda^k p$. At each setting, Hadamard’s bound gives $\det(A_T)\le M^{n-|T|}(M+\lambda)^{|T|}$. Summing over subsets gives the bound. Ports in different connected components give zero at every binary setting. The full cube contains the settings used in the bound, so its maximum magnitude distinguishes the two cases with absolute error below half a known signal bound, even when the path is unknown.
+
+With a known path, one can shift only $Q$. Write $A=K_{PP}$, $B=K_{PQ}$, and $C=K_{QQ}-B^*A^{-1}B$, so $C\succeq mI$. The inverse on the path block differs from the isolated chain by the positive semidefinite correction $E=A^{-1}B(C+\lambda I)^{-1}B^*A^{-1}$. The isolated chain has endpoint signal $p/\det A$. An off-diagonal entry of the correction is at most $\|E\|/2$ in magnitude, so this single reading is at least $p/\det A-\|A^{-1}B\|^2/[2(m+\lambda)]$ in magnitude. These bounds assume the Gaussian kernel and independent diagonal controls. Deriving the kernel and controls from the full action remains open.
+
+**Exact probe count for long paths.** Suppose $n\ge4$ and any connection between the coordinate ports has graph distance at least $n-2$. For a fixed shift $\lambda>0$, the worst-case deterministic query count, including adaptive queries, is $1+\lceil\log_2(n-1)\rceil$ in the class of positive definite kernels. Use the unshifted setting and, for each bit, shift the nonports whose distinct nonzero binary labels have that bit set. If the distance is $n-2$, the cofactor is affine in the shift bits. A shortest path omits one vertex, and after deleting it the retained path is chordless, so the corresponding coefficient is a single hop product multiplied by $\lambda$. Relative to a fixed shortest path, the omitted vertex can replace only the vertex in its own distance layer. At most two coefficients are nonzero, so some tested bit isolates one coefficient. At distance $n-1$ the unshifted cofactor already gives the whole path product. If all nonzero hops have magnitude at least $\kappa$, let $h$ be the largest number of coordinates shifted by one bit setting. The largest true reading is at least
+
+$$
+L=\min\left\{\frac{\lambda\kappa^{n-2}}{M^n+M^{n-h}(M+\lambda)^h},
+\frac{\kappa^{n-1}}{M^n}\right\}.
+$$
+
+This follows by bounding both determinants in the coefficient difference by their diagonal products. The largest observed magnitude distinguishes connection from disconnection at threshold $L/2$ when each reading has absolute error below $L/2$.
+
+For the lower bound, follow the transcript where every reading is zero. Each nonport has a binary history, which must be nonconstant and distinct from all other histories up to complement. To see this, take two intermediate vertices $i,j$ between $s$ and a vertex $z$, then a chain of unit hops from $z$ through the remaining vertices to $t$. For $n=4$ take $z=t$. Put $D=20+4\lambda$ on the diagonal. Let $U=(U_i,U_j)$ and $V=(V_i,V_j)$ be the two rows of hops to $s$ and $z$, and let $e$ be the hop between $i,j$. Eliminating $i,j$ gives an effective $s,z$ hop whose vanishing is equivalent to the numerator identity
+
+$$
+U_i V_i(D+\lambda x_j)+U_j V_j(D+\lambda x_i)
+-e(U_i V_j+U_j V_i)=0.
+$$
+
+Identical histories give this identity with $U=(1,-1)$, $V=(1,1)$ and $e=0$. Complementary histories give it with $U=(1,2)$, $V=(1,1/2)$ and $e=(2D+\lambda)/(5/2)$. A constant $x_j=c$ gives it with $U=(1,2)$, $V=(1,0)$ and $e=(D+\lambda c)/2$. Each kernel satisfies $I\preceq K\preceq2DI$ by row-sum bounds, has a path of length $n-2$, and yields the same zero transcript as $DI$. Thus $q$ readings allow at most $2^{q-1}-1$ usable histories. The derivation concerns the coordinate model with independently controlled diagonal shifts.
+
+**Probes when a shortest path omits at most $r$ vertices.** Fix a positive integer $r$ and assume the connected distance is $d\ge n-1-r$. Put $k=n-1-d$ in the connected case. The cofactor $F(x)=\det A(x)(A(x)^{-1})_{st}$ uses at most $2k$ shift bits. To see this, fix a shortest path. Every simple path crosses each distance layer from zero to $d$, so each vertex in a singleton layer lies on every path. The only shift bits that can occur in the cofactor come from the $k$ vertices outside the chosen path and the at most $k$ vertices on it with another vertex in the same layer. The path term on a shortest path's omitted set $Q$ contributes the single coefficient of $\prod_{i\in Q}x_i$. Chordlessness gives its magnitude at least $\lambda^k\kappa^d$.
+
+Use a binary covering array of strength $q=\min(2r,n-2)$, meaning that its rows realize every pattern on every $q$ columns. There are $A=2^q\binom{n-2}{q}$ requirements, and a uniform random row covers each with probability $2^{-q}$. The union bound gives $1+\lfloor\log(A)/[-\log(1-2^{-q})]\rfloor$ rows. Choosing each bit to maximize conditional expected coverage also constructs such an array in polynomial time for fixed $r$. On the at most $2k$ relevant columns the rows realize the mixed difference over $Q$, with the other relevant bits set to zero. This difference extracts the coefficient despite row-dependent shifts in the remaining columns. The determinant bound $(M+\lambda)^n$ gives the connected signal floor
+
+$$
+\min_{0\le k\le\min(r,n-2)}
+\frac{\lambda^k\kappa^{n-1-k}}{2^k(M+\lambda)^n}.
+$$
+
+The same half-signal threshold works with the corresponding absolute error bound. For fixed $r$, this uses $O_r(\log n)$ settings. The preceding long-path examples require logarithmically many readings even with exact deterministic adaptive queries.
+
+The dependence on $r$ can be improved by permitting partial coverage. For every assignment of the relevant bits outside the shortest path's omitted set $Q$, the mixed difference over $Q$ extracts the same top-degree coefficient. Each such fiber has at least one reading above the same signal floor. On $q$ columns this gives at least $H=2^{q-r}$ patterns with the required signal. It suffices to miss fewer than $H$ patterns on each $q$-set. A uniform random row hits any $H$ fixed patterns on those columns with probability $2^{-r}$. The union bound and conditional expectations yield
+
+$$
+1+\left\lfloor\frac{\log\binom{n-2}{q}+\log\binom{2^q}{H}}{-\log(1-2^{-r})}\right\rfloor
+$$
+
+preselected settings. For the complementary lower estimate, suppose $n\ge3r+1$. Any matching of $r$ pairs of nonports can be arranged into a chain of diamonds with opposite signs on the left hops of each pair, with both right hops set to one and all diagonals equal to six. The port distance is $n-1-r$ and $2I\preceq K\preceq10I$. Eliminating each pair gives a chain hop proportional to the difference of the two shifted inverse diagonals. A row gives a nonzero reading exactly if it separates every pair of the matching.
+
+On the all-zero transcript, take a uniformly random matching of $r-1$ pairs among the $N=n-2$ nonports. A fixed binary row separates every pair with probability at most $2^{1-r}\exp((r-1)/(N-2r+3))$. This follows by counting the ordered pairs across its two bit classes and maximizing their product at an equal split. Some matching is separated by at most this fraction of the algorithm's rows. On just these rows all $N-2r+2$ unused labels must have distinct histories, since equal histories give a final cancelling pair. The resulting adaptive lower bound is $2^{r-1}\exp(-(r-1)/(N-2r+3))\lceil\log_2(N-2r+2)\rceil$ readings.
+
 ## A wall-site source on the nineteen-site Gaussian shell {#sec-ou-appa-gaussian-wall-source}
 
 **Visibility of the spectral lines (hand derivation and interval certificate).** Let $H$ be the nineteen-site scalar Gaussian matrix at spatial spectral parameter zero and the $2\,306\,888\,100\,085$th positive zero. Put the same shell on each periodic time slice with nearest-neighbor time term $\|\phi_{n+1}-\phi_n\|^2/a^2$ and take $a=1/4$. The time Fourier transform gives the kinetic term $x_k=2[1-\cos(2\pi k/N)]/a^2$. The response of the unit source $u=e_6$ at zero-based wall site $6$ is $u^*(H+x_k I)^{-1}u$. Interval computation gives nineteen distinct positive eigenvalues $t_j$ with unit eigenvectors $w_j$ and wall weights $b_j=|w_j^*u|^2>1.5\times10^{-21}$. Hence $u,Hu,\ldots,H^{18}u$ span the full space. All $2^{19}$ subset sums of the dimensionless transition gaps $2\operatorname{arsinh}(\sqrt{t_j}/8)$ are distinct and have minimum spacing greater than $1.4144\times10^{-9}$. By the cycle criterion above, the nineteen lines in the complete rational self-response $u^*(H+xI)^{-1}u$ require at least twenty distinct transfer eigenvalues. The star construction attains this count. [Fixed spatial matrix](https://github.com/the-omega-institute/trureturing-experiments/blob/1ad2ee4727738daf4e1cafec1d2e97beecc0554b/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py) · [Spectrum and gap certificate](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255940315)
