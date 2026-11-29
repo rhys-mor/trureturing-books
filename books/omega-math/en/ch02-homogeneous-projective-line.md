@@ -227,6 +227,21 @@ $$
 This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4)
 :::
 
+::: {.example #ex-ch02-two-reference-odd-horizons title="Two-Reference Readings at Odd Denominator Caps (NUM)"}
+The fidelities of slope $t$ to the references $[0:1]$ and $[1:1]$ are $f(t)=1/(1+t^2)$ and $g(t)=(1+t)^2/[2(1+t^2)]$, respectively. The slope and each of the two reported coordinates independently range over the reduced fractions in $[0,1]$ with denominator at most $M$. A pair of readings fits a slope when both errors are at most $E$. Let $\rho_2(M)$ be the first radius at which two distinct slopes share a pair of readings.
+
+On $[0,1]$, $f$ decreases and $g$ increases. If two slopes share a pair of readings, every intervening slope fits the same pair, so it suffices to enumerate adjacent slopes. In each coordinate the allowed reading nearest the midpoint of the two centers minimizes the larger error to those centers. Take the larger of the two required coordinate radii, then minimize over adjacent slope pairs.
+
+| Even cap | Next odd cap | $\rho_2$ at both caps |
+| ---: | ---: | ---: |
+| $8$ | $9$ | $1/170$ |
+| $12$ | $13$ | $1/442$ |
+| $16$ | $17$ | $1/842$ |
+| $20$ | $21$ | $1/1370$ |
+
+Increasing the cap from $20$ to $21$, the slopes $18/19$ and $19/20$ still first share the pair $(10/19,1)$ at $E=1/1370$. At that radius the first-coordinate error intervals for $19/20$ and the new slope $20/21$ also overlap. Their intersection $[400/761-E,441/841+E]$ lies strictly between $11/21$ and $10/19$. These fractions have cross determinant of absolute value $1$, so every fraction between them has denominator at least $21+19=40$. The intersection therefore contains no allowed reading.
+:::
+
 ::: {.film src="the-line-that-closes"}
 **A slope ruler that breaks at $1/0$ closes into a rational circle with finite readings everywhere once directions are kept as homogeneous integer pairs $[P : Q]$ (2 min 49 s).** A white ray tilts toward upright while the amber slope readout climbs through $1/2$, $1$, $2$, $5$, $10$ and turns into a magenta $1/0$ at $Q = 0$; on the lattice, $2 : 4$, $3 : 6$ and $-1 : -2$ light up as the single point $[1 : 2]$, with $\kappa(2, 4) = 16/20 \equiv 4/5$ (computed on screen), and the green labels for scale invariance point to [@thm-ch02-nat-kappa-scale] and [@thm-ch02-int-kappa-scale]. Cyan and magenta cell bars split $[1 : 2]$ into $4/5 + 1/5$ and $[2 : 3]$ into $9/13 + 4/13$, with the green $\kappa + s \equiv 1$ resting on [@thm-ch02-kappa-add-spread]; points on the vertical line slide onto the Cayley circle, $[1 : 2] \mapsto (3/5, 4/5)$ and $[2 : 3] \mapsto (5/13, 12/13)$, with the green $X^2 + Y^2 \equiv 1$ resting on [@thm-ch02-cayley-unit]. The readings of the three anchors $[0 : 1]$, $[1 : 1]$, $[1 : 0]$ come from the table above, and the green label at the antipodal pole is [@thm-ch02-antipodal-closure]; a cyan and a magenta arc join to show $[1 : 2] \odot [1 : 3] = [1 : 1]$ and $5 \times 10 = 50 = 5^2 + 5^2$, with the green label for norm multiplicativity resting on [@thm-ch02-circle-mul-normsq], while the amber squaring walk $[1 : 1] \to [1 : 0] \to [0 : 1]$ is computed on screen (see [@ex-ch02-hand-calculations]). Finally the horizon counts $4$, $8$, $184$ at $M = 1, 2, 12$ are enumerated on screen, and the general count $4\Phi(M)$ and the commutativity limit ([@rem-ch02-abelian-limit]) are marked violet as argued.
 :::
