@@ -422,6 +422,19 @@ $$
 
 二次矩等于 $2\int_0^{1/2}uD_\lambda(u,T)\,du$。若在 $0<u\le a$ 内只有一致界 $D_\lambda(u,T)=O_\lambda(T)$，分层积分给出 $O_\lambda(T(\log L)^2/L^2)$。双对数因子可以达到。每个相位周期只在末端放一对偏轴零点，偏移为 $\pm 4\log\log t/\log t$，其中 $t$ 是周期末端。这样的点数和偏移符合密度界，两枚临界线点的微移可精确抵消这对零点给带权和增加的部分。由此可同时保留光滑计数（误差 $O_\lambda(1)$）和同频带权端点首项（误差 $O_\lambda(1)$），而模型的二次矩仍为 $(8\lambda/\pi+o(1))T(\log L)^2/L^2$。要把实际 $\zeta$ 的窄带积分控制到 $O_\lambda(T/L^2)$，需要对二次矩取得同阶估计。[构造、端点与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240157206)
 
+**偏移只出现于一个高度时的二次谐波修正（有限合成谱，有理计算）。** 取双钟差 $\lambda=\theta_{804}-\theta_{724}$、周期 $P=2\pi/\lambda$，在右闭窗 $(P,2P]$ 的 $2P$ 与 $3P/2$ 两个高度各放数量相同且为正的镜像对。令第 $j$ 种镜像对的实部为 $1/2\pm\delta_j$，其中 $x_j=\cosh(\lambda\delta_j)=1+j/32768$，$1\le j\le9$。由 $\sin\theta<7/8$ 在两钟角之间成立，得 $\lambda>(80/1734)(8/7)$，从而 $\cosh(\lambda/2)>1+\lambda^2/8>x_9$。每种偏移最多出现于一个高度。对严格满足 $\delta>\delta_4$ 的右侧点求 $e^{i\lambda\gamma}$ 的和，再除以镜像对总数，所得读数的绝对值至少为 $1/4$，且令 $\lambda,3\lambda,5\lambda,7\lambda$ 处的兰道修正恰好相消。此时 $2\lambda$ 处的修正除以窗内总点数的锐下界为
+
+$$
+\frac{186044330289434929758295814977}{368170864927252750439247490580480}
+\ \in\ (0.0005053206,\ 0.0005053207).
+$$
+
+因此，每种偏移只出现于一个高度时，$1/2000$ 的修正预算不足以容纳四分之一的阈值读数。[九偏移模型与奇次谐波计算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252737667)
+
+给高度 $2P$ 与 $3P/2$ 分别赋号 $\sigma=+1$ 与 $\sigma=-1$。固定每个偏移的高度号 $\sigma_j$，令 $u_j$ 为该偏移的镜像对占总对数的比例，$f_j=\mathbf{1}_{j>4}$。奇次谐波的相位为 $\sigma_j$，二次谐波在两个高度的相位都为 $+1$。用《OMEGA 数学》§5.4 的切比雪夫递推计算 $T_m(x_j)=\cosh(m\lambda\delta_j)$。等高质量条件使常数项相消，四个奇次条件等价于 $\sum_j \sigma_j x_j^d u_j=0$，$d=1,3,5,7$。两组质量各为 $1/2$，目标值为 $\sum_j 2(x_j^2-1)u_j$。交换两个高度可令 $\sum_j\sigma_j f_j u_j\ge1/4$。为此引入非负松弛量 $s$，令 $\sum_j\sigma_j f_j u_j-s=1/4$。
+
+每个混合符号分配给出一个有界多面体。七条等式满秩，因为至少五个偏移同号，而 $1,x,x^3,x^5,x^7$ 在五个不同正数处的取值矩阵可逆。若其线性组合有五个正根，则导数至少有四个正根，但导数是 $x^2$ 的至多三次多项式。另一个符号的列和松弛列再各增加一秩。故最小值可在七列基上找到。遍历七个不同偏移，或六个不同偏移加松弛列，并枚举其高度号，用有理数解这 $9984$ 组候选方程。去除奇异系统及含负分量的解后，剩下七组可行基。最小值对应 $+$ 组 $(2,5,9)$ 和 $-$ 组 $(1,3,4,7)$，且 $s=0$。在这七列上解方程并通分即可得到整数对数，此时严格截断的归一化读数恰为 $1/4$。
+
 在 $a=1/\log U$，双钟差 $\lambda=\theta_{804}-\theta_{724}$ 的短磨光器均方有无条件的同频估计（手工推导，`ARGUED`）。取固定 $0<\theta<1/2$、$0<\delta<1/3$，令 $M$ 为长度参数 $U^\theta$ 的 Baluyot 磨光器。用总质量为 $1$、宽度 $\Delta=U^{1-\delta}$ 的 Gaussian 平均 $e^{i\lambda t}|\zeta(1/2+a+it)M(1/2+a+it)|^2$。将读数对中心在 $[U,V]$ 上积分，所得量为 $O(Ue^{-c\log U/\log\log U})$，对 $U\le V\le2U$ 一致，某个 $c>0$ 只依赖固定参数。直接对高度取硬窗也有同阶界。若 $\theta+\delta<1/2$，逐中心的归一化读数为 $O(e^{-c'\log U/\log\log U})$，其中 $c'>0$。[Baluyot 的磨光器与平滑权，(1.2.6)–(1.2.7)、(3.3.5)](https://hdl.handle.net/1802/32855) · [双钟角的定义](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
 
 近似函数方程的两支频差同为 $\lambda-\log(A/B)$，其中 $A=hm$、$B=kn$ 为两列总指标。对可比的 $A,B$，光滑截断给出上界 $C\ll_\varepsilon U^{1/2+\theta+\varepsilon}$。取 $X=e^\lambda$，选最后一个分母 $q\le2C$ 的渐近分数 $p/q$。《OMEGA 数学》§13.3 的欧拉–沃利斯单位行列式给出 $|X-p/q|<1/(2qC)$，所以 $qA-pB=r\ne0$ 时，$|A-XB|\ge |r|/(2q)$。每个 $r$ 只占 $B$ 的一个模 $q$ 剩余类。分部积分并按差值求和，给出 $O_\varepsilon(C^{1+\varepsilon}\log(2C))$ 的窗贡献。逐中心取两次分部积分，对 $B$ 分二进块求和，得到 $O_\varepsilon(C^{1+\varepsilon}\log(2C)/\Delta)$。渐近分数还会无限多次给出 $O(q^{-2})$ 的频差，所以整个整数格上的逐项分离无法为逐中心积分提供所需的正幂余量。[《OMEGA 数学》§13.3 的有限递推](https://github.com/the-omega-institute/trureturing-books/blob/d1913b2e462ab53900a8c07113c36f47fbcdc533/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-cf-convergent-determinant)
