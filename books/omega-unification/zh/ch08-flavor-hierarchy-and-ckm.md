@@ -641,6 +641,15 @@ W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
 $$
 因此，当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
+若两个倾角也独立缩小，可令 $c=(v+an)/\sqrt{1+a^2}$，将上型轻隙记为 $g$，并取 $B_\pm=P_b+hP_{Cs\pm iSn}$。直接用质量本征向量求得 $J_\pm=\mp(36/125)aCS/(1+a^2)$，九个 CKM 模平方仍逐项相同。记 $d_{\mathrm{orb}}$ 为对共同酉共轭取最小的两部门 Frobenius 距离（两部门平方求和后开方）。在端点稳定子 $\operatorname{diag}(1,1,\lambda)$ 上，平方成本为 $2x^2|1-\lambda|^2+2y^2|1+\lambda|^2$，其中 $x=ga/(1+a^2)$、$y=hCS$。取 $\lambda=\pm1$ 得上界 $2\sqrt2\min(|x|,|y|)$。两条重线的谱隙约束使任一最优酉矩阵距端点稳定子为 $O(\varepsilon^2)$。将残差分别压缩到两套轻平面，重投影项消失，最优酉矩阵与稳定子之间的差只产生 $O(\varepsilon^3)$ 的轻残差误差，故上界就是首阶值。
+
+具体取 $(g,h,a,\tan(z/2))=(\alpha\varepsilon,\beta\varepsilon,\kappa\varepsilon,\nu\varepsilon/2)$，其中四个速率固定且为正，则
+$$
+\lim_{\varepsilon\to0^+}\frac{d_{\mathrm{orb}}}{|J_\pm|}
+=\frac{125\sqrt{2}}{18}\min\left(\frac{\alpha}{\nu},\frac{\beta}{\kappa}\right).
+$$
+在 $\alpha\kappa=\beta\nu$ 处，决定距离首阶值的轻部门切换，比例出现折点。
+
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
