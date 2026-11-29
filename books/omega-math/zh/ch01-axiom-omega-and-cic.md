@@ -153,6 +153,23 @@ $$
 
 三点判据与下面的五点判据都使用 Mathlib 的有理数与序结构，两条 Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。在法则 II 中，$r$ 还须非负。
 
+两个通道可以有不同的权重上限。设前两点的相互读数为一，它们对第三点的读数依次为 $x,y$。上限 $P$ 配给 $x$，$Q$ 配给 $y$。交换读数时，也要交换它们的上限。
+
+::: {.theorem #thm-ch01-unequal-gram-caps title="两个通道上限下的三个整数检验" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff"}
+设 $R$ 为线性序交换环，其中 $0<1$，正元之积仍为正。取 $x,y\in R$ 且 $x\ge y$，非负整数 $P,Q$ 满足 $P+Q\ge1$。令 $d=x-y$、$t=\min(P,Q)$、$u=\min(P,Q+1)$、$v=\min(Q,P+1)$。对所有整数 $p,q,h$，只要 $|p|\le P$、$|q|\le Q$ 就有 $(p+q)^2+h^2+2h(px+qy)\ge0$，当且仅当
+
+$$
+2td\le1,\qquad ud\le1-y,\qquad vd\le1+x .
+$$
+
+:::
+
+::: {.proof}
+取 $h=1$，让 $(p,q)$ 依次为 $(-t,t)$、$(-u,u-1)$、$(1-v,v)$，便分别得到三条必要条件。反过来，同时变号可设 $h\ge0$。当 $p+q=0$ 时，第一条控制混合项，整数 $h$ 满足 $h^2-h\ge0$。当 $p+q=-m<0$ 时有 $p\ge-\min(P,Q+m)\ge-mu$，配方后只需第二条。当 $p+q=m>0$ 时有 $q\le\min(Q,P+m)\le mv$，同理用第三条。完整证明由 Lean 内核检查。
+:::
+
+取有理读数 $x=3/4,y=1/4$。从 $(P,Q)=(1,1)$ 出发，只增加第一通道的上限，权重 $(-2,1,1)$ 给出 $-1/2$。只增加第二通道的上限，$(P,Q)=(1,2)$ 仍对每个整数 $h$ 通过。两次实验的读数相同，能施加较大权重的通道不同。
+
 回到 $3/5$ 的算例。把两枚迁移点 $w=[x,y,z]$ 与 $v=[y,x,z]$ 也纳入样本。迁移不变性给出 $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$，以及 $\kappa(x,w)=b$、$\kappa(y,v)=a$，其中 $a=\kappa(x,z)$，$b=\kappa(y,z)$。原来 $4/5$ 的读数差还能保住吗？当 $t=3/5$ 时，下述判据给出五点矩阵允许的最大差值 $13/20$。代入 $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ 即得一个达到上界的有理半正定矩阵（手算见证）。
 
 ::: {.theorem #thm-ch01-five-point-transported-contrast title="两枚迁移点给出的读数差范围" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
