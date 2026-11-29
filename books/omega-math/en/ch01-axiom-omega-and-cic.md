@@ -295,6 +295,15 @@ Group translations explain the discrete coefficients. Let $U,V$ be finite-order 
 
 The classes are then the elements of the quotient group $G/N$, where $[xN,yN,zN]=(xy^{-1}z)N$. With left invariance alone, normality is still both necessary and sufficient for transport to descend. Indeed, if transport is independent of representatives, fixing its middle slot at $o$ gives a well-defined multiplication, so we can multiply both sides of $n\sim o$ on the left by $g$ and on the right by $g^{-1}$. Row equality makes the quotient reading independent of the first representative, and symmetry does the same for the second. Computing on representatives carries each available translation invariance to the quotient. The Gram form of a finite sample of classes is the Gram form of its representatives, and the set of reading values stays the same, preserving zero-reaching. Unit fidelity on the quotient holds exactly between equal classes.
 
+**Directed readings under bilateral transport.** Drop symmetry and extensional separation for this example. On $\mathbb Z/4\mathbb Z$, use $[x,y,z]=x-y+z$ and $\kappa(x,y)=f(y-x)$, where
+
+$$
+(f(0),f(1),f(2),f(3))=(1,s+a,1,s-a),\qquad
+0\le s\le1,\quad |a|\le\min(s,1-s).
+$$
+
+Take $s,a$ rational. Each transport shifts both kernel arguments by the same amount, preserving their difference. The Gram form depends only on the symmetric part, whose entries are $1$ within each parity class and $s$ across classes. If $E,O$ sum the sample weights at even and odd points, the form is $(E+sO)^2+(1-s^2)O^2$. Both mutual readings between $0$ and $2$ are $1$, and their readings against probe $1$ differ by $2a$. At $s=a=1/2$ the two readings are $1$ and $0$. Four points are the minimum for such a gap with Law I and bilateral invariance. In the group based at a chosen point, when the order is two or three, the difference between distinct points and its inverse exhaust the nonidentity elements. Two unit mutual readings then force the entire kernel to be constant at $1$. A one-point carrier has a single row. The four-point example has abelian transport, so its outer slots can be exchanged.
+
 To check whether swapping the outer slots can still change the result, compare $xy$ with $yx$ in the quotient. Fixing the middle slot at the identity gives group multiplication, and in an abelian group every ternary transport is symmetric in its outer slots. Noncommutativity therefore survives exactly when some commutator $xyx^{-1}y^{-1}$ lies outside $N$, equivalently when $[G,G]\nsubseteq N$.
 
 Both outcomes occur on the same finite group. Take $G=S_3\times\{+1,-1\}$ with transport $[x,y,z]=xy^{-1}z$. One reading is $1$ when the permutation components agree and $0$ otherwise. Another uses the same rule with permutation parity. Both readings group points by the fibers of a homomorphism, and both left and right translations preserve the grouping relation. If $r_i$ records the permutation or parity of the sample point $x_i$, the Gram form is the sum of squares $\sum_r(\sum_{i:\,r_i=r}c_i)^2$. Both readings identify $(e,+1)$ with $(e,-1)$ and give zero between the identity and a transposition.
