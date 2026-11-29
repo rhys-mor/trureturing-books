@@ -857,6 +857,15 @@ The denominator counts all $796635$ Weyl components. Each Dirac mass contributes
 
 For a fixed splitting and the same measured inputs, increasing $A_U=\alpha_{567}^{-1}$ raises the common fitted mass exponentially. The bound from the extra fives is proportional to $\exp(72\pi A_U/14918)/A_U$. On its increasing branch it reaches unity at $A_U\simeq489.19$. This excludes the benchmark for a model requiring $\eta_{\rm vac}\le1$. The bound tests a local interaction budget at the broken vacuum. The two-loop beta function of the unbroken renormalizable theory uses the coefficients of its dimension-four interactions.
 
+The charged masses alone strengthen the interaction bound. Split the Weyl mass matrix into Standard Model charged and gauge-singlet blocks with Hilbert–Schmidt norms $c,u$. Only a contraction of an alternating tensor fermion with an antifundamental can lie in the parent subspace with fundamental Casimir $C_F$. At a Standard Model invariant vacuum its distinguished fundamental index must point into the tree singlet space. Of the $566$ remaining indices that pair with it, $15$ are charged. Thus every unit mass tensor in this invariant part of the fundamental subspace has squared charged norm $q=15/566$. All other parent representations have Casimir at least $C_2=(565\cdot568)/567$, the value for the exterior square. The fundamental projection has norm at most $\sqrt q\,c+\sqrt{1-q}\,u$. Inserting this bound into the Casimir quadratic form and minimizing over $u$ gives a coefficient for the charged norm squared of
+
+$$
+C_{\rm eff}=\frac{C_2 C_F}{C_F+(C_2-C_F)q}
+=\frac{6425540470}{11652417}.
+$$
+
+At $\epsilon=1/100$, the singlet block of the second alternating form joins two copies of the tree vertices. Each connected component of its undirected graph is a path, with $8$ vertices on the longest path. The largest singular value of this form divided by $f$ is $2\cos(\pi/9)$. Including the first form and the root vector bounds the squared real orbit tangent of each unit gauge generator by $[9+8\cos^2(\pi/9)]f^2$. Using $C_{\rm eff}c^2$ and this tangent bound in the Ward estimate, the $3315$ extra pairs of fives alone require $\eta_{\rm vac}>2.37253$ at $A_U=500$. Along the same family of one-loop fits, imposing $\eta_{\rm vac}\le1$ requires $A_U<433.628$. The gauge-singlet masses are unrestricted in this bound.
+
 Choose one color coordinate and one weak coordinate. Write $x,y,z$ for the corresponding gauge-field amplitudes in $A,B,C$, using the conjugate-representation generator in $C$. With the kinetic normalization above, the squared-mass matrix $H$ in units of $(gf)^2$ has quadratic form $|x-z|^2+(|qy-pz|^2+|py-qz|^2)/2$. Both real generators for each coordinate pair have the same spectrum and decouple from the other channels. Let $\lambda$ be the smallest root of
 
 $$
