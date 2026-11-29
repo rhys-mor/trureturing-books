@@ -379,7 +379,7 @@ The obstruction can also be tested directly on a gauge-singlet operator. Continu
 Using a single generation and same-chirality Lorentz scalar contractions inside parentheses, the dimension-six operator
 
 $$
-\mathcal O=\epsilon_{ab\gamma}\epsilon_{ij}(Q^{ai}Q^{bj})((u^{c\dagger})^\gammae^{c\dagger})
+\mathcal O=\epsilon_{ab\gamma}\epsilon_{ij}(Q^{ai}Q^{bj})((u^{c\dagger})^{\gamma}e^{c\dagger})
 $$
 
 has $\Delta B=\Delta L=1$. The final index in $(u^{c\dagger})^\gamma$ denotes color. It is a singlet of color, weak isospin and hypercharge. Its single-generation Grassmann expansion contains $24$ distinct monomials with coefficient magnitudes $2$. Its total phase angle under any of the parent elements above is $2(a+d)-2a-2d=0$. The baryon-triality generator multiplies $\mathcal O$ by $e^{2\pi i/3}$. Every Standard Model gauge transformation acts identically on $\mathcal O$, so modifying the generator by the color center, weak center or a continuous hypercharge rotation cannot make the two actions agree on all gauge-singlet operators. This test uses the operator's transformation law. Its Wilson coefficient depends on the mass projections and interactions.

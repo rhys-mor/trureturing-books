@@ -122,6 +122,23 @@ $$
 
 其中 $A$ 解析。圆盘内每个极点 $z_y=e^{h_0y}$ 都是简单极点，留数为 $-m_y z_y$，给出平方质量 $y=(\log z_y)/h_0$ 和重数 $m_y$。这一步在共同收敛盘内使用有限 Prony 母函数的部分分式恒等式，误差的解析余项与极点恢复则由上式推得。 [冻结的有限 Prony 恒等式](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [极点推导与常数核验](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
 
+固定相同的 $v,w$。要约束两个钟角，可以只取两个晚时读数，利用最低两个谱窗的不同衰减率。原连续弧中这两个窗各含一个二重态。记其能量为 $E_j$，相应的归一平方质量为 $E_j/400^2$。十九顶点矩阵按三坐标循环分解后，这两个窗分别对应扇区 $1,2$ 的特征标方程。在整个双角盒上，沿两角对之间的线段对这两条方程求差，区间包围使平均雅可比的行列式大于 $0.02093$。把逆矩阵逐项乘上对应方程的能量导数上界，可得
+
+$$
+\begin{pmatrix}|\Delta a|\\|\Delta b|\end{pmatrix}
+\le
+\begin{pmatrix}51.526&56.637\\47.588&57.308\end{pmatrix}
+\begin{pmatrix}|\Delta E_1|\\|\Delta E_2|\end{pmatrix}.
+$$
+
+这两个能量因而唯一确定原弧的两角。保边集总细分在每窗仍恰有两个按重数计的方向，允许分裂。极小极大比较在网格上限 $H$ 下给出相对于原弧的单侧能量偏差 $-D_jH^2\le E_{j,h}-E_j\le U_jH^2$。这里 $D_j,U_j$ 是统一的正系数，因而比较两套未知网格时，每窗的几何误差预算为 $(D_j+U_j)H^2$。 [原弧矩阵与钟输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-quaternion-spectral-polynomial.py) · [扇区分解与全窗导数](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253351893) · [细分能量比较](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7250276136)
+
+设一窗的两平方质量为 $y_-,y_+$，宽至多 $b$。将其平均热权写成 $Z(u)=(e^{-uy_-}+e^{-uy_+})/2$，记有效质量 $m(u)=-\frac{\log Z(u)}{u}$。在此处的实函数上作二阶展开，$(\log Z)''$ 恰为热权方差，至多为 $b^2/4$。因为 $\log Z(0)=0$，积分给出 $0\le-m'(u)\le b^2/8$。于是，在 $T+d$ 用 $m(T)$ 代表这一对质量所产生的热迹误差至多为 $2e^{-(T+d)L}(T+d)db^2/8$，其中 $L$ 是该窗的质量下端。在 $T$ 处代表式精确。 [《OMEGA 数学》的二阶链式法则](https://github.com/the-omega-institute/trureturing-books/blob/d5d55f422772b691e93dcd19c2c60b91f40a8653/books/omega-math/zh/ch07-second-order-jet-calculus.md#thm-ch07-jet2-algebra-and-chain)
+
+令 $x_j=e^{-dm_j(T)}$、$p=T/d$。将两次热迹各除以 $2$，前两窗的代表式分别为 $\sum_j x_j^p$ 和 $\sum_j x_j^{p+1}$。比较两套相容谱时，每个节点差在两式中的系数分别为 $p$ 乘 $x^{p-1}$ 的线段平均与 $p+1$ 乘 $x^p$ 的线段平均。约去 $p,p+1$ 后，第二个系数除以第一个是窗内的正权平均节点。两窗分离，因此可以消去另一窗，剩余系数由节点窗间距及本窗的节点下界控制。右端误差包括十四个更高低态、上式的 $9.816e^{-uy_c}$、第二时刻的窗内漂移和读数精度。由此得到两个有效质量的差，再加几何误差并用上面的矩阵换算角差。
+
+对 $H=0.01$，取 $T=10000000$、$d=600000$ 和逐读数绝对误差 $10^{-67}$，区间核验给出角对直径小于 $3.923\times10^{-6}$ 弧度。对原连续弧，取 $T=20000000$、$d=1700000$ 和逐读数绝对误差 $10^{-140}$，直径小于 $1.248\times10^{-18}$ 弧度。两项界均作用于相容拟合之间的距离。有限读数的精确识别与网格误差的最优常数需要另外判定。 [完整误差传播与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253441351)
+
 ### 镜像亏额的校准与平衡拟合 {#sec-ou-appa-mirror-balance}
 
 在[第 7 章的镜像星形布局](ch07-chiral-three-generations.md)中，布局 $B$ 反射布局 $A$，三条原边和三条镜像边的亏额分别为 $a,b$。以下固定该处的基准钟角与读数归一化。
@@ -339,6 +356,14 @@ $$
        =(c/2-2xs/S)t^2+O(t^4).
 $$
 系数为正，因此任何大于 $1/2$ 的指数都会失效。回到完整相位边缘律，两律之差为 $(\mu-\mu_0)/3$。由 $W_1$ 的 Lipschitz 对偶公式，距离与第一谐波实部缺额均恰好缩至三分之一，指数仍为 $1/2$。
+
+若按弦长的平方计费，残余相位律的稳定性取决于两根之间要搬运多少质量。弦长 $\ell\le2$ 给出 $\ell^2\le2\ell$，故 $W_2^2(\mu,\mu_0)\le2W_1(\mu,\mu_0)$。上面的估计立即给出 $W_2(\mu,\mu_0)=O(\Delta^{1/4})$，常数对所有满足 $E[U^4]=x$ 的残余律一致。
+
+为看出指数为何降至 $1/4$，把两原子的质量取为 $p=1/2+h$ 和 $1-p$，再调整相位以保持四阶矩。记 $\phi=4\theta$，考察方程
+$$
+p e^{ia}+(1-p)e^{ib}=x.
+$$
+在 $(h,a,b)=(0,\phi,-\phi)$ 处，左端实部、虚部对 $(a,b)$ 的雅可比行列式为 $-\sin(2\phi)/4\ne0$。由隐函数定理，零点两侧都有光滑角度 $a(h),b(h)$ 满足该方程。取相位 $e^{ia(h)/4},e^{ib(h)/4}$，所得律的缺额光滑非负且在零点消失，故 $\Delta=O(h^2)$。每个目标原子只能接收一半质量，至少有 $|h|$ 的质量须运向对侧，其弦长趋于 $2s>0$。因此充分靠近零点时 $W_2^2\ge s^2|h|$，任何大于 $1/4$ 的距离指数都会失效。
 
 ### 双层泡预选四点的代价下界 {#sec-ou-appa-bubble-four-point}
 
@@ -668,3 +693,16 @@ $$
 从五个本征值的平方弦长 $|\lambda_i-1|^2$ 之和中减去最大一项，得到 $E$ 的下界，因为未观测的第五个方向贡献至多为该最大值。在共轭基本表示中，最大位移对应 $U$ 的一个本征值，在外平方表示中则对应两个本征值的乘积。将这一个或两个本征值分为一组，其余分为另一组。两组乘积互逆，主相角的绝对值同为 $\theta$。删去最大弦长后总有一组完整保留，且至多有 $k$ 项。组内绝对相角之和至少为 $\theta$。先缩减角度至总和恰为 $\theta$，再补零至 $k$ 项。任意两角的和至多为 $\pi$，把它们平均只会降低或保持平方弦长之和。反复平均最大角和最小角，便得到等分时的下界。
 
 取对角链，前 $k$ 个可见方向都取 $e^{i\theta/k}$，其余可见方向取 $1$，隐去的方向取 $e^{-i\theta}$，即达到下界。半转位移 $\|\rho(U)-I\|_{\mathrm{op}}=2$ 所需的最小误差分别为 $8-4\sqrt2$ 和 $3$。小角度极限给出最优的线性常数，亦即 $\|\rho(U)-I\|_{\mathrm{op}}^2\le kE$。若只观测前三个方向，$\operatorname{diag}(1,1,1,-1,-1)$ 在两种表示中都达到位移 $2$，而三方向的标架误差为零。[手算推导与有理 Cayley 复算](https://github.com/the-omega-institute/trureturing-books/issues/3058#issuecomment-7247437146)
+
+## A.9 五周期磁通的两次 Cartan 读数 {#sec-ou-appa-period-five-cartan-readings}
+
+固定同一闭合 Abelian 背景与调节质量，设各电荷扇区都有谱隙，指数满足 $I(-a)=I(a)$、$I(a+5)=I(a)$ 和 $I(0)=0$。对嵌入 $(a,-a,a,-a,0)$，用迹为零的生成元 $\operatorname{diag}(1,0,0,0,-1)$ 读取第一轴相对第五轴的行列式荷 $D_a$。沿用本节上表证书的符号约定，$\bar{\mathbf{5}}$ 给第一轴贡献 $-I(a)$，$\mathbf{10}$ 的配对给它贡献 $I(2a)+I(a)$，第五轴的总贡献为 $4I(a)$。于是 $D_a=I(2a)-4I(a)$。取 $a=1,2$，由 $I(4)=I(1)$ 得到
+
+$$
+\begin{aligned}
+I(1)&=-\frac{4D_1+D_2}{15},\\
+I(2)&=-\frac{D_1+4D_2}{15}.
+\end{aligned}
+$$
+
+在五周期偶表中，要用整数系数的标量线性读数恢复两个独立的整数指数，至少需要两项。对任一非零系数行 $(c_1,c_2)\in\mathbb Z^2$，将指数对平移 $(c_2,-c_1)$ 后，单项读数仍相同。如果每项读数误差至多 $\varepsilon$，每个反演指数的误差至多 $\varepsilon/3$，两项同向等误差时取等。以每个不可约磁块为单位，上表的 $5^4$ 盒磁通样本给出 $(D_1,D_2)=(-7,-2)$，即全盒读数 $(-175,-50)$。除去 $25$ 重简并后，反演给出 $I(1)=2$、$I(2)=1$。同一差值也适用于任意有限电荷周期。在 $|I(a)|$ 最大的电荷上有 $|D_a|\ge 3|I(a)|$，因此全体倍增读数同时为零时，整个周期的指数为零。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3137#issuecomment-7248106800)

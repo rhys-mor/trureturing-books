@@ -14,7 +14,7 @@ $$
 
 同样地，若把球壳三重作用提升为四维格点上的逐点离散规范场，在 $5^4$ 盒的混合 $U(2) \times \mathbb{Z}_3$ 磁通下立刻冒出 $I(S) = 16, J = 32$ 的测度反常（[`ch39-local-triality-mixed-flux.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-local-triality-mixed-flux.py)），在完整 $SU(5)$ 多重态中最小补全为新增复维数 $15$ 的镜像代 $\mathbf{5} \oplus \overline{\mathbf{10}}$；反倒是当电弱希格斯携带壳荷 $1$ 将残余群约化为 $U(3) \times \mathbb{Z}_3$ 时，每代七个带荷分量与其共轭精确配对，即使在粗糙离散边上也能保住有隙测度并封杀 $\Delta B = 1$ 局域项（[`ch39-higgs-baryon-triality-measure.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-higgs-baryon-triality-measure.py)）。
 
-## 9.4.2 联合见证 #2,306,888,100,085 上的双支分叉
+## 9.4.2 联合见证 #2,306,888,100,085 上的双支分叉 {#sec-ou-ch09-joint-witness-fork}
 
 全卷最具戏剧张力的实证分叉，发生在[第十三章](ch13-winding-ladder-and-joint-vacuum.md)的核心联合见证、**第 2,306,888,100,085 枚实际正黎曼零点**上（[`ch39-fixed-vacuum-proton-currents.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-vacuum-proton-currents.py)）。这枚真实零点用自身两只钟同时穿过三代、强耦合与四层曲率三窗，其 $105$ 圈作用仅高出同高度自由真空 $4.857224 \times 10^{-8}$，且 $|V_{ub}|^2$ 与 $J$ 的相对偏差分别只有 $+1.328\,\mathrm{ppm}$ 与 $+0.811\,\mathrm{ppm}$。现在把完全相同的 $105$ 圈权装到六维轻场重子顶点上：
 

@@ -379,7 +379,7 @@ $$
 取一代费米子，括号内作同手征洛伦兹标量收缩，则维数六的算符
 
 $$
-\mathcal O=\epsilon_{ab\gamma}\epsilon_{ij}(Q^{ai}Q^{bj})((u^{c\dagger})^\gammae^{c\dagger})
+\mathcal O=\epsilon_{ab\gamma}\epsilon_{ij}(Q^{ai}Q^{bj})((u^{c\dagger})^{\gamma}e^{c\dagger})
 $$
 
 具有 $\Delta B=\Delta L=1$。这里 $(u^{c\dagger})^\gamma$ 的最后一个指标是颜色指标。它是颜色、弱同位旋及超荷的单态；单代 Grassmann 展开有 $24$ 个不同的单项式，系数的绝对值均为 $2$。上面任意母群元素的总相位角都是 $2(a+d)-2a-2d=0$。重子三重生成元却给 $\mathcal O$ 乘上 $e^{2\pi i/3}$。任何标准模型规范变换都在 $\mathcal O$ 上恒等作用，因而用色中心、弱中心或连续超荷变换重选生成元，仍无法使两种作用在全部规范单态算符上相同。这一检验只用算符的变换律，其 Wilson 系数取决于具体质量投影和相互作用。
