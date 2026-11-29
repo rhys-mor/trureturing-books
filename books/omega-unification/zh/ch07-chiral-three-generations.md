@@ -553,13 +553,7 @@ $$
 
 因此最大可达概率是 $576z^3-1344z^2+1008z-239$ 的最大根 $\rho\approx0.97394996$。连正定源 $0.99xx^*+0.01I/3$ 也不可达，其目标概率为 $149/150$。当 $0<|t|<1/2$ 时，第七个词垂直于前六词的分量长为 $|t|/\sqrt{108}$。若要求 $p\ge0.99$，沿这个方向优化振幅所得的第七个系数的最小模为 $\kappa/|t|$，其中 $1.38828<\kappa<1.38829$。[投影计算与有限精度下的最小系数](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7246381417)
 
-上面的 $3/|t|$ 是为一条指定射线付出的代价。对同一族制备，哪个迹一源迫使第七个系数最大？固定 $0<|t|<1/2$，记 $c_7$ 为 $d_t^2$ 的系数，$C_t(S)$ 为生成 $S$ 的所有七词复振幅中 $|c_7|$ 的最小值。在所有迹一半正定源上，手工推导给出
-
-$$
-\max_S C_t(S)=\frac{3(1+\sqrt3)}{|t|}.
-$$
-
-要把混合源也计入，先把前述加权和写作 $\operatorname{tr}(HX)=tc_7/6$，其中 $H$ 是实对称矩阵，对角元为零，$(H_{23},H_{31},H_{12})=(-1,2,-1)/2$。词空间包含所有复转置对称矩阵：对角元已可任取，$d_t$ 与 $ud_t+d_tu$ 的非对角三元组分别正比于 $(1,1,1)$ 和 $(5,4,3)$，而 $d_t^2$ 的加权和非零，补足第三个方向。取谱分解 $S=\sum_j\lambda_j z_jz_j^*$，本征向量正交归一。任取三个符号 $\epsilon_j=\pm1$，对称振幅 $X=\sum_j\epsilon_j\sqrt{\lambda_j}\,z_jz_j^{\mathsf T}$ 都生成同一个 $S$。对八种符号组合取平均，$|\operatorname{tr}(HX)|^2$ 的交叉项相消，故
+在同一族制备中固定 $0<|t|<1/2$。给定迹一半正定源 $S$，记 $C_t(S)$ 为所有满足 $XX^*=S$ 的七词振幅中第七个系数 $c_7$ 模长的最小值。为求最费系数的源，把前述加权和写作 $\operatorname{tr}(HX)=tc_7/6$，其中 $H$ 是实对称矩阵，对角元为零，$(H_{23},H_{31},H_{12})=(-1,2,-1)/2$。词空间包含所有复转置对称矩阵：对角元已可任取，$d_t$ 与 $ud_t+d_tu$ 的非对角三元组分别正比于 $(1,1,1)$ 和 $(5,4,3)$，而 $d_t^2$ 的加权和非零，补足第三个方向。取谱分解 $S=\sum_j\lambda_j z_jz_j^*$，本征向量正交归一。任取三个符号 $\epsilon_j=\pm1$，对称振幅 $X=\sum_j\epsilon_j\sqrt{\lambda_j}\,z_jz_j^{\mathsf T}$ 都生成同一个 $S$。对八种符号组合取平均，$|\operatorname{tr}(HX)|^2$ 的交叉项相消，故
 
 $$
 \frac{t^2 C_t(S)^2}{36}\le\sum_j\lambda_j|z_j^{\mathsf T}Hz_j|^2
@@ -576,9 +570,15 @@ C_t(P_x)=\frac{6}{|t|}
 \end{cases}
 $$
 
-$H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界仅当 $S$ 为到 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线的正交投影时才达到 $\|H\|_{\mathrm{op}}^2$。由于 $w\notin L$，代入其单位向量便知上界可达，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
+$H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界仅当 $S$ 为到 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线的正交投影时才达到 $\|H\|_{\mathrm{op}}^2$。由于 $w\notin L$，代入其单位向量便得到最大代价 $3(1+\sqrt3)/|t|$，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
 
 现在固定制备，只改变所测的源。若从平面外趋近 $L$ 内的一条射线，则在极限处代入 $x_2=(x_1+x_3)/2$，得到代价趋于 $3|x_1-x_3|^2/|t|$，而该射线本身的代价为零。平面内只有 $(1,1,1)^{\mathsf T}$ 所张射线处连续，最大跳幅 $6/|t|$ 只在 $(-1,0,1)^{\mathsf T}$ 所张射线处达到。在平面外，按 $X=xv^*$ 的记法，唯一的右因子射线由 $v=\bar x$ 给出。复共轭保持两射线投影之差的算子范数，因此在任意两条这样的射线之间，右因子的距离恰等于源的距离。[逐射线代价、测量误差与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249482263)
+
+代价的跳变也会发生在正定源内部。取实正交归一基 $e=(1,1,1)^{\mathsf T}/\sqrt3$、$h=(-1,0,1)^{\mathsf T}/\sqrt2$、$n=(1,-2,1)^{\mathsf T}/\sqrt6$，其中 $n$ 垂直于对易子的像平面 $L$。设正定源 $S$ 满足 $Sn=\gamma n$，且 $\gamma$ 是 $S$ 的单重最大或单重最小本征值。记 $\beta=h^*Sh$，则手工推导给出 $C_t(S)=6\max(0,\sqrt\gamma-\sqrt\beta)/|t|$。
+
+把振幅写成 $X=S^{1/2}U$，其中 $U$ 酉。由于反对称部分只作用在 $L$ 内，$X$ 沿 $n$ 的行与列互为转置，故 $\|Xn\|^2=\|X^*n\|^2=\gamma$。于是单位向量 $Un$ 的瑞利商取到单重极值，只能沿 $n$。所有因子因此都按 $L$ 与 $n$ 分块。法向块是模为 $\sqrt\gamma$ 的标量 $z$。平面块可取遍 $(S|_L)^{1/2}V$，其中 $V$ 是任意二维酉矩阵，因为每个这样的分块因子都满足词空间的反对称约束。在这组基下，迹配对化为 $tc_7/6=z-h^*Xh$。当 $Vh$ 取遍平面内的单位向量，$h^*Xh$ 取遍半径 $\sqrt\beta$ 的闭圆盘。$z$ 到圆盘的距离乘以 $6/|t|$，就是所求的最小系数模长。
+
+例如在 $(e,h,n)$ 基中取 $S_\delta=\operatorname{diag}(3/7-\delta,1/7,3/7+\delta)$，其中 $0\le\delta<2/7$。在 $\delta=0$ 处，原坐标中的 $X_0=(\operatorname{diag}(1,-2,1)+J/3)/\sqrt7$ 平方即得 $S_0$，三个非对角元相等使加权和为零。只要 $\delta>0$，法向本征值就成为单重最大值。虽然 $\|S_\delta-S_0\|_{\mathrm{op}}=\delta$，最小本征值始终为 $1/7$，代价却从零跳到正的单侧极限 $6(\sqrt3-1)/(\sqrt7\,|t|)$。[极端本征值处的因子与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7251961314)
 
 **七个词的条件数（`ARGUED`）。** 从振幅反求七个系数时，误差会放大多少？先固定各词的尺度，令 $u=U/\operatorname{tr}U$、$d=D/\operatorname{tr}D$，以 $Wc$ 表示系数为 $c\in\mathbb C^7$、按 $I,u,d,u^2,ud,du,d^2$ 排列的振幅。系数取欧氏范数，振幅取 Frobenius 范数。在上型第 $2{,}345{,}666$ 个零点与下型第 $964{,}890$ 个零点的两个制备盒内，$W$ 的最小奇异值大于 $0.000155736$，最大与最小奇异值之比介于 $17092.48$ 与 $17092.53$ 之间。用区间包住七个词，再对舍入后的词计算Gram 矩阵，以精确的行列式符号即可核对这些界。因此，词空间中两个振幅的系数差满足 $\|\Delta c\|_2\le\|\Delta X\|_F/\sigma_{\min}(W)$。给定协方差后，每个容许因子 $X=Wc$ 都满足 $\|c\|_2\le\sqrt{\operatorname{tr}S}/\sigma_{\min}(W)$，因为 $\|X\|_F^2=\operatorname{tr}S$。协方差仍允许每个非零因子取任意整体相位。[条件数证书与推导](https://github.com/the-omega-institute/trureturing-books/issues/1771#issuecomment-7236486034)
 
