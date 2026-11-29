@@ -468,7 +468,15 @@ where $L_{\mathrm{Dirac}}$ consists of a conjugate Weyl pair (canceling all gaug
   \left(\frac{1}{3} + \frac{4}{3}\right)L + 3 \cdot \frac{1}{3} R \;=\; \frac{5}{3}L + R \;=\; (2, 2, 2) \;+\; \frac{2}{3}L.
   $$
 
-Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$). Integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
+Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$).
+
+A difference in spin can supply two independent corrections to gauge running, with a sharp cost in heavy trace weight. Use the low-energy electroweak inputs of §4.1 and take $\alpha_s(M_Z)\in[0.117,0.119]$. In the continuously matched one-loop step-threshold model, fix the crossing at $Q=M_Z e^{30}$. Allow integer numbers of complex scalar and vectorlike Dirac copies of the four whole blocks $L,R,H,C$ in [@def-ou-ch05-kinetic-trace], with every heavy mass at least $1\,\mathrm{TeV}$. If the three heavy thermal traces agree at every cutoff, their common total at zero inverse cutoff is at least **9**, and this minimum is attained.
+
+The exponentials for distinct masses are linearly independent. The two trace differences against color then force equal trace counts for $L,R$ and for $H,C$ at each mass. Multiply the Dirac count differences at each mass by $\frac23\max(0,\log(Q/m))$ and sum to obtain $x$ for $L$ minus $R$ and $y$ for $H$ minus $C$. The crossing equations in the two directions $(-3/5,1)$ and $(3/10,1/2)$ require $21<x<23$ and $-10<y<-6$. The mass floor caps the contribution of one net Dirac copy at less than $56/3$. The $L$ excess therefore needs capacity for at least two Dirac copies, and the $C$ excess for at least one. They occupy four and two trace copies respectively, costing at least $2\cdot4+\frac12\cdot2=9$ in each common trace.
+
+Put two $L$ Dirac sets and four $R$ complex scalar sets at mass $Qe^{-3x/4}$, and two $H$ complex scalars and one $C$ Dirac triplet at $Qe^{3y/2}$. Both masses exceed the floor and can be chosen for each strong input in the interval. The common inverse coupling lies in $(29,32)$. A single mass at the minimum trace would give $x=2|y|$, outside the required exposure range. The two adjustable thresholds show how equal traces at each mass can coexist with differential running. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3165#issuecomment-7248497265)
+
+Returning to the original $L,R$ arc tower, integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
 
 $$
 Q \;\in\; (5.268,\; 5.390) \times 10^{14}\;\mathrm{GeV} \quad \bigl((5.26754, 5.39011)\times 10^{14}\bigr),
