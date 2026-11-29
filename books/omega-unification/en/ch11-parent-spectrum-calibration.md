@@ -201,6 +201,12 @@ t_{\rm large}=\frac{H+\sqrt{H^2-2\sqrt r/K}}{2}.
 $$
 Each remaining field has $t_i=(H-t_{\rm large})/r$. This coupling assignment is unique up to permutation. The transition from the distinguished species to a coherent superposition of all the others attains $1/2$. Relative to the common-coupling solution, the smallest factor multiplying the magnitude of the hidden local $R^2$ coefficient lies between $90863.95757$ and $90863.95759$. The remaining fields share a coupling $0.1664919<\zeta_i<0.1664921$.
 
+The same assignment minimizes the hidden local $R^2$ cost when the disjoint-species bound is imposed at every energy $2m<E\le Q$. For the common-mass $A_U=400$, $N=90864$, $Q=gf$ calibration, write $e=E^2/Q^2$, $\delta=2m^2/Q^2$, $r=N-1$, and $D_h,D_s$ for the distinguished and residual values of $1-6\zeta_i$. The largest absolute spin-zero Einstein tree wave between normalized real pair states with disjoint species supports is
+$$
+W(e)=\frac{G_NQ^2\sqrt r}{24}\sqrt{1-\frac{2\delta}{e}}\left[eD_hD_s+\delta(D_h+D_s)+\frac{\delta^2}{e}\right].
+$$
+Throughout this interval $D_h>\sqrt r(D_s+1/2)$, so the largest wave always connects the distinguished species to the equally weighted superposition of the others. Its phase-space factor grows with energy. The bracket grows as well, since its derivative is $D_hD_s-(\delta/e)^2>0$. Thus $W$ reaches $1/2$ only at $E=Q$. At $E=Q/2$ it lies between $0.12778$ and $0.12782$, and its unique crossing of $1/4$ occurs at $0.7044<E/Q<0.7045$. The minimizer at the cutoff is feasible on the full interval and retains its uniqueness up to species permutation.
+
 Suppressing transitions between disjoint species sets still leaves elastic scattering of the dominant field $H$. Take $E=Q$ about the flat symmetric vacuum and set $\kappa=0$ in its Jordan-frame quartic potential $\kappa H^4/4!$. Subtract from the $HH\to HH$ tree amplitude the minimally coupled amplitude at the same mass and Newton constant. The finite remainder is independent of the scattering angle,
 $$
 \Delta\mathcal M=(24\zeta_H^2-20\zeta_H)m^2/\bar M_P^2,\qquad \bar M_P^{-2}=8\pi G_N .
