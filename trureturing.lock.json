@@ -27870,6 +27870,14 @@
       "line": 141,
       "signature": "theorem recurrence_endpoint_observability (n : ℕ) (hn : 1 ≤ n) (t b : ℝ) (y : ℕ → ℝ) (hzero : y 0 = 0) (hrec : ∀ j, j + 2 ≤ n + 1 → y (j + 2) = t * y (j + 1) - y j) (hboundary : y (n + 1) = b * y n) : (∑ j ∈ Finset.range n, y (j + 1) ^ 2) ≤ (1 + |b|) ^ 2 * (n : ℝ) ^ 3 * y n ^ 2"
     },
+    "D5/S3/Quantum/Matrix/JacobiEndpointResolvent.firstColumn_eq_zero_iff": {
+      "module": "D5/S3/Quantum/Matrix/JacobiEndpointResolvent",
+      "name": "D5.S3.Quantum.Matrix.JacobiEndpointResolvent.firstColumn_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f1236c310861ea59c6c2568accea80fede493741c230af5ebc1609936dc8b86e",
+      "line": 298,
+      "signature": "theorem firstColumn_eq_zero_iff [NeZero n] (H : Matrix (Fin n) (Fin n) K) (z : K) (hH : IsTridiagonal H) (hInv : ∀ j : Fin n, IsUnit (tail (spectralShift H z) j).det) (i : Fin n) : firstColumn (spectralShift H z) i = 0 ↔ ∃ j : Fin n, j < i ∧ bond H j = 0"
+    },
     "D5/S3/Quantum/Matrix/NumericalRange.blochPure_norm": {
       "module": "D5/S3/Quantum/Matrix/NumericalRange",
       "name": "D5.S3.Quantum.Matrix.NumericalRange.blochPure_norm",
