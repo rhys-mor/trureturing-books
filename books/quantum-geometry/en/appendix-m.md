@@ -68,6 +68,63 @@ H_{j,p}&=L_{j,p}+\frac{2r_j^{2p+1}}{(2p+1)(1-r_j^2)}.
 $$
 
 Integrating the geometric series gives $\log\frac{j+1}{j}=2\sum_{n\ge0}r_j^{2n+1}/(2n+1)$. Its tail is positive; replacing the denominators by $2p+1$ and summing the resulting geometric series gives the bounds above. Here $0<r_j\le1/3$, so the interval width tends to zero as $p\to\infty$. As a boundary check, $q=0$ gives $S=0$, $C=A_j=1$, and telescoping gives $U_M=1/M+\sum_{j<M}1/(j(j+1))=1=R(0)$, including the cases $N=0$ or $M=1$.
+
+**Rational certificates preserve analytic trial rates (manual derivation).** Accuracy for a fixed rational vector does not yet handle trials that change with $N$: coefficient rounding must share the same squared-error budget. Extend the definition of $R(c)$ above to real coefficients $c\in\mathbb R^N$. For every $N\ge1$, such $c$, and positive rational tolerance $\eta$, there are a rational vector $q$ and finite integers $M,p$ such that the certificate using the above $L_{j,p},H_{j,p}$ satisfies
+
+$$
+d_N^2\le R(q)\le U_M(q),\qquad
+|U_M(q)-R(c)|\le\eta.
+$$
+
+First control rounding on the full half-line. Substitute $u=kx$, then use $\rho_1<1$ on $(0,1)$ and $\rho_1=1/x$ on $(1,\infty)$ to obtain
+
+$$
+\|\rho_k\|_2^2=\frac{\|\rho_1\|_2^2}{k}\le\frac2k,
+\qquad
+\left\|\sum_{k=1}^N(q_k-c_k)\rho_k\right\|_2
+\le\sum_{k=1}^N|q_k-c_k|\sqrt{\frac2k}
+\le2\sum_{k=1}^N|q_k-c_k|.
+$$
+
+Choose a rational $B\ge\max\{1,\sqrt{R(c)}\}$ and put
+
+$$
+\tau=\min\left\{1,\frac{\eta}{2(2B+1)}\right\},
+\qquad |q_k-c_k|\le\frac{\tau}{2N}.
+$$
+
+Density of the rationals supplies such a $q$. The norm of the residual difference is at most $\tau$, so expanding their squared norms gives
+
+$$
+|R(q)-R(c)|\le2B\tau+\tau^2
+\le(2B+1)\tau\le\frac\eta2.
+$$
+
+Now compute $C,S,A_j$ from this $q$ and choose an integer $M\ge\max\{1,4C^2/\eta\}$. Set $T_M=\sum_{j=1}^{M-1}|A_jS|$ and choose an integer $p\ge0$ with $9^p\ge6(1+T_M)/\eta$. Since $r_j\le1/3$, every logarithm interval has width
+
+$$
+H_{j,p}-L_{j,p}
+\le\frac{3}{4(2p+1)9^p}\le\frac{3}{4\cdot9^p}.
+$$
+
+The preceding integral remainder estimate therefore gives
+
+$$
+0\le U_M(q)-R(q)
+\le\frac{C^2}{M}+\frac{3T_M}{2\cdot9^p}
+\le\frac\eta2.
+$$
+
+Combining the two estimates yields $-\eta/2\le U_M(q)-R(c)\le\eta$, proving the claimed approximation; the upper-tail term $S^2$ is retained throughout. If the original coefficients are complex, taking real parts can only reduce the error: the target and basis functions are real, so $R(c)=R(\operatorname{Re}c)+\|\sum_k\operatorname{Im}(c_k)\rho_k\|_2^2$. Thus restricting to real coefficients loses no attainable upper-bound rate.
+
+In particular, for any real trial sequence with $N_j\to\infty$ and $N_j\ge2$, choose positive rational $\eta_j$ with $\eta_j\log N_j\to0$ (for example, $\eta_j=1/N_j$). The construction gives finite rational certificates $U_j$ in the same dimensions, with
+
+$$
+\liminf_{j\to\infty}U_j\log N_j
+=\liminf_{j\to\infty}R(c^{(j)})\log N_j.
+$$
+
+For fixed $N$, taking the infimum over all rational $q$ and finite $M,p$ likewise gives $\inf U_M(q)=d_N^2$: one direction follows from the certificate bound; for the other, first choose a real trial approaching the distance and then let $\eta\downarrow0$. Rational certification therefore preserves an assumed sharp rate. The trial sequence attaining the first Li mass required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its computational cost remain to be established.
 :::
 
 This integral certificate supplies the $U$ needed by the rectangle criterion below: once the finite rational computation of $U_M(q)$ meets the relevant threshold, it excludes that region. The certificate alone does not guarantee that any specified $q,M$ meets the threshold.

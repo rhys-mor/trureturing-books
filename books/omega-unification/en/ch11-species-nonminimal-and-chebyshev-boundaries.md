@@ -1,6 +1,6 @@
 # Species-Scale, Nonminimal, and Chebyshev Vacuum Boundaries
 
-This child page collects the supplementary Sections 11.4.1–11.4.3 of [Chapter 11](ch11-induced-gravity-and-dark-energy.md#sec-ch11-honest-synthesis).
+This child page collects the supplementary Sections 11.4.1–11.4.3 of [Chapter 11](ch11-04-gravity-balance-sheet.md#sec-ch11-honest-synthesis).
 
 ## 11.4.1 Universal Species-Scale Floor for Positive Measures vs. Signed Four-Cutoff Counterexamples {#sec-ou-ch11-species-scale-and-unimodular-bounds}
 

@@ -1,6 +1,6 @@
 # 物种标度、非最小耦合与切比雪夫真空边界
 
-本子页收录[第十一章](ch11-induced-gravity-and-dark-energy.md#sec-ch11-honest-synthesis)补充小节 11.4.1–11.4.3。
+本子页收录[第十一章](ch11-04-gravity-balance-sheet.md#sec-ch11-honest-synthesis)补充小节 11.4.1–11.4.3。
 
 ## 11.4.1 物种标度普适禁行界：正测度基准的强违背与带符号四截止反例 {#sec-ou-ch11-species-scale-and-unimodular-bounds}
 
