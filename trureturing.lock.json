@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4f1cd7be6e27dd56107965e3ead82857aed129a2",
-  "pinned_at": "2026-11-29T07:44:19Z",
+  "commit": "6cd07345a47c9e56e998c8b8a4a4d53d693a1848",
+  "pinned_at": "2026-11-29T08:49:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -6032,6 +6032,32 @@
       "statement_id": "sha256:9a5c2b6e25d57126d18f7063befc674c0b8a0702bc01799a108b72198783d5ea",
       "line": 96,
       "signature": "theorem posSemidef_sum_character_kernel_of_nonneg {G : Type*} [Group G] {ι : Type*} [Fintype ι] {W : ι → Type*} [∀ i, NormedAddCommGroup (W i)] [∀ i, InnerProductSpace ℂ (W i)] [∀ i, FiniteDimensional ℂ (W i)] (ρ : ∀ i, Representation ℂ G (W i)) (hunit : ∀ i g v, ‖ρ i g v‖ = ‖v‖) (c : ι → ℂ) (hc : ∀ i, 0 ≤ c i) : (Matrix.of fun x y : G => ∑ i, c i * (ρ i).character (x * y⁻¹)).PosSemidef"
+    },
+    "D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap": {
+      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy",
+      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:11c60c0cc5f217146c81b29cf9b851e69425fc070a7cfc008c4a3e64bd7b21d0",
+      "line": 324,
+      "signature": "theorem heap_discrepancy_involution_gap [Fintype G] (p : G ≃ H) : Nat.dist (nonidentityInvolutionCount G) (@nonidentityInvolutionCount H _ (Fintype.ofEquiv G p)) * Fintype.card G ^ 2 ≤ 2 * heapDiscrepancyCount p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_quarter": {
+      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy",
+      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.FiniteGroupHeapDiscrepancy.heap_discrepancy_quarter",
+      "kind": "theorem",
+      "statement_id": "sha256:11c60c0cc5f217146c81b29cf9b851e69425fc070a7cfc008c4a3e64bd7b21d0",
+      "line": 296,
+      "signature": "theorem heap_discrepancy_quarter [Fintype G] (p : G ≃ H) (hcard : nonidentityInvolutionCount G ≠ @nonidentityInvolutionCount H _ (Fintype.ofEquiv G p)) : Fintype.card G ^ 3 ≤ 4 * heapDiscrepancyCount p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/FluidDynamics/Fourier/AdvectionClosureInstance.fluid_gap_from_mixed": {
       "module": "D5/S3/FluidDynamics/Fourier/AdvectionClosureInstance",
