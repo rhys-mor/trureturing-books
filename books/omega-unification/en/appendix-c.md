@@ -40,6 +40,24 @@ Expanding $\Re(\zeta'/\zeta)$ gives $J_T(\lambda\pm\log n)$ with coefficient $-\
 
 Use unit-period coordinates and the supremum distance on the torus. The threshold $F=\sin^2p\sin^2q|\sin v|$ has Lipschitz constant at most $6\pi$ on the three-dimensional base, with the angles in radians. A tube of radius $r$ about the seam $u=0$ has vertical width at most $2r$. The tube about the graph $u=F$ has width at most $2(1+6\pi)r$ in each vertical fiber. The tube about $\partial W$ thus has volume less than $42r$.
 
+**One-sided error at a given fourth-phase bandwidth (hand derivation).** Let $e_K^+$ and $e_K^-$ be the infima of the $L^1$ distances from $\mathbf1_W$ to its pointwise majorants and minorants, respectively, for normalized Haar measure. Each vertical slice is a real trigonometric polynomial of degree at most $K$. Its coefficients may be arbitrary integrable functions of the base point. In this class $K e_K^\pm\to1$ on each side.
+
+Fix a slice of height $0<f=F(p,q,v)<1$. For every integer $n>K$, the finite geometric sum gives exact quadrature on the points $j/n$ for $0\le j<n$. Continuity forces a majorant to be at least one on the closed arc $[0,f]$ and a minorant to be at most zero at both endpoints. Counting grid points therefore gives the respective lower bounds on the slice errors
+
+$$
+\frac{\lfloor nf\rfloor+1-nf}{n},
+\qquad
+\frac{nf-\lceil nf\rceil+1}{n}.
+$$
+
+For example, $K=4$, $n=5$ and $f=2/5$ give $1/5$ on both sides. Maximize each bound over $K<n\le K+\lfloor\sqrt K\rfloor$. For rational $f$, this block eventually contains a multiple of its denominator. For irrational $f$, density of the irrational rotation makes the largest circular gap among its first $\lfloor\sqrt K\rfloor$ multiples tend to zero. Translation by $Kf$ preserves these gaps, so each numerator can approach one. We have $K/n\to1$ uniformly in the block, and the slices $F=0,1$ have zero base measure. Bounded convergence applied to the two explicit lower bounds multiplied by $K$ gives a liminf of at least one on each side.
+
+For the matching upper bound, take the periodic sawtooth $s(t)=t-1/2$ on $0<t<1$ and put $n=K+1$. Choose a real trigonometric polynomial $B$ of degree at most $n-1$ matching $s$ and its derivative at $j/n$ for $1\le j<n$, with $B(0)=1/2$. The homogeneous interpolation conditions impose $2n-1$ zeros counted with multiplicity, more than any nonzero polynomial of this degree can have. The $2n-1$ linear conditions thus determine $B$ uniquely. On $(0,1)$ the derivative $B'-1$ vanishes at the $n-1$ interpolation nodes. Since $(B-s)(1^-)=0$, Rolle's theorem supplies one more zero between each successive pair of nodes from the first one through $1$. The derivative has mean $-1$, and these exhaust its $2n-2$ possible zeros. The interior contacts of $B-s$ are double, and any additional contact would force another derivative zero by Rolle's theorem. Starting from $(B-s)(0^+)=1$ gives $B\ge s$, and grid quadrature gives $\int_0^1 B=1/(2n)$. The majorant $f+B(u-f)+B(-u)$ and minorant $f-B(f-u)-B(u)$ now have mean error exactly $1/n$ on each side. Indeed $s(u-f)-s(u)=\mathbf1_{[0,f)}(u)-f$ away from the endpoints. Continuity extends the bounds to both endpoints. The empty and full slices admit constant brackets.
+
+A finite-bandwidth version bounds the base measure on which $F$ lies near a rational with small denominator. For $m=\lfloor K^{1/5}\rfloor\ge10$ it gives $K e_K^\pm\ge(1-3/m)(1-9/m)/(1+1/m)$. [Derivation of the finite-bandwidth estimate](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7250202388)
+
+For $K\sim\alpha\log T$, the total positive zero count satisfies $N(T)\sim T\log T/(2\pi)$. A count estimate that bounds the mean and the other Fourier terms separately therefore incurs at least $(1-o(1))T/(2\pi\alpha)$ in the mean term $N(T)e_K^\pm$ on each side. This lower bound also applies when all four directions have bandwidth $K$. Whether the actual fixed-window discrepancy is $o(T)$ still depends on the signed contributions of the nonzero Fourier modes.
+
 For $K\ge1$ set $n=\lfloor K/2\rfloor+1$. Let $J$ be the product of four normalized squared Fejér kernels. The integral of each squared kernel before normalization is $(2n^2+1)/(3n)$. The inequality $\sin(\pi t)\ge2t$ for $0\le t\le1/2$ and a union bound give mass at most $\min(1,1/(4n^3r^3))$ outside the box of radius $r$. Put $\phi(z)=(1+n\,d(z,\partial W))^{-2}$. Then $|J*\mathbf1_W-\mathbf1_W|\le4\phi$. The box of radius $1/n$ has mass at least $3/4$, and shifts within this box preserve at least one-quarter of $\phi(z)$. Therefore $P_K^\pm=J*\mathbf1_W\pm32J*\phi$ bracket the indicator pointwise and have frequencies $\|k\|_\infty\le K$. The tube bound gives $\int\phi\le42/n$ and hence
 
 $$
