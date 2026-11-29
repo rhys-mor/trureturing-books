@@ -263,6 +263,8 @@ $$
 按整数四元数乘法直接展开得 $\operatorname{triad}(p_{\mathrm{Half}}, p_0, q_{\mathrm{Half}}) = (1, 1, 1, 1)$ 与 $\operatorname{triad}(q_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}) = (1, 1, 1, -1)$。反设二者满足 `Ternion.RayEquiv`，则存在非零整数 $k, l \in \mathbb{Z} \setminus \{0\}$ 使 $k(1, 1, 1, 1) = l(1, 1, 1, -1)$。比较标量分量 $w$ 得 $k = l$，比较第四分量 $z$ 得 $k = -l$，从而推出 $l = -l$；在 `Omega.Int` 上该等式迫使 $l = 0$，与 $l \neq 0$ 矛盾。由此直接在不依赖任何经典公理的裸 CIC 内核中见证了 `AXIOM-Ω` 法则 III 在 $\mathbb{T}_3(\mathbb{Q})$ 上的严格非交换性。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
+**交换性判据（书面推导）。** 在单位射线 $[1]$ 处，取非零有理四元数代表元 $a=(s,u)$ 与 $b=(t,v)$，其中 $s,t$ 为标量部分，$u,v$ 为向量部分。反序乘积 $ab$ 与 $ba$ 有相同的非零平方范数，因此若共射线，二者只可能相等或互为相反数。由哈密顿乘法，$ab-ba=(0,2u\times v)$，$ab+ba=2(st-u\cdot v,\,sv+tu)$。若 $u\times v\ne0$，则 $sv+tu=0$ 蕴含 $s=t=0$。所以 $[ab]=[ba]$ 当且仅当 $u\times v=0$，或 $a,b$ 都是纯四元数且 $u\cdot v=0$。后一种情形可用 $\mathbf{i}\mathbf{j}=\mathbf{k}$ 与 $\mathbf{j}\mathbf{i}=-\mathbf{k}$ 验算，规范化后两种次序都给出 $(0,0,0,1)$。由 $ab-ba$ 的平方范数还可直接读出反序积的互保真度 $\kappa_{\mathrm{proj}}(ab,ba)=\bigl(1-2\lVert u\times v\rVert^2/(\lVert a\rVert^2\lVert b\rVert^2)\bigr)^2$。独立地以非零有理数缩放两个输入，两个原始乘积同乘一个非零因子，故规范坐标与这一读数均保持不变。
+
 ## 3.4 实连续统阴影的完备化边界：从秩五单射嵌入到单位四元数同构 {#sec-ch03-real-shadow-completion}
 
 经典侧的 `TernaryComparison` 配备实值读数，并要求消去、结合、对称、分离、非负、双侧不变及对实系数的有限格拉姆半正定。考虑载体预连通且局部紧、三元迁移连续、对每个 $x$ 映射 $y\mapsto\kappa(x,y)$ 在 $y=x$ 连续的非交换模型。要求有一个映入 $\mathbb R^d$ 的映射，在某点的一个邻域上连续且单射，并要求读数可由映入 $\mathbb R^r$ 的特征映射的内积给出。在这个模型类中，模型存在当且仅当 $d\ge3$ 且 $r\ge5$。有号实单位四元数以读数 $(1+\langle u,v\rangle)/2$ 和正实部半球上的虚部坐标，实现 $(d,r)=(3,5)$。见经典侧冻结声明 [`exists_model_tfae`](lean:D5/S3/Quantum/AURICOmega/DimensionRankRealization.exists_model_tfae)。
