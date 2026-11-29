@@ -451,6 +451,14 @@ $$
 
    这个系数可以达到。取 $RR^*$ 的单位最大特征向量 $w$，在上一扩张中让 $n$ 沿 $(J_4^*)^{-1}w$，则 $\Delta_4$ 是 $ww^*$ 的正倍数。在 $x=2$ 处，有理矩阵的主子式把最优系数夹在 $115.35151$ 与 $115.35152$ 之间。若再精确测得 $\Delta_4$，相容完整九读数所需的最小隐藏维数恰为 $57+\operatorname{rank}\Delta_4$。事实上，以 $(x-t)(1-t^8)$ 在 $H$ 处的逆平方根变换耦合，九处读数确定至八阶矩，故最小维数为前五块克雷洛夫列的 Gram 秩，正交压到这五块列的张成空间即达界。变换与 $H$ 可交换且可逆，第五块新增的维数为 $\operatorname{rank}L$。由 $J_4$ 可逆及残差平方可得 $\operatorname{rank}L=\operatorname{rank}\Delta_4$。任意微弱的新增耦合已能改变这个整数。[最优误差常数的有理证书、秩推导与双端口路径例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245732039)
 
+   端口反演也可用于区分截止变分。设实对称隐藏块 $-I<H<I$ 具有互异极点 $\lambda_i$，单端口在每条谱线上均有非零耦合。精确的未扰动全频响应由极点与留数确定 $\lambda_i$ 和 $u_i^2$，取本征向量符号使 $u_i>0$。固定可见块与耦合，令 $H(\sigma,\tau)=H+\sigma A+\tau B$，其中 $A,B$ 各自为秩至多二的正半定矩阵。对任一截止导数 $C\in\{A,B\}$，记 $v(z)=(zI-H)^{-1}u$、$P(z)=\prod_i(z-\lambda_i)$。取两列因子 $C=XX^\top$，得到多项式向量 $f(z)=P(z)X^\top v(z)$ 与核 $K(z,w)=f(z)^\top f(w)$。精确的单频一阶响应确定 $S(z)=K(z,z)$。令 $p=f_1+if_2$，则 $S=p\bar p$（横线表示系数共轭）。根的重数分配只有有限种，而常数相位在核中消去，故候选核有限。若 $S=0$，则 $C=0$。否则取满足 $S(a)>0$ 的谱外实频 $a>1$，旋转因子坐标使 $f(a)=(\sqrt{S(a)},0)$，直接展开得
+
+   $$
+   f_1(z)=\frac{K(z,a)}{\sqrt{S(a)}},\qquad f_2(z)^2=S(z)-f_1(z)^2.
+   $$
+
+   多项式 $f_2$ 至多相差整体符号，该符号在核中消去。因此不同候选的截面 $K(z,a)$ 必不同。只需避开它们有限个碰合点，任选 $z>1$，补读一次双频双线性量 $v(z)^\top C v(a)$ 即可区分候选，再由 $C_{ij}=K(\lambda_i,\lambda_j)/(u_i u_jP'(\lambda_i)P'(\lambda_j))$ 恢复矩阵元。两条截止可共用同一对频率。记 $G=(I-H)^{-1}$，恢复两矩阵后便确定隐藏对数行列式的混合曲率 $-\operatorname{tr}(GAGB)$。这一书面推导限于上述有限维模型，应用到七十六点图仍须建立单端口约化、截止导数条件以及隐藏行列式在同一配分函数中的实际贡献。
+
 3. **三类维数计数的界分与条件观测者秩比较（ARGUED / OPEN）**：本章 $624$ 条有序带符号比较通道承载的 $C_9$ 表示为 $160\,\mathbb{C}[C_3] \oplus 16\,\mathbb{C}[C_9]$（与第 9.3.2 节 $85\times 3 + 41\times 9$ 笛卡尔对作用不同构，仅基数相等）；第 9.4.1 节的 $1801 = 5(19^2-1)+1$ 李闭包由五种互异荷平方 $\{1, 4, 9, 16, 36\}$ 上的实拉格朗日插值确立。将 $r(D)$ 与第 12.4.1 节引力观测者秩上限——$r(D) \le \operatorname{rank} E_I \le \lfloor B_I/[w_I(g_{\mathrm{gap}} - D_I(\eta))]\rfloor$（当 $g_{\mathrm{gap}} > D_I(\eta)$）或热半群普通迹上限 $\lfloor e^{s_0 R/\hbar}\operatorname{Tr}_{\mathcal{H}} C(s_0)\rfloor$——对接，明确依赖“整个隐藏空间嵌入有限秩物理扇区 $E_I\mathcal{H}$ 并排除弥散因子放大”这一尚未闭合的物理前提（OPEN）。
 
 ::: {.viz src="behrend-unification-lab" preset="memory-rank" height="500"}
