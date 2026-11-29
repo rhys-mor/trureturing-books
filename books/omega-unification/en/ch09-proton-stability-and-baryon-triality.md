@@ -754,6 +754,13 @@ $$
 
 Draw a chord through $a$ at angle $\theta/2$ and weight its endpoints so their barycenter is $a$. At both endpoints $(Z-a)^2$ has argument $\theta$, giving equality in that direction. Mixing laws for opposite boundary points traces the entire diameter. Each endpoint lifts to any fourth root as the phase $J$ at zero spectrum. The smallest attainable modulus of the eighth harmonic is therefore $7/24$.
 
+If the eighth harmonic falls at the center of its disk, how much freedom remains in the next reading? Now $E[Z^2]=a^2$. The three mandatory phases all have twelfth power one, so writing $w=E[Z^3]$ gives $\mathbb E[J^{12}]=(2+w)/3$. Consider the Gram matrix of $1,Z,Z^2,Z^3$ with inner product $E[\bar f g]$. Subtracting the orthogonal projections of the first and last vectors onto the middle pair leaves $1-aZ$ and $Z^3-aZ^2$. Each has squared norm $1-a^2$, and their inner product is $w-a^3$. Thus the Gram matrix is positive semidefinite exactly when $|w-a^3|\le 1-a^2$.
+
+Every point in this disk is attainable. Choose four vectors $e_0,\ldots,e_3$ with that Gram matrix. The first three and the last three have identical Gram matrices, so the shift $e_j\mapsto e_{j+1}$ on the span of the first three extends to a unitary on the span of all four. Its spectral measure at the unit vector $e_0$ has the required first three moments. Taking fourth roots at zero spectrum recovers the phases. Substituting $a=-3/4$ gives the full disk for the twelfth harmonic,
+$$
+\left|\mathbb E[J^{12}]-\frac{101}{192}\right|\le\frac{7}{48}.
+$$
+
 Applying this test to the physical model requires deriving both sets of readings for the same current from the original partition function and matching the normalized exchange amplitude together with the independent contact term to the dimension-six Wilson coefficient $c_6$.
 
 To test the full third-turn symmetry of a shared phase law, keep the charged site at $\eta=0$ and give $n$ neutral sites the same calibrated source $h e^{i\phi}$, with $h>0$. Their Grassmann variables are independent and their orientation is shared. The charged site supplies $rP'(r^2)e^{-i\theta}$ to the numerator. Each neutral site has weight $a+2b\cos(3\theta-\phi)$ with $b=120hr^3(4+3r^2)>0$, so the readings at $n=0,\ldots,N$ span every polynomial of degree at most $N$ in that cosine after accounting for the neutral normalizers. The Chebyshev polynomial $2T_k$ isolates $e^{-ik\phi}m_{3k-1}+e^{ik\phi}m_{-3k-1}$. Two source angles separated by $\Delta$ thus give a pair of linear equations of determinant magnitude $2|\sin(k\Delta)|$.
