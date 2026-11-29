@@ -595,7 +595,73 @@ E_{N,y}(\beta)\le\tfrac18,\\
 \end{aligned}
 $$
 
-The first line implies the second by $e^{-1/y}\ge1-1/y\ge1/2$ and the triangle inequality. A sufficient choice for the tail condition is $N\ge2y\log(128\zeta(2)^4y^2)$; the integral condition still needs a new analytic estimate and does not follow from reciprocal cancellation. On the shifted line, the argument of both $L$ and $M$ has real part $1/2$, while $|y^w|=y^{1/2-\beta}$, identifying the quantity to estimate.
+The first line implies the second by $e^{-1/y}\ge1-1/y\ge1/2$ and the triangle inequality. A sufficient choice for the tail condition is $N\ge2y\log(128\zeta(2)^4y^2)$. The primitive functional equation and convexity bound can supply the integral condition, provided the contour position is included in the choice of lengths.
+
+**How much length does a shift left of the critical line gain?** The following remains a manual derivation (`ARGUED`). Write $q_{r,\lambda}=\operatorname{cond}(\rho_r\otimes\lambda)\le2300X^2$. The classical Hecke functional equation is a literature input here, not formalized in this book; in the [LMFDB functional-equation convention](https://www.lmfdb.org/knowledge/show/lfunction.functional_equation), this family satisfies
+
+$$
+\begin{aligned}
+\Lambda_{r,\lambda}(s)
+ &=q_{r,\lambda}^{s/2}\Gamma_{\mathbb C}(s)L_{r,\lambda}(s),\\
+\Lambda_{r,\lambda}(s)
+ &=\omega_{r,\lambda}\Lambda_{r,\bar\lambda}(1-s),
+ \qquad |\omega_{r,\lambda}|=1.
+\end{aligned}
+$$
+
+Here $\rho$ is self-dual and $\eta_r$ is real, so the dual family is indexed by $\bar\lambda$, with the same conductor and infinite factor. On $\operatorname{Re}s=1+2\varepsilon$, the coefficient bound gives $|L(s)|\le\zeta(1+2\varepsilon)^2$; the functional equation and Stirling's bound for the Gamma ratio give $\ll_\varepsilon[q_{r,\lambda}(2+|\operatorname{Im}s|)^2]^{1/2+2\varepsilon}$ on the other boundary $\operatorname{Re}s=-2\varepsilon$. Polynomial growth in fixed vertical strips permits Phragmén–Lindelöf interpolation, yielding the first bound below. For the mollifier, expand $\tau(d)$ into divisor pairs and use $\sum_{b\le B}b^{-u}\le B^{1-u}/(1-u)$. For $0<u\le1/2$, the two bounds are
+
+$$
+\begin{aligned}
+|L_{r,\lambda}(u+it)|
+ &\ll_\varepsilon
+ [q_{r,\lambda}(2+|t|)^2]^{(1-u)/2+\varepsilon},\\
+|M_{r,\lambda}(u+it;D)|
+ &\le\sum_{d\le D}\tau(d)d^{-u}
+ \le\frac{D^{1-u}(1+\log D)}{1-u}.
+\end{aligned}
+$$
+
+Fix $1/2<\sigma<1$ and $T\ge1$, and take $\sigma\le\beta<1$ and $|\gamma|\le T$. Moving the integral farther to $\operatorname{Re}w=u-\beta\in(-1,0)$ crosses no Gamma pole, so $I_{r,\lambda}$ is unchanged. Since $u-\beta\in[u-1,u-\sigma]$ stays a positive distance from both endpoint poles, Gamma's exponential decay gives the following estimate uniformly in these $\beta,\gamma,r,\lambda$:
+
+$$
+\begin{aligned}
+\mathcal C_X(T)&=2300X^2(T+2)^2,\\
+I_{r,\lambda}(s_0;y,D)
+ &=\frac1{2\pi i}\int_{(u-\beta)}
+ L_{r,\lambda}(s_0+w)M_{r,\lambda}(s_0+w;D)
+ \Gamma(w)y^w\,dw,\\
+|I_{r,\lambda}(s_0;y,D)|
+ &\ll_{\sigma,u,\varepsilon}
+ \mathcal C_X(T)^{(1-u)/2+\varepsilon}
+ D^{1-u}(1+\log D)y^{u-\sigma}.
+\end{aligned}
+$$
+
+Indeed, $2+|\gamma+v|\le(T+2)(1+|v|)$, and the integral of $|\Gamma(u-\beta+iv)|(1+|v|)^{1-u+2\varepsilon}$ is uniformly bounded on the stated closed interval of real parts. The constant depends on the fixed $\sigma,u,\varepsilon$; no uniformity as $\sigma\downarrow1/2$ or $u\downarrow0$ is asserted.
+
+Take $D=\lfloor X^a\rfloor$ and $y=X^b$, with $0<a<b<2$, and let $N$ be the ceiling of the sufficient tail lower bound above. Then $N\asymp_b X^b\log X<X^2$ for sufficiently large $X$. At fixed $T$ and sufficiently small $\varepsilon>0$, a sufficient parameter window making the integral tend to zero is
+
+$$
+\begin{aligned}
+(1-u)(1+a)&<b(\sigma-u),\\
+|I_{r,\lambda}(s_0;y,D)|
+ &\ll_{\sigma,u,T,\varepsilon}
+ X^{(1-u)(1+a)-b(\sigma-u)+2\varepsilon}\log X.
+\end{aligned}
+$$
+
+Stopping at $u=1/2$ permits a $b<2$ satisfying the strict inequality precisely in the range $\sigma>(3+a)/4$. Moving farther left covers every fixed $\sigma>1/2$: put $\delta=\sigma-1/2\in(0,1/2)$ and choose explicitly
+
+$$
+\begin{aligned}
+u=a&=\delta/2,\qquad b=2-\delta,\\
+(1-u)(1+a)-b(\sigma-u)&=-\delta(2-\delta)/4,\\
+0<\varepsilon&<\delta(2-\delta)/8.
+\end{aligned}
+$$
+
+The integral bound is then $O_{\sigma,T,\varepsilon}(X^{-\delta(2-\delta)/4+2\varepsilon}\log X)=o(1)$, while $N<X^2$. For sufficiently large $X$, the integral and tail are each at most $1/8$; $D,y,N$ depend only on the common $X,\sigma,T$, independently of $r$ and of the zero being detected. This discharges the integral condition for pointwise detection; the family moment of the detector polynomials still needs an estimate.
 
 The coefficients must also avoid depending on the real part of the zero being detected. Fix $1/2<\sigma\le\beta$, put $\alpha=\beta-\sigma\ge0$, and define
 
@@ -612,7 +678,7 @@ $$
 
 Partial summation gives the identity; the nonnegative weights on the right total $D^{-\alpha}\le1$. Thus the detector conditions imply $\max_{D\le v\le N}|Q_{r,\lambda}(v,\gamma)|\ge1/4$, with coefficients $h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}$ independent of $r$ and eligible for the preceding square-class grouping. The cost is a maximum over partial sums. That grouping also requires the full detector length $N<X^2$; checking only the mollifier length $D$ is insufficient. If $L$ is first truncated at $J$ and then multiplied by $M$, the product is supported on $n\le DJ$.
 
-This supplies a pointwise zero detector with explicit remainder conditions, rather than a zero-density bound counting multiplicities. The integral condition, the conversion from maximal partial sums to integrated moments, and the counting of multiple zeros all require further analysis. A single pointwise lower bound cannot be counted as a separate integral contribution for every copy of a zero.
+These length choices give uniform pointwise zero detection in each fixed strip and height range. Converting maximal partial sums to integrated moments, controlling cross terms within square classes, and counting multiple zeros remain necessary for a zero-density bound with multiplicities. A single pointwise lower bound cannot be counted as a separate integral contribution for every copy of a zero.
 
 **Which count suffices for selection at finite height?** Fix $1/2<\sigma<1$, $T\ge1$, and $X\ge2$, and set
 

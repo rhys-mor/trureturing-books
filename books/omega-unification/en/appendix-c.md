@@ -216,3 +216,18 @@ The rectangle, the mode tolerance $\delta$ and the constants $A$, $B$, $r_A$, $r
 To see sharpness, center the rectangle and average the measure over independent coordinate reflections. With $X=\cos(2\pi t_1)$ and $Y=\cos(2\pi t_2)$, the mode bounds reduce to the bounds on $\mathbb E X$, $\mathbb E Y$, and $\mathbb E(XY)$. Put $x=(1+X)/2$ and $y=(1+Y)/2$. The bilinear polynomial $xy-r_A(1-x)y-r_Bx(1-y)$ is at most $\mathbf 1_W$. On each rectangle outside $W$ this follows by checking the corners, and on the whole square the polynomial is at most one. In $X,Y$ coordinates its constant is $(1-R)/4$. When $R<1$, the three other coefficients are positive and sum to $(3+R)/4$, which gives the bound.
 
 In cosine coordinates, put masses $1/(3+R)$, $(1+r_A)/(3+R)$, and $(1+r_B)/(3+R)$ at $(-1,-1)$, $(A,1)$, and $(1,B)$. Independent signs of the inverse cosine angles lift this law to the torus. These points avoid the open rectangle and the three moments equal $-e$, where $e=(1-R)/(3+R)$. If $e\ge0$ and $0\le\delta\le e$, mixing in mass $(e-\delta)/(1+e)$ at $(1,1)$ attains the bound. For $\delta\ge e\ge0$ the avoiding law suffices. If $e<0$, retain weight $1/(1-3e)$ on this law and put the rest on the uniform law over $(-1,-1),(-1,1),(1,-1)$. This makes all three moments zero. The lower bound applies to empirical measures of every sample size. Exact equality at a prescribed sample size also requires compatible atom weights.
+
+### Equal-weight samples in the side-$2/3$ square {#sec-ou-appc-first-band-samples}
+
+For the centered side-$2/3$ square at zero Fourier error, an equal-weight sample attains mass $1/12$ exactly when its size $N$ is divisible by twelve and repetitions are allowed. Equality in the bilinear bound forces every sample point into the torus preimages of $(1,1),(-1,-1),(-1/2,1),(1,-1/2)$ in cosine coordinates. These four cosine pairs give only six distinct points, so a distinct sample cannot attain $1/12$. The twelve-point extremizer uses one origin, three copies of $(1/2,1/2)$, and two copies of each of the four axis points with nonzero coordinate $\pm1/3$.
+
+More generally, for $4\le N\le11$ the minimum number of hits is one if repetitions are allowed. It remains one for distinct samples through $N=10$ and becomes two at $N=11$. For one-hit constructions, write $G_{n,s}=\{(j/n,sj/n)\bmod 1:0\le j<n\}$. The grids $G_{4,2},G_{5,2},G_{6,2},G_{9,3}$ have exactly one hit and their eight sums vanish by geometric summation. In the following cases each listed cosine pair contributes all its distinct preimages on the torus. The repeated pair at $N=11$ is counted twice. The three cosine moments sum to zero in every row.
+
+| $N$ | Cosine pairs |
+|---:|:---|
+| $7$ | $(1,1),(-1/2,1),(1,-3/4),(-1,-3/4)$ |
+| $8$ | $(1,1),(-1,-1),(-2/3,1),(1/3,-1/2)$ |
+| $10$ | $(1,1),(-1,-1),(1/2,-1/2),(-1/2,1/2)$ |
+| $11$ | $(1,1),(-1,-1),(-1,-1),(-1/2,3/4),(3/4,-1/2)$ |
+
+To see why a distinct eleven-point sample needs two hits, suppose there is just one. Let $a,b,c$ count points outside in only the first coordinate, only the second, and both. Thus $a+b+c=10$. The three polynomials $X+Y+2XY$, $X+2Y+2XY$, and $2X+Y+2XY$ all sum to zero. Their respective upper bounds on the hit region and the three exterior regions are $(4,-1/2,-1/2,0)$, $(5,1/2,-1,-1)$, and $(5,-1,1/2,-1)$ by the corner test. Consequently $a+b\le8$, $a\ge4$, and $b\ge4$. Equality in the first comparison forces both points counted by $c=2$ to be the unique torus point with $(X,Y)=(-1,-1)$. The disjoint union of $G_{6,2}$ and $G_{5,2}+(1/60,0)$ has eleven distinct points and two hits.
