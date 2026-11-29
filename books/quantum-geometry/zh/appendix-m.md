@@ -4,6 +4,76 @@
 
 有限逼近误差还给出另一种窗口：它限制假想零点可以出现的矩形区域。[§31.3 的环带证书](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-nyman-beurling-remainder)在 Cayley 圆盘中最直观。这里先把一个试探函数的积分变成有限有理证书，再将误差门槛换回零点的实部与高度，分清矩形内的端点与开边界上的极限。
 
+::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
+上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
+
+$$
+\begin{aligned}
+v_c&=\sum_{k=1}^Nc_k\rho_k,& R(c)&=\|\chi-v_c\|_{L^2(0,\infty)}^2,\\
+S(c)&=\sum_{k=1}^N\frac{c_k}{k},&
+b_1&=c_1-S(c),\qquad b_k=c_k\quad(2\le k\le N).
+\end{aligned}
+$$
+
+于是 $\sum_kb_k/k=0$，且 $v_b=v_c-S(c)\rho_1$ 仍在同一个 $V_N$ 中。记 $r_1=\rho_1|_{(0,1)}$、$a=\|r_1\|_2\le1$ 及 $u=(\chi-v_c)|_{(0,1)}$。由于 $x>1$ 上 $v_c(x)=S(c)/x$，有精确分解与配平估计
+
+$$
+\begin{aligned}
+R(c)&=\|u\|_2^2+|S(c)|^2,\\
+R(b)&=\|u+S(c)r_1\|_2^2
+\le(1+a^2)R(c)\le2R(c),\\
+\left|\sqrt{R(b)}-\sqrt{R(c)}\right|
+&\le\sqrt{1+a^2}\,|S(c)|\le\sqrt2\,|S(c)|.
+\end{aligned}
+$$
+
+第一式来自 $\int_1^\infty x^{-2}dx=1$；第二式先用三角不等式，再对 $(\|u\|_2,|S(c)|)$ 与 $(1,a)$ 用柯西不等式；第三式在全半轴上用反三角不等式与 $\|\rho_1\|_2^2=1+a^2$。这些是**手工推导，未另经 Lean 核验**。同一配平机制在上游 [NymanTailCentering](https://github.com/the-omega-institute/trureturing/blob/01dfcc3a5664a780272215e8d52097c685ecbb0b/D5/S3/Observer/Hilbert/NymanTailCentering.lean) 的 `finite_error_split` 与 `centered_approximation` 中已有实现；这里不以该源码链接代替本书冻结声明。若 $N=0$，两向量均取空和，$S=0$、$R=1$，上述估计仍成立。
+
+因此任意趋零的全空间试探误差都可配平后仍趋零。要保留首个 Li 常数，还可要求同一实系数试探序列满足
+
+$$
+N_j\ge2,\qquad N_j\longrightarrow\infty,\qquad
+\sqrt{\log N_j}\,|S(c^{(j)})|\longrightarrow0.
+$$
+
+乘以上式中的 $\sqrt{\log N_j}$，两个非负缩放误差平方根之差趋零，故其平方的极限下确界也相同（包括 $+\infty$）：
+
+$$
+\liminf_j R(b^{(j)})\log N_j
+=\liminf_j R(c^{(j)})\log N_j.
+$$
+
+这里只要求尾矩条件，不要求整列缩放误差有界。分解本身仅给出 $|S(c)|^2\le R(c)$；即使缩放误差有界，也只能据此得到 $|S(c)|\sqrt{\log N}=O(1)$，不能从这个估计读出所需的趋零。
+
+**精确配平的有理舍入。** 配平后仍可用有理系数逼近，并保持尾矩严格为零。给定任意平衡实向量 $b$ 与正有理精度 $\eta$，取有理数 $B\ge\max\{1,\sqrt{R(b)}\}$，令 $\tau=\min\{1,\eta/[2(2B+1)]\}$。当 $N\ge2$ 时，只舍入自由坐标 $k\ge2$，然后定义
+
+$$
+\sum_{k=2}^N|q_k-b_k|\le\frac\tau2,\qquad
+q_1=-\sum_{k=2}^N\frac{q_k}{k}.
+$$
+
+有理数稠密性保证这样的 $q$ 存在。差向量合成为 $\sum_{k=2}^N(q_k-b_k)(\rho_k-\rho_1/k)$，其上尾部为零；在 $(0,1)$ 上，每个基函数的范数至多 $1$，所以
+
+$$
+\|v_q-v_b\|_2\le\frac32\sum_{k=2}^N|q_k-b_k|\le\tau,
+\qquad |R(q)-R(b)|\le2B\tau+\tau^2\le\frac\eta2.
+$$
+
+当 $N=1$ 时，平衡强制 $b_1=0$，直接取 $q_1=0$；$N=0$ 时取空向量。再按 [@rem-appm-nyman-breakpoint-certificate] 的定义计算这个 $q$ 的 $C,A_j$，选整数 $M\ge\max\{1,2C^2/\eta\}$。因为 $S(q)=0$，该断点证书恰化为
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(q)&=\frac{C^2}{M}
+ +\sum_{j=1}^{M-1}\frac{A_j^2}{j(j+1)},\\
+d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
+0&\le U_M^{\mathrm{bal}}(q)-R(q)\le\frac{C^2}{M},\qquad
+|U_M^{\mathrm{bal}}(q)-R(b)|\le\eta.
+\end{aligned}
+$$
+
+有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。这是带条件的速率保留，不是达到 $C_{\mathrm{Li}}$ 的构造；[@prob-appm-nyman-first-li-subsequence-rate] 所需的尖锐试探序列及其尾矩控制仍未给出，单零点问题仍开放。
+:::
+
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="倒数断点上的 Nyman 试探误差证书（手工推导）"}
 沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的 $\chi,\rho_k,V_N,d_N$。固定整数 $N\ge0$、有理系数 $q_1,\dots,q_N$ 与截断整数 $M\ge1$，记
 
