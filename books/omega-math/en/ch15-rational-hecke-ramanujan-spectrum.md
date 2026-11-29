@@ -341,6 +341,19 @@ $$
 The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$. The corresponding adjacency eigenvalues have magnitude less than $\sqrt{19}<2\sqrt5$.
 :::
 
+::: {.example #ex-ch15-hecke-window-limit-ratios title="Limiting Window Mass under Tree Moment Constraints"}
+How much mass can a spectral window carry under a finite set of tree moment constraints? Take a finite symmetric probability measure with the root adjacency moments of the six-regular tree through order $106$. Give each of $\pm6$ mass $1/N$ and each of the six roots of $x^6-5x^4+6x^2-1$ mass $m/N$, where $N$ is even and $m$ is a nonnegative integer. The other atoms lie in the Ramanujan band, outside the closed window $[-21/40,-11/40]$ and its reflection, and avoid all six prescribed roots. Each window contains exactly one prescribed root. As $N$ tends to infinity, the possible limits of the mass $r=m/N$ in either window fill a closed interval $[r_-,r_+]$. Exact arithmetic (NUM) gives the strict brackets
+
+$$
+0.001007148439<r_-<0.001007148440,\qquad
+0.024296669558<r_+<0.024296669559.
+$$
+
+Write $y=x^2$, let $t_j$ count root return walks of length $2j$, and let $S_j$ be the $j$th power sum of the three roots of $y^3-5y^2+6y-1$. Subtracting the prescribed masses leaves the moments $t_j-2\cdot36^j/N-2(m/N)S_j$. Put $a=121/1600$, $b=441/1600$, and $g=(y-a)(y-b)$. For each of the eight square-free products $w$ of $y$, $20-y$, and $g$, form the matrix $[L_r(wy^{i+j})]_{0\le i,j\le d}$ from $L_r(y^j)=t_j-2rS_j$, with $d$ maximal subject to $2d+\deg w\le53$. Each $w$ is nonnegative on the closure of the allowed residual support $[0,a]\cup[b,20]$, so all eight matrices must be positive semidefinite at any limiting ratio. Exact leading-minor checks give positive definiteness at $1/100$ and at both inner bracket values. At the outer lower value the matrix for $(20-y)g$ has a negative direction, and at the outer upper value the matrix for $y$ does. The affine dependence on $r$ gives a closed feasible interval, and the strict signs give strict brackets.
+
+Every interior point lies on a segment from $1/100$ to another feasible ratio, so it gives eight positive definite matrices. For all sufficiently large even $N$, rounding down to $m=\lfloor Nr\rfloor$ and subtracting the masses at $\pm6$ preserve positive definiteness. Every polynomial nonnegative on the two closed intervals is a sum of squares with the eight weights within its original degree bound. Pair the odd-multiplicity roots in the gap. Each paired product is a nonnegative combination of $g$ and the squared endpoint factors. The exterior linear factors come from $y$ and $20-y$. Thus the normalized residual moments lie inside the convex hull of the moment curve. Finitely many nodes in the two component interiors, avoiding the prescribed squares, can represent the moments. Taking both signs of their square roots restores symmetry. Letting interior ratios approach the endpoints realizes both endpoints as limits. Algebraic integrality and integer multiplicities of the residual atoms, and realization by graph adjacency spectra, remain open.
+:::
+
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
 
 Volume V moves from finite arithmetic to the free rotation generators $S_5$. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
