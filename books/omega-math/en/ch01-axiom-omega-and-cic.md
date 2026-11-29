@@ -139,6 +139,8 @@ $$
 For $d<0$, interchange the first two points and take $a=0,b=-d$. The full proof is checked by the Lean kernel.
 :::
 
+**A finite integer-weight example (hand derivation).** Take $r=d=3/4$, $a=d$ and $b=0$. Since $r^2+d^2=9/8$, these readings lie outside the unit disk. Can integer weights of absolute value at most $2$ detect this? Simultaneously reversing all signs preserves the Gram form, so write $u=-m$. For $m=0$ the form is $v^2+w^2$. For $m=1,2$ the completed squares above show that the minimum occurs when $v$ and $w$ are each nearest to $3m/4$. The choice $(v,w)=(1,1)$ attains the minimum in both cases, and both minima are zero. The readings pass all $125$ tests. Raising the cap to $3$ admits $(u,v,w)=(-3,2,2)$, which gives $Q=-1$. [Derivation and exact finite-weight tests](https://github.com/the-omega-institute/trureturing/issues/35510#issuecomment-7249247222)
+
 The three-point criterion and the five-point criterion below both use Mathlib’s ordered rational numbers. Both Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`. Law II also requires $r\ge0$.
 
 Return to the $3/5$ example and include both transported points $w=[x,y,z]$ and $v=[y,x,z]$. Invariance under transport gives $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$ and $\kappa(x,w)=b$, $\kappa(y,v)=a$, where $a=\kappa(x,z)$ and $b=\kappa(y,z)$. Can the original difference of $4/5$ survive? At $t=3/5$ the criterion below gives $13/20$ as the largest contrast allowed by the five-point matrix. A positive semidefinite rational matrix attaining this bound is given by $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ (computed witness).
