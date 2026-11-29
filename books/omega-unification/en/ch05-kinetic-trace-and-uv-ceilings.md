@@ -886,6 +886,15 @@ $$
 
 The endpoint limits describe the matching curve. If a new charged state falls below $M_Z$, the low-energy particle content and running coefficients used for matching must be adjusted.
 
+Can the same split spectrum match all three reference couplings at once? Take $\epsilon=1/100$, set $\alpha_{567}^{-1}=500$ at $\mu=gf$, and make the heavy triplet partner of the light Higgs and all heavy matter outside the extra fives have mass $\mu$. In each of the $3315$ Dirac fives and $1658$ additional complex scalar fives, give the doublet mass $\rho\mu$ and the triplet mass $r\rho\mu$. Let $n=4\cdot3315+1658=14918$ and $c=(2/5,0,1)$ in hypercharge, weak and color order. At the matching point the three equations are
+$$
+A_i(M_Z)-\frac{b_i}{2\pi}\log\frac{\mu}{M_Z}
+=3\alpha_{567}^{-1}+\Delta_i-\frac{n}{12\pi}\bigl(\log\rho+c_i\log r\bigr).
+$$
+Here the $\Delta_i$ are the separate vector thresholds, and $b=(41/10,-19/6,-7)$ are the minimal Standard Model slopes. After multiplication by $12\pi$, the coefficient matrix in $(\log(\mu/M_Z),\log\rho,\log r)$ has determinant $264n^2/5$. The three inputs therefore fix the three logarithms once the splitting parameter and parent coupling have been chosen.
+
+Using the $Z$-pole values above gives $\mu=3.711293667\ldots\times10^{15}\,{\rm GeV}$, $\rho=101.1282221\ldots$ and $r=1.0168919797\ldots$. The resulting triplet masses in the extra fives are $3.81656\ldots\times10^{17}\,{\rm GeV}$. All three inverse couplings agree with the matching equations. This is a fitted one-loop spectrum. Varying the parent inverse coupling can be compensated by varying the common matter mass while keeping the three low-energy inputs fixed. Higher-loop matching and a dynamical determination of those masses require additional information.
+
 Can a change of matching scale make all three vector corrections coincide? The index combination $1701-3\cdot1699+2\cdot1698=0$ cancels both the scale dependence and the finite matching constant in $B=\Delta_1-3\Delta_2+2\Delta_3$. Write $a=1+\epsilon$, $b=1-\epsilon$, and let $D(t)$ be the determinant of the $1656$ mixed squared vector masses in units of $(gf)^2$ for pairing strength $t$. Define $U(t)=3t^2(1+t^2)^2/4$ and $S(a,b)=(2a^2+2b^2+a^2b^2)[1+(a+b)^2][1+(a-b)^2]/16$. The active weights give
 $$
 B=\frac{21}{20\pi}\log\!\left[A\frac{D(a)^2}{D(b)^2}\right],\qquad
