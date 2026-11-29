@@ -541,6 +541,15 @@ $$
 $$
 Inferring this mass from a decay half-life requires a nuclear matrix element and a specified decay mechanism. Oscillation-parameter uncertainties broaden the one-parameter curve into a band.
 
+How far is a normal-order mass matrix from the electron inverse-zero model? Hold the charged-lepton basis and electron charge line fixed and write $B=W_{\{\mu,\tau\},\{\mu,\tau\}}$. For invertible $W$ the electron inverse zero is equivalent to $\det B=0$. In operator norm on complex symmetric mass matrices, the minimum change from $W$ to the closed set with this vanishing minor is exactly $\sigma_{\min}(B)$. Compression onto the muon–tau plane gives the lower bound. Removing the smaller singular value in a Takagi factorization of $B$ attains it. If a nearest matrix is singular, invertible matrices with the vanishing minor still approach it arbitrarily closely.
+
+Let $t=m_1$, $\delta=\Delta m_{21}^2$ and $p=|U_{e1}|^2$. For all Majorana phases the reverse triangle inequality for $|\det B|=|\det W|\,|(W^{-1})_{ee}|$, together with $\sigma_{\max}(B)\le m_3$, gives
+$$
+\sigma_{\min}(B)\ge p\sqrt{t^2+\delta}-(1-p)t
+                 \ge\sqrt{(2p-1)\delta}.
+$$
+The last step uses $p>1/2$. Across both normal-order NuFIT 6.1 boxes, any model realizing the exact electron inverse zero must therefore change the light-neutrino mass matrix by more than $4.7250\,\mathrm{meV}$. This bound is uniform in the lightest mass and assumes a fixed charge line and three active states. [Oscillation inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
