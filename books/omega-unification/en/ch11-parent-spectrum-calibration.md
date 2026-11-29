@@ -165,6 +165,12 @@ At the minimum field count, can the large curvature coupling sit entirely on a h
 
 At $E=Q$ the normalized Einstein tree transition between disjoint groups of pairs of these spectators has magnitude below $0.00018$. At the same cutoff and count the preceding common-mass, common-coupling solution has a coherent pair transition above $3500$. Both spectra meet the same two calibrations. The placement of the curvature coupling among the particles determines which enhanced vertices are accessible in this scattering test. Virtual effects of the massive field and other scattering channels require separate amplitudes.
 
+Closing the heavy pair channel still permits an elastic collision between one heavy scalar and one massless spectator. At center-of-mass energy $E=Q=gf$, let $c=\cos\theta$, $s=E^2$ and $t=-(s-m^2)^2(1-c)/(2s)$. In the tree approximation with Einstein exchange alone, the nonminimal part of the invariant amplitude has magnitude $8\pi G_N|\zeta t|$. On the central angular bin $|c|\le1/2$, the minimally coupled part has magnitude below $10^{-5}$. The mass and coupling bounds for the split spectrum then give
+$$
+Q^2\,\sigma_{|c|\le1/2}>0.0472 .
+$$
+For the same masses with both vertices minimally coupled the bin gives $Q^2\sigma_{|c|\le1/2}<10^{-12}$. This bin avoids the forward graviton pole. The comparison tests elastic scattering conditional on having a heavy incident particle. A rate for a physical population also depends on its abundance.
+
 The open pair channel also tests whether Einstein graviton exchange can be treated at tree level. Take the equal-mass hidden sector without scalar contact interactions or higher-derivative graviton vertices, around the flat symmetric background with $G_N=M_P^{-2}$. Combine the $N=263996$ real scalars in pairs into $N/2$ complex scalars. Form two orthogonal scattering channels, each an equal normalized sum of particle–antiparticle pairs from a disjoint group of $N/4$ complex species. Distinct initial and final species communicate by the $s$-channel graviton. At center-of-mass energy $E>2m$ their spin-zero partial wave has magnitude
 $$
 |a_{BA}|=\frac{N G_N E^2}{48}\sqrt{1-4m^2/E^2}\left(1-6\zeta+2m^2/E^2\right)^2 .
