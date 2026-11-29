@@ -373,7 +373,7 @@ $$
 
 五份在指数窗两端约为 $3.39452$ 和 $3.39696$ 的缺口处，由 $1+J_4$ 换为有限谱。取等谱有四个 $p$、一个 $q$ 和五个 $a$，满足 $4p+q=5-4a$ 与 $4T(p)+T(q)=B_5$。换序点也有限取等。六份的锐上确界全窗为 $1+J_5$，七份全窗仍由九个 $p$、一个 $q$ 和一个 $a$ 取等。对每个 $Nge8$，锐上确界仍为 $N-7+J_7$。
 
-三份的结论可越过本段缺口继续使用。逐对合并正暴露会严格提高幂和，所以单热权与集中冷尾给出从缺口 $3.24$ 一直到零预算的取等谱。在 $arepsilon=3	au_0(u)$，它由九个 $a$ 和一个 $3-8a$ 组成。缺口再增大时，三份的可行域为空。 [全谱区间证书与三份零预算的解析证明](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7249586187)
+三份的结论可越过本段缺口继续使用。逐对合并正暴露会严格提高幂和，所以单热权与集中冷尾给出从缺口 $3.24$ 一直到零预算的取等谱。在 $\varepsilon=3\tau_0(u)$，它由九个 $a$ 和一个 $3-8a$ 组成。缺口再增大时，三份的可行域为空。 [全谱区间证书与三份零预算的解析证明](https://github.com/the-omega-institute/trureturing-books/issues/2657#issuecomment-7249586187)
 
 对 $1<u\le2$，转移端在更宽的 $0<\varepsilon\le3/25$ 内仍给出 $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$，取等条件与上文相同。若前 $N$ 份中恰有两份未截顶，这两份的总暴露至多为 $2\tau-\varepsilon$。凹性将前缀上界收紧为 $N-2+2W(\tau-\varepsilon/2)$。若有三份以上未截顶，缺少的单位热权更多，同一个前缀上界仍成立。闭区间复算表明 $A_r>2W(\tau-\varepsilon/2)-1$，且幂和沿转移严格增加到零暴露余权耗尽。这样可以在整个新窗口沿用单次转移比较。[加强前缀的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
