@@ -89,6 +89,21 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    These readings determine the mass spectrum and its multiplicities at a fixed background. For squared masses $m_i+t_i s$, changing $t_i$ preserves the gauge heat trace at every cutoff when $s=0$. Identifying the slopes requires a response to the background. See [Section 6.1](ch06-higgs-portals-and-electroweak-scale.md#sec-ou-ch06-s01).
 
+   **Two-scale readings and an upper bound on the plus tower's fourth heat trace (hand derivation, `ARGUED`).** For a positive spectral measure, divide the heat weights at the first scale by the first trace $S_0=S(u_0)>0$ and put $x=e^{-hy}$, where $h>0$. The first two readings determine $S_0$ and the mean $m=E x$. If $m=1$, all spectral weight is massless. If $0<m<1$, the third trace divided by $S_0$ fills $[m^2,m)$. Jensen's inequality gives the lower endpoint, and $x^2<x$ for $0<x<1$ excludes the upper endpoint. A two-point law on $r,1$ with mean $m$ has second moment $m-(1-m)r$ for $0<r\le m$. For example, a single node at $1/2$ and equal weights at $1/4,3/4$ share their first two readings and give third readings of $1/4,5/16$ in first-trace units.
+
+   In a conditional experiment, two positive real-weight towers share $S_0$. Set $z=17x\in[2,17]$, with means $5$ and $9/2$ for the plus and minus towers. Let their second moments be $Q,q$ with $Q\in[54,217/4]$, $q\in[89/4,45/2]$, and $|Q-q|\le65/2$. Both towers use the same event $z>3$ or $z\ge3$, with probabilities $p_+,p_-$ and deficit $\eta=1/6-p_++p_-$. The supremum of the plus fourth heat trace divided by $S_0$ equals $53981/314432$ precisely for $\eta\in[115/231,461/462]$. The strict convention attains the bound on the closed interval. The inclusive convention attains it on $(115/231,461/462]$ and approaches it at the left endpoint with finite spectra at exactly that deficit.
+
+   Put $a=41/16$ and $R(z)=(17-z)(z-a)^2$. Expansion at plus mean $5$ gives
+   $$
+   \frac{53981}{64}-E_+z^3
+   =(17+2a)(217/4-Q)+E_+R(z).
+   $$
+   Both terms are nonnegative. Equality requires plus weights $64/77,13/77$ at $a,17$, respectively, so $p_+=13/77$. For the minus event indicator $J$, the bound $1-J(z)\le(z-6)^2/9$ integrates to $1-p_-\le(q-18)/9\le1/2$. Equal weights at $3,6$ attain $p_-=1/2$ for the strict event. For the inclusive event the indicator bound has equality only at $6$, which conflicts with the minus mean $9/2$, so $p_->1/2$. The minus law with weights $625/634,9/634$ at $108/25,17$ gives $p_-=1$. Both minus laws have second moment $45/2$. Convex mixtures fill the strict probability interval.
+
+   For the inclusive event, move the minus node at $3$ to $3-e$. Set $D=3/2+e$ and use the other node $9/2+(9/4)/D$ with weight $D^2/(D^2+9/4)$. For small $e>0$ the minus mean and second moment stay fixed and its event probability tends to $1/2$ from above. Mixing with the all-event minus law fills $(1/2,1]$. At the left deficit endpoint, mix a small share of the law at $2,3,17$ with weights $1/3,1/2,1/6$ into the plus law so its event probability rises by exactly $p_--1/2$. This mixture preserves the mean, the second-moment window and the deficit. Letting $e\downarrow0$ gives finite spectra approaching the bound at the fixed deficit.
+
+   If the deficit lies a distance $d>0$ from the closed interval, then $|p_+-13/77|\ge d$. For the plus event indicator $J$, comparison on each side of the threshold gives $R(z)\ge[J(z)-(z-a)/(17-a)]^2$. Integrating and using Jensen's inequality gives $53981/64-E_+z^3\ge d^2$. Thus every feasible reading outside the interval falls at least $d^2/4913$ below the plateau in first-trace units.
+
 2. **Single-scale value + slope matching for the light Higgs**.
    Matching both value $S$ and first derivative $M_1$ at $u = 1$ for a single light Higgs doublet $H$ forces $\sum_j e^{-y_j} = e^{-y_H}$ (hence $y_j \ge y_H$ for every color triplet) and $\sum_j y_j e^{-y_j} = y_H e^{-y_H}$ (hence weighted mean equals $y_H$), trapping a single color triplet at the **exact light Higgs mass**—experimentally impossible. Matching value alone is achieved by shifting $3$ right copies by $+Q^2\log 3$ so all right modes sit above $Q$ (ratio $3^{1-u}$, with $3$ minimal for uniform-shift copies).
 3. **Heavy scalar $L, R$ crossing window: $r \le 189$ strictly excluded, $r = 400$ constructed at two loops**.
