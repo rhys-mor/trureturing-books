@@ -537,6 +537,25 @@ Why does one fewer reading leave an ambiguity? Call this smaller count $m$ and f
 
 For example, set $u_0=1$ and $Z=2$ and place unit weight at each of $z=1/2$ and $3/2$. Ordered minors for the total weight, $F$, $F'$ and $F''$ give a way to transfer some weight from both levels to $z=0,1,2$ while preserving all four data exactly. The fourth vacuum reading $F'''(1)$ then rises by about $0.00643933$. A single cutoff can thus distinguish these two spectra when sufficiently many exact derivatives are available. [Reproducing the two-level example](https://github.com/the-omega-institute/trureturing-books/issues/1824#issuecomment-7238099277)
 
+**Eighth-order decay as positive masses coalesce (hand derivation and interval calculation).** Fix the lightest squared mass at $1/2$ and bring nine squared masses $z_i=1/2+ih$ ($i=0,\ldots,8$) together with spacing $h>0$. Compare two spectra, each with positive real weights summing to $27$, and set the bare vacuum term to zero. For a heat trace $H(t)$ write $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. Require the two spectra to agree on the heat trace and its first four derivatives at $t=1$ and on $J_0$ and $J_1$. Here $J_1$ tests the Newton proper-time kernel using the same spectral weights. The physical Newton term uses the separate species weights of [@def-ou-ch11-four-layer-vacuum]. The spectra can still differ on $J_2$, with an oriented gap $\Delta J_2$ whose leading term is $Ch^8$, where $C\approx6044.30023444$.
+
+Set $x=e^{-ht}$ and $q=e^{-h}$, and write the heat difference as $A_he^{-t/2}P_h(x)$. The common total and five matching heat readings give the factor $(x-1)(x-q)^5$. Set $u_h=(1-x)/h$ and $v_h=(q-x)/h$, and write the remaining quadratic factor as $h^2Q_h(u_h)$ with $Q_h$ monic. Then
+
+$$
+e^{-t/2}P_h(x)=h^8 e^{-t/2}u_hv_h^5Q_h(u_h).
+$$
+
+Under $d\mu_h=t^{-3}e^{-t/2}u_hv_h^5\,dt$, the two integral conditions make $Q_h(u_h)$ orthogonal to $1$ and $t$. This measure is positive, and the strict increase of $u_h$ gives a positive covariance with $t$. The two conditions therefore determine the lower coefficients uniquely. With fewer than two sign changes on $t>1$, multiplying $Q_h(u_h)$ by a constant or a linear factor vanishing at its sole sign change would give a fixed-sign function with a nonzero integral. Orthogonality rules this out. Both remaining roots in $x$ therefore lie in $(0,q)$, so all nine coefficients strictly alternate. Splitting by sign and setting $A_h=54/P_h(-1)$ gives the two spectra with total weight $27$ each. Subtract the affine secant to $t^2$ at the two sign changes. The remainder has the same signs as $Q_h(u_h)$, giving $\Delta J_2>0$.
+
+As $h$ tends to zero, $u_h\to t$ and $v_h\to t-1$. They are bounded by $t$ and $t-1$, respectively, and the exponential ensures convergence of the required moments. The limiting monic polynomial $Q_0(t)$ is orthogonal to $1$ and $t$ under $d\mu_0=e^{-t/2}(t-1)^5t^{-2}\,dt$. Since $t^2-Q_0(t)$ is affine, the limiting $t^2$ integral is the squared norm of $Q_0$. Both remaining roots in $x$ approach $1$, so $A_h\to27/128$ and
+
+$$
+\lim_{h\downarrow0}\frac{\Delta J_2}{h^8}
+=\frac{27}{128}\int_1^\infty Q_0(t)^2\,d\mu_0(t)>0.
+$$
+
+Halving the spacing from $1/4096$ to $1/8192$ gives interval-enclosed gaps of about $7.50029528\times10^{-26}$ and $2.95481507\times10^{-28}$, respectively. Their ratio is about $253.833$ and tends to $256$ as the spacing shrinks.
+
 **Vacuum and heat trace at different cutoffs (hand derivation, `ARGUED`).** Take two positive spectra with the same known positive total weight, zero bare vacuum term and squared masses in $[0,Z]$, where $0<Z<\infty$. Can a vacuum reading $F(u)$ at $u>0$ and a heat trace $H(v)$ at a different $v>0$ identify a single reference layer? Normalize the total weight to one and set $x=e^{-vz}$, $a=e^{-vZ}$ and $f(x)=B(u,-\log(x)/v)$. The heat trace gives the mean of $x$ and the vacuum reading gives the mean of $f(x)$. When $f$ is strictly convex, equality in Jensen's inequality identifies a single layer. The sharp condition for identifying **every** single layer is
 
 $$
