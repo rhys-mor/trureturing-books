@@ -717,6 +717,16 @@ Can a larger simple group carry the spin-balanced tower to the reduced Planck sc
 
 Requiring three chiral Standard Model families raises the rank bound further. Write every fermion as left-handed and normalize hypercharge by $q=6Y$. One family has charges $(1,-4,2,-3,6)$ with multiplicities $(6,3,3,2,1)$. Its first and third charge moments vanish, while three families give $\sum q^5=12960$. A mass term pairing conjugate Standard Model representations removes opposite charges and preserves this fifth moment. For any parent representation, $\operatorname{Tr}(q^5)$ is a Weyl-invariant polynomial of degree five on the Cartan algebra. The Weyl groups of types $B$ and $C$ can flip each coordinate separately. Type $D_r$ can flip any two, so an odd-degree invariant monomial must have an odd power of every coordinate. For $r>5$ this already exceeds degree five. These groups would therefore require additional chiral fermions carrying a total fifth moment of $-12960$ if the three families survive. With only Standard Model symmetry-preserving conjugate pairs removed and no such light exotics, the $4500Q$ bound leaves only type $A$, locally $\mathrm{SU}(N)$ with $N\ge57$ and rank at least $56$. The existence of suitable anomaly-free matter and a perturbative embedding at that rank is a further requirement. [Weyl sign changes in classical types](https://math.umd.edu/~harryt/papers/schtheta.pdf)
 
+Allow additional chiral matter and suppose a $\mathrm{Spin}(2r)$ completion of odd rank $r\ge31$ contains a Weyl fermion in a complex irreducible representation $R$. Its screening places a bound on the threshold itself. Normalize the Dynkin index of the vector representation to $1$. Then $T(R)\ge2^{r-4}$, with equality for a half-spinor. The last coordinate of a complex highest weight is nonzero, so every coordinate has absolute value at least $1/2$. Even sign changes give $2^{r-1}$ distinct weights. Each contributes at least $1/4$ to the trace of the square of the first Cartan generator, while the vector representation contributes $2$ in total. [Root systems and half-spinor weights](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
+
+Take $P=4500Q$ with the tree-level matching and $IC_A>1698.5$ above. Assume the whole multiplet contributes to one-loop running above a common threshold $Q\le M\le P$. Even keeping the full gauge antiscreening and omitting all other matter, a positive inverse coupling requires
+
+$$
+2T(R)\log(P/M)<6\pi\alpha_2^{-1}(Q)/I+11C_A\log(P/Q).
+$$
+
+Here $C_A=2r-2$. Across all these odd ranks and allowed embedding indices this requires $M/P>0.99997924$. If the whole multiplet is active from $Q$, any scale $P'>Q$ with positive inverse coupling must satisfy $\log(P'/Q)<7.282\times10^{-8}$. These bounds use a degenerate, complete multiplet. For a split spectrum in which the same coupling still has additive nonnegative index weights, the portion active by $P/2$ must carry less than $2.995\times10^{-5}$ of the total index.
+
 The table below collects all four perturbative ultraviolet ceilings alongside the locality barrier, displaying the exact operational horizon above $Q$:
 
 | UV Continuation | Heavy Tower Architecture | Certified UV Ceiling / Barrier | Quantitative Criterion |
