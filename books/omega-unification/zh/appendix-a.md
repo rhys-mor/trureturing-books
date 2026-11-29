@@ -122,6 +122,23 @@ $$
 
 其中 $A$ 解析。圆盘内每个极点 $z_y=e^{h_0y}$ 都是简单极点，留数为 $-m_y z_y$，给出平方质量 $y=(\log z_y)/h_0$ 和重数 $m_y$。这一步在共同收敛盘内使用有限 Prony 母函数的部分分式恒等式，误差的解析余项与极点恢复则由上式推得。 [冻结的有限 Prony 恒等式](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [极点推导与常数核验](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
 
+固定相同的 $v,w$。要约束两个钟角，可以只取两个晚时读数，利用最低两个谱窗的不同衰减率。原连续弧中这两个窗各含一个二重态。记其能量为 $E_j$，相应的归一平方质量为 $E_j/400^2$。十九顶点矩阵按三坐标循环分解后，这两个窗分别对应扇区 $1,2$ 的特征标方程。在整个双角盒上，沿两角对之间的线段对这两条方程求差，区间包围使平均雅可比的行列式大于 $0.02093$。把逆矩阵逐项乘上对应方程的能量导数上界，可得
+
+$$
+\begin{pmatrix}|\Delta a|\\|\Delta b|\end{pmatrix}
+\le
+\begin{pmatrix}51.526&56.637\\47.588&57.308\end{pmatrix}
+\begin{pmatrix}|\Delta E_1|\\|\Delta E_2|\end{pmatrix}.
+$$
+
+这两个能量因而唯一确定原弧的两角。保边集总细分在每窗仍恰有两个按重数计的方向，允许分裂。极小极大比较在网格上限 $H$ 下给出相对于原弧的单侧能量偏差 $-D_jH^2\le E_{j,h}-E_j\le U_jH^2$。这里 $D_j,U_j$ 是统一的正系数，因而比较两套未知网格时，每窗的几何误差预算为 $(D_j+U_j)H^2$。 [原弧矩阵与钟输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-quaternion-spectral-polynomial.py) · [扇区分解与全窗导数](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253351893) · [细分能量比较](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7250276136)
+
+设一窗的两平方质量为 $y_-,y_+$，宽至多 $b$。将其平均热权写成 $Z(u)=(e^{-uy_-}+e^{-uy_+})/2$，记有效质量 $m(u)=-\frac{\log Z(u)}{u}$。在此处的实函数上作二阶展开，$(\log Z)''$ 恰为热权方差，至多为 $b^2/4$。因为 $\log Z(0)=0$，积分给出 $0\le-m'(u)\le b^2/8$。于是，在 $T+d$ 用 $m(T)$ 代表这一对质量所产生的热迹误差至多为 $2e^{-(T+d)L}(T+d)db^2/8$，其中 $L$ 是该窗的质量下端。在 $T$ 处代表式精确。 [《OMEGA 数学》的二阶链式法则](https://github.com/the-omega-institute/trureturing-books/blob/d5d55f422772b691e93dcd19c2c60b91f40a8653/books/omega-math/zh/ch07-second-order-jet-calculus.md#thm-ch07-jet2-algebra-and-chain)
+
+令 $x_j=e^{-dm_j(T)}$、$p=T/d$。将两次热迹各除以 $2$，前两窗的代表式分别为 $\sum_j x_j^p$ 和 $\sum_j x_j^{p+1}$。比较两套相容谱时，每个节点差在两式中的系数分别为 $p$ 乘 $x^{p-1}$ 的线段平均与 $p+1$ 乘 $x^p$ 的线段平均。约去 $p,p+1$ 后，第二个系数除以第一个是窗内的正权平均节点。两窗分离，因此可以消去另一窗，剩余系数由节点窗间距及本窗的节点下界控制。右端误差包括十四个更高低态、上式的 $9.816e^{-uy_c}$、第二时刻的窗内漂移和读数精度。由此得到两个有效质量的差，再加几何误差并用上面的矩阵换算角差。
+
+对 $H=0.01$，取 $T=10000000$、$d=600000$ 和逐读数绝对误差 $10^{-67}$，区间核验给出角对直径小于 $3.923\times10^{-6}$ 弧度。对原连续弧，取 $T=20000000$、$d=1700000$ 和逐读数绝对误差 $10^{-140}$，直径小于 $1.248\times10^{-18}$ 弧度。两项界均作用于相容拟合之间的距离。有限读数的精确识别与网格误差的最优常数需要另外判定。 [完整误差传播与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253441351)
+
 ### 镜像亏额的校准与平衡拟合 {#sec-ou-appa-mirror-balance}
 
 在[第 7 章的镜像星形布局](ch07-chiral-three-generations.md)中，布局 $B$ 反射布局 $A$，三条原边和三条镜像边的亏额分别为 $a,b$。以下固定该处的基准钟角与读数归一化。
