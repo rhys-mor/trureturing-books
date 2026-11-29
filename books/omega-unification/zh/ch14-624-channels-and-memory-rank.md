@@ -302,11 +302,37 @@ $$
 $$
 对两个符号都成立，并且在 $(\ker T)^\perp$ 上严格正定。四态最小实现的预解式把校正化成新增态的耦合。在 $T$ 的像上，正定矩阵 $\operatorname{Re}T-\frac9{10}T^*T$ 可以重构达到目标读数的尾部。精确最小隐藏维数为 $4+\operatorname{rank}\Delta$。半正定条件含 $T^*T$，只检查非正规目标的特征值会遗失信息。[隐藏块及全矩阵的范数界](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7237327085)
 
+在 $d=1$ 的标量双端口族中，令归一化目标 $T_*=\frac1{20}\begin{pmatrix}2&1\\0&1\end{pmatrix}$。两个严格可行性矩阵的首个对角元均为 $319/4000$，行列式均为 $149361/64000000$。目标秩为二，精确实现需六个隐藏态。原四态 Jacobi 压缩的对角块为零，非对角块为 $I_2/3$。其预解式从第一块到第二块的部分是标量倍数，因此响应校正是 $L^*WL$ 的标量倍数，且 $W$ 的虚部定号。在闭单位上限，校正与其伴随有相同的核。至多五个隐藏态时，归一化校正为零或秩一正交投影的标量倍数。
+
+令 $X=20T_*$、$F=(X+X^*)/2$、$K=(X-X^*)/2$。在 $X$ 的尺度中，对任意秩至多一的正规校正 $N$，取 $N$ 与 $N^*$ 公共核中的单位向量 $v$。平方误差至少为 $\|Xv\|^2$ 与 $\|X^*v\|^2$ 的平均值。由 $(X^*X+XX^*)/2=F^2+I_2/4$，下界至少为 $3-3/\sqrt2$。若 $P$ 是 $F$ 较大本征值对应的投影，取 $N=\sqrt2\,P$ 则达到下界，因为 $X-N=(3-\sqrt2)I_2/2+K$。归一化校正 $N/20$ 在其支撑上满足严格可行性判据。换回实际响应尺度，五态与四态的精确容差分别为
+$$
+\varepsilon_5=\frac9{8000}\sqrt{3-3/\sqrt2},
+\qquad
+\varepsilon_4=\frac9{8000}\sqrt{3+\sqrt5}.
+$$
+低于 $\varepsilon_5$ 需六个隐藏态，在 $[\varepsilon_5,\varepsilon_4)$ 需五个，在 $\varepsilon_4$ 或以上需四个。无约束秩一容差 $(9/8000)\sqrt{3-\sqrt5}$ 严格低于 $\varepsilon_5$。
+
 同一计算也适用于块不交换的满秩四钟数据。将前两列矩正交归一便固定两块 Jacobi 矩阵 $J$。它的第二块预解式把第五钟校正与新增隐藏态相连。此时两个端点的 Schur 不等式都能用四个矩与目标校正直接写出，并保留非交换因子的次序。严格上限至多为一，或闭上限严格小于一时，双端口的可行目标恰需 $4+\operatorname{rank}\Delta$ 个隐藏态。
 
 在闭单位上限，令 $\Sigma$ 为四钟矩测度，实际耦合的谱测度为 $p_4(t)\,d\Sigma(t)$。因 $p_4(\pm1)=0$，物理端口预解式在 $e=\pm1$ 处只对 $t\ne e$ 积分。若另给多项式端点读数 $S_{\mathrm{poly}}(e)=\int [p_4(t)/(e-t)]_{\mathrm{poly}}\,d\Sigma(t)$，商在 $t=e$ 的延拓值为 $-p_4'(e)$，正端为 $6$，负端为 $-2$。因此增广读数满足 $S_{\mathrm{poly}}(1)=S_{\mathrm{phys}}(1)+6\Sigma(\{1\})$ 与 $S_{\mathrm{poly}}(-1)=S_{\mathrm{phys}}(-1)-2\Sigma(\{-1\})$。可见块的两项 Schur 余量仍由实际耦合给出，即 $I-A-S_{\mathrm{phys}}(1)$ 与 $I+A+S_{\mathrm{phys}}(-1)$。例如在 $-1,-1/2,1/2,1$ 各放矩质量 $I_2/4$。该增广数据恰需八个隐藏态。只保留物理读数时，去掉两个脱耦端点即可用四态实现原读数，其中 $S_{\mathrm{phys}}(1)=3I_2/4$，$S_{\mathrm{phys}}(-1)=-I_2/2$。[一般分块不等式与闭端点例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7237750979)
 
 对于闭单位上限下四钟 Gram 奇异的可行增广数据，两端允许的最大矩质量可同时取到。把多项式端点读数与其余三个物理读数合用，便得到 $\Sigma/(1+t^2)$ 的六个矩。将各端端值固定，使相应局域矩二次型最小，便得到端点容量 $C_\pm$。扣除两端容量后，两个局域矩阵的核相同，在 Gram 商上的乘法压缩严格位于区间内部。若原 Gram 商的压缩已满足两个按实际耦合计算的 Schur 不等式，最少隐藏维数就是原 Gram 秩。否则在这个双端口情形下恰多一态。一个有理例的四钟 Gram 秩为三，第五钟校正秩为一。其增广数据恰需五态，因为两个端点都必须保留矩质量。[奇异矩的端点容量与五态例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7238058060)
+
+在闭单位范数上限，物理端口读数也能给出任意多对钟的精确重构判据。固定自伴可见块 $A$，取 $e=\pm1$ 的端点读数 $S(e)=B^*(eI-H)^\dagger B$，再取 $m$ 对互异的非实共轭钟 $z_j,\overline{z_j}$，每对以位于上半平面的钟为代表。令
+$$
+p_m(t)=(1-t^2)\prod_{j=1}^{m}(t-z_j)(t-\overline{z_j}).
+$$
+在 $2m+2$ 个钟处，商多项式 $p_m(t)/(z-t)$ 构成至 $2m+1$ 阶的多项式基。用该基插值得到矩 $P_0,\ldots,P_{2m+1}$，再令 $G=(P_{j+k})_{j,k=0}^m$、$J=(P_{j+k+1})_{j,k=0}^m$。数据存在闭单位范数实现的充要条件是各矩为厄米矩阵、$G\pm J\succeq0$ 且 $\ker(G\pm J)=\ker G$，并满足
+$$
+I-A-S(1)\succeq0,\qquad I+A+S(-1)\succeq0 .
+$$
+最小隐藏维数为 $\operatorname{rank}G$。
+
+必要性来自 $I-e\mathcal H$ 的半正定性。若隐藏向量满足 $Hv=ev$，它便与 $B$ 的像正交。移去这些端点本征空间保留物理读数。其余空间上令 $V=p_m(H)^{-1/2}B$，矩列为 $X_j=H^jV$，其 Gram 矩阵为 $G$。在矩列间插入 $I\pm H$ 得到两个正形式 $G\pm J$，其核与 $G$ 相同。反过来，用 $G$ 给 Gram 商空间赋内积，$J$ 在其上定义自伴算子 $T$，同核条件给出 $-I<T<I$。若 $X_j$ 是第 $j$ 个块列，Hankel 恒等式给出 $TX_j=X_{j+1}$（$j<m$）。这些列再现至 $2m$ 阶的矩，$X_m^*TX_m=P_{2m+1}$ 给出最后一阶。耦合 $p_m(T)^{1/2}X_0$ 恢复钟读数，两处可见不等式就是整个块矩阵的闭范数舒尔条件。 [OmegaMath Hankel 重构](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.lean#L130) · [移位 Hankel 分解](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Analytic/GoldenTomography/FinitePronyShiftedHankelTransport.lean#L74)
+
+新增一对非实共轭钟 $z,\bar z$ 时，最小隐藏维数的增量等于 $\operatorname{rank}(S(z)-S_m(z))$，其中 $S_m$ 是原最小维实现给出的预测。在任一共同实现中，先移去解耦的端点本征空间。再令 $U=p_m(H)^{-1/2}B$，$K=\operatorname{ran}[U,HU,\ldots,H^mU]$。改变钟多项式只给各列左乘同一个可逆的 $H$ 函数，因此新 Gram 秩为 $\dim(K+HK)$。写 $T=P_KH|_K$、$L=P_{K^\perp}H|_K$。压缩到 $K$ 保留至 $2m+1$ 阶的旧矩。多项式除法把响应校正化为 $p_m(z)$ 乘完整与压缩预解式在 $U$ 上的读数差。块逆矩阵使该差经 $L^*W_z L$ 分解，其中 $W_z$ 是 $zI-H$ 对 $zI-T$ 的舒尔补之逆。舒尔补的虚部定号，其逆 $W_z$ 的虚部也定号。左乘 $zI-T$ 便可见 $U,TU,\ldots,T^{m-1}U,(zI-T)^{-1}U$ 的列张成 $K$。$L$ 消灭前 $m$ 个块列，故 $L(zI-T)^{-1}U$ 张成 $\operatorname{ran}L$。左因子是 $L(\bar z I-T)^{-1}U$ 的伴随，而该矩阵同样张成 $\operatorname{ran}L$。校正的秩因此为 $\operatorname{rank}L=\dim(K+HK)-\dim K$。
+
+对共同可行的数据，保留两个端点并任取相同数量的共轭对，均给出相同 Gram 秩。逐次增量不增，因为 $H$ 在相邻的 Krylov 商空间之间诱导满射。一次零增量使 $K$ 在 $H$ 下不变，所有后续的物理钟读数随之确定。此论证覆盖奇异 Gram 矩阵，并允许可见舒尔条件在任一端点取等。
 
 设原壳与中转态共同的传播矩阵为 $\mathcal H$，$R_{\mathrm{vis}}(\omega)$ 是预解式 $(\omega I-\mathcal H)^{-1}$ 的可见块。舒尔消元在三个时钟频率 $\omega \in \{1, \zeta_3, \zeta_3^2\}$ 给出可见逆响应 $R_{\mathrm{vis}}(\omega)^{-1} = \omega I - (A_0 + \Delta_D) - B^* (\omega I - H_{\mathrm{aux}})^{-1} B$，其中允许非零修正的旧块位置被限制在 $\operatorname{supp}(\Delta_D) \subseteq \{(u, v) : \|u - v\|^2 \le D\}$。随着截断半径 $D$ 逐步收缩，越来越多对可见站点之间的 Gram 内积被迫固定不变，从而迫使辅助空间维数 $r(D)$ 一级一级向上跃升（完整证书见 [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py)、[`ch39-local-memory-rank.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-local-memory-rank.py) 与 [`ch39-three-clock-symmetric-cutoff.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-symmetric-cutoff.py)）：
 
