@@ -629,7 +629,7 @@ Thus $T$ is a clean intrinsic graph invariant that strictly widens the triple-wi
 
 Three positive eigenvalues on an internal graph do not automatically become four-dimensional Weyl fermions. An immediate obstruction blocks naive zero-mode hopes: if a positive-weight magnetic Laplacian admits a charge-1 zero mode, parallel transport for every integer charge can be gauged flat, stripping away nontrivial flux. One must therefore track two explicit constructions: **internal single-sided boundary zero modes** and **four-dimensional lattice overlap chiral kernels**.
 
-The derivations for the three-ray boundary partners and the five-step simplex overlap kernel are in [Lattice Weyl Constructions and Taste Matching](ch07-lattice-weyl-and-taste-matching.md).
+The derivations for the three-ray boundary partners and the five-step simplex overlap kernel are in [Lattice Weyl Constructions and Taste Matching](ch07-s02-lattice-weyl-and-taste-matching.md).
 
 ## 7.3 Rough-Gauge Measure Obstructions, Orthogonal Higgs Frames, and the Pure-Weak Twelve-Fermion Vertex {#sec-ch07-rough-measure}
 

@@ -1,4 +1,4 @@
-# Lattice Weyl Constructions and Taste Matching
+# 7.2 Lattice Weyl Constructions and Taste Matching
 
 ## 7.2.1 Three-Ray Single-Sided Boundary Partners, Clock-Edge Cover, and Zero Chern Numbers
 
