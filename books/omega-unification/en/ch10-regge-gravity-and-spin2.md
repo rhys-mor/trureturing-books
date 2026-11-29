@@ -158,6 +158,25 @@ $$
 
 On the closed rectangle $0\le h\le1/100$, $0\le y\le3/500$, collect like powers in each polynomial, bound each monomial using its endpoint values, and sum. This gives $3.999<A_0<4.03$, $1.999<D<2.02$, and $-2.03<E<-1.99$. These rational bounds give the stated error. The same method gives $\partial_y(N-\eta D)>3$. The gap equals $-2\eta$ at $y=0$ and exceeds $0.003$ at $y=3/500$, so the unique simple root in this interval gives the largest $x$. At $h=\eta=1/100$, direct determinant differences at the two ends of $(19993.7002,19993.8002)$ are positive and negative respectively, bracketing the crossing. [Rational resolvent, mass brackets and dyadic tolerance replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774671)
 
+**Quartic displacement of the local heat-trace crossing (hand derivation and rational interval certificate, ARGUED / NUM).** Keep the two dual edges above and put $B=uu^{\mathsf T}-vv^{\mathsf T}$, so the two assignments are $L_\pm(a)=L_A\pm aB$. Write $H(t,a)=\operatorname{tr}e^{-tL_+(a)}-\operatorname{tr}e^{-tL_-(a)}$ for the raw heat-trace difference. Set $M=5I-L_A$ and let $g_j(t)$ be the coefficient of $a^j$ in $\operatorname{tr}e^{t(M-aB)}$. With $s=a^2$, the quotient $G=e^{5t}H/(2a)=g_1+s g_3+s^2 g_5+\cdots$ extends analytically to $s=0$. The function $g_1$ has a simple zero $t_0$ in $(1.826915842876926,1.826915842876928)$. Put $c=-g_3(t_0)/g_1'(t_0)$, approximately $0.1057824237726965$. For every $0<|a|\le1/50$, the local crossing is simple and satisfies
+
+$$
+0.015a^4<t_*(a)-t_0-ca^2<0.017a^4.
+$$
+
+The implicit expansion is $t_*(a)=t_0+ca^2+da^4+O(a^6)$. Matching the $s^2$ coefficient of $G=0$ gives
+
+$$
+d=-\frac{\tfrac12 c^2g_1''(t_0)+c g_3'(t_0)+g_5(t_0)}{g_1'(t_0)}
+\in (0.0157280814039527,0.0157280814039528).
+$$
+
+Compute the intervals with integer matrices. Write $P_{n,j}$ for the coefficient of $a^j$ in $(M-aB)^n$. Iterate $P_{n+1,j}=MP_{n,j}-BP_{n,j-1}$ through $n=72$ and $j=9$, starting from $P_{0,0}=I$ with the other initial coefficients and negative-index terms set to zero. Then $|\operatorname{tr}P_{n,j}|\le24\binom{n}{j}5^{n-j}2^j$. For the time derivatives used here at $t\le1.9$, twice the first omitted majorant bounds the tail of the time series. Refine $t_0$ by rational bisection and control the Taylor remainder across the time interval with derivatives of $24(2t)^j e^{5t}/j!$. On the original bracket for $t_0$ extended rightwards by $0.1059/2500$, $\partial_t G$ lies in $(-35.591083,-35.569756)$.
+
+To test the quartic endpoints take $t=t_0+s(c+qs)$ with $q=0.015$ and $q=0.017$. Use $g_1(t_0)=0$ and $cg_1'(t_0)+g_3(t_0)=0$ to cancel the constant and linear terms before dividing by $s^2$. Expand $g_1,g_3,g_5$ through quadratic, linear, and constant order respectively, and retain the terms from $g_7,g_9$. After division, the discarded weight terms have absolute sum at most $2\cdot24(2\cdot1.9)^{11}3^{10}(1/50)^6/11!$. The two values of $G/s^2$ lie in $(0.02567130,0.02617715)$ and $(-0.04551083,-0.04496237)$, respectively. The negative time slope then certifies the stated bracket.
+
+At $a=1/50$, independently rebuild the dual adjacency from four-vertex intersections, clear denominators in the nonnegative matrices $6I-L_\pm$, and take integer powers through order $72$. Bound the trace-series tail by $24(6t)^{73}/[73!(1-6t/74)]$ and divide by a rational interval for $e^{6t}$. At $t=1.826958158247$ and $t=1.826958158566$ the raw differences lie in $(1.78218,1.78219)\cdot10^{-14}$ and $(-3.11472,-3.11471)\cdot10^{-14}$, respectively. Both times are later than the quadratic prediction $t_0+ca^2$. An absolute error of $10^{-15}$ per trace reading still preserves the opposite orderings.
+
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
