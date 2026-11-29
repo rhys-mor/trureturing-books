@@ -109,6 +109,10 @@ hidden states. The block matrix is the Gram matrix of the columns on the right. 
 
 For a two-port example, take $A=0$, give $H$ the four diagonal entries $t=\pm1/2,\pm1/4$, and take the corresponding rows of $U$ to be $(1,t)/8$. Then $\|B\|\le\sqrt{27/16}/4<1/2$, so the full system is strictly contractive. The columns of $[U,HU]$ are $1,t,t,t^2$ evaluated at four points and divided by $8$, giving rank exactly three. All four lines have nonzero residues, yet three hidden states suffice to retain the three clocks and the given fourth reading.
 
+These rank conclusions use the full matrix with labeled ports. When the couplings can be complex, measuring the quadratic form on every real vector can still lose rank information. Set $A=H=0$ and take the couplings $B_1=(1,i)/4$ and $B_2=I_2/4$. At any nonzero real frequency $x$, the responses are $S_j(x)=B_j^*B_j/x$. Every real vector $(a,b)$ gives the same reading $(a^2+b^2)/(16x)$ in both systems. The squared coupling norms are $1/8$ and $1/16$, so both self-adjoint block matrices have norm strictly less than one.
+
+The full responses require one and two hidden states, respectively. The displayed couplings give the upper bounds. In any self-adjoint realization the residue at zero is $B^*P_0B$, where $P_0$ projects onto the zero eigenspace of the hidden block. Its rank bounds the dimension of that eigenspace from below. At $x=1$, the unit probe $(1,i)/\sqrt{2}$ gives readings zero and $1/16$. The relative phase makes the missing part of the response measurable.
+
 When only the readings are given, we must also decide whether such a realization exists. Write $G$ for the block matrix above, $C=M_0-M_2$ and $D_1=M_0-M_1$. First check that the three moments are self-adjoint, $G\succeq0$, $C\succeq0$ and $\ker C=\ker M_0$. The last two tests follow from $C=Y^*(I-H^2)Y$. Let $C^\dagger$ invert $C$ on its range and vanish on its kernel. On the full visible space the two endpoint conditions are
 
 $$
