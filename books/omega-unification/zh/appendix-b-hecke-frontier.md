@@ -255,7 +255,61 @@ $$
 
 第一项的必要性只需在两个核的交上取 $m=1$：偶置换的标准迹为 $2$ 或 $-1$，均非零。充分性则把包含关系用于 $g^m$；若 $\pi(g)^m$ 为奇置换，其标准迹已经为零。对置换角色，若 $u(g)=1$ 且 $\pi(g)$ 固定一个字母，$m=1$ 迫使 $\eta(g)=1$；否则它是三循环，取 $m=3$，置换迹为 $3$，而 $\eta(g)^3=\eta(g)$，仍得同一结论。反向把核包含用于 $g^m$ 即可。固定域对应反转包含关系，且 $\ker u\cap\ker\epsilon$ 的固定域为 $KC$，得到两个域条件。这里包括 $m=0$，其掩码恒为零。
 
-现在取 $q=5$，令 $\chi_5=(\frac5{\cdot})$、$M=\mathbb Q(\sqrt{-115})$。$C$ 唯一的二次子域是 $\mathbb Q(\sqrt5)$，所以 $M\not\subseteq C$，但 $\sqrt{-115}=\sqrt{-23}\sqrt5$ 给出 $M\subseteq KC$。其本原角色为 $\eta=\chi_K\chi_5$，导子为 $115$。对 $p\nmid115$，若 $p^m\equiv1\pmod5$，则 $\chi_5(p)^m=1$，故
+**非盲掩码能检测什么？** 先取 $q=5$、$C=\mathbb Q(\zeta_5)$、$M_7=\mathbb Q(\sqrt{-7})$，令 $\eta_7=\chi_{-7}$、$\rho_7=\rho\otimes\eta_7$。以下为手工推导（ARGUED）。$H\cap C=\mathbb Q$：交域是 $H$ 的阿贝尔子扩张，故包含于 $K$，而 $C$ 的唯一二次子域是 $\mathbb Q(\sqrt5)\ne K$。$HC$ 只可能在 $5,23$ 处分歧，$M_7$ 却在 $7$ 处分歧，故 $M_7\cap HC=\mathbb Q$。因此
+
+$$
+\operatorname{Gal}(HCM_7/\mathbb Q)
+\simeq S_3\times(\mathbb Z/5\mathbb Z)^\times\times\{\pm1\},
+\qquad |G|=48.
+$$
+
+这里 $M_7\not\subseteq KC$，所以标准分量不再恒盲。更精确地，对 $p\nmid805$，记 $g=\operatorname{Frob}_{H,p}$、$u=p\bmod5$、$e=\eta_7(p)$。一次幂差为 $d_7(p,1)=(1-e)\chi(g)$。当 $u=1,e=-1$ 时，[Chebotarev 素数分布定理](https://www.jmilne.org/math/CourseNotes/ANT.pdf) 给出下表；密度相对于全部素数，不是条件密度。其余被选中的一次幂项均为零。
+
+| $g$ 的类型 | 密度 | 标准差 $2\chi(g)$ | 置换差 $2b(g)$ |
+| --- | --- | --- | --- |
+| 单位元 | $1/48$ | $4$ | $6$ |
+| 换位 | $3/48$ | $0$ | $2$ |
+| 三循环 | $2/48$ | $-2$ | $0$ |
+
+非零标准信号的素数密度为 $3/48=1/16$，但其有符号均值为零；完整置换信号则保留平凡线的主项：
+
+$$
+\frac{4\cdot1-2\cdot2}{48}=0,\qquad
+\frac{6\cdot1+2\cdot3}{48}=\frac14.
+$$
+
+例如 $31\equiv101\equiv1\pmod5$ 且 $\eta_7(31)=\eta_7(101)=-1$；$f$ 模 $31$ 无根，模 $101$ 有三个根 $20,89,93$，故标准差分别为 $-2,4$。这次探测确实看见了两种非零迹类。
+
+高次幂与分歧素数仍须保留。对任一表示 $\sigma$，用其自身惯性不变空间定义 $b_\sigma(p,m)=\operatorname{Tr}(\sigma(\operatorname{Frob}_p)^m\mid V_\sigma^{I_p})$，并置
+
+$$
+\begin{aligned}
+d_7(p,m)&=b_\rho(p,m)-b_{\rho_7}(p,m),\\
+\Delta_7(x)&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                  d_7(p,m)\log p.
+\end{aligned}
+$$
+
+对 $p\nmid805$，$d_7(p,m)=(1-\eta_7(p)^m)b_\rho(p,m)$；偶数 $m$ 的差为零。奇数 $m$ 被选中时必有 $p\equiv1\pmod5$。当 $\eta_7(p)=-1$ 时，三循环上的差为 $4$（$3\mid m$）或 $-2$（$3\nmid m$），单位元上为 $4$，换位上为 $0$。在三个特殊素数处，精确局部因子为
+
+| $p$ | $L_p(s,\rho)$ | $L_p(s,\rho_7)$ |
+| --- | --- | --- |
+| $5$ | $(1-5^{-2s})^{-1}$ | $(1-5^{-2s})^{-1}$ |
+| $7$ | $(1-7^{-2s})^{-1}$ | $1$ |
+| $23$ | $(1-23^{-s})^{-1}$ | $(1-23^{-s})^{-1}$ |
+
+在 $5$ 处，$\eta_7(5)=-1$ 只交换换位的两个特征值，且剩余类条件排除了所有 $5$ 的幂。在 $7$ 处，$f=(x-5)(x^2+5x+3)\pmod7$，二次因子不可约，故原表示未分歧且 Frobenius 为换位；$\eta_7$ 的非平凡惯性作用使扭曲表示没有惯性不变向量。在 $23$ 处，$\eta_7$ 未分歧且 $\eta_7(23)=1$，保留原有不变线。由于 $7$ 模 $5$ 的阶为 $4$，得到对每个 $x\ge1$ 的精确公式
+
+$$
+\Delta_7(x)=
+\sum_{\substack{p^m\le x,\ m\ge1,\ p\nmid805\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ (1-\eta_7(p)^m)b_\rho(p,m)\log p
++2\left\lfloor\frac{\log x}{4\log7}\right\rfloor\log7.
+$$
+
+特别地，“偶次幂差为零”不能外推到分歧素数 $7$；这里它的被选中贡献恰来自偶次幂。Chebotarev 的素数计数渐近式与分部求和使上述一次幂和为 $o(x)$。又因 $|d_7(p,m)|\le4$，所有 $m\ge2$ 项的绝对值和至多为 $4\sqrt{x}\log x$：只需对 $p\le\sqrt{x}$ 使用 $\lfloor\log x/\log p\rfloor\log p\le\log x$。因此 $\Delta_7(x)=o(x)$；将定义中的 $\rho$ 换成 $1\oplus\rho$，同理得到 $x/4+o(x)$。这些都是定性结论；它们不提供平方根误差率，也不排除不同扭曲零点在有符号对数导数中抵消。前述针对 $\Psi_\rho$ 的平方根界仍是另需证明的零点控制输入。
+
+**域包含导致的盲例。** 与此对照，仍取 $q=5$，令 $\chi_5=(\frac5{\cdot})$、$M=\mathbb Q(\sqrt{-115})$。$C$ 唯一的二次子域是 $\mathbb Q(\sqrt5)$，所以 $M\not\subseteq C$，但 $\sqrt{-115}=\sqrt{-23}\sqrt5$ 给出 $M\subseteq KC$。其本原角色为 $\eta=\chi_K\chi_5$，导子为 $115$。对 $p\nmid115$，若 $p^m\equiv1\pmod5$，则 $\chi_5(p)^m=1$，故
 
 $$
 \begin{aligned}
@@ -291,5 +345,54 @@ $$
 $$
 
 在 $23$ 处误用 $\eta(23)=0$ 的标量公式，会在标准分量中凭空留下 $\lfloor\log x/(4\log23)\rfloor\log23$；真实的标准扭曲差为零，而这个贡献确实存在于平凡分量。逐项消失也意味着：给两边乘相同的有限和权重，例如 $p^{-m}-x^{-1}$，仍看不见标准分量。这不是原 Dirichlet 余项的主项与归一化常数自动相同的声明。要让这种观测探测二面体因子，至少须排除 $M\subseteq K\mathbb Q(\zeta_q)$，再补上不抵消、素数误差与几何估计；仅让完整置换掩码非零还不够。
+
+**四个扭曲的平均究竟保留哪些零点？** 上述逐项消失还可以在对数导数中精确看见。以下仍为手工推导（`ARGUED`）。取模 $5$ 的角色群 $\mathcal X_5=\{1,\nu,\chi_5,\bar\nu\}$，其中 $\nu(2)=i$、$\nu^2=\chi_5$。在表示的张量积中，每个角色均指其对应的原始 Galois 角色，乘积也先作原始化；特别地，$1$ 是平凡角色，保留素数 $5$ 的原始 Euler 因子。置
+
+$$
+\begin{aligned}
+L_\lambda(s)&=L(s,\rho\otimes\lambda),\qquad
+D_\lambda(s)=-\frac{L'_\lambda(s)}{L_\lambda(s)},\\
+\mathcal P_{\sigma,5}(s)
+&=\sum_{\substack{p,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+  \frac{b_\sigma(p,m)\log p}{p^{ms}}
+  \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+对 $p\ne5$，角色 $\lambda$ 未分歧，故其局部幂迹为 $\lambda(p)^m b_\rho(p,m)$；这也适用于 $p=23$ 的惯性不变线。角色正交性给出 $\frac14\sum_{\lambda\in\mathcal X_5}\lambda(p)^m=\mathbf1_{p^m\equiv1\ (\mathrm{mod}\ 5)}$。素数 $5$ 须单独处理：$\rho$ 在此未分歧且 Frobenius 为换位，所以 $L_{1,5}(s)=(1-5^{-2s})^{-1}$；其余三个角色在 $5$ 处分歧，使扭曲后的惯性不变空间为零。因此精确平均为
+
+$$
+\begin{aligned}
+C_5(s)&=-\frac{L'_{1,5}(s)}{L_{1,5}(s)}
+       =\frac{2\log5}{5^{2s}-1},\\
+\mathcal P_{\rho,5}(s)
+&=\frac14\left(\sum_{\lambda\in\mathcal X_5}D_\lambda(s)-C_5(s)\right).
+\end{aligned}
+$$
+
+减去 $C_5/4$ 正好排除所有 $5$ 的幂，不能因 $5$ 不在该剩余类中就省略修正。素数 $23$ 则完整保留：其四个局部因子为 $(1-\lambda(3)23^{-s})^{-1}$，负对数导数的平均贡献为 $\log23/(23^{4s}-1)$，恰好选出指数 $4\mid m$。
+
+现在令 $\widetilde D_\lambda$ 对应 $\rho\otimes\eta\otimes\lambda$。由 $\rho\otimes\chi_K\simeq\rho$ 与 $\eta=\chi_K\chi_5$，有 $\widetilde D_\lambda=D_{\chi_5\lambda}$。乘以 $\chi_5$ 置换 $\mathcal X_5$，并将恢复 $5$ 处局部因子的角色从 $\lambda=1$ 移到 $\lambda=\chi_5$；两个分歧角色相乘后，其原始乘积在 $5$ 处可以未分歧。两边平均须减去同一个 $C_5/4$，故
+
+$$
+\mathcal P_{\rho,5}(s)-\mathcal P_{\rho\otimes\eta,5}(s)
+=\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(D_\lambda(s)-D_{\chi_5\lambda}(s)\bigr)=0.
+$$
+
+这个恒等式先在绝对收敛半平面成立，再由右侧给出亚纯延拓。它没有排除任何单个 $L_\lambda$ 的零点。事实上，由归纳不变性，$L_\lambda=L_K(s,\psi\cdot(\lambda\circ N_{K/\mathbb Q}))$。角色 $\psi$ 的阶为 $3$，而范数拉回角色的阶整除 $4$，故乘积非平凡；非平凡有限阶 Hecke 角色的 $L$ 函数全纯。对开临界带中的 $s_0$，令 $m_\lambda(s_0)\ge0$ 为 $L_\lambda$ 在此的零点重数，非零时取 $0$。局部分解 $L_\lambda(s)=(s-s_0)^{m_\lambda(s_0)}u_\lambda(s)$、$u_\lambda(s_0)\ne0$ 给出 $D_\lambda$ 的留数 $-m_\lambda(s_0)$；$C_5$ 在 $\operatorname{Re}s>0$ 全纯。因此
+
+$$
+\begin{aligned}
+\operatorname*{Res}_{s=s_0}\mathcal P_{\rho,5}(s)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}m_\lambda(s_0),\\
+\operatorname*{Res}_{s=s_0}
+ \bigl(\mathcal P_{\rho,5}-\mathcal P_{\rho\otimes\eta,5}\bigr)
+&=-\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(m_\lambda(s_0)-m_{\chi_5\lambda}(s_0)\bigr)=0.
+\end{aligned}
+$$
+
+未作差的平均中，各零点重数同号相加，任一扭曲有零点便留下极点；有符号差却因角色置换将这些留数全部抵消。即使零点偏离临界线，后一恒等式仍成立，因而不能把这个恒零观测当作二面体 GRH 的零点排除估计。
 
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
