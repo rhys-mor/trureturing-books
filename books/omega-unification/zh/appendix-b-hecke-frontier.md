@@ -726,6 +726,60 @@ $$
 
 最后一步分别对递减的 $V^{1-2\sigma}$ 与递增的 $V^{2-2\sigma}$ 求几何和；这就是不能把全部壳层都付成 $X+N$ 的原因。本估计控制有限高度上的最大检测值，不把单个零点下界按重数重复累加。
 
+**平均积分怎样放宽长度限制？** 逐参数要求 $I=o(1)$ 会把凸性损失带入检测长度。改为计数积分过大的参数，可以使用临界线二阶矩。以下仍为手工推导（`ARGUED`），不增加 Lean 验证结论。
+
+写 $q=q_{r,\lambda}=c_\lambda r^2$，其中 $c_\lambda\in\{23,575\}$。在 $s=1/2+it$，由上述整函数的函数方程移动积分可得平滑近似函数方程（亦见 Iwaniec–Kowalski，[Analytic Number Theory, Proposition 5.3](https://doi.org/10.1090/coll/053)）：
+
+$$
+\begin{aligned}
+V_s(x)&=\frac1{2\pi i}\int_{(2)}
+ e^{w^2}\frac{\Gamma_{\mathbb C}(s+w)}{\Gamma_{\mathbb C}(s)}x^{-w}\frac{dw}{w},\\
+L_{r,\lambda}(s)
+ &=\sum_{n\ge1}\frac{a_n\xi_{r,\lambda}(n)}{n^s}V_s(n/\sqrt q)\\
+ &\quad+\Omega_{r,\lambda}(t)
+ \sum_{n\ge1}\frac{a_n\xi_{r,\bar\lambda}(n)}{n^{1-s}}V_{1-s}(n/\sqrt q),\\
+\Omega_{r,\lambda}(t)
+ &=\omega_{r,\lambda}q^{1/2-s}
+ \frac{\Gamma_{\mathbb C}(1-s)}{\Gamma_{\mathbb C}(s)},
+ \qquad |\Omega_{r,\lambda}(t)|=1.
+\end{aligned}
+$$
+
+此处 $a_n$ 为实数。对任意固定 $C,A>0$ 与 $0<\eta<1$，当 $|t|\le C\log X$ 时，两和均可截到 $J=\lfloor X^{1+\eta}\rfloor<X^2$，误差为 $O_{A,C,\eta}(X^{-A})$。把 $V_s$ 的积分移至任意固定正实部可得大 $x$ 的任意幂衰减；移至 $-1/4$ 则越过 $w=0$，给出 $V_s(x)=1+O((1+|t|)^B x^{1/4})$。同样的移线给出 $|xV_s'(x)|\ll(1+|t|)^B\min\{x^{1/4},x^{-2}\}$，其中 $B$ 固定。因此权重关于 $x$ 的总变差至多为 $(1+|t|)$ 的固定幂，在所需高度只付对数因子。分部求和于是把依赖 $r$ 的权重移除，留下系数与 $r$ 无关的前缀和最大值；不能直接把原来的变权系数送进大筛。先将两个和分开估计，便无需控制随 $r$ 变化的根数。
+
+在临界线，系数的绝对平方类能量满足
+
+$$
+\sum_{d\le J\text{ squarefree}}
+ \left(\sum_{m\le\sqrt{J/d}}
+ \frac{|a_{dm^2}|}{\sqrt d\,m}\right)^2
+ \ll_\varepsilon J^\varepsilon.
+$$
+
+这是 $|a_n|\le\tau(n)\ll_\varepsilon n^\varepsilon$、调和和界及 $\sum_{d\le J}d^{-1}\ll\log(2J)$ 的直接结果；插入 $\log n$ 亦只付对数因子。绝对系数能量同时控制各层不交区间分割，故前述二分前缀法仍适用。对去掉权重的前缀多项式及其 $t$ 导数应用大筛，再用同一 Sobolev 不等式，得到
+
+$$
+\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{|t|\le C\log X}|L_{r,\lambda}(1/2+it)|^2
+ \ll_{C,\varepsilon}X^{1+\varepsilon}.
+$$
+
+具体地，先得到 $(XJ)^\varepsilon(X+J)$ 乘对数因子，再取足够小的 $\eta$ 与输入的 $\varepsilon$，重命名为上式的 $\varepsilon$。Sobolev 只对无权前缀使用，导数仅插入 $\log n$，不必求权重或 $\Omega$ 的导数。截断长度 $J<X^2$ 保证平方部分不被 $r$ 整除，原有平方类恒等式仍然精确；所有本原局部因子，包括 $23$ 处的因子，均保留在系数中。
+
+现在将 $I(\beta+i\gamma;y,D)$ 理解为其竖线积分表达式，即使该点不是零点也有定义。对 $1\le D\le X$、$2\le y\le X^2$，有
+
+$$
+\begin{aligned}
+\mathcal E_X(\sigma,T;y,D)
+ &:=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{\substack{\sigma\le\beta<1\\|\gamma|\le T}}
+ |I_{r,\lambda}(\beta+i\gamma;y,D)|^2\\
+ &\ll_{\sigma,T,\varepsilon}X^{1+\varepsilon}D y^{1-2\sigma}.
+\end{aligned}
+$$
+
+证明只需沿 $\operatorname{Re}w=1/2-\beta$：$|M(1/2+it;D)|\ll\sqrt D(1+\log D)$，而在 $\sigma\le\beta<1$ 上 $|\Gamma(1/2-\beta+iv)|$ 有统一可积的指数衰减包络。对 $|v|\le C\log X$，Cauchy 不等式和上式的 $L$ 最大值二阶矩给出所需界，且 $y^{1-2\beta}\le y^{1-2\sigma}$。尾部用凸性与 Gamma 指数衰减；取足够大的固定 $C$，可使它的总平方贡献为 $O(X^{-A}D y^{1-2\sigma})$。这控制矩形上的上确界，而不只控制某个预选零点。
+
 **有限高度的选择需要什么计数界？** 固定 $1/2<\sigma<1$、$T\ge1$ 与 $X\ge2$，令
 
 $$
@@ -748,40 +802,34 @@ Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
 \end{aligned}
 $$
 
-第一行保证至少有一枚 $r$ 同时使全部四个函数在指定区域无零点；下面在 $\sigma>2/3$ 建立第二行。不能只说坏素数为 $o(X)$，因为候选素数本身也只有约 $X/\log X$ 枚。也不能混淆参数：在此族导子上限 $Y=2300X^2$ 下，形如 $O_{\sigma,T}(Y^\theta)$ 的界只有 $\theta<1/2$ 才自动给出所需节省；$\theta=1/2$ 还须另有足够的对数节省。
+第一行保证至少有一枚 $r$ 同时使全部四个函数在指定区域无零点；下面对每个固定 $\sigma>1/2$ 建立第二行。不能只说坏素数为 $o(X)$，因为候选素数本身也只有约 $X/\log X$ 枚。也不能混淆参数：在此族导子上限 $Y=2300X^2$ 下，形如 $O_{\sigma,T}(Y^\theta)$ 的界只有 $\theta<1/2$ 才自动给出所需节省；$\theta=1/2$ 还须另有足够的对数节省。
 
-从检测到计数仍是手工推导（`ARGUED`）。记 $B_X(\sigma,T)$ 为至少一个 $L_{r,\lambda}$ 在指定区域有零点的 $r$ 的个数。当积分与尾项的统一预算各不超过 $1/8$ 时，每个这样的 $r$ 对 $\mathcal A_X$ 至少贡献 $1/16$，所以 $B_X\le16\mathcal A_X$。重数可另用 Jensen 公式处理：以 $2$ 为圆心，取内半径 $R=T+3$、外半径 $2R$。Euler 乘积给出 $|L_{r,\lambda}(2)|\ge\zeta(2)^{-2}$；函数方程、凸性界及固定圆盘内的多项式增长给出外圆上 $\log|L_{r,\lambda}(s)|\ll_T\log X$。内圆包含所需矩形，Jensen 公式于是给出 $N_{r,\lambda}(\sigma,T)\ll_T\log X$，包括全部解析重数。因此
+从检测到计数仍是手工推导（`ARGUED`）。记 $B_X(\sigma,T)$ 为至少一个 $L_{r,\lambda}$ 在指定区域有零点的 $r$ 的个数。只需使尾项预算统一不超过 $1/8$：若一个坏参数的积分上确界大于 $1/8$，它对 $\mathcal E_X$ 至少贡献 $1/64$；否则零点检测使它对 $\mathcal A_X$ 至少贡献 $1/16$。故 $B_X\le64\mathcal E_X+16\mathcal A_X$。重数可另用 Jensen 公式处理：以 $2$ 为圆心，取内半径 $R=T+3$、外半径 $2R$。Euler 乘积给出 $|L_{r,\lambda}(2)|\ge\zeta(2)^{-2}$；函数方程、凸性界及固定圆盘内的多项式增长给出外圆上 $\log|L_{r,\lambda}(s)|\ll_T\log X$。内圆包含所需矩形，Jensen 公式于是给出 $N_{r,\lambda}(\sigma,T)\ll_T\log X$，包括全部解析重数。因此
 
 $$
 \begin{aligned}
 Z(X;\sigma,T)&\ll_T B_X(\sigma,T)\log X\\
  &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
- \bigl(XD^{1-2\sigma}+N^{2-2\sigma}\bigr).
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}+XD y^{1-2\sigma}\bigr).
 \end{aligned}
 $$
 
-这里再次重新命名任意小的 $\varepsilon$ 以吸收 $\log X$。具体选择长度时，取 $D=\lfloor X^a\rfloor$、$y=X^b$ 与上述尾项预算所需的 $N\asymp X^b\log X$。沿 $\operatorname{Re}w=u-\beta$、$0<u\le1/2$ 的凸性估计为 $|I|\ll X^{(1-u)(1+a)-b(\sigma-u)+\varepsilon}\log X$：其中 $L(u+it)$ 贡献 $X^{1-u+\varepsilon}$，$M(u+it;D)$ 贡献 $D^{1-u}(1+\log D)$，Gamma 衰减在固定高度积分后给出有界常数。因此积分趋零与矩的严格幂节省要求
-
-$$
-0<a<b<2,\qquad
-(1-u)(1+a)<b(\sigma-u),\qquad
-b(2-2\sigma)<1.
-$$
-
-固定 $\sigma=2/3+\delta$、$0<\delta<1/3$，可同时满足这些要求的显式选择是
+这里再次重新命名任意小的 $\varepsilon$ 以吸收 $\log X$。置 $\delta=2\sigma-1\in(0,1)$，取
 
 $$
 \begin{aligned}
-u=a&=\delta/4,\qquad b=3/2,\\
-(1-u)(1+a)-b(\sigma-u)&=-9\delta/8-\delta^2/16<0,\\
-b(2-2\sigma)&=1-3\delta,\\
-\kappa&=\delta(2\sigma-1)/8>0,\\
+D&=\lfloor X^{\delta/2}\rfloor,\qquad y=X,\\
+N&=\left\lceil2X\log(128\zeta(2)^4X^2)\right\rceil<X^2,\\
+XD^{1-2\sigma}&\ll_\sigma X^{1-\delta^2/2},\\
+N^{2-2\sigma}&\ll_\sigma X^{1-\delta}(\log X)^{1-\delta},\\
+XD y^{1-2\sigma}&\le X^{1-\delta/2},\\
+\kappa&=\delta^2/4>0,\\
 Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
  =o_{\sigma,T}(X/\log X).
 \end{aligned}
 $$
 
-先取足够小的 $\varepsilon$，再取足够大的 $X$，便同时保证积分、尾项预算和 $N<X^2$；第一项的幂节省为 $a(2\sigma-1)=2\kappa$，第二项的幂节省为 $3\delta>2\kappa$。故在每个固定 $\sigma>2/3$、$T$，全体四扭曲可同时避开该矩形的零点。反过来，本组估计的参数窗要求 $b>(1-u)/(\sigma-u)>1/\sigma$ 及 $b<1/[2(1-\sigma)]$，只能在 $\sigma>2/3$ 兼容。这个阈值限制的是这组估计；它不证明更靠近临界线时选择不可能，也不提供全高度一致性。$1/2<\sigma\le2/3$ 的选择以及同一参数的素数误差控制仍未补齐。
+各长度与 $r$ 无关；$N$ 的选择保证尾项预算，且对足够大的 $X$ 满足全部长度约束。先取足够小的输入 $\varepsilon$ 吸收对数损失，即得最后一行。因此每个固定 $\sigma>1/2,T$ 都有同时无零点的四扭曲选择。作为比较，若坚持逐参数凸性界使积分趋零，则必须有 $b>1/\sigma$ 与 $b<1/[2(1-\sigma)]$，只能覆盖 $\sigma>2/3$；平均积分预算去掉了这项额外限制。结论不提供全高度一致性，亦未建立同一参数的素数误差界。
 
 量词是先固定半带与高度，再选 $X,r$。给定假想零点 $s_0=\beta+i\gamma$、$1/2<\beta<1$，取 $1/2<\sigma\le\beta$、$T\ge\max\{1,|\gamma|\}$；若上述选择条件成立，则 $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$，而 $L(s_0,\rho)=0$ 给出 $M_0(s_0)\ge1$。同样的角色平均于是给出
 
@@ -792,6 +840,6 @@ $$
  =-\frac{M_0(s_0)}4\ne0.
 $$
 
-这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。上述密度界已在 $\sigma>2/3$ 给出选择；$1/2<\sigma\le2/3$ 仍需更强估计。固定 $\sigma,T$ 的选择不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。[@thm-ou-appb-twist-polar-bridge] 提供的是 Dirichlet 族的选择；这里的二面体推广仍缺完整半带的选择及同一参数的算术误差控制，不证明 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
+这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。上述密度界已对每个固定 $\sigma>1/2,T$ 给出选择；它不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。[@thm-ou-appb-twist-polar-bridge] 提供的是 Dirichlet 族的选择；这里的二面体推广仍缺同一参数的算术误差控制，不证明 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
 
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
