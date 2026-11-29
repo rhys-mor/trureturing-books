@@ -21,6 +21,7 @@
 - [Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions](ch08-flavor-hierarchy-and-ckm.md)
   - [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md)
 - [Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules](ch09-proton-stability-and-baryon-triality.md)
+  - [Shell-Triality Algebra and Discrete Anomaly Inflow](ch09-shell-algebra-and-inflow.md)
 
 # Volume IV Question 4: Discrete Regge Gravity, Induced Newton Constant, and Dark Energy
 
