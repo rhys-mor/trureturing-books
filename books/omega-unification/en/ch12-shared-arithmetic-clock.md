@@ -539,6 +539,18 @@ pushing the lower exponent threshold up to $\theta_0 = 2/3$ for the rational pol
 
    For the lower bound, rescale the multipliers to have mean one. The order-$N$ Schwarz inequality on a disk gives $C\ge2$. If a sequence approached $2$, the normalized logarithm of the Schwarz quotient would converge to zero on the upper half disk by the harmonic mean-value property. The imaginary axis then forces the weak limit $D$ of the normalized multipliers to satisfy $\mathbb E[yD\coth(yD)]=\sqrt{1+y^2}$. The partial fractions of $\coth$ give the even moments of $D/\pi$. Möbius inversion produces the unique measure on $[0,1]$ with the resulting weighted moments, and its density is negative near $2/41$. To quantify the contradiction, test the positive real zeros of each finite sine product against a Möbius-weighted sum of smooth functions supported near the reciprocal interval. Jensen's formula bounds the large-multiplier contribution, and Green's identity bounds the change in the zero measure in terms of $\log(C/2)$. The exact cost and the fixed-gap bound at the exponent $1+C_*/\pi$ remain open.
 
+   The sine-product cost has a continuous variational characterization. Let $P$ range over probability laws on $[0,\infty)$ with mean at most one, and let $\rho$ range over smooth compactly supported probability densities on $(0,\infty)$. Set $K(x,t)=\log|\sin(xt)/t|$, $K(x,0)=\log x$, and $k_\rho(t)=\int K(x,t)\rho(x)\,dx$. Then
+   $$
+   \begin{aligned}
+   \log C_*-1
+   &=\min_P\sup_\rho\int k_\rho(t)\,dP(t)\\
+   &=\sup_{\rho,\lambda\ge0}\inf_{t\ge0}\bigl(k_\rho(t)+\lambda(t-1)\bigr).
+   \end{aligned}
+   $$
+   Averaging over phase integrates the logarithmic singularities, and the first moment controls the logarithmic tails. Each averaged kernel thus has continuous expectation on the weakly compact mean-budget set. The minimax theorem interchanges the optimizations, and a supporting slope for the mean budget gives the dual formula. Dividing the multipliers by their mean gives an empirical law. For the reverse approximation, smooth and truncate a minimizing law before sampling it on a lattice. Truncating $\log(2|\sin x|)$ below gives a continuous majorant. Near an irrational phase the nonzero Fourier modes vanish. Near a rational phase only offsets on the order of the lattice spacing retain a residue-class contribution. The sine-product identity reduces it to $1/q$ times the corresponding continuum phase average, where $q$ is the denominator. Finally approximate the lattice weights by integer multiplicities.
+
+   Every minimizing law has mean one, a finite logarithmic moment, and infinite support. For a finite-support candidate, multiply the normalized multipliers by an independent random factor of mean one supported close to one. Between sine zeros, $\log|\sin(xt)/t|$ has strictly negative second derivative in the dilation factor. On intervals that contain a zero, the logarithmic loss near the zero controls the average. The two estimates give a strict improvement of the objective. No finite list attains $C_*$, and any fixed bound on the number of distinct multipliers raises the infimum strictly. The variational identity has a written proof. An explicit minimizing law remains open.
+
    Without a fixed angular deficit, RH still gives a uniform necessary bound. Let $\omega_1=\arccos(1-724/1734)-\arccos(1-244/1734)$ and let $\omega_2=\omega$, the second-clock frequency above. A cosine sum with 24 terms is strictly positive on the accepted angular corridor $|x|,|y|\le\pi/16$, $|x-y|\le0.215915$. Write each term as $c_p\cos(px-qy)$ with $q$ the nearest integer to $37p/42$. The mode indices and coefficients, in corresponding order, are
    $$
    \begin{aligned}
