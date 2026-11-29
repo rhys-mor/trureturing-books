@@ -527,7 +527,7 @@ Put $t=\log_r u$ and let $R(t)$ be the largest transverse squared-edge ratio. Ex
 | $[2,3]$ | $6t$ |
 | $[3,t_*]$ | $6+4t$ |
 | $[t_*,t_*+1]$ | $6+3t+t_*$ |
-| $[t_*+1,48]$ | $5+4t$ |
+| $[t_*+1,193/4]$ | $5+4t$ |
 
 The enumeration retains path signatures $(m,n)$ that are undominated in total exponent and length. For each terminal edge, take the lower envelope of $m+nt$, then maximize over transverse terminals and the two classes of starting edge. A lexicographic shortest-path computation in $(m,n)$ certifies the truncation. Once the least total exponent for a terminal is attained at length $n_0$, a longer path cannot improve its distance at any $t\ge0$. The shortest-path length assignment from the two-axis start attains the first seven branches and the final branch through $t=39$. The regular-simplex comparison establishes geometric feasibility through $t=12$. Interval checks of Gram determinants for 1,057 local length profiles cover $12\le t\le39$.
 
@@ -547,7 +547,21 @@ From $t_*+1$ through $44$, a different terminal attains $\log_r R(t)=5+4t$. Keep
 
 On $[44,45]$, instead use the terminal beginning at $(3,1,1,3)$ with mask $6$. First combine the endpoint assignments, then adjust the lengths of simplices whose shape values are close to the floor, using shortest paths from their edges. Clip each adjusted assignment to the upper lengths fixed by the terminal, then take its pointwise maximum with the current assignment. Pointwise minima and maxima preserve all ordered comparisons and leave the terminal ratio intact. Interval checks of the seven updates give a shape value above $0.06250633$ for every simplex.
 
-The same terminal works on $[45,48]$. To lower a squared length, use a reverse shortest-path assignment $A r^{d(v,e)}$ with a positive adjusted anchor $A$. Bound it below by the start assignment and take its pointwise minimum with the current lengths. Both update directions preserve the comparisons and the terminal ratio. A total of 20,827 simplex-interval checks give $\chi>0.06250176$. Thus the exact optimum $r^{5+4t}$ holds through $48$. The strict shape margin gives some continuation beyond $48$, and its right endpoint remains open.
+The same terminal works on $[45,48]$. To lower a squared length, use a reverse shortest-path assignment $A r^{d(v,e)}$ with a positive adjusted anchor $A$. Bound it below by the start assignment and take its pointwise minimum with the current lengths. Both update directions preserve the comparisons and the terminal ratio. A total of 20,827 simplex-interval checks give $\chi>0.06250176$. Thus the exact optimum $r^{5+4t}$ holds through $48$.
+
+The same pair extends the exact optimum through $193/4$. The original updates pass 6,179 simplex interval checks on $[48,769/16]$. On $[769/16,193/4]$, six additional raising updates pass 6,295 closed interval checks with $\chi>0.062501796$ and positive definite Gram matrices. At $t=385/8$ the original assignment has two simplices strictly below the shape floor $1/16$, while the updated assignment still attains the global upper bound.
+
+The all-pair upper bound drops strictly below $r^{4t+5}$ for every $t\ge77$. The two transverse source classes produce one one-axis pair and thirty-one two-axis pairs with graph exponent $4t+5$, and two two-axis pairs with exponent $4t+6$. Every other pair has graph exponent at most $4t+4$. Normalize the squared starting length to one. If its ratio to a terminal $f$ is at least $r^{4t+5}/h$ with $h=10011/10000$, then every edge with reverse path exponent $nt+k$ to $f$ has squared length at most $hr^{(n-4)t+k-5}$.
+
+For a simplex containing the starting edge, the squared perpendicular length from its line to a third vertex is exactly
+$$
+\frac{A+B}{2}-\frac14-\frac{(A-B)^2}{4},
+$$
+where $A,B$ are the squared distances to the two endpoints. The expression increases in each variable on $[0,1]^2$. When the two upper bounds both lie there, substitute them. In other cases use $(A+B)/2-1/4$ at their upper bounds. The starting squared length is one, so Hadamard bounds the normalized shape by the product of the three squared perpendicular bounds. In each of the 34 candidate pairs the enumeration selects a source simplex with all six reverse paths of length at most four. The bounds are nonincreasing from $t=77$ on. At that point the worst of the 34 rational product bounds is below $0.062374<1/16$. The other pairs already lie below the proposed ratio since $h<r$. Thus for $t\ge77$,
+$$
+R(t)\le (10000/10011)r^{4t+5}.
+$$
+The first loss of attainment between $193/4$ and $77$ and the exact ratio after that loss remain open.
 
 Even when the spatial curvature action is completely fixed, recovering a Lorentzian spin-2 propagator requires an independent test of **extrinsic shear** across time slices. On a spatial three-torus with unit lapse and zero shift, set $h = a(t)^2\bigl[dz^2 + H_{AB}(t, z)\,dx^A dx^B\bigr]$ where $H$ is symmetric positive definite with $\det H = 1$, $J_\mu = H^{-1}\partial_\mu H$, and $h_0 = \dot{a}/a$. The spatial scalar curvature and extrinsic curvature invariant take the exact closed forms ([4D deficit and shell spectral weights](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E5%9B%9B%E7%BB%B4%E8%A7%92%E4%BA%8F%E4%B8%8E%E7%90%83%E5%A3%B3%E8%B0%B1%E6%9D%83%E9%87%8D.md)):
 
