@@ -155,6 +155,21 @@ A seven-point radial clock tests the converse. Use the six certified contact poi
 
 At the exact shifted-center inputs, over $99.931\%$ of the total mass splits into three peaks of roughly $23.44\%$, $37.4\%$, and $39.1\%$. No single zero can hold more than $39.1568\%$ of $p$ or $39.0755\%$ of $\nu$ (nearly halving the $68.6803\%$ cap from two flavor probabilities alone). At or below this scale, the top band forces support on zeros of index at least $106{,}969{,}920{,}543{,}671$ and puts over $23.893\%$ of mass above $\gamma = 1.5 \times 10^{13}$, while a strictly positive residual weight $p(\gamma < 2 \times 10^8) > 2.44066534 \times 10^{-11}$ remains forced at the bottom.
 
+With the certified cut-9 gaps enforced, the minimum support for the same six input cells, all six higher held-out codes and $0<p(B)-W<10^{-10}$ is **seven** in the radial relaxation. With arbitrary positive real heights, five points suffice at the same mass allowance. That five-point clock uses a height in the gap just below the top band. [Unrestricted five-point clock](https://github.com/the-omega-institute/trureturing-books/commit/53460d5bacae49767ec4c0b15340af29bbcb90ce)
+
+In the radial coordinate $y=A^2/(A^2+\gamma^2)$, the twelve cells force positive mass in each of $(0,4\times10^{-6})$, $(4\times10^{-6},15\times10^{-6})$, $(1/1200,1/600)$, $(1/240,1/175)$ and $(0.99,1)$. Write $(a_-,a_+)$ and $(b_-,b_+)$ for the two open gaps bounded by the inner ends of the certified contact enclosures in the third and fourth intervals. The six input cells already force the following extra mass costs if any one of the listed subintervals is empty. [Five-window calculation](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7248962732) · [Contact enclosures](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
+
+| Subinterval with zero mass | Lower bound on $p(B)-(W+10^{-10})$ |
+| --- | ---: |
+| $(0.0010,a_+)$ | $>2\times10^{-7}$ |
+| $(a_-,0.0014)$ | $>7\times10^{-7}$ |
+| $(0.0045,b_+)$ | $>3\times10^{-6}$ |
+| $(b_-,0.0053)$ | $>1.6\times10^{-5}$ |
+
+For each row, enlarge the corresponding gap by moving one endpoint to the displayed decimal. Use the resulting four gap endpoints $t_i$ in $P(y)=y\prod_{i=1}^4(y-t_i)$ and put $D(y)=\prod_{j=2}^6(1+(j^2-1)y)$. Choose an affine $L$ so that $PL=D$ at the outward enclosure endpoints $e,r$ of the first and last allowed exterior intervals. The quotient $PL/D$ is nonnegative on the remaining bands. The quartic $(PL-D)/((y-e)(r-y))$ has positive Bernstein coefficients on each allowed exterior interval, so $PL/D\ge1$ there. The expansion of $PL/D$ as a constant plus the first six timing kernels gives an upper bound on its expectation by taking the maximizing endpoint of each input cell. Subtracting that bound from one gives the mass bounds in the table.
+
+The two rows for each interior gap require distinct support points because the overlap is a certified gap. Together with the first, second and fifth timing intervals, they force at least seven points. A seven-point clock uses the six contacts and one point at height $2\times10^{18}$. Its band-mass excess is about $9.984\times10^{-11}$ and it reproduces all twelve codes. That upper bound uses a radial top point. Finding a suitable top zero of the original selector remains open. [Seven-point clock and exact weights](https://github.com/the-omega-institute/trureturing-books/commit/43ba7f8fca3bb6b76ccad4993f3f7c5038b02923)
+
 ::: {.remark #rem-ou-ch12-stiffness-sensitivity title="Neutral-Shell Stiffness Sensitivity and Unmaskable Response Drops"}
 The six exact times already pin the mean neutral-shell response $M = \mathbb{E}_p[\eta_\gamma]$ inside $[1.0020816770805,\, 1.0020816771057]$. Perturbing every edge stiffness of $L_\gamma = \sum_e w_e b_e b_e^*$ via $w_e \mapsto w_e \exp(t a_e)$ ($|a_e| \le 1$) and writing $R = (x I + L_\gamma)^{-1}$ yields
 
