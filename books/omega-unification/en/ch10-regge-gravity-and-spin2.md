@@ -73,6 +73,36 @@ At short times the first difference comes from closed walks of length six. At la
 
 Between these regimes, integer closed-walk counts give series for the trace gap and its derivative. Truncating at order $100$ and subtracting a rational tail bound from the smallest Bernstein coefficient on each interval puts path B ahead on $[1,2.9]$ and path A ahead on $[3,5]$. It also gives a strictly negative derivative for the gap (B minus A) on $[2.9,3]$. The crossing in $(2.919,2.920)$ is therefore a simple zero. [Rational interval certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2494#issuecomment-7243426694)
 
+A nearly balanced change to two disjoint dual edges on path A reverses the heat-trace ordering on a shorter time scale for the same pair of four-spheres. From $T_2$ above, subdivide $\{0,1,2,4,5\}$ with new vertex $7$ to obtain the common $16$-simplex parent. Path A subdivides $\{0,1,2,4,6\}$ and path B subdivides $\{0,1,2,4,7\}$, each with new vertex $8$. Both paths then subdivide $\{0,1,2,5,7\}$ with new vertex $9$. On path A, raise the weight of the dual edge joining $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ to $1+h^2+\eta h^5$, and lower the weight of the edge joining $\{0,1,5,7,9\}$ and $\{0,2,5,7,9\}$ to $1-h^2$. All other diffusion weights equal $1$. Take $0<h,\eta\le1/100$.
+
+Let $u,v$ be the coordinate differences for these edges, and put $P=uu^{\mathsf T}$, $Q=vv^{\mathsf T}$, $b=\eta h^5$, and $E=h^2(P-Q)+bP$. In this finite-graph example the first positive-time crossing of the unnormalized heat-trace gap $H(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-t(L_A+E)}$ satisfies
+
+$$
+0.499\,\eta h<t_{\mathrm{first}}<0.501\,\eta h.
+$$
+
+Path B leads initially and path A overtakes it at the crossing. Set $t=\eta h\tau$. The first two trace moments give
+
+$$
+\frac{H(t)}{bt}
+=2-(4+12\eta h+4\eta h^3+2\eta^2h^6)\tau+R(\tau).
+$$
+
+Here $PQ=QP=0$, and both edge quadratic forms on $L_A$ equal $12$. Thus $\operatorname{tr}E=2b$, $\operatorname{tr}(L_AE)=12b$, and $\operatorname{tr}E^2=4[(h^2+b)^2+h^4]$. Direct matrix multiplication gives $0,0,0,-2$ for $u^{\mathsf T}L_A^j u-v^{\mathsf T}L_A^j v$ at $j=0,1,2,3$, respectively. After dividing by $bt$, the remaining contribution linear in the balanced weight starts with $\eta^2\tau^3/3$.
+
+To control the remainder, use $\|L_A\|,\|L_B\|\le10$, $\|L_A+sE\|<11$ for $0\le s\le1$, and $\|E\|_F^2\le10h^4$. In the trace of the $k$th matrix power, the remainder after the linear weight term is bounded by $5h^4 k(k-1)11^{k-2}$. Each trace in the second derivative contains two copies of $E$ and can be bounded by its Frobenius norm. The four tails come from the unweighted gap, the linear balanced term beyond fourth order, the linear bias term beyond second order, and the quadratic and higher weight terms. After division by $bt$, the first terms of their absolute majorants are
+
+$$
+\frac{48\cdot10^6}{6!}\eta^4\tau^5,\qquad
+\frac{4\cdot10^4}{4!}\eta^3h\tau^4,\qquad
+100(\eta h)^2\tau^2,\qquad
+55\eta h\tau^2.
+$$
+
+Successive terms in these majorants and their derivatives have ratios bounded by $22t$. Adding the isolated term $\eta^2\tau^3/3$ gives $|R|<1/500$ and $|R'|<1/100$ on $0\le\tau\le0.501$. The normalized gap therefore decreases strictly across this interval. It is positive at $\tau=0.499$ and negative at $\tau=0.501$, and its first crossing is simple.
+
+At $h=\eta=1/100$, exact rational Laplacian powers through order eight and the gap truncation bound $48(11t)^9/9!$ give $0.000049999<t_{\mathrm{first}}<0.000050001$. At the wider endpoints $t=0.0000499$ and $t=0.0000501$, the trace gap is above $10^{-19}$ and below $-10^{-19}$, respectively. The opposite orderings remain distinguishable with an absolute error of up to $5\cdot10^{-20}$ on each individual heat-trace reading.
+
 Changing the scalar diffusion weight of a single edge changes the number of crossings. Choose the path B dual edge joining the four-simplices $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ and raise its weight from $1$ to $1+\varepsilon$. On the same equilateral triangulation this adds $\varepsilon vv^{\mathsf T}$ to the diffusion operator, where $v$ is the difference of the two coordinate vectors. The unweighted heat-trace gap starts at order six with term $(7/20)t^6$. The weighted gap has slope $-2\varepsilon$ at $t=0$ because the Laplacian trace increases by $2\varepsilon$. For $0<\varepsilon\le 10^{-6}$, rational interval bounds give exactly two simple crossings. Path A leads first, path B leads in between, and path A leads again at late times. The early crossing is asymptotic to $(40\varepsilon/7)^{1/5}$ as $\varepsilon\to 0^+$. At $\varepsilon=10^{-6}$ it lies in $(0.08,0.12)$. The later crossing lies in $(2.9,3)$ throughout this weight range. [Rational certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2532#issuecomment-7243909959)
 
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
