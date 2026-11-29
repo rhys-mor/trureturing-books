@@ -59,6 +59,16 @@ Whenever algebraic composition exceeds height $M$, the contract raises the bound
 
 ::: {.example #ex-ch01-finite-horizon-budget title="An Arithmetic Walk Through a Finite Precision Budget (NUM)"}
 Take resolution $M = 12$, corresponding to the precision contract $\varepsilon_{\mathrm{self}} = \frac{1}{12}$. Any two distinct reduced fractions $a/b \neq c/d$ with denominators $b, d \le 12$ are separated by at least $\lvert ad - bc\rvert / (bd) \ge \frac{1}{12 \times 11} = \frac{1}{132}$: the entire horizon has a strictly positive rational gap, with zero ambiguity about arbitrarily close distinct states. Now compose two rational circle points lying inside the tiny horizon $M = 3$: $[1 : 2]$ (squared norm $1^2 + 2^2 = 5$) and $[1 : 3]$ (squared norm $1^2 + 3^2 = 10$). Their unreduced product momentarily reaches height $5$, yet cancelling the common factor $5$ drops it right back to the height-$1$ anchor $[1 : 1]$. Composing $[1 : 2]$ with $[2 : 5]$ (squared norms $5$ and $29$) yields $[9 : 8]$, raising the active horizon on demand to $M' = 9$. Every single transition moves purely among finite integers.
+
+The slope gap controls direct comparisons of slopes. With the [fixed-reference fidelity from Chapter 2](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread), $\kappa(t)=1/(1+t^2)$, suppose both slopes and readings are reduced fractions in $[0,1]$ with denominator at most $M$. Two slopes share a reading when their closed error intervals contain the same allowed fraction. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At error radius $1/10$, their intervals meet at $9/10$. The allowed readings are $0,1/2,1$. The pair first shares the reading $1$ at radius $1/5$.
+
+In the same model, take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. An exact integer search shows that each allowed reading fits at most one slope whenever the nonnegative error radius $E$ satisfies
+
+$$
+M^5 E^2\le \left(1+\frac{3}{2(z+1)}\right)^2.
+$$
+
+At this horizon two slopes already share a reading at an error radius below $10^{-45}/M$. The precision contract $1/M$ sets the denominator cap, and the fidelity map and its error intervals determine which slopes a given reading can distinguish. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
 :::
 
 From mathematical logic, finite horizons offer a second deep safeguard. Over the unbounded integer ring $(\mathbb{Z}, +, \times)$, arbitrary existentially quantified Diophantine equations are undecidable by the negative solution to Hilbert's tenth problem (Yu. Matiyasevich, 1970, `ARGUED`). Inside any bounded finite horizon $M$, every boundedly quantified arithmetic claim is constructively decidable in finitely many steps. The observer precision contract is simultaneously a statement of physical honesty and a natural boundary of algorithmic decidability.
