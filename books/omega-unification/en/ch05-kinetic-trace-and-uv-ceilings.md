@@ -862,6 +862,24 @@ R(x)=\frac{16x^2(16x^2-24x+25)(x^2+6x+25)}
 $$
 For $0<x<1$, the maximum of the threshold combination is $-6.52366347\ldots$, attained at $\epsilon=0.75412559\ldots$. To locate it, the only stationary points in the interval are the two roots of $96x^5-5316x^4-4107x^3+7765x^2+3375x-3125=0$ there. Evaluation at both roots and the endpoint limits gives the bound. It constrains the vector contribution to relative coupling matching throughout this vacuum family. Comparing it with running couplings also requires the physical matter thresholds at the same scale.
 
+Which combination of couplings fixes the vacuum mass scale $gf$? Write $A_i=\alpha_i^{-1}$ and $W=5A_1-3A_2-2A_3$. The $Z$-pole inputs of the preceding chapter give $W_Z=189.30726925\ldots$. In the Standard Model with three fermion generations and one complex Higgs doublet, the same combination of one-loop coefficients is $44$. The color triplet and weak doublet of every five have zero $W$ weight individually. Suppose that the net physical heavy-matter threshold in $W$ vanishes at $\mu=gf$. Equating $W_Z-(22/\pi)\log(gf/M_Z)$ to the vector threshold above gives
+
+$$
+gf=C R(\epsilon^2)^{-21/88},\qquad
+C=M_Z\exp\!\left(\frac{\pi W_Z+1}{22}\right).
+$$
+
+The scale at which the threshold vanishes matters. At the further breaking step the real scalars absorbed by the $X,Y$ vectors carry total indices $(5,3,2)$ and hence $W$ weight $12$. Complete scalar multiplets of the parent group have zero total weight, leaving $-12$ in physical scalars. Moving the matching scale from $gf$ to $\mu$ gives a net heavy-matter threshold of $-\log(\mu/gf)/\pi$. The heavy-vector threshold changes by $-21\log(\mu/gf)/\pi$. Their sum reproduces the low-energy running.
+
+On $0<\epsilon<1$, $gf$ has minimum $1.27292757\ldots\times10^{14}\,\mathrm{GeV}$ at $\epsilon=0.75412559\ldots$ and is unbounded above. The mass $M_X=gf\sqrt{\lambda}$ of the light $X,Y$ vectors increases strictly with $\epsilon$. Indeed, the mass cubic gives $\epsilon^2=\lambda(1-\lambda)(3-\lambda)/(2\lambda^2-7\lambda+4)$. Substitution in $M_X^{88}/C^{88}=\lambda^{44}R^{-21}$ gives a strictly positive derivative for $0<\lambda<2-\sqrt{2}$. As $\epsilon\to0^+$, $gf$ diverges as $\epsilon^{-21/22}$ and $M_X$ vanishes as $\epsilon^{1/22}$. As $\epsilon\to1^-$, $gf$ tends to $1.27567854\ldots\times10^{14}\,\mathrm{GeV}$. The exact range of $M_X$ along the one-loop matching curve is therefore
+
+$$
+0<M_X<C(136/5625)^{-21/88}\sqrt{2-\sqrt{2}}
+\simeq9.76362090\times10^{13}\,\mathrm{GeV}.
+$$
+
+The endpoint limits describe the matching curve. If a new charged state falls below $M_Z$, the low-energy particle content and running coefficients used for matching must be adjusted.
+
 Can a change of matching scale make all three vector corrections coincide? The index combination $1701-3\cdot1699+2\cdot1698=0$ cancels both the scale dependence and the finite matching constant in $B=\Delta_1-3\Delta_2+2\Delta_3$. Write $a=1+\epsilon$, $b=1-\epsilon$, and let $D(t)$ be the determinant of the $1656$ mixed squared vector masses in units of $(gf)^2$ for pairing strength $t$. Define $U(t)=3t^2(1+t^2)^2/4$ and $S(a,b)=(2a^2+2b^2+a^2b^2)[1+(a+b)^2][1+(a-b)^2]/16$. The active weights give
 $$
 B=\frac{21}{20\pi}\log\!\left[A\frac{D(a)^2}{D(b)^2}\right],\qquad
