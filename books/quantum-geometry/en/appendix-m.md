@@ -4,6 +4,76 @@ In [Section 31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md), we traced t
 
 Finite approximation errors provide another kind of window: they restrict the rectangles in which hypothetical zeros could lie. The [annulus certificate in §31.3](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-nyman-beurling-remainder) is most transparent in the Cayley disk. We first turn a trial function's integral into a finite rational certificate, then translate the error threshold back to real part and height, distinguishing endpoints inside the rectangle from limits on its open boundary.
 
+::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
+The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
+
+$$
+\begin{aligned}
+v_c&=\sum_{k=1}^Nc_k\rho_k,& R(c)&=\|\chi-v_c\|_{L^2(0,\infty)}^2,\\
+S(c)&=\sum_{k=1}^N\frac{c_k}{k},&
+b_1&=c_1-S(c),\qquad b_k=c_k\quad(2\le k\le N).
+\end{aligned}
+$$
+
+Then $\sum_kb_k/k=0$, and $v_b=v_c-S(c)\rho_1$ remains in the same $V_N$. Write $r_1=\rho_1|_{(0,1)}$, $a=\|r_1\|_2\le1$ and $u=(\chi-v_c)|_{(0,1)}$. Since $v_c(x)=S(c)/x$ for $x>1$, the exact splitting and balancing estimates are
+
+$$
+\begin{aligned}
+R(c)&=\|u\|_2^2+|S(c)|^2,\\
+R(b)&=\|u+S(c)r_1\|_2^2
+\le(1+a^2)R(c)\le2R(c),\\
+\left|\sqrt{R(b)}-\sqrt{R(c)}\right|
+&\le\sqrt{1+a^2}\,|S(c)|\le\sqrt2\,|S(c)|.
+\end{aligned}
+$$
+
+The first identity uses $\int_1^\infty x^{-2}dx=1$. For the second, apply the triangle inequality and then Cauchy–Schwarz to $(\|u\|_2,|S(c)|)$ and $(1,a)$. The third uses the reverse triangle inequality on the full half-line and $\|\rho_1\|_2^2=1+a^2$. These are **manual derivations, not separately checked in Lean**. The same balancing mechanism is implemented upstream as `finite_error_split` and `centered_approximation` in [NymanTailCentering](https://github.com/the-omega-institute/trureturing/blob/01dfcc3a5664a780272215e8d52097c685ecbb0b/D5/S3/Observer/Hilbert/NymanTailCentering.lean); that source link does not replace a frozen declaration in this book. For $N=0$, take both vectors as empty sums: $S=0$, $R=1$, and the estimates still hold.
+
+Thus any full-space trial errors tending to zero still tend to zero after balancing. To preserve the first Li constant, a sufficient additional condition on the same real trial sequence is
+
+$$
+N_j\ge2,\qquad N_j\longrightarrow\infty,\qquad
+\sqrt{\log N_j}\,|S(c^{(j)})|\longrightarrow0.
+$$
+
+Multiply the preceding square-root estimate by $\sqrt{\log N_j}$. The two nonnegative scaled error roots differ by a quantity tending to zero, so their squares have the same lower limit, including $+\infty$:
+
+$$
+\liminf_j R(b^{(j)})\log N_j
+=\liminf_j R(c^{(j)})\log N_j.
+$$
+
+This needs the tail-moment condition, without requiring the entire scaled-error sequence to be bounded. The splitting alone gives only $|S(c)|^2\le R(c)$; even bounded scaled errors yield only $|S(c)|\sqrt{\log N}=O(1)$ from this estimate, rather than the required convergence to zero.
+
+**Rational rounding with exact balance.** Balanced real coefficients can still be approximated by rational coefficients while keeping the tail moment exactly zero. Given a balanced real vector $b$ and positive rational tolerance $\eta$, choose rational $B\ge\max\{1,\sqrt{R(b)}\}$ and set $\tau=\min\{1,\eta/[2(2B+1)]\}$. For $N\ge2$, round only the free coordinates $k\ge2$, then define
+
+$$
+\sum_{k=2}^N|q_k-b_k|\le\frac\tau2,\qquad
+q_1=-\sum_{k=2}^N\frac{q_k}{k}.
+$$
+
+Density of the rationals supplies such a $q$. The synthesized difference is $\sum_{k=2}^N(q_k-b_k)(\rho_k-\rho_1/k)$ and has zero upper tail. Each basis function has norm at most $1$ on $(0,1)$, so
+
+$$
+\|v_q-v_b\|_2\le\frac32\sum_{k=2}^N|q_k-b_k|\le\tau,
+\qquad |R(q)-R(b)|\le2B\tau+\tau^2\le\frac\eta2.
+$$
+
+For $N=1$, balance forces $b_1=0$, so take $q_1=0$; for $N=0$, take the empty vector. Now compute $C,A_j$ for this $q$ as in [@rem-appm-nyman-breakpoint-certificate], and choose an integer $M\ge\max\{1,2C^2/\eta\}$. Since $S(q)=0$, that breakpoint certificate reduces exactly to
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(q)&=\frac{C^2}{M}
+ +\sum_{j=1}^{M-1}\frac{A_j^2}{j(j+1)},\\
+d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
+0&\le U_M^{\mathrm{bal}}(q)-R(q)\le\frac{C^2}{M},\qquad
+|U_M^{\mathrm{bal}}(q)-R(b)|\le\eta.
+\end{aligned}
+$$
+
+The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. This conditionally preserves a rate; it does not construct trials attaining $C_{\mathrm{Li}}$. The sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its tail moment are still missing, and simplicity remains open.
+:::
+
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="Nyman Trial-Error Certificates at Reciprocal Breakpoints (Manual derivation)"}
 Use $\chi,\rho_k,V_N,d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. Fix an integer $N\ge0$, rational coefficients $q_1,\dots,q_N$ and a cutoff integer $M\ge1$, and put
 

@@ -14269,6 +14269,32 @@
       "line": 394,
       "signature": "theorem exists_quaternion_coordinates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (𝒰 𝒱 : Set (E ≃ₗᵢ[ℝ] E)) (hdim : Module.finrank ℝ E ≤ 4) (hirr : ∀ X : Submodule ℝ E, (∀ T ∈ 𝒰, ∀ x ∈ X, T x ∈ X) → X = ⊥ ∨ X = ⊤) (hcomm : ∀ S ∈ 𝒰, ∀ T ∈ 𝒱, S * T = T * S) (hnc : ∃ S ∈ 𝒱, ∃ T ∈ 𝒱, S * T ≠ T * S) : Module.finrank ℝ E = 4 ∧ ∀ e : E, ‖e‖ = 1 → ∃ Φ : E ≃ₗᵢ[ℝ] ℍ, Φ e = 1 ∧ (∀ T ∈ 𝒱, ∃ q : ℍ, ‖q‖ = 1 ∧ ∀ v : E, Φ (T v) = q * Φ v) ∧ (∀ S ∈ 𝒰, ∃ p : ℍ, ‖p‖ = 1 ∧ ∀ v : E, Φ (S v) = Φ v * p)"
     },
+    "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.attainable_cyclic_tfae": {
+      "module": "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel",
+      "name": "D5.S3.Quantum.AURICOmega.CoordinateInterchangeKernel.attainable_cyclic_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:efd7226449114fbbdc2175dabe4ade16cce0451485bf77fb3207d9873f8bd97b",
+      "line": 461,
+      "signature": "theorem attainable_cyclic_tfae (n : ℕ) (t J : ℝ) : List.TFAE [ ∃ (G : Type u) (_ : Group G) (K : G → G → ℝ) (g h : G), IsKernel K ∧ g ^ n = 1 ∧ overlap K g = t ∧ discrepancy K g h = J, ∃ (G : Type u) (_ : Group G) (K : G → G → ℝ) (g h : G), IsKernel K ∧ orderOf g = n ∧ overlap K g = t ∧ discrepancy K g h = J, ∃ L : Wn n → Wn n → ℝ, IsKernel L ∧ overlap L (first (Multiplicative.ofAdd (1 : ZMod n))) = t ∧ contrast L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = 0 ∧ discrepancy L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = J]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.fixed_cyclic_reduction": {
+      "module": "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel",
+      "name": "D5.S3.Quantum.AURICOmega.CoordinateInterchangeKernel.fixed_cyclic_reduction",
+      "kind": "theorem",
+      "statement_id": "sha256:efd7226449114fbbdc2175dabe4ade16cce0451485bf77fb3207d9873f8bd97b",
+      "line": 395,
+      "signature": "theorem fixed_cyclic_reduction {G : Type*} [Group G] {K : G → G → ℝ} (hk : IsKernel K) (g h : G) (n : ℕ) (hn : g ^ n = 1) : ∃ L : Wn n → Wn n → ℝ, IsKernel L ∧ (RationalEntries K → RationalEntries L) ∧ overlap L (first (Multiplicative.ofAdd (1 : ZMod n))) = overlap K g ∧ contrast L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = 0 ∧ discrepancy L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = discrepancy K g h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/DimensionRankRealization.continuous_tri_quaternionModel": {
       "module": "D5/S3/Quantum/AURICOmega/DimensionRankRealization",
       "name": "D5.S3.Quantum.AURICOmega.DimensionRankRealization.continuous_tri_quaternionModel",

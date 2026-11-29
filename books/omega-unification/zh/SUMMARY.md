@@ -26,6 +26,7 @@
 
 - [第十章 四维单纯形雷吉作用、自旋二传播子与有限铰链负载](ch10-regge-gravity-and-spin2.md)
 - [第十一章 诱导引力、四层热核真空配平与暗能量敏感性](ch11-induced-gravity-and-dark-energy.md)
+  - [SU(567) 母群谱的牛顿标定与真空曲率](ch11-parent-spectrum-calibration.md)
   - [11.4 第四问诚实总账：模型内已证与第一性原理缺口](ch11-04-gravity-balance-sheet.md)
   - [物种标度、非最小耦合与切比雪夫真空边界](ch11-species-nonminimal-and-chebyshev-boundaries.md)
 
@@ -45,3 +46,5 @@
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
+- [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
+- [附录 F 有限谱的热迹与真空读数歧义](appendix-f.md)

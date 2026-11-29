@@ -680,6 +680,106 @@ $$
 
 上述长度选择在每个固定条带与高度内给出统一的逐零点检测。最大部分和到积分矩的转换、平方类内交叉项的控制及多重零点的计数仍须证明，才能得到按重数的零密度界；不能把一次点值下界当成每重零点各贡献一次的积分下界。
 
+**平方类能量怎样控制整个检测窗口？** 下面以手工推导（`ARGUED`）完成这些计数步骤，使用上面引用的 Heath–Brown 大筛。固定 $1/2<\sigma<1$、$T\ge1$ 与 $1\le D<N<X^2$。在壳层 $V<n\le\min\{2V,N\}$ 上置
+
+$$
+c_{\lambda,n}=h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y},\qquad
+|c_{\lambda,n}|\ll_\varepsilon V^{-\sigma+\varepsilon}.
+$$
+
+最后一界由 $|h_D(n)|\le\tau_4(n)\ll_\varepsilon n^\varepsilon$ 得到，与 $D,y,r$ 无关。对壳层内任一区间 $J$，把系数限制到 $J$，记相应平方类和为 $B_{\lambda,d,J}$。保留同一平方类内的全部交叉项，直接数平方因子给出
+
+$$
+\begin{aligned}
+|B_{\lambda,d,J}(t)|
+ &\le\sum_{\substack{dm^2\in J}}|c_{\lambda,dm^2}|
+ \ll_\varepsilon V^{-\sigma+\varepsilon}\sqrt{V/d},\\
+\sum_{\substack{d\le2V\text{ squarefree}\\(d,10)=1}}
+ |\widehat B_{\lambda,d,J}(t)|^2
+ &\le4\sum_{\substack{d\le2V\text{ squarefree}}}|B_{\lambda,d,J}(t)|^2
+ \ll_\varepsilon V^{1-2\sigma+\varepsilon}.
+\end{aligned}
+$$
+
+这里把约数界中的任意小指数重新命名，吸收了 $\sum_{d\le2V}1/d\ll\log(2V)$。将系数换成 $c_{\lambda,n}\log n$ 时只多出对数因子。更关键的是，对壳层的任一不交区间划分，第二行左边再对各区间求和仍有同样的界：每个 $dm^2$ 只属于一个区间，且各区间绝对值和的平方之和至多为全壳层绝对值和的平方。不能先给每个区间同一个上界，再乘以区间个数。
+
+这同时处理了两个最大值。二分壳层，任一前缀可写成每层至多一个区间之并；Cauchy 不等式只付出 $O(\log(2V))$。对每个区间的多项式 $F$，微积分基本定理与 Cauchy 不等式给出
+
+$$
+\sup_{|t|\le T}|F(t)|^2
+ \le2\int_{-T-1}^{T+1}\bigl(|F(t)|^2+|F'(t)|^2\bigr)\,dt.
+$$
+
+例如在 $[t,t+1]$ 上积分 $F(t)=F(s)-\int_t^s F'(v)\,dv$ 即得此式。对 $F$ 和 $F'$ 分别应用大筛，并用不交划分的能量界对每层求和，再将壳层 $V=D,2D,4D,\ldots<N$ 合并，只损失可吸收到 $\varepsilon$ 中的对数因子。因此
+
+$$
+\begin{aligned}
+\mathcal A_X(\sigma,T;D,N)
+ &:=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{\substack{D\le v\le N\\|t|\le T}}|Q_{r,\lambda}(v,t)|^2\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \sum_{V=D,2D,\ldots<N}(X+V)V^{1-2\sigma}\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}\bigr).
+\end{aligned}
+$$
+
+最后一步分别对递减的 $V^{1-2\sigma}$ 与递增的 $V^{2-2\sigma}$ 求几何和；这就是不能把全部壳层都付成 $X+N$ 的原因。本估计控制有限高度上的最大检测值，不把单个零点下界按重数重复累加。
+
+**平均积分怎样放宽长度限制？** 逐参数要求 $I=o(1)$ 会把凸性损失带入检测长度。改为计数积分过大的参数，可以使用临界线二阶矩。以下仍为手工推导（`ARGUED`），不增加 Lean 验证结论。
+
+写 $q=q_{r,\lambda}=c_\lambda r^2$，其中 $c_\lambda\in\{23,575\}$。在 $s=1/2+it$，由上述整函数的函数方程移动积分可得平滑近似函数方程（亦见 Iwaniec–Kowalski，[Analytic Number Theory, Proposition 5.3](https://doi.org/10.1090/coll/053)）：
+
+$$
+\begin{aligned}
+V_s(x)&=\frac1{2\pi i}\int_{(2)}
+ e^{w^2}\frac{\Gamma_{\mathbb C}(s+w)}{\Gamma_{\mathbb C}(s)}x^{-w}\frac{dw}{w},\\
+L_{r,\lambda}(s)
+ &=\sum_{n\ge1}\frac{a_n\xi_{r,\lambda}(n)}{n^s}V_s(n/\sqrt q)\\
+ &\quad+\Omega_{r,\lambda}(t)
+ \sum_{n\ge1}\frac{a_n\xi_{r,\bar\lambda}(n)}{n^{1-s}}V_{1-s}(n/\sqrt q),\\
+\Omega_{r,\lambda}(t)
+ &=\omega_{r,\lambda}q^{1/2-s}
+ \frac{\Gamma_{\mathbb C}(1-s)}{\Gamma_{\mathbb C}(s)},
+ \qquad |\Omega_{r,\lambda}(t)|=1.
+\end{aligned}
+$$
+
+此处 $a_n$ 为实数。对任意固定 $C,A>0$ 与 $0<\eta<1$，当 $|t|\le C\log X$ 时，两和均可截到 $J=\lfloor X^{1+\eta}\rfloor<X^2$，误差为 $O_{A,C,\eta}(X^{-A})$。把 $V_s$ 的积分移至任意固定正实部可得大 $x$ 的任意幂衰减；移至 $-1/4$ 则越过 $w=0$，给出 $V_s(x)=1+O((1+|t|)^B x^{1/4})$。同样的移线给出 $|xV_s'(x)|\ll(1+|t|)^B\min\{x^{1/4},x^{-2}\}$，其中 $B$ 固定。因此权重关于 $x$ 的总变差至多为 $(1+|t|)$ 的固定幂，在所需高度只付对数因子。分部求和于是把依赖 $r$ 的权重移除，留下系数与 $r$ 无关的前缀和最大值；不能直接把原来的变权系数送进大筛。先将两个和分开估计，便无需控制随 $r$ 变化的根数。
+
+在临界线，系数的绝对平方类能量满足
+
+$$
+\sum_{d\le J\text{ squarefree}}
+ \left(\sum_{m\le\sqrt{J/d}}
+ \frac{|a_{dm^2}|}{\sqrt d\,m}\right)^2
+ \ll_\varepsilon J^\varepsilon.
+$$
+
+这是 $|a_n|\le\tau(n)\ll_\varepsilon n^\varepsilon$、调和和界及 $\sum_{d\le J}d^{-1}\ll\log(2J)$ 的直接结果；插入 $\log n$ 亦只付对数因子。绝对系数能量同时控制各层不交区间分割，故前述二分前缀法仍适用。对去掉权重的前缀多项式及其 $t$ 导数应用大筛，再用同一 Sobolev 不等式，得到
+
+$$
+\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{|t|\le C\log X}|L_{r,\lambda}(1/2+it)|^2
+ \ll_{C,\varepsilon}X^{1+\varepsilon}.
+$$
+
+具体地，先得到 $(XJ)^\varepsilon(X+J)$ 乘对数因子，再取足够小的 $\eta$ 与输入的 $\varepsilon$，重命名为上式的 $\varepsilon$。Sobolev 只对无权前缀使用，导数仅插入 $\log n$，不必求权重或 $\Omega$ 的导数。截断长度 $J<X^2$ 保证平方部分不被 $r$ 整除，原有平方类恒等式仍然精确；所有本原局部因子，包括 $23$ 处的因子，均保留在系数中。
+
+现在将 $I(\beta+i\gamma;y,D)$ 理解为其竖线积分表达式，即使该点不是零点也有定义。对 $1\le D\le X$、$2\le y\le X^2$，有
+
+$$
+\begin{aligned}
+\mathcal E_X(\sigma,T;y,D)
+ &:=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{\substack{\sigma\le\beta<1\\|\gamma|\le T}}
+ |I_{r,\lambda}(\beta+i\gamma;y,D)|^2\\
+ &\ll_{\sigma,T,\varepsilon}X^{1+\varepsilon}D y^{1-2\sigma}.
+\end{aligned}
+$$
+
+证明只需沿 $\operatorname{Re}w=1/2-\beta$：$|M(1/2+it;D)|\ll\sqrt D(1+\log D)$，而在 $\sigma\le\beta<1$ 上 $|\Gamma(1/2-\beta+iv)|$ 有统一可积的指数衰减包络。对 $|v|\le C\log X$，Cauchy 不等式和上式的 $L$ 最大值二阶矩给出所需界，且 $y^{1-2\beta}\le y^{1-2\sigma}$。尾部用凸性与 Gamma 指数衰减；取足够大的固定 $C$，可使它的总平方贡献为 $O(X^{-A}D y^{1-2\sigma})$。这控制矩形上的上确界，而不只控制某个预选零点。
+
 **有限高度的选择需要什么计数界？** 固定 $1/2<\sigma<1$、$T\ge1$ 与 $X\ge2$，令
 
 $$
@@ -702,21 +802,34 @@ Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
 \end{aligned}
 $$
 
-第一行保证至少有一枚 $r$ 同时使全部四个函数在指定区域无零点；第二行若获建立，则所有充分大 $X$ 都能如此选择。例如，对每个先固定的 $\sigma,T$，若有 $\delta(\sigma)>0$ 与 $C_{\sigma,T}$ 使 $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$，就足够；这里并未建立这样的二面体零密度估计。不能只说坏素数为 $o(X)$，因为候选素数本身也只有约 $X/\log X$ 枚。也不能混淆参数：在此族导子上限 $Y=2300X^2$ 下，形如 $O_{\sigma,T}(Y^\theta)$ 的界只有 $\theta<1/2$ 才自动给出所需节省；$\theta=1/2$ 还须另有足够的对数节省。
+第一行保证至少有一枚 $r$ 同时使全部四个函数在指定区域无零点；下面对每个固定 $\sigma>1/2$ 建立第二行。不能只说坏素数为 $o(X)$，因为候选素数本身也只有约 $X/\log X$ 枚。也不能混淆参数：在此族导子上限 $Y=2300X^2$ 下，形如 $O_{\sigma,T}(Y^\theta)$ 的界只有 $\theta<1/2$ 才自动给出所需节省；$\theta=1/2$ 还须另有足够的对数节省。
 
-上述大筛矩与这个计数之间还须有零点检测论证。具体地，若能构造有限组多项式 $P_{r,\lambda,j}$、非负权 $h_j$ 与非负误差 $E_{r,\lambda}$，系数可依赖 $X,\sigma,T$ 但不依赖 $r$，并证明
+从检测到计数仍是手工推导（`ARGUED`）。记 $B_X(\sigma,T)$ 为至少一个 $L_{r,\lambda}$ 在指定区域有零点的 $r$ 的个数。只需使尾项预算统一不超过 $1/8$：若一个坏参数的积分上确界大于 $1/8$，它对 $\mathcal E_X$ 至少贡献 $1/64$；否则零点检测使它对 $\mathcal A_X$ 至少贡献 $1/16$。故 $B_X\le64\mathcal E_X+16\mathcal A_X$。重数可另用 Jensen 公式处理：以 $2$ 为圆心，取内半径 $R=T+3$、外半径 $2R$。Euler 乘积给出 $|L_{r,\lambda}(2)|\ge\zeta(2)^{-2}$；函数方程、凸性界及固定圆盘内的多项式增长给出外圆上 $\log|L_{r,\lambda}(s)|\ll_T\log X$。内圆包含所需矩形，Jensen 公式于是给出 $N_{r,\lambda}(\sigma,T)\ll_T\log X$，包括全部解析重数。因此
 
 $$
 \begin{aligned}
-N_{r,\lambda}(\sigma,T)
- &\le\sum_j h_j\int_{-U_j}^{U_j}|P_{r,\lambda,j}(t)|^2\,dt
-       +E_{r,\lambda},\\
-Z(X;\sigma,T)&\le\sum_j h_j\mathcal M_X(U_j;N_j)
-                       +\sum_{r,\lambda}E_{r,\lambda}.
+Z(X;\sigma,T)&\ll_T B_X(\sigma,T)\log X\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}+XD y^{1-2\sigma}\bigr).
 \end{aligned}
 $$
 
-则把每个矩的大筛上界连同全部误差控制为 $o_{\sigma,T}(X/\log X)$ 即足以选择；使用前面的系数合并还须逐个满足 $N_j<X^2$。第一行必须覆盖计重数的全部指定零点，积分范围 $U_j$ 也须由检测论证确定。$|a_n|\le\tau(n)$ 与经典大筛本身并不构造这种检测器、控制截断误差或给出所需的小量；这些仍是二面体零密度路线的新解析输入。
+这里再次重新命名任意小的 $\varepsilon$ 以吸收 $\log X$。置 $\delta=2\sigma-1\in(0,1)$，取
+
+$$
+\begin{aligned}
+D&=\lfloor X^{\delta/2}\rfloor,\qquad y=X,\\
+N&=\left\lceil2X\log(128\zeta(2)^4X^2)\right\rceil<X^2,\\
+XD^{1-2\sigma}&\ll_\sigma X^{1-\delta^2/2},\\
+N^{2-2\sigma}&\ll_\sigma X^{1-\delta}(\log X)^{1-\delta},\\
+XD y^{1-2\sigma}&\le X^{1-\delta/2},\\
+\kappa&=\delta^2/4>0,\\
+Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
+ =o_{\sigma,T}(X/\log X).
+\end{aligned}
+$$
+
+各长度与 $r$ 无关；$N$ 的选择保证尾项预算，且对足够大的 $X$ 满足全部长度约束。先取足够小的输入 $\varepsilon$ 吸收对数损失，即得最后一行。因此每个固定 $\sigma>1/2,T$ 都有同时无零点的四扭曲选择。作为比较，若坚持逐参数凸性界使积分趋零，则必须有 $b>1/\sigma$ 与 $b<1/[2(1-\sigma)]$，只能覆盖 $\sigma>2/3$；平均积分预算去掉了这项额外限制。结论不提供全高度一致性，亦未建立同一参数的素数误差界。
 
 量词是先固定半带与高度，再选 $X,r$。给定假想零点 $s_0=\beta+i\gamma$、$1/2<\beta<1$，取 $1/2<\sigma\le\beta$、$T\ge\max\{1,|\gamma|\}$；若上述选择条件成立，则 $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$，而 $L(s_0,\rho)=0$ 给出 $M_0(s_0)\ge1$。同样的角色平均于是给出
 
@@ -727,6 +840,138 @@ $$
  =-\frac{M_0(s_0)}4\ne0.
 $$
 
-这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。固定 $\sigma,T$ 的选择不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。[@thm-ou-appb-twist-polar-bridge] 提供的是 Dirichlet 族的选择；将上述二面体计数与同一参数的算术误差控制补齐，才构成这里所需的推广。
+这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。上述密度界已对每个固定 $\sigma>1/2,T$ 给出选择；它不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。接下来直接平均这组差值，检验素数误差是否随选择一起得到。
+
+**二次平均留下哪一项素数误差？** 以下为手工推导（`ARGUED`）。对 $x,X\ge2$、$r\in\mathcal R_X$，把全部未分歧奇次幂按底素数合并，置
+
+$$
+\begin{aligned}
+c_p(x)&=(\log p)\sum_{\substack{m\ge1\text{ odd}\\p^m\le x}}b_\rho(p,m)
+                    \qquad(p\equiv1\pmod5),\\
+U(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x),\\
+T_r(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x)\eta_r(p),\\
+C_r(x)&=(\log r)\sum_{\substack{j\ge1\\r^{4j}\le x}}b_\rho(r,4j),\\
+\Delta_r(x)&=U(x)-T_r(x)+C_r(x).
+\end{aligned}
+$$
+
+最后一行是精确恒等式。对 $p\nmid5\cdot23r$，偶次幂的二次掩码为零；奇数 $m$ 在模 $5$ 的单位群上可逆，故 $p^m\equiv1$ 恰要求 $p\equiv1$，且 $\eta_r(p)^m=\eta_r(p)$。$5$ 的幂全部被排除。在 $23$ 处被选中的指数是 $4j$，未分歧二次扭曲在这些幂上为 $1$，两组惯性不变线的贡献相消。在 $r$ 处扭曲表示没有惯性不变向量，而 $r\equiv2\pmod5$，故原表示恰留下 $C_r$，不能套用未分歧处的偶次幂消失。由 $|b_\rho|\le2$，
+
+$$
+|C_r(x)|\le\tfrac12\log x,\qquad
+C_r(x)=0\quad\text{if }x<X^4.
+$$
+
+其余素数取 $c_p(x)=0$。系数不依赖 $r$，且其支撑是奇素数。用 $|c_p(x)|\le2\log x$ 与 Chebyshev 界 $\pi(x)\ll x/\log x$、$\sum_{p^m\le x}\log p\ll x$，得到
+
+$$
+\sum_p|c_p(x)|^2\ll x\log x,\qquad
+\sum_p|c_p(x)|\ll x.
+$$
+
+因此前引 Heath–Brown 实角色大筛直接给出，对每个固定 $\varepsilon>0$，
+
+$$
+\begin{aligned}
+\sum_{r\in\mathcal R_X}|\Delta_r(x)-U(x)-C_r(x)|^2
+ &=\sum_{r\in\mathcal R_X}|T_r(x)|^2\\
+ &\ll_\varepsilon(X+x)(Xx)^\varepsilon x\log x.
+\end{aligned}
+$$
+
+这里没有 $x<X^2$ 的限制：被筛的下标本来就是平方自由素数，无须从一般整数的平方部分抽出角色值。外层仍可扩大到 $2X$ 以下的奇平方自由整数；上式控制围绕 $U+C_r$ 的二阶矩，而非围绕零的二阶矩。
+
+均值也明确保留 $U$。只在下一步使用本章引述的外部 Dirichlet GRH。对支撑中的每个 $p$，二次互反律给出 $\eta_r(p)=(-1)^{(p-1)/2}(r/p)$。模 $40$ 的角色正交性把其素数和写成导子整除 $40p$ 的 Dirichlet 角色和；因为 $p\nmid40$，这些角色均非主角色。Dirichlet GRH 下的标准截断显式公式给出 $\sum_{n\le t}\Lambda(n)\chi(n)\ll\sqrt t\log^2(40pt)$；删去高次素数幂，再在 $X<r\le2X$ 上对 $1/\log r$ 分部求和，得到素数和 $\ll\sqrt X\log^2(40pX)/\log X$。除以 $\#\mathcal R_X\sim X/(16\log X)$ 并用上面的绝对系数和，便有对足够大的 $X$ 一致成立的
+
+$$
+\begin{aligned}
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\eta_r(p)
+ &\ll X^{-1/2}\log^2(40pX),\\
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\Delta_r(x)
+ &=U(x)+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}C_r(x)
+   +O\!\left(\frac{x}{\sqrt X}\log^2(40xX)\right).
+\end{aligned}
+$$
+
+为检验与零点选择的交集，固定 $A\ge1$、$\nu>0$，令 $X=x^A$。此时 $C_r(x)=0$。二阶矩与 Markov 不等式给出
+
+$$
+\frac{\#\{r\in\mathcal R_X:|T_r(x)|>x^{1/2+\nu}\}}
+     {\#\mathcal R_X}
+\ll_{A,\varepsilon}
+x^{(A+1)\varepsilon-2\nu}(\log x)^2=o(1)
+\quad\left(0<\varepsilon<\frac{2\nu}{A+1}\right).
+$$
+
+固定 $\sigma>1/2,T$ 的零点坏参数比例也趋零，故每个足够大的尺度都有一枚同时无坏零点、且 $\Delta_r(x)=U(x)+O(x^{1/2+\nu})$ 的 $r$。这只在该尺度控制差值，所选 $r$ 可以随 $x$ 变化。大筛的任意小幂损失也不能直接换成固定次对数损失。
+
+剩下的 $U$ 正是新零点问题的算术部分。把未扭曲的完整推进和写成
+
+$$
+\begin{aligned}
+\Psi_{\rho,5}(x)&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p,\\
+\Psi_{\rho,5}(x)-U(x)
+ &=\sum_{\substack{p^m\le x,\ m\ge2\text{ even}\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p
+ =O(\sqrt{x}\log x).
+\end{aligned}
+$$
+
+末项的绝对界只需对 $p\le\sqrt x$ 逐个计数，亦保留 $23$ 的幂。若先证明对所有充分大的 $x$ 有 $U(x)=O(\sqrt{x}\log^2x)$，分部求和已使 $\mathcal P_{\rho,5}(s)$ 在 $\operatorname{Re}s>1/2$ 全纯。前述留数是 $-\frac14\sum_\lambda m_\lambda(s_0)$，各重数同号；所以这项输入本身已经排除了包括 $L(s,\rho)$ 在内的四个未扭曲因子的右半带零点。二次平均没有证明这项输入。要用差值的极点矛盾，还须为同一枚已选 $r$ 建立随 $x\to\infty$ 的误差界；逐尺度换选 $r$ 与外部 Dirichlet GRH 均不补上它。[@thm-ou-appb-twist-polar-bridge] 提供 Dirichlet 族的选择，而这里的二面体推广仍缺这项算术控制。 平滑显式公式进一步把这项算术控制写成可检验的目标。
+
+**固定算术项的平滑显式公式。** 上述障碍可以直接写成零点读数。以下仍为手工推导（`ARGUED`）。固定实值 $w\in C_c^\infty((1,2))$，令 $x\ge2$，定义
+
+$$
+\begin{aligned}
+W(s)&=\int_0^\infty w(u)u^{s-1}\,du,\\
+\Psi_w(x)&=\sum_{\substack{p,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ b_\rho(p,m)\log p\,w(p^m/x),\\
+E_{5,w}(x)&=\frac{\log5}{2}\sum_{j\ge1}w(5^{2j}/x),\\
+E_{23,w}(x)&=\log23\sum_{j\ge1}w(23^{4j}/x).
+\end{aligned}
+$$
+
+$W$ 为整函数，在每条有界竖直带内随虚部任意幂衰减。$E_{5,w}$ 是 $C_5/4$ 对应的被删局部项：只有平凡 $\lambda$ 在 $5$ 处保留因子，且其偶次幂迹为 $2$。$E_{23,w}$ 则已包含在 $\Psi_w$ 中，不能再减去；四个原始因子在 $23$ 处的平均只留下 $4\mid m$。由于权的支集在 $(1,2)$，这两个局部和各至多一项，均为 $O_w(1)$。在 $U$ 中插入同一权 $w(p^m/x)$ 后，它与 $\Psi_w$ 的差仅为已估计的偶次幂项 $O_w(\sqrt{x}\log x)$。
+
+使用前述固定函数 $L_\lambda=L(s,\rho\otimes\lambda)$ 及其负对数导数 $D_\lambda$。其完备化保留整个 Gamma 因子：$\Lambda_\lambda(s)=Q_\lambda^{s/2}\Gamma_{\mathbb C}(s)L_\lambda(s)$，其中 $Q_\lambda=23\cdot5^{2\mathbf1_{\lambda\ne1}}$。对这些非平凡原始有限阶 Hecke 函数，经典延拓、函数方程与 $\operatorname{Re}s=1$ 上的非消失说明，$\Lambda_\lambda$ 为整函数且在 $0$ 非零。因此每个 $L_\lambda$ 在 $0$ 恰有一个简单零点；$\Gamma_{\mathbb C}$ 的下一个极点在 $-1$。Mellin 反演及绝对收敛给出
+
+$$
+\Psi_w(x)+E_{5,w}(x)
+ =\frac1{8\pi i}\sum_{\lambda\in\mathcal X_5}
+   \int_{(2)}D_\lambda(s)W(s)x^s\,ds.
+$$
+
+此处 $\int_{(a)}$ 沿 $a-i\infty$ 向上积分。令 $\mathcal Z_\lambda$ 为 $L_\lambda$ 在开临界带内的不同零点集合，重数仍记为 $m_\lambda(\varrho)$。仅对四个 $D_\lambda$ 移动积分线，保留显式的 $E_{5,w}$，得到
+
+$$
+\begin{aligned}
+\Psi_w(x)&=-\frac14\sum_{\lambda\in\mathcal X_5}
+ \sum_{\varrho\in\mathcal Z_\lambda}
+ m_\lambda(\varrho)W(\varrho)x^\varrho
+ -W(0)-E_{5,w}(x)+R_w(x),\\
+R_w(x)&=\frac1{8\pi i}\sum_{\lambda\in\mathcal X_5}
+ \int_{(-1/2)}D_\lambda(s)W(s)x^s\,ds
+ =O_w(x^{-1/2}).
+\end{aligned}
+$$
+
+每个零点的留数为 $-m_\lambda$，四个 $0$ 处简单零点合计给出 $-W(0)$，没有来自 $s=1$ 的极点主项。在左侧积分线上，函数方程、Stirling 估计及 $\operatorname{Re}(1-s)=3/2$ 上绝对收敛的对数导数给出 $D_\lambda(-1/2+it)\ll\log(2+|t|)$，从而得到余项界。经典零点计数 $O(H\log(H+2))$ 与 $W$ 的衰减使零点和绝对收敛；单位高度窗内的 $O(\log(H+2))$ 零点界允许选取与四个零点集相距 $\gg1/\log(H+2)$ 的截断高度，其上对数导数至多为对数的固定幂，故水平边的积分趋于零。这也说明为何先删去局部项再直接移动 $\mathcal P_{\rho,5}$ 的轮廓需要额外记账：$C_5$ 在虚轴上有极点。
+
+由此可把缺失的算术输入压缩为一个明确目标：**对每个固定的** $w\in C_c^\infty((1,2))$，独立证明
+
+$$
+|\Psi_w(x)|\ll_w\sqrt{x}\log^2(2x)\qquad(x\ge2).
+$$
+
+若有此界，尺度变量的 Mellin 变换给出
+
+$$
+\int_0^\infty\Psi_w(x)x^{-s-1}\,dx
+ =W(s)\mathcal P_{\rho,5}(s)\qquad(\operatorname{Re}s>1),
+$$
+
+且左侧在 $\operatorname{Re}s>1/2$ 全纯；小尺度处的和为零。对任一假想的右半临界带零点 $s_0$，可在 $(1,2)$ 内取足够窄的非负光滑凸起，使 $W(s_0)\ne0$。于是前述同号重数留数不会被该权抵消，便与全纯性矛盾。只控制一个可能满足 $W(s_0)=0$ 的权，或只在选定尺度控制一个随 $x$ 改变的权，均不足以完成这一步。二次平均与外部 Dirichlet GRH 尚未提供所需的固定权、全尺度算术界；这正是四个不可约 CM 因子仍待攻克的零点控制。
+
 
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。

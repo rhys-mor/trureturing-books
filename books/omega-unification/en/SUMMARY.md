@@ -26,6 +26,7 @@
 
 - [Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads](ch10-regge-gravity-and-spin2.md)
 - [Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity](ch11-induced-gravity-and-dark-energy.md)
+  - [Newton Calibration and Vacuum Curvature for the SU(567) Parent Spectrum](ch11-parent-spectrum-calibration.md)
   - [11.4 Honest Balance Sheet for Question 4: Model-Internal Proofs vs. First-Principles Gaps](ch11-04-gravity-balance-sheet.md)
   - [Species-Scale, Nonminimal, and Chebyshev Vacuum Boundaries](ch11-species-nonminimal-and-chebyshev-boundaries.md)
 
@@ -45,3 +46,5 @@
   - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
+- [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
+- [Appendix F Finite-Spectrum Heat and Vacuum Ambiguities](appendix-f.md)

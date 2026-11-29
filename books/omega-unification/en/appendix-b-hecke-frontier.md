@@ -680,6 +680,106 @@ Partial summation gives the identity; the nonnegative weights on the right total
 
 These length choices give uniform pointwise zero detection in each fixed strip and height range. Converting maximal partial sums to integrated moments, controlling cross terms within square classes, and counting multiple zeros remain necessary for a zero-density bound with multiplicities. A single pointwise lower bound cannot be counted as a separate integral contribution for every copy of a zero.
 
+**How does square-class energy control the entire detector window?** The following manual derivation (`ARGUED`) completes these counting steps, using the Heath–Brown large sieve cited above. Fix $1/2<\sigma<1$, $T\ge1$, and $1\le D<N<X^2$. On a shell $V<n\le\min\{2V,N\}$, put
+
+$$
+c_{\lambda,n}=h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y},\qquad
+|c_{\lambda,n}|\ll_\varepsilon V^{-\sigma+\varepsilon}.
+$$
+
+The last bound follows from $|h_D(n)|\le\tau_4(n)\ll_\varepsilon n^\varepsilon$, independently of $D,y,r$. For any interval $J$ within the shell, restrict the coefficients to $J$ and denote the resulting square-class sums by $B_{\lambda,d,J}$. Retaining all cross terms within each square class, simply count the square factors:
+
+$$
+\begin{aligned}
+|B_{\lambda,d,J}(t)|
+ &\le\sum_{\substack{dm^2\in J}}|c_{\lambda,dm^2}|
+ \ll_\varepsilon V^{-\sigma+\varepsilon}\sqrt{V/d},\\
+\sum_{\substack{d\le2V\text{ squarefree}\\(d,10)=1}}
+ |\widehat B_{\lambda,d,J}(t)|^2
+ &\le4\sum_{\substack{d\le2V\text{ squarefree}}}|B_{\lambda,d,J}(t)|^2
+ \ll_\varepsilon V^{1-2\sigma+\varepsilon}.
+\end{aligned}
+$$
+
+Here the arbitrarily small exponent in the divisor bound has been renamed to absorb $\sum_{d\le2V}1/d\ll\log(2V)$. Replacing the coefficients by $c_{\lambda,n}\log n$ costs only logarithmic factors. Crucially, summing the second line's left side over any disjoint interval partition of the shell preserves the same bound: each $dm^2$ belongs to one interval, and the sum of squared absolute-coefficient sums over the intervals is at most the square of the full shell's absolute-coefficient sum. Bounding each interval separately and then multiplying by their number would lose this property.
+
+This handles both maxima. Bisect the shell; any prefix is a union of at most one interval per level, so Cauchy's inequality costs only $O(\log(2V))$. For each interval polynomial $F$, the fundamental theorem of calculus and Cauchy's inequality give
+
+$$
+\sup_{|t|\le T}|F(t)|^2
+ \le2\int_{-T-1}^{T+1}\bigl(|F(t)|^2+|F'(t)|^2\bigr)\,dt.
+$$
+
+For example, integrate $F(t)=F(s)-\int_t^s F'(v)\,dv$ over $[t,t+1]$. Apply the large sieve separately to $F$ and $F'$, sum each level using the disjoint-partition energy bound, and combine the shells $V=D,2D,4D,\ldots<N$. All remaining logarithmic factors can be absorbed into $\varepsilon$. Thus
+
+$$
+\begin{aligned}
+\mathcal A_X(\sigma,T;D,N)
+ &:=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{\substack{D\le v\le N\\|t|\le T}}|Q_{r,\lambda}(v,t)|^2\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \sum_{V=D,2D,\ldots<N}(X+V)V^{1-2\sigma}\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}\bigr).
+\end{aligned}
+$$
+
+The last step sums the decreasing powers $V^{1-2\sigma}$ and increasing powers $V^{2-2\sigma}$ separately; paying $X+N$ for every shell would discard that gain. This estimate controls maximal detector values at finite height; it does not count a pointwise lower bound repeatedly according to a zero's multiplicity.
+
+**How does averaging the integral relax the length constraint?** Requiring $I=o(1)$ for every parameter carries the convexity loss into the detector length. Counting parameters with a large integral instead permits a critical-line second moment. The following remains a manual derivation (`ARGUED`), without an additional Lean-certification claim.
+
+Write $q=q_{r,\lambda}=c_\lambda r^2$, with $c_\lambda\in\{23,575\}$. At $s=1/2+it$, shifting an integral using the entire completed function's functional equation gives a smooth approximate functional equation (see also Iwaniec–Kowalski, [Analytic Number Theory, Proposition 5.3](https://doi.org/10.1090/coll/053)):
+
+$$
+\begin{aligned}
+V_s(x)&=\frac1{2\pi i}\int_{(2)}
+ e^{w^2}\frac{\Gamma_{\mathbb C}(s+w)}{\Gamma_{\mathbb C}(s)}x^{-w}\frac{dw}{w},\\
+L_{r,\lambda}(s)
+ &=\sum_{n\ge1}\frac{a_n\xi_{r,\lambda}(n)}{n^s}V_s(n/\sqrt q)\\
+ &\quad+\Omega_{r,\lambda}(t)
+ \sum_{n\ge1}\frac{a_n\xi_{r,\bar\lambda}(n)}{n^{1-s}}V_{1-s}(n/\sqrt q),\\
+\Omega_{r,\lambda}(t)
+ &=\omega_{r,\lambda}q^{1/2-s}
+ \frac{\Gamma_{\mathbb C}(1-s)}{\Gamma_{\mathbb C}(s)},
+ \qquad |\Omega_{r,\lambda}(t)|=1.
+\end{aligned}
+$$
+
+Here $a_n$ is real. For any fixed $C,A>0$ and $0<\eta<1$, both sums can be truncated at $J=\lfloor X^{1+\eta}\rfloor<X^2$, with error $O_{A,C,\eta}(X^{-A})$ for $|t|\le C\log X$. Moving the integral for $V_s$ to any fixed positive real part gives arbitrarily rapid power decay for large $x$; moving it to $-1/4$ crosses $w=0$ and gives $V_s(x)=1+O((1+|t|)^B x^{1/4})$. The same shifts give $|xV_s'(x)|\ll(1+|t|)^B\min\{x^{1/4},x^{-2}\}$ for some fixed $B$. Thus the weights' total variation in $x$ is at most a fixed power of $1+|t|$, costing only logarithms at the required heights. Partial summation removes these conductor-dependent weights in favor of maximal prefix sums whose coefficients are independent of $r$; the original varying weights cannot be passed directly to the large sieve. Bound the two sums separately before squaring, so the varying root number needs no cancellation estimate.
+
+On the critical line, the absolute square-class energy satisfies
+
+$$
+\sum_{d\le J\text{ squarefree}}
+ \left(\sum_{m\le\sqrt{J/d}}
+ \frac{|a_{dm^2}|}{\sqrt d\,m}\right)^2
+ \ll_\varepsilon J^\varepsilon.
+$$
+
+This follows directly from $|a_n|\le\tau(n)\ll_\varepsilon n^\varepsilon$, the harmonic-sum bound, and $\sum_{d\le J}d^{-1}\ll\log(2J)$; inserting $\log n$ costs only logarithms. Absolute-coefficient energy also bounds disjoint interval partitions at each level, so the preceding binary prefix argument applies. Apply the large sieve to the unweighted prefix polynomials and their $t$ derivatives, then the same Sobolev inequality, to obtain
+
+$$
+\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{|t|\le C\log X}|L_{r,\lambda}(1/2+it)|^2
+ \ll_{C,\varepsilon}X^{1+\varepsilon}.
+$$
+
+More precisely, the initial bound is $(XJ)^\varepsilon(X+J)$ times logarithmic factors; choose $\eta$ and the input $\varepsilon$ sufficiently small, then rename the final exponent. Sobolev is applied only to the unweighted prefixes: differentiation inserts $\log n$, without differentiating the weights or $\Omega$. The cutoff $J<X^2$ ensures that $r$ does not divide a square part, preserving the exact square-class identity. All primitive local factors, including the factor at $23$, remain in the coefficients.
+
+Now interpret $I(\beta+i\gamma;y,D)$ by its vertical-integral expression, which is defined even when the argument is not a zero. For $1\le D\le X$ and $2\le y\le X^2$,
+
+$$
+\begin{aligned}
+\mathcal E_X(\sigma,T;y,D)
+ &:=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{\substack{\sigma\le\beta<1\\|\gamma|\le T}}
+ |I_{r,\lambda}(\beta+i\gamma;y,D)|^2\\
+ &\ll_{\sigma,T,\varepsilon}X^{1+\varepsilon}D y^{1-2\sigma}.
+\end{aligned}
+$$
+
+Use the line $\operatorname{Re}w=1/2-\beta$: there $|M(1/2+it;D)|\ll\sqrt D(1+\log D)$, and $|\Gamma(1/2-\beta+iv)|$ has a common integrable exponentially decaying envelope for $\sigma\le\beta<1$. For $|v|\le C\log X$, Cauchy's inequality and the maximal $L$ second moment give the bound, with $y^{1-2\beta}\le y^{1-2\sigma}$. Convexity and Gamma decay control the tails; choosing a sufficiently large fixed $C$ makes their total squared contribution $O(X^{-A}D y^{1-2\sigma})$. This controls the supremum over the rectangle, rather than only a preselected zero.
+
 **Which count suffices for selection at finite height?** Fix $1/2<\sigma<1$, $T\ge1$, and $X\ge2$, and set
 
 $$
@@ -702,21 +802,34 @@ Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
 \end{aligned}
 $$
 
-The first line ensures that at least one $r$ makes all four functions simultaneously nonzero throughout the specified region. If established, the second line would allow this selection for every sufficiently large $X$. For example, it would suffice to show, for each fixed $\sigma,T$, that $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$ with $\delta(\sigma)>0$; no such dihedral zero-density estimate is proved here. A bad-prime count of $o(X)$ alone does not suffice, since the candidate primes themselves number only about $X/\log X$. The parameter also matters: with conductor cap $Y=2300X^2$ for this family, a bound $O_{\sigma,T}(Y^\theta)$ automatically supplies the needed saving only for $\theta<1/2$; at $\theta=1/2$, a sufficient logarithmic saving is still required.
+The first line ensures that at least one $r$ makes all four functions simultaneously nonzero throughout the specified region; the second line is established below for every fixed $\sigma>1/2$. A bad-prime count of $o(X)$ alone does not suffice, since the candidate primes themselves number only about $X/\log X$. The parameter also matters: with conductor cap $Y=2300X^2$ for this family, a bound $O_{\sigma,T}(Y^\theta)$ automatically supplies the needed saving only for $\theta<1/2$; at $\theta=1/2$, a sufficient logarithmic saving is still required.
 
-A zero-detection argument must still connect the large-sieve moment to this count. Specifically, suppose one constructs finitely many polynomials $P_{r,\lambda,j}$, nonnegative weights $h_j$, and nonnegative errors $E_{r,\lambda}$, with coefficients allowed to depend on $X,\sigma,T$ but independent of $r$, and proves
+Passing from detection to counting remains a manual derivation (`ARGUED`). Let $B_X(\sigma,T)$ count the auxiliary primes $r$ for which at least one $L_{r,\lambda}$ has a zero in the specified region. Only the tail budget must be uniformly at most $1/8$. If a bad parameter has integral supremum greater than $1/8$, it contributes at least $1/64$ to $\mathcal E_X$; otherwise zero detection makes it contribute at least $1/16$ to $\mathcal A_X$. Hence $B_X\le64\mathcal E_X+16\mathcal A_X$. Handle multiplicities separately with Jensen's formula: center the disks at $2$, with inner radius $R=T+3$ and outer radius $2R$. The Euler product gives $|L_{r,\lambda}(2)|\ge\zeta(2)^{-2}$; the functional equation, convexity, and polynomial growth on a fixed disk give $\log|L_{r,\lambda}(s)|\ll_T\log X$ on the outer circle. The inner disk contains the required rectangle, so Jensen's formula gives $N_{r,\lambda}(\sigma,T)\ll_T\log X$, including all analytic multiplicities. Consequently,
 
 $$
 \begin{aligned}
-N_{r,\lambda}(\sigma,T)
- &\le\sum_j h_j\int_{-U_j}^{U_j}|P_{r,\lambda,j}(t)|^2\,dt
-       +E_{r,\lambda},\\
-Z(X;\sigma,T)&\le\sum_j h_j\mathcal M_X(U_j;N_j)
-                       +\sum_{r,\lambda}E_{r,\lambda}.
+Z(X;\sigma,T)&\ll_T B_X(\sigma,T)\log X\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}+XD y^{1-2\sigma}\bigr).
 \end{aligned}
 $$
 
-Bounding the sum of the large-sieve upper bounds for these weighted moments and all errors by $o_{\sigma,T}(X/\log X)$ would then suffice for selection; using the coefficient grouping above also requires $N_j<X^2$ for every $j$. The first line must cover all specified zeros with multiplicities, and the detector argument must determine the integration ranges $U_j$. Neither $|a_n|\le\tau(n)$ nor the classical large sieve constructs these detectors, controls truncation errors, or supplies the required saving; these remain new analytic inputs for the dihedral zero-density route.
+Again rename the arbitrarily small $\varepsilon$ to absorb $\log X$. Put $\delta=2\sigma-1\in(0,1)$ and take
+
+$$
+\begin{aligned}
+D&=\lfloor X^{\delta/2}\rfloor,\qquad y=X,\\
+N&=\left\lceil2X\log(128\zeta(2)^4X^2)\right\rceil<X^2,\\
+XD^{1-2\sigma}&\ll_\sigma X^{1-\delta^2/2},\\
+N^{2-2\sigma}&\ll_\sigma X^{1-\delta}(\log X)^{1-\delta},\\
+XD y^{1-2\sigma}&\le X^{1-\delta/2},\\
+\kappa&=\delta^2/4>0,\\
+Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
+ =o_{\sigma,T}(X/\log X).
+\end{aligned}
+$$
+
+All lengths are independent of $r$; this $N$ meets the tail budget and, for sufficiently large $X$, all length constraints. Choose the input $\varepsilon$ sufficiently small to absorb logarithmic losses and obtain the last line. Thus every fixed $\sigma>1/2,T$ admits simultaneous zero avoidance for the four twists. For comparison, forcing the integral to decay by pointwise convexity requires $b>1/\sigma$ and $b<1/[2(1-\sigma)]$, covering only $\sigma>2/3$; the averaged integral budget removes that additional restriction. The conclusion supplies neither uniformity over all heights nor a prime-error bound for the same parameter.
 
 The quantifiers fix the strip and height before choosing $X,r$. Given a hypothetical zero $s_0=\beta+i\gamma$ with $1/2<\beta<1$, choose $1/2<\sigma\le\beta$ and $T\ge\max\{1,|\gamma|\}$. If the selection condition holds, then $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$, while $L(s_0,\rho)=0$ gives $M_0(s_0)\ge1$. The same character average consequently yields
 
@@ -727,6 +840,138 @@ $$
  =-\frac{M_0(s_0)}4\ne0.
 $$
 
-This explains how to prevent cancellation; it does not yet exclude the zero. For the same selected $r$, one must still prove a prime-error bound making the difference holomorphic in $\operatorname{Re}s>1/2$, such as $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$, where $\Delta_r$ replaces $\rho_7$ by $\rho_r$ in the definition of $\Delta_7$. Selection for fixed $\sigma,T$ requires no single $r$ to handle all heights, and supplies neither uniform constants as $\sigma\downarrow1/2$ nor an effective least $r$. The selector in [@thm-ou-appb-twist-polar-bridge] concerns the Dirichlet family; the extension here needs the dihedral count and arithmetic error control for the same parameter.
+This explains how to prevent cancellation; it does not yet exclude the zero. For the same selected $r$, one must still prove a prime-error bound making the difference holomorphic in $\operatorname{Re}s>1/2$, such as $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$, where $\Delta_r$ replaces $\rho_7$ by $\rho_r$ in the definition of $\Delta_7$. The density bound supplies selection for every fixed $\sigma>1/2,T$; it requires no single $r$ to handle all heights, and supplies neither uniform constants as $\sigma\downarrow1/2$ nor an effective least $r$. We now average these discrepancies directly to test whether prime-error control accompanies the selection.
+
+**Which prime-error term survives quadratic averaging?** The following is a manual derivation (`ARGUED`). For $x,X\ge2$ and $r\in\mathcal R_X$, group all unramified odd powers by their underlying prime, putting
+
+$$
+\begin{aligned}
+c_p(x)&=(\log p)\sum_{\substack{m\ge1\text{ odd}\\p^m\le x}}b_\rho(p,m)
+                    \qquad(p\equiv1\pmod5),\\
+U(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x),\\
+T_r(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x)\eta_r(p),\\
+C_r(x)&=(\log r)\sum_{\substack{j\ge1\\r^{4j}\le x}}b_\rho(r,4j),\\
+\Delta_r(x)&=U(x)-T_r(x)+C_r(x).
+\end{aligned}
+$$
+
+The last line is exact. For $p\nmid5\cdot23r$, the quadratic mask vanishes on even powers. An odd $m$ is invertible on the unit group modulo $5$, so $p^m\equiv1$ requires exactly $p\equiv1$, and $\eta_r(p)^m=\eta_r(p)$. All powers of $5$ are excluded. At $23$, the selected exponents are $4j$; the unramified quadratic twist equals $1$ on these powers, so the two inertia-invariant lines contribute equally. At $r$, the twisted representation has no inertia invariants, while $r\equiv2\pmod5$, leaving exactly $C_r$ from the original representation. The unramified even-power cancellation cannot be applied here. Since $|b_\rho|\le2$,
+
+$$
+|C_r(x)|\le\tfrac12\log x,\qquad
+C_r(x)=0\quad\text{if }x<X^4.
+$$
+
+Set $c_p(x)=0$ at all other primes. The coefficients are independent of $r$ and supported on odd primes. Using $|c_p(x)|\le2\log x$ and the Chebyshev bounds $\pi(x)\ll x/\log x$ and $\sum_{p^m\le x}\log p\ll x$ gives
+
+$$
+\sum_p|c_p(x)|^2\ll x\log x,\qquad
+\sum_p|c_p(x)|\ll x.
+$$
+
+Thus the Heath–Brown real-character large sieve cited above gives directly, for every fixed $\varepsilon>0$,
+
+$$
+\begin{aligned}
+\sum_{r\in\mathcal R_X}|\Delta_r(x)-U(x)-C_r(x)|^2
+ &=\sum_{r\in\mathcal R_X}|T_r(x)|^2\\
+ &\ll_\varepsilon(X+x)(Xx)^\varepsilon x\log x.
+\end{aligned}
+$$
+
+There is no restriction $x<X^2$ here: the sieved indices are already squarefree primes, so no character value must be extracted from the square part of a general integer. The outer sum can still be enlarged to all odd squarefree integers up to $2X$. This is a second moment about $U+C_r$, rather than about zero.
+
+The mean also retains $U$. Only this next step uses the external Dirichlet GRH cited in this chapter. For each supported $p$, quadratic reciprocity gives $\eta_r(p)=(-1)^{(p-1)/2}(r/p)$. Character orthogonality modulo $40$ expresses its prime sum through Dirichlet characters of conductor dividing $40p$. All are nonprincipal because $p\nmid40$. Under Dirichlet GRH, the standard truncated explicit formula gives $\sum_{n\le t}\Lambda(n)\chi(n)\ll\sqrt t\log^2(40pt)$. Removing higher prime powers and partially summing against $1/\log r$ on $X<r\le2X$ gives a prime sum $\ll\sqrt X\log^2(40pX)/\log X$. Divide by $\#\mathcal R_X\sim X/(16\log X)$ and use the absolute coefficient sum above to obtain, uniformly for sufficiently large $X$,
+
+$$
+\begin{aligned}
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\eta_r(p)
+ &\ll X^{-1/2}\log^2(40pX),\\
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\Delta_r(x)
+ &=U(x)+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}C_r(x)
+   +O\!\left(\frac{x}{\sqrt X}\log^2(40xX)\right).
+\end{aligned}
+$$
+
+To test the intersection with zero avoidance, fix $A\ge1$ and $\nu>0$, and set $X=x^A$. Then $C_r(x)=0$. The second moment and Markov's inequality give
+
+$$
+\frac{\#\{r\in\mathcal R_X:|T_r(x)|>x^{1/2+\nu}\}}
+     {\#\mathcal R_X}
+\ll_{A,\varepsilon}
+x^{(A+1)\varepsilon-2\nu}(\log x)^2=o(1)
+\quad\left(0<\varepsilon<\frac{2\nu}{A+1}\right).
+$$
+
+The proportion of parameters with bad zeros at fixed $\sigma>1/2,T$ also tends to zero. Hence every sufficiently large scale has an $r$ with no bad zero and with $\Delta_r(x)=U(x)+O(x^{1/2+\nu})$. This controls the discrepancy only at that scale, and the selected $r$ may depend on $x$. The sieve's arbitrarily small power loss also cannot simply be replaced by a fixed logarithmic loss.
+
+The remaining $U$ is precisely the arithmetic part of the new zero problem. Write the full untwisted progression sum as
+
+$$
+\begin{aligned}
+\Psi_{\rho,5}(x)&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p,\\
+\Psi_{\rho,5}(x)-U(x)
+ &=\sum_{\substack{p^m\le x,\ m\ge2\text{ even}\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p
+ =O(\sqrt{x}\log x).
+\end{aligned}
+$$
+
+The final absolute bound follows by counting powers for each $p\le\sqrt x$ and retains the powers of $23$. If one first proves $U(x)=O(\sqrt{x}\log^2x)$ for all sufficiently large $x$, partial summation already makes $\mathcal P_{\rho,5}(s)$ holomorphic on $\operatorname{Re}s>1/2$. Its earlier residue is $-\frac14\sum_\lambda m_\lambda(s_0)$, with every multiplicity having the same sign. Thus this input itself excludes right-half-strip zeros of all four untwisted factors, including $L(s,\rho)$. Quadratic averaging has not established this input. To contradict a pole of the difference, one still needs an error bound as $x\to\infty$ for the same selected $r$; selecting anew at each scale and external Dirichlet GRH do not supply it. [@thm-ou-appb-twist-polar-bridge] supplies selection for the Dirichlet family, while this dihedral extension still lacks the arithmetic control. A smoothed explicit formula makes this remaining arithmetic input precise.
+
+**A smoothed explicit formula for the fixed arithmetic term.** The obstruction above can be read directly from zeros. The following remains a manual derivation (`ARGUED`). Fix a real-valued $w\in C_c^\infty((1,2))$, let $x\ge2$, and define
+
+$$
+\begin{aligned}
+W(s)&=\int_0^\infty w(u)u^{s-1}\,du,\\
+\Psi_w(x)&=\sum_{\substack{p,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ b_\rho(p,m)\log p\,w(p^m/x),\\
+E_{5,w}(x)&=\frac{\log5}{2}\sum_{j\ge1}w(5^{2j}/x),\\
+E_{23,w}(x)&=\log23\sum_{j\ge1}w(23^{4j}/x).
+\end{aligned}
+$$
+
+$W$ is entire and decays faster than any power of the imaginary part in each bounded vertical strip. The removed local term $E_{5,w}$ corresponds to $C_5/4$: only trivial $\lambda$ retains a factor at $5$, with trace $2$ on even powers. In contrast, $E_{23,w}$ is already included in $\Psi_w$ and must not be subtracted again; averaging the four primitive factors at $23$ retains precisely $4\mid m$. Since the weight is supported in $(1,2)$, each local sum has at most one term and is $O_w(1)$. Inserting the same weight $w(p^m/x)$ into $U$ changes $\Psi_w$ only by the even-power contribution already bounded by $O_w(\sqrt{x}\log x)$.
+
+Use the fixed functions $L_\lambda=L(s,\rho\otimes\lambda)$ and their negative logarithmic derivatives $D_\lambda$ defined above. Their completion retains the full Gamma factor: $\Lambda_\lambda(s)=Q_\lambda^{s/2}\Gamma_{\mathbb C}(s)L_\lambda(s)$, where $Q_\lambda=23\cdot5^{2\mathbf1_{\lambda\ne1}}$. For these nontrivial primitive finite-order Hecke functions, classical continuation, the functional equation, and nonvanishing on $\operatorname{Re}s=1$ make $\Lambda_\lambda$ entire and nonzero at $0$. Thus each $L_\lambda$ has exactly a simple zero at $0$; the next pole of $\Gamma_{\mathbb C}$ is at $-1$. Mellin inversion and absolute convergence give
+
+$$
+\Psi_w(x)+E_{5,w}(x)
+ =\frac1{8\pi i}\sum_{\lambda\in\mathcal X_5}
+   \int_{(2)}D_\lambda(s)W(s)x^s\,ds.
+$$
+
+Here $\int_{(a)}$ runs upward from $a-i\infty$. Let $\mathcal Z_\lambda$ be the distinct zeros of $L_\lambda$ in the open critical strip, retaining multiplicity $m_\lambda(\varrho)$. Shift only the four $D_\lambda$ integrals, keeping $E_{5,w}$ explicit, to obtain
+
+$$
+\begin{aligned}
+\Psi_w(x)&=-\frac14\sum_{\lambda\in\mathcal X_5}
+ \sum_{\varrho\in\mathcal Z_\lambda}
+ m_\lambda(\varrho)W(\varrho)x^\varrho
+ -W(0)-E_{5,w}(x)+R_w(x),\\
+R_w(x)&=\frac1{8\pi i}\sum_{\lambda\in\mathcal X_5}
+ \int_{(-1/2)}D_\lambda(s)W(s)x^s\,ds
+ =O_w(x^{-1/2}).
+\end{aligned}
+$$
+
+Each zero has residue $-m_\lambda$; the four simple zeros at $0$ contribute $-W(0)$, and there is no pole main term from $s=1$. On the left line, the functional equation, Stirling's estimate, and the absolutely convergent logarithmic derivative at $\operatorname{Re}(1-s)=3/2$ give $D_\lambda(-1/2+it)\ll\log(2+|t|)$, proving the remainder bound. The classical zero count $O(H\log(H+2))$ and decay of $W$ give an absolutely convergent zero sum. The local bound of $O(\log(H+2))$ zeros in a unit height window allows truncation heights at distance $\gg1/\log(H+2)$ from all four zero sets; logarithmic derivatives there grow at most as a fixed power of the logarithm, so the horizontal integrals tend to zero. This also explains why shifting the contour of $\mathcal P_{\rho,5}$ directly after deleting local factors would require extra bookkeeping: $C_5$ has poles on the imaginary axis.
+
+The missing arithmetic input now has a precise test-function target: **for each fixed** $w\in C_c^\infty((1,2))$, prove independently that
+
+$$
+|\Psi_w(x)|\ll_w\sqrt{x}\log^2(2x)\qquad(x\ge2).
+$$
+
+If this bound holds, the Mellin transform in the scale variable gives
+
+$$
+\int_0^\infty\Psi_w(x)x^{-s-1}\,dx
+ =W(s)\mathcal P_{\rho,5}(s)\qquad(\operatorname{Re}s>1),
+$$
+
+and its left side is holomorphic on $\operatorname{Re}s>1/2$; the sum vanishes at small scales. For any hypothetical right-half-strip zero $s_0$, a sufficiently narrow nonnegative smooth bump inside $(1,2)$ makes $W(s_0)\ne0$. The same-sign multiplicity residue found above then survives the weight, contradicting holomorphy. Controlling just one weight that might satisfy $W(s_0)=0$, or only one selected scale with a weight changing with $x$, does not complete this step. Quadratic averaging and external Dirichlet GRH have not supplied the required arithmetic bound for fixed weights at all scales; this is the zero-control input still needed for the four irreducible CM factors.
+
 
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.

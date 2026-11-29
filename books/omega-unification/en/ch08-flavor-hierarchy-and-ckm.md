@@ -163,28 +163,19 @@ For $m>1$ there is no common state. At $m=1$, take any maximizing $u$. Every fea
 
 For example, uniform readings at every phase give $C=0$ and allow the whole simplex of Fourier-diagonal states, including ranks one, two and three. For a uniquely determined mixed state, take $u=(1,1,-1)^T$ and $B=(I-uu^*/3)/2$. This matrix has rank two and $Bu=0$, so it saturates the uniqueness test. Its three probabilities are $4/9$, $(5+2\sqrt3\sin t)/18$ and $(5-2\sqrt3\sin t)/18$, all strictly positive at every phase. [Completion proof and exact matrix checks](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7238251495)
 
-**Recovery with an unknown common phase magnitude (`ARGUED`).** Write $B_{\mathrm{ref}}$ for the rank-two example above. Its record comes from phases $0,\pm\alpha$, with $0<\alpha<\pi$. In fitting the record, assume the two down phases have opposite signs and an unknown common magnitude $\beta\in(0,\pi)$. Denote the complex readout above by $s_B(t)$, so that $s_{B_{\mathrm{ref}}}(t)=1/6+i\sin(t)/3$. The zero reading and the average of the down readings determine the sum of the phase-dependent entries. Their difference determines the other combination. Together they give
+**Recovery with an unknown common phase magnitude (`ARGUED`).** Write $B_{\mathrm{ref}}$ for the rank-two example above. Its record comes from phases $0,\pm\alpha$, with $0<\alpha<\pi$. In fitting the record, assume the two down phases have opposite signs and an unknown common magnitude $\beta\in(0,\pi)$. Denote the complex readout above by $s_B(t)$, so that $s_{B_{\mathrm{ref}}}(t)=1/6+i\sin(t)/3$. The zero reading and the average of the down readings give $B_{01}+B_{20}=0$ and $B_{12}=1/6$. The difference between the down readings then gives $(B_{01},B_{12},B_{20})=(-k,1,k)/6$, where $k=\sin\alpha/\sin\beta$.
+
+Positivity and $u^*Bu=2(1-k)/3$ require $k\leq1$. Equality forces $Bu=0$, which fixes all three diagonal entries at $1/3$ and gives the unique state $B_{\mathrm{ref}}$. For every allowed $k$, the cyclic product satisfies $B_{01}B_{12}B_{20}=-k^2/216$. In a pure state this product equals the product of three populations, which is nonnegative. Thus every compatible state is mixed.
+
+How far apart can two compatible preparations be at the same candidate magnitude $\beta$? Their difference in the Fourier basis is diagonal and traceless. For three real entries summing to zero, the largest absolute value equals half the sum of their absolute values. The trace distance is therefore the largest absolute change in a single population. View $6B$ as the Gram matrix of three vectors $g_0,g_1,g_2$ with diagonal entries $(x,y,z)$. Applying Cauchy–Schwarz to $g_0,g_1-g_2$ and then to $g_1,g_0-g_2$ gives
 
 $$
-(B_{01},B_{12},B_{20})=\frac16(-k,1,k),
-\qquad k=\frac{\sin\alpha}{\sin\beta}.
+4k^2\le x(4-x),\qquad (1+k)^2\le y(6-y-2k).
 $$
 
-Positivity and $u^*Bu=2(1-k)/3$ require $k\leq1$. Equality forces $Bu=0$, which fixes all three diagonal entries at $1/3$ and gives the unique state $B_{\mathrm{ref}}$. For every allowed $k$, the cyclic product $B_{01}B_{12}B_{20}$ is $-k^2/216$. In a pure state this product equals the product of three populations, which is nonnegative. Thus every compatible state is mixed.
+The pair $g_2,g_0+g_1$ gives the same bound for $z$ as for $y$. Thus the range of $x$ has width at most $4\sqrt{1-k^2}$, while both $y$ and $z$ lie between $y_\pm=3-k\pm\sqrt{8(1-k)}$. At either endpoint $y=y_\pm$, choose $r=k(1+1/y)$, $x=k^2/y+r$ and $z=1/y+r$. The endpoint equation gives $x+y+z=6$. Taking the Schur complement at $y$ leaves a two-by-two matrix with all entries equal to $r>0$, so both endpoints have rank-two realizations. Swapping the last two vectors and negating the first gives the endpoints for the third population. This also proves that $\sin\beta\geq\sin\alpha$ suffices for a completion.
 
-For $0<k<1$ the following completions show that $\sin\beta\geq\sin\alpha$ also suffices.
-
-$$
-B(k,h)=\frac16
-\begin{pmatrix}
-2+2h&-k&k\\
--k&2-h&1\\
-k&1&2-h
-\end{pmatrix},
-\qquad |h|\leq\sqrt{1-k^2}.
-$$
-
-The vector $(0,1,1)^T$ has eigenvalue $(3-h)/6$. On its orthogonal complement, $6B(k,h)$ has diagonal entries $2+2h$ and $1-h$, with determinant $2(1-h^2-k^2)$. The two endpoints give distinct rank-two states at trace distance $2\sqrt{1-k^2}/3$. For instance, with $e^{i\alpha}=(4+3i)/5$, the candidate magnitude $\beta=\pi/2$ gives $k=3/5$. The states have trace distance $8/15$ and agree entry by entry in all three probability triples. For every $\alpha$ other than $\pi/2$, an arbitrarily small move toward $\pi/2$ produces this ambiguity. When the actual magnitude is $\pi/2$, the record determines both the magnitude and $B_{\mathrm{ref}}$.
+Since $1-k^2\le2(1-k)$, the second and third populations have the widest range. Dividing by six to undo the scaling of $6B$ gives the trace-distance diameter at fixed $\beta$, namely $(y_+-y_-)/6=2\sqrt{2(1-k)}/3$. For example, $e^{i\alpha}=(4+3i)/5$ and $\beta=\pi/2$ give $k=3/5$ and a distance of $4\sqrt5/15$ between the two endpoint states. With the extra symmetry $y=z$, one can take $(x,y,z)=(2+2h,2-h,2-h)$ with $|h|\le\sqrt{1-k^2}$. In this example its endpoints give $8/15$. For any actual magnitude $\alpha\ne\pi/2$, moving the candidate magnitude even slightly from $\alpha$ toward $\pi/2$ yields $k<1$ and a positive diameter. At $\alpha=\pi/2$ the record determines both the magnitude and $B_{\mathrm{ref}}$. [Endpoint states and channel-by-channel replay](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7251076742)
 
 **Two independently unknown phase magnitudes (`ARGUED`).** Keep the zero phase calibrated and allow the positive and negative exposures to drift independently. For the same $B_{\mathrm{ref}}$, denote the two measured values of $3\operatorname{Im}s_B$ by $H_+,-H_-$, with $0<H_\pm\le1$. For a proposed pair $t_+\in(0,\pi)$, $t_-\in(-\pi,0)$, all three readings have real part $1/6$. A first harmonic with a constant term that takes the same value at three distinct phases is constant, so the real part stays fixed throughout the sweep. The response and its cyclic off-diagonal entries therefore have the form
 
@@ -712,17 +703,7 @@ When the up-sector light diagonal entries differ, tilting the normal reduces the
 
 Table 2 at $1\,\mathrm{TeV}$ gives $y_c/y_t\le0.00316/0.8573$ and $y_s/y_b\le0.000271/0.01392$, so we can take $g=0.9996$. With the conservative mixing inputs above, $|V_{tb}|>0.98$ gives $d=\theta$, while $\sin\theta\ge |V_{cb}|>0.035$ forces a defect strictly above $0.0428$. Using the marginal intervals in Table 2 as an input box still gives $d=\theta$. Since $|V_{tb}|=\cos\theta_{23}\cos\theta_{13}$, $\sin^2\theta$ increases with each mixing angle. Substituting the lower endpoints $\theta_{23}=0.04233$ and $\theta_{13}=0.00369$ gives a defect strictly above $0.0520$. [Reference inputs, Table 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [Standard CKM parametrization, Eq. (12.3)](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf#page=1)
 
-**The transition near orthogonal mass lines (hand derivation).** When the top–bottom angle is $\pi/2-\mu\varepsilon$ with $\mu>0$, choose an orthonormal basis of endpoint heavy lines $e_0,e_1$ and plane normal $e_2$. Rotate the entire down-type mass basis toward the up-type heavy line within their plane. After removing the common factor $\varepsilon$ from the middle eigenvalues, let $C,S$ be the off-diagonal entries of the two rank-one light blocks, and $p,p_2$ the up-type diagonal entries. Set $q=|C|^2$, $L=|(p-p_2)C|$, $k=(q-|S|^2-\mu^2)/\varepsilon^{2/3}$, and $x_+=\max(x,0)$. When both light couplings approach nonzero limits and the limiting up-type diagonal entries differ, the asymptotic formula is uniform for bounded $k$.
-
-$$
-\begin{aligned}
-D_{\mathrm{plane}}-D_*&=\frac{\sqrt6\,\varepsilon^{7/3}}{2\sqrt q}
-\left[\frac{(-k)_+^2}{4\mu^2}-m(k)\right]+O(\varepsilon^{8/3}),\\
-m(k)&=\min_{s\ge0}\left\{\frac{(s^2-k)_+^2}{4\mu^2}-2Ls\right\}.
-\end{aligned}
-$$
-
-Here $D_{\mathrm{plane}}$ is the minimum defect with the plane normal fixed, and $D_*$ allows all complex rotation eigenbases. The normal tilts by $O(\varepsilon^{4/3})$ in the original basis. Its linear benefit in the up sector competes with the quartic cost induced by the down sector. The bracket is strictly positive, and its minimizer in the quartic problem satisfies $s>\sqrt{k_+}$ and $s(s^2-k)=2\mu^2L$. Thus the planar penalty retains order $7/3$ across the leading angle-split cutoff, with a coefficient that varies continuously with the detuning. [Uniform matching bounds and matrix calculations](https://github.com/the-omega-institute/trureturing-books/issues/2033#issuecomment-7239259812)
+For the uniform transition through the angle-split cutoff, see [Appendix E](appendix-e.md).
 :::
 
 ## 8.2 The Atlas of Yukawa Hierarchy Obstructions: Single Higgs, Density Potentials, Transport Vertices, and Minimal Support {#sec-ch08-yukawa-nogo}
