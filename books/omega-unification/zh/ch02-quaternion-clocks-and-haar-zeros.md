@@ -60,6 +60,8 @@ $$
 
 在双半周点，三个主分量之间的边束偏好相差半周。恰有一个主分量取半周时，这些边束节省的改边数超过它通往单点分量的额外改边数，故最优值由 $42$ 降到 $40$。对于第 7 章上型第 $2\,345\,666$ 枚和下型第 $964\,890$ 枚正零点，从下型移到上型的读数给出 $\beta\approx0.09687$、$\delta\approx2.93212$ 弧度，因而落在 $42$ 边一类。[附录 A.5 的计数推导](appendix-a.md#sec-ou-appa-clock-bundle-count)
 
+若只需读出十二条原长钟边的输运，可以在十九站的 Voronoi 短边图上沿固定路径相乘。记两组长边在给定零点高度的标量钟相位为 $z_{724},z_{804}$。将已知比值 $r=z_{804}/z_{724}$ 乘到极点引出的三条有向辐边上，另在三条短边上施加与高度无关的几何修正，便可在一组全图相容的端点换相下精确恢复十二条长边的输运，对所有整数荷同时成立。如何由作用量决定输入的相位比 $r$，仍是开放问题。[短边上的双钟输运构造](https://github.com/the-omega-institute/trureturing-experiments/blob/5f41aae25793096d158f27f0bf9a99eb99f11bdd/experiments/ch39-omega-research/replay/%E4%B8%89%E6%9D%A1%E5%B1%80%E9%83%A8%E8%BE%90%E8%BE%B9%E7%B2%BE%E7%A1%AE%E4%BC%A0%E9%80%92%E5%8D%81%E4%BA%8C%E6%9D%A1%E9%95%BF%E8%BE%B9%E7%9A%84%E9%9B%B6%E7%82%B9%E9%92%9F.md)
+
 细看交换子亏量 $E = 1 + 2xyz - x^2 - y^2 - z^2$：它并不是临时拼出的多项式，而是三个比较锚点 $(1, U, V)$ 所张成的 $3 \times 3$ 巴格曼—格拉姆行列式！只要把两对纯虚轴拉离共线，$E > 0$ 就化作三维球面 $S^3$ 上不可消去的非交换面积平方与恒常单位截面曲率 $K \equiv +1$。下面这条 Lean 4 冻结定理在纯整数与有理分数层面上把这两条几何铁律一起钉死：
 
 ::: {.theorem #thm-ou-ch02-bargmann-gram title="三锚巴格曼—格拉姆行列式非负性与利雅三元恒常单位截面曲率" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature"}
