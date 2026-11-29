@@ -182,6 +182,14 @@ $$
 
 This negative reading rules out an extension of the matrix. The five-point bound applies to every global model. Attaining a proposed contrast requires a kernel defined on the entire group.
 
+If we prescribe only the overlap $t$ of two points and the difference $d$ between their readings against one probe, we can construct a whole group. For example, take $t=3/4$ and $d=1/2$. With $i^2=-3/4$, the quaternions $y=1/2+i$ and $z=1/2-i$ both have norm one. The kernel $K(p,q)=(1+\operatorname{Re}(\bar p q))/2$ gives $K(1,y)=K(1,z)=3/4$ and $K(y,z)=1/4$, a reading difference of exactly $1/2$.
+
+::: {.theorem #thm-ch01-rational-group-contrast title="Realizing a rational overlap and reading difference on an entire group" lean="D5/S3/Quantum/AURICOmega/RationalQuaternionReadingRealization.exists_rational_group_kernel_with_readings"}
+Let $t,d\in\mathbb Q$ satisfy $0\le t$ and $d^2\le1-t$. There exist a nonabelian group $G$, a symmetric kernel $K:G\times G\to\mathbb Q$, and $y,z\in G$ such that $K(1,y)=t$, $K(1,z)=(1+d)/2$, and $K(y,z)=(1-d)/2$. The probe readings sum to one and differ by $d$. The kernel takes values in $[0,1]$, equals $1$ exactly on the diagonal, and satisfies $K(1,p)=0$ for some $p\in G$. Simultaneous left or right multiplication of both arguments by any group element preserves the reading. For every linearly ordered field $F$ and every finite sample $x_1,\ldots,x_n\in G$, viewing the kernel values in $F$ gives $\sum_{i,j}w_iK(x_i,x_j)w_j\ge0$ for all $w_i\in F$.
+:::
+
+The construction lets the quaternion algebra depend on the data. For positive rational weights $A,B$, take $i^2=-A$, $j^2=-B$, and $ij=-ji$. The multiplicative norm $N$ has coordinate weights $1,A,B,AB$. On the group with $N(p)=1$ we have $K(p,q)=N(p+q)/4$ and $1-K(p,q)=N(p-q)/4$, so both left and right translation preserve the reading. The example also explains the choice of weights. For $t<1$, a probe giving difference $d$ must spend $d^2/(1-t)$ of its squared norm on its projection along $1-y$. When the remainder is positive, we can use it as the weight $B$ of the second imaginary axis and add a rational coordinate of $1$ along that axis. When the remainder vanishes, the projection itself is already a unit probe. The real coordinate of the probe is $d$, giving $K(1,z)=(1+d)/2$. At $t=1$ the hypothesis forces $d=0$. In the ordinary rational quaternion algebra, $y=1$ and $z=j$ then give two readings of $1/2$.
+
 - **Any point serves temporarily as an origin, recovering a group in three lines**: pick any temporary reference point $o \in \mathcal{M}$, and define a binary product $x \star_o z := [x, o, z]$ and local inverse $x^{-1_o} := [o, x, o]$. Associativity follows straight from Law I: $(x \star_o y) \star_o z = [[x, o, y], o, z] = [x, o, [y, o, z]] = x \star_o (y \star_o z)$. Left and right identity are $[o, o, z] = z$ and $[x, o, o] = x$, and the left and right inverses take two rewrites each:
 
   $$
