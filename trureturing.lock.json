@@ -5910,6 +5910,19 @@
       "line": 173,
       "signature": "theorem finrank_span_sum_character_kernel (ρ : ∀ i, Representation k G (W i)) [∀ i, (ρ i).IsIrreducible] (hne : ∀ i j, i ≠ j → IsEmpty ((ρ i).Equiv (ρ j))) (c : ι → k) (hc : ∀ i, c i ≠ 0) : Module.finrank k (Submodule.span k (Set.range fun y : G => fun x : G => ∑ i, c i * (ρ i).character (x * y⁻¹))) = ∑ i, Module.finrank k (W i) ^ 2"
     },
+    "D5/S3/FiniteGroups/GroupAlgebra/DihedralPlateau.exists_groupKernel_plateau_iff": {
+      "module": "D5/S3/FiniteGroups/GroupAlgebra/DihedralPlateau",
+      "name": "D5.S3.FiniteGroups.GroupAlgebra.DihedralPlateau.exists_groupKernel_plateau_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:ccc256c6b4785e74e00ad782b9125d5510325ed83b671207a2187c86d0921689",
+      "line": 185,
+      "signature": "theorem exists_groupKernel_plateau_iff (t : ℝ) : (∃ (G : Type) (_ : Group G) (K : Matrix G G ℝ) (g h : G), K.PosSemidef ∧ K 1 1 = 1 ∧ (∀ x y, 0 ≤ K x y) ∧ (∀ z x y, K (z * x) (z * y) = K x y) ∧ (∀ z x y, K (x * z) (y * z) = K x y) ∧ K 1 g = t ∧ K 1 h = K g h ∧ K (g * h) (h * g) = 0) ↔ 0 ≤ t ∧ t ≤ -Real.goldenConj",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/FiniteGroups/GroupAlgebra/PositiveDefiniteClassFunction.exists_sum_character_of_finiteDimensional": {
       "module": "D5/S3/FiniteGroups/GroupAlgebra/PositiveDefiniteClassFunction",
       "name": "D5.S3.FiniteGroups.GroupAlgebra.PositiveDefiniteClassFunction.exists_sum_character_of_finiteDimensional",
