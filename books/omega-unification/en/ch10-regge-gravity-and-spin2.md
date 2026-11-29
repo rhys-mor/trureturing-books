@@ -81,6 +81,59 @@ Between these regimes, integer closed-walk counts give series for the trace gap 
 
 Changing the scalar diffusion weight of a single edge changes the number of crossings. Choose the path B dual edge joining the four-simplices $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ and raise its weight from $1$ to $1+\varepsilon$. On the same equilateral triangulation this adds $\varepsilon vv^{\mathsf T}$ to the diffusion operator, where $v$ is the difference of the two coordinate vectors. The unweighted heat-trace gap starts at order six with term $(7/20)t^6$. The weighted gap has slope $-2\varepsilon$ at $t=0$ because the Laplacian trace increases by $2\varepsilon$. For $0<\varepsilon\le 10^{-6}$, rational interval bounds give exactly two simple crossings. Path A leads first, path B leads in between, and path A leads again at late times. The early crossing is asymptotic to $(40\varepsilon/7)^{1/5}$ as $\varepsilon\to 0^+$. At $\varepsilon=10^{-6}$ it lies in $(0.08,0.12)$. The later crossing lies in $(2.9,3)$ throughout this weight range. [Rational certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2532#issuecomment-7243909959)
 
+**Mass crossings after weighting two diffusion edges (rational certificate).** Take the equal-valence pair of $24$ simplices in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ with a new vertex $7$ to obtain the common $16$-simplex parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively with a new vertex $8$, then both subdivide $\{0,1,2,5,7\}$ with a new vertex $9$. Label each child in the final subdivision by the old vertex it omits. In path A, give the dual edge between children $7$ and $5$ weight $1+h^2+\eta h^5$, and give the edge between $2$ and $1$ weight $1-h^2$. All other weights are $1$. Take $0<h\le1/100$ and $\eta\ge0$.
+
+Write $P_\eta=\det(xI+L_{A,\eta})$ and $Q=\det(xI+L_B)$, and use $y=1/(hx)$ as the computational coordinate. A single edge update has rank one, so $P_\eta=P_0+\eta(P_1-P_0)$. Positive definiteness gives $P_1-P_0>0$. Divide $Q-P_0$ and $P_1-P_0$ by $x^{24}h^6y$ to obtain the polynomials $N$ and $D$. Path A has the larger Gaussian weight exactly where $N-\eta D>0$.
+
+The power traces give a recurrence for reproducing the coefficients. After adding $a,b$ to the two unit edge weights in path A, write $p_k+a u_k+b v_k+ab m_k$ for the coefficient of $s^k$ in $\det(I+sL)$, and write $q_k$ for the corresponding coefficient for path B. Evaluate at $(a,b)=(0,0),(1,0),(0,1),(1,1)$ and subtract to recover the four terms. In each evaluation the determinant coefficients start at $e_0=1$ and satisfy $k e_k=\sum_{j=1}^k(-1)^{j-1}\operatorname{tr}(L^j)e_{k-j}$. Substituting $s=hy$ gives the coefficients of $y^{k-1}$ in $N,D$.
+
+$$
+\begin{aligned}
+n_{k-1}&=(q_k-p_k)h^{k-6}+(v_k-u_k)h^{k-4}+m_k h^{k-2},\\
+d_{k-1}&=u_k h^{k-1}-m_k h^{k+1},\qquad 1\le k\le23 .
+\end{aligned}
+$$
+
+Terms with negative powers of $h$ have zero coefficients. Factoring out the lowest power of $h$ and bounding the remaining powers on $0\le h\le1/100$ gives $d_j>0$ for $0\le j\le22$ and $n_j<0$ for $4\le j\le22$. It also gives $n_1-(53/100)d_1>0$ and $n_2-(53/100)d_2>0$. The constant term is $-2\eta$. For $0<\eta\le53/100$, the sign of the cubic coefficient can only move the end of the consecutive positive coefficients. For higher bias, the cubic coefficient is negative. At $\eta=53/100$ it equals $-2+22040h^2-(53/100)(419002h^3-22040h^5)$, which increases across the interval and is still negative at the right endpoint. Thus the coefficients have at most two sign changes for every positive bias. Descartes' rule bounds the number of positive roots, counted with multiplicity, by $2$.
+
+Substituting $y=5/14$ into $N-(53/100)D$ and bounding powers on ten equal subdivisions of the $h$ interval proves positivity there. Since $N/D$ tends to zero as $y\to0^+$ and to a negative value as $y\to\infty$, it attains its maximum $\eta_*(h)>53/100$ on the positive axis. For every $0<\eta<\eta_*(h)$ there are exactly two simple roots, and path A leads between them. At the critical bias the gap is everywhere nonpositive, so each interior root has even multiplicity. The root bound leaves exactly one double root. Path B leads everywhere at higher bias. At $h=1/100$ and $\eta=53/100$, direct determinants bracket the two squared masses in $(250,280)$ and $(280,325)$.
+
+At $\eta=0$ the constant term vanishes and the remaining coefficients change sign just once, giving one finite crossing at positive squared mass. Since $N/D=2y+O(y^2)$, at fixed $h$ the larger squared-mass crossing satisfies $hx\sim2/\eta$ as $\eta\to0^+$. This prediction concerns one Gaussian scalar on this finite pair of dual graphs.
+
+**How the critical diffusion bias changes (rational certificate).** In the $24$-simplex pair in the table, paths A and B start from the same parent. They subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively, inserting vertex $8$, then both subdivide $\{0,1,2,5,7\}$, inserting vertex $9$. Label each child of the last subdivision by the old vertex it omits. In path A, raise the dual edge weight between children $7,5$ to $1+h^2+\eta h^5$ and lower the weight between children $2,1$ to $1-h^2$. All other edge weights are $1$, with $0<h\le1/100$ and $\eta>0$.
+
+Set $c=hx$ and use $y=1/c$ as the computational coordinate. Let $P_\eta$ and $Q$ be the mass matrix determinants for paths A and B, and define
+
+$$
+N(h,y)=\frac{Q-P_0}{x^{24}h^6 y},\qquad
+D(h,y)=\frac{P_1-P_0}{x^{24}h^6 y},\qquad
+\Phi(h,y)=\frac{N(h,y)}{D(h,y)} .
+$$
+
+Each edge changes the matrix by a rank-one update, so the determinant is affine in each increment separately. Positive definiteness of the mass matrix gives $D>0$. Path A therefore has the larger Gaussian weight where $\Phi(h,y)>\eta$. If $\eta$ exceeds the maximum of $\Phi$ over $y>0$, denoted $\eta_*(h)$, path B leads at every positive squared mass.
+
+Evaluate path A's determinant coefficients at the increment pairs $(0,0),(1,0),(0,1),(1,1)$. Their differences recover the affine coefficients and the mixed term. Newton's identities compute these integers from power traces, after which we substitute the chosen edge increments. Low-order cancellations make $N,D$ polynomial even at $h=0$. Truncating the product and quotient as in rational jet arithmetic gives the first-order term.
+
+$$
+\begin{aligned}
+N(h,y)&=4y-2y^3-42y^5+h(432y^2-200y^4-3816y^6)+O(h^2),\\
+D(h,y)&=2+228hy+O(h^2),\\
+\Phi(h,y)&=2y-y^3-21y^5+h\,b(y)+O(h^2),\\
+b(y)&=-12y^2+14y^4+486y^6 .
+\end{aligned}
+$$
+
+The limiting curve $f(y)=2y-y^3-21y^5$ attains its maximum at $y_0=1/c_0$, where $c_0=\sqrt{(3+\sqrt{849})/4}$. Since $f''(y_0)<0$, the stationary equation gives a smooth branch near $h=0$. Write $c_*(h)$ for the scaled squared mass at the maximum. Differentiating the stationary equation and the peak value gives $\eta_*'(0)=b(y_0)$ and $c_*'(0)=b'(y_0)/(y_0^2 f''(y_0))$. Rational bounds give
+
+$$
+-0.3396187<\eta_*'(0)<-0.3396186,\qquad
+-3.8801008<c_*'(0)<-3.8801007 .
+$$
+
+To check that this branch gives the global peak over the full interval, use $N-(53/100)D$. In ascending powers of $y$, the first four coefficient signs are $-,+,+,?$, followed by $19$ negatives. Factor out the lowest power of $h$ in each coefficient and bound the remaining polynomial on $[0,1/100]$ by rational intervals to obtain the fixed signs. The fourth coefficient can have either sign or vanish. In every case Descartes' rule allows at most two positive roots. The polynomial has signs negative, positive, negative at $y=4/13,5/14,2/5$, respectively, so all readings above $53/100$ lie in $4/13<y<2/5$. Divide the closed $h$ and $y$ intervals into $10$ and $24$ equal parts, respectively. Rational interval evaluation of the quotient's second derivative on each box gives $\partial_y^2\Phi<0$.
+
+The endpoint derivative bounds put the unique maximum in $7/20<y<9/25$. Divide this narrower $y$ interval into $20$ equal parts and verify $N_hD-ND_h<0$ on each box. Since $\partial_y\Phi=0$ at the peak, the maximum decreases strictly throughout $0<h\le1/100$. For $53/100\le\eta<\eta_*(h)$, the preferred path runs B, A, B as squared mass increases, with two simple crossings. At $\eta=\eta_*(h)$ they meet in a double root.
+
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
