@@ -253,20 +253,25 @@ $$
 \ge\frac{(L_H-a)^2}{L_H+a}.
 $$
 
-The strict distribution function is $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$ for $0<s\le1$, with $Q_H(0)=0$.
+Weight the ordinates above $H$ by $\gamma^{-2}$. Their strict distribution function is $Q_H(s)=\Pr(H/\gamma<s)=S_W(H/s)/S_W(H)$ for $0<s\le1$. The smooth count $c\,m$ gives $P_H(s)=s+s\log(1/s)/L_H$. Set both functions to zero at $s=0$. The numerator and denominator share the tail above $H/s$, so we can combine their counting errors before taking absolute values. Write $p=P_H(s)$ and $r(y)=R_W(H/y)/(cH/y)$, so $|r|\le a$. Substitution of $y=H/t$ in the partial summation formula gives
 
 $$
 \begin{aligned}
-\left\|Q_H-P_H\right\|_\infty&\le\frac{2E}{M_H},\\
-P_H(s)&=s+\frac{s\log(1/s)}{L_H}.
+(L_H+\delta_H)(Q_H(s)-p)
+={}&p\,r(1)-s\,r(s)\\
+&+2(1-p)\int_0^s r(y)\,dy-2p\int_s^1 r(y)\,dy .
 \end{aligned}
 $$
 
-Here $P_H(s)=sL_{H/s}/L_H$ increases from $0$ to $1$ on $[0,1]$, using its continuous extension at $s=0$. After normalization the error numerator is $s\delta_{H/s}-P_H(s)\delta_H$, and the denominator $HS_W(H)/c$ is at least $M_H$. When $L_H>E$, the partial summation estimate also gives the simpler lower bound $L_H-E$. The supremum distance to a continuous comparison function is the same for the strict and inclusive distribution functions. The Kolmogorov distance $D_H$ to the uniform law therefore satisfies
+Since $0\le p\le1$, the absolute value on the right is at most $a(3s+3p-4sp)$. The factor in parentheses equals $9/4+(p-s)^2-(p+s-3/2)^2$, and $0\le p-s\le1/(eL_H)$. Let $D_H$ be the Kolmogorov distance of the weighted law from uniform. The strict and inclusive distribution functions have the same supremum distance to a continuous function, and $\sup_s(P_H(s)-s)=1/(eL_H)$. Thus
 
 $$
-\left|D_H-\frac{1}{eL_H}\right|\le\frac{2E}{M_H}.
+\left|D_H-\frac{1}{eL_H}\right|
+\le\|Q_H-P_H\|_\infty
+\le\frac{a}{M_H}\left(\frac94+\frac{1}{e^2L_H^2}\right).
 $$
+
+For $L_H>3a$ one may use the simpler denominator $L_H-3a$. Among positive measures subject only to the two counting bounds, $9/4$ is the sharp leading coefficient of $a/L_H$. Fix $a>0$ and $s=3/4$. Place mass $A_+(H)$ at $H$, hold the count constant until the crossing $X$ above, then follow $A_-$ until $(1+1/L_H)H/s$, where the count jumps to $A_+$ and follows it thereafter. Since $A_-'(t)\ge c(L_H-1-a)$, at sufficiently large $H$ we have $0\le X/H-1\le2a/(L_H-1-a)$. Thus $r(1)=a$ and $r(s)=-a$. As $H\to\infty$, $r(y)$ tends pointwise to $a$ on $(0,s)$ and to $-a$ on $(s,1)$. In the integral identity, $p\to s$ and $|\delta_H|\le3a$, giving $L_H(Q_H(s)-p)/a\to6s-4s^2=9/4$. This construction allows mass at freely chosen heights. [A single measure attaining the leading coefficient, exact bounds at a fixed threshold, and numerical replay](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7252998454)
 
 **First-order bias averaged over cutoff heights (`ARGUED`).** The linear counting remainder for the fixed Chapter 2 Haar window, derived below, supplies a constant $E$ with $|\delta_x|\le E$ for all sufficiently large $x$. Choose $X>1$ so this bound holds for $x\ge X$ and $L_X>E$. Write $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$. For $0<s\le1$ put $u=\log(1/s)$. The ratio of tail masses gives the identity
 
@@ -323,10 +328,10 @@ $$
 Since $B(t)/t$ decreases on this range, take $c=1/(2\pi)$ and $b_H=B(H)/H$. At $H=10^6$, the whole-spectrum benchmark yields
 
 $$
-0.0283138<D_H<0.0283806.
+0.02833468<D_H<0.02835970.
 $$
 
-This benchmark uses the full spectrum. For the fixed Chapter 2 Haar window under RH one may take $b_H=12$ for every $H\ge1$ (tightening the earlier $49$, $175$, $674$, $2730$, and $5400$ bounds; [proof & certificate supplement #3378](https://github.com/the-omega-institute/trureturing-books/issues/3378#issuecomment-7252135566)). Substituting $c=1/(4\pi^2)$ gives $a=48\pi^2$. The strict tail mass is therefore at least one sixth of the leading term $cL_H/H$ when $L_H\ge96\pi^2$, and at least one third when $L_H\ge144\pi^2$ (corresponding to $a/L_H\le1/2$ and $a/L_H\le1/3$, respectively), with a positive absolute-error tail envelope for $H>H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$ and $cm(T)>12T$ for $T>2\pi\exp(48\pi^2+1)$. [Explicit remainder in Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) · [Hasanalizade, Shen, and Wong, Counting zeros of the Riemann zeta function (2022), Corollary 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
+This benchmark uses the full spectrum. For the fixed Chapter 2 gate, take $b_H=\sup_{t\ge H}|R_W(t)|/t$. Appendix C.2 gives $\limsup_{t\to\infty}|R_W(t)|/t<0.19334$ under RH. With $c=1/(4\pi^2)$, the transfer bound gives $\limsup_{H\to\infty}L_H\|Q_H-P_H\|_\infty<9\pi^2\cdot0.19334<17.174$. The same hypothesis gives the all-height bound $b_H=12$ for every $H\ge1$ (tightening the earlier $49$, $175$, $674$, $2730$, and $5400$ bounds; [proof & certificate supplement #3378](https://github.com/the-omega-institute/trureturing-books/issues/3378#issuecomment-7252135566)). Substituting $c=1/(4\pi^2)$ gives $a=48\pi^2$. The strict tail mass is therefore at least one sixth of the leading term $cL_H/H$ when $L_H\ge96\pi^2$, and at least one third when $L_H\ge144\pi^2$ (corresponding to $a/L_H\le1/2$ and $a/L_H\le1/3$, respectively), with a positive absolute-error tail envelope for $H>H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$ and $cm(T)>12T$ for $T>2\pi\exp(48\pi^2+1)$. [Explicit remainder in Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) · [Hasanalizade, Shen, and Wong, Counting zeros of the Riemann zeta function (2022), Corollary 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
 
 **The windowed reading at $H=100$ (`CERT / ARGUED`).** Write $s=H/\gamma$. A uniform $s$ gives the unit-scale kernel $(1+s^2)^{-1}$ a mean of $\pi/4$. For the actual phase window of Chapter 2, interval arithmetic and the full-spectrum tail estimate give
 
