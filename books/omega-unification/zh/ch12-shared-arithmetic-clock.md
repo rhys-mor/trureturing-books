@@ -457,6 +457,15 @@ $$
 
    每个区间 $(48i,48i+32]$ 可选一个参考零点。前十个区间直接核证，其余由本章的零点计数误差界覆盖。用 $z=r^2$ 上分母 $\prod_{j=1}^m(z+j^2)$ 的有理拉格朗日插值，可取 $S_m=113m(m+1)^{10/3}(20100)^m$，并有 $w_m^{-1}\le S_2[48(m+1)+32]^2$。所以随 $m$ 增大，充分尺度至多按 $m^{19/6}(20100)^{m/2}$ 的阶增长。相位筛选的显式起始高度、最小充分尺度的增长率，以及附带驻定性或效率约束的精确匹配，仍属开放问题。
 
+   在黎曼假设下，固定参考纵坐标 $s>0$，若概率分布在开间隙 $|r^2-s^2|<h$ 上无质量，$0<h\le1$，那么精确匹配前 $m$ 个刻度必有
+   $$
+   m\le C_s\bigl(1+\log(1/h)\bigr)^\beta,\qquad
+   \beta=1+\frac{1259}{625\pi}.
+   $$
+   常数 $C_s$ 对候选权重与支撑统一。对固定分界 $9$ 的三窗模型，若第二钟在参考点有固定角缺口 $\cos(\omega As)\le\cos(\pi/16)-\eta$，其中 $\omega=\arccos(1-804/1734)-\arccos(1-244/1734)$，取 $h=\min\{1,s\eta/[2(1+\omega A)]\}$。于是这类尺度上的长前缀精确匹配要求 $A\ge\exp(c_{s,\eta}m^{1/\beta})$。无固定角缺口时，统一的必要尺度仍属开放问题。 [三窗角限制](ch13-winding-ladder-and-joint-vacuum.md)
+
+   有理分离函数含因子 $h^2-(r^2-s^2)^2$，在目标间隙外非正。在不超过高度 $T$ 的其余不同参考纵坐标处放平方零点，并用交错极点块控制尾部。对一块极点索引 $J$，滤子为在 $s$ 归一的 $(\sin(\sum_{j\in J}\arctan(r/j))/r)^2$。它在 $r^2$ 中为有理函数，极点简单，因为各块用互不相交的索引。每组 $10003$ 块的交错正弦乘积将每块平均调和成本压到 $2.0144/T$，并在 $r>T$ 给出每块 $e^{-2}(T/r)^2$ 的尾部因子。零点计数与分部求和给出其余尾部预因子的对数上界 $(2/\pi)T\log T+O_s(T)$。取 $T$ 至少为 $\log(1/h)$，用 $(1/\pi)T\log T+O_s(T)$ 块压住负尾部，最后一个极点量级至多 $T^\beta$。部分分式展开将分离函数写成相应前缀的刻度与常数的线性组合。 [OmegaMath 累计零点计数](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.lean#L128)
+
    在书中尺度 $A_0=2{,}903{,}600{,}000$ 附近的 $|A-A_0|\le0.004$ 上，前二十九项的最大误差严格大于 $1.8\times10^{-38}$，前三十项的下界为 $3.9\times10^{-38}$。令 $z=r^2$、$a_i=\gamma_i^2$、$h=5\times10^{-8}$。第二只钟排除 $[a_1-h,a_1+h]$，故 $(h^2-(z-a_1)^2)\prod_{i=2}^9(z-a_i)^2/\prod_{j=1}^m(z+j^2)$ 在允许支撑上非正。将其写成读数核各减一的线性组合，用参考期望除以系数绝对值之和，即得误差下界。[OmegaMath 傅里叶唯一性](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Analysis/FourierTestSeparation.lean#L29)
 
 2. **覆盖最大开标量解析带 $b_{\max} = 1/2$ 的精确二次慢时钟指数 $\alpha_*(b) = 2$（ARGUED / OPEN）**：在平移协变公共 CCR 高斯比较中（$V \pm C \ge 0$、$V \ge cI > 0$、中心化有限方差时钟 $\sigma^2 < \infty$，且角向 Hilbert–Schmidt 缺陷核满足 $M_b e^{-b(|\xi| + |\xi'|)}$，$1/4 < b < 1/2$），分离近奇异谱子空间 $P = \mathbf{1}_{(-1,-1/2)}(R)$ 并通过 $C_P = (PA^{-1}P)|_{P\mathcal{H}}$ 压缩 $I + R \ge c_*\delta A^{-1}$，可将早先的单侧界 $O(\varepsilon^{4-1/b}\log^{1+(4b-1)/(2b)}(1/\varepsilon))$（该界已在 $b = 3/8$ 给出 $O(\varepsilon^{4/3}\log^{5/3}(1/\varepsilon))$）在整个带域 $1/4 < b < 1/2$ 一致推进为
