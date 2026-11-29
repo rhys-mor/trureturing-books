@@ -595,7 +595,73 @@ E_{N,y}(\beta)\le\tfrac18,\\
 \end{aligned}
 $$
 
-最后一行由 $e^{-1/y}\ge1-1/y\ge1/2$ 与三角不等式推出。尾项条件的一个充分选择是 $N\ge2y\log(128\zeta(2)^4y^2)$；积分条件仍需新的解析估计，倒数消去并不保证它。沿移后竖线，两函数自变量的实部均为 $1/2$，而 $|y^w|=y^{1/2-\beta}$，明确给出了要估计的量。
+最后一行由 $e^{-1/y}\ge1-1/y\ge1/2$ 与三角不等式推出。尾项条件的一个充分选择是 $N\ge2y\log(128\zeta(2)^4y^2)$。积分条件则可用本原函数方程与凸性界实现，但要把移线位置也纳入长度选择。
+
+**移到临界线左侧能争取多少长度？** 以下仍为手工推导（`ARGUED`）。记 $q_{r,\lambda}=\operatorname{cond}(\rho_r\otimes\lambda)\le2300X^2$。经典 Hecke 函数方程是这里使用的文献输入，未在本书形式化；按 [LMFDB 的函数方程约定](https://www.lmfdb.org/knowledge/show/lfunction.functional_equation)，本族有
+
+$$
+\begin{aligned}
+\Lambda_{r,\lambda}(s)
+ &=q_{r,\lambda}^{s/2}\Gamma_{\mathbb C}(s)L_{r,\lambda}(s),\\
+\Lambda_{r,\lambda}(s)
+ &=\omega_{r,\lambda}\Lambda_{r,\bar\lambda}(1-s),
+ \qquad |\omega_{r,\lambda}|=1.
+\end{aligned}
+$$
+
+这里 $\rho$ 自对偶、$\eta_r$ 为实特征，故对偶族的指标是 $\bar\lambda$，导子及无穷因子均不变。在 $\operatorname{Re}s=1+2\varepsilon$，系数界给出 $|L(s)|\le\zeta(1+2\varepsilon)^2$；函数方程及 Gamma 比值的 Stirling 界给出另一边 $\operatorname{Re}s=-2\varepsilon$ 上的界 $\ll_\varepsilon[q_{r,\lambda}(2+|\operatorname{Im}s|)^2]^{1/2+2\varepsilon}$。固定竖带内的多项式增长允许用 Phragmén–Lindelöf 插值，得到下式。另一方面，把 $\tau(d)$ 展成约数对并用 $\sum_{b\le B}b^{-u}\le B^{1-u}/(1-u)$，可直接估计 mollifier。对 $0<u\le1/2$，两界为
+
+$$
+\begin{aligned}
+|L_{r,\lambda}(u+it)|
+ &\ll_\varepsilon
+ [q_{r,\lambda}(2+|t|)^2]^{(1-u)/2+\varepsilon},\\
+|M_{r,\lambda}(u+it;D)|
+ &\le\sum_{d\le D}\tau(d)d^{-u}
+ \le\frac{D^{1-u}(1+\log D)}{1-u}.
+\end{aligned}
+$$
+
+固定 $1/2<\sigma<1$、$T\ge1$，并令 $\sigma\le\beta<1$、$|\gamma|\le T$。将积分再移到 $\operatorname{Re}w=u-\beta\in(-1,0)$ 不跨越任何 Gamma 极点，所以 $I_{r,\lambda}$ 的值不变。因 $u-\beta\in[u-1,u-\sigma]$ 与两端极点保持正距离，Gamma 的指数衰减给出对这些 $\beta,\gamma,r,\lambda$ 统一的估计
+
+$$
+\begin{aligned}
+\mathcal C_X(T)&=2300X^2(T+2)^2,\\
+I_{r,\lambda}(s_0;y,D)
+ &=\frac1{2\pi i}\int_{(u-\beta)}
+ L_{r,\lambda}(s_0+w)M_{r,\lambda}(s_0+w;D)
+ \Gamma(w)y^w\,dw,\\
+|I_{r,\lambda}(s_0;y,D)|
+ &\ll_{\sigma,u,\varepsilon}
+ \mathcal C_X(T)^{(1-u)/2+\varepsilon}
+ D^{1-u}(1+\log D)y^{u-\sigma}.
+\end{aligned}
+$$
+
+具体地，$2+|\gamma+v|\le(T+2)(1+|v|)$，而 $|\Gamma(u-\beta+iv)|(1+|v|)^{1-u+2\varepsilon}$ 的积分在所述闭实部区间上一致有界。常数依赖固定的 $\sigma,u,\varepsilon$；不主张令 $\sigma\downarrow1/2$ 或 $u\downarrow0$ 时仍一致。
+
+取 $D=\lfloor X^a\rfloor$、$y=X^b$，其中 $0<a<b<2$，并将上述尾项充分下界向上取整作为 $N$。于是 $N\asymp_b X^b\log X<X^2$ 对足够大 $X$ 成立。固定 $T$ 并取足够小的 $\varepsilon>0$ 时，使积分也趋于零的充分参数窗是
+
+$$
+\begin{aligned}
+(1-u)(1+a)&<b(\sigma-u),\\
+|I_{r,\lambda}(s_0;y,D)|
+ &\ll_{\sigma,u,T,\varepsilon}
+ X^{(1-u)(1+a)-b(\sigma-u)+2\varepsilon}\log X.
+\end{aligned}
+$$
+
+停在 $u=1/2$ 时，存在 $b<2$ 满足严格不等式的范围为 $\sigma>(3+a)/4$。继续左移则能覆盖每个固定的 $\sigma>1/2$：置 $\delta=\sigma-1/2\in(0,1/2)$，可显式选择
+
+$$
+\begin{aligned}
+u=a&=\delta/2,\qquad b=2-\delta,\\
+(1-u)(1+a)-b(\sigma-u)&=-\delta(2-\delta)/4,\\
+0<\varepsilon&<\delta(2-\delta)/8.
+\end{aligned}
+$$
+
+于是积分界为 $O_{\sigma,T,\varepsilon}(X^{-\delta(2-\delta)/4+2\varepsilon}\log X)=o(1)$，同时 $N<X^2$。对足够大 $X$，积分和尾项各不超过 $1/8$；$D,y,N$ 只依赖共同的 $X,\sigma,T$，不依赖 $r$ 或被检测的零点。这消除了逐点检测中的积分条件，尚未估计全族检测多项式的矩。
 
 还须避免让系数随被检测零点的实部改变。固定 $1/2<\sigma\le\beta$，置 $\alpha=\beta-\sigma\ge0$，并定义
 
@@ -612,7 +678,7 @@ $$
 
 分部求和给出等式；右边非负权的总量为 $D^{-\alpha}\le1$。因此上述检测条件推出 $\max_{D\le v\le N}|Q_{r,\lambda}(v,\gamma)|\ge1/4$，其中系数 $h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}$ 与 $r$ 无关，可进入前述平方类分组。代价是须控制部分和的最大值。该分组还要求完整检测长度 $N<X^2$，不能只检查 mollifier 的长度 $D$；若先将 $L$ 截到 $J$ 再与 $M$ 相乘，乘积的支撑上界为 $DJ$。
 
-这给出带明确余项条件的逐零点检测，还没有给出按重数的零密度界。积分条件、最大部分和到积分矩的转换及多重零点的计数，都必须由后续分析证明；不能把一次点值下界当成每重零点各贡献一次的积分下界。
+上述长度选择在每个固定条带与高度内给出统一的逐零点检测。最大部分和到积分矩的转换、平方类内交叉项的控制及多重零点的计数仍须证明，才能得到按重数的零密度界；不能把一次点值下界当成每重零点各贡献一次的积分下界。
 
 **有限高度的选择需要什么计数界？** 固定 $1/2<\sigma<1$、$T\ge1$ 与 $X\ge2$，令
 
