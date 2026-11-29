@@ -229,6 +229,24 @@ Here $K=LL^{\mathsf T}$, where $L$ is the real matrix of the map from $u$ to $v_
 
 For instance, with $A=D=b=1$, $\alpha=0$, and $\beta=7/5$, take $M_{03}=4/5$ and $M_{13}=3/5$ for a rank-two realization. All five Fourier probabilities are positive because the inverse Fourier numerator is bounded below by $3-2|\beta|=1/5$. In dimension six, the same populations and lag-two coefficient would require $M_{13}=7/5$, exceeding the Cauchy–Schwarz bound of $1$. These are hand derivations for the finite model.
 
+For a uniform readout in dimension five, suppose $a=A^2,b,c,d_0=D^2$ are all positive. A pure state exists exactly when $\sqrt{ab},\sqrt{bc},\sqrt{cd_0}$ form a possibly degenerate triangle and
+
+$$
+ac+bd_0+bc=ab+cd_0+ad_0.
+$$
+
+The three edge phases of a pure state along the coordinate path $0,1,2,3$ are independent. Write $L_1=\sqrt{ab}$, $L_2=\sqrt{bc}$, and $L_3=\sqrt{cd_0}$. Lag one vanishes exactly when these three lengths can close. Remove a common phase and take unit phases $e_1=1,e_2,e_3$ with $L_1+L_2e_2+L_3e_3=0$. Restoring the common phase $\lambda$ gives lag two as
+
+$$
+\lambda^2 U+\bar\lambda^3 V,\qquad
+U=e_2(\sqrt{ac}+\sqrt{bd_0}\,e_3),\quad
+V=\sqrt{ad_0}\,\overline{e_2e_3}.
+$$
+
+This vanishes exactly when $|U|=|V|$, in which case choose $\lambda^5=-V/U$. Since $|L_1+L_3e_3|=L_2$ and $\sqrt{ac}\sqrt{bd_0}=L_1L_3$, we have $|U|^2=ac+bd_0+bc-ab-cd_0$. Two positive populations give a single pair whose contribution cannot cancel. For three positive populations, each of the two undirected lag classes forms a five-cycle. The three pairs cannot all belong to one class, so one class contains a single contribution, again ruling out a pure state. A single populated site gives a pure state. The diagonal matrix always gives a uniform readout, so the rank bound above makes two the minimum in all other cases.
+
+For example, $(a,b,c,d_0)=(1,t,1/t,1)$ satisfies the equality for every $t>0$. The triangle condition gives the pure-state interval $[(3-\sqrt5)/2,(3+\sqrt5)/2]$. At $t=1$, with $\omega=e^{2\pi i/3}$, the scalar rows $(1,\omega,\omega,1)$ make both lags vanish directly. These are hand derivations for the finite model.
+
 ### D.3.5 Feasibility and the Pure-State Bound in Dimension Four {#sec-ou-appd-four-dimensional-fourier}
 
 In $\mathbb Z_4$, take populations $(a,b,c,d_0)$ and keep the unnormalized Gram matrix $M$. Put $u=M_{02}$ and $v=M_{13}$. The measured lags are $\alpha=M_{01}+M_{12}+M_{23}+M_{30}$ and $\beta=2\operatorname{Re}(u+v)$. Group the even and odd coordinates into pairs and take normalized sums and differences within each pair. Denote the transformed even and odd principal blocks by $P,Q$ and the even-to-odd block by $X$. With $x=\operatorname{Re}\alpha/2$ and $y=\operatorname{Im}\alpha/2$, we have $x=\operatorname{Re}X_{11}$ and $y=\operatorname{Im}X_{22}$, using block indices starting at $1$.
