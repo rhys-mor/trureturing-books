@@ -740,6 +740,19 @@ Implementing $L_{\mathrm{Dirac}}$ at the exact same masses as $L_{\mathrm{scalar
 2. **Vertex support $k \ge 3$ is exact and attainable**: four edge-disjoint clock-free triangles $(0,2,6), (1,3,7), (4,5,8), (6,7,8)$ admit a strictly positive block decomposition (spectral floors $> 0.00001556$ on the outer triangles and $> 0.43413$ on the inner triangle) after shifting low-high edge couplings into positive squares. Thus $k = 3$ is the exact minimal maximal vertex support when arbitrary output dimension is allowed (for a square $38 \times 38$ endpoint map without extra kernel modes, $38\binom{k}{2} \ge 2 \cdot 135$ forces $k \ge 5$).
 3. **Zero-extra-kernel block Cholesky Dirac operator**: taking a block Cholesky factorization $K = A^*A$ (at most $13$ vertices per row) on the endpoint space and mapping each arc's parallel interior remainder $v_e$ (after subtracting affine endpoint interpolation) to its derivative $v_e'$ in the zero-mean $L^2$ space on edge $e$ defines a bijective operator $D u := (A u_{\mathrm{vert}}, \{v_e'\}_e)$. Orthogonality of affine interpolation and zero-endpoint remainders ensures $\|Du\|^2$ matches the full scalar stiffness identically; taking the adjoint in the vertex-inertia mass inner product yields **$D^*D$ strictly isospectral to the scalar operator with zero extra massless modes** (with an identical finite-subdivision counterpart). Because $D$ still reads whole-edge endpoints and multi-vertex cliques, a purely infinitesimal local Dirac realization on the arcs remains open.
 
+In a finite spectrum, the spin content can balance at each mass while the masses vary independently. Use the central inputs of §4.1, including $\alpha_s(M_Z)=0.118$, and integer numbers of complex scalar or vectorlike Dirac copies of the whole blocks $L,R,H,C$ in [@def-ou-ch05-kinetic-trace]. Impose a $1\,\mathrm{TeV}$ mass floor, equal heavy thermal traces at every cutoff, and continuous sharp one-loop threshold matching. With the crossing scale free, the smallest common total trace at zero inverse cutoff that permits a three-way crossing is $4$.
+
+Subtract the color inverse coupling from the other two. Resolve the heavy contribution required for a crossing along the projected $L$ and $H$ directions, with signed exposures $x(T),y(T)$ at $T=\log(Q/M_Z)$. The thermal exponentials at distinct masses are linearly independent. At each mass, the scalar count plus twice the Dirac count must therefore agree within each of the pairs $L,R$ and $H,C$. If the two pairs can supply at most $k,j$ net Dirac copies, the total trace is at least $4k+j$. Above the floor, each copy contributes at most $c(T)=2[T-\log(1\,\mathrm{TeV}/M_Z)]/3$ to its signed exposure in absolute value. Through the mass floor, the heavy exposures are zero while the required $y$ is still positive.
+
+With a trace of at most $4$, the case $k=0$ forces a crossing at the zero of $x(T)$. Writing $a_i=A_i(M_Z)$ gives
+
+$$
+T_x=\frac{2\pi(5a_1-3a_2-2a_3)}{44},
+\qquad 3c(T_x)<y(T_x)<4c(T_x).
+$$
+
+Thus $j=4$ is necessary. The case $k=1$ forces $j=0$ and a crossing at the zero $T_y$ of $y(T)$, where $x(T_y)>c(T_y)$. Four $H$ Dirac doublets and eight $C$ complex scalar triplets at the common mass $Q_x\exp[-3y(T_x)/8]$ supply exactly $y(T_x)$. The threshold lies in $(17.44,17.45)\,\mathrm{TeV}$. The crossing energy $Q_x=M_Ze^{T_x}$ lies in $(5.014,5.015)\times10^{13}\,\mathrm{GeV}$ and the common inverse coupling lies between $33$ and $34$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3191#issuecomment-7248959691)
+
 ## 5.4 Perturbative UV Ceilings and Simple-Group Embedding Barriers {#sec-ou-ch05-s04}
 
 We now hold two certified two-loop crossings—the $r = 400$ pure-scalar solution and the $r \in (8.374, 8.535)$ spin-balanced solution. Push either solution above its crossing scale $Q$, and the charged Behrend arc tower slams down a hard **perturbative ultraviolet ceiling**:
