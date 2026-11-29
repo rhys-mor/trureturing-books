@@ -41,4 +41,3 @@
   - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
-- [Appendix E Shared Cutoff Calibration Across Visible Spectra](appendix-e.md)

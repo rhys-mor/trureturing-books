@@ -41,4 +41,3 @@
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
-- [附录 E 可见谱的共同截止标定](appendix-e.md)
