@@ -79,6 +79,36 @@ At short times the first difference comes from closed walks of length six. At la
 
 Between these regimes, integer closed-walk counts give series for the trace gap and its derivative. Truncating at order $100$ and subtracting a rational tail bound from the smallest Bernstein coefficient on each interval puts path B ahead on $[1,2.9]$ and path A ahead on $[3,5]$. It also gives a strictly negative derivative for the gap (B minus A) on $[2.9,3]$. The crossing in $(2.919,2.920)$ is therefore a simple zero. [Rational interval certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2494#issuecomment-7243426694)
 
+**Early heat-trace crossing (hand derivation and rational interval certificate, ARGUED / NUM).** A nearly balanced change to two disjoint dual edges on path A reverses the heat-trace ordering on a shorter time scale for the same pair of four-spheres. From $T_2$ above, subdivide $\{0,1,2,4,5\}$ with new vertex $7$ to obtain the common $16$-simplex parent. Path A subdivides $\{0,1,2,4,6\}$ and path B subdivides $\{0,1,2,4,7\}$, each with new vertex $8$. Both paths then subdivide $\{0,1,2,5,7\}$ with new vertex $9$. On path A, raise the weight of the dual edge joining $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ to $1+h^2+\eta h^5$, and lower the weight of the edge joining $\{0,1,5,7,9\}$ and $\{0,2,5,7,9\}$ to $1-h^2$. All other diffusion weights equal $1$. Take $0<h,\eta\le1/100$.
+
+Let $u,v$ be the coordinate differences for these edges, and put $P=uu^{\mathsf T}$, $Q=vv^{\mathsf T}$, $b=\eta h^5$, and $E=h^2(P-Q)+bP$. In this finite-graph example the first positive-time crossing of the unnormalized heat-trace gap $H(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-t(L_A+E)}$ satisfies
+
+$$
+0.499\,\eta h<t_{\mathrm{first}}<0.501\,\eta h.
+$$
+
+Path B leads initially and path A overtakes it at the crossing. Set $t=\eta h\tau$. The first two trace moments give
+
+$$
+\frac{H(t)}{bt}
+=2-(4+12\eta h+4\eta h^3+2\eta^2h^6)\tau+R(\tau).
+$$
+
+Here $PQ=QP=0$, and both edge quadratic forms on $L_A$ equal $12$. Thus $\operatorname{tr}E=2b$, $\operatorname{tr}(L_AE)=12b$, and $\operatorname{tr}E^2=4[(h^2+b)^2+h^4]$. Direct matrix multiplication gives $0,0,0,-2$ for $u^{\mathsf T}L_A^j u-v^{\mathsf T}L_A^j v$ at $j=0,1,2,3$, respectively. After dividing by $bt$, the remaining contribution linear in the balanced weight starts with $\eta^2\tau^3/3$.
+
+To control the remainder, use $\|L_A\|,\|L_B\|\le10$, $\|L_A+sE\|<11$ for $0\le s\le1$, and $\|E\|_F^2\le10h^4$. In the trace of the $k$th matrix power, the remainder after the linear weight term is bounded by $5h^4 k(k-1)11^{k-2}$. Each trace in the second derivative contains two copies of $E$ and can be bounded by its Frobenius norm. The four tails come from the unweighted gap, the linear balanced term beyond fourth order, the linear bias term beyond second order, and the quadratic and higher weight terms. After division by $bt$, the first terms of their absolute majorants are
+
+$$
+\frac{48\cdot10^6}{6!}\eta^4\tau^5,\qquad
+\frac{4\cdot10^4}{4!}\eta^3h\tau^4,\qquad
+100(\eta h)^2\tau^2,\qquad
+55\eta h\tau^2.
+$$
+
+Successive terms in these majorants and their derivatives have ratios bounded by $22t$. Adding the isolated term $\eta^2\tau^3/3$ gives $|R|<1/500$ and $|R'|<1/100$ on $0\le\tau\le0.501$. The normalized gap therefore decreases strictly across this interval. It is positive at $\tau=0.499$ and negative at $\tau=0.501$, and its first crossing is simple.
+
+At $h=\eta=1/100$, exact rational Laplacian powers through order eight and the gap truncation bound $48(11t)^9/9!$ give $0.000049999<t_{\mathrm{first}}<0.000050001$. At the wider endpoints $t=0.0000499$ and $t=0.0000501$, the trace gap is above $10^{-19}$ and below $-10^{-19}$, respectively. The opposite orderings remain distinguishable with an absolute error of up to $5\cdot10^{-20}$ on each individual heat-trace reading. [Rational replay of the four endpoint readings and heat remainder](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774671)
+
 Changing the scalar diffusion weight of a single edge changes the number of crossings. Choose the path B dual edge joining the four-simplices $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ and raise its weight from $1$ to $1+\varepsilon$. On the same equilateral triangulation this adds $\varepsilon vv^{\mathsf T}$ to the diffusion operator, where $v$ is the difference of the two coordinate vectors. The unweighted heat-trace gap starts at order six with term $(7/20)t^6$. The weighted gap has slope $-2\varepsilon$ at $t=0$ because the Laplacian trace increases by $2\varepsilon$. For $0<\varepsilon\le 10^{-6}$, rational interval bounds give exactly two simple crossings. Path A leads first, path B leads in between, and path A leads again at late times. The early crossing is asymptotic to $(40\varepsilon/7)^{1/5}$ as $\varepsilon\to 0^+$. At $\varepsilon=10^{-6}$ it lies in $(0.08,0.12)$. The later crossing lies in $(2.9,3)$ throughout this weight range. [Rational certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2532#issuecomment-7243909959)
 
 **Swapping diffusion weights on one triangulation.** To reconstruct path A, start from the $12$-simplex sphere above and subdivide $\{0,1,2,4,5\}$, $\{0,1,2,4,6\}$, and $\{0,1,2,5,7\}$ in that order, inserting vertices $7,8,9$ with one $1\to5$ move each. Take dual edge $u$ between $\{0,1,2,5,6\}$ and $\{0,1,2,5,9\}$ and edge $v$ between $\{0,1,2,4,7\}$ and $\{0,1,2,4,8\}$. Also write $u,v$ for the corresponding differences of endpoint basis vectors. Give $L_+$ weights $3/2,1/2$ on these two edges in that order, and swap those weights for $L_-$. All other edge weights equal $1$. The two assignments have the same multisets of edge weights and weighted vertex degrees.
@@ -92,6 +122,31 @@ $$
 $$
 
 At $t=1/10$, an absolute error of up to $7.5\cdot10^{-7}$ on each trace reading still distinguishes which assignment has the higher trace.
+
+**The high squared-mass crossing at weak bias (rational calculation).** Use the equal-valence pair in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ by inserting vertex $7$ to obtain the common parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively by inserting vertex $8$, then each subdivides $\{0,1,2,5,7\}$ by inserting vertex $9$. Label each child of the final subdivision by the old vertex it omits. In path A, set the weight of the dual edge joining children $7$ and $5$ to $1+h^2+\eta h^5$, and that of the edge joining $2$ and $1$ to $1-h^2$. All other edges have weight $1$. For $0<h,\eta\le 1/100$, the largest squared mass $x$ at which the Gaussian weights of a single scalar coincide satisfies
+
+$$
+-\frac{3\eta}{10}< hx-\left(\frac{2}{\eta}-6h+2h^3\right)<-\frac{\eta}{5}.
+$$
+
+Set $P_\eta=\det(xI+L_{A,\eta})$ and $Q=\det(xI+L_B)$. Both determinants are positive, so the sign of $Q-P_\eta$ gives the scalar weight ordering of A relative to B. The rank-one update gives $P_\eta=P_0+\eta(P_1-P_0)$. Put $y=1/(hx)$ and divide $Q-P_0$ and $P_1-P_0$ by $x^{24}h^6y$ to obtain polynomials $N,D$. The weights coincide where $N-\eta D=0$.
+
+Newton's recurrence reproduces the coefficients. Add $a,b$ to the two edge weights in A and write the coefficient of $s^k$ in $\det(I+sL)$ as $p_k+a u_k+b v_k+ab m_k$. Write $q_k$ for the corresponding coefficient in B. Compute each set of coefficients from the power traces at $(a,b)=(0,0),(1,0),(0,1),(1,1)$ and take differences. The recurrence starts at $e_0=1$ and reads $k e_k=\sum_{j=1}^k(-1)^{j-1}\operatorname{tr}(L^j)e_{k-j}$. Substituting $s=hy$ gives
+
+$$
+\begin{aligned}
+[y^{k-1}]N&=(q_k-p_k)h^{k-6}+(v_k-u_k)h^{k-4}+m_k h^{k-2},\\
+[y^{k-1}]D&=u_k h^{k-1}-m_k h^{k+1},\qquad 1\le k\le23 .
+\end{aligned}
+$$
+
+The coefficients of the negative powers vanish. With $N=4y+432hy^2+O(y^3)$ and $D=2+(228h-4h^3)y+O(y^2)$, put $A_0=N/y$, $c=-6h+2h^3$, $B_0=(A_0-2D)/y$, and $E=(B_0-cA_0)/y$. Each polynomial division has zero remainder. At a crossing $\eta=yA_0/D$, which gives
+
+$$
+\frac{hx-2/\eta-c}{\eta}=\frac{ED}{A_0^2}.
+$$
+
+On the closed rectangle $0\le h\le1/100$, $0\le y\le3/500$, collect like powers in each polynomial, bound each monomial using its endpoint values, and sum. This gives $3.999<A_0<4.03$, $1.999<D<2.02$, and $-2.03<E<-1.99$. These rational bounds give the stated error. The same method gives $\partial_y(N-\eta D)>3$. The gap equals $-2\eta$ at $y=0$ and exceeds $0.003$ at $y=3/500$, so the unique simple root in this interval gives the largest $x$. At $h=\eta=1/100$, direct determinant differences at the two ends of $(19993.7002,19993.8002)$ are positive and negative respectively, bracketing the crossing. [Rational resolvent, mass brackets and dyadic tolerance replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774671)
 
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
@@ -175,6 +230,14 @@ Around a triangular hinge, use the same hinge edge in every ratio. All factors c
 On the covering lattice, assign the squared length $r^{\min(u_1,v_1)}$ to edge $\{u,v\}$, where $r=101/100$. In each coordinate-chain 4-simplex based at $b$, divide by $r^{b_1}$. The local squared lengths take values $1$ and $r$, and all four edges from the chain's initial vertex have value $1$. Relative to the equilateral Gram matrix $G_0=(I+J)/2$, the perturbation has absolute row sums at most $3(r-1)/2$. Since the smallest eigenvalue of $G_0$ is $1/2$, the quadratic forms satisfy $G\ge(1-3(r-1))G_0$. It follows that $\chi_\sigma\ge(5/16)(97/101)^4>1/4$. The two simplices share the original edge values on the cover, so the two normalized restrictions to the tetrahedron are proportional.
 
 Start with coordinate order $(1,2,3,4)$ and cross the face opposite the first vertex. This advances one cube in the first direction and changes the order to $(2,3,4,1)$. Three adjacent swaps within the new cube restore the starting order. Each group of four crossings has product $r$. Four groups return to the initial simplex of the periodic lattice with product $(101/100)^4=1.04060401$. Thus the shapes agree up to scale on every shared tetrahedron and close around every hinge, yet admit no single periodic squared-edge metric.
+
+**Local ratio tolerance and transverse squared-edge spread (hand derivation and exact enumeration, `ARGUED / NUM`).** Allow a multiplicative tolerance $F$ for each ordered pair of edges in a simplex by imposing $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$. Here $L$ is one periodic squared-edge metric with positive-definite simplex Gram matrices and $\chi_\sigma\ge1/16$. Put $u=F/r$. Let $E$ be the set of $1536$ edges that step along one or two transverse axes. The maximum of $L_e/L_f$ over all admissible metrics $L$ and ordered transverse edge pairs $(e,f)\in E^2$ is $u^{11}$ throughout $r^{1/6}\le u\le r^{1/3}$. At each $u>r^{1/3}$, a common bound strictly below $u^{11}$ applies to every such transverse pair.
+
+Each ordered comparison gives an arc from $e$ to $f$ with factor $r^ku$, where $k\in\{0,1,2\}$. Along a path the intermediate squared lengths cancel, so $n$ steps with total exponent $m$ give the upper bound $r^mu^n$. Translation and transverse permutations leave two source types, origin edges stepping along one or two transverse axes. With integer arc weights $1+6k$, their largest shortest distances to transverse targets are $10$ and $11$, respectively. The associated paths therefore bound every transverse ratio by $u^{11}$ at $u\ge r^{1/6}$.
+
+With weights $1+4k$, the two source types have respectively $0$ and $14$ transverse targets at shortest distance $11$. Every other target has a path with $n+4m<11$, which stays strictly below $u^{11}$ at $u\ge r^{1/4}$. For the $14$ tied targets, record the fewest steps $n$ for each total exponent $m$ by searching up to $m\le4$. Each has an $11$-step path with $m=0$ and a $5$-step path with $m=2$. Every path satisfies $n+3m\ge11$ at $u=r^{1/3}$, including paths beyond the exponent budget. Thus all $14$ targets tie at that endpoint, and the shorter path gives the strict bound $r^2u^5$ above it. One such pair is $s=\{(0,0,0,0),(0,1,1,0)\}$ and $t=\{(3,0,2,2),(3,1,3,2)\}$.
+
+Set $L_e$ to the reciprocal of the minimum path factor from $s$ to $e$. The shortest-path inequality gives every comparison. Every path to $t$ satisfies $n\ge11$ or $3m\ge11-n$, so $L_s/L_t=u^{11}$ throughout $r^{1/6}\le u\le r^{1/3}$. With weights $1+3k$, the largest shortest distance from $s$ to the $3840$ edges is $13$. Throughout the interval this gives $a\le L_e\le1$ with $a=r^{-5}$. Replacing all off-diagonal entries of a simplex's squared-distance matrix by $(1+a)/2$ gives a difference matrix with absolute row sums at most $2(1-a)$. On the zero-sum subspace of the five vertex coordinates, the squared-distance matrix times $-1/2$ gives a Gram form with least eigenvalue at least $(5a-3)/4>0$. The basis of four vertex differences multiplies the determinant by $5$. Hence $\chi_\sigma\ge(5/16)((5a-3)/2)^4>1/16$. An independent dyadic interval replay at the right endpoint checked $614400$ ordered comparisons and the positive Gram matrices and shape bound of all $6144$ simplices.
 
 With the bare gravitational weight held fixed, how does the mean four-volume respond to a constant shift $b$ in the matter energy density? On the $4^4$ lattice above, take $\beta=0$ and retain only the dimensionless shape bound, squared-edge Lebesgue measure, and a mixture of positive cosmological coefficients. Scaling all $3840$ squared edge lengths by $a>0$ multiplies the four-volume by $a^2$ and the measure by $a^{3840}$. The shape-restricted region of volume below $v$ thus has measure proportional to $v^k$, with $k=1920$. At fixed $\lambda>0$ the normalized volume density is proportional to $v^{k-1}e^{-\lambda v}$, with mean $k/\lambda$.
 

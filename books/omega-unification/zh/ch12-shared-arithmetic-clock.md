@@ -469,11 +469,46 @@ $$
    在黎曼假设下，固定参考纵坐标 $s>0$，若概率分布在开间隙 $|r^2-s^2|<h$ 上无质量，$0<h\le1$，那么精确匹配前 $m$ 个刻度必有
    $$
    m\le C_s\bigl(1+\log(1/h)\bigr)^\beta,\qquad
-   \beta=1+\frac{1259}{625\pi}.
+   \beta=1+\frac{2.010707}{\pi}.
    $$
-   常数 $C_s$ 对候选权重与支撑统一。对固定分界 $9$ 的三窗模型，若第二钟在参考点有固定角缺口 $\cos(\omega As)\le\cos(\pi/16)-\eta$，其中 $\omega=\arccos(1-804/1734)-\arccos(1-244/1734)$，取 $h=\min\{1,s\eta/[2(1+\omega A)]\}$。于是这类尺度上的长前缀精确匹配要求 $A\ge\exp(c_{s,\eta}m^{1/\beta})$。无固定角缺口时，统一的必要尺度仍属开放问题。 [三窗角限制](ch13-winding-ladder-and-joint-vacuum.md)
+   常数 $C_s$ 对候选权重与支撑统一。对固定分界 $9$ 的三窗模型，若第二钟在参考点有固定角缺口 $\cos(\omega As)\le\cos(\pi/16)-\eta$，其中 $\omega=\arccos(1-804/1734)-\arccos(1-244/1734)$，取 $h=\min\{1,s\eta/[2(1+\omega A)]\}$。于是这类尺度上的长前缀精确匹配要求 $A\ge\exp(c_{s,\eta}m^{1/\beta})$。 [三窗角限制](ch13-winding-ladder-and-joint-vacuum.md)
 
-   有理分离函数含因子 $h^2-(r^2-s^2)^2$，在目标间隙外非正。在不超过高度 $T$ 的其余不同参考纵坐标处放平方零点，并用交错极点块控制尾部。对一块极点索引 $J$，滤子为在 $s$ 归一的 $(\sin(\sum_{j\in J}\arctan(r/j))/r)^2$。它在 $r^2$ 中为有理函数，极点简单，因为各块用互不相交的索引。每组 $10003$ 块的交错正弦乘积将每块平均调和成本压到 $2.0144/T$，并在 $r>T$ 给出每块 $e^{-2}(T/r)^2$ 的尾部因子。零点计数与分部求和给出其余尾部预因子的对数上界 $(2/\pi)T\log T+O_s(T)$。取 $T$ 至少为 $\log(1/h)$，用 $(1/\pi)T\log T+O_s(T)$ 块压住负尾部，最后一个极点量级至多 $T^\beta$。部分分式展开将分离函数写成相应前缀的刻度与常数的线性组合。 [OmegaMath 累计零点计数](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.lean#L128)
+   有理分离函数含因子 $h^2-(r^2-s^2)^2$，在目标间隙外非正。在不超过高度 $T$ 的其余不同参考纵坐标处放平方零点，并用交错极点块控制尾部。取有限列正整数乘数 $d_i$，记其长度为 $N$，平均值为 $\bar d=N^{-1}\sum_i d_i$，且令
+   $$
+   C(\mathbf d)=e\bar d\,\sup_{\theta\in\mathbb R}
+   \left(\prod_{i=1}^N\frac{|\sin(d_i\theta)|}{d_i}\right)^{1/N},
+   \qquad C_*=\inf_{\mathbf d} C(\mathbf d).
+   $$
+   对任意 $c>C_*$，先固定一列满足 $C(\mathbf d)<c$ 的乘数。把连续的极点索引分成若干段，每段给第 $i$ 块分配 $d_i$ 对对称索引。当调和和达到 $Nc/T$ 时结束一组 $N$ 块。每组的末索引至少以公比 $e^{Nc/T}$ 增长，故超出定额的调和和总量有统一上界。对充分大的 $T$，当 $r>T$ 时，一组在 $s$ 归一的平方滤子 $(\sin(\sum_{j\in J_i}\arctan(r/j))/r)^2$ 的乘积至多为 $e^{-2N}(T/r)^{2N}$。每个平方滤子在 $r^2$ 中为有理函数，各块索引互不相交，所以极点简单。
+
+   零点计数与分部求和给出其余尾部预因子的对数上界 $(2/\pi)T\log T+O_s(T)$。取 $T$ 至少为 $\log(1/h)$，用 $(1/\pi)T\log T+O_s(T)$ 块压住负尾部。最后一个极点的阶为 $O(T^{1+c/\pi})$，常数依赖选定的乘数列与 $s$。部分分式展开将分离函数写成相应前缀的刻度与常数的线性组合。 [OmegaMath 累计零点计数](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.lean#L128)
+
+   成本满足
+   $$
+   2e^{1/(2870000000\pi)}
+   \le C_*\le\frac{48597724283}{351982350720}
+   e^{21431953643/8001504000}<2.010707.
+   $$
+   上界取整数节点间的正差作乘数。Vandermonde 矩阵的 Hadamard 不等式给出依赖这些差值算术平均与几何平均之比的上界。在 $[0,1]$ 上按密度 $347/2520+(31/4)v-30v^2+117v^3-167v^4$ 抽取节点，其中 $v=x(1-x)$。对该比值取对数后用 Jensen 不等式，再用有理节点逼近选定构型。
+
+   下界先把乘数归一到均值一，再由圆盘上的 $N$ 阶 Schwarz 不等式得 $C\ge2$。若一列成本趋于 $2$，调和平均值性质使 Schwarz 商的归一对数在上半圆盘趋于零。沿虚轴取极限，得到归一乘数的弱极限 $D$ 满足 $\mathbb E[yD\coth(yD)]=\sqrt{1+y^2}$。双曲余切的部分分式决定 $D/\pi$ 的各阶偶矩。Möbius 反演给出 $[0,1]$ 上具有相应加权矩的唯一测度，其密度在 $2/41$ 附近为负。为量化这一矛盾，用局部支撑于倒数区间附近的平滑函数作 Möbius 加权和，检验每个有限正弦乘积的正实零点。Jensen 公式控制大乘数的贡献，Green 恒等式用 $\log(C/2)$ 控制零点测度的偏差。精确成本与指数 $1+C_*/\pi$ 下的固定缺口界仍然开放。
+
+   无固定角缺口时，黎曼假设仍给出统一必要界。令 $\omega_1=\arccos(1-724/1734)-\arccos(1-244/1734)$，令 $\omega_2=\omega$ 为上面的第二钟频率。一个含二十四项的余弦和在允许角域 $|x|,|y|\le\pi/16$、$|x-y|\le0.215915$ 上严格为正。每项写作 $c_p\cos(px-qy)$，其中 $q$ 是最接近 $37p/42$ 的整数。模态指标与系数按同一顺序排列为
+   $$
+   \begin{aligned}
+   p={}&(17,25,42,59,67,84,101,109,126,143,151,168,\\
+       &185,193,210,227,235,252,269,277,294,311,336,353),\\
+   c={}&(28,-34,26,-55,59,-38,71,-73,44,-77,77,-44,\\
+       &71,-69,37,-55,50,-24,31,-26,8,-3,1,-1).
+   \end{aligned}
+   $$
+   闭角域的区间计算给出大于 $1$ 的下界。最大物理频率为 $\Lambda=277\omega_1-244\omega_2\approx0.0144717411546221$。对和式中每个非零频率应用一致 Landau 界，零点计数随后给出参考纵坐标 $6<s\le V$，其检验值低于允许下界的一半，其中 $V=O(e^{\Lambda A/2}(1+A)^2)$。有界导数在平方半径上给出与 $(1+A)^{-1}$ 成正比的排除间隙。
+
+   取 $T$ 为 $V(1+\log V)^2$ 的足够大固定倍数。由间隙大小控制不超过 $2V$ 的零点因子，其对数尾界贡献为 $O(T)$。其余零点给出与固定 $s$ 相同的首项 $(2/\pi)T\log T$。极点滤子中的 $s/T$ 一致趋于零，归一误差由严格余量 $c>C(\mathbf d)$ 吸收。由 $\log m\le\beta\log T+O(1)$ 得
+   $$
+   A\ge\frac{2}{\beta\Lambda}\log m-\frac8\Lambda\log\log m-O(1).
+   $$
+   $\log m$ 的系数大于 $84.2670$。该界对长精确前缀的尺度与概率权重统一。最优统一增长率仍开放。 [OmegaMath 一致 Landau 估计](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572)
 
    在书中尺度 $A_0=2{,}903{,}600{,}000$ 附近的 $|A-A_0|\le0.004$ 上，前二十九项的最大误差严格大于 $1.8\times10^{-38}$，前三十项的下界为 $3.9\times10^{-38}$。令 $z=r^2$、$a_i=\gamma_i^2$、$h=5\times10^{-8}$。第二只钟排除 $[a_1-h,a_1+h]$，故 $(h^2-(z-a_1)^2)\prod_{i=2}^9(z-a_i)^2/\prod_{j=1}^m(z+j^2)$ 在允许支撑上非正。将其写成读数核各减一的线性组合，用参考期望除以系数绝对值之和，即得误差下界。[OmegaMath 傅里叶唯一性](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Analysis/FourierTestSeparation.lean#L29)
 

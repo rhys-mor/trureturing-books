@@ -113,6 +113,17 @@ These rank conclusions use the full matrix with labeled ports. When the coupling
 
 The full responses require one and two hidden states, respectively. The displayed couplings give the upper bounds. In any self-adjoint realization the residue at zero is $B^*P_0B$, where $P_0$ projects onto the zero eigenspace of the hidden block. Its rank bounds the dimension of that eigenspace from below. At $x=1$, the unit probe $(1,i)/\sqrt{2}$ gives readings zero and $1/16$. The relative phase makes the missing part of the response measurable.
 
+An instrument that reports only the unordered eigenvalues at each frequency loses the correspondence between ports across frequencies. Set $A=0$ and fix the known poles $-1/2,1/2$. Denote the residues at these poles by $R_-,R_+$. Both responses have diagonal residues, with the entries for the two ports listed below.
+
+| Response | $R_-$ | $R_+$ |
+|---|---|---|
+| $S$ | $(3/32,0)$ | $(0,1/24)$ |
+| $\widetilde S$ | $(5/128,7/128)$ | $(7/384,3/128)$ |
+
+Divide the residues by $z+1/2$ and $z-1/2$, respectively, and add. At $z=1$ both responses have diagonal entries $(1/16,1/12)$ in that order. At $z=2$ the entries of $S$ are $(3/80,1/36)$, and those of $\widetilde S$ are in reverse order. The residue traces agree at each pole, so the response traces agree at every frequency where they are defined. At a third frequency, $z=3$, the determinant difference $\det\widetilde S(3)-\det S(3)=1/67200$ distinguishes the unordered eigenvalues.
+
+The full response has residue $B^*P_tB$ at each pole, where $P_t$ is the hidden spectral projection there. The eigenspaces at different poles are orthogonal, and each has dimension at least the rank of its residue. Conversely, each positive diagonal entry needs just one hidden state at its pole, with coupling given by the square root of that entry. The minimum hidden dimensions are therefore $1+1=2$ and $2+2=4$. Both total residue traces are $13/96$, so each full matrix has norm at most $1/2+\sqrt{13/96}<1$.
+
 When only the readings are given, we must also decide whether such a realization exists. Write $G$ for the block matrix above, $C=M_0-M_2$ and $D_1=M_0-M_1$. First check that the three moments are self-adjoint, $G\succeq0$, $C\succeq0$ and $\ker C=\ker M_0$. The last two tests follow from $C=Y^*(I-H^2)Y$. Let $C^\dagger$ invert $C$ on its range and vanish on its kernel. On the full visible space the two endpoint conditions are
 
 $$
