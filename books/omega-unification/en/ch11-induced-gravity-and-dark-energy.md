@@ -601,6 +601,35 @@ $$
 $$
 Since $0<q^t<q$ and the variance is strictly positive, $m^2<b<qm$. The equation has a unique $r_2\in(0,q)$ with $r_2\ne r_1$ exactly when $r_1>b/m$ or $r_1<(qm-b)/(q-m)$. The inverse cutoff ranges are $(1,v_{\mathrm a})$ and $(v_{\mathrm b},\infty)$, with $v_{\mathrm a}\approx3.24163927$ and $v_{\mathrm b}\approx4.15533504$. For example, $v_1=2$ has the unique partner $v_2\approx4.51648070$. The two spectra's heat slopes there differ by about $6.76623\times10^{-5}$. One slope reading with absolute error at most $3.38\times10^{-5}$ distinguishes the spectra. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7245342426)
 
+**Residual ambiguity with two proper-time integrals fixed (hand derivation and interval calculation in the reduced model).** Fix the inverse cutoff at $1$ and take nine squared masses $z_i=m+(i-4)h$, where $0\le i\le8$ and $0<h<m/4$. Set the bare vacuum term to zero and use the same positive real weights in the heat trace $H(t)$ and the integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. For sufficiently small $h$, there is a five-layer spectrum and a four-layer spectrum, each of total weight $27$, with the same readings $H(1)$ through $H^{(4)}(1)$ and the same $J_0,J_1$. Write $\Delta J_2(h)>0$ for their difference in the third integral. At a squared-mass midpoint $m_*$ with $3.8035896123922123893744968<m_*<3.8035896123922123893744971$,
+
+$$
+\Delta J_2(h)=h^8\bigl(C_*+D_*h^4+O(h^6)\bigr),\qquad
+\frac{\Delta J_2(h)}{\Delta J_2(h/2)}
+=256+\frac{240D_*}{C_*}h^4+O(h^6).
+$$
+
+Here $C_*\approx7.842479186\times10^{-6}$, $0.0000063828762366<D_*<0.0000063828762374$, and $195.33240196<240D_*/C_*<195.33240200$. The ratio approaches $256$ from above, and its deviation shrinks by a factor of about $16$ at each halving. Solving for the spectral weights directly at $h=1/192$ gives $\Delta J_2(h)\approx4.246621414\times10^{-24}$. The integral $J_1$ uses the heat-trace weights. The physical Newton term uses the couplings of the individual species.
+
+Put $x=e^{-ht}$ and $q=e^{-h}$. Use the weight differences as coefficients of $P(x)$, so the heat difference is $e^{-(m-4h)t}P(x)$. The total weight and five heat readings force the factor $(x-1)(x-q)^5$ in $P(x)$. Write the remaining quadratic factor as $xh^2R_h(t)$, where
+
+$$
+\begin{aligned}
+R_h(t)&=\frac{2(\cosh(ht)-1)}{h^2}+b_h\frac{\sinh(ht)}{h}+a_h,\\
+d\nu_h(t)&=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}{h}
+             \left(\frac{2\sinh(h(t-1)/2)}{h}\right)^5dt .
+\end{aligned}
+$$
+
+Matching $J_0,J_1$ makes $R_h$ orthogonal to $1,t$. The positive density gives strictly positive covariance of $t$ and $\sinh(ht)/h$, so the two equations determine $a_h,b_h$ uniquely. Orthogonality forces at least two sign changes of $R_h$ on $t>1$, giving the quadratic factor exactly two roots in $0<x<q$. All eight roots are positive, so the coefficients alternate in sign. Evaluating at $-1$ gives their absolute sum. Normalizing the positive and negative parts separately to total weight $27$ gives
+
+$$
+\frac{\Delta J_2(h)}{h^8}=
+\frac{27\int_1^\infty t^2R_h\,d\nu_h}{(2\cosh(h/2))^5(4-a_hh^2)}.
+$$
+
+On $|h|\le r<m/4$, a polynomial times $e^{-(m-4r)t}$ dominates the integrand and its derivatives through order six. The expression is even in $h$. Expanding the two orthogonality conditions at powers $h^0,h^2,h^4$ therefore uses the same two-by-two moment matrix of $d\nu_0=e^{-mt}(t-1)^5t^{-2}\,dt$ at each order. Substituting the coefficients into the normalization formula reduces the calculation to the first nine moments of $d\nu_0$, which integration by parts and the alternating series for $E_1(m)$ bound. Interval arithmetic gives opposite signs of the quadratic coefficient at the endpoints of a narrower interval inside the displayed bounds and a strictly decreasing ratio of that coefficient to the leading term across the interval. This identifies a unique local zero $m_*$. Enclosing the quartic coefficient over that midpoint interval gives the bounds on $D_*$.
+
 **Vacuum and heat trace at different cutoffs (hand derivation, `ARGUED`).** Take two positive spectra with the same known positive total weight, zero bare vacuum term and squared masses in $[0,Z]$, where $0<Z<\infty$. Can a vacuum reading $F(u)$ at $u>0$ and a heat trace $H(v)$ at a different $v>0$ identify a single reference layer? Normalize the total weight to one and set $x=e^{-vz}$, $a=e^{-vZ}$ and $f(x)=B(u,-\log(x)/v)$. The heat trace gives the mean of $x$ and the vacuum reading gives the mean of $f(x)$. When $f$ is strictly convex, equality in Jensen's inequality identifies a single layer. The sharp condition for identifying **every** single layer is
 
 $$
@@ -665,6 +694,21 @@ $$
 $$
 
 The coefficients alternate in sign in mass order, sum to zero and have absolute sum $54$. Substituting $X=q^u$ and multiplying by $e^{-u/2}$ gives a heat-trace difference that has the required zeros. Interval arithmetic gives an $F(1)$ gap of about $9.61477809808\times10^{-6}$ and a heat-trace gap at inverse cutoff $3$ of about $2.41679646941\times10^{-5}$. A single $F(1)$ reading with absolute error at most $4.8\times10^{-6}$ distinguishes this pair. For a reading of $H(3)$, an error of up to $1.2\times10^{-5}$ still distinguishes them. [Proof and reproduction](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7244653679)
+
+**Controlling the spacing correction with the squared-mass midpoint (hand derivation and interval calculation in the reduced model).** Fix the inverse cutoff at $1$ and take squared masses $z_i=m+(i-4)h$ with $i=0,\ldots,8$ and $0<h<m/4$. Set the bare vacuum term to zero and use the same positive real weights in the heat trace $H(t)$ and the proper-time integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. For sufficiently small spacing, the grid supports two positive spectra of total weight $27$ each that agree in the heat derivatives of orders $0$ through $4$ at $1$ and in $J_0,J_1$. The centered moment equations give a positive difference in their third integral,
+$$
+G(m,h)=h^8\bigl(C(m)+B(m)h^2+D(m)h^4+O(h^6)\bigr).
+$$
+The remainder is uniform near the midpoint $m_*\approx3.803589612392212389374497$ where $C>0$ and $B/C$ has a simple zero. The integral kernel and its spacing derivatives have a common exponentially decaying bound there. [Positive-spectrum construction and moment equations](https://github.com/the-omega-institute/trureturing-books/blob/7833d8d3d269b1a5b1e5e3648f8bcc8086000989/books/omega-unification/en/ch11-induced-gravity-and-dark-energy.md#L562-L588)
+
+Compare spacings $h$ and $h/2$ with a single squared-mass midpoint $m(h)=m_*+\lambda h^2$ for both gaps. Put $b=B/C$ and $d=D/C$. Division of the truncated series gives
+$$
+\frac{G(m,h)}{256G(m,h/2)}
+=1+\frac{3}{4} b(m)h^2+\left(\frac{15}{16}d(m)-\frac{3}{16}b(m)^2\right)h^4+O(h^6).
+$$
+Substitution gives $b(m(h))=b'(m_*)\lambda h^2+O(h^4)$, so the halving ratio is $256+K(\lambda)h^4+O(h^6)$, where $K(\lambda)=240d(m_*)+192b'(m_*)\lambda$. Using the moment derivative recurrence $M_j'(m)=-M_{j+1}(m)$ over the midpoint bracket gives $195.33240196<K(0)<195.33240200$ and $-112.55860971<K'(\lambda)<-112.55860968$. Dividing the underlying intervals locates the unique cancellation detuning at $1.7353839256<\lambda_*<1.7353839262$. The third-integral gap remains eighth order.
+
+At $\lambda=1$ and $\lambda=2$ the halving ratios approach $256$ from above and below, respectively. Solving directly for the spectral weights at $h=1/192,1/384,1/768$ reproduces the signs and gives extrapolated values near $82.77379229$ and $-29.78481741$ for the ratio deviations divided by $h^4$.
 
 **An exceptional inverse cutoff for eight positive squared masses (hand derivation, `ARGUED`).** Set the bare vacuum term to zero and fix eight squared masses $z_i=1/2+i\log(3/2)$, $0\le i\le7$, in $[1/2,4]$. Take the same known total weight in both spectra. Measure derivatives of $H$ of orders $0$ through $4$ at inverse cutoff $1$ and one later heat value $H(v)$, $v>1$. On this fixed grid, adding $F(1)$ determines the layer weights uniquely except at one location $v_*$. There, two spectra of positive real weights, each occupying four layers and totaling $27$, can match all seven readings exactly.
 

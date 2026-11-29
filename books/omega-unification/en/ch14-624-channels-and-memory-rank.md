@@ -109,6 +109,10 @@ hidden states. The block matrix is the Gram matrix of the columns on the right. 
 
 For a two-port example, take $A=0$, give $H$ the four diagonal entries $t=\pm1/2,\pm1/4$, and take the corresponding rows of $U$ to be $(1,t)/8$. Then $\|B\|\le\sqrt{27/16}/4<1/2$, so the full system is strictly contractive. The columns of $[U,HU]$ are $1,t,t,t^2$ evaluated at four points and divided by $8$, giving rank exactly three. All four lines have nonzero residues, yet three hidden states suffice to retain the three clocks and the given fourth reading.
 
+These rank conclusions use the full matrix with labeled ports. When the couplings can be complex, measuring the quadratic form on every real vector can still lose rank information. Set $A=H=0$ and take the couplings $B_1=(1,i)/4$ and $B_2=I_2/4$. At any nonzero real frequency $x$, the responses are $S_j(x)=B_j^*B_j/x$. Every real vector $(a,b)$ gives the same reading $(a^2+b^2)/(16x)$ in both systems. The squared coupling norms are $1/8$ and $1/16$, so both self-adjoint block matrices have norm strictly less than one.
+
+The full responses require one and two hidden states, respectively. The displayed couplings give the upper bounds. In any self-adjoint realization the residue at zero is $B^*P_0B$, where $P_0$ projects onto the zero eigenspace of the hidden block. Its rank bounds the dimension of that eigenspace from below. At $x=1$, the unit probe $(1,i)/\sqrt{2}$ gives readings zero and $1/16$. The relative phase makes the missing part of the response measurable.
+
 An instrument that reports only the unordered eigenvalues at each frequency loses the correspondence between ports across frequencies. Set $A=0$ and fix the known poles $-1/2,1/2$. Denote the residues at these poles by $R_-,R_+$. Both responses have diagonal residues, with the entries for the two ports listed below.
 
 | Response | $R_-$ | $R_+$ |
