@@ -79,6 +79,8 @@ $$
 
 长度为 0、1、2、3 的档案中，最大与最小兼容累计代价之差依次为 0、1、3、5。三步后所有执行均处于状态 0，往后每步都给各自的累计代价加 1。对每份档案取兼容代价的中点并向上取整，误差至多为 3。三步时从状态 3 和 1 出发的累计代价分别为 10 和 5，因而半径 2 不够。
 
+用相邻长度的最大、最小代价差来检查重复累积时，还要查看同步可达的后继对。仍取四个状态，让唯一的动作保持读数不变，沿 $0\to1\to2\to1$ 移动并让 3 留在原处。允许从 0 或 3 出发，每步代价为 1，从 2 离开时为 4。从初态对 $(0,3)$ 出发，长度至多为 3 和至多为 4 的档案给出相同的代价差上下界 0 和 3。从一步后到达的 $(1,3)$ 出发，最大代价差却从 3 增到 6。每次沿 $1\to2\to1$ 绕行时，另一条执行一直停在 3，代价差再增 3，因此不存在有限的统一误差半径。
+
 在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="有限维可观测克雷洛夫子空间的严格增长次数界与永久稳定性" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
