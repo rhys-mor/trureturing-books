@@ -248,6 +248,29 @@ The least squared-norm defect $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ is $1/
 The calculation uses integers. Write a factor as $(a+bi)/d$ with $1\le d\le28$ and $\gcd(a,b,d)=1$. The numerator ranges are $493d\le725a\le557d$ and $468d\le725b\le532d$. For factors $(a+bi)/d$ and $(c+ei)/f$, the defect has numerator $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$ and denominator $(df)^2$. A positive defect at most $1/648^2$ requires $648\le df\le784$, so that integer must equal $1$. The eleven unordered denominator pairs in this range yield just the factor pair above with numerator $1$. Of the seven unordered pairs with squared norm exactly $1$, six give $i$ and one gives $(36+323i)/325$. These products have largest coordinate errors $41/841$ and $16951/273325$, respectively. Thus with the same factor bounds, $41/841$ is the first output tolerance that allows exact unit norm. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243061281)
 :::
 
+::: {.example #ex-ch08-strict-midpoint-grid title="The least shared denominator at a tighter quaternion midpoint tolerance"}
+The exact-product condition also gives a sharp denominator threshold at the Chapter 7 midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Choose distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$. Let $E$ be the largest absolute difference between any of the eight factor coordinates and its corresponding coordinate in $P$. Let $B$ be the least positive integer clearing all eight coordinates.
+
+At $E=17438/17453975$, one pair has shared denominator $17453975$. Requiring $E<17438/17453975$ raises the least shared denominator to $17467275$, attained by a unique ordered pair.
+
+$$
+\begin{aligned}
+z&=(7668184,12593877,8370064,4200112)/17467275,\\
+w&=(7702996,12582459,8366852,4176968)/17467275.
+\end{aligned}
+$$
+
+The maximum coordinate error of this pair is $3488/3493455$. To check minimality, write the relative quaternion in lowest terms as $\bar Pz=T/D=(D-s,V)/D$ with $D>0$, and set $X=25P$. The numerators of $z,w$ over $25D$ are $XT,\bar TX$. If a prime $p\ne5$ divides the denominator and all coordinates of both numerators, then $p\mid D$ and $X\bar X=625$ force $p$ to divide all coordinates of $T$. For $p=5$, the identity $XT+\overline{\bar TX}=22T$ gives $5$ as a divisor of every coordinate of $T$, and $\lVert T\rVert_2^2=D^2$ gives $5\mid D$. Both cases contradict lowest terms, so $B=25D$.
+
+Under the trial cap $B\le17500000$, the bounds $\lVert z-P\rVert_2^2=2s/D\le4E^2$ and $E<1/1000$ give $s<2$. Distinctness forces $s>0$, so $s=1$ and $q=\lVert V\rVert_2^2=2D-1$ is odd with $999999\le q\le1399999$. Set $b=(18,12,6)$. The largest absolute error numerator on the grid $25D$ is
+
+$$
+C(V)=\max\{11+|b\cdot V|,\ \max_{1\le j\le3}(|(b\times V)_j-b_j|+11|V_j|)\}.
+$$
+
+Write $V=(x,y,u)$ and sweep $-1183\le x,y\le1183$. For each $x,y$, use $C(V)\le17483$ to restrict $u$ to the intersection of four integer intervals. Check the odd squared-norm condition and $17453975C(V)<25D\cdot17438$ at $D=(q+1)/2$. These integer tests leave $19$ triples, with the least $D=698691$ attained only at $V=(519,146,1052)$. The equality case above is given by $V=(520,146,1051)$.
+:::
+
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
 What if an external comparison or classical benchmark demands rational approximations to the radian constant $\pi$ at an arbitrary observer precision $\varepsilon_{\mathrm{self}}$? One still never needs to postulate a completed transcendental real number $\pi$. Rewriting homogeneous circle multiplication from [Chapter 2](ch02-homogeneous-projective-line.md) in affine tangent coordinates turns Machin's classical formula into a four-step finite rational chain and a strictly nested $\pi$-free rational bracket.
