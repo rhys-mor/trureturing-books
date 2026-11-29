@@ -25,6 +25,25 @@ $$
 
 :::
 
+The full parent spectrum in the gauge-threshold chapter gives a case where the vacuum energy changes sign. Take the one-loop mass fit at $\epsilon=1/100$ and $\alpha_{567}^{-1}=500$, with minimal coupling, zero bare terms and no hidden fields. At the electroweak-symmetric origin there are $45$ massless Weyl fermions, $4$ real Higgs components and $12$ massless gauge vectors. Use the fitted masses for the remaining matter, with all heavy matter outside the extra fives, including gauge singlets, at $gf$. Counting physical scalars and Proca vectors gives $321502$ real scalar components, $321476$ massive vectors and $796635$ Weyl components in total.
+
+As $Q\to0^+$, the massless layer has net polarization $-62$, giving positive vacuum energy. At $Q=gf/3$ the neutral vectors on the tree reverse the sign. Number the root $0$ and the children of vertex $j$ by $2j+1,2j+2$. The $29$ three-vertex subtrees rooted at $69,71,\ldots,125$ have two leaves each. Apply the same traceless Hermitian mixing matrix separately to their roots, left leaves and right leaves, and its negative transpose to the dual space. Only the edges to the parents of these subtrees change. With the gauge kinetic normalization of the gauge-threshold chapter, the squared-mass Rayleigh quotient on this entire $29^2-1=840$ dimensional space of generators is $(gf)^2/6$. The min–max principle therefore places at least that many massive vectors at or below $gf/\sqrt6$. All heavy fermions have mass at least $gf$, giving the following bound on the signed sum in the definition.
+
+$$
+\sum_k g_kE_3(m_k^2/Q^2)
+\ge -31+3\cdot840\,E_3(3/2)-2\cdot796590\,E_3(9)>95.
+$$
+
+Thus $\rho<0$ at this cutoff. In the large-$Q$ limit the full polarization count is $-307316$, giving positive vacuum energy again.
+
+Newton calibration gives a separate bound. Set $V=8\pi\rho/M_P^4$, $a=(gf/M_P)^2$ and $x=Q^2/M_P^2$. After removing the light fermions and the extra fives, $F=763440$ Weyl components have mass exactly $gf$. Retain these fermions using $E_3(y)\ge1/2-y$ and bound all bosons by $E_3(y)\le1/2$. This gives
+
+$$
+V(x)\ge\frac{241016\,x^2-4Fa x}{8\pi}.
+$$
+
+The inequality $E_2\le1$ and the massless vector contribution give $K(x)\le bx/(2\pi)$ with $b=(321502+796635)/6-8$. For any normalized positive cutoff mixture with finite second moment in $x$, Newton calibration $\langle K\rangle=1$ requires $\langle x\rangle\ge2\pi/b$. The quadratic lower bound increases strictly on this range, and $\langle x^2\rangle\ge\langle x\rangle^2$. With the fitted $gf=3.7112936\ldots\times10^{15}\,\mathrm{GeV}$ this yields $C=\langle V\rangle>1.05\times10^{-5}$. Both single cutoffs and positive cutoff mixtures thus overshoot $10^{-122}$ after Newton calibration. This calculation takes the the gauge-threshold chapter mass fit as input.
+
 Applying [@def-ou-ch11-four-layer-vacuum] directly to the **visible heavy spectrum** established in Volume II immediately reveals a massive mismatch. At the electroweak-symmetric origin, the massless Standard Model layer carries net polarization $24 + 4 - 90 = -62$, joined by 16 heavy Dirac multiplets in each of the five gauge-charge sectors (pure Dirac per-level weights $-24, -12, -12, -8, -4$ for charges $1, 4, 2, 3, 6$; combining the charge-$3$ Dirac doublet with the $16$ equal-mass heavy complex scalar doublets of $+4$ gives the merged charge-$3$ threshold weight $-4$, while the $19$-doublet variant adds $3$ further scalar doublets), and 18 neutral heavy vector layers (each carrying 12 massive Proca vectors, net $+36$; totaling $1{,}790$ visible real polarizations and signed $g = -310$ in the $16$-doublet baseline), with center-odd masses $\kappa h$ and center-even masses $R\kappa h$.
 
 Ordering all masses from lightest to heaviest makes the physical obstruction transparent: because negatively weighted fermionic layers always turn on before the positively weighted neutral heavy vectors, full-phase order-statistic enclosures guarantee that every mass prefix carries a strict polarization deficit of at least $d$. Summation by parts with $E_3(0) = 1/2$ forces $\rho \ge d Q^4/(64\pi^2)$, while bounding positive Newton terms by $E_2 \le 1$ and retaining the $-8$ contribution of the 12 massless gauge vectors yields $K \le b Q^2/(2\pi)$. Whenever $G > 0$, the dimensionless curvature satisfies $\Lambda G \ge \pi d/(2b^2)$—uniformly over **all common mass units, all dual-clock phases, and every normalized finite-fourth-moment cutoff mixture** ([visible heavy-spectrum induced gravity certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-induced-gravity-vacuum.py)):
