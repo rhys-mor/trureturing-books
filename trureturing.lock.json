@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5ad2c386f72d1b7f2996b499ab79ac4d1c9d97ea",
-  "pinned_at": "2026-11-29T01:23:05Z",
+  "commit": "f85aa3a752ba14e4ed80e6b73f8f0a5b6b6fe79d",
+  "pinned_at": "2026-11-29T01:58:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1698,14 +1698,9 @@
       "module": "D5/S3/Combinatorics/Graph/Chordal/ChordalBanachSharpFour",
       "name": "SimpleGraph.exists_chordal_banach_gain_lower_four",
       "kind": "theorem",
-      "statement_id": "sha256:f90e975bc1f06e6de7003fc93e9ae2e81640b8ab2dc4e8a28b25904e2951fc32",
-      "line": 797,
-      "signature": "theorem exists_chordal_banach_gain_lower_four (ε : ℝ) (hε : 0 < ε) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), G.IsChordal ∧ G.Connected ∧ ∃ (E : Type) (N : NormedAddCommGroup E) (S : @NormedSpace ℝ E _ N.toSeminormedAddCommGroup), letI",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:50b42f48509819883d63e8e090b8dec9a3b66ff4511e85ac1126c1bdecbf9137",
+      "line": 816,
+      "signature": "theorem exists_chordal_banach_gain_lower_four (ε : ℝ) (hε : 0 < ε) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), G.IsChordal ∧ G.Connected ∧ ∃ (E : Type) (N : NormedAddCommGroup E) (S : @NormedSpace ℝ E _ N.toSeminormedAddCommGroup), letI"
     },
     "D5/S3/Combinatorics/Graph/Chordal/ChordalUniversalLowerBound.not_subtwo_universal_chordal": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ChordalUniversalLowerBound",
@@ -1893,6 +1888,136 @@
       "statement_id": "sha256:c3543c37c6aa790f2c7b888a0c3f498ce73a440b2004abdeb346259504806d7c",
       "line": 557,
       "signature": "theorem exists_universal_core_simplicial_banach_potential {V : Type u} [Finite V] (G : SimpleGraph V) (H U : Set V) (_hUH : U ⊆ H) (hU : U.Nonempty) (huniv : ∀ u ∈ U, ∀ h ∈ H, u ≠ h → G.Adj u h) (hind : G.IsIndepSet Hᶜ) (m : ℕ) (hm : 1 ≤ m) (hattach : ∀ o ∉ H, {a : V | G.Adj o a} ⊆ H ∧ G.IsClique {a : V | G.Adj o a} ∧ {a : V | G.Adj o a}.ncard ≤ m) {E : Type v} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ i j, g j i = -g i j) (htri : ∀ i j l, G.Adj i j → G.Adj j l → G.Adj i l → ‖g i j + g j l - g i l‖ ≤ ε) : ∃ φ : V → E, ∀ u v, G.Adj u v → ‖g u v ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_coefficient_le": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_coefficient_le",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 174,
+      "signature": "theorem banach_finite_height_coefficient_le (h : ℕ) : banachFiniteHeightCoefficient h ≤ 4 - max (1 / (4 * (3 / 2 : ℝ) ^ h - 3)) (1 / (6 * (3 : ℝ) ^ ((h : ℝ) / 3) - 5))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_gap_eventually_lt": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_gap_eventually_lt",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 221,
+      "signature": "theorem banach_finite_height_gap_eventually_lt (ε : ℝ) (hε : 0 < ε) : ∃ H : ℕ, ∀ h ≥ H, Real.sqrt (h : ℝ) * (4 - banachFiniteHeightCoefficient h) < 2 * Real.sqrt 2 + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_gap_le_two_sqrt_two": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_gap_le_two_sqrt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 210,
+      "signature": "theorem banach_finite_height_gap_le_two_sqrt_two {h : ℕ} (hh : 8 ≤ h) : let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_le_sub_four_cube_root_three": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_le_sub_four_cube_root_three",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 80,
+      "signature": "theorem banach_finite_height_le_sub_four_cube_root_three (hG : G.IsChordal) (hK : IsCliqueTree T G K) (r : I) {h : ℕ} (hh : ∀ b, T.dist r b ≤ h) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 4 - 1 / (6 * (3 : ℝ) ^ ((h : ℝ) / 3) - 5)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_le_sub_four_three_halves": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_le_sub_four_three_halves",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 65,
+      "signature": "theorem banach_finite_height_le_sub_four_three_halves (hG : G.IsChordal) (hK : IsCliqueTree T G K) (r : I) {h : ℕ} (hh : ∀ b, T.dist r b ≤ h) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 4 - 1 / (4 * (3 / 2 : ℝ) ^ h - 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_periodic_band_ge_dwt": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_periodic_band_ge_dwt",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 180,
+      "signature": "theorem banach_finite_height_periodic_band_ge_dwt {w q h : ℕ} (hw : 1 ≤ w) (hq : 1 ≤ q) (hh : w * (q + 1) ≤ h) {θ : ℝ} (hθ : θ < weightedPeriodicBandRatio w q) : BanachHeightObstruction h θ true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_strict_lt_four": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_strict_lt_four",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 95,
+      "signature": "theorem banach_finite_height_strict_lt_four (hG : G.IsChordal) (hK : IsCliqueTree T G K) (r : I) {h : ℕ} (hh : ∀ b, T.dist r b ≤ h) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_single_cohort_retention_le_two": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_single_cohort_retention_le_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 115,
+      "signature": "theorem banach_single_cohort_retention_le_two (hK : IsCliqueTree T G K) (r : I) (hcohort : ∀ b x y, x ∈ K b → y ∈ K b → FiniteHeight.birthBag hK r x ≠ b → FiniteHeight.birthBag hK r y ≠ b → FiniteHeight.birthBag hK r x = FiniteHeight.birthBag hK r y) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.weighted_periodic_band_asymptotic_sharp": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.weighted_periodic_band_asymptotic_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 233,
+      "signature": "theorem weighted_periodic_band_asymptotic_sharp (ε : ℝ) (hε : 0 < ε) : ∃ H : ℕ, ∀ h ≥ H, (∀ w q : ℕ, 0 < w → 0 < q → w * (q + 1) ≤ h → 2 * Real.sqrt 2 - ε < Real.sqrt (h : ℝ) * (4 - weightedPeriodicBandRatio w q)) ∧ ∃ w q : ℕ, 0 < w ∧ 0 < q ∧ w * (q + 1) ≤ h ∧ Real.sqrt (h : ℝ) * (4 - weightedPeriodicBandRatio w q) < 2 * Real.sqrt 2 + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.weighted_periodic_band_ratio_le_banach_coefficient": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.weighted_periodic_band_ratio_le_banach_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 197,
+      "signature": "theorem weighted_periodic_band_ratio_le_banach_coefficient {w q h : ℕ} (hw : 1 ≤ w) (hq : 1 ≤ q) (hh : w * (q + 1) ≤ h) : weightedPeriodicBandRatio w q ≤ banachFiniteHeightCoefficient h",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2556,6 +2681,32 @@
       "statement_id": "sha256:bf3aab6df7ead4c13a15cba7252f08e531d72ca256af879335a5405485c492f5",
       "line": 515,
       "signature": "theorem sharpGain_exact_defect {L : ℕ} (hL : 0 < L) : TriangleBound (powerPath (2 * L + 2) 2) (sharpGain L) (sharpEpsilon L) ∧ ∃ i j l : Fin (2 * L + 2), (powerPath (2 * L + 2) 2).Adj i j ∧ (powerPath (2 * L + 2) 2).Adj j l ∧ (powerPath (2 * L + 2) 2).Adj i l ∧ roundDist (sharpGain L i j * sharpGain L j l) (sharpGain L i l) = sharpEpsilon L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount.SimpleGraph.cohort_path_count_le_cube_root_three": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount",
+      "name": "SimpleGraph.cohort_path_count_le_cube_root_three",
+      "kind": "theorem",
+      "statement_id": "sha256:09a3af9e5945e95c609975bafee460767e9ee70bd7f02bc656fe3eabf7ff1c1a",
+      "line": 92,
+      "signature": "theorem cohort_path_count_le_cube_root_three (ns : List ℕ) {h : ℕ} (hs : ns.sum ≤ h) : (cohortPathCount ns : ℝ) ≤ 3 * ((3 : ℝ) ^ ((h : ℝ) / 3) - 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount.SimpleGraph.cohort_path_count_le_three_halves": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount",
+      "name": "SimpleGraph.cohort_path_count_le_three_halves",
+      "kind": "theorem",
+      "statement_id": "sha256:09a3af9e5945e95c609975bafee460767e9ee70bd7f02bc656fe3eabf7ff1c1a",
+      "line": 84,
+      "signature": "theorem cohort_path_count_le_three_halves (ns : List ℕ) {h : ℕ} (hs : ns.sum ≤ h) : (cohortPathCount ns : ℝ) ≤ 2 * ((3 / 2 : ℝ) ^ h - 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
