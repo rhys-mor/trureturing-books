@@ -278,6 +278,46 @@ $$
 
 The entrywise enclosure gives $\|e\|_{\ell^2}^2\le U_0$; apply $H_0^{-1}\preceq g_0^{-1}I$. The check requires neither $x,\nu$ nor the target moments, and $s$ may be negative. The freedom to choose $\tau$ reflects the component along $x$ removed by normalization. Multiplying $(r,\tau)$ by any nonzero rational leaves both $\widehat w$ and $\mathcal D_K$ unchanged. The spectral margin $g_0$, coefficient amplification $E|r|$, and actual denominator $s^2$ must all remain in the budget.
 
+**Certification on the zero-tail subspace.** The full interior spectral-gap condition can be restricted to the directions that balancing actually changes. For $K\ge2$, take a rational matrix $Z\in\mathbb Q^{K\times(K-1)}$ whose columns form a basis of $\ker(a^{\top})$; since $a_1=1$, an explicit choice is $Z_j=e_j-a_je_1$, $2\le j\le K$. Put $b_0=e_1$ and require only that the restricted interior matrix $A=Z^{\top}H_0Z$ be positive definite, without requiring $H_0$ to be invertible. Define
+
+$$
+q=Z^{\top}H_0b_0,\qquad
+b_*=b_0-ZA^{-1}q.
+$$
+
+Then $a^{\top}b_*=1$ and $Z^{\top}H_0b_*=0$. For any $a^{\top}b=1$, write $b-b_*=Zy$. We have $\langle Tb_*,T(b-b_*)\rangle=0$: stationarity cancels the interior cross term, and the zero tail moment cancels the upper-tail cross term. Thus $Tb_*$ is the unique minimum-norm function with tail moment $1$. Since $\langle u_K,f\rangle=\langle t,f\rangle$ for every $f\in V_K$, this function is again $w_*=u_K/\alpha_K$, without using the inverse of the full interior matrix.
+
+For any $r,s$ as above, put $h=Z^{\top}H_0r$. Writing $r/s-b_*=Zy$ gives $Ay=h/s$ and hence the exact full-space error identity
+
+$$
+\left\|\frac{Tr}{s}-w_*\right\|_2^2
+ =\frac{h^{\top}A^{-1}h}{s^2}.
+$$
+
+Here $Z^{\top}a=0$ automatically removes any residual term $\tau a$. To certify the identity with the same breakpoint enclosure, define the rational quantities
+
+$$
+\begin{aligned}
+\widehat A&=Z^{\top}\widehat H_0Z,&F_Z&=|Z|^{\top}E|Z|,\\
+\delta_Z&=\max_i\sum_j(F_Z)_{ij},\\
+\widehat h&=Z^{\top}\widehat H_0r,&d_Z&=|Z|^{\top}E|r|.
+\end{aligned}
+$$
+
+If a rational $g_Z>0$ satisfies $\widehat A-(g_Z+\delta_Z)I\succeq0$, exact rational factorization certifies $A\succeq g_ZI$. Consequently,
+
+$$
+\begin{aligned}
+U_Z&=\sum_i(|\widehat h_i|+(d_Z)_i)^2,&
+\mathcal D_K^{\ker}&=\frac{U_Z}{g_Zs^2},\\
+\left\|\frac{Tr}{s}-w_*\right\|_2^2&\le\mathcal D_K^{\ker}.
+\end{aligned}
+$$
+
+The proof uses only $|A-\widehat A|\le F_Z$, $|h-\widehat h|\le d_Z$, and $A^{-1}\preceq g_Z^{-1}I$. Thus $\mathcal D_K^{\ker}$ can replace $\mathcal D_K$ in the balancing-rate bound below. The budget must retain change-of-basis amplification $|Z|$, candidate-coefficient amplification $E|r|$, the restricted spectral margin $g_Z$, and the actual denominator $s^2$. Multiplying $r$ by any nonzero rational changes neither the direction nor the error bound. For $K=1$ there are no zero-tail directions: every candidate with nonzero tail moment normalizes to the same function, so the error is zero without a spectral gap or inverse for an empty matrix.
+
+For example, take the abstract Gram data $a=(1,1/2)^{\top}$, $Z=(-1/2,1)^{\top}$, and $H_0=ZZ^{\top}$. The full $H_0$ is singular, but $A=25/16>0$. With $r=e_1$ we have $s=1$, $h=-5/8$, $b_*=(4/5,2/5)^{\top}$, and exact error $1/4$, certified by $E=0$ and $g_Z=25/16$. This illustrates data covered by the restricted test but excluded by the full-gap test; it does not assert that these are interior Gram data of the actual Nyman basis. These constrained identities and enclosure bounds are **manual derivations, not separately checked in Lean**.
+
 For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
 
 $$

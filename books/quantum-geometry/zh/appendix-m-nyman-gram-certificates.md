@@ -278,6 +278,46 @@ $$
 
 逐项包络先给出 $\|e\|_{\ell^2}^2\le U_0$，再用 $H_0^{-1}\preceq g_0^{-1}I$ 即得。检查不需要计算 $x,\nu$ 或目标矩；$s$ 可以为负。任选 $\tau$ 是因为归一化消去了沿 $x$ 的分量；同时将 $(r,\tau)$ 乘以任意非零有理数，$\widehat w$ 与 $\mathcal D_K$ 都不变。谱隙 $g_0$、系数放大的包络项 $E|r|$ 及实际分母 $s^2$ 仍不可省略。
 
+**只在零尾子空间上认证。** 上述完整内矩阵谱隙可以进一步缩小到配平实际改变的方向。设 $K\ge2$，取列向量构成 $\ker(a^{\top})$ 的一组基的有理矩阵 $Z\in\mathbb Q^{K\times(K-1)}$；因 $a_1=1$，可显式取 $Z_j=e_j-a_je_1$，$2\le j\le K$。令 $b_0=e_1$，只要求受限内矩阵 $A=Z^{\top}H_0Z$ 正定，不要求 $H_0$ 可逆。定义
+
+$$
+q=Z^{\top}H_0b_0,\qquad
+b_*=b_0-ZA^{-1}q.
+$$
+
+于是 $a^{\top}b_*=1$、$Z^{\top}H_0b_*=0$。对任何 $a^{\top}b=1$，写 $b-b_*=Zy$，便有 $\langle Tb_*,T(b-b_*)\rangle=0$：内区间交叉项由驻点方程消去，上尾交叉项由零尾矩消去。因此 $Tb_*$ 是尾矩为 $1$ 的唯一最小范数函数。又因 $\langle u_K,f\rangle=\langle t,f\rangle$ 对每个 $f\in V_K$ 成立，该函数仍是 $w_*=u_K/\alpha_K$，无须完整内矩阵的逆。
+
+对任意上述 $r,s$，令 $h=Z^{\top}H_0r$。由 $r/s-b_*=Zy$ 得 $Ay=h/s$，从而得到精确的全空间误差恒等式
+
+$$
+\left\|\frac{Tr}{s}-w_*\right\|_2^2
+ =\frac{h^{\top}A^{-1}h}{s^2}.
+$$
+
+这里 $Z^{\top}a=0$ 自动消去了残差中的任意 $\tau a$。为在同一个断点包络下认证它，定义有理量
+
+$$
+\begin{aligned}
+\widehat A&=Z^{\top}\widehat H_0Z,&F_Z&=|Z|^{\top}E|Z|,\\
+\delta_Z&=\max_i\sum_j(F_Z)_{ij},\\
+\widehat h&=Z^{\top}\widehat H_0r,&d_Z&=|Z|^{\top}E|r|.
+\end{aligned}
+$$
+
+若有理数 $g_Z>0$ 满足 $\widehat A-(g_Z+\delta_Z)I\succeq0$，精确有理分解便认证 $A\succeq g_ZI$。于是
+
+$$
+\begin{aligned}
+U_Z&=\sum_i(|\widehat h_i|+(d_Z)_i)^2,&
+\mathcal D_K^{\ker}&=\frac{U_Z}{g_Zs^2},\\
+\left\|\frac{Tr}{s}-w_*\right\|_2^2&\le\mathcal D_K^{\ker}.
+\end{aligned}
+$$
+
+证明只需 $|A-\widehat A|\le F_Z$、$|h-\widehat h|\le d_Z$ 和 $A^{-1}\preceq g_Z^{-1}I$。因此后面的配平速率界可将 $\mathcal D_K$ 换成 $\mathcal D_K^{\ker}$；仍须保留换基放大 $|Z|$、候选系数放大 $E|r|$、受限谱隙 $g_Z$ 与实际分母 $s^2$。同时将 $r$ 乘以任意非零有理数不改变方向或误差上界。$K=1$ 时没有零尾方向，所有尾矩非零的候选归一化后都是同一函数，误差直接为零，不使用空矩阵的谱隙或逆。
+
+例如，取抽象 Gram 数据 $a=(1,1/2)^{\top}$、$Z=(-1/2,1)^{\top}$、$H_0=ZZ^{\top}$。完整 $H_0$ 奇异，但 $A=25/16>0$；令 $r=e_1$，则 $s=1$、$h=-5/8$、$b_*=(4/5,2/5)^{\top}$，误差精确为 $1/4$，以 $E=0$、$g_Z=25/16$ 即可认证。这仅说明受限检验可覆盖完整谱隙检验无法覆盖的数据，不声称这些是实际 Nyman 基的内矩阵。以上受约束恒等式和包络界均为**手工推导，未另经 Lean 核验**。
+
 对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
 
 $$
