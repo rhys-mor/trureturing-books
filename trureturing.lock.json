@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cacae62da673ba6f7050c0b416a73ada2e7f4afd",
-  "pinned_at": "2026-11-29T07:18:41Z",
+  "commit": "8a7a511e21b04017a5d117e8be9caa6b88e64d2c",
+  "pinned_at": "2026-11-29T07:49:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -31325,6 +31325,19 @@
       "statement_id": "sha256:7429bf5466d507aa3a1049eafef09a2146e683c90bb6196e1f47395aec184c4e",
       "line": 169,
       "signature": "lemma CMLattice.exists_formal_parameter_inert {d} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] (hp : 5 ≤ p) (hinert : chiK d p = -1) : ∃ e ϖ, ∃ (π : valRingCp p) (S E : (valRingCp p)⟦X⟧), (e ≠ 0 ∧ ‖ϖ‖ = p ^ (-nonsplitWeight d p) ∧ (↑p)⁻¹ ≤ ‖π.1‖ ∧ ‖π.1‖ < 1 ∧ (seriesToCp S).constantCoeff = 0 ∧ S - S ^ p ^ e = X + π • E ∧ ∃ T ∈ C.phiSeriesRing, rescale ϖ T = ϖ • seriesToCp S) ∧ (∃ u₀ u₁ u₂ : valRingCp p, ∃ R ψ, ‖π.1‖ = p ^ ((chiK d p - 1) / 2 : ℝ) ∧ (e = 2 ∧ u₀ = 0 ∧ ‖u₁.1‖ = 1) ∧ ψ = seriesToCp (u₀ • X ^ 2 + u₁ • S ^ (p + 1) + u₂ • S ^ (p + p ^ e) + π • R) ∧ ψ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/InertTightFrame.exists_rows_frobenius": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/InertTightFrame",
+      "name": "InertTightFrame.exists_rows_frobenius",
+      "kind": "theorem",
+      "statement_id": "sha256:8b47e8625b02a3aa8688319bb50cbbd80d9f13df044a1ca4c6078f99f93e7e32",
+      "line": 82,
+      "signature": "theorem exists_rows_frobenius {J : Type} [Fintype J] {w : J → E} {m : J → ℕ} {M : ℕ} (hNd : N.Coprime d) (hpN : p.Coprime N) (hp2 : p ≠ 2) (hinert : chiK d p = -1) (hw : ∀ i, latticeInverse (d",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
