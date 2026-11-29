@@ -36,13 +36,15 @@ $$
 
 ::: {.theorem #thm-ou-appb-inert-frobenius title="分圆合成域整数环上的 Frobenius 同余" lean="D5/S3/Zeros/GRH/New/Data/InertCyclotomicFrobenius.exists_partner_frobenius"}
 设 $d\equiv7\pmod8$ 为素数，$K=\mathbb Q(\sqrt{-d})$，$N>0$ 且 $\gcd(N,d)=1$，$E=K(\zeta_N)$，其中 $\zeta_N$ 为本原 $N$ 次单位根。设奇素数 $p$ 在 $K$ 中惯性且与 $N$ 互素。对每个奇自然数 $e$，存在一个 $K$-自同构 $\sigma$，使 $\sigma(\zeta_N)=\zeta_N^{-p^e}$。同一个 $\sigma$ 对每个特征为 $p$ 的交换环 $R$、每个保幺环同态 $f:\mathcal O_E\to R$ 及每个 $a\in\mathcal O_E$ 满足
+
 $$
 f(\sigma(\overline a))=f(a)^{p^e}.
 $$
+
 :::
 
 ::: proof
 分圆多项式在 $\zeta_N$ 处的导数整除 $N$，二次扩张的不同理想由 $\sqrt{-d}$ 生成，其在合成域的整数环中整除 $d$。两个不同理想的像互素，从而 $\zeta_N$ 与 $(1+\sqrt{-d})/2$ 生成 $\mathcal O_E$。复共轭把 $\zeta_N$ 送到其逆元，奇数次 Frobenius 在二次生成元上按惯性条件给出共轭。两个环同态在生成元上一致，故在整个整数环上一致。完整证明由 Lean 内核检查。
 :::
 
-当 $d=839$、$p=11$、$N=1680\,3^{\lfloor\log_3 s\rfloor+5}2^s$ 且 $s\in\mathbb N$ 时，$N$ 的素因子都在 $\{2,3,5,7\}$ 中，故与 $839$ 和 $11$ 均互素。这里对数项在 $s=0$ 取 $0$。上面的同余适用于各层的特征 $11$ 商环。把同余用于紧框架求和并建立多变量 theta 因式分解，还需要证明相应的行积分性与求和恒等式。深度对和标记素数算子的下界也仍待证明。
+当 $d=839$、$p=11$、$N=1680\,3^{\lfloor\log_3 s\rfloor+5}2^s$ 且 $s\in\mathbb N$ 时，$N$ 的素因子都在 $\{2,3,5,7\}$ 中，故与 $839$ 和 $11$ 均互素。这里对数项在 $s=0$ 取 $0$。上面的同余适用于各层的特征 $11$ 商环。把同余用于紧框架求和并建立多变量 theta 因式分解，还须证明各行系数属于 11 进赋值环，并建立相应的求和恒等式。当 11 为惯性素数时，深度对的估计，以及标记素数算子保持格与满足指数上界的结论，仍需分别证明。
