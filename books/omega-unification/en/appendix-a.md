@@ -238,6 +238,40 @@ Each entry lists $c_0,c_1,\ldots$ in order. Higher weights beyond the listed ent
 | $(2,5,2,3)$ | 481, 296, 119 | 294, 150, 39 |
 | $(0,6,3,3)$ | 378 | 250 |
 
+### A.3.2 A phase-moment certificate from fourth-order contact readings {#sec-ou-appa-baryon-moment-certificate}
+
+The calculation uses moments only through order four. For the squared coordinate $\kappa=w^2/\lVert q\rVert^2$, §11.2 of *OMEGA Mathematics* gives $H(n,0,0,0)=(2n)!/[4^n n!(n+1)!]$. The readings $d_n$ below match these moments term by term, so the polynomial inner products in §11.3 apply.
+
+Suppose the same normalized auxiliary current gives a joint probability law for a real spectral value $b\in[0,1]$ and a unit phase $J$. Write $d_n=\mathbb E[b^n]$ and $c_n=\mathbb E[J^4b^n]$. If $\operatorname{Re}\mathbb E[J^3b^2]=d_2$, then $\mathbb E[b^2|1-J^3|^2]=0$, so on the nonzero spectrum $J$ lies almost surely among the three roots $\zeta^r$, where $\zeta=e^{2\pi i/3}$. There each root has indicator $(1+2\operatorname{Re}(\bar\zeta^{\,r}J))/3$, and $J^4=J$. The readings therefore determine the positive-order moments at each root. A third-turn invariant phase marginal is possible exactly when each root can realize its moments with mass at most $1/3$. Invariance assigns equal mass to the three roots, and mass at $b=0$ can bring each root up to $1/3$ without changing any positive-order moment.
+
+For example, take
+$$
+(d_1,d_2,d_3,d_4)=(1/4,1/8,5/64,7/128),\qquad c_n=3d_n/8\quad(1\le n\le4).
+$$
+The moments at root $r$ are $\alpha_r d_n$, with $\alpha=(7/12,5/24,5/24)$. Including $d_0=1$, the neutral moments agree through order four with the Haar moments $C_n/4^n$ in *OMEGA Mathematics* §11.2. By the character orthogonality of §11.3, $p=(\chi_0-\chi_1+\chi_2)/3=(16b^2-16b+3)/3$ satisfies $\mathbb E[p^2]=1/3$. Since $1-p^2$ vanishes at zero and is everywhere at most one, its integral at $J=1$ gives a mass lower bound of $(7/12)(2/3)=7/18>1/3$.
+
+At each root, $\alpha_r(\tfrac12\delta_{1/4}+\tfrac16\delta_{3/4})$ realizes all four moments and attains the corresponding lower bound. These nonzero spectral values contribute $1/4$ to $\mathbb E[J^4]$. At $b=0$, assigning masses $7/24$ and $1/24$ to $J=e^{i\pi/4}$ and $J=i$, respectively, makes $\mathbb E[J^4]=0$. The four readings still rule out third-turn symmetry of the phase marginal.
+
+In this example, even when the fourth harmonic vanishes, a third turn changes the probability of some event by at least $1/3$. Let $x,y,z$ be the masses at the three roots in order and $s=1-x-y-z$ the mass elsewhere. The roots contribute $H=x+\zeta y+\zeta^2 z$ to the fourth harmonic, with real part $t=(3x+s-1)/2$. The remaining mass must cancel $H$, so $s\ge |H|\ge t$. Substitution gives $t\ge 3x-1\ge 1/6$.
+
+Why must the roots and their complement each contribute at least $|H|$ to the total variation distance? Sort the three weights on one orbit as $l\le m\le u$. A cyclic shift has distance $u-l$, while the squared modulus of the fourth harmonic is $(u-l)^2-(u-m)(m-l)$. For a general law, rotate the three sector measures back onto one sector, take densities relative to their sum, and integrate the same pointwise bound. The roots and their complement are rotation invariant, so their distances add to at least $2|H|\ge 1/3$.
+
+Equality forces $s=H=t=1/6$ and root masses $(7/18,2/9,2/9)$. The off-root harmonic equals $-s$, forcing $J^4=-1$ almost surely there. Conversely, keep the positive spectral slices above. At zero spectrum add $1/12$ at each nonreal cube root and distribute $1/6$ arbitrarily among the four solutions of $J^4=-1$. A third turn takes these four points to a disjoint set, so the roots and their complement each contribute $1/6$. This gives every phase marginal attaining the minimum. [Atomic weights and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7251736367)
+
+Once the fourth harmonic cancels, how small can the eighth harmonic be? Consider all joint laws with the given readings and exact lock. The mandatory masses $(7/18,5/36,5/36)$ at the three roots contribute $1/4$ to each harmonic. Subtract them from the phase marginal. Any distribution of the remaining mass $1/3$ can be placed at zero spectrum alongside the two positive spectral values above to realize that marginal. Normalize the remainder and put $Z=J^4$. Cancellation fixes its mean at $a=-3/4$. Writing $E$ for expectation under this residual law gives $|E[(Z-a)^2]|\le E[|Z-a|^2]=1-a^2$. Since $\mathbb E[J^8]=1/4+E[Z^2]/3$, the eighth harmonic lies in the closed disk
+$$
+\left|\mathbb E[J^8]-\frac7{16}\right|\le\frac7{48}.
+$$
+
+Draw a chord through $a$ at angle $\theta/2$ and weight its endpoints so their barycenter is $a$. At both endpoints $(Z-a)^2$ has argument $\theta$, giving equality in that direction. Mixing laws for opposite boundary points traces the entire diameter. Each endpoint lifts to any fourth root as the phase $J$ at zero spectrum. The smallest attainable modulus of the eighth harmonic is therefore $7/24$.
+
+If the eighth harmonic falls at the center of its disk, how much freedom remains in the next reading? Now $E[Z^2]=a^2$. The three mandatory phases all have twelfth power one, so writing $w=E[Z^3]$ gives $\mathbb E[J^{12}]=(2+w)/3$. Consider the Gram matrix of $1,Z,Z^2,Z^3$ with inner product $E[\bar f g]$. Subtracting the orthogonal projections of the first and last vectors onto the middle pair leaves $1-aZ$ and $Z^3-aZ^2$. Each has squared norm $1-a^2$, and their inner product is $w-a^3$. Thus the Gram matrix is positive semidefinite exactly when $|w-a^3|\le 1-a^2$.
+
+Every point in this disk is attainable. Choose four vectors $e_0,\ldots,e_3$ with that Gram matrix. The first three and the last three have identical Gram matrices, so the shift $e_j\mapsto e_{j+1}$ on the span of the first three extends to a unitary on the span of all four. Its spectral measure at the unit vector $e_0$ has the required first three moments. Taking fourth roots at zero spectrum recovers the phases. Substituting $a=-3/4$ gives the full disk for the twelfth harmonic,
+$$
+\left|\mathbb E[J^{12}]-\frac{101}{192}\right|\le\frac{7}{48}.
+$$
+
 ### Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
 Use the two-layer bubble readout from Section 6.1. At each witness mass $a$, put $q=z(1-z)$. The columns $L,M,H$ have the form $K(P)=\int_0^1\log(m+kz+Pq)\,dz$, with $(m,k)=(a,0),(a,2-2a),(2-a,0)$, respectively. The shared offset absorbs the momentum-independent kernel constants. The normalized cofactor weights $w$ annihilate $1,L,M$, have signs $s=(-1,1,-1,1)$, and satisfy $\|w\|_1=w\cdot s=1$. Thus the equal-amplitude interpolation equations $E=H-c_0-c_1L-c_2M=sd$ give $d=wH$. The ratio $M'/L'$ increases strictly, so the nuisance columns are invertible at three distinct points. The derivative of any such residual has at most two distinct positive zeros. Consequently $wH$ is nonzero and has the sign of the positive reference amplitude in the table throughout the ordered domain. With at most three distinct samples the nuisance columns can interpolate the heavy column, and the heavy squared modulus is unidentifiable. [Spectral comparison and zero bound](https://github.com/the-omega-institute/trureturing-books/issues/2649#issuecomment-7244637549)
