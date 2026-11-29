@@ -197,6 +197,17 @@ $$
 
 Apply D.3.2 where $|\gamma|<AD$ and D.3.1 where $|\gamma|=AD$. The minimum over the feasible candidates gives the minimum rank for the six-dimensional readout. This follows from Fourier inversion because all other nonzero lags retain distinct indices.
 
+The rank-one test for arbitrary populations has finitely many phase candidates. Take $\gamma=\delta\pm i\sqrt{A^2D^2-\delta^2}$ and rotate it to $AD$ by a phase ramp. Use $\alpha',\beta'$ for the rotated coefficients. Rank one in D.3.1 requires $|u|^2=b$, $|\beta'-Du|^2=A^2c$, and $h=0$. When $\beta'\ne0$, write $u=(\beta'/|\beta'|)(x+iy)$ to obtain
+
+$$
+x=\frac{|\beta'|^2+D^2 b-A^2c}{2D|\beta'|},
+\qquad y^2=b-x^2.
+$$
+
+Check $h=0$ for the at most two real values of $y$. When $\beta'=0$, first require $A^2c=D^2b$. If $b>0$, check the roots of $D u^3+A\alpha' u+(D^2-A^2)b=0$ on the circle of radius $\sqrt b$. This is $h=0$ multiplied by $Au$. If $b=0$, check $\alpha'=0$ directly.
+
+The boundary of the joint feasible region in dimension six requires rank at most two. Normalize the trace to one and use three independent populations and the five real lag coefficients as coordinates. The eight coordinates vary independently by perturbing diagonal entries and off-diagonal entries at lags one, two, and three, so the joint region has interior. At a boundary point, write a supporting linear functional as $\operatorname{Tr}(LM)$. Its maximum over density matrices is $\lambda_{\max}(L)$. Every realization of the boundary readout satisfies $\operatorname{Tr}(ZM)=0$ for the nonzero positive semidefinite matrix $Z=\lambda_{\max}(L)I-L$. Each realization is therefore supported in the kernel of $Z$. On this kernel, $\operatorname{Tr}(ZM)=0$ is a nontrivial linear relation among the nine measurement constraints. At most eight independent constraints remain, so rank reduction gives rank at most two. This also applies to the boundary at fixed populations, since an interior point of the joint region would be interior in that slice.
+
 When $c=0$ and $b>0$, the zero population forces row and column $2$ to vanish. Then $\alpha=M_{01}$ and $\beta=M_{13}$. Take the Schur complement at the pivot $b$ of coordinate $1$. The endpoint diagonals become $U=A^2-|\alpha|^2/b$ and $V=D^2-|\beta|^2/b$. The off-diagonal entry becomes $z=M_{03}-\alpha\beta/b$. A common state exists exactly when
 
 $$
