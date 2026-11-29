@@ -837,7 +837,7 @@ I_{\mathrm{all}}=46\,\frac{\langle c^2,[M]\rangle-\sigma}{8}
   +\big\langle 466c^2+96c\ell+12(\ell^2-c_2(E)-c_2(W)),[M]\big\rangle .
 $$
 
-首项是基本 $\mathrm{Spin}^c$ 指标的 $46$ 倍，其余各项也是偶整数。平滑的零阶质量与汤川混合保留椭圆主符号。沿连续变形，在每点附近先解掉核的可逆补，再把解代回有限维核方程。这与《OMEGA 数学》§12.3 的分块消元是同一步代数。在这里，复转置下的反对称性使有限余块的秩为偶数，完整核维数因而始终为偶数。 [Dirac 指标公式](https://annals.math.princeton.edu/1968/87-3/p07) · [《OMEGA 数学》分块算例](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#ex-ch12-schur-worked)
+首项是基本 $\mathrm{Spin}^c$ 指标的 $46$ 倍，其余各项也是偶整数。取全局定义、与费米二次型反对称性相容的平滑零阶质量项与汤川混合项。它们保留椭圆主符号。沿连续变形，在每点附近先解掉核的可逆补，再把解代回有限维核方程。这与《OMEGA 数学》§12.3 的分块消元是同一步代数。在这里，复转置下的反对称性使有限余块的秩为偶数，完整核维数因而始终为偶数。 [Dirac 指标公式](https://annals.math.princeton.edu/1968/87-3/p07) · [《OMEGA 数学》分块算例](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#ex-ch12-schur-worked)
 
 在 $\mathbb{CP}^2$ 上用 Fubini–Study 度量和分裂线丛的标准 Chern 联络，取 $\mathcal L=\mathcal O(1)$、$W=\mathcal O(1)\oplus\mathcal O$、$E=\mathcal O(-1)\oplus\mathcal O^{\oplus2}$。关掉零阶项后，按分裂线丛的单项式及其 Serre 对偶计数，惰性块有一个复零模，完整核有 $574$ 个。这个背景的荷六凝聚场是 $\mathcal O(3)$ 的截面，必有零点。实际核维数依赖联络和质量轮廓。零模如何被相互作用饱和并进入接触系数 $c_6$，仍属于本节末尾的主配分函数问题。
 
