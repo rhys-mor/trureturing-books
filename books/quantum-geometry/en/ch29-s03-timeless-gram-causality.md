@@ -247,9 +247,11 @@ $$
 if and only if $0\le t\le(\sqrt5-1)/2$.
 :::
 
+::: proof
 The four-point matrix in the example already gives the upper bound. Write $q=h^{-1}gh$ and $m=K(q,g^2)$. Evaluate its quadratic form on $(x,-y,y,-x)$. The discriminant bound gives $(t-k)^2\le(1-t)(1-m)$, where $k=K(gh,hg)$. Positive semidefiniteness gives $t\le1$, and $m\ge0$. Setting $k=0$ yields $t^2+t\le1$.
 
-The ten symmetries of a regular pentagon realize the entire closed interval. Take $g$ to be the one-step rotation and $h$ a reflection. Order each coset of the rotation subgroup by rotation power. In each five-point block put one on the diagonal, $t$ between neighbors and zero elsewhere. Put zero between the blocks. Common left and right translations permute the cosets and preserve pentagon adjacency. The smallest eigenvalue of each block is $1-(1+\sqrt5)t/2$, so positive semidefiniteness holds at the upper endpoint as well. Both probe readings vanish, and $gh$ and $hg$ lie two steps apart on one pentagon, giving $k=0$.
+The ten symmetries of a regular pentagon realize the entire closed interval. Take $g$ to be the one-step rotation and $h$ a reflection. Order each coset of the rotation subgroup by rotation power. In each five-point block put one on the diagonal, $t$ between neighbors and zero elsewhere. Put zero between the blocks. Common left and right translations permute the cosets and preserve pentagon adjacency. The smallest eigenvalue of each block is $1-(1+\sqrt5)t/2$, so positive semidefiniteness holds at the upper endpoint as well. Both probe readings vanish, and $gh$ and $hg$ lie two steps apart on one pentagon, giving $k=0$. The full proof is checked by the Lean kernel.
+:::
 
 ::: {.remark #rem-ch29-local-windows-common-history title="Local memory windows and a common history: a conditional model and its literature boundary"}
 **Conditional model (`MODEL`) and the application boundary of the general theorem.** The pictures above start with actual vectors in one space and read their Gram entries; those data already have a common realization. A different question arises when only local memory tables are supplied, with no vectors given: can they be assembled into one history? Fix a finite horizon $N\ge0$ and memory width $M\ge0$, with indices $0,\ldots,N$. Let one real symmetric table $A$ have $A_{ii}=1$, retaining only entries with $|i-j|\le M$; more distant overlaps are free to be completed. For each $k=0,\ldots,N$, set
