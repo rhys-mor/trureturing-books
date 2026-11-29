@@ -263,6 +263,19 @@ $$
 按整数四元数乘法直接展开得 $\operatorname{triad}(p_{\mathrm{Half}}, p_0, q_{\mathrm{Half}}) = (1, 1, 1, 1)$ 与 $\operatorname{triad}(q_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}) = (1, 1, 1, -1)$。反设二者满足 `Ternion.RayEquiv`，则存在非零整数 $k, l \in \mathbb{Z} \setminus \{0\}$ 使 $k(1, 1, 1, 1) = l(1, 1, 1, -1)$。比较标量分量 $w$ 得 $k = l$，比较第四分量 $z$ 得 $k = -l$，从而推出 $l = -l$；在 `Omega.Int` 上该等式迫使 $l = 0$，与 $l \neq 0$ 矛盾。由此直接在不依赖任何经典公理的裸 CIC 内核中见证了 `AXIOM-Ω` 法则 III 在 $\mathbb{T}_3(\mathbb{Q})$ 上的严格非交换性。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
+**四面体的十二条射线（手工推导）。** 设 $Q_8=\{\pm1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$，取 $r=-(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$。直接相乘得 $r^3=1$，共轭 $\phi(q)=rqr^{-1}$ 按 $\mathbf{i},\mathbf{j},\mathbf{k}$ 的顺序循环置换三条轴。于是 $G=\{qr^a:q\in Q_8,\ a=0,1,2\}$ 有二十四个有理单位元。模非零有理数缩放后得到十二条射线，模正有理数缩放时，每条射线保留两个相反的提升。截面在每对提升中选一个。有号代表元的乘法为 $(qr^a)(pr^b)=q\phi^a(p)r^{a+b}$，逆元为 $(qr^a)^{-1}=\phi^{-a}(q^{-1})r^{-a}$，其中 $Q_8$ 的乘法保留中心符号。两条吸收律都在任意截面下成立，因为重复的提升与其共轭相乘给出正标量。另一方面，$[\mathbf{i},1,\mathbf{i}]$ 的射影结果是 $1$ 的射线，而两个同号的 $\mathbf{i}$ 相乘给出 $-1$，总把所选的标量提升翻号。
+
+记 $f(g)=1$ 表示 $g$ 是选中的提升，另一提升取 $f(-g)=-1$。对固定的 $h$，令 $C(h)=\sum_{[g]} f(hg)f(g)$，每条射线任取一个提升 $g$。记 $S$ 为三元积与截面相容的次数减去不相容的次数。把有序三元组按 $xy^{-1}$ 的射线分组，取 $x=hy$，则该组的符号乘积是 $f(hy)f(y)f(z)f(hz)$。对 $[y]$、$[z]$ 分别求和得 $S=\sum_{[h]} C(h)^2$。由 $C(-h)=-C(h)$ 和 $C(h^{-1})=C(h)$ 可知，$1$ 的射线贡献 $12^2$，三个虚轴因 $h^{-1}=-h$ 各贡献零，其余两个陪集由求逆配对。
+
+令 $T_a$ 是在基 $(1,\mathbf{i},\mathbf{j},\mathbf{k})$ 下以 $f(qr^a)/2$ 为坐标的单位四元数，下标按模三计算。基元左乘和 $\phi$ 均为有号置换，因此 $C(qr)=4\sum_a\langle T_{a+1},q\phi(T_a)\rangle$，其中 $q$ 取四个基元。利用 $\langle x,y\rangle=\operatorname{Re}(x\bar y)$，这四个相关值是四元数 $4\sum_a T_{a+1}\phi(T_a)^{-1}$ 的四个坐标。故
+
+$$
+S=144+32\left\|\sum_{a=0}^{2}T_{a+1}\phi(T_a)^{-1}\right\|^2
+\le 144+32\cdot 9=432.
+$$
+
+三个加项都是单位四元数，等号恰在三项同为某个 $B$ 时成立，即 $T_{a+1}=B\phi(T_a)$。$Q_8r$ 和 $Q_8r^2$ 合起来恰是十六个坐标均为 $\pm1/2$ 的单位元，因此 $T_a$ 和 $B$ 都属于 $G$。若 $B$ 在 $Q_8$ 之外，递推会走遍 $G/Q_8$ 的三个陪集，而 $Q_8$ 中没有这样的 $T_a$。故 $B\in Q_8$，三步闭合要求 $B\phi(B)\phi^2(B)=1$，恰有 $B\in\{1,-\mathbf{i},-\mathbf{j},-\mathbf{k}\}$。这四个选择都使递推留在那十六个单位元中，任取 $T_0$ 就确定一个不同的截面。因此共有 $64$ 个最优截面，各自在 $12^3=1728$ 个有序三元组中保持 $(1728+432)/2=1080$ 个三元积，比例为 $5/8$。
+
 ## 3.4 实连续统阴影的完备化边界：从秩五单射嵌入到单位四元数同构 {#sec-ch03-real-shadow-completion}
 
 经典侧的 `TernaryComparison` 配备实值读数，并要求消去、结合、对称、分离、非负、双侧不变及对实系数的有限格拉姆半正定。考虑载体预连通且局部紧、三元迁移连续、对每个 $x$ 映射 $y\mapsto\kappa(x,y)$ 在 $y=x$ 连续的非交换模型。要求有一个映入 $\mathbb R^d$ 的映射，在某点的一个邻域上连续且单射，并要求读数可由映入 $\mathbb R^r$ 的特征映射的内积给出。在这个模型类中，模型存在当且仅当 $d\ge3$ 且 $r\ge5$。有号实单位四元数以读数 $(1+\langle u,v\rangle)/2$ 和正实部半球上的虚部坐标，实现 $(d,r)=(3,5)$。见经典侧冻结声明 [`exists_model_tfae`](lean:D5/S3/Quantum/AURICOmega/DimensionRankRealization.exists_model_tfae)。
