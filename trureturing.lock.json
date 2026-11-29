@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f85aa3a752ba14e4ed80e6b73f8f0a5b6b6fe79d",
-  "pinned_at": "2026-11-29T01:58:42Z",
+  "commit": "2f6852af52bff80c0ef75470fe248a9cc2b8e2b6",
+  "pinned_at": "2026-11-29T02:42:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28675,7 +28675,7 @@
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowBound.QMaxFlow_attained",
       "kind": "theorem",
       "statement_id": "sha256:06b305ef00d70bec3cf0f07510dc024d6d39db5dfc8aec9d8456823c6e2eda29",
-      "line": 93,
+      "line": 99,
       "signature": "theorem QMaxFlow_attained (a b c d : ℕ) : ∃ (M : Fin 3 → Matrix (Fin a) (Fin b) ℂ) (N : Fin 3 → Matrix (Fin d) (Fin c) ℂ), (flow M N).rank = QMaxFlow a b c d"
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowBound.QMaxFlow_le_QMinCut": {
@@ -28683,7 +28683,7 @@
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowBound.QMaxFlow_le_QMinCut",
       "kind": "theorem",
       "statement_id": "sha256:06b305ef00d70bec3cf0f07510dc024d6d39db5dfc8aec9d8456823c6e2eda29",
-      "line": 140,
+      "line": 146,
       "signature": "theorem QMaxFlow_le_QMinCut (a b c d : ℕ) : QMaxFlow a b c d ≤ QMinCut a b c d"
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowBound.cone_QMinCut": {
@@ -28691,7 +28691,7 @@
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowBound.cone_QMinCut",
       "kind": "theorem",
       "statement_id": "sha256:06b305ef00d70bec3cf0f07510dc024d6d39db5dfc8aec9d8456823c6e2eda29",
-      "line": 158,
+      "line": 164,
       "signature": "theorem cone_QMinCut {a b c d : ℕ} (ha : 0 < a) (hc : 0 < c) (hab : a * a + b * b ≤ 3 * a * b) (hcd : c * c + d * d ≤ 3 * c * d) : QMinCut a b c d = min (a * d) (b * c)"
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowMinCut.result": {
@@ -31132,6 +31132,19 @@
       "statement_id": "sha256:e9a48f7c5d7103475fb60981d26b203673208ff6ab95b4dfe7e20137bc2c1428",
       "line": 137,
       "signature": "theorem norm_coeff_le_of_deriv_inert_coefficient {p Q : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hQ : Q + 1 = p ^ 2) {ϖ : ℂ_[p]} (hπ : ‖ϖ ^ Q‖ ^ 2 = (p : ℝ)⁻¹ ^ 2) {m n Z μ : ℂ_[p]⟦X⟧} (hn : d⁄dX n ∈ seriesToCp.range) (hw : d⁄dX Z ∈ seriesToCp.range) (hZ : ∀ j, ¬ Q ∣ j → coeff (j + 1) Z = 0) (hm : d⁄dX m = n * d⁄dX Z) (hμ : μ = (ϖ ^ (p + 1) / p)⁻¹ • rescale ϖ (congruencePart Q (p + 1) m)) : ‖coeff (p + 1) μ‖ ≤ 1 ∧ ‖coeff (p + p ^ 2) μ‖ ≤ 1 ∧ (ϖ ^ Q)⁻¹ • (μ - coeff (p + 1) μ • X ^ (p + 1) - coeff (p + p ^ 2) μ • X ^ (p + p ^ 2)) ∈ seriesToCp.range",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertNormalForm.exists_formal_parameter_inert": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertNormalForm",
+      "name": "CMLattice.exists_formal_parameter_inert",
+      "kind": "theorem",
+      "statement_id": "sha256:7429bf5466d507aa3a1049eafef09a2146e683c90bb6196e1f47395aec184c4e",
+      "line": 169,
+      "signature": "lemma CMLattice.exists_formal_parameter_inert {d} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] (hp : 5 ≤ p) (hinert : chiK d p = -1) : ∃ e ϖ, ∃ (π : valRingCp p) (S E : (valRingCp p)⟦X⟧), (e ≠ 0 ∧ ‖ϖ‖ = p ^ (-nonsplitWeight d p) ∧ (↑p)⁻¹ ≤ ‖π.1‖ ∧ ‖π.1‖ < 1 ∧ (seriesToCp S).constantCoeff = 0 ∧ S - S ^ p ^ e = X + π • E ∧ ∃ T ∈ C.phiSeriesRing, rescale ϖ T = ϖ • seriesToCp S) ∧ (∃ u₀ u₁ u₂ : valRingCp p, ∃ R ψ, ‖π.1‖ = p ^ ((chiK d p - 1) / 2 : ℝ) ∧ (e = 2 ∧ u₀ = 0 ∧ ‖u₁.1‖ = 1) ∧ ψ = seriesToCp (u₀ • X ^ 2 + u₁ • S ^ (p + 1) + u₂ • S ^ (p + p ^ e) + π • R) ∧ ψ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
