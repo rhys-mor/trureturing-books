@@ -556,8 +556,7 @@ $$
 在同一族制备中固定 $0<|t|<1/2$。给定迹一半正定源 $S$，记 $C_t(S)$ 为所有满足 $XX^*=S$ 的七词振幅中第七个系数 $c_7$ 模长的最小值。为求最费系数的源，把前述加权和写作 $\operatorname{tr}(HX)=tc_7/6$，其中 $H$ 是实对称矩阵，对角元为零，$(H_{23},H_{31},H_{12})=(-1,2,-1)/2$。词空间包含所有复转置对称矩阵：对角元已可任取，$d_t$ 与 $ud_t+d_tu$ 的非对角三元组分别正比于 $(1,1,1)$ 和 $(5,4,3)$，而 $d_t^2$ 的加权和非零，补足第三个方向。取谱分解 $S=\sum_j\lambda_j z_jz_j^*$，本征向量正交归一。任取三个符号 $\epsilon_j=\pm1$，对称振幅 $X=\sum_j\epsilon_j\sqrt{\lambda_j}\,z_jz_j^{\mathsf T}$ 都生成同一个 $S$。对八种符号组合取平均，$|\operatorname{tr}(HX)|^2$ 的交叉项相消，故
 
 $$
-\frac{t^2 C_t(S)^2}{36}\le\sum_j\lambda_j|z_j^{\mathsf T}Hz_j|^2
-\le\operatorname{tr}(H^2S).
+\frac{t^2 C_t(S)^2}{36}\le\sum_j\lambda_j|z_j^{\mathsf T}Hz_j|^2\le\operatorname{tr}(H^2S).
 $$
 
 秩一源的代价可以逐条射线算出。写 $P_x=xx^*$，其中 $\|x\|=1$，并记对易子的像平面为 $L=\{x:x_1-2x_2+x_3=0\}$。每个因子都形如 $xy^{\mathsf T}$，其中 $\|y\|=1$。若 $x,y$ 线性无关，因子的反对称部分就以二者张成的平面为像，故该平面必须是 $L$。反过来，若 $x,y\in L$，则 $xy^{\mathsf T}-yx^{\mathsf T}$ 必为对易子的倍数，因为一个二维平面内两向量的外积只张成一个方向。对称部分又总在词空间内。于是平面外的 $y$ 只能与 $x$ 相差一个相位，平面内则可统一取 $y=(1,1,1)^{\mathsf T}/\sqrt3$，此时 $Hy$ 垂直于 $L$。由迹配对得到
@@ -574,9 +573,11 @@ $H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界�
 
 现在固定制备，只改变所测的源。若从平面外趋近 $L$ 内的一条射线，则在极限处代入 $x_2=(x_1+x_3)/2$，得到代价趋于 $3|x_1-x_3|^2/|t|$，而该射线本身的代价为零。平面内只有 $(1,1,1)^{\mathsf T}$ 所张射线处连续，最大跳幅 $6/|t|$ 只在 $(-1,0,1)^{\mathsf T}$ 所张射线处达到。在平面外，按 $X=xv^*$ 的记法，唯一的右因子射线由 $v=\bar x$ 给出。复共轭保持两射线投影之差的算子范数，因此在任意两条这样的射线之间，右因子的距离恰等于源的距离。[逐射线代价、测量误差与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249482263)
 
-代价的跳变也会发生在正定源内部。取实正交归一基 $e=(1,1,1)^{\mathsf T}/\sqrt3$、$h=(-1,0,1)^{\mathsf T}/\sqrt2$、$n=(1,-2,1)^{\mathsf T}/\sqrt6$，其中 $n$ 垂直于对易子的像平面 $L$。设正定源 $S$ 满足 $Sn=\gamma n$，且 $\gamma$ 是 $S$ 的单重最大或单重最小本征值。记 $\beta=h^*Sh$，则手工推导给出 $C_t(S)=6\max(0,\sqrt\gamma-\sqrt\beta)/|t|$。
+法向上的源强度何时迫使我们使用第七个词？取实正交归一基 $e=(1,1,1)^{\mathsf T}/\sqrt3$、$h=(-1,0,1)^{\mathsf T}/\sqrt2$、$n=(1,-2,1)^{\mathsf T}/\sqrt6$，其中 $n$ 垂直于对易子的像平面 $L$。设迹一半正定源满足 $Sn=\gamma n$，记 $A=S|_L$、$\beta=h^*Ah$。手工推导给出一个判据。固定 $0<|t|<1/2$。若 $\gamma>\lambda_{\max}(A)$，则 $C_t(S)=6(\sqrt\gamma-\sqrt\beta)/|t|$。其余情形只用前六个词就能生成 $S$。在 $t=0$ 处，前六词张成的空间保持不变，第七词也落入其中，故这时 $S$ 可达当且仅当 $\gamma\le\lambda_{\max}(A)$。
 
-把振幅写成 $X=S^{1/2}U$，其中 $U$ 酉。由于反对称部分只作用在 $L$ 内，$X$ 沿 $n$ 的行与列互为转置，故 $\|Xn\|^2=\|X^*n\|^2=\gamma$。于是单位向量 $Un$ 的瑞利商取到单重极值，只能沿 $n$。所有因子因此都按 $L$ 与 $n$ 分块。法向块是模为 $\sqrt\gamma$ 的标量 $z$。平面块可取遍 $(S|_L)^{1/2}V$，其中 $V$ 是任意二维酉矩阵，因为每个这样的分块因子都满足词空间的反对称约束。在这组基下，迹配对化为 $tc_7/6=z-h^*Xh$。当 $Vh$ 取遍平面内的单位向量，$h^*Xh$ 取遍半径 $\sqrt\beta$ 的闭圆盘。$z$ 到圆盘的距离乘以 $6/|t|$，就是所求的最小系数模长。
+先看保持平面的因子。法向块可取模为 $\sqrt\gamma$ 的标量 $z$，平面块可取 $A^{1/2}V$，其中 $V$ 是任意平面酉矩阵。这些因子的反对称部分都只作用在 $L$ 内，故都属于七词空间。它们的迹配对为 $tc_7/6=z-h^*A^{1/2}Vh$，而第二项取遍半径 $\sqrt\beta$ 的闭圆盘。因此 $\beta\ge\gamma$ 时可取 $c_7=0$。若 $\gamma>\lambda_{\max}(A)$，把任意因子写成 $X=S^{1/2}U$，其中 $U$ 酉（奇异源也可延拓极分解中的等距映射）。沿 $n$ 的行与列互为转置，故 $\|Xn\|^2=\|X^*n\|^2=\gamma$。于是 $Un$ 的瑞利商取到单重最大值，$Un$ 只能沿 $n$。此时每个因子都保持平面，$z$ 到上述圆盘的距离即给出所述代价。
+
+剩下的是 $\beta<\gamma\le\lambda_{\max}(A)$。此时可将法向与平面内一个方向混合。取平面内的正交归一基 $r,r'$ 使 $r^*Ar=\gamma$，这是因为 $\lambda_{\min}(A)\le\beta$。令 $v=A^{1/2}r/\sqrt\gamma$、$b=A^{1/2}r'$，则 $v$ 为单位向量且 $A=\gamma vv^*+bb^*$。取平面内垂直于 $v$ 的单位向量 $w$，记 $F=[n\ v]$。对任意二阶对称酉矩阵 $V$ 和单位相位 $\zeta$，振幅 $X=\sqrt\gamma FVF^{\mathsf T}+\zeta b w^{\mathsf T}$ 都属于词空间，且因 $F^{\mathsf T}\bar w=0$ 而满足 $XX^*=S$。由于 $H$ 在 $L$ 上的压缩为 $-hh^*$，平面项的配对模为 $|w^{\mathsf T}Hb|\le|h^*b|\le\sqrt\beta$。记 $D=F^{\mathsf T}HF$，则 $D_{11}=1$。取 $V$ 的对角元为 $x\pm iy$、两个非对角元均为 $iz$，其中实参数 $(x,y,z)$ 满足 $x^2+y^2+z^2=1$。$\operatorname{tr}(DV)$ 是从 $\mathbb R^3$ 到 $\mathbb C$ 的实线性函数，核与球面相交。取 $z=0$ 时两项对齐相位，其模可达 $1+|D_{22}|$。由连通性可选 $V$ 使 $\sqrt\gamma|\operatorname{tr}(DV)|=|w^{\mathsf T}Hb|$，再选 $\zeta$ 使两项抵消。[混合因子的构造与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7252094363)
 
 例如在 $(e,h,n)$ 基中取 $S_\delta=\operatorname{diag}(3/7-\delta,1/7,3/7+\delta)$，其中 $0\le\delta<2/7$。在 $\delta=0$ 处，原坐标中的 $X_0=(\operatorname{diag}(1,-2,1)+J/3)/\sqrt7$ 平方即得 $S_0$，三个非对角元相等使加权和为零。只要 $\delta>0$，法向本征值就成为单重最大值。虽然 $\|S_\delta-S_0\|_{\mathrm{op}}=\delta$，最小本征值始终为 $1/7$，代价却从零跳到正的单侧极限 $6(\sqrt3-1)/(\sqrt7\,|t|)$。[极端本征值处的因子与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7251961314)
 
