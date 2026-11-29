@@ -1,6 +1,6 @@
 # Chapter 15 Complex-Free Hecke–Ramanujan Rational PSD Bounds and the Norm-5 Spectral Gap
 
-[Chapter 14](ch14-adelic-closure-and-hurwitz-primes.md) selected a canonical conjugate-paired set of norm-$p$ spinors for primes $p\equiv1\pmod4$. At $p=5$, these six spinors $S_5$ freely generate $F_3$ through their rational rotations. Free generation keeps reduced words distinct. To measure how rapidly averaging mixes functions on the three-sphere, we need the spectrum of the spherical Hecke operator.
+[Chapter 14](ch14-adelic-closure-and-hurwitz-primes.md) selected a canonical conjugate-paired set of norm-$p$ spinors for primes $p\equiv1\pmod4$. At $p=5$, choose one spinor from each of the three conjugate pairs in $S_5$. Their rational rotations freely generate $F_3$, and their conjugates give the three inverse rotations. Free generation keeps reduced words distinct. To measure how rapidly averaging mixes functions on the three-sphere, we need the spectrum of the spherical Hecke operator.
 
 Squaring the Ramanujan bound gives a rational positive-semidefinite (PSD) criterion. A finite Toeplitz equivalence connects it to the unit circle for a real eigenvalue. For the canonical $S_5$, the zero-axiom results give the pointwise eigenvalue $-2/5$ on $\chi_1$, its margin $496/25$, a scalar character recurrence at every integer spin, and exact matrix data in symmetric degrees $1$ through $4$. We derive the bridge from the scalar recurrence to the harmonic trace, check six integer-spin shells, then turn to the finite bipartite graph $X^{5,13}$.
 
@@ -373,9 +373,24 @@ Put $g=(64z-121)(64z-441)$. For each of the eight square-free products $w$ of $z
 This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether the girth condition forces nine graph eigenvalues into this window remains open.
 :::
 
+::: {.example #ex-ch15-hecke-window-order-204 title="An Order-204 Moment Certificate Beyond the Prescribed Spectral Points"}
+Take the same two reflected windows of radius $1/8$ as in [@ex-ch15-hecke-window-moment-lifting]. Set $y=x^2$, $a=121/1600$, and $b=441/1600$. The cubic $q(y)=y^3-5y^2+6y-1$ has one root in each of $(a,b)$, $(1,2)$, and $(3,4)$, as its endpoint signs show. Thus exactly one of the six roots of $q(x^2)$ lies in each window. Allow arbitrary nonnegative masses at all six points and ask whether the rest of the windows can be empty.
+
+Put $w(y)=(1600y-121)(1600y-441)q(y)^2$ and $L(y^j)=t_j$. To compute $H=(L(wy^{i+j}))_{0\le i,j\le47}$, use the first-return counts
+
+$$
+f_j=6\cdot5^{j-1}\frac{1}{j}\binom{2j-2}{j-1},\qquad
+t_0=1,\qquad t_k=\sum_{j=1}^{k} f_j t_{k-j}.
+$$
+
+Fraction-free integer elimination gives $47$ positive leading principal minors followed by a negative $48$th minor. Hence there is a rational polynomial $s$ of degree $47$ with $L(ws^2)<0$. Every nonzero polynomial $s$ of lower degree gives a positive value in this family. As a polynomial in $x$, $w(x^2)s(x^2)^2$ has degree $204$.
+
+The polynomial is nonnegative everywhere outside the two open windows and vanishes at all six prescribed roots. A positive spectral measure matching the tree moments through order $204$ must therefore give positive mass to the open windows away from the prescribed roots. In particular, a six-regular bipartite graph of girth at least $206$ has an adjacency eigenvalue distinct from the prescribed roots in each open window. The normalized graph trace gives the required moments, and bipartite symmetry reflects an eigenvalue into the other window. The certificate allows any masses at the six roots and requires no Ramanujan bound.
+:::
+
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
 
-Volume V moves from finite arithmetic to the free rotation generators $S_5$. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
+Volume V moves from finite arithmetic to the six rational rotations represented by $S_5$, the three free generators of $F_3$ and their inverses. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
 
 ::: {.example #ex-ch15-hecke-window-root-multiplicities title="Common Multiplicities of Six Conjugate Roots at a Fixed Count"}
 Let $t_j$ count walks of length $2j$ from the root back to itself on Chapter 14's $6$-regular free tree. Fix $N=71644981210233326310635361499670402766$ and seek finite symmetric probability measures that match the root spectral moments through order $106$. Give $\pm6$ mass $1/N$ each and give each of the six roots of $x^6-5x^4+6x^2-1$ mass $m/N$. Put all remaining atoms in $[-2\sqrt5,2\sqrt5]$ outside the closed window $[-21/40,-11/40]$ and its reflection. Sign changes of the cubic $y^3-5y^2+6y-1$ bracket the three distinct squared roots in $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Thus each window holds one prescribed root and has mass $m/N$.
@@ -417,7 +432,7 @@ With $m=\lfloor N/100\rfloor$, strict positive definiteness persists for suffici
 **Film correction.** The opening Ramanujan bound applies to the canonical six generators on mean-zero functions on $\mathrm{SO}(3)$, equivalently even functions on $S^3$ with mean zero. The film’s signed-$S^3$ matrices cover degrees $1$ through $4$.
 :::
 
-The canonical $S_5$ average satisfies the Ramanujan bound on mean-zero functions on $\mathrm{SO}(3)$ by the result of Lubotzky, Phillips, and Sarnak. The frozen matrices give separate finite information about the first few degrees on signed $S^3$. These six spinors also freely generate $F_3$. What happens if an observer executes their rational right fractions as instructions? [Chapter 16](ch16-omega-fractran-and-nonabelian-stack.md) takes this step by lifting Conway’s scalar FRACTRAN into the non-Abelian spinor machine $\Omega\text{-FRACTRAN}$.
+The canonical $S_5$ average satisfies the Ramanujan bound on mean-zero functions on $\mathrm{SO}(3)$ by the result of Lubotzky, Phillips, and Sarnak. The frozen matrices give separate finite information about the first few degrees on signed $S^3$. What happens if an observer uses rational right fractions in these three free generators and their inverses as instructions? [Chapter 16](ch16-omega-fractran-and-nonabelian-stack.md) takes this step by lifting Conway’s scalar FRACTRAN into the non-Abelian spinor machine $\Omega\text{-FRACTRAN}$.
 
 ::: {.viz src="omega-math-workbench" preset="hecke-p5-and-omega-fractran" height="520"}
 **Norm-5 Hecke spectral gap and $\Omega\text{-FRACTRAN}$ spinor-stack workbench card (`hecke-p5-and-omega-fractran`).** Adjust any nonzero integer test quaternion $\mathbf{q} = (w, x, y, z)$ (default `(2, 1, 3, -1)`) to watch the six norm-$5$ Hurwitz jumps $S_5$ verify the universal eigenvalue identity $(\widehat{T}_5 \chi_1)(\mathbf{q}) = -\frac{2}{5}\chi_1(\mathbf{q})$ and exact rational Ramanujan PSD margin $4\cdot 5 - (-\frac{2}{5})^2 = \frac{496}{25} > 0$ (contrasted with $\chi_2$, which splits across multiple ratios rather than remaining a single scalar eigenfunction of the six-jump sum), then toggle to the $\Omega\text{-FRACTRAN}$ divisibility gate to separate equal-norm opposite words `XY` and `YX`, bridging Volume V directly into Volume VI.

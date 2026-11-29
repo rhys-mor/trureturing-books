@@ -734,14 +734,104 @@ q^{v_*}=\frac{\int_1^\infty q^t w(t)\,dt}{\int_1^\infty w(t)\,dt}.
 $$
 The vacuum difference before normalization is the integral of $w(t)(q^t-q^v)$. Since $w(t)>0$ for $t>1$, the weighted mean lies strictly between $0$ and $q$, so exactly one $v_*>1$ gives a zero vacuum difference. The interval calculation gives $3.82669826089805<v_*<3.82669826089806$. At this cutoff the two spectra of weight $27$ differ in $H'(v_*)$ by about $3.36719\times10^{-4}$. A single slope reading with absolute error at most $1.68\times10^{-4}$ distinguishes this pair. [Derivation, interval calculation and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7244969059)
 
-**Separating the spectra with one fixed reading (hand derivation).** Set the bare vacuum term to zero and compare positive real-weight spectra, each of total weight $27$, on nine squared masses $z_i=1/2-i\log q$ with $q=2/3$ and $0\le i\le8$. Fix the heat derivatives through order four at inverse cutoff $1$ and the heat values at two distinct inverse cutoffs $v_1,v_2>1$. Write $r<y$ for the two values of $q^{v_j}$. If distinct spectra agree on these readings, their heat difference is proportional to $e^{-t/2}P(q^t)$, where $P(X)=(X-1)(X-q)^5(X-r)(X-y)$. Normalizing the positive and negative parts of the alternating coefficients separately to total weight $27$ gives a five-layer spectrum and a four-layer spectrum.
+**Separating the spectra with one fixed reading (`ARGUED`).** Set the bare vacuum term to zero and compare positive real-weight spectra, each of total weight $27$, on nine squared masses $z_i=1/2-i\log q$ with $q=2/3$ and $0\le i\le8$. Fix the heat derivatives through order four at inverse cutoff $1$ and the heat values at two distinct inverse cutoffs $v_1,v_2>1$. Write $r<y$ for the two values of $q^{v_j}$. If distinct spectra agree on these readings, their heat difference is proportional to $e^{-t/2}P(q^t)$, where $P(X)=(X-1)(X-q)^5(X-r)(X-y)$. Normalizing the positive and negative parts of the alternating coefficients separately to total weight $27$ gives a five-layer spectrum and a four-layer spectrum.
 
-Let $m,b$ be the first two moments of $q^t$ under the density proportional to $e^{-t/2}(1-q^t)(q-q^t)^5t^{-3}$ on $t>1$. The spectra also agree on $F(1)$ exactly when $(r-m)(y-m)=-(b-m^2)$. At the fixed inverse cutoff $v_m=\log m/\log q$, the quadratic factor thus equals the negative variance. Since $P(1)=0$, the positive coefficients sum to $P(-1)/2=(1+q)^5(1+r)(1+y)$. The absolute heat-trace gap there is
+Let $m,b$ be the first two moments of $q^t$ under the density proportional to $e^{-t/2}(1-q^t)(q-q^t)^5t^{-3}$ on $t>1$. The spectra also agree on $F(1)$ exactly when $(r-m)(y-m)=-(b-m^2)$. At the fixed inverse cutoff $v_m=\log m/\log q$, the quadratic factor thus equals the negative variance. Since $P(1)=0$, the positive coefficients sum to $P(-1)/2=(1+q)^5(1+r)(1+y)$. Take the positive and negative coefficient parts of $P$ as two spectra with disjoint supports and normalize each to total weight $27$. Their absolute heat-trace gap at $v_m$ is
 $$
 G(r,y)=\frac{27e^{-v_m/2}(1-m)(q-m)^5(b-m^2)}
 {(1+q)^5(1+r)(1+y)}.
 $$
-The larger root ranges over $b/m<y<q$, and its partner $r=m-(b-m^2)/(y-m)$ increases strictly with $y$. The gap therefore has a sharp infimum as $y\uparrow q$, approximately $2.8898756284\times10^{-5}$. Normalizing the positive and negative coefficient parts of $P$ separately to total weight $27$ gives two spectra with disjoint supports. One heat measurement at decimal inverse cutoff $3.82669826089806$ with absolute error at most $1.44\times10^{-5}$ distinguishes every pair obtained this way. If a fraction $1-\theta$ of each spectrum is a common background ($0<\theta\le1$), both the heat-trace gap and the guaranteed error tolerance scale by $\theta$. This reading uses the proper-time heat trace. The order-33 readings in Chapter 13 use winding-phase derivatives. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246161859)
+The larger root ranges over $b/m<y<q$, and its partner $r=m-(b-m^2)/(y-m)$ increases strictly with $y$. The gap therefore has a sharp infimum as $y\uparrow q$, approximately $2.8898756284\times10^{-5}$. One heat measurement at decimal inverse cutoff $3.82669826089806$ with absolute error at most $1.44\times10^{-5}$ distinguishes every pair with this normalization and disjoint supports. If a fraction $1-\theta$ of each spectrum is a common background ($0<\theta\le1$), both the heat-trace gap and the guaranteed error tolerance scale by $\theta$. This reading uses the proper-time heat trace. The order-33 readings in Chapter 13 use winding-phase derivatives. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246161859)
+
+**Fixed cutoff maximizing the worst-case heat-trace gap (hand derivation).** In the normalized family above, let $a=b/m$ and $c=(qm-b)/(q-m)$, so $0<c<m<a<q$. As $y$ increases from $a$ to $q$, $r$ increases strictly from $0$ to $c$. Where should the next heat-trace measurement be made to maximize the infimum gap over the family? Put $x=q^t$, $S=r+y$ and $\alpha=-1/(2\log q)$. By $ry=mS-b$ and the normalization above, for $c<x<a$ the absolute heat-trace gap is
+
+$$
+\frac{27 x^\alpha(1-x)(q-x)^5}{(1+q)^5}
+\frac{b-x^2+(x-m)S}{1-b+(1+m)S}.
+$$
+
+The derivative of the second fraction with respect to $S$ has the sign of $(1+m)x-(m+b)$. To the left and right of $x_*=(m+b)/(1+m)$, the infimum gap is therefore given by the limiting root pairs $(c,q)$ and $(0,a)$, respectively. Their limiting gap functions are
+
+$$
+\begin{aligned}
+G_-(x)&=\frac{27x^\alpha(1-x)(q-x)^6(x-c)}{(1+q)^6(1+c)},\\
+G_+(x)&=\frac{27x^{\alpha+1}(1-x)(q-x)^5(a-x)}{(1+q)^5(1+a)}.
+\end{aligned}
+$$
+
+At $x_*$, interval arithmetic gives logarithmic derivatives of about $18.29096$ and $-23.81991$, respectively. Each logarithm is a sum of logarithms of positive affine factors and a positive multiple of $\log x$, so it is strictly concave. The infimum thus increases strictly up to the intersection and decreases strictly after it. For $0<x\le c$ or $a\le x\le q$, an admissible root can equal or approach $x$, giving zero infimum. If heat readings are also allowed at $0<t<1$, so $q<x<1$, the limiting roots $(c,q)$ already give an upper bound $|G_-(x)|$ on the infimum. Using $x^\alpha\le1$ and $x-c\le1-c$ and maximizing $(1-x)(x-q)^6$ on $[q,1]$ gives
+
+$$
+|G_-(x)|\le\frac{27(1-c)6^6(1-q)^7}{7^7(1+q)^6(1+c)}<2.243\times10^{-5}.
+$$
+
+Thus even among all positive inverse cutoffs, the unique optimal location is $t_*=\log x_*/\log q$. At the intersection the original fraction is independent of $S$, so every normalized pair has the same gap. At the decimal inverse cutoff $3.71386466244759$, the gap is approximately $3.6373572454\times10^{-5}$, an improvement of about $25.87\%$ over the worst-case gap at $x=m$. One heat-trace measurement with absolute error at most $1.81\times10^{-5}$ therefore distinguishes every such normalized pair. [Hand derivation, interval certificate and independent integral check](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246713781)
+
+**A sixth-order correction in squared-mass spacing (hand derivation and interval calculation, `ARGUED`).** Fix inverse cutoff $1$ and a zero bare vacuum term. Take nine positive squared masses $z_i=m+(i-4)h$, $0\le i\le8$, $0<h<m/4$. Use the same spectral weights in every reading $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. For sufficiently small $h$, two spectra of positive real weights totaling $27$ each can match $H^{(0)}(1),\ldots,H^{(4)}(1)$ and $J_0,J_1$ simultaneously. Let $G(m,h)$ be their positive $J_2$ gap.
+
+Set $X=e^{-ht}$ and $q=e^{-h}$. Take the coefficients of the following polynomial as the signed weight differences and scale them to have absolute sum $54$.
+
+$$
+(X-1)(X-q)^5 Xh^2R_h(t),\qquad
+R_h(t)=\frac{2(\cosh(ht)-1)}{h^2}+b_h\frac{\sinh(ht)}h+a_h .
+$$
+
+The root multiplicities at $1,q$ match total weight and the heat derivatives. Choose $a_h,b_h$ to make $R_h$ orthogonal to $1,t$ under the density
+
+$$
+d\nu_h=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}h
+\left(\frac{2\sinh(h(t-1)/2)}h\right)^5\,dt,\qquad t>1 .
+$$
+
+The two orthogonality conditions match $J_0,J_1$. The coefficient system has a positive determinant by strict positive covariance, since $\sinh(ht)/h$ increases strictly with $t$. Orthogonality forces at least two sign changes of $R_h$ on $(1,\infty)$. Since $Xh^2R_h$ is quadratic in $X$, there are exactly two. All eight polynomial roots are positive, and the leading coefficient is positive for sufficiently small $h$, so the coefficients alternate in sign. Subtracting the secant through the two sign-change points from $t^2$ in the $J_2$ integral gives a positive gap. Evaluating the polynomial at $X=-1$ gives the normalizing factor and hence
+
+$$
+\begin{aligned}
+\frac{G(m,h)}{h^8}
+&=\frac{27\int_1^\infty t^2R_h(t)\,d\nu_h}
+{(2\cosh(h/2))^5(4-a_hh^2)}\\
+&=C(m)\bigl(1+b(m)h^2+d(m)h^4+e(m)h^6+O(h^8)\bigr).
+\end{aligned}
+$$
+
+Expand the two orthogonality equations in $h^2$. The next pair of coefficients of $a_h,b_h$ at each order uses the same two-by-two moment matrix for the limiting density $e^{-mt}(t-1)^5t^{-2}$. With $M_j$ its $j$th moment, $M'_j=-M_{j+1}$ supplies the midpoint derivatives. On a compact neighborhood take $4r<\inf m$. A polynomial times $e^{-(m-4r)t}$ bounds the integrand derivatives on $|h|\le r$. The denominators are nonzero at $h=0$, giving the even expansion uniformly on that neighborhood.
+
+The coefficient $b$ has a simple zero at $m_*\approx3.803589612392212$, with $C(m_*)>0$. Compare spacings $h$ and $h/2$ at the same midpoint $m=m_*+\lambda_*h^2$, where $\lambda_*=-240d(m_*)/(192b'(m_*))$ is approximately $1.735383925878$. This choice cancels the fourth-order term in the ratio. Put $s=h^2$. Normalize each gap by the eighth power of its spacing and divide their difference by $C(m)$. The $s^3$ term comes from the quadratic Taylor term of $b$, the linear term of $d$, and the constant term of $e$. The fine-grid normalized gap divided by $C(m)$ tends to $1$, giving
+
+$$
+\begin{aligned}
+\frac{G(m,h)}{G(m,h/2)}&=256+Lh^6+O(h^8),\\
+L&=96b''(m_*)\lambda_*^2+240d'(m_*)\lambda_*+252e(m_*),\\
+-78.763929&<L<-78.763921 .
+\end{aligned}
+$$
+
+The interval calculation solves the orthogonality equations order by order over a rational bracket for $m_*$. For sufficiently small positive spacings, the ratio approaches $256$ from below. Halving the coarse spacing again and resetting the common midpoint for the new pair reduces the deviation to about $1/64$ of its previous value. Solving the original spectral weight equations with coarse spacings $1/160,1/320,1/640$ gives successive contraction factors of about $63.9980$ and $63.9995$. These effects concern mass spacing at a fixed inverse cutoff. The order-33 readings in Chapter 13 use winding-phase derivatives.
+
+**Exact scaling of the remaining proper-time gap (hand derivation and interval calculation, `ARGUED`).** Fix inverse cutoff $1$ and zero bare vacuum term. Take nine positive squared masses $z_i=m+(i-4)h$, $0\le i\le8$. Two spectra of positive real weights totaling $27$ each can agree in heat derivatives of orders zero through four and in the common-weight integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$ for $p=0,1$. Let $G(m,h)$ be the remaining positive $J_2$ gap. Use one squared-mass midpoint for the spectral pairs at spacings $h$ and $h/2$. For sufficiently small $h>0$, a locally unique analytic midpoint law $m(h^2)$ gives $G(m(h^2),h)=256G(m(h^2),h/2)$. Both gaps are eighth order.
+
+Set $X=e^{-ht}$ and $q=e^{-h}$. Use the coefficients of $(X-1)(X-q)^5Xh^2R_h(t)$ as signed weights and normalize their absolute sum to $54$, with
+$$
+R_h(t)=\frac{2(\cosh(ht)-1)}{h^2}+b_h\frac{\sinh(ht)}h+a_h,\qquad
+d\nu_h=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}h
+\left(\frac{2\sinh(h(t-1)/2)}h\right)^5dt .
+$$
+The roots at $1,q$ impose the total-weight and heat matches. Choose $a_h,b_h$ to make $R_h$ orthogonal to $1,t$ under $\nu_h$. Orthogonality forces two sign changes on $t>1$, so all eight polynomial roots are positive and the coefficients alternate. Subtracting the secant through the two sign changes from the $J_2$ kernel $t^2$ gives the strictly positive gap.
+
+Put $s=h^2$. The normalized gap $G(m,h)/h^8$ is even and analytic near $h=0$, with expansion $C(m)(1+b(m)s+d(m)s^2+e(m)s^3+O(s^4))$. Exponential decay controls the moment integrals in a complex neighborhood with $4|h|<\operatorname{Re}m$. At $h=0$ the determinant of the orthogonality equations is positive by strict variance in $t$, and the normalization has a nonzero limit. Set
+$$
+\Phi(m,s)=\frac{G(m,h)/G(m,h/2)-256}{s},\qquad \Phi(m,0)=192b(m).
+$$
+The interval calculation brackets a simple root of $b$ near $m_*\approx3.803589612392212$ and verifies $C(m_*)>0$ and $b'(m_*)<0$. The implicit function theorem gives the exact scaling law, with first two corrections
+$$
+\begin{aligned}
+m(s)&=m_*+\lambda_*s+\mu_*s^2+O(s^3),\\
+\lambda_*&=-\frac{240d(m_*)}{192b'(m_*)}\approx1.735383925878,\\
+\mu_*&=-\frac{96b''(m_*)\lambda_*^2+240d'(m_*)\lambda_*+252e(m_*)}{192b'(m_*)},\\
+-0.699759253&<\mu_*<-0.699759189 .
+\end{aligned}
+$$
+Solving the orthogonality equations order by order with outward rounding on a rational bracket for $m_*$ gives the bound. At $h=1/200$ and $h=1/400$, direct integration of the three finite spectral kernels also certifies that the ratio crosses $256$. The opposite signs occur at the rational reference $3.803589612392212389374497+1.735383925877717938861430h^2$ plus $-0.702h^4$ and $-0.698h^4$, respectively. Tuning the midpoint makes the scaling exact while the $J_2$ gap remains positive.
 
 **Sharp bound for fixed integer multiplicities (`ARGUED`).** The reference and comparison spectra may have any positive integer multiplicities. Order the positive reference masses. Let $h$ of these levels have at least two states. They divide the single-state levels into runs of lengths $\ell_0,\ldots,\ell_h$, allowing empty runs. The exact number of readings needed to identify the reference at any prescribed distinct positive inverse cutoffs is $r+1$. Set $\delta=1$ when the reference has a massless level and $\delta=0$ otherwise.
 
