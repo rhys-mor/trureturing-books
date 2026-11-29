@@ -81,6 +81,18 @@ Between these regimes, integer closed-walk counts give series for the trace gap 
 
 Changing the scalar diffusion weight of a single edge changes the number of crossings. Choose the path B dual edge joining the four-simplices $\{0,1,2,5,9\}$ and $\{0,1,2,7,9\}$ and raise its weight from $1$ to $1+\varepsilon$. On the same equilateral triangulation this adds $\varepsilon vv^{\mathsf T}$ to the diffusion operator, where $v$ is the difference of the two coordinate vectors. The unweighted heat-trace gap starts at order six with term $(7/20)t^6$. The weighted gap has slope $-2\varepsilon$ at $t=0$ because the Laplacian trace increases by $2\varepsilon$. For $0<\varepsilon\le 10^{-6}$, rational interval bounds give exactly two simple crossings. Path A leads first, path B leads in between, and path A leads again at late times. The early crossing is asymptotic to $(40\varepsilon/7)^{1/5}$ as $\varepsilon\to 0^+$. At $\varepsilon=10^{-6}$ it lies in $(0.08,0.12)$. The later crossing lies in $(2.9,3)$ throughout this weight range. [Rational certificate and replay code](https://github.com/the-omega-institute/trureturing-books/issues/2532#issuecomment-7243909959)
 
+**Swapping diffusion weights on one triangulation.** To reconstruct path A, start from the $12$-simplex sphere above and subdivide $\{0,1,2,4,5\}$, $\{0,1,2,4,6\}$, and $\{0,1,2,5,7\}$ in that order, inserting vertices $7,8,9$ with one $1\to5$ move each. Take dual edge $u$ between $\{0,1,2,5,6\}$ and $\{0,1,2,5,9\}$ and edge $v$ between $\{0,1,2,4,7\}$ and $\{0,1,2,4,8\}$. Also write $u,v$ for the corresponding differences of endpoint basis vectors. Give $L_+$ weights $3/2,1/2$ on these two edges in that order, and swap those weights for $L_-$. All other edge weights equal $1$. The two assignments have the same multisets of edge weights and weighted vertex degrees.
+
+Start from $u,v$ and apply the unweighted operator $L_A$ successively. For $j=0,\ldots,4$, the edge forms $u^{\mathsf T}L_A^ju$ and $v^{\mathsf T}L_A^jv$ come out as $(2,12,80,550,3834)$ and $(2,12,80,550,3840)$, respectively. Reconstruct dual adjacency by testing for four shared vertices and take powers of the integer matrices $2L_\pm$. The moment difference $\operatorname{tr}(L_+^k-L_-^k)$ is zero for $k=1,\ldots,4$ and at $k=5$ it equals $-30$. The heat-trace gap $H(t)=\operatorname{tr}e^{-tL_+}-\operatorname{tr}e^{-tL_-}$ therefore begins with $t^5/4$. The first four heat-trace moments give identical readings for both assignments.
+
+The maximum weighted degree is $11/2$ in each assignment, so both spectra lie in $[0,11]$. Use powers of $11I-L_\pm$ to expand $e^{11t}H(t)$ through order $20$. After factoring out $t^5$, the smallest Bernstein coefficient on $[0,1/10]$ is $1/4$, and the absolute tail is below $8\cdot10^{-13}$. Hence $H(t)>0$ throughout $0<t\le 1/10$. A direct endpoint calculation using powers of $L_\pm$ and the spectral bound on the exponential Taylor remainder gives
+
+$$
+0.00000152181831<H(1/10)<0.00000152181832 .
+$$
+
+At $t=1/10$, an absolute error of up to $7.5\cdot10^{-7}$ on each trace reading still distinguishes which assignment has the higher trace.
+
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
