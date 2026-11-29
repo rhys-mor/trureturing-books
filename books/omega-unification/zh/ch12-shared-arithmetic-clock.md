@@ -484,13 +484,22 @@ $$
 
    下界先把乘数归一到均值一，再由圆盘上的 $N$ 阶 Schwarz 不等式得 $C\ge2$。若一列成本趋于 $2$，调和平均值性质使 Schwarz 商的归一对数在上半圆盘趋于零。沿虚轴取极限，得到归一乘数的弱极限 $D$ 满足 $\mathbb E[yD\coth(yD)]=\sqrt{1+y^2}$。双曲余切的部分分式决定 $D/\pi$ 的各阶偶矩。Möbius 反演给出 $[0,1]$ 上具有相应加权矩的唯一测度，其密度在 $2/41$ 附近为负。为量化这一矛盾，用局部支撑于倒数区间附近的平滑函数作 Möbius 加权和，检验每个有限正弦乘积的正实零点。Jensen 公式控制大乘数的贡献，Green 恒等式用 $\log(C/2)$ 控制零点测度的偏差。精确成本与指数 $1+C_*/\pi$ 下的固定缺口界仍然开放。
 
-   无固定角缺口时，黎曼假设仍给出统一必要界。令 $\omega_-=\arccos(1-804/1734)-\arccos(1-724/1734)$ 为两钟相位差的频率。通过筛选的纵坐标在此相位差上的余弦至少为 $\cos(\pi/8)$。对大的 $A$，一致 Landau 界与累计零点计数给出参考纵坐标 $6<s\le V$，其在频率 $\omega_- A$ 下的余弦小于 $1/2$，其中 $V=O(e^{\omega_- A/2}(1+A)^2)$。因此区间 $|r^2-s^2|<(1+\omega_- A)^{-1}$ 被排除。
+   无固定角缺口时，黎曼假设仍给出统一必要界。令 $\omega_1=\arccos(1-724/1734)-\arccos(1-244/1734)$，令 $\omega_2=\omega$ 为上面的第二钟频率。一个含二十四项的余弦和在允许角域 $|x|,|y|\le\pi/16$、$|x-y|\le0.215915$ 上严格为正。每项写作 $c_p\cos(px-qy)$，其中 $q$ 是最接近 $37p/42$ 的整数。模态指标与系数按同一顺序排列为
+   $$
+   \begin{aligned}
+   p={}&(17,25,42,59,67,84,101,109,126,143,151,168,\\
+       &185,193,210,227,235,252,269,277,294,311,336,353),\\
+   c={}&(28,-34,26,-55,59,-38,71,-73,44,-77,77,-44,\\
+       &71,-69,37,-55,50,-24,31,-26,8,-3,1,-1).
+   \end{aligned}
+   $$
+   闭角域的区间计算给出大于 $1$ 的下界。最大物理频率为 $\Lambda=277\omega_1-244\omega_2\approx0.0144717411546221$。对和式中每个非零频率应用一致 Landau 界，零点计数随后给出参考纵坐标 $6<s\le V$，其检验值低于允许下界的一半，其中 $V=O(e^{\Lambda A/2}(1+A)^2)$。有界导数在平方半径上给出与 $(1+A)^{-1}$ 成正比的排除间隙。
 
    取 $T$ 为 $V(1+\log V)^2$ 的足够大固定倍数。由间隙大小控制不超过 $2V$ 的零点因子，其对数尾界贡献为 $O(T)$。其余零点给出与固定 $s$ 相同的首项 $(2/\pi)T\log T$。极点滤子中的 $s/T$ 一致趋于零，归一误差由严格余量 $c>C(\mathbf d)$ 吸收。由 $\log m\le\beta\log T+O(1)$ 得
    $$
-   A\ge\frac{2}{\beta\omega_-}\log m-O(\log\log m).
+   A\ge\frac{2}{\beta\Lambda}\log m-\frac8\Lambda\log\log m-O(1).
    $$
-   该界对长精确前缀的尺度与概率权重统一。最优统一增长率仍开放。 [OmegaMath 一致 Landau 估计](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572)
+   $\log m$ 的系数大于 $84.2670$。该界对长精确前缀的尺度与概率权重统一。最优统一增长率仍开放。 [OmegaMath 一致 Landau 估计](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572)
 
    在书中尺度 $A_0=2{,}903{,}600{,}000$ 附近的 $|A-A_0|\le0.004$ 上，前二十九项的最大误差严格大于 $1.8\times10^{-38}$，前三十项的下界为 $3.9\times10^{-38}$。令 $z=r^2$、$a_i=\gamma_i^2$、$h=5\times10^{-8}$。第二只钟排除 $[a_1-h,a_1+h]$，故 $(h^2-(z-a_1)^2)\prod_{i=2}^9(z-a_i)^2/\prod_{j=1}^m(z+j^2)$ 在允许支撑上非正。将其写成读数核各减一的线性组合，用参考期望除以系数绝对值之和，即得误差下界。[OmegaMath 傅里叶唯一性](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/Analysis/FourierTestSeparation.lean#L29)
 
