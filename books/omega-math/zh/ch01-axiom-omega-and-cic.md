@@ -190,6 +190,20 @@ $$
 
 构造允许四元数代数随数据选取。给定有理权重 $A,B>0$，令 $i^2=-A$、$j^2=-B$、$ij=-ji$。乘法范数 $N$ 的四个坐标权重是 $1,A,B,AB$。在 $N(p)=1$ 的群上，$K(p,q)=N(p+q)/4$ 且 $1-K(p,q)=N(p-q)/4$，因而左、右平移都保持读数。参数的作用也可从算例看出：当 $t<1$，要使探针给出差 $d$，它沿 $1-y$ 的投影须占去平方范数 $d^2/(1-t)$。余量为正时，可把它选为第二个虚轴的权重 $B$，沿该轴添一个有理坐标 $1$；余量为零时，投影本身已是单位探针。探针的实部为 $d$，故 $K(1,z)=(1+d)/2$。$t=1$ 时，条件迫使 $d=0$。在通常的有理四元数代数中，取 $y=1$、$z=j$，两个读数均为 $1/2$。
 
+若还要求群有限，这个四元数构造能覆盖的等号边界会缩到哪些点？记 $t=K(1,g)$、$d=K(1,h)-K(g,h)$。在六元循环群上，取 $K(a,b)=f(b-a)$，其中 $f$ 按余数排列为 $(1,3/4,1/4,0,1/4,3/4)$。当 $(g,h)=(1,5)$ 时，$d=3/4-1/4=1/2$，正好有 $d^2=1-t$。
+
+::: {.theorem #thm-ch01-finite-group-contrast-boundary title="有限群上的五对边界读数" lean="D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff"}
+对有理数 $t,d$，以下两项同时成立，当且仅当 $(t,d)$ 属于 $\{(0,-1),(0,1),(3/4,-1/2),(3/4,1/2),(1,0)\}$：一是 $d^2=1-t$；二是存在有限群 $G$、元素 $g,h$ 和归一化、双边平移不变的实半正定核 $K$ 实现上述读数，其中 $K$ 的值均为非负有理数，异点的核值小于一，且至少一对点的核值为零。
+:::
+
+::: {.proof #pf-ch01-finite-group-contrast-boundary}
+令 $w=h^{-1}g$。对任意实值、归一化、双边平移不变的半正定核，在有理对比度的等号边界上，只要 $d\ne0$ 时 $K(h,w)\ge0$，就只剩上述五对读数，且 $d\ne0$ 时 $K(h,w)=0$。所以即使允许任意非负实数作为核值，也只能得到这五对。反过来，六元循环群上的核写成 $K(a,b)=(1+\cos(\pi(b-a)/3))/2$。常数、余弦与正弦三个坐标给出它的格拉姆表示。依次取 $(g,h)=(3,3),(3,0),(1,2),(1,5),(0,3)$，即实现全部五对。[反射重叠与带符号的边界](lean:D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd)
+
+完整证明由 Lean 内核检查。
+:::
+
+系数的离散性来自群平移算子。设 $U,V$ 为复向量空间上的有限阶线性算子，$U\ne I$ 且 $(V-dI)U=V-dV^2$。有理系数的绝对值只能是 $1/2,1,2$。在任意非零复向量空间上，这六个带符号的数都可由 $U^6=V^6=I$ 的算子实现。取本原六次单位根 $\zeta$，用标量对 $(\zeta,\zeta^{-1}),(-1,1),(-1,\zeta)$ 分别实现三个正值，再将 $V$ 变号即可。零空间上每个算子都是恒等算子。[有限阶算子的系数限制](lean:D5/S3/Quantum/AURICOmega/FiniteOrderContrast.abs_rational_coefficient_of_endomorphisms) · [六次幂为恒等的实现判据](lean:D5/S3/Quantum/AURICOmega/FiniteOrderContrastRealization.sixth_power_realizable_iff)
+
 - **任意一点都可临时充当原点，三行还原为群**：在 $\mathcal{M}$ 中任挑一点 $o$ 作为临时参照基点，定义二元乘积 $x \star_o z := [x, o, z]$ 与局部逆元 $x^{-1_o} := [o, x, o]$。由法则 I 的结合律直接得 $(x \star_o y) \star_o z = [[x, o, y], o, z] = [x, o, [y, o, z]] = x \star_o (y \star_o z)$；左右单位元分别由 $[o, o, z] = z$ 与 $[x, o, o] = x$ 证毕；左右逆元只需展开两步：
 
   $$
