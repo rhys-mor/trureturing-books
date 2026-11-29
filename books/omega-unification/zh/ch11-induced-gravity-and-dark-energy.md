@@ -285,7 +285,7 @@ $$
 \qquad
 \int d(x)\,d|\mu|(x)\le\sqrt{(T_0+\varepsilon)\varepsilon/\kappa}.
 $$
-**区间计算。** 固定零裸项、无隐场及 $c=10^{-122}$，在整个 $x=Q^2/M_P^2\in[0,1]$ 上，#11661 可取 $\kappa=1$，#11934 可取 $\kappa=59/50$。证书在端点附近使用一阶导数界，在两个内点附近使用带符号的二阶导数界，在其余单调区间用子段两端的对偶间隙给出下界。因此，离四个接触点均至少 $r>0$ 的总变差质量至多为 $\varepsilon/(\kappa r^2)$。[两枚谱的二次间隙复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362)
+**区间计算。** 固定零裸项、无隐场及 $c=10^{-122}$，在整个 $x=Q^2/M_P^2\in[0,1]$ 上，#11661 可取 $\kappa=1$，#11934 可取 $\kappa=59/50$，#12207 可取 $\kappa=13/10$。证书在端点附近使用一阶导数界，在两个内点附近使用带符号的二阶导数界，在其余单调区间用子段两端的对偶间隙给出下界。因此，离四个接触点均至少 $r>0$ 的总变差质量至多为 $\varepsilon/(\kappa r^2)$。[两枚谱的二次间隙复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362) [第三枚谱的二次间隙与稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7245496040)
 
 归一化矩固定了有符号总质量，因此衡量接触点之间的权重交换时，只需控制相邻接触点之间的测试函数差。设 $s_0<s_1<s_2<s_3$ 为接触点，$v(x)$ 为单截止的五矩向量，$A=[v(s_j)]_{j=0}^3$，取包含归一化矩的四行选择算子 $R$，使 $RA$ 可逆，并记 $B=(RA)^{-1}R$。由于 $RA\,Bv(x)=Rv(x)$ 的归一化行在每个 $x$ 都等于 $1$，故 $\sum_j(Bv(x))_j=1$。对满足 $\|f\|_\infty\le1$ 且 $\operatorname{Lip}(f)\le1$ 的测试函数，从 $f(x)$ 减去 $\sum_j(Bv(x))_j f(s_j)$。所得差在接触点归零，且减去的部分由固定五矩决定。离散分部求和从常数 $f(s_0)$ 出发，再用相邻函数差乘以累计权重 $q_k(x)=\sum_{j=k}^3(Bv(x))_j$。从最近接触点积分导数，得到有界 Lipschitz 距离的上界
 
@@ -295,7 +295,13 @@ d_{\mathrm{BL}}(\mu,\mu_*)\le(1+L)\sqrt{(T_0+\varepsilon)\varepsilon/\kappa},
 L=\sup_{0<x<1}\sum_{k=1}^3(s_k-s_{k-1})|q_k'(x)|.
 $$
 
-两枚谱各用归一化、对数、二次和压力四行构造自己的左逆，再以 Arb 区间逐段控制累计权重的导数。#11661 满足 $L<3.6$、$T_0<316388$，#11934 满足 $L<3.177$、$T_0<328913$。当 $0\le\varepsilon\le1$ 时，有界 Lipschitz 距离分别至多为 $2600\sqrt{\varepsilon}$ 和 $2210\sqrt{\varepsilon}$。[两枚谱的稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362)
+三枚谱各用归一化、对数、二次和压力四行构造自己的左逆，再以 Arb 区间逐段控制累计权重的导数。#11661 满足 $L<3.6$、$T_0<316388$，#11934 满足 $L<3.177$、$T_0<328913$，#12207 满足 $L<3.472$、$T_0<315974$。当 $0\le\varepsilon\le1$ 时，有界 Lipschitz 距离分别至多为 $2600\sqrt{\varepsilon}$、$2210\sqrt{\varepsilon}$ 和 $2205\sqrt{\varepsilon}$。[两枚谱的稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362) [第三枚谱的二次间隙与稳定性复算](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7245496040)
+
+如果四项读数只有有限精度，哪些误差会真正改变最小总变差？保持总质量为一，记 $u=(K,W,DK,DW)$，$D$ 表示对共同截止尺度的对数导数，基准读数为 $u_*=(1,10^{-122},0,0)$。令四项无量纲读数各有至多 $\eta$ 的绝对误差。对上述三条谱，若布局的总变差至多为 $T_0+\varepsilon$，$\varepsilon\ge0$，同一插值给出
+$$
+d_{\mathrm{BL}}(\mu,\mu_*)\le(1+L)\sqrt{(T_0+\varepsilon)(\varepsilon+2\times10^{12}\eta)/\kappa}+1.29\times10^6\eta .
+$$
+根号内的误差来自对偶函数对四个读数的响应，线性项来自接触权重的变化。令 $T(u)$ 为满足读数 $u$ 的最小总变差。以最大绝对误差衡量，$T(u)$ 在基准点的最坏一阶斜率因谱而异，约在 $1.9365\times10^{12}$ 到 $2.0000\times10^{12}$ 之间。误差间的关联会改变结论。例如保持 $K,DK$，同时把 $W$ 改变 $h$、$DW$ 改变 $2h$，压力矩 $4W-2DW$ 就维持原值。此时三条谱的 $T$ 对 $h$ 的导数分别约为 $0.338$、$0.284$、$0.340$。[读数误差的证明与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2791#issuecomment-7245546151)
 
 若矩向量在待分拆内点附近为 $C^2$，且在零点附近满足 $\|v(x)-v(0)\|=O(x)$，对称分拆该原子，位移各为 $h$，并把零原子移到 $h^2$，只留下 $O(h^2)$ 的矩残差。用五个独立正截止矩列精确修复后，总变差超额仍为 $O(h^2)$，而测试函数 $d$ 的积分差为 $|w|h+O(h^2)$，其中 $w$ 是被分拆的权重，积分差取绝对值。因此即使只允许正截止，固定五矩下的有界 Lipschitz 距离一般也只能得到平方根阶。[稳定性推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7238907372)
 
@@ -543,6 +549,8 @@ $$
 
 对指定的参考坐标 $s\in(a,1)$，只需看切线在两端的余差 $D_s(y)=f(y)-f(s)-f'(s)(y-s)$。单层可唯一识别，当且仅当 $D_s(a)D_s(1)\ge0$。曲率至多变号一次，因此两端余差同号或有一个为零时，曲线始终在切线同侧，除 $s$ 外至多还接触一个端点。同读数迫使权重全在接触点上，均值 $s$ 排除了那个端点的权重。两端余差异号时，把一端与 $s$ 另一侧的近点连成弦，两种选端方式在 $s$ 处的弦高分居 $f(s)$ 两侧。连续移动弦端便可用两层正权精确复现读数。若 $s$ 本身是端点，单凭均值就能识别。[端点判据的推导与整数两态算例](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7239914242)
 
+取 $u=1$、$Z=3$。重端切线在轻端的余差为 $D_a(1)=1/2-I_3(3)-I_2(3)\int_0^3 e^{vt}\,dt$，随 $v$ 严格递减，其唯一零点 $v_{\mathrm L}$ 落在 $(1.39286084691,1.39286084692)$。在 $1.35\le v\le1.50$ 内，靠轻端始终有一段可识别的内层。当 $v>v_{\mathrm L}$，靠重端也出现一段可识别内层，直至其切线恰好接触轻端的那一层。到达阈值时，重端仍可单凭均值识别，它附近的内层尚不能识别。在整个截止区间内，归一化曲率 $f''/(1+f')$ 在 $a<x<1$ 上随热迹坐标 $x$ 严格递增。[端点余差的推导与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7242491459)
+
 若两项归一化读数都有误差，记最大绝对差为 $\varepsilon$，用平方质量坐标中的 $W_1$ 度量对照谱到单层的距离。固定 $u,v,Z$，当 $v<R_u(Z)$ 时，这个距离为 $O(\varepsilon^{1/2})$，常数对所有参考层一致。阈值 $v=R_u(Z)$ 处，一致界变为 $O(\varepsilon^{1/3})$。此时任意固定内层仍有平方根界，两端点则始终由热迹单独给出线性界。
 
 这两个指数来自切线余差。阈值以下，$f''$ 在区间内部有严格正的统一下界。阈值处，$f''(a)=0$，而正的固有时方差使 $f'''(a)>0$，从而 $f''(x)\ge c(x-a)$，其中 $c>0$。沿线段积分，$D_s(x)$ 至少为常数乘 $|x-s|^2$ 或 $|x-s|^3$。其谱平均由两项读数误差控制，因为 $f'$ 有界。Jensen 不等式和 $|x-s|\ge va|z-z_*|$ 随即给出距离界，其中 $z_*$ 是参考平方质量。将固定内层在 $x$ 坐标等权分到两侧，热迹精确相同，真空误差为二阶。阈值处取参考坐标 $s=a+h$，等权分到 $a$ 和 $a+2h$，热迹仍精确相同，真空误差为三阶，而距离仍与 $h$ 同阶。这两种拆分给出锐性。[统一误差界与固有时积分复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7240850180)
@@ -596,6 +604,8 @@ $$
 **手工推导。** 记 $S=\{0,v_1,\ldots,v_{2d-2},v\}$。算子 $L=\prod_{s\in S}(\partial_z+s)$ 消去已知总权的常数行和所有热迹行，留下 $LB(u,z)=\int_u^\infty(t-v)w(t)e^{-tz}\,dt$。$R'(z)$ 是相应方差的相反数。若 $v\le R(Z)$，则 $LB$ 在开区间严格为正。用 $S$ 对应的 $2d$ 个指数函数在每个参考质量处插值 $B$ 的值与一阶导数。除去一个指数因子再求导，逐次使用 Rolle 定理，可知 $k$ 项非零指数和按重数至多有 $k-1$ 个零点，故插值唯一。若余差在所指定的二重零点外另有零点，或其中一个零点的重数更高，由 $\partial_z+s=e^{-sz}\partial_z e^{sz}$ 逐次应用 Rolle 定理，就会得到 $LB$ 的一个内点零点。因此余差在支撑外严格同号。读数相同迫使对照谱只占这些质量，再由指数行确定权重。
 
 若 $v>R(Z)$，由于 $w(t)\sim t^{2d-4}$，当 $z\downarrow0$ 时归一化权重移出每个有界区间，故 $R(z)\to\infty$。于是 $LB$ 在两个内点异号。把 $\prod_{s\in S}(X-e^{-hs})$ 的升幂系数依次放在 $b+jh$，就能在任意平移量 $b$ 下保持总权和全部热迹配平。对固定 $b>0$，真空差除以 $h^{2d}$ 后趋于 $LB(u,b)$，因为积分内每个因子 $(e^{-ht}-e^{-hs})/h$ 趋于 $s-t$，绝对值至多为 $|t-s|$。取充分小的 $h>0$，网格在带内，两处真空差仍异号。平移至一个零点，交错系数的两侧就给出读数相同的 $d$ 层谱和 $d+1$ 层谱。[插值推导、区间夹逼与独立积分复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7246767765)
+
+继续增大 $v$，重质量端旁会重新出现一段可识别的内层。取 $u=1$、$Z=3$，令 $v_{\mathrm L}\in(1.39286084691,1.39286084692)$ 为重端切线恰好经过轻端的截止值。写 $\eta=v-v_{\mathrm L}$。当 $0<\eta\le1/1000$ 时，重端旁的可识别区间为 $[3-d(v),3]$。其内边界的切线恰好经过轻端，故可对 $D_{e^{-v(3-d)}}(1)=0$ 隐式求导。区间计算给出初始增长率 $k=d'(v_{\mathrm L}+) \in (13.96697518,13.96697520)$，并得到一致误差界 $|d(v)-k\eta|\le58\eta^2$。这里的宽度沿平方质量坐标度量。[手工推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7242960770)
 
 **固定整数重数的锐界（`ARGUED`）。** 参考谱各质量层有正整数个态，对照谱也允许任意正整数重数。按平方质量递增排列参考谱的正质量层。设其中 $h$ 层有至少两个态，其余是单态层。用这 $h$ 层隔开单态层，得到长度依次为 $\ell_0,\ldots,\ell_h$ 的连续段，允许空段。任意预先选定的互异正逆截止中，确定参考谱所需的读数恰为 $r+1$ 次。参考谱含零质量时取 $\delta=1$，否则取 $\delta=0$。
 
