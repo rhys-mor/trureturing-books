@@ -91,7 +91,7 @@ $$
 S(z)-S_1(z)=\frac{(z-x)(z-y)}{(z-c)^2}
 \sum_j\frac{u_j(t_j-c)^2}{z-t_j}.
 $$
-To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(z-x)(z-y)/(z-t)$. The weighted linear terms agree when the poles are replaced by their mean. In the remaining reciprocals, subtract $1/(z-c)+(t-c)/(z-c)^2$ from $1/(z-t)$. The linear term again sums to zero, leaving the squared deviations above. For distinct contributing poles their sum is strictly positive. The original response lies below the fit between $x$ and $y$ and above it at other real samples in $[1,\infty)$. Any positive one-pole response has an affine reciprocal, so its two distinct samples already fix the fit.
+To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(z-x)(z-y)/(z-t)$. The weighted linear terms agree when the poles are replaced by their mean. In the remaining reciprocals, subtract $1/(z-c)+(t-c)/(z-c)^2$ from $1/(z-t)$. The linear term again sums to zero, leaving the squared deviations above. If at least two distinct poles contribute, the weighted sum of squared deviations is strictly positive. Then $S(z)-S_1(z)$ is strictly negative on $(x,y)$, strictly positive on $[1,x)\cup(y,\infty)$, and zero at $z=x,y$. Any positive one-pole response has an affine reciprocal, so its two distinct samples already fix the fit.
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
 
