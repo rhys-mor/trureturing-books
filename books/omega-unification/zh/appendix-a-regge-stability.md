@@ -1,6 +1,6 @@
 # 雷吉稳定域与四引力子检验
 
-本附录承接[第 10.3.6 节](ch10-regge-gravity-and-spin2.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)。第一节给出局部参数矩形的稳定证书，第二节将检验扩展到完整动量区、零移位稳定带和在壳散射。
+本附录承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)。第一节给出局部参数矩形的稳定证书，第二节将检验扩展到完整动量区、零移位稳定带和在壳散射。
 
 ## 五变量参数矩形稳定证书、精确四引力子爱因斯坦—希尔伯特顶点、坐标时间约化反射正性与 $\alpha = 2$ 排除邻域 {#regge-stability-rectangles}
 

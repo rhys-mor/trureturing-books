@@ -1,6 +1,6 @@
 # Regge Stability Regions and Four-Graviton Tests
 
-This appendix continues [Section 10.3.6](ch10-regge-gravity-and-spin2.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization). The first section gives stability certificates for local parameter rectangles. The second extends the analysis to the full momentum zone, the zero-shift stability band, and on-shell scattering.
+This appendix continues [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization). The first section gives stability certificates for local parameter rectangles. The second extends the analysis to the full momentum zone, the zero-shift stability band, and on-shell scattering.
 
 ## Five-Variable Parameter-Rectangle Certificates, Exact Four-Graviton Einstein–Hilbert Vertex, Coordinate-Time Reduced Reflection Positivity, and $\alpha = 2$ Exclusion Neighborhoods {#regge-stability-rectangles}
 
