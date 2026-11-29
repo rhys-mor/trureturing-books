@@ -79,6 +79,14 @@ K(x)\le bx,\qquad b=\frac{(321502+796635+n)/6-8}{2\pi}.
 $$
 For $Q\le gf$ this gives $K<0.0034$. For $Q>gf$ the light scalar count alone gives $x\le\xi^2/304918$. A normalized positive mixture reaching $K=1$ therefore requires $\xi>2.8839$. At $\xi=1$ the entire mixture has $K<0.121$, independently of its curvature. In the stationary two-node example with $260402$ light singlets, its upper node requires $\xi>12.67$ after the same visible scalars are counted. Using a physical species limit at every proper-time node is an extra premise. Treating the cutoff as a regulator leaves its physical matching scale to be specified.
 
+What happens when the overall cutoff scale changes at fixed masses and mixture weights? For the same visible spectrum, allow any finite number of additional minimally coupled real singlets of arbitrary finite mass. Fix any normalized positive distribution of $x=Q^2/M_P^2$ with finite positive mean, and dilate every node by $x\mapsto e^s x$. There is exactly one overall scale at which the averaged Newton response equals $1$. At that scale $d\langle K\rangle/ds>0.92237$. Equivalently, the response to a common change in $\log Q$ exceeds $1.8447$. This scale change moves even a continuously distributed cutoff away from Newton calibration.
+
+To obtain the bound, write $X=\langle x\rangle$, $a=(gf/M_P)^2$ and $\bar z=\overline{m_V^2}/M_P^2$. Keeping the matter at $gf$, dropping positive hidden contributions and bounding the negative vector terms gives
+$$
+\langle K\rangle\ge\frac{X}{2\pi}\left[\frac{49+1068358E_2(a/X)}6-8-\frac{321476}2\right].
+$$
+Convexity of $xE_2(a/x)$ gives the same bound for any shape. At calibration it requires $X<0.000371016$. In the dilation derivative, each massive matter term adds a nonnegative contribution to $d\langle K\rangle/ds-\langle K\rangle$. The negative vector contribution has magnitude at most $321476\,\bar z\log(1+X/\bar z)/(4\pi)$, giving the stated slope. The Newton response tends to zero at vanishing scale and grows without bound at large scale. Every crossing of $1$ has strictly positive derivative, proving uniqueness.
+
 How does a change of mass affect this stationary solution? Write $s=\log(m/(gf))$ and $u=\log t$. At the stationary calibration, with the Newton weight readjusted, $7.85\times10^{-10}<\partial C/\partial s<8.59\times10^{-10}$. The mass derivative has a definite positive sign throughout the interval containing the stationary minimizers after multiplying the target residual by $k(t)-k_0$. Consequently the critical common mass in $0.045<m/(gf)<0.047$ is unique for this low node and this interval of upper cutoffs.
 
 Near its critical value $s_*$ the two cutoff solutions separate according to
