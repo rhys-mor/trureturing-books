@@ -918,6 +918,60 @@ $$
 \end{aligned}
 $$
 
-The final absolute bound follows by counting powers for each $p\le\sqrt x$ and retains the powers of $23$. If one first proves $U(x)=O(\sqrt{x}\log^2x)$ for all sufficiently large $x$, partial summation already makes $\mathcal P_{\rho,5}(s)$ holomorphic on $\operatorname{Re}s>1/2$. Its earlier residue is $-\frac14\sum_\lambda m_\lambda(s_0)$, with every multiplicity having the same sign. Thus this input itself excludes right-half-strip zeros of all four untwisted factors, including $L(s,\rho)$. Quadratic averaging has not established this input. To contradict a pole of the difference, one still needs an error bound as $x\to\infty$ for the same selected $r$; selecting anew at each scale and external Dirichlet GRH do not supply it. [@thm-ou-appb-twist-polar-bridge] supplies selection for the Dirichlet family, while this dihedral extension still lacks the arithmetic control.
+The final absolute bound follows by counting powers for each $p\le\sqrt x$ and retains the powers of $23$. If one first proves $U(x)=O(\sqrt{x}\log^2x)$ for all sufficiently large $x$, partial summation already makes $\mathcal P_{\rho,5}(s)$ holomorphic on $\operatorname{Re}s>1/2$. Its earlier residue is $-\frac14\sum_\lambda m_\lambda(s_0)$, with every multiplicity having the same sign. Thus this input itself excludes right-half-strip zeros of all four untwisted factors, including $L(s,\rho)$. Quadratic averaging has not established this input. To contradict a pole of the difference, one still needs an error bound as $x\to\infty$ for the same selected $r$; selecting anew at each scale and external Dirichlet GRH do not supply it. [@thm-ou-appb-twist-polar-bridge] supplies selection for the Dirichlet family, while this dihedral extension still lacks the arithmetic control. A smoothed explicit formula makes this remaining arithmetic input precise.
+
+**A smoothed explicit formula for the fixed arithmetic term.** The obstruction above can be read directly from zeros. The following remains a manual derivation (`ARGUED`). Fix a real-valued $w\in C_c^\infty((1,2))$, let $x\ge2$, and define
+
+$$
+\begin{aligned}
+W(s)&=\int_0^\infty w(u)u^{s-1}\,du,\\
+\Psi_w(x)&=\sum_{\substack{p,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ b_\rho(p,m)\log p\,w(p^m/x),\\
+E_{5,w}(x)&=\frac{\log5}{2}\sum_{j\ge1}w(5^{2j}/x),\\
+E_{23,w}(x)&=\log23\sum_{j\ge1}w(23^{4j}/x).
+\end{aligned}
+$$
+
+$W$ is entire and decays faster than any power of the imaginary part in each bounded vertical strip. The removed local term $E_{5,w}$ corresponds to $C_5/4$: only trivial $\lambda$ retains a factor at $5$, with trace $2$ on even powers. In contrast, $E_{23,w}$ is already included in $\Psi_w$ and must not be subtracted again; averaging the four primitive factors at $23$ retains precisely $4\mid m$. Since the weight is supported in $(1,2)$, each local sum has at most one term and is $O_w(1)$. Inserting the same weight $w(p^m/x)$ into $U$ changes $\Psi_w$ only by the even-power contribution already bounded by $O_w(\sqrt{x}\log x)$.
+
+Use the fixed functions $L_\lambda=L(s,\rho\otimes\lambda)$ and their negative logarithmic derivatives $D_\lambda$ defined above. Their completion retains the full Gamma factor: $\Lambda_\lambda(s)=Q_\lambda^{s/2}\Gamma_{\mathbb C}(s)L_\lambda(s)$, where $Q_\lambda=23\cdot5^{2\mathbf1_{\lambda\ne1}}$. For these nontrivial primitive finite-order Hecke functions, classical continuation, the functional equation, and nonvanishing on $\operatorname{Re}s=1$ make $\Lambda_\lambda$ entire and nonzero at $0$. Thus each $L_\lambda$ has exactly a simple zero at $0$; the next pole of $\Gamma_{\mathbb C}$ is at $-1$. Mellin inversion and absolute convergence give
+
+$$
+\Psi_w(x)+E_{5,w}(x)
+ =\frac1{8\pi i}\sum_{\lambda\in\mathcal X_5}
+   \int_{(2)}D_\lambda(s)W(s)x^s\,ds.
+$$
+
+Here $\int_{(a)}$ runs upward from $a-i\infty$. Let $\mathcal Z_\lambda$ be the distinct zeros of $L_\lambda$ in the open critical strip, retaining multiplicity $m_\lambda(\varrho)$. Shift only the four $D_\lambda$ integrals, keeping $E_{5,w}$ explicit, to obtain
+
+$$
+\begin{aligned}
+\Psi_w(x)&=-\frac14\sum_{\lambda\in\mathcal X_5}
+ \sum_{\varrho\in\mathcal Z_\lambda}
+ m_\lambda(\varrho)W(\varrho)x^\varrho
+ -W(0)-E_{5,w}(x)+R_w(x),\\
+R_w(x)&=\frac1{8\pi i}\sum_{\lambda\in\mathcal X_5}
+ \int_{(-1/2)}D_\lambda(s)W(s)x^s\,ds
+ =O_w(x^{-1/2}).
+\end{aligned}
+$$
+
+Each zero has residue $-m_\lambda$; the four simple zeros at $0$ contribute $-W(0)$, and there is no pole main term from $s=1$. On the left line, the functional equation, Stirling's estimate, and the absolutely convergent logarithmic derivative at $\operatorname{Re}(1-s)=3/2$ give $D_\lambda(-1/2+it)\ll\log(2+|t|)$, proving the remainder bound. The classical zero count $O(H\log(H+2))$ and decay of $W$ give an absolutely convergent zero sum. The local bound of $O(\log(H+2))$ zeros in a unit height window allows truncation heights at distance $\gg1/\log(H+2)$ from all four zero sets; logarithmic derivatives there grow at most as a fixed power of the logarithm, so the horizontal integrals tend to zero. This also explains why shifting the contour of $\mathcal P_{\rho,5}$ directly after deleting local factors would require extra bookkeeping: $C_5$ has poles on the imaginary axis.
+
+The missing arithmetic input now has a precise test-function target: **for each fixed** $w\in C_c^\infty((1,2))$, prove independently that
+
+$$
+|\Psi_w(x)|\ll_w\sqrt{x}\log^2(2x)\qquad(x\ge2).
+$$
+
+If this bound holds, the Mellin transform in the scale variable gives
+
+$$
+\int_0^\infty\Psi_w(x)x^{-s-1}\,dx
+ =W(s)\mathcal P_{\rho,5}(s)\qquad(\operatorname{Re}s>1),
+$$
+
+and its left side is holomorphic on $\operatorname{Re}s>1/2$; the sum vanishes at small scales. For any hypothetical right-half-strip zero $s_0$, a sufficiently narrow nonnegative smooth bump inside $(1,2)$ makes $W(s_0)\ne0$. The same-sign multiplicity residue found above then survives the weight, contradicting holomorphy. Controlling just one weight that might satisfy $W(s_0)=0$, or only one selected scale with a weight changing with $x$, does not complete this step. Quadratic averaging and external Dirichlet GRH have not supplied the required arithmetic bound for fixed weights at all scales; this is the zero-control input still needed for the four irreducible CM factors.
+
 
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
