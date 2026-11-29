@@ -86,6 +86,24 @@ A single visible port illustrates the distinction between the smallest memory th
 
 Take poles $(-1/4,1/4)$ with weights $16w=(1/2,1/2)$. Independently, take poles $(-1/2,0,1/2)$ with weights $16w=(1/8,3/4,1/8)$. Both give $(m_0,m_1,m_2)=(1/16,0,1/256)$. Symmetry gives $\sum_j b_j^2=1/16$, so the full coupled matrix has operator norm at most $1/2+1/4=3/4$. One pole would require $m_0m_2=m_1^2$. Here $m_0m_2>0$ and $m_1=0$, so the minimum memory for these readings is exactly two. All three poles in the second system have positive residues and appear in its full response. At a fourth frequency, $z=-1$, the two values of $S(-1)$ are already distinct, $-257/3840$ and $-53/768$ respectively. More generally, for $r$ distinct poles of nonzero weight, the $r$-by-$r$ Hankel matrix formed from $m_0,\ldots,m_{2r-2}$ has rank $r$. [Finite-moment rank theorem](lean:D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank)
 
+What error can a one-pole fit achieve when the conjugate clocks are held exact? At a root of $\zeta^2+\zeta+1=0$, the coefficient differences $d=m_0-m_1$ and $n=m_1-m_2$ determine the reading. A positive one-pole fit must satisfy $w(1-t)=d$ and $wt(1-t)=n$, which fix its pole and weight at $t=n/d$ and $w=d^2/(d-n)$. For a nonzero positive measure on $(-1,1)$ we have $d>0$ and $|n|<d$, since $n/d$ is the mean of the poles with weights $w_j(1-t_j)$. At the real clock $z=1$ the original reading exceeds the fitted reading by
+
+$$
+\frac{3(m_0m_2-m_1^2)}{m_0-2m_1+m_2}.
+$$
+
+Matching the conjugate clocks makes all three coefficient differences between the original and fitted interpolants equal, so their real-clock gap is $3(m_0-w)$. Both pole families above share their conjugate readings with the single pole $t=-1/16$ of weight $w=1/17$. Their real reading is $17/256$, exceeding the fitted value by $3/272$. The one-pole squared coupling $(1-t^3)w$ is below $1/16$, so its full matrix also obeys the $3/4$ norm bound. For these readings a closed real-clock tolerance below $3/272$ requires at least two hidden states. At that threshold one state suffices.
+
+Omitting the zeroth moment leaves an ambiguity even if every higher moment is measured. Start with a pole at $1/2$ of weight $1/32$, and add a pole $q\in[0,1/4]$ of the same weight. The two models differ in moment $m_k$ by $q^k/32$. With a uniform absolute error allowance $\varepsilon$ on each $m_k$ for $k\ge1$, a common stream of readings exists exactly when $\varepsilon\ge q/64$. The order-one readings are separated by $q/32$, so their error intervals must intersect. Once they intersect, the midpoint at each order works because $q^k\le q$ for $k\ge1$. At $q=0$ the two streams agree exactly, even though the one-port responses have different numbers of active poles. In the shifted Hankel section the pole's weight is multiplied by $q$ at the first shift. [Shifted Hankel factorization](lean:D5/S3/Analytic/GoldenTomography/FinitePronyShiftedHankelTransport.finite_prony_shifted_hankel_factorization)
+
+The gap in $m_0$ is always $1/32$. Restoring the physical residues $b_j^2=w_j(1-t_j^3)$, the response gap at the omitted clock $z=1$ is
+
+$$
+\frac{1-q^3}{32(1-q)}=\frac{1+q+q^2}{32}\ge\frac{1}{32}.
+$$
+
+Both coupled matrices have norm at most $3/4$. The hidden block has norm $1/2$ and the sum of the squared couplings is at most $1/16$, so the off-diagonal coupling contributes at most $1/4$. Even when the added pole is nonzero, it can approach zero with its weight fixed and with a pole separation of at least $1/4$. Any positive error allowance on the positive-order moments can therefore conceal an extra active pole while the gap at $z=1$ stays at least $1/32$.
+
 Two real samples above the pole interval have a separate ambiguity. Write $r_j=b_j^2$, fix $x,y\ge1$ with $x<y$, and use weights $u_j=r_j/((x-t_j)(y-t_j))$. With $U=\sum_j u_j$, the pole $c=\sum_j u_jt_j/U$ lies in $(-1,1)$ and has a positive fitted residue $m=U(x-c)(y-c)$. The one-pole response $S_1(z)=m/(z-c)$ agrees with $S$ at both $x$ and $y$. For every real $z\ge1$,
 $$
 S(z)-S_1(z)=\frac{(z-x)(z-y)}{(z-c)^2}
