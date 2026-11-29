@@ -559,6 +559,50 @@ $$
 $$
 Since $0<q^t<q$ and the variance is strictly positive, $m^2<b<qm$. The equation has a unique $r_2\in(0,q)$ with $r_2\ne r_1$ exactly when $r_1>b/m$ or $r_1<(qm-b)/(q-m)$. The inverse cutoff ranges are $(1,v_{\mathrm a})$ and $(v_{\mathrm b},\infty)$, with $v_{\mathrm a}\approx3.24163927$ and $v_{\mathrm b}\approx4.15533504$. For example, $v_1=2$ has the unique partner $v_2\approx4.51648070$. The two spectra's heat slopes there differ by about $6.76623\times10^{-5}$. One slope reading with absolute error at most $3.38\times10^{-5}$ distinguishes the spectra. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7245342426)
 
+**Two proper-time integrals at one cutoff (hand derivation, `ARGUED`).** Two positive spectra can agree in both the vacuum integral and an integral with the Newton kernel using the same spectral weights. Set the bare vacuum term to zero, give each spectrum total weight $27$, and match $H,H',\ldots,H^{(4)}$ at inverse cutoff $1$. Write $J_p=\int_1^\infty t^{p-3}H(t)\,dt$, so $J_0=F(1)$. The kernel of $J_1$ is the Newton kernel in [@def-ou-ch11-four-layer-vacuum]. The two integrals here use the same spectral weights.
+
+Take $q=2/3$ and squared masses $z_i=1/2-i\log q$ for $i=0,\ldots,8$. With $x=q^t$, write the heat difference as a positive multiple of $e^{-t/2}(x-1)(x-q)^5(x^2-Sx+R)$. The root at $1$ matches total weight, and the fivefold root at $q$ matches the heat trace and its first four derivatives. Normalize $t^{-3}e^{-t/2}(1-q^t)(q-q^t)^5\,dt$ to a probability measure and write $\mathbb E$ for its expectation. With $m=\mathbb E x$ and $b=\mathbb E x^2$, matching $J_0$ gives $R=mS-b$. Both remaining roots lie in $(0,q)$ when $b/m<S<q+(qm-b)/(q-m)$. At the lower endpoint one root is $0$, and the quadratic changes sign once from positive to negative as $t$ increases. At the upper endpoint one root is $q$, and the sign change runs from negative to positive. The quadratic has expectation zero at both endpoints. Weighting it by the increasing function $t$ makes these expectations strictly negative and strictly positive, respectively. The new expectation is affine in $S$, so it has exactly one zero. All polynomial roots there are positive, so the coefficients strictly alternate. Splitting the coefficients by sign and normalizing gives two disjoint positive spectra.
+
+The traces agree again at inverse cutoffs near $2.805672425$ and $5.647362411$. The difference has signs positive, negative, positive on $t>1$. Equality of $J_0$ and $J_1$ allows subtraction of the secant line of $t^p$ through the two zeros. The remainder has the same signs as the heat difference for strict convexity and the opposite signs for strict concavity. The sign of the $J_p$ difference is therefore the sign of $p(p-1)$. In particular, interval arithmetic puts the $J_2$ gap in $(9.45598377925\times10^{-6},9.45598377926\times10^{-6})$. Any nonzero heat difference matching $J_0,J_1$ must have at least two sign changes on $t>1$. With fewer changes, an affine function could make its product with the heat difference have a fixed sign. These two zeros, the zero at $0$, and the fivefold zero at $1$ require at least nine active layers, since an $n$-term exponential sum has at most $n-1$ real zeros counted with multiplicity. The two spectra above attain this lower bound and give the unique disjoint pair up to exchange on the chosen grid.
+
+**Eighth-order decay as positive masses coalesce (hand derivation and interval calculation).** Fix the lightest squared mass at $1/2$ and bring nine squared masses $z_i=1/2+ih$ ($i=0,\ldots,8$) together with spacing $h>0$. Compare two spectra, each with positive real weights summing to $27$, and set the bare vacuum term to zero. For a heat trace $H(t)$ write $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. Require the two spectra to agree on the heat trace and its first four derivatives at $t=1$ and on $J_0$ and $J_1$. Here $J_1$ tests the Newton proper-time kernel using the same spectral weights. The physical Newton term uses the separate species weights of [@def-ou-ch11-four-layer-vacuum]. The spectra can still differ on $J_2$, with an oriented gap $\Delta J_2$ whose leading term is $Ch^8$, where $C\approx6044.30023444$.
+
+Set $x=e^{-ht}$ and $q=e^{-h}$, and write the heat difference as $A_he^{-t/2}P_h(x)$. The common total and five matching heat readings give the factor $(x-1)(x-q)^5$. Set $u_h=(1-x)/h$ and $v_h=(q-x)/h$, and write the remaining quadratic factor as $h^2Q_h(u_h)$ with $Q_h$ monic. Then
+
+$$
+e^{-t/2}P_h(x)=h^8 e^{-t/2}u_hv_h^5Q_h(u_h).
+$$
+
+Under $d\mu_h=t^{-3}e^{-t/2}u_hv_h^5\,dt$, the two integral conditions make $Q_h(u_h)$ orthogonal to $1$ and $t$. This measure is positive, and the strict increase of $u_h$ gives a positive covariance with $t$. The two conditions therefore determine the lower coefficients uniquely. With fewer than two sign changes on $t>1$, multiplying $Q_h(u_h)$ by a constant or a linear factor vanishing at its sole sign change would give a fixed-sign function with a nonzero integral. Orthogonality rules this out. Both remaining roots in $x$ therefore lie in $(0,q)$, so all nine coefficients strictly alternate. Splitting by sign and setting $A_h=54/P_h(-1)$ gives the two spectra with total weight $27$ each. Subtract the affine secant to $t^2$ at the two sign changes. The remainder has the same signs as $Q_h(u_h)$, giving $\Delta J_2>0$.
+
+As $h$ tends to zero, $u_h\to t$ and $v_h\to t-1$. They are bounded by $t$ and $t-1$, respectively, and the exponential ensures convergence of the required moments. The limiting monic polynomial $Q_0(t)$ is orthogonal to $1$ and $t$ under $d\mu_0=e^{-t/2}(t-1)^5t^{-2}\,dt$. Since $t^2-Q_0(t)$ is affine, the limiting $t^2$ integral is the squared norm of $Q_0$. Both remaining roots in $x$ approach $1$, so $A_h\to27/128$ and
+
+$$
+\lim_{h\downarrow0}\frac{\Delta J_2}{h^8}
+=\frac{27}{128}\int_1^\infty Q_0(t)^2\,d\mu_0(t)>0.
+$$
+
+Halving the spacing from $1/4096$ to $1/8192$ gives interval-enclosed gaps of about $7.50029528\times10^{-26}$ and $2.95481507\times10^{-28}$, respectively. Their ratio is about $253.833$ and tends to $256$ as the spacing shrinks.
+
+**A residual proper-time reading on a centered mass grid (hand derivation and interval calculation).** Keep the inverse cutoff at $1$ and the bare vacuum term zero. Take nine squared masses $z_i=1/2+(i-4)h$, $i=0,\ldots,8$, with $0<h<1/8$. Two disjoint positive spectra of real total weight $27$ each can agree on $H(1)$ and its first four derivatives, and on $J_0,J_1$, where $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. These integrals use shared spectral weights. The physical Newton term uses the species-dependent weights in [@def-ou-ch11-four-layer-vacuum].
+
+With $x=e^{-ht}$ and $q=e^{-h}$, the difference of the heat traces is $e^{-(1/2-4h)t}$ times a polynomial containing $(x-1)(x-q)^5$. The remaining factor has degree two. Equivalently the difference is $A_hh^8 e^{-t/2} L_h(t)R_h(t)$, where
+$$
+L_h(t)=\frac{2\sinh(ht/2)}h\left(\frac{2\sinh(h(t-1)/2)}h\right)^5,\qquad
+R_h(t)=\frac{2(\cosh(ht)-1)}{h^2}+b_h\frac{\sinh(ht)}h+a_h.
+$$
+Matching $J_0,J_1$ makes $R_h$ orthogonal to $1,t$ under $d\nu_h=e^{-t/2}t^{-3}L_h(t)\,dt$. The two linear equations are invertible by the positive covariance of $t$ with $\sinh(ht)/h$. Orthogonality forces two sign changes for $t>1$, so the quadratic in $x$ has two positive roots. All polynomial roots are positive. Strict convexity of $2(\sqrt{1+h^2u^2}-1)/h^2$ in $u=\sinh(ht)/h$ makes the sign pattern $+,-,+$ as $t$ increases. The polynomial coefficients strictly alternate. Evaluating at $x=-1$ gives $A_h=27/[(2\cosh(h/2))^5(4-a_hh^2)]$, which gives each sign total weight $27$. Subtracting the affine secant of $t^2$ through the two sign-change times gives a positive gap $\Delta J_2$.
+
+The normalized gap $S(h)=\Delta J_2(h)/h^8$ is even in $h$. Write $Q(t)=R_0(t)=t^2+bt+a$ and $d
+u_0=e^{-t/2}(t-1)^5t^{-2}\,dt$. One can replace $t^2$ by $Q$ in the gap integral by orthogonality. The coefficients of $h^2$ in $d\nu_h/d\nu_0$ and $A_h/A_0$ are $(t^2+5(t-1)^2)/24$ and $a/4-5/8$. The coefficient of $h^2$ in $R_h$ is $(t^4+2bt^3)/12$ plus an affine term. Dividing this polynomial by $Q$ leaves an affine remainder, which integrates to zero against $Q$. The proper-time exponential bounds the integrands and their first four spacing derivatives near zero. Thus
+$$
+S(h)=C+Bh^2+O(h^4),\qquad
+C=\frac{27}{128}\int_1^\infty Q^2\,d\nu_0,\qquad
+B=\frac{27}{128\cdot24}\int_1^\infty
+\bigl(8t^2+(2b-10)t+4a-2b^2-10\bigr)Q^2\,d\nu_0 .
+$$
+Interval arithmetic gives $C\approx6044.30023444$ and $B\approx439216.04467053>0$. The ratio $\Delta J_2(h)/\Delta J_2(h/2)$ approaches $256$ from above with leading excess $(192B/C)h^2$. At $h=1/4096$ and $1/8192$ the ratios are approximately $256.000831601$ and $256.000207900$. Halving the spacing at fixed midpoint thus reduces this excess by about a factor of four.
+
 **Vacuum and heat trace at different cutoffs (hand derivation, `ARGUED`).** Take two positive spectra with the same known positive total weight, zero bare vacuum term and squared masses in $[0,Z]$, where $0<Z<\infty$. Can a vacuum reading $F(u)$ at $u>0$ and a heat trace $H(v)$ at a different $v>0$ identify a single reference layer? Normalize the total weight to one and set $x=e^{-vz}$, $a=e^{-vZ}$ and $f(x)=B(u,-\log(x)/v)$. The heat trace gives the mean of $x$ and the vacuum reading gives the mean of $f(x)$. When $f$ is strictly convex, equality in Jensen's inequality identifies a single layer. The sharp condition for identifying **every** single layer is
 
 $$
@@ -641,6 +685,39 @@ G(r,y)=\frac{27e^{-v_m/2}(1-m)(q-m)^5(b-m^2)}
 {(1+q)^5(1+r)(1+y)}.
 $$
 The larger root ranges over $b/m<y<q$, and its partner $r=m-(b-m^2)/(y-m)$ increases strictly with $y$. The gap therefore has a sharp infimum as $y\uparrow q$, approximately $2.8898756284\times10^{-5}$. Normalizing the positive and negative coefficient parts of $P$ separately to total weight $27$ gives two spectra with disjoint supports. One heat measurement at decimal inverse cutoff $3.82669826089806$ with absolute error at most $1.44\times10^{-5}$ distinguishes every pair obtained this way. If a fraction $1-\theta$ of each spectrum is a common background ($0<\theta\le1$), both the heat-trace gap and the guaranteed error tolerance scale by $\theta$. This reading uses the proper-time heat trace. The order-33 readings in Chapter 13 use winding-phase derivatives. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246161859)
+
+**Separating nine-mass spectra by heat readings (hand derivation and interval check).** Even with a known total weight, exact ambiguity can persist. Set $q=2/3$ and compare two disjoint positive real-weight spectra on the nine squared masses $z_i=1/2-i\log q$ for $0\le i\le8$. Each spectrum has total weight $27$ and zero bare term. Require agreement in $F(1)$, in heat derivatives of orders $0$ through $4$ at inverse cutoff $1$, and in the heat readings at two inverse cutoffs greater than $1$ that may depend on the pair. For two additional fixed readings, allowing one before $1$ raises the sharp worst-case maximum absolute difference from $4.33202306847\times10^{-5}$ to $6.04970578635\times10^{-5}$, a gain of $39.65\%$.
+
+Set $x=q^t$. The common total weight and heat equalities give the difference polynomial $(x-1)(x-q)^5(x-r)(x-y)$ with $0<r<y<q$. Its coefficients strictly alternate. Taking the magnitudes in each sign class and normalizing gives the two spectra. Let $m,b$ be the first and second moments of $q^t$ under the probability density on $t>1$ proportional to $e^{-t/2}(1-q^t)(q-q^t)^5/t^3$. Equality in $F(1)$ is equivalent to $ry=m(r+y)-b$. Since $m^2<b<qm$, each $S=r+y$ in $(b/m,\ q+(qm-b)/(q-m))$ corresponds to a unique root pair. In a fixed orientation, with $\alpha=-1/(2\log q)$, the normalized heat difference is
+
+$$
+G(x,S)=
+\frac{27x^\alpha(1-x)(q-x)^5}{(1+q)^5}\,
+\frac{b-x^2+(x-m)S}{1-b+(1+m)S}.
+$$
+
+The roots split $0<x<1$ into four intervals. On each, $\log|G|$ is strictly concave because each log factor has negative second derivative. Each interval therefore has a single peak in absolute value. Signs of the logarithmic derivative bracket the four peaks. The earliest and latest peaks have equal height at an $S$ in $(0.46279594056558431936,\ 0.46279594056558431938)$. The moments come from linear combinations of the nine $B(1,z_i)$, bounded by the alternating exponential-integral series and its next term. Both intervening peaks are below $3.879\times10^{-5}$.
+
+For fixed $x$, the numerator of the $S$-derivative of the second fraction is $(1+x)((1+m)x-(m+b))$ and its denominator is the original denominator squared. The latest peak has $x<(m+b)/(1+m)$. The earliest peak has $x>q>(m+b)/(1+m)$, where the prefactor is negative. The signed difference at both fixed positions therefore decreases strictly with $S$. At the balancing pair the earliest reading is positive and the latest negative. At any smaller $S$ the earliest difference exceeds the common peak height. At any larger $S$ the absolute latest difference exceeds it. The entire heat curve of the balancing pair stays within the common peak height in absolute value, so the two fixed readings attain the sharp guarantee for the full curve.
+
+Rounding the inverse cutoffs to $0.1171577829$ and $7.5378817168$ changes each by less than $5\times10^{-11}$. The largest squared mass is below $4$ and the combined weight is $54$, so rounding can reduce the absolute gap by at most $216\cdot5\times10^{-11}$. The two spectra still have disjoint reading boxes when each heat reading has absolute error at most $3.02\times10^{-5}$. [Sharp bound and replay for later inverse cutoffs](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7247569324)
+
+**The earliest allowed heat reading (hand derivation and interval check).** Set $q=2/3$ and compare two disjoint positive real-weight spectra on the nine squared masses $z_i=1/2-i\log q$ for $0\le i\le8$. Each has total weight $27$ and the bare term is zero. The pair agrees on $F(1)$, on the heat derivatives of orders $0$ through $4$ at inverse cutoff $1$, and on two pair-dependent inverse cutoffs above $1$. Choose two additional fixed inverse cutoffs before knowing the pair, both subject to $t\ge\tau$. For $0<\tau\le1$, the larger absolute discrepancy between the two readings has the following sharp uniform guarantees.
+
+| Earliest allowed inverse cutoff | Two fixed inverse cutoffs | Sharp uniform gap |
+| --- | --- | --- |
+| $0<\tau\le\tau_0$ | Approximately $0.1171577829$ and $7.5378817168$ | Approximately $6.04970578635\times10^{-5}$ |
+| $\tau_0<\tau<\tau_1$ | $\tau$ and the worst pair's latest peak | Strictly decreasing |
+| $\tau_1\le\tau\le1$ | Approximately $4.1841311922$ and $7.8321688841$ | Approximately $4.33202306847\times10^{-5}$ |
+
+Here $\tau_0\approx0.117157782900542$ and $0.2484665140933<\tau_1<0.2484665140937$. For example, at $\tau=1/5$ the second reading is near $7.6659225429$ and the sharp gap is about $5.21126633357\times10^{-5}$. At $\tau=1/4$ the two later readings already attain the sharp gap.
+
+Write $x=q^t$. Equal total weight and the five equal heat derivatives give a factor $(x-1)(x-q)^5$ in the polynomial part of the heat difference. The two equal later readings supply the remaining roots $r<y<q$. Let $m,b$ be the first two moments of $q^t$ under the probability density on $t>1$ proportional to $e^{-t/2}(1-q^t)(q-q^t)^5/t^3$. Equal vacuum readings give $ry=m(r+y)-b$. The eight positive roots force strictly alternating coefficients, so the total positive and negative weights can each be normalized to $27$. Orient the heat difference and write $S=r+y$ to obtain
+$$
+G(x,S)=\frac{27e^{-t/2}(1-x)(q-x)^5}{(1+q)^5}
+\frac{b-x^2+(x-m)S}{1-b+(1+m)S}.
+$$
+Each of the four intervals has a single absolute peak because $\log|G|$ is strictly concave there. The earliest positive peak falls with $S$, while the absolute height of the latest negative peak rises. At their equal-height pair the earliest peak lies at $\tau_0$. Move $S$ from this pair toward the pair with two equal later peaks. On the falling side of the earliest peak, the inverse cutoff that matches the latest peak moves continuously to the right. At $\tau_1$ three absolute readings tie. Along this branch, $G$ is affine in $[1-b+(1+m)S]^{-1}$. Interval bounds at the two ends therefore bound both intervening peaks throughout the branch by comparing them pointwise with a reading at one fixed late cutoff. At the fixed boundary and latest readings, $G$ strictly decreases with $S$ and has opposite signs. Every other pair must therefore give a larger gap at one reading, and the equal-height pair has no larger gap anywhere on the allowed domain. The same monotonic comparison applies when the two later peaks set the bound. [Normalization and interval derivation for the early and late peaks](https://github.com/the-omega-institute/trureturing-books/commit/3c4d89d9a9c940731c3be2f0448c0c1c75b96d37) · [Certificate for the two later peaks](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7247569324)
 
 **Sharp bound for fixed integer multiplicities (`ARGUED`).** The reference and comparison spectra may have any positive integer multiplicities. Order the positive reference masses. Let $h$ of these levels have at least two states. They divide the single-state levels into runs of lengths $\ell_0,\ldots,\ell_h$, allowing empty runs. The exact number of readings needed to identify the reference at any prescribed distinct positive inverse cutoffs is $r+1$. Set $\delta=1$ when the reference has a massless level and $\delta=0$ otherwise.
 
