@@ -297,6 +297,69 @@ $$
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
+::: {.example #ex-ch08-quaternion-budget-error title="Minimum coordinate error at a fixed quaternion denominator budget"}
+Return to the Cayley midpoint $P=(11,18,12,6)/25$ of [@ex-ch07-midpoint-drift-audit]. Let $\sigma=i/2+j/3+k/6$. The largest coordinate error of the quartic truncation $1+2\sum_{k=1}^4\sigma^k$ from $P$ is $49/450$, by $\sigma^2=-7/18$. Now fix a budget. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$ and require one positive integer at most $1550$ to clear all coordinates of both factors. The smallest possible maximum coordinate error $E$ of the factors from $P$ is $174/1475$, which exceeds the quartic error by $241/26550$. The unique minimizing pair in product order is $(764,1017,534,522)/1475$ and $(512,1215,534,390)/1475$.
+
+To check the lower bound, write $X=25P=(11,b)$ with $b=(18,12,6)$ and express $\bar Pz=(A,V)/D$ in lowest terms. The factor numerators are $X(A,V)$ and $(A,-V)X$, and their least shared denominator is $25D$. Any cancelling prime $p\ne5$ would divide $D$, and $X\bar X=625$ makes $X$ invertible modulo $p$, contradicting primitivity. If $5$ cancels, conjugate the second numerator and add it to the first to get $22(A,V)$. Then $5$ divides every coordinate of $(A,V)$. The unit norm equation gives $5\mid D$, again contradicting primitivity.
+
+Thus $D\le62$. Put $s=D-A$. Distinct factors imply $s\ge1$, and $\lVert z-P\rVert_2^2=2s/D\le4E^2$. For $E\le174/1475$, this forces $s=1$ and $36\le D\le62$. Then $\lVert V\rVert_2^2=2D-1$, and $25DE$ equals
+
+$$
+\max\bigl(11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr).
+$$
+
+For each $D$, vary the first two entries of $V$ from $-11$ to $11$ and take each third entry making the sum of squares $2D-1$, using both signs for nonzero entries. Of the $1580$ signed triples, only $D=59$ with $V=(-9,0,6)$ gives a value at most $\lfloor25D\cdot174/1475\rfloor$. Its value is exactly $174$. Substitution gives the ordered factors above.
+:::
+
+::: {.example #ex-ch08-commuting-midpoint-denominator-law title="The least shared denominator at the midpoint Cayley truncation accuracy"}
+Take the midpoint $P=(11+6V)/25$ from the Chapter 7 example [@ex-ch07-midpoint-drift-audit], where $V=3i+2j+k$. For a tolerance $0<\epsilon\le49/450$, choose distinct rational unit quaternions $z,w$ with $zw=wz=P^2$, requiring every coordinate of each factor to differ from the corresponding coordinate of $P$ by at most $\epsilon$. Let $n_\epsilon$ be the smallest positive multiple of $14$ satisfying
+
+$$
+25\epsilon(n_\epsilon^2+14)\ge308+168n_\epsilon.
+$$
+
+The least shared clearing denominator is $L(\epsilon)=25(n_\epsilon^2+14)/14$. The unique minimizing unordered pair is $P(D-2\pm(n_\epsilon/7)V)/D$, where $D=(n_\epsilon^2+14)/14$. The denominator therefore increases in steps as the tolerance tightens, and $\epsilon^2L(\epsilon)$ tends to $2016/25$.
+
+With $\sigma=V/6$, let $T_k=1+2\sum_{j=1}^k\sigma^j$ be the Cayley polynomial evaluated at the midpoint parameter. The identity $T_k-P=-2\sigma^{k+1}(1-\sigma)^{-1}$ gives the truncation tolerance $\epsilon=\lVert T_k-P\rVert_\infty$ and the following exact endpoints.
+
+| Degree $k$ | Tolerance $\epsilon$ | $n_\epsilon$ | Least shared denominator $L(\epsilon)$ |
+| :---: | :---: | :---: | :---: |
+| $4$ | $49/450$ | $70$ | $8775$ |
+| $5$ | $343/4050$ | $84$ | $12625$ |
+| $6$ | $343/8100$ | $168$ | $50425$ |
+| $8$ | $2401/145800$ | $420$ | $315025$ |
+
+**Manual derivation.** Both factors commute with $P^2$. The vector part of $P^2$ is nonzero and parallel to $V$. The quaternion commutator formula in terms of the cross product puts both factors in $\mathbb Q+\mathbb QV$. Write them as $P(A\pm BV)/D$, where $A^2+14B^2=D^2$, $\gcd(A,B,D)=1$, $D>0$, and $B\ne0$. On the grid with denominator $25D$, any common cancelling prime other than $5$ must divide $A,B,D$, by multiplying the numerators by $\overline{25P}$ and using $|25P|^2=625$. If $5$ cancelled, adding one numerator to the conjugate of the other would give $22(A+BV)$, so $5$ would divide $A,B$. The unit equation would then force $5$ to divide $D$. Primitivity makes the shared denominator exactly $25D$.
+
+Reduce $\lvert B\rvert/(D+A)=m/n$ to lowest terms. Then $(A,|B|,D)=(n^2-14m^2,2mn,n^2+14m^2)/g$, where $g=\gcd(n,14)$. A prime common to the three unreduced entries must divide $n$ and $14$. Each of $2$ and $7$ occurs to the first power in $n^2+14m^2$ when it divides $n$. Writing $x=n/m$, the maximum scalar error across both factors is $f(x)=(308+168x)/(25(x^2+14))$, and the maximum vector-coordinate error is $(504+66x)/(25(x^2+14))$. The bound $f(x)\le49/450$ gives $49x^2-3024x-4858\ge0$, forcing $x>63$. In this range the scalar error dominates and $f$ decreases strictly to zero.
+
+Let $x_\epsilon>63$ satisfy $f(x_\epsilon)=\epsilon$. Then $x_\epsilon\le n_\epsilon<x_\epsilon+14$. If $m\ge2$ or $g\le7$, then $D\ge2(x_\epsilon^2+14)/14$. This exceeds $(n_\epsilon^2+14)/14$ because $x_\epsilon^2-28x_\epsilon-182>0$. The remaining parameters have $m=1$ and $14\mid n$, so the denominator increases strictly with $n$ and its minimum occurs only at $n=n_\epsilon$. Finally, $f(x_\epsilon)=\epsilon$ and the rounding interval for $n_\epsilon$ give $168/25<\epsilon n_\epsilon<168/25+(95/6)\epsilon$, yielding the stated limit.
+:::
+
+::: {.example #ex-ch08-midpoint-small-tolerance title="Shared denominator at small quaternion midpoint tolerances"}
+Return to the midpoint $P=X/25$ in [@ex-ch07-midpoint-drift-audit], where $X=(11,b)$ and $b=(18,12,6)$. Choose distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$ and all four coordinate errors of each factor from $P$ at most $\epsilon>0$. Let $L(\epsilon)$ be the least positive integer that clears the denominators of all eight coordinates. At small tolerances,
+$$
+\lim_{\epsilon\downarrow0}\epsilon^2L(\epsilon)=\frac{159048}{9133}.
+$$
+With $\sigma=i/2+j/3+k/6$ and $\epsilon_N=\lVert1+2\sum_{k=1}^N\sigma^k-P\rVert_\infty$, this limit gives the denominator growth as the truncation error shrinks. The finite geometric sum gives the error vector $-2\sigma^{N+1}(1+\sigma)/(1+7/18)$, so $\epsilon_N\to0$.
+
+Apply the divisibility argument of [@ex-ch08-quaternion-budget-error] to the primitive relative quaternion $\bar Pz=(D-s,V)/D$. Then $z=P(\bar Pz)$ and $w=\overline{\bar Pz}P$, and the least shared denominator is exactly $25D$.
+
+Unit norm gives $\lVert V\rVert_2^2=s(2D-s)$, the coordinate bounds give $s/D\le2\epsilon^2$, and distinct factors require the integer $s\ge1$. After scaling the eight coordinate errors by $25D$, the largest absolute value is
+$$
+C(s,V)=\max\bigl\{11s+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-sb_j|+11|V_j|\bigr)\bigr\}.
+$$
+Put $H(V)=C(0,V)$. The polytope $H(V)\le1$ has fourteen linear inequalities. Expand the absolute values using both signs, solve every triple of linearly independent inequalities as equalities, and keep the solutions satisfying all the inequalities. This gives twenty-four vertices. The largest squared length is $r^2=9133/1988100$, attained at $\pm(42,12,85)/1410$. Thus $H(V)\ge\lVert V\rVert_2/r$. The estimate $|C(s,V)-H(V)|\le18s$ gives
+$$
+\epsilon^2 L(\epsilon)\ge \frac{159048}{9133}\frac{1-\epsilon^2}{(1+36\epsilon/25)^2}\qquad(0<\epsilon<1).
+$$
+Indeed, with $t=s/D$, feasibility gives $(25\epsilon+18t)\sqrt D\ge\sqrt{s(2-t)}/r$, and the bound follows from $t\le2\epsilon^2$ and $s\ge1$.
+
+To approach the bound, take a positive odd integer $n$ and set $V=n(42,12,85)$, $D=(9133n^2+1)/2$, and $s=1$. Since $D$ and $D-1$ are coprime, the relative factor is already in lowest terms. The error numerator is $1410n+12$. Choose the least positive odd $n\ge2820/(25\cdot9133\epsilon)+12/1410$. Then $(1410n+12)/(25D)\le\epsilon$, and $\epsilon^2(25D)$ tends to the limit of the lower bound.
+
+At $\epsilon=1/1000$, the choice $s=1$ and $V=(520,148,1051)$ gives shared denominator $17461325$ and maximum error $17453/17461325$. This feasible point gives an upper bound for a finite search.
+:::
+
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
 What if an external comparison or classical benchmark demands rational approximations to the radian constant $\pi$ at an arbitrary observer precision $\varepsilon_{\mathrm{self}}$? One still never needs to postulate a completed transcendental real number $\pi$. Rewriting homogeneous circle multiplication from [Chapter 2](ch02-homogeneous-projective-line.md) in affine tangent coordinates turns Machin's classical formula into a four-step finite rational chain and a strictly nested $\pi$-free rational bracket.
