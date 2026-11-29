@@ -184,6 +184,19 @@ $$
    $$
 
    而且这个密度已是该参数化下的**数学极值**：若任意子序列以相对密度 $r$ 收敛至双份哈尔测度，与非负连续测试函数比较立得 $r\,w \le 1$ 几乎处处成立，而 $\operatorname{ess\,sup} w = 2\pi$，故必有 $r \le 1/(2\pi)$！对未加偏置的零点表做直接复算，前 $128$ 枚正零点恰命中 $16$ 枚，前六枚编号依次为 **$8, 15, 28, 31, 38, 50$**（`CERT`）。
+
+   **短高度窗的两点律。** 让实起始高度 $t$ 在 $[X,2X]$ 上均匀取样。记 $D$ 为 $(t,t+h]$ 内全部非平凡正零点的纵坐标数，$A$ 为通过同一固定门的数，两者均按重数计。记 $Z=A/D$，空窗约定 $Z=0$。对充分大的 $X$ 和 $0<h\le1$，令 $m=h\log X/(2\pi)$。则有如下手工推导（`ARGUED`）。
+
+   $$
+   d_{\mathrm{TV}}\bigl(\operatorname{Law}(Z),\operatorname{Bernoulli}(\rho_{\max})\bigr)
+   \ll h+\frac{1}{\log X}+\frac{\log(2+m)}{m^2}.
+   $$
+
+   记 $W=\{u<\sin^2p\sin^2q\,|\sin v|\}$，$I$ 为起相是否入门的指示值。门界包含于第四坐标的接缝与门槛图像，两者沿 $u$ 积分均为零测集。沿 $u$ 积分得到门槛函数。按圆周的归一化矩，两个平方正弦因子各平均为 $1/2$，绝对正弦因子平均为 $2/\pi$，所以 $\mu(W)=(1/2)^2(2/\pi)=\rho_{\max}$。[《OMEGA 数学》§11.1 的圆周矩](https://github.com/the-omega-institute/trureturing-books/blob/34201fefd63dc910601f9b9ffc0409b22e4f396f/books/omega-math/zh/ch11-pi-free-haar-integration.md#sec-ch11-pi-cancellation-miracle)
+
+   取带宽 $K=\lfloor\log X/500\rfloor$。[附录 C.2](appendix-c.md#带限夹逼和求和常数)的频率下界 $|\lambda_k|\ge2^{-31}e^{-240\|k\|_\infty}$ 与实高度上的单模积分界 $2/(X|\lambda_k|)$ 使有界系数多项式的平均误差为 $O(K^4X^{-0.52})$。以该附录的带限夹逼应用到 $W$，得到 $\Pr(I=1)=\rho_{\max}+O(1/\log X)$。同一平方 Fejér 乘积核 $J$ 在半径 $1/n$ 的盒内有至少 $3/4$ 的质量，其中 $n=\lfloor K/2\rfloor+1$。故 $4/3$ 倍的 $J$ 与扩大了 $1/n$ 的边界管指标的卷积逐点盖住原管指标，管半径 $r$ 的实高度概率为 $O(r+1/n)$。相位速度有界，长度 $h$ 的窗碰到边界的概率因而为 $O(h+1/\log X)$。
+
+   黎曼–冯·曼戈尔特公式与藤井的无条件均方界给出 $\mathbb E(D-m)^2\ll\log(2+m)$，所以空窗概率至多为 $\mathbb E(D-m)^2/m^2$。非空且未碰到门界时 $Z=I$。对任意可测事件比较这两个同起点读数，再将 $\operatorname{Law}(I)$ 与参数 $\rho_{\max}$ 的伯努利分布比较，即得全变差界。特别地，若 $h\to0$ 且 $h\log X\to\infty$，短窗的命中比例趋于只在 $0$ 与 $1$ 取值的分布。这里的随机性来自实起始高度的平均。[藤井二阶矩，Goldston 等，arXiv:2503.15449v4，命题 2，式 (5.6)](https://arxiv.org/pdf/2503.15449v4#page=4)
 3. **二十二个频率全额装配 $G = \mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)$**：$22$ 个球壳独立频率丝毫不浪费——先拨出 $4$ 个角给上述弱双钟 $(U, V)$ 与挑选门槛 $u$；再拨出 $\theta_{32}, \theta_{52}$ 给出两枚独立 $\mathrm{U}(1)$ 相位；余下恰好 **$16$ 个原弧频率**（平方弦长 $56, 68, 72, 152, 172, 216, 224, 244, 292, 296, 372, 392, 504, 512, 544, 632$）均分为两组各 $8$ 个角，每组经“概率单纯形 $(1-\sqrt{1-s}, \sqrt{1-s}\,t, \sqrt{1-s}(1-t))$ $\to$ $\mathbb{C}^3$ 单位球面 $S^5$ 均匀列向量 $v$ $\to$ 共轭叉积补全 $S(v) \in \mathrm{SU}(3)$ $\to$ 右乘稳定子 $\operatorname{diag}(1, H)$（$H \in \mathrm{SU}(2)$ 哈尔分布）”生成一枚完整的 $\mathrm{SU}(3)$ 哈尔随机矩阵！于是对任意连续同时共轭不变函数 $F : G^2 \to \mathbb{C}$（及任意有限中心商，如标准模型商群 $G/\mathbb{Z}_6$），沿**同一批密度 $1/(2\pi)$ 的正黎曼零点**，无权算术平均精确收敛至 $\int_{G^2} F(g, h)\,dg\,dh$。
 4. **奇数中心扭曲的二维 $\mathrm{SU}(2)$ 热核权重**：借助 [@thm-ou-ch02-schur-orthogonality] 给出 $\int \chi_n(UVU^{-1}V^{-1})\,dU\,dV = 1/(n+1)$，二维环面单格奇扭曲热核 $K_t(-[U, V])$（其中 $K_t(g) = \sum_{n\ge 0}(n+1)e^{-n(n+2)t}\chi_n(g)$）的配分函数与单位元峰值为
 
