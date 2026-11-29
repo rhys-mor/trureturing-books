@@ -658,7 +658,7 @@ D_{\mathrm{plane}}^2-D_*^2
 +O(\varepsilon^3).
 $$
 
-按《OMEGA 数学》§5.1 与 §7.1 的凯莱坐标和二阶射流，在折半基附近先调平面分角，让两部门的平方成本相等。法线的两个复偏转方向分别具有 $c^4$ 与 $s^4$ 的二次成本系数（平方破缺除以 $6$）。完成平方后便读出上式的收益，二阶系数恰在两部门的平面—法线耦合均为零时消失。余项在固定内点闭角窗及有界谱斜率下对充分小的 $\varepsilon$ 一致。
+按《OMEGA 数学》§5.1 与 §7.1 的凯莱坐标和二阶射流，在折半基附近先调平面分角，让两部门的平方成本相等。法线的两个复偏转方向分别具有 $c^4$ 与 $s^4$ 的二次成本系数（平方破缺除以 $6$）。完成平方后便读出上式的收益，二阶系数恰在两部门的平面—法线耦合均为零时消失。余项在固定内点闭角窗及有界谱斜率下对充分小的 $\varepsilon$ 一致。 记 $K$ 为破缺差 $D_{\mathrm{plane}}-D_*$ 的二阶系数。在表 2 的 $1\,\mathrm{TeV}$ 边际直积盒内，对每组输入固定完整 CKM，同时缩放两部门的两项轻谱。先提出补平面格拉姆收益中的 $\varepsilon^2$，再夹定重平衡与共同轴移动的代价。由手工推导和有理区间复算，整个 $0.9\le\varepsilon\le1$ 尺度段上，$(D_{\mathrm{plane}}-D_*)/\varepsilon^2-K$ 严格介于 $1.07\times10^{-8}$ 和 $6.71\times10^{-8}$ 之间。二阶项在这一整段都低估解除平面约束的收益。[推导与有理区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247515397)
 
 在表 2 的 $1\,\mathrm{TeV}$ 边际直积盒内，二阶近似在 $\varepsilon=1$ 时始终低估解除平面约束的收益（手工推导与有理区间复算）。记 $K$ 为上式换算到破缺差 $D_{\mathrm{plane}}-D_*$ 的二阶系数。对六个汤川耦合与四个 CKM 参数的印刷边际区间逐点构造完整 CKM，得到 $1.30\times10^{-8}<D_{\mathrm{plane}}-D_*-K<6.61\times10^{-8}$。表中中心值的原矩阵证书将余项夹在 $3.690385\times10^{-8}$ 与 $3.690390\times10^{-8}$ 之间。[同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [二阶系数推导](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [中心值证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247212092)
 
