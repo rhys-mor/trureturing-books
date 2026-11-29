@@ -194,7 +194,7 @@ The four-angle rule of [@def-ou-ch02-dual-clocks] selects positive zeta zeros wh
 | $1$ | $0.95054808840\ldots$ | $0.12584254589\ldots$ |
 | $2$ | $0.99752136036\ldots$ | $0.15720164049\ldots$ |
 
-The value $1/(2\pi)$ is an asymptotic relative density as the height cutoff tends to infinity. In the supremum metric the volume within $r$ of the acceptance boundary is at most $(6+16/\pi)r$, with equality to first order as $r$ tends to zero. This boundary layer controls the mean error when finitely many Fourier modes are used to bracket the window. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums)
+The value $1/(2\pi)$ is an asymptotic relative density as the height cutoff tends to infinity. In the supremum metric the volume within $r$ of the acceptance boundary is at most $(6+16/\pi)r$, with equality to first order as $r$ tends to zero. Each nondegenerate vertical slice contains a single arc. A steep part of the threshold graph also contributes jumps to horizontal slices. When the Fourier degree in each of the four coordinates is at most $K$, the liminf of $K$ times the mean error exceeds $1.73005$ for both pointwise majorants and minorants. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums)
 
 Averaging over the origin of the fourth phase isolates one contribution to the counting error. For $\tau\in[0,1)$ use the gate $\{u+\tau\}<F(p,q,v)$. Write $A_\tau(T)$ for the number accepted through height $T$, with multiplicity, and $N(T)$ for the full count. Each zero is accepted on a half-open arc of shifts of length $F=\sin^2p\sin^2q\,|\sin v|$, so $\int_0^1 A_\tau(T)\,d\tau=\sum_{0<\gamma\le T}F(p,q,v)$. The averaged count unconditionally satisfies
 
