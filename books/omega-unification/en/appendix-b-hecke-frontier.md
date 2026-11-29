@@ -255,7 +255,61 @@ $$
 
 Necessity in the first criterion uses only $m=1$ on the intersection of the two kernels: an even permutation has standard trace $2$ or $-1$, both nonzero. For sufficiency, apply the inclusion to $g^m$; an odd $\pi(g)^m$ already has standard trace zero. For the permutation character, if $u(g)=1$ and $\pi(g)$ fixes a letter, exponent $m=1$ forces $\eta(g)=1$. Otherwise it is a three-cycle; at $m=3$ its permutation trace is $3$, while $\eta(g)^3=\eta(g)$, again giving the same conclusion. The reverse implication applies the kernel inclusion to $g^m$. Galois correspondence reverses inclusions, and the fixed field of $\ker u\cap\ker\epsilon$ is $KC$, giving the two field conditions. Exponent $m=0$ is included; its mask is always zero.
 
-Now take $q=5$, put $\chi_5=(\frac5{\cdot})$, and choose $M=\mathbb Q(\sqrt{-115})$. The unique quadratic subfield of $C$ is $\mathbb Q(\sqrt5)$, so $M\not\subseteq C$, whereas $\sqrt{-115}=\sqrt{-23}\sqrt5$ gives $M\subseteq KC$. Its primitive character is $\eta=\chi_K\chi_5$, of conductor $115$. For $p\nmid115$, the condition $p^m\equiv1\pmod5$ implies $\chi_5(p)^m=1$, hence
+**What does a nonblind mask detect?** First take $q=5$, $C=\mathbb Q(\zeta_5)$, and $M_7=\mathbb Q(\sqrt{-7})$, and put $\eta_7=\chi_{-7}$ and $\rho_7=\rho\otimes\eta_7$. The following is a manual derivation (ARGUED). The intersection $H\cap C=\mathbb Q$: it is an abelian subextension of $H$, hence lies in $K$, whereas the unique quadratic subfield of $C$ is $\mathbb Q(\sqrt5)\ne K$. The field $HC$ can ramify only at $5,23$, but $M_7$ ramifies at $7$, so $M_7\cap HC=\mathbb Q$. Consequently,
+
+$$
+\operatorname{Gal}(HCM_7/\mathbb Q)
+\simeq S_3\times(\mathbb Z/5\mathbb Z)^\times\times\{\pm1\},
+\qquad |G|=48.
+$$
+
+Here $M_7\not\subseteq KC$, so the standard component is no longer identically blind. More precisely, for $p\nmid805$, write $g=\operatorname{Frob}_{H,p}$, $u=p\bmod5$, and $e=\eta_7(p)$. The first-power difference is $d_7(p,1)=(1-e)\chi(g)$. For $u=1,e=-1$, the [Chebotarev prime distribution theorem](https://www.jmilne.org/math/CourseNotes/ANT.pdf) gives the following table; densities are relative to all primes, rather than conditional densities. Every other selected first-power term is zero.
+
+| Type of $g$ | Density | Standard difference $2\chi(g)$ | Permutation difference $2b(g)$ |
+| --- | --- | --- | --- |
+| Identity | $1/48$ | $4$ | $6$ |
+| Transposition | $3/48$ | $0$ | $2$ |
+| Three-cycle | $2/48$ | $-2$ | $0$ |
+
+The primes with a nonzero standard signal have density $3/48=1/16$, but their signed mean is zero. The full permutation signal retains the main term from the trivial line:
+
+$$
+\frac{4\cdot1-2\cdot2}{48}=0,\qquad
+\frac{6\cdot1+2\cdot3}{48}=\frac14.
+$$
+
+For example, $31\equiv101\equiv1\pmod5$ and $\eta_7(31)=\eta_7(101)=-1$. The polynomial $f$ has no root modulo $31$ and three roots $20,89,93$ modulo $101$, giving standard differences $-2,4$, respectively. This observation does detect both nonzero trace classes.
+
+Higher powers and ramified primes must still remain. For any representation $\sigma$, define $b_\sigma(p,m)=\operatorname{Tr}(\sigma(\operatorname{Frob}_p)^m\mid V_\sigma^{I_p})$ using its own inertia invariants, and put
+
+$$
+\begin{aligned}
+d_7(p,m)&=b_\rho(p,m)-b_{\rho_7}(p,m),\\
+\Delta_7(x)&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                  d_7(p,m)\log p.
+\end{aligned}
+$$
+
+For $p\nmid805$, $d_7(p,m)=(1-\eta_7(p)^m)b_\rho(p,m)$; even $m$ give zero difference. A selected odd $m$ forces $p\equiv1\pmod5$. When $\eta_7(p)=-1$, the difference on a three-cycle is $4$ for $3\mid m$ and $-2$ for $3\nmid m$; for the identity it is $4$, and for a transposition it is $0$. At the three exceptional primes, the exact local factors are
+
+| $p$ | $L_p(s,\rho)$ | $L_p(s,\rho_7)$ |
+| --- | --- | --- |
+| $5$ | $(1-5^{-2s})^{-1}$ | $(1-5^{-2s})^{-1}$ |
+| $7$ | $(1-7^{-2s})^{-1}$ | $1$ |
+| $23$ | $(1-23^{-s})^{-1}$ | $(1-23^{-s})^{-1}$ |
+
+At $5$, the value $\eta_7(5)=-1$ merely exchanges the two transposition eigenvalues, and the progression excludes every power of $5$. At $7$, $f=(x-5)(x^2+5x+3)\pmod7$ with irreducible quadratic factor, so the original representation is unramified with transposition Frobenius; the nontrivial inertia action of $\eta_7$ leaves the twist with no inertia invariants. At $23$, $\eta_7$ is unramified with $\eta_7(23)=1$, retaining the original invariant line. Since $7$ has order $4$ modulo $5$, the exact formula for every $x\ge1$ is
+
+$$
+\Delta_7(x)=
+\sum_{\substack{p^m\le x,\ m\ge1,\ p\nmid805\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ (1-\eta_7(p)^m)b_\rho(p,m)\log p
++2\left\lfloor\frac{\log x}{4\log7}\right\rfloor\log7.
+$$
+
+In particular, the vanishing of even-power differences does not extend to the ramified prime $7$: all its selected contributions have even exponent. Chebotarev's prime-counting asymptotic and partial summation give $o(x)$ for the first-power sum above. Since $|d_7(p,m)|\le4$, the sum of absolute values of all terms with $m\ge2$ is at most $4\sqrt{x}\log x$: for each $p\le\sqrt{x}$, use $\lfloor\log x/\log p\rfloor\log p\le\log x$. Thus $\Delta_7(x)=o(x)$; replacing $\rho$ by $1\oplus\rho$ in its definition similarly gives $x/4+o(x)$. These qualitative conclusions supply no square-root error rate and do not exclude cancellation between different twists' zeros in a signed logarithmic derivative. The earlier square-root bound for $\Psi_\rho$ remains a separate zero-control obligation.
+
+**A blind choice from field containment.** In contrast, still take $q=5$, put $\chi_5=(\frac5{\cdot})$, and choose $M=\mathbb Q(\sqrt{-115})$. The unique quadratic subfield of $C$ is $\mathbb Q(\sqrt5)$, so $M\not\subseteq C$, whereas $\sqrt{-115}=\sqrt{-23}\sqrt5$ gives $M\subseteq KC$. Its primitive character is $\eta=\chi_K\chi_5$, of conductor $115$. For $p\nmid115$, the condition $p^m\equiv1\pmod5$ implies $\chi_5(p)^m=1$, hence
 
 $$
 \begin{aligned}
