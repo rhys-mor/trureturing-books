@@ -96,6 +96,14 @@ Can the same two-node family reach the target with zero first-order response to 
 
 To verify existence, multiply the difference from the target by $k(t)-k_0$ as above. For each mass in the stated range this function is strictly convex in $t$ on $[0.000281,0.000287]$, with an interior minimum. At $m/(gf)=0.045$ it takes a negative value, and at $m/(gf)=0.047$ its tangent bound is positive throughout the interval. The minimum varies continuously with mass, so it reaches zero. At this calibrated point the second derivative $d^2C/d(\log t)^2$ lies between $1.03\times10^{-5}$ and $1.05\times10^{-5}$. The leading response to this cutoff variation is quadratic and positive when the weight follows Newton calibration.
 
+A physical interpretation of the proper-time cutoff gives a separate consistency test. Suppose each node must satisfy $Q\le\xi M_P/\sqrt{N_{\rm light}(Q)}$, with at least one species counted for each real scalar mode lighter than $Q$. Here $M_P=G^{-1/2}$, and $\xi$ specifies the numerical convention for this additional assumption. The species dependence is motivated by the semiclassical black-hole estimate for the gravitational cutoff. [Dvali and Redi, Phys. Rev. D 77, 045027](https://doi.org/10.1103/PhysRevD.77.045027)
+
+The fitted spectrum contains $304918$ physical real scalar modes of mass $gf$. Let $n\le263996$ additional real singlets have arbitrary nonnegative masses. Each node satisfies
+$$
+K(x)\le bx,\qquad b=\frac{(321502+796635+n)/6-8}{2\pi}.
+$$
+For $Q\le gf$ this gives $K<0.0034$. For $Q>gf$ the light scalar count alone gives $x\le\xi^2/304918$. A normalized positive mixture reaching $K=1$ therefore requires $\xi>2.8839$. At $\xi=1$ the entire mixture has $K<0.121$, independently of its curvature. In the stationary two-node example with $260402$ light singlets, its upper node requires $\xi>12.67$ after the same visible scalars are counted. Using a physical species limit at every proper-time node is an extra premise. Treating the cutoff as a regulator leaves its physical matching scale to be specified.
+
 How does a change of mass affect this stationary solution? Write $s=\log(m/(gf))$ and $u=\log t$. At the stationary calibration, with the Newton weight readjusted, $7.85\times10^{-10}<\partial C/\partial s<8.59\times10^{-10}$. The mass derivative has a definite positive sign throughout the interval containing the stationary minimizers after multiplying the target residual by $k(t)-k_0$. Consequently the critical common mass in $0.045<m/(gf)<0.047$ is unique for this low node and this interval of upper cutoffs.
 
 Near its critical value $s_*$ the two cutoff solutions separate according to
