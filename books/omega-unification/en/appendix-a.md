@@ -871,7 +871,7 @@ Put $t=\log_r u$ and let $R(t)$ be the largest transverse squared-edge ratio. Ex
 | $[2,3]$ | $6t$ |
 | $[3,t_*]$ | $6+4t$ |
 | $[t_*,t_*+1]$ | $6+3t+t_*$ |
-| $[t_*+1,48]$ | $5+4t$ |
+| $[t_*+1,193/4]$ | $5+4t$ |
 
 The enumeration retains path signatures $(m,n)$ that are undominated in total exponent and length. For each terminal edge, take the lower envelope of $m+nt$, then maximize over transverse terminals and the two classes of starting edge. A lexicographic shortest-path computation in $(m,n)$ certifies the truncation. Once the least total exponent for a terminal is attained at length $n_0$, a longer path cannot improve its distance at any $t\ge0$. The shortest-path length assignment from the two-axis start attains the first seven branches and the final branch through $t=39$. The regular-simplex comparison establishes geometric feasibility through $t=12$. Interval checks of Gram determinants for 1,057 local length profiles cover $12\le t\le39$.
 
@@ -891,7 +891,7 @@ From $t_*+1$ through $44$, a different terminal attains $\log_r R(t)=5+4t$. Keep
 
 On $[44,45]$, instead use the terminal beginning at $(3,1,1,3)$ with mask $6$. First combine the endpoint assignments, then adjust the lengths of simplices whose shape values are close to the floor, using shortest paths from their edges. Clip each adjusted assignment to the upper lengths fixed by the terminal, then take its pointwise maximum with the current assignment. Pointwise minima and maxima preserve all ordered comparisons and leave the terminal ratio intact. Interval checks of the seven updates give a shape value above $0.06250633$ for every simplex.
 
-The same terminal works on $[45,48]$. To lower a squared length, use a reverse shortest-path assignment $A r^{d(v,e)}$ with a positive adjusted anchor $A$. Bound it below by the start assignment and take its pointwise minimum with the current lengths. Both update directions preserve the comparisons and the terminal ratio. A total of 20,827 simplex-interval checks give $\chi>0.06250176$. Thus the exact optimum $r^{5+4t}$ holds through $48$. The strict shape margin gives some continuation beyond $48$, and its right endpoint remains open.
+The [Regge stability appendix](appendix-a-regge-stability.md#sec-ou-regge-large-tolerance) gives the certificate and upper bound at larger tolerances.
 
 **Edge-length freedom at the sharp tolerance (hand derivation, `ARGUED`).** For the same local readings, require positive-definite edge Gram matrices and the dimensionless shape bound $\chi_\sigma=(24V_\sigma)^2/Q_\sigma^4\ge1/16$, where $Q_\sigma$ is the largest squared edge in $\sigma$. Draw an arrow from edge $e$ to edge $f$ whenever a simplex assigns them $q^\sigma_e=1$ and $q^\sigma_f=r$. With $u=F/r$, the ordered comparison gives $L_e/L_f\le u$. At the sharp tolerance $F=r$, the squared lengths are nondecreasing along directed paths, so mutually reachable edges have equal squared lengths.
 
