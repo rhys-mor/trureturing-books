@@ -131,4 +131,30 @@ This chapter has charted the exact flavor boundaries of the 19-point Behrend she
 2. **Unified quark-lepton folding**: deriving all quark, charged-lepton, and neutrino masses together with PMNS mixing from a single low-dimensional folding operator—without collapsing $m_u / m_\ell$ or triggering a $10^{34}\;\mathrm{GeV}^2$ heavy-block quartic trace—remains unsolved.
 :::
 
+How close can the quark and lepton mass lines lie if one three-dimensional flavor space carries both mixing patterns? Allow an arbitrary unitary identification of the two spaces. Match the three up-quark lines bijectively to the charged-lepton lines and the three down-quark lines bijectively to the neutrino lines, with independent permutations. Measure the angle of normalized lines by $\arccos|\langle v,w\rangle|$ and let $\theta$ be the largest of the six matched angles. For the quark and lepton mixing matrices $V,U$ and the two permutations $\pi,\sigma$, the triangle inequality for projective distance gives
+$$
+2\theta\ge\max_{i,j}
+\left|\arccos|V_{ij}|-\arccos|U_{\pi(i),\sigma(j)}|\right|.
+$$
+Use the book's four quark readout windows and the NuFIT 6.1 ranges for the lepton mixing moduli. Checking all $36$ matchings gives $\theta>16.808^\circ$ for IC23 and $\theta>17.043^\circ$ for IC24. Thus at least one matched line loses more than $8.36\%$ in squared overlap. Even a freely chosen unitary map between the two flavor spaces leaves this much misalignment of mass lines. The bound uses the stated input windows. A high-scale model must also run its parameters to the scales of those inputs. [NuFIT 6.1 mixing matrix](https://www.nu-fit.org/sites/default/files/v61.tbl-mixing.pdf) · [Quark readouts and frozen model](https://github.com/the-omega-institute/trureturing-books/issues/2687#issuecomment-7247972802)
+
+The angle bound also tests a construction of flavor mass operators. Let one unitary map $S$ identify the left-handed quark flavor space with its lepton counterpart. In each charged-lepton or neutrino sector write the observed Hermitian mass square as $H_s=A_s+E_s$. Assume $A_s$ is diagonal in the corresponding quark mass basis transported by $S$, using the up basis for charged leptons and the down basis for neutrinos. Let $\delta_s>0$ be the smallest eigenvalue gap of $H_s$. Even with three freely chosen eigenvalues for each $A_s$, the IC23 inputs require
+$$
+\max_{s=e,\nu}\frac{\|E_s\|_{\rm op}}{\delta_s}>0.27681.
+$$
+The IC24 inputs give a necessary lower bound of $0.28021$. Each dimensionless ratio permits a separate mass unit in its sector. The construction only assumes diagonality in the specified bases and permits degeneracies of $A_s$. A proposed action can be tested by computing the corrections that it induces in the two low-energy mass squares and dividing each by its own spectral gap.
+
+How close is the misalignment bound to an achievable matching? Fix the three quark sines and phase at $(0.22501,0.04183,0.003732,1.147)$ and take the 6.1 IC24 normal-order lepton best fit. The smallest possible maximum of the six matched angles lies between $17.9517^\circ$ and $18.682^\circ$. The lower endpoint follows by repeating the two-permutation calculation at these fixed inputs. For the upper endpoint reverse both quark bases and set $S=(I-iH)^{-1}(I+iH)$. The Hermitian matrix $10^7H$ has diagonal $(6855158,-12850090,6547706)$ and upper off-diagonal entries in row order
+$$
+-2338125+215212i,\qquad 195762+1695322i,\qquad 2313346-63843i .
+$$
+With $V'$ the reordered quark mixing matrix, the six overlap magnitudes are the absolute diagonal entries of $S$ and $U^\dagger S V'$. This constructs a map achieving the upper bound. Its microscopic origin remains to be supplied by a unified action. [Lepton best-fit inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
+
+Can continuous running turn exact high-scale alignment into the low-scale mismatch? Take $\tau=\log\mu$ and assume that all four Hermitian mass squares $H_s(\tau)$ are differentiable with simple spectra throughout the interval. At the high end suppose the up-quark and charged-lepton lines coincide pairwise under a single fixed unitary identification, as do the down-quark and neutrino lines. Follow each line continuously. For $s=u,d,e,\nu$ define
+$$
+B_s=\int\frac{\|[\dot H_s]_{\rm off}\|_{\rm op}}
+                   {\min_{i\ne j}|\lambda_{s,i}-\lambda_{s,j}|}\,|d\tau| ,
+$$
+where the off-diagonal part is taken in the instantaneous mass basis. The IC24 inputs of this section require $\max\{B_u+B_e,B_d+B_\nu\}>17.043\,\pi/180$. Differentiating the normalized eigenvector equation bounds the perpendicular speed by the off-diagonal derivative divided by the spectral gap. The angle between two lines at the low end cannot exceed the sum of their path lengths from their common starting line. For illustrative endpoints $10^3$ and $10^{16}\,\mathrm{GeV}$, assigning the stated mixing windows to the low end requires an integrand above $0.0049686$ somewhere in at least one sector. Changing only the mass eigenvalues leaves the lines fixed. Degeneracies, threshold jumps and different input scales require separate treatment of the line motion.
+
 We have measured the flavor cliffs; yet the second half of Question 3 looms with an older, starker threat. Once quarks and leptons share a unified ledger, **will the proton decay?** The next chapter confronts the dimension-six $QQQL$ operator head-on and measures the exact algebraic and anomaly-inflow price of baryon triality.

@@ -10,6 +10,30 @@ On the side of **rigorously established model-internal results**, we have a soli
 
 Detailed quantitative boundary audits covering the universal species-scale floor, nonminimal-scalar unitarity and hybrid bare-Newton bounds, and the universal graded-vacuum Chebyshev ceiling with broken-$SU(2)$ negative-Newton matching (Sections 11.4.1–11.4.3) are collected in [Species-Scale, Nonminimal, and Chebyshev Vacuum Boundaries](ch11-species-nonminimal-and-chebyshev-boundaries.md).
 
+In the induced-gravity model, four neutral scalars can leave a finite vacuum difference even when both full response curves agree. Take $x=M_*^2/m^2\in[a,1]$ with $a>0$, and write $y=1/x$. Let $S,D$ be finite nonnegative spectral measures, allowing continuous weights, for minimally coupled complex scalars and Dirac fields in the same charged representation. Let $L$ count minimally coupled neutral complex scalars with unit weight per field. With a common absolute calibration, the gauge and Newton curves determine $B=D+TS$ and $N=S+D/4+L$, respectively, where $T$ spreads each $x$ uniformly over $[0,x]$. The vacuum weight is $V=S-D/2+L$.
+
+Write $\Delta$ for the second spectrum minus the first and $M_s(P)=\int y^s\,dP$. Uniform spreading gives $M_s(T\Delta S)=M_s(\Delta S)/(1-s)$ for $s<1$. Matching $B$ and $N$ then gives
+
+$$
+M_s(\Delta L)=(3/4-s)M_s(\Delta D),\qquad \Delta V=-3\Delta D/4.
+$$
+
+The matter moments are entire in $s$, so the identity extends to $s=2$. Matching the quartic, quadratic, and logarithmic divergence coefficients sets the moments of orders $0,1,2$ of $\Delta V$ to zero, and hence those of $\Delta D$ and $\Delta L$. At $p=3/4$, the same identity gives $M_p(\Delta L)=0$.
+
+With at most three neutral fields per spectrum, the count and the first two power sums determine the multiset of squared masses when there are at most two fields. For three fields, those data fix $e_1=\sum_i y_i$ and $e_2=(e_1^2-\sum_i y_i^2)/2$. The remaining product $e_3$ strictly increases $\int_0^\infty t^{p-1}\log(1+e_1/t+e_2/t^2+e_3/t^3)\,dt$. Factoring inside the logarithm and substituting $t=y_i r$ in each term shows that this integral is a positive constant times $\sum_i y_i^p$. The fractional moment therefore fixes the product and all three masses, including multiplicities. With $\Delta L=0$, taking $s=0,-1,-2,\ldots$ fixes all ordinary $x$ moments of $D$ and $S$, hence the charged spectra and their vacuum contribution at every cutoff.
+
+For a four-field example with $a<1$, start at $y_i=1+i(a^{-1}-1)/5$ for $i=1,2,3,4$. The Jacobian of the sums of $y,y^2,y^p,y^2\log y$ has rows equivalent to evaluations of $1,y,y^{-1/4},y\log y$. A linear combination with four distinct zeros would have a second derivative with at least two zeros. Multiplying that derivative by $y^{9/4}$ gives $A+B y^{5/4}$, so $A=B=0$ and the remaining affine function must also vanish identically. The inverse function theorem lets us preserve the first three sums while increasing the fourth by any sufficiently small $\varepsilon>0$.
+
+To realize the same two curves, obtain $\Delta D$ by spreading each point $x$ of $\Delta L$ along $tx$ with weight $t^{p-1}dt$ for $0<t<1$, and set $\Delta S=-\Delta L-\Delta D/4$. Below $a$ the spread has density $z^{p-1}M_p(\Delta L)=0$. Its ordinary moments satisfy $M_{-k}(\Delta D)=M_{-k}(\Delta L)/(p+k)$, which gives $M_{-k}(T\Delta S)=-M_{-k}(\Delta D)$ for every $k\ge0$. Thus $\Delta B=0$ by moment uniqueness and $\Delta N=0$ by construction. The negative and positive parts of each charged difference give finite nonnegative spectra for the two models.
+
+Under the same proper-time prescription, define the dimensionless difference by $\Delta W(u)=\int_u^\infty H(t)t^{-3}\,dt$, where $H(t)=\int e^{-ty}\,d(\Delta V)$ and the common bare term cancels. The first three moments vanish, so $H(t)=O(t^3)$ at zero, and the mass window gives exponential decay at infinity. Integrating by parts twice and subtracting $y^2e^{-t}$ in the kernel for $H''$ gives
+
+$$
+\Delta W(0)=\frac12\int_0^\infty H''(t)\,\frac{dt}{t}=-\frac12M'_2(\Delta V)=-\frac3{10}M'_2(\Delta L)=-\frac3{10}\varepsilon.
+$$
+
+Here $\Delta W(0)=\lim_{u\downarrow0}\Delta W(u)$, $\int_0^\infty(e^{-ty}-e^{-t})\,dt/t=-\int_1^y dr/r$, and the factor $-3/10$ follows by differentiating the moment identity at $s=2$, where $M_2(\Delta D)=0$. Predicting the total physical cosmological constant still requires deriving the actual spectrum, the bare vacuum term, and the Higgs tree potential from the underlying dynamics. [Reproduction of the four-field example and its finite vacuum difference](https://github.com/the-omega-institute/trureturing-books/issues/3410#issuecomment-7252667611)
+
 On the side of **non-circular first-principles derivation**, however, the original core problem remains open in full:
 
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="Non-Circular Derivation of Covariant Lorentzian Gravity, Newton's Constant, and Dark Energy"}
