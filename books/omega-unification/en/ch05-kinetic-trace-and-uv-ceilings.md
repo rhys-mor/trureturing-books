@@ -903,6 +903,15 @@ Here the $\Delta_i$ are the separate vector thresholds, and $b=(41/10,-19/6,-7)$
 
 Using the $Z$-pole values above gives $\mu=3.711293667\ldots\times10^{15}\,{\rm GeV}$, $\rho=101.1282221\ldots$ and $r=1.0168919797\ldots$. The resulting triplet masses in the extra fives are $3.81656\ldots\times10^{17}\,{\rm GeV}$. All three inverse couplings agree with the matching equations. This is a fitted one-loop spectrum. Varying the parent inverse coupling can be compensated by varying the common matter mass while keeping the three low-energy inputs fixed. Higher-loop matching and a dynamical determination of those masses require additional information.
 
+How much does the inferred scale move when the low-energy gauge equations include two-loop running? Keep the heavy one-loop matching, $\epsilon=1/100$, $\alpha_{567}^{-1}=500$, and the same three $Z$-pole gauge inputs. As a sensitivity test, choose $y_t(M_Z)=0.95$, evolve it at one loop, and set the other Yukawa couplings to zero. For $t=\log(\mu/M_Z)$, the combination $W=5A_1-3A_2-2A_3$ obeys
+$$
+\frac{dW}{dt}=-\frac{44}{2\pi}
+-\frac{15\alpha_1-13\alpha_2+60\alpha_3}{8\pi^2}.
+$$
+The explicit top-Yukawa term cancels in this combination. The gauge couplings entering the second term still depend on $y_t$. The slope stays below $-6.9$ on $0\le t\le40$ for these inputs, and the matching equation has one crossing there. [Standard Model running coefficients, Eqs. (97), (102)–(111)](https://arxiv.org/pdf/hep-ph/9209232)
+
+Refitting the three parameters gives $\mu\simeq3.17904\times10^{15}\,{\rm GeV}$, $\rho\simeq101.21768$ and $r\simeq1.01529686$. The inferred scale decreases by about $14.34\%$ from the one-loop running benchmark. Taking $y_t(M_Z)=0$ instead gives $\mu\simeq3.17879\times10^{15}\,{\rm GeV}$ and $r\simeq1.01531173$. These comparisons quantify the sensitivity to low-energy running, with heavy matching evaluated at one loop in all cases.
+
 Can a change of matching scale make all three vector corrections coincide? The index combination $1701-3\cdot1699+2\cdot1698=0$ cancels both the scale dependence and the finite matching constant in $B=\Delta_1-3\Delta_2+2\Delta_3$. Write $a=1+\epsilon$, $b=1-\epsilon$, and let $D(t)$ be the determinant of the $1656$ mixed squared vector masses in units of $(gf)^2$ for pairing strength $t$. Define $U(t)=3t^2(1+t^2)^2/4$ and $S(a,b)=(2a^2+2b^2+a^2b^2)[1+(a+b)^2][1+(a-b)^2]/16$. The active weights give
 $$
 B=\frac{21}{20\pi}\log\!\left[A\frac{D(a)^2}{D(b)^2}\right],\qquad
