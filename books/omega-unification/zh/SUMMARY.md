@@ -21,6 +21,7 @@
 - [第八章 轮换破缺、汤川层级障碍与夸克混合重构](ch08-flavor-hierarchy-and-ckm.md)
   - [味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)
 - [第九章 六维重子算符与重子三重对称选择定则](ch09-proton-stability-and-baryon-triality.md)
+  - [壳三重代数与离散反常流入](ch09-shell-algebra-and-inflow.md)
 
 # 第四卷 第四问：离散雷吉引力、诱导牛顿常数与暗能量
 
