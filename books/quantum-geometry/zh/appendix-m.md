@@ -206,7 +206,7 @@ Jensen 圆盘估计先将同一窗口中 $\operatorname{Re}\rho\ge1/2$ 的重数
 :::
 
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="Burnol–Li 重零点惩罚与子序列速率（文献结果与手工推导）"}
-沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。以下使用外部已核验的 RH（[@conj-riemann-hypothesis]）；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
+沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。先用外部已核验的 RH（[@conj-riemann-hypothesis]）；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
@@ -477,13 +477,32 @@ $$
 
 这些均是上述分解的手工推论，未另经 Lean 核验。它们没有提供 $\Delta\le\varepsilon$；计算有限部分时仍须使用完整零点表、实际解析重数和覆盖余下零点的尾界。任意截取而不在反射与共轭下闭合的点组，不能冒充这里的完整轨道。
 
-**试探序列如何提供预算（手工推论）。** 回到外部已核验的 RH，此时 $\Delta=E$。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
+**试探序列先定位，再限制重数（手工推论）。** 本段不以外部 RH 为前提。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
 
 $$
-\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
+A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
 $$
 
-则 $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$，从而 $\Delta=E\le\varepsilon$，可应用上面的重数预算。特别地，$\varepsilon<4/(1/4+T^2)$ 保证高度 $T$ 内全部单重，$\varepsilon=0$ 保证全部非平凡零点单重。此处需要一个无界尺寸序列的渐近控制，单个有限 $U_j$ 或任何有限张证书都不提供上述前提。反过来，零点全为单重只使 $E=0$，Burnol 下界本身不提供达到 $C_{\mathrm{Li}}$ 的上界。
+则所有非平凡零点均在临界线上，且 $E\le\varepsilon$。两步使用同一试探序列，但读取的信息不同。
+
+先只用 $A<\infty$。若有右半带零点 $\rho$，[@prop-ch34-nyman-beurling-frozen-facts] 第 4 款给出与 $N$ 无关的正数 $\kappa_\rho=r_\rho^2(1-r_\rho^2)>0$，其中 $r_\rho=|1-1/\rho|$，使
+
+$$
+U_j\log N_j\ge d_{N_j}^2\log N_j
+\ge\kappa_\rho\log N_j\longrightarrow+\infty.
+$$
+
+这与有限的极限下确界矛盾；左半带零点又会经 $\rho\mapsto1-\bar\rho$ 产生右半带零点，故得到 RH 定位。这里没有把有限 $\liminf$ 换成整列有界，也不要求所有 $U_j$ 都趋零。随后才用 Burnol 文献下界：定位使其临界线零点和包含全体零点，因此
+
+$$
+C_{\mathrm{Li}}+E\le L
+\le\liminf_{j\to\infty}d_{N_j}^2\log N_j
+\le A\le C_{\mathrm{Li}}+\varepsilon.
+$$
+
+$L$ 不超过所选尺寸上的极限下确界，因为 $N_j\to\infty$；不要求这些整数严格递增。定位后 $\Delta=E\le\varepsilon$，所以上面的重数预算适用。
+
+因此，对 $T>0$，若 $\varepsilon<4/(1/4+T^2)$，则 $|\operatorname{Im}\rho|\le T$ 内每个非平凡零点都单重；若 $\varepsilon=0$，则同时得到 RH 与全局单重性。常数 $4$ 包含一对共轭二重零点的两份贡献。若 $v_j=\sum_{k\le N_j}a_{j,k}\rho_k$，则 $x>1$ 上的误差 $|\sum_{k\le N_j}a_{j,k}/k|^2$ 必须计入 $U_j$，复系数也一样。此处需要尺寸趋于无穷时的渐近控制，单个有限 $U_j$ 或任何有限张证书都不提供上述前提。反过来，RH 与单重性只使 $S_2=C_{\mathrm{Li}}$，Burnol 下界本身不提供达到该值的试探上界。上述组合仍是手工推论，未另经 Lean 核验；[@prob-appm-nyman-first-li-subsequence-rate] 中的构造仍未给出。
 :::
 
 ::: {.remark #rem-appm-li-tail-surplus title="遗漏 Li 尾项与有限尺度射流盈余（手工推导）"}
@@ -548,7 +567,7 @@ $$
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="达到第一 Li 质量的试探子序列"}
-在不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 推出单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
+在不调用外部 RH、也不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 同时推出 RH 定位与单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
 :::
 
 其余窗口与谱扰动的技术证明按所处理的算术对象组织：

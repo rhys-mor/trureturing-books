@@ -476,6 +476,144 @@ These follow locally, without guessing the conductor from an apparent level. All
 
 Complex conjugation in the original representation has eigenvalues $1,-1$; a finite-order Dirichlet twist can only exchange them. Every function therefore retains archimedean factor $\Gamma_{\mathbb C}(s)$, with analytic conductor of size $\operatorname{cond}(\rho_r\otimes\lambda)(T+2)^2$ at height $T\ge1$. Primitive reduction also retains the actual local factors: $L_{r,\lambda,r}=1$ at $r$, and $(1-\eta_r(23)\lambda(3)23^{-s})^{-1}$ at $23$. The latter need not match the untwisted factor term by term, but the four-character average selects only $4\mid m$, where $\eta_r(23)^m=1$; the two averaged contributions still agree exactly. At $5$, both families still subtract the same $C_5/4$. The original representation's contribution at $r$ remains in the difference and cannot be dropped.
 
+**From ideal-norm coefficients to a quadratic large-sieve moment.** Before asking for a new zero count, make the averaged arithmetic coefficients explicit. The following is a manual derivation (`ARGUED`). View $\lambda^{\mathrm{prim}}$ as a Dirichlet character at its primitive conductor, extended by $0$ on integers not coprime to that conductor; in particular, for $\lambda=1$ it equals $1$ on every positive integer. The ideal series and induction identity above give, for $\operatorname{Re}s>1$,
+
+$$
+\begin{aligned}
+a_n&=\sum_{N\mathfrak a=n}\psi(\mathfrak a),\qquad |a_n|\le\tau(n),\\
+L_{r,\lambda}(s)
+ &=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+ \frac{\psi(\mathfrak a)\eta_r(N\mathfrak a)
+       \lambda^{\mathrm{prim}}(N\mathfrak a)}{(N\mathfrak a)^s}\\
+ &=\sum_{n\ge1}\frac{a_n\eta_r(n)\lambda^{\mathrm{prim}}(n)}{n^s}.
+\end{aligned}
+$$
+
+Here $\tau(n)$ counts positive divisors: the number of ideals of norm $n$ is $\sum_{d\mid n}\chi_K(d)\le\tau(n)$, and $|\psi(\mathfrak a)|=1$. This formula retains primitive local factors. At $r$, all positive prime-power coefficients vanish; at $23$, they are $[\eta_r(23)\lambda(3)]^k$. At $5$, $\lambda=1$ retains $a_{5^{2k}}=1$ and $a_{5^{2k+1}}=0$, whereas the other three characters kill every positive prime-power coefficient. Replacing $\lambda=1$ by the principal character modulo $5$ would incorrectly delete the former local factor.
+
+Quadratic reciprocity gives $\eta_r(n)=(n/r)$. For $X\ge2$ and an integer $1\le N<X^2$, let $\mathcal R_X$ contain the primes $X<r\le2X$ with $r\equiv7\pmod{40}$. For arbitrary complex coefficients $c_{\lambda,n}$ independent of $r$, first define $B_{\lambda,d}$ for every positive squarefree $d$, then $\widehat B_{\lambda,d}$ for those also satisfying $(d,10)=1$:
+
+$$
+\begin{aligned}
+P_{r,\lambda}(t)&=\sum_{n\le N}c_{\lambda,n}\eta_r(n)n^{-it},\\
+B_{\lambda,d}(t)&=\sum_{\substack{m\ge1\\dm^2\le N}}
+                   c_{\lambda,dm^2}(dm^2)^{-it},\\
+\widehat B_{\lambda,d}(t)
+ &=B_{\lambda,d}(t)+B_{\lambda,2d}(t)
+   -B_{\lambda,5d}(t)-B_{\lambda,10d}(t),\\
+P_{r,\lambda}(t)&=
+ \sum_{\substack{d\le N\text{ squarefree}\\(d,10)=1}}
+       \widehat B_{\lambda,d}(t)\left(\frac d r\right).
+\end{aligned}
+$$
+
+Take $B=0$ outside its support. To prove the identity, write $n=dm^2$ uniquely; $m\le\sqrt N<X<r$ makes the character of the square part equal to $1$. Then use the family's fixed values $(2/r)=1$ and $(5/r)=-1$ to combine four squarefree kernels. The original truncated series uses $c_{\lambda,n}=a_n\lambda^{\mathrm{prim}}(n)n^{-u}$ for real $u$; smoothing weights or detector polynomials must retain their full coefficients in $c$. If $N\ge X^2$, the inner sum must restore the restriction $r\nmid m$; coefficients depending on $r$ cannot be passed directly to the same large-sieve formula.
+
+The exact average and an available classical upper bound are therefore
+
+$$
+\begin{aligned}
+K_X(d,e)&=\sum_{r\in\mathcal R_X}\left(\frac{de}{r}\right),\\
+\mathcal M_X(T;N)&=\sum_{\lambda\in\mathcal X_5}
+ \sum_{r\in\mathcal R_X}\int_{-T}^T|P_{r,\lambda}(t)|^2\,dt\\
+ &=\sum_{\lambda\in\mathcal X_5}\int_{-T}^T
+   \sum_{\substack{d,e\le N\text{ squarefree}\\(de,10)=1}}
+   \widehat B_{\lambda,d}(t)\overline{\widehat B_{\lambda,e}(t)}
+   K_X(d,e)\,dt\\
+ &\ll_\varepsilon (XN)^\varepsilon(X+N)
+   \sum_{\lambda\in\mathcal X_5}\int_{-T}^T
+   \sum_{\substack{d\le N\text{ squarefree}\\(d,10)=1}}
+     |\widehat B_{\lambda,d}(t)|^2\,dt.
+\end{aligned}
+$$
+
+The last line uses Heath–Brown's [real-character large sieve, Theorem 1, p. 237](https://doi.org/10.4064/aa-72-3-235-275) (literature result, not formalized in this book): for each $t,\lambda$, enlarge the outer sum to all positive odd squarefree integers up to $2X$, then integrate. The implied constant depends only on $\varepsilon>0$; no stronger hybrid height estimate is asserted here. The right side retains cross terms within each squarefree kernel and cannot simply be replaced by $\sum_n|c_{\lambda,n}|^2$. For example, fix one $\lambda$, take $N=M^2<X^2$, and set $c_{\lambda,n}=1$ only for $n=1^2,\ldots,M^2$. Then every $r$ has $P_{r,\lambda}(0)=M$, whose square is $M^2$, while the ungrouped coefficient square sum is only $M$. Coherent addition of square factors is a cost that must remain.
+
+**From reciprocal Euler coefficients to a finite zero detector.** The large sieve controls finite polynomials. To make them detect zeros, first cancel the short segment using reciprocal coefficients, retaining the analytic remainder separately. The following is a manual derivation (`ARGUED`). Define a multiplicative function $\mu_g$ with $\mu_g(1)=1$ and local coefficients
+
+| Prime | $\mu_g(p)$ | $\mu_g(p^2)$ | $\mu_g(p^k)$, $k\ge3$ |
+| --- | --- | --- | --- |
+| $p\ne23$ | $-a_p$ | $\chi_K(p)$ | $0$ |
+| $p=23$ | $-1$ | $0$ | $0$ |
+
+These come from inverting each local factor: $1-a_pp^{-s}+\chi_K(p)p^{-2s}$ at unramified primes and $1-23^{-s}$ at $23$. Thus $|\mu_g(n)|\le\tau(n)$, and $L(s,g)^{-1}=\sum_n\mu_g(n)n^{-s}$ for $\operatorname{Re}s>1$. Its support is not restricted to squarefree integers: $5$ is inert in $K$, so $\mu_g(25)=-1$. In contrast, $\mu_g(23^2)=0$ even though $a_{23^k}=1$. Put
+
+$$
+\begin{aligned}
+\xi_{r,\lambda}(n)&=\eta_r(n)\lambda^{\mathrm{prim}}(n),\\
+M_{r,\lambda}(s;D)&=\sum_{d\le D}\frac{\mu_g(d)\xi_{r,\lambda}(d)}{d^s},\\
+h_D(n)&=\sum_{\substack{d\mid n\\d\le D}}\mu_g(d)a_{n/d},\\
+L_{r,\lambda}(s)M_{r,\lambda}(s;D)
+ &=\sum_{n\ge1}\frac{h_D(n)\xi_{r,\lambda}(n)}{n^s}
+ \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+Here $D\ge1$ is an integer. Complete multiplicativity carries the twist through convolution, including its zero values at conductor primes; the full reciprocal coefficients are exactly $\mu_g(n)\xi_{r,\lambda}(n)$. At $r$, every positive prime-power term vanishes; at $23$, the linear term is $-\eta_r(23)\lambda(3)$ and all higher terms vanish. At $5$, $\lambda=1$ retains the reciprocal factor $1-5^{-2s}$, while the other characters give the factor $1$. The full reciprocal product equals $1$, so
+
+$$
+h_D(1)=1,\qquad h_D(n)=0\ (2\le n\le D),\qquad
+|h_D(n)|\le\sum_{d\mid n}\tau(d)\tau(n/d)=\tau_4(n),
+$$
+
+where $\tau_4(n)$ counts ordered quadruples of positive integers with product $n$. The short-segment cancellation is exact, but the infinite series cannot simply be evaluated at a zero outside its half-plane of absolute convergence.
+
+Smoothing supplies this step explicitly. Let $s_0=\beta+i\gamma$ be a zero of $L_{r,\lambda}$ with $1/2<\beta<1$, and take a real $y\ge2$. Hold $D,y$ and the truncation length $N$ below fixed when averaging over auxiliary primes $r$. Write $\int_{(c)}$ for upward integration along $\operatorname{Re}w=c$. Then
+
+$$
+\begin{aligned}
+I_{r,\lambda}(s_0;y,D)
+ &=\frac1{2\pi i}\int_{(1/2-\beta)}
+ L_{r,\lambda}(s_0+w)M_{r,\lambda}(s_0+w;D)
+ \Gamma(w)y^w\,dw,\\
+e^{-1/y}+\sum_{n>D}
+ \frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}
+ &=I_{r,\lambda}(s_0;y,D).
+\end{aligned}
+$$
+
+For the proof, apply [Mellin inversion](https://dlmf.nist.gov/2.5) term by term on $\operatorname{Re}w=2$ to obtain the left side, then shift to $1/2-\beta\in(-1/2,0)$. The only possible Gamma pole between the lines is $w=0$, whose residue is $L_{r,\lambda}(s_0)M_{r,\lambda}(s_0;D)=0$. These Hecke $L$-functions are entire and have polynomial growth in fixed vertical strips; together with [Gamma's vertical decay](https://dlmf.nist.gov/5.11), this removes the horizontal integrals and ensures absolute convergence on the vertical lines. The argument needs only a zero of multiplicity at least one.
+
+The truncation error also has an explicit budget. For an integer $N>D$, define
+
+$$
+\begin{aligned}
+E_{N,y}(\beta)&=\sum_{n>N}\tau_4(n)n^{-\beta}e^{-n/y}\\
+ &\le\frac{16}{e^2}\zeta(2)^4y^2e^{-N/(2y)}.
+\end{aligned}
+$$
+
+Indeed, extract $e^{-N/(2y)}$, then use $n^{-\beta}\le1$, $n^2e^{-n/(2y)}\le(4y/e)^2$, and $\sum_n\tau_4(n)n^{-2}=\zeta(2)^4$. Consequently,
+
+$$
+\begin{aligned}
+|I_{r,\lambda}(s_0;y,D)|&\le\tfrac18,\qquad
+E_{N,y}(\beta)\le\tfrac18,\\
+\left|\sum_{D<n\le N}
+ \frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}\right|
+ &\ge\tfrac14.
+\end{aligned}
+$$
+
+The first line implies the second by $e^{-1/y}\ge1-1/y\ge1/2$ and the triangle inequality. A sufficient choice for the tail condition is $N\ge2y\log(128\zeta(2)^4y^2)$; the integral condition still needs a new analytic estimate and does not follow from reciprocal cancellation. On the shifted line, the argument of both $L$ and $M$ has real part $1/2$, while $|y^w|=y^{1/2-\beta}$, identifying the quantity to estimate.
+
+The coefficients must also avoid depending on the real part of the zero being detected. Fix $1/2<\sigma\le\beta$, put $\alpha=\beta-\sigma\ge0$, and define
+
+$$
+\begin{aligned}
+Q_{r,\lambda}(v,t)&=\sum_{D<n\le v}
+ h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}
+ \eta_r(n)n^{-it},\\
+\sum_{D<n\le N}\frac{h_D(n)\xi_{r,\lambda}(n)e^{-n/y}}{n^{s_0}}
+ &=N^{-\alpha}Q_{r,\lambda}(N,\gamma)
+   +\alpha\int_D^N Q_{r,\lambda}(v,\gamma)v^{-\alpha-1}\,dv.
+\end{aligned}
+$$
+
+Partial summation gives the identity; the nonnegative weights on the right total $D^{-\alpha}\le1$. Thus the detector conditions imply $\max_{D\le v\le N}|Q_{r,\lambda}(v,\gamma)|\ge1/4$, with coefficients $h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y}$ independent of $r$ and eligible for the preceding square-class grouping. The cost is a maximum over partial sums. That grouping also requires the full detector length $N<X^2$; checking only the mollifier length $D$ is insufficient. If $L$ is first truncated at $J$ and then multiplied by $M$, the product is supported on $n\le DJ$.
+
+This supplies a pointwise zero detector with explicit remainder conditions, rather than a zero-density bound counting multiplicities. The integral condition, the conversion from maximal partial sums to integrated moments, and the counting of multiple zeros all require further analysis. A single pointwise lower bound cannot be counted as a separate integral contribution for every copy of a zero.
+
 **Which count suffices for selection at finite height?** Fix $1/2<\sigma<1$, $T\ge1$, and $X\ge2$, and set
 
 $$
@@ -499,6 +637,20 @@ Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
 $$
 
 The first line ensures that at least one $r$ makes all four functions simultaneously nonzero throughout the specified region. If established, the second line would allow this selection for every sufficiently large $X$. For example, it would suffice to show, for each fixed $\sigma,T$, that $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$ with $\delta(\sigma)>0$; no such dihedral zero-density estimate is proved here. A bad-prime count of $o(X)$ alone does not suffice, since the candidate primes themselves number only about $X/\log X$. The parameter also matters: with conductor cap $Y=2300X^2$ for this family, a bound $O_{\sigma,T}(Y^\theta)$ automatically supplies the needed saving only for $\theta<1/2$; at $\theta=1/2$, a sufficient logarithmic saving is still required.
+
+A zero-detection argument must still connect the large-sieve moment to this count. Specifically, suppose one constructs finitely many polynomials $P_{r,\lambda,j}$, nonnegative weights $h_j$, and nonnegative errors $E_{r,\lambda}$, with coefficients allowed to depend on $X,\sigma,T$ but independent of $r$, and proves
+
+$$
+\begin{aligned}
+N_{r,\lambda}(\sigma,T)
+ &\le\sum_j h_j\int_{-U_j}^{U_j}|P_{r,\lambda,j}(t)|^2\,dt
+       +E_{r,\lambda},\\
+Z(X;\sigma,T)&\le\sum_j h_j\mathcal M_X(U_j;N_j)
+                       +\sum_{r,\lambda}E_{r,\lambda}.
+\end{aligned}
+$$
+
+Bounding the sum of the large-sieve upper bounds for these weighted moments and all errors by $o_{\sigma,T}(X/\log X)$ would then suffice for selection; using the coefficient grouping above also requires $N_j<X^2$ for every $j$. The first line must cover all specified zeros with multiplicities, and the detector argument must determine the integration ranges $U_j$. Neither $|a_n|\le\tau(n)$ nor the classical large sieve constructs these detectors, controls truncation errors, or supplies the required saving; these remain new analytic inputs for the dihedral zero-density route.
 
 The quantifiers fix the strip and height before choosing $X,r$. Given a hypothetical zero $s_0=\beta+i\gamma$ with $1/2<\beta<1$, choose $1/2<\sigma\le\beta$ and $T\ge\max\{1,|\gamma|\}$. If the selection condition holds, then $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$, while $L(s_0,\rho)=0$ gives $M_0(s_0)\ge1$. The same character average consequently yields
 

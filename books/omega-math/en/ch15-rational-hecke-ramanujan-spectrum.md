@@ -145,6 +145,8 @@ The first term on the right measures multiplicity alone; the second measures dep
 
 More quantitatively, for $T>0$, an independently certified upper bound $\varepsilon<4/(T^2+1/4)$ on the total defect on the left excludes multiple zeros through height $T$ without assuming RH: reflection selects a representative with real part at most $1/2$, and conjugation supplies the cost of two distinct zeros. An off-line four-point orbit also yields a localization threshold; at fixed offset it decays as $T^{-4}$, whereas the simplicity threshold decays as $T^{-2}$. The appendix retains the complete orbits, strict boundaries and proof; obtaining the total defect upper bound remains a separate input.
 
+The same sequence of full-space trial errors connects localization and simplicity through two rate thresholds (manual consequence). Let integers $N_j\ge2$ tend to infinity, with $v_j\in V_{N_j}$ and $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. The condition $\liminf_jU_j\log N_j<\infty$ alone already forces RH localization: any right-half-strip zero would impose a fixed positive lower bound on every $d_N^2$, making this product tend to infinity; reflection then excludes the left half-strip. The stronger bound $\liminf_jU_j\log N_j\le2\lambda_1$ also eliminates the multiplicity cost and forces every zero to be simple. The [same companion appendix](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty) gives the full lower-limit argument. It does not invoke external RH; constructing trial upper bounds that retain the error on the entire half-line remains necessary.
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="After Critical-Line Localization: Are All Nontrivial Zeros Simple?"}
 For every $\rho$ with $0<\operatorname{Re}\rho<1$ and $\zeta(\rho)=0$, prove $\zeta'(\rho)\ne0$, or $m(\rho)=1$. Classical RH and Dirichlet GRH locate zeros without resolving this problem. The positivity and self-adjointness examples above show that these abstract properties alone do not exclude multiplicity.
 :::
@@ -406,6 +408,22 @@ M = 20 I_{1092} - B^\top B + \frac{17}{1092} J_{1092} \;\succeq\; I_{1092}
 $$
 
 The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$. The corresponding adjacency eigenvalues have magnitude less than $\sqrt{19}<2\sqrt5$.
+:::
+
+::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
+The six free generators of Chapter 14 give the six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
+
+Let $N_0=71644981210233326310635361499670402764$. For each of the first $6025$ even values of $N$ above $N_0$, a finite symmetric rational spectral measure has these properties. The two reflected windows carry exactly $8/N$ at each of $\pm2/5$. With those atoms fixed, the greatest compatible even count is $N_0+12050$. If both windows must be empty, the moments are compatible at $N_0$ and incompatible from $N_0+2$ onward.
+
+To perform the exact check, take $z=25x^2$. Remove the trivial and window atoms from the pushforward measure of total mass $N$. The remaining moment functional is
+
+$$
+L_N(z^j)=N25^jt_j-2\cdot900^j-16\cdot4^j,\qquad 0\le j\le53.
+$$
+
+Put $g=(64z-121)(64z-441)$. For each of the eight square-free products $w$ of $z$, $500-z$, and $g$, take the largest square moment matrix $L_N(wz^{i+j})$ with degrees at most $53$. All eight matrices are positive definite at $N_0+2$ and $N_0+12050$. Pairing the odd-multiplicity real roots in the closed gap and absorbing square factors expresses polynomials nonnegative on $[0,121/64]\cup[441/64,500]$ as weighted sums of squares within the original degree bound. Strict positivity places the moment vector in the interior of the moment-curve hull. This permits a representation by rational square nodes in the two interval interiors and rational weights. The matrices are affine in $N$, which gives feasibility between the checked endpoints. At the next even count the matrix for $(500-z)g$ has negative determinant, and its quadratic form in a negative direction stays negative for all greater $N$.
+
+This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether the girth condition forces nine graph eigenvalues into this window remains open.
 :::
 
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration

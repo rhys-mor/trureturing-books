@@ -206,7 +206,7 @@ A Jensen disk estimate first bounds the multiplicity sum in the same window with
 :::
 
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="The Burnol–Li Multiple-Zero Penalty and Subsequence Rates (Literature and manual derivation)"}
-Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. We use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
+Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. First use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
@@ -477,13 +477,32 @@ Hence $\varepsilon<Q(\delta,T)$ confines every zero up to that height to $|\oper
 
 These are manual consequences of the decomposition above, not separately checked in Lean. They do not supply $\Delta\le\varepsilon$; evaluating a finite part still requires a complete zero table, actual analytic multiplicities and a tail bound covering the remaining zeros. An arbitrary sublist that is not closed under reflection and conjugation cannot stand in for these complete orbits.
 
-**How trial sequences supply a budget (manual consequence).** Return to the externally verified RH, so that $\Delta=E$. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+**Trial sequences first localize zeros, then constrain multiplicity (manual consequence).** This paragraph does not assume external RH. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
 
 $$
-\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
+A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
 $$
 
-then $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$, so $\Delta=E\le\varepsilon$ and the multiplicity budget above applies. In particular, $\varepsilon<4/(1/4+T^2)$ guarantees simplicity through height $T$, and $\varepsilon=0$ guarantees simplicity of all nontrivial zeros. This requires asymptotic control of a sequence of unbounded dimensions: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, simplicity only makes $E=0$; Burnol's lower bound itself supplies no upper bound attaining $C_{\mathrm{Li}}$.
+then every nontrivial zero lies on the critical line and $E\le\varepsilon$. The two steps use the same trial sequence but extract different information.
+
+First use only $A<\infty$. If a zero $\rho$ lies in the right half-strip, item 4 of [@prop-ch34-nyman-beurling-frozen-facts] supplies a positive constant $\kappa_\rho=r_\rho^2(1-r_\rho^2)>0$, independent of $N$, where $r_\rho=|1-1/\rho|$, such that
+
+$$
+U_j\log N_j\ge d_{N_j}^2\log N_j
+\ge\kappa_\rho\log N_j\longrightarrow+\infty.
+$$
+
+This contradicts the finite lower limit. A left-half-strip zero would yield a right-half-strip zero under $\rho\mapsto1-\bar\rho$, so RH localization follows. A finite $\liminf$ has not been replaced by boundedness of the entire sequence, nor must all $U_j$ tend to zero. Only then apply Burnol's literature lower bound: localization makes its critical-line zero sum include every zero, giving
+
+$$
+C_{\mathrm{Li}}+E\le L
+\le\liminf_{j\to\infty}d_{N_j}^2\log N_j
+\le A\le C_{\mathrm{Li}}+\varepsilon.
+$$
+
+$L$ is at most the lower limit along the selected dimensions because $N_j\to\infty$; the integers need not be strictly increasing. After localization, $\Delta=E\le\varepsilon$, so the multiplicity budget above applies.
+
+Thus, for $T>0$, if $\varepsilon<4/(1/4+T^2)$, every nontrivial zero with $|\operatorname{Im}\rho|\le T$ is simple; if $\varepsilon=0$, both RH and global simplicity follow. The constant $4$ includes both contributions of a conjugate pair of double zeros. If $v_j=\sum_{k\le N_j}a_{j,k}\rho_k$, the error $|\sum_{k\le N_j}a_{j,k}/k|^2$ on $x>1$ must be included in $U_j$, also for complex coefficients. This requires asymptotic control as the dimensions tend to infinity: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, RH and simplicity only give $S_2=C_{\mathrm{Li}}$; Burnol's lower bound itself supplies no trial upper bound attaining that value. This combination remains a manual consequence, not separately checked in Lean; the construction in [@prob-appm-nyman-first-li-subsequence-rate] is still missing.
 :::
 
 ::: {.remark #rem-appm-li-tail-surplus title="Omitted Li Tails and Finite-Scale Jet Surplus (Manual Derivation)"}
@@ -548,7 +567,7 @@ Each finite-scale loss is at most $\sigma/4$, and this form also covers $\mathca
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="A Trial Subsequence Attaining the First Li Mass"}
-Without assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
+Without invoking external RH or assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies both RH localization and Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
 :::
 
 The remaining window and spectral-perturbation proofs are organized by their arithmetic objects:
