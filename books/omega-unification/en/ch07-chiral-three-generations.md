@@ -431,6 +431,19 @@ The normalized index takes exactly the differences of two bounded integer produc
 
 For $B\ge2$, every integer of magnitude at most $B^2+2B-2$ is a difference of two bounded integer products. Division with remainder covers $0$ through $B^2+B$, and $B^2+B+r=B(r+2)+(B-1)(B-r)$ covers the offsets $1\le r\le B-2$. For odd $B\ge5$, consecutive coverage extends through magnitude $B^2+3B-3$. For example, at $M=2^{47}$ and $B=16$, exact enumeration gives every integer in $[-394,394]$, with $\pm395$ absent. Multiplying the sector index by the sector count gives the total index, so this interval distinguishes at least $789$ gapped components on the same finite box. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7244634433)
 
+Fixing the squared flux can still leave several chiral indices. Take $(x,y,z,w)=(-v,u,j,k)$, where the four positive integers are at most $B$, with $u-v=2$ and $j\ge k$. Fix the total deficit $s=4B-u-v-j-k$ to be a multiple of $4$. Write the four deficits as $(p-1,p+1,q-e,q+e)$, where $p=s/4+h$, $q=s/4-h$ and $e\ge0$. With $Q=u^2+v^2+j^2+k^2$ and $N=e^2+2h^2$, expansion gives
+
+$$
+\begin{aligned}
+Q &=4B^2-2Bs+s^2/4+2+2N,\\
+uj+vk &=2B^2-Bs+s^2/8-N+e^2+2e.
+\end{aligned}
+$$
+
+At fixed $s,Q$, the normalized index increases strictly with $e$. Set $N=3^\ell$. In $\mathbb Z[\sqrt{-2}]$, an element of norm $3^\ell$ can be divided successively by $1+\sqrt{-2}$ or $1-\sqrt{-2}$ until it has norm $1$. Indeed, $3$ divides $(e-h)(e+h)$, and divisibility by the two factors is equivalent to $3\mid e-h$ and $3\mid e+h$, respectively. The product determines both exponents uniquely. If positive powers of the two factors agreed up to sign after canceling their common factors, substitution of $\sqrt{-2}\mapsto-1$ modulo $3$ would send one side to zero and the other to a nonzero element. Conjugation exchanges the exponents. Together with overall sign it allows $e,h\ge0$. Thus there are exactly $1+\lfloor\ell/2\rfloor$ normalized indices whenever the coefficient bound accommodates all the representations.
+
+For example, take $M=2^{60}$, $B=5837$, $s=5836$ and $N=3^{12}$. Then $e,|h|\le729$, so all the representations give nonnegative deficits, each at most $s=B-1$. The backgrounds share three free light momenta, the magnetic-translation central sector count and a positive gap lower bound on the same periodic box. Their squared plaquette turns sum to $M^{-4}+Q/M^2$ at each site, with $Q=77730420$. At this fixed squared flux, seven distinct normalized indices distinguish seven gapped components.
+
 At zero flux, the three light cones on the simplex lattice do not automatically enjoy cyclic symmetry. At bare kinetic level, their translation characters permit only exchange of a conjugate pair—not the shell's order-3 cycle—and second- and third-order momentum terms split the three cones. Finite-range dispersion matching nonetheless extends to arbitrarily high order ([`ch39-finite-taste-jets.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-finite-taste-jets.py)):
 
 - A strictly increasing odd degree-5 polynomial in the single-step imaginary part matches all second- and third-order dispersions across the entire three-species window while keeping the free gap (degree $5$ is sharp; holding the Wilson term fixed leaves an irreducible fourth-order discrepancy).
