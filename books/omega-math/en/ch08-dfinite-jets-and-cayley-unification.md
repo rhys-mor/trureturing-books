@@ -234,6 +234,29 @@ $$
 The largest deviation occurs in the imaginary coordinate of $w$. Using the attained error $713/15805$ as the radius of the closed box, apply the integer square test above for $1\le m\le612$. The $490804$ square tests yield only this pair inside the box, so every smaller tolerance fails.
 :::
 
+**Minimum error for a shared denominator budget.** Keep the two factors distinct, each of unit norm, with $zw=P^2$. For an integer shared denominator budget $B\ge145$, set $M=\lfloor B/29\rfloor$ and let $q$ be the largest positive odd integer satisfying $(q^2+1)/2\le M$. The smallest possible maximum of the four absolute coordinate errors from $P$ is
+
+$$
+E_B=\frac{40+42q}{29(1+q^2)}.
+$$
+
+Write $C(u)=(1-u^2+2iu)/(1+u^2)$. The unique unordered minimizing pair is $PC(1/q),PC(-1/q)$, with least shared denominator $29(q^2+1)/2$. The minimum error drops only at these denominator thresholds.
+
+At budget $145$, the pair $PC(1/3),PC(-1/3)$ gives error $83/145<20/29$. There are only finitely many unit-circle points with bounded denominators, so a minimizing pair exists and both coordinates of each factor are positive. Thus $\operatorname{Re}(z/P)>0$. Since $w/P=\overline{z/P}$ and the factors are distinct, we can interchange them to write $z=PC(u),w=PC(-u)$ with $u=\operatorname{Im}(z/P)/(1+\operatorname{Re}(z/P))=p/k\in(0,1)$ in lowest terms.
+
+Write $C(u)=(R+iS)/D$ in primitive integers. Coprimality of $p,k$ rules out a common odd prime in $k^2-p^2,2pk,k^2+p^2$. If both are odd, $k^2+p^2$ is $2$ modulo $4$, giving $D=(k^2+p^2)/2$. Otherwise $D=k^2+p^2$. In both cases $D$ is odd. Each shared denominator $d$ is of the form $29m$. The coordinates of $d(z+w)$ and $d(z-w)$ are integers, so $\gcd(42,40)=2$ gives $D\mid 2mR$ and $D\mid 2mS$. Since $\gcd(R,S,D)=1$ and $D$ is odd, $D\mid m$. Conversely, $29D$ clears all four denominators. The least shared denominator is therefore $29D$, and the budget is equivalent to $D\le M$.
+
+Suppose $p/k\le1/q$. If $p\ge2$, then $k\ge pq$ and $D\ge2(q^2+1)>M$. If $p=1$ and $k$ is even, then $k\ge q+1$ and $D\ge(q+1)^2+1>M$. Both inequalities follow from $q\ge3$ and $M<((q+2)^2+1)/2$. If $p=1$ and $k$ is odd, the budget gives $k\le q$, and $k=q$ is feasible. Thus the smallest feasible positive parameter is $1/q$.
+
+Set $A=2u^2/(1+u^2)$ and $L=2u/(1+u^2)$. The largest real and imaginary deviations across the two factors are $(21A+20L)/29$ and $(20A+21L)/29$, respectively. On $0<u<1$, we have $L>A$, so the maximum coordinate error is $E(u)=(40u^2+42u)/(29(1+u^2))$. For $0<u<v<1$,
+
+$$
+29(1+u^2)(1+v^2)(E(v)-E(u))
+=(v-u)(40(v+u)+42(1-uv))>0.
+$$
+
+Strict monotonicity gives the minimum and its unique unordered pair.
+
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:
 
 ::: {.theorem #thm-ch08-dottie-rational-inverse-endpoint title="Rational formal inverse series endpoint convergence to the cosine fixed point" lean="D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
