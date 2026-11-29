@@ -58,6 +58,24 @@ Once matter fields from the Behrend shell are coupled to the triangulation, howe
 
 The second pair of 24-simplex four-spheres have identical valence histograms. Every single-hinge functional $\sum_h F(2\pi-q_h\theta)$, the volume term, and any topological invariant therefore give the same readings. The large-mass expansion $\log(p/r)=42/x^6+O(x^{-7})$ shows that the dual Laplacians agree through the fifth trace, with a sixth-trace difference of $-252$ (A minus B). The matter determinant thus detects how six-step closed walks are arranged in the dual graphs.
 
+**Swapping two diffusion weights on one triangulation (exact example, `ARGUED`).** Fix the equilateral path A four-sphere. Take the dual edge joining $\{0,1,2,5,6\}$ and $\{0,1,2,5,9\}$ and the edge joining $\{0,1,2,4,7\}$ and $\{0,1,2,4,8\}$. Write $u,v$ for the corresponding differences of endpoint coordinate vectors. In configuration $+$, assign these edges weights $1+a,1-a$, respectively, with $0<a<1$. Swap those weights in configuration $-$. Every other weight is one.
+
+Let $M=xI+L_A$ and write $D_\pm(x)$ for the matter determinants. Put $p=u^{\mathsf T}M^{-1}u$, $q=v^{\mathsf T}M^{-1}v$, and $c=u^{\mathsf T}M^{-1}v$. The rank-two update reduces $D_\pm(x)/\det M$ to $(1\pm ap)(1\mp aq)+a^2c^2$. Subtraction cancels the quadratic terms and gives
+
+$$
+D_+(x)-D_-(x)=2a\det M(p-q)=2axP(x).
+$$
+
+The factor $x$ comes from the constant zero mode shared by the two configurations. To compute $P$, expand $M^{-1}$ in powers of $1/x$ and multiply by $\det M$. For $j=0,\ldots,4$, the differences between the edge quadratic forms $u^{\mathsf T}L_A^ju$ and $v^{\mathsf T}L_A^jv$ are $(0,0,0,0,-6)$. This gives degree $18$ and leading coefficient $-6$ for $P$. Newton's identities applied to Laplacian power traces give the coefficients of $\det M$. The resulting $P$ has constant term $1294739874144$ and strictly negative coefficients in every higher degree. One can recover the same $19$ coefficients by interpolating the direct determinant differences of the two weighted Laplacians divided by $2ax$ at $x=1,\ldots,19$.
+
+Thus $P$ is strictly decreasing on the positive axis, with a single simple root $x_*\in(0.107343806,0.107343807)$ that is independent of $a$. The single-scalar weights are $Z_\pm=D_\pm^{-1/2}$. Below $x_*$, $Z_+<Z_-$, and above $x_*$, $Z_+>Z_-$. At $a=1/2$ and $x=1$, integer elimination gives $D_+(1)=302013404961517028$ and $D_-(1)=302256724561379234$. Applying $r/(1+r)<\log(1+r)<r$ to $r=(D_-(1)-D_+(1))/D_+(1)$ gives
+
+$$
+0.0004025048<\log(Z_+/Z_-)<0.0004028292 .
+$$
+
+An absolute error of up to $0.0002$ in each of the two log partition readings still identifies the configuration with the larger weight.
+
 A single diffusion reading can detect the same difference. Write $M_X=\mathrm{Adj}_X$ and use the unnormalized heat-trace gap $D(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-tL_A}$ at dimensionless time $t$. Traces of adjacency powers count closed walks with a marked start and direction, so the coefficient of $t^k$ in $e^{5t}D(t)$ is $(\operatorname{tr}M_B^k-\operatorname{tr}M_A^k)/k!$. The first nonzero term is $(7/20)t^6$. Counting walks through order $40$ and factoring out $t^6$ gives a polynomial whose smallest Bernstein coefficient on $[0,1]$ is $7/20$. At most $24\cdot5^k$ walks return at each order, so the factored tail has absolute value below $10^{-19}$. Exact rational arithmetic gives
 
 $$
