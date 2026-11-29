@@ -221,6 +221,21 @@ On the $4^4$ periodic lattice take $r=101/100$. For the coordinate chain startin
 
 To see why the factor is sharp, let $x$ be the first coordinate vector and let $a,c,d$ be the other three. Starting at $b=0$, compare the first and third chain edges in order $(a,x,c,d)$. Their target ratio, third over first, is $r$. The third edge becomes the first edge of the next chain based at $b+a+x$ in order $(c,x,a,d)$. Alternating the orders for eight steps displaces the base by $8x+4a+4c$, returning to the first edge in the periodic quotient. The eight global ratios telescope to $1$. Each candidate ratio is at least $r/F$, so $1\ge(r/F)^8$. This finite reading is therefore realizable by a periodic metric with $\chi_\sigma\ge1/16$ exactly at tolerances $F\ge101/100$.
 
+**Squared-edge spread and Euclidean realizability (hand derivation, `ARGUED`).** Suppose the ten squared edge lengths $d_{ij}$ among five vertices lie in $[m,M]$, with $0<m\le M$, and set $d_{ii}=0$. If $M/m<12/7$, the data always give a nondegenerate Euclidean four-simplex. At the critical ratio $M/m=12/7$, the only degenerate pattern splits the vertices into a pair and a triple, with squared length $M$ within each group and $m$ across the groups.
+
+Write $D=(d_{ij})$. On the subspace $\sum_i x_i=0$, the centered Gram form is $B(x)=-x^{\mathsf T}Dx/2$. If the vertices are at $v_i$, expanding the squared distances cancels the terms involving each individual squared norm, leaving $B(x)=\|\sum_i x_iv_i\|^2$. Conversely, expressing $B$ in the basis $e_i-e_0$ gives the edge Gram matrix. Factoring this matrix recovers the vertices. Positive definiteness gives a nondegenerate four-simplex.
+
+For a nonzero vector $x$, let $p$ and $q$ count its positive and negative coordinates, and let $s$ be the sum of its positive coordinates. The absolute values on the negative side also sum to $s$. Cauchy–Schwarz applied to the two groups gives $s^2\le pq\|x\|^2/(p+q)\le6\|x\|^2/5$. Taking the largest squared length for equal signs and the smallest for opposite signs gives
+
+$$
+B(x)\ge\frac M2\|x\|^2-(M-m)s^2
+      \ge\frac{12m-7M}{10}\|x\|^2.
+$$
+
+For $m<M$, equality requires groups of two and three, constant coordinates within each group, and squared lengths $M$ within groups and $m$ across them. The vector $x=(3,3,-2,-2,-2)$ attains equality after labeling the groups in this order. At the critical ratio, the nullspace is exactly this line, so the realization has affine dimension three. An affine dependence on any four vertices would have a zero coordinate. All five tetrahedral facets therefore remain nondegenerate. Lowering $m$ with the same groups makes the Gram form negative on this vector. For example, with $M=1$ and $m=4/7$, the four-simplex edge Gram determinant is $-1/112$, while the five tetrahedral edge Gram matrices are still positive definite.
+
+In the periodic reading above, the ordered comparisons bound each simplex's squared-edge spread by $Fr$. For $Fr<12/7$, a single assignment of global squared lengths satisfying the comparisons therefore gives a Euclidean metric simplex by simplex. The shape floor $\chi_\sigma\ge1/16$ also requires a determinant bound.
+
 **Edge-length freedom at the sharp tolerance (hand derivation, `ARGUED`).** For the same local readings, require positive-definite edge Gram matrices and the dimensionless shape bound $\chi_\sigma=(24V_\sigma)^2/Q_\sigma^4\ge1/16$, where $Q_\sigma$ is the largest squared edge in $\sigma$. Draw an arrow from edge $e$ to edge $f$ whenever a simplex assigns them $q^\sigma_e=1$ and $q^\sigma_f=r$. With $u=F/r$, the ordered comparison gives $L_e/L_f\le u$. At the sharp tolerance $F=r$, the squared lengths are nondecreasing along directed paths, so mutually reachable edges have equal squared lengths.
 
 Write a transverse edge as $(v,S)$, where $v$ is its starting vertex and $S$ is a nonempty subset of the three transverse unit steps $a,c,d$. In a displacement, $S$ denotes the sum of those steps. The arrows between transverse edges are exactly
