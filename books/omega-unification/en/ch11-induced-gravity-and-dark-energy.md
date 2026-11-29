@@ -25,6 +25,65 @@ $$
 
 :::
 
+The full parent spectrum in the gauge-threshold chapter gives a case where the vacuum energy changes sign. Take the one-loop mass fit at $\epsilon=1/100$ and $\alpha_{567}^{-1}=500$, with minimal coupling, zero bare terms and no hidden fields. At the electroweak-symmetric origin there are $45$ massless Weyl fermions, $4$ real Higgs components and $12$ massless gauge vectors. Use the fitted masses for the remaining matter, with all heavy matter outside the extra fives, including gauge singlets, at $gf$. Counting physical scalars and Proca vectors gives $321502$ real scalar components, $321476$ massive vectors and $796635$ Weyl components in total.
+
+As $Q\to0^+$, the massless layer has net polarization $-62$, giving positive vacuum energy. At $Q=gf/3$ the neutral vectors on the tree reverse the sign. Number the root $0$ and the children of vertex $j$ by $2j+1,2j+2$. The $29$ three-vertex subtrees rooted at $69,71,\ldots,125$ have two leaves each. Apply the same traceless Hermitian mixing matrix separately to their roots, left leaves and right leaves, and its negative transpose to the dual space. Only the edges to the parents of these subtrees change. With the gauge kinetic normalization of the gauge-threshold chapter, the squared-mass Rayleigh quotient on this entire $29^2-1=840$ dimensional space of generators is $(gf)^2/6$. The min–max principle therefore places at least that many massive vectors at or below $gf/\sqrt6$. All heavy fermions have mass at least $gf$, giving the following bound on the signed sum in the definition.
+
+$$
+\sum_k g_kE_3(m_k^2/Q^2)
+\ge -31+3\cdot840\,E_3(3/2)-2\cdot796590\,E_3(9)>95.
+$$
+
+Thus $\rho<0$ at this cutoff. In the large-$Q$ limit the full polarization count is $-307316$, giving positive vacuum energy again.
+
+Newton calibration gives a separate bound. Set $V=8\pi\rho/M_P^4$, $a=(gf/M_P)^2$ and $x=Q^2/M_P^2$. After removing the light fermions and the extra fives, $F=763440$ Weyl components have mass exactly $gf$. Retain these fermions using $E_3(y)\ge1/2-y$ and bound all bosons by $E_3(y)\le1/2$. This gives
+
+$$
+V(x)\ge\frac{241016\,x^2-4Fa x}{8\pi}.
+$$
+
+The inequality $E_2\le1$ and the massless vector contribution give $K(x)\le bx/(2\pi)$ with $b=(321502+796635)/6-8$. For any normalized positive cutoff mixture with finite second moment in $x$, Newton calibration $\langle K\rangle=1$ requires $\langle x\rangle\ge2\pi/b$. The quadratic lower bound increases strictly on this range, and $\langle x^2\rangle\ge\langle x\rangle^2$. With the fitted $gf=3.7112936\ldots\times10^{15}\,\mathrm{GeV}$ this yields $C=\langle V\rangle>1.05\times10^{-5}$. Both single cutoffs and positive cutoff mixtures thus overshoot $10^{-122}$ after Newton calibration. This calculation takes the gauge-threshold chapter mass fit as input.
+
+Can additional minimally coupled real gauge singlets lower this curvature while preserving the gauge fit? Keep the masses and bare terms of the preceding benchmark, now allowing $n$ such hidden scalars of arbitrary mass. The trace of the vector mass matrix constrains their required number. Summing the scalar orbit lengths over all fundamental-normalized generators gives
+$$
+\frac{\overline{m_V^2}}{(gf)^2}
+=\frac{2\bigl[C_F+C_{\rm alt}(1389+2\epsilon+5\epsilon^2)\bigr]}{321476}
+=4.89283307\ldots
+$$
+at $\epsilon=1/100$, with $C_F=(567^2-1)/(2\cdot567)$ and $C_{\rm alt}=565\cdot568/567$. The mean here includes every massive vector, including the singlets of the unbroken gauge group. Let $\bar z=\overline{m_V^2}/M_P^2$ and let $\bar x$ be the mean of a normalized positive cutoff mixture. The convexity of $E_2$ in its mass argument and of $xE_2(\bar z/x)$ in $x$ gives
+$$
+1=\langle K\rangle\le
+\frac{\bar x}{2\pi}\left[b+\frac{n}{6}
+-\frac{321476}{2}E_2(\bar z/\bar x)\right].
+$$
+
+With no hidden fields the required mean cutoff is above $0.00022649639$, giving $C>4.89415\times10^{-4}$ from the vacuum inequality above. With hidden scalars the quadratic coefficient in that inequality becomes $241016-n$. At $n=237877$ the resulting curvature bound is still above $2.31\times10^{-10}$. Thus reaching $10^{-122}$ requires **at least $237878$ extra real singlet scalars** under these assumptions. Their masses and the positive cutoff distribution may vary. The count is a necessary condition for this gauge benchmark with the stated bare terms.
+
+Could a single positive cutoff suffice if the hidden mass is adjustable? Keep the fitted gauge spectrum and the zero bare terms above. Add $264200$ minimally coupled real gauge singlets, all with the same mass $m$. There exists a common mass in $0<m<5gf$ and a single cutoff that give both $K=1$ and $C=10^{-122}$ exactly in this prescription.
+
+To see the crossing, vary $m$ continuously. With $x=Q^2/M_P^2$, the Newton response lies below $1$ at $x=10^{-5}$ and above $1$ at $x=10^{-3}$ throughout this mass range. On the intervening interval, $2\pi\,\partial K/\partial x>15684$. This follows from $\partial_x[xE_2(z/x)]=e^{-z/x}$, retaining the common-mass matter and bounding each negative vector term. The calibrated $x$ in this interval therefore depends continuously on $m$.
+
+At $m=0$, the calibrated metric cutoff lies in $[0.0000975,0.00010441]$. The signed polarization sum $\sum_k g_k E_3(m_k^2/Q^2)$ is above $46$ there at the calibrated cutoff, so $C<0$. At $m=5gf$, the calibrated cutoff lies in $[0.00010449,0.00011158]$, the signed sum is below $-886$ and $C>7.69\times10^{-7}$. These bounds use the exact matter masses and the vector mean given above, applying convexity to the vector kernel. Continuity gives the required intermediate mass. This construction tunes the common hidden mass as well as the cutoff, and supplies a sufficient singlet count for a single cutoff.
+
+Keeping the fitted matter masses in each layer narrows the minimum hidden-field count to $33$ candidate integers. Write $s=m_V^2/(gf)^2$ and $a=(gf/M_P)^2$. The massive vectors have $0\le s\le L=9+8\cos^2(\pi/9)$ and mean $\bar s=\overline{m_V^2}/(gf)^2$ as above. Convexity of $E_j(sa/x)$ in $s$ bounds its vector average between $E_j(\bar s a/x)$ and the value at $\bar s$ of the chord joining the endpoints $s=0,L$. Apply these bounds to the vectors and retain each scalar and fermion mass layer. With $n=260379$ massless hidden real scalars, the entire positive axis $x>0$ satisfies
+
+$$
+V(x)>1.1\times10^{-9}\bigl(K(x)-1\bigr)+10^{-11}.
+$$
+
+This inequality also holds for fewer hidden fields and arbitrary nonnegative hidden masses. Removing a field or increasing its mass raises the vacuum term and lowers the Newton term. Averaging over any normalized positive cutoff mixture with finite second moment in $x$ therefore gives $C>10^{-11}$ whenever $\langle K\rangle=1$.
+
+Take $260412$ minimally coupled real singlets of common mass $10^{-4}gf$ and choose the three dimensionless cutoffs $x=10^{-9},\,0.00011,\,0.00028463$. The first has $K<1$ and the other two have $K>1$. Mix the first node with each of the others to obtain two mixtures with $\langle K\rangle=1$. One gives $\langle V\rangle>10^{-6}$ and the other gives a negative value. Interpolation between them attains $\langle K\rangle=1$ and $C=10^{-122}$ exactly with three strictly positive weights. The minimum number of hidden real scalars for this gauge spectrum and zero bare terms thus lies in $[260380,260412]$.
+
+For this fixed parent spectrum and heat-kernel prescription, the **minimum is $260402$ additional minimally coupled real singlets** to satisfy both Newton calibration and the curvature target $10^{-122}$. Write $h=m_V^2/(gf)^2$ and average with multiplicity over all $321476$ massive vectors. The full mass matrix gives $\langle h^2\rangle=40.87072143\ldots$ and $\langle h^3\rangle=372.45745089\ldots$, including vectors that are singlets under the unbroken group. The first three moments give a Gaussian quadrature lower bound and a Lobatto quadrature upper bound with both endpoints included. These bounds cover the entire positive cutoff axis. For at most $260401$ additional real singlets of arbitrary masses, $V-5\times10^{-10}(K-1)>10^{-12}$, which excludes the target after Newton calibration. With $260402$ real singlets of common mass $10^{-4}gf$, a normalized positive mixture on $x=10^{-9},\,0.00011,\,0.00028404$ attains both targets. This minimum allows the cutoff mixture to vary and assumes the preceding matter spectrum and vanishing bare terms.
+
+The number also depends on whether the cutoff can be distributed over several scales. For the same fitted spectrum and bare terms, let $N_1$ be the least number of hidden minimally coupled real singlets that permits $K=1$ and $C=10^{-122}$ at a single positive cutoff. Allow each hidden field its own nonnegative mass. The single-cutoff count satisfies
+$$
+263989\le N_1\le264001.
+$$
+
+At fixed $x$, a hidden mass with $y=m^2/Q^2$ contributes kernels $E_2(y)$ and $E_3(y)$ to the two responses. The vacuum kernel is a concave function of the Newton kernel. Indeed, its slope is $E_2(y)/E_1(y)$, whose derivative in $y$ is $(E_2E_0-E_1^2)/E_1^2\ge0$ by Cauchy–Schwarz, while $E_2(y)$ decreases. Each tangent therefore bounds the vacuum kernel for every hidden mass. Summing these bounds and substituting the Newton calibration excludes all counts through $263988$, even when the masses differ. For $264001$ equal masses, the signed polarization sum at the calibrated cutoff exceeds $0.36$ at $m=0$ and falls below $-5282$ at $m=5gf$. The continuous calibrated branch crosses the required curvature. The three vector spectral moments enter through positive quadrature bounds on the visible kernels.
+
 Applying [@def-ou-ch11-four-layer-vacuum] directly to the **visible heavy spectrum** established in Volume II immediately reveals a massive mismatch. At the electroweak-symmetric origin, the massless Standard Model layer carries net polarization $24 + 4 - 90 = -62$, joined by 16 heavy Dirac multiplets in each of the five gauge-charge sectors (pure Dirac per-level weights $-24, -12, -12, -8, -4$ for charges $1, 4, 2, 3, 6$; combining the charge-$3$ Dirac doublet with the $16$ equal-mass heavy complex scalar doublets of $+4$ gives the merged charge-$3$ threshold weight $-4$, while the $19$-doublet variant adds $3$ further scalar doublets), and 18 neutral heavy vector layers (each carrying 12 massive Proca vectors, net $+36$; totaling $1{,}790$ visible real polarizations and signed $g = -310$ in the $16$-doublet baseline), with center-odd masses $\kappa h$ and center-even masses $R\kappa h$.
 
 Ordering all masses from lightest to heaviest makes the physical obstruction transparent: because negatively weighted fermionic layers always turn on before the positively weighted neutral heavy vectors, full-phase order-statistic enclosures guarantee that every mass prefix carries a strict polarization deficit of at least $d$. Summation by parts with $E_3(0) = 1/2$ forces $\rho \ge d Q^4/(64\pi^2)$, while bounding positive Newton terms by $E_2 \le 1$ and retaining the $-8$ contribution of the 12 massless gauge vectors yields $K \le b Q^2/(2\pi)$. Whenever $G > 0$, the dimensionless curvature satisfies $\Lambda G \ge \pi d/(2b^2)$—uniformly over **all common mass units, all dual-clock phases, and every normalized finite-fourth-moment cutoff mixture** ([visible heavy-spectrum induced gravity certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-induced-gravity-vacuum.py)):
