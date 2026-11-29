@@ -34,6 +34,18 @@ If the first probabilities can vary by total variation distance $\delta$ while r
 
 To see the bound, let $M$ be the largest edge modulus in $G$. Four consecutive vertices form a path. If its edge moduli are $a,b,c$ in order, the rank constraint makes its principal determinant zero. Expanding gives $b^2=(1-a^2)(1-c^2)$. Positivity gives $M\le1$, so $M\ge b\ge1-M^2$ and hence $M\ge t=(\sqrt5-1)/2$. For the cycle adjacency matrix $A$, the five Fourier eigenvalues of $I+tA$ are $1+2t\cos(2\pi j/5)$. Two vanish and the other three are positive, so dividing this matrix by five attains the bound. At equality each edge can serve as the middle edge of the path, forcing all five moduli to equal $t$. Let $z$ be the product of their unit phases oriented around the cycle. Only the two five-cycles in the determinant expansion depend on $z$, giving a change of $2t^5(\operatorname{Re}z-1)$ from the determinant of $I+tA$. Positivity forces $z=1$, in which case rephasing the vertices recovers the displayed witness.
 
+How much edge coherence must survive if each chord harmonic is merely small? Let $L(\eta)$ be the minimum, over feasible matrices $G$ of rank at most three with chord moduli at most $\eta$, of the largest edge modulus. For $0<\eta\le1/20$,
+
+$$
+\frac{\sqrt{5-2\eta-3\eta^2}-1-\eta}{2}<L(\eta)\le t-t^2\eta .
+$$
+
+Delete one vertex and order the remaining four along the path. In a nonzero kernel vector of this singular principal block, let $u$ be the largest component modulus at the two ends and $v$ the largest at the two inner vertices. If $M$ is the largest edge modulus, the row equations give $(1-\eta)u\le(M+\eta)v$ and $(1-M)v\le(M+\eta)u$. For $M<1$ both maxima are positive. Multiplication gives $(1-\eta)(1-M)\le(M+\eta)^2$, whose positive root gives the displayed lower bound. For $M=1$ the bound already holds strictly.
+
+Equality would force equality in the triangle inequality in each maximizing row of every deleted block. All weight caps are positive, so every neighbor of such a row attains its component maximum, forcing equality in every row. Rephasing by the kernel vector then makes every off-diagonal entry of the block negative real with saturated modulus. Each triangle belongs to such a block, so its oriented product is negative real. Rephase the four entries incident to one vertex to be negative real. The triangle products now force every remaining entry off the diagonal to be negative real. The constant vector would have eigenvalue $1-2(M+\eta)<0$ (the lower-bound equality gives $M+\eta>1/2$), contradicting positivity. Compactness of the nonempty feasible set makes the lower bound strict at the minimum.
+
+Let $B$ be the chord adjacency matrix and put $m=t-t^2\eta$. The eigenvalues of $I+mA-\eta B$ on the constant mode and the frequency pairs $\pm1,\pm2$ are respectively $1+2m-2\eta>0$, $1+tm+\eta/t>0$ and $1-m/t-t\eta=0$. This realizes edge modulus $m$ at rank three. In the probability readout, a chord harmonic cap of $\eta/5$ thus gives a minimum largest edge harmonic modulus of $L(\eta)/5$. Whether a general complex Gram matrix can improve on the circulant witness at positive leakage remains open.
+
 ## D.2 Bounds from Subsets (Hand Derivation) {#sec-ou-appd-subsets}
 
 A subset with more collisions can tighten the bound. For nonempty $T\subseteq S$, let $m(T)$ count its distinct nonzero directed differences. Take an extreme point of the feasible set of rank $r$. Its range intersects the coordinate space on $T$ in dimension at least $r-(k-|T|)$. A nonzero invisible Hermitian perturbation on the intersection would violate extremality. Thus the same extreme point satisfies
