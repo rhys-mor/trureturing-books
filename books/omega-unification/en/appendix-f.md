@@ -88,3 +88,44 @@ The larger root ranges over $b/m<y<q$, and its partner $r=m-(b-m^2)/(y-m)$ incre
 Write $R=(qm-b)/(q-m)$ and $Y=b/m$. On the nine-mass, two-cutoff locus (allowing the two earlier cutoffs to vary across pairs), a fixed additional heat reading at $v>1$ separates every distinct pair precisely when $q^v\in[R,Y]$. Outside that interval some pair agrees at the additional cutoff. Inside the open interval the disjoint normalized pairs have a positive uniform gap. At either endpoint each pair is separated, with zero infimum of the gaps. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
 
 For $q=2/3$ the fixed reading maximizing the guaranteed gap has inverse cutoff in $(3.71386466244758,3.71386466244760)$. Its guaranteed gap is about $3.63735724535\times10^{-5}$ for the disjoint spectra of total weight $27$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+## Trace budgets and crossing scales for independently variable masses {#sec-ou-appf-trace-budgets}
+
+Now allow the heavy masses of a finite spectrum to vary independently. At each mass take nonnegative integer copies of whole complex-scalar and vectorlike Dirac blocks in the $L,R,H,C$ representations of [@def-ou-ch05-kinetic-trace]. Each complex scalar and each Weyl constituent counts once in the internal trace, so a Dirac field counts twice. Use the central inputs of §4.1, including $\alpha_s(M_Z)=0.118$, with continuous sharp one-loop matching and equal heavy thermal traces at every cutoff.
+
+First impose a $1\,\mathrm{TeV}$ mass floor. The crossing at a trace budget of $4$ is near $5.014\times10^{13}\,\mathrm{GeV}$. The earliest crossing moves below that scale once the common trace budget reaches $8$ per gauge factor. Writing $a_i=A_i(M_Z)$ and $f=\log(1\,\mathrm{TeV}/M_Z)$, the earliest crossing at budget $8$ satisfies
+
+$$
+\log(Q_8/M_Z)=\frac{2\pi(5a_1+3a_2-8a_3)+8f}{75},
+\qquad Q_8\in(3.696,3.697)\times10^{13}\,\mathrm{GeV}.
+$$
+
+After subtracting the color inverse coupling, an earlier crossing needs negative signed exposure from the $R$ side and positive exposure from the $H$ side. Trace equality at each mass means that one net $L/R$ Dirac copy costs at least $4$ trace units and one net $H/C$ copy costs at least $1$. A budget below $8$ therefore leaves room for at most $3$ copies of the second kind after paying for the first. Even placing all three at the floor gives too little exposure. At budget $8$, all four $H$ Dirac doublets must sit at $1\,\mathrm{TeV}$ alongside eight $C$ complex scalar triplets. One $R$ Dirac set and two $L$ complex scalar sets supply the other exposure at a common threshold in $(1.290,1.292)\times10^{12}\,\mathrm{GeV}$. This finite spectrum crosses at $Q_8$ with common inverse coupling in $(32,32.1)$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3207#issuecomment-7249129239)
+
+Keeping the trace budget at $8$ per gauge factor, how high can the common mass floor rise while still allowing a crossing? Set $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $Q$ is the crossing scale and $m\ge M_Z$ is the mass floor. Equality of the finite thermal traces forces each pair to balance at each distinct mass. Subtract the color inverse coupling from each of the other two. The matching conditions then require net Dirac exposures
+
+$$
+x=\frac{22}{3}(t-t_x),\qquad y=\frac{67}{3}(t_y-t),
+$$
+
+where $t_x<t_y$ are the zeros of the $L/R$ and $H/C$ exposures. The reference scale $Q_x\approx5.0145\times10^{13}\,\mathrm{GeV}$ corresponds to $t_x$. When both exposures are nonzero, $L/R$ uses at least $4$ trace units and can supply only one net Dirac exposure. This leaves at most four for $H/C$, each bounded by $2(t-f)/3$. Thus for $t_x<t<t_y$,
+
+$$
+f\le\min\left\{t-11(t-t_x),\ t-\frac{67}{8}(t_y-t)\right\}.
+$$
+
+The first term decreases and the second increases. The largest floor occurs where they meet. To attain it, put one $L$ Dirac set, two $R$ complex scalar sets, four $H$ Dirac doublets and eight $C$ complex scalar triplets together at the floor. They cross in $(1.54315,1.54316)\times10^{14}\,\mathrm{GeV}$. At $t_y$, even assigning the full trace to $L/R$ gives a maximum floor in $(4.14969,4.14970)\times10^8\,\mathrm{GeV}$. Beyond $t_y$, the first term keeps decreasing. The largest floor for a crossing strictly above $Q_x$ therefore lies in $(6.58248,6.58249)\times10^8\,\mathrm{GeV}$.
+
+Below $t_x$, the second term still bounds the floor and is strictly smaller than its value at the intersection. At $Q_x$ itself, the required $L/R$ exposure vanishes and all eight trace units can go to $H/C$. Placing eight $H$ Dirac doublets and sixteen $C$ complex scalar triplets at the same mass attains the largest floor for any crossing, in $(9.35292,9.35293)\times10^8\,\mathrm{GeV}$. For floors above the limit for later crossings and at or below this value, every crossing occurs at $Q_x$. Since the inverse couplings run linearly in $t$ between sharp thresholds, checking the endpoint readings verifies positive running for each attaining spectrum. [Written derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3270#issuecomment-7250110285)
+
+**Separated crossing intervals under nine trace units (hand derivation).** Raise the common trace budget to $9$. In the inverse-coupling differences against color, the balanced $L/R$ and $H/C$ sectors supply independent net exposures. Pairing one Dirac block with two opposite complex scalar blocks at the same mass costs $4$ trace units in the first sector and $1$ in the second. Write $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $m$ is the common mass floor. Set $a_i=A_i(M_Z)$, $t_x=(5a_1-3a_2-2a_3)/44$ and $t_y=(5a_1+3a_2-8a_3)/67$. A crossing at either scale needs exposure from just one sector, $H/C$ at $t_x$ and $L/R$ at $t_y$.
+
+Write $\delta=t_y-t_x>0$, $d=(t_x-f)/\delta$ and $z=(t-t_x)/\delta$. With capacities of $k,j$ pairs, a crossing requires $4k+j\le9$, $11|z|\le k(z+d)$ and $67|1-z|\le2j(z+d)$. On $0\le d\le6$ there are no crossings at $z<0$. The point $z=0$ is attainable exactly when $d\ge67/18$. The other crossings come from the two maximal mixed allocations $(k,j)=(1,5)$ and $(2,1)$, whose intervals in $z$ are
+
+$$
+\left[\frac{67-10d}{77},\frac{d}{10}\right],
+\qquad
+\left[\frac{67-2d}{69},\min\!\left(\frac{2d}{9},\frac{67+2d}{65}\right)\right].
+$$
+
+An interval is empty if its left endpoint exceeds its right endpoint. The two intervals first appear at $d=670/177$ and $d=201/52$. The first always ends at or below $3/5$, and the second always begins at or above $55/69$. The second at $d=9/2$ touches $z=1$ and then extends above it, where the $H/C$ pair switches from an $H$ Dirac block to a $C$ Dirac block. Every point of either interval is attained. Setting the normalized log masses of the two sets of pairs to $t-11|t-t_x|/k$ and $t-67|t-t_y|/(2j)$ gives exactly the exposures required, with all three inverse couplings above $8$ along the flow. For example, at a floor of $2\times10^8\,\mathrm{GeV}$ the two crossing intervals are approximately $[9.59\times10^{13},1.74\times10^{14}]\,\mathrm{GeV}$ and $[4.37\times10^{14},7.94\times10^{14}]\,\mathrm{GeV}$, alongside the isolated crossing at $z=0$. The largest floor for any crossing is about $3.13634\times10^9\,\mathrm{GeV}$. For a crossing strictly later than $z=0$ it is about $2.66178\times10^9\,\mathrm{GeV}$. In the fixed arc tower above, the two-loop inputs include the arc geometry. [Written derivation and rational interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3307#issuecomment-7250365538)
