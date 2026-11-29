@@ -84,7 +84,7 @@ Divide each factor by $\sqrt{m_j}$ and multiply the second by $-i$ to recover th
 
 When $abcd>0$, denote $g_j/\sqrt{m_j}$ in order by $r,w,t,s$. Regard the complex vectors as real vectors. Along $B,A,C$, the two known normalized inner products put the normalized $B,C$ inner product in the interval with center $rs$ and half-width $\sqrt{(1-r^2)(1-s^2)}$. Along the other path, the normalized $B,-iD$ inner product is $w$, so the normalized $B,D$ inner product can range over $[-T,T]$, where $T=\sqrt{1-w^2}$. Combining this with the known $C,D$ inner product $t$ gives the $B,C$ interval $[-M,M]$, with $M=1$ if $|t|\le T$ and $M=T|t|+|w|\sqrt{1-t^2}$ otherwise. The endpoint is the maximum of $ht+\sqrt{(1-h^2)(1-t^2)}$ over $|h|\le T$. If the intervals intersect, one can place $B,D$ in real dimension four, then place $C$ and $A$ in that space. This gives a witness in complex dimension two. The minimum rank is one if some $a$ passes the pure-state test, using the edge inequalities for a zero norm and the phase product for positive norms. Every other feasible pair has minimum rank two. If no $a$ passes a feasibility test, the pair is infeasible. [Interval endpoints and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/1667)
 
-## D.3 Exact Pure-State Radius on Three Sites {#sec-ou-appd-three-site-radius}
+## D.3 Pure-State Radius on Three Sites and Minimum Rank on Four Consecutive Sites {#sec-ou-appd-three-site-radius}
 
 Fix positive coordinate probabilities $p_1,p_2,p_3$ on three sites of $\mathbb Z_d$, with zero probability elsewhere. Let $R$ be the smallest Euclidean distance from the uniform Fourier probability vector $u$ to a pure state's Fourier readout $q$ at these fixed probabilities. Label the edges around the triangle and set $A=\sqrt{p_1p_2}$, $B=\sqrt{p_2p_3}$, $C=\sqrt{p_3p_1}$. In a progression, site 2 is the midpoint. Write $T=\max(0,2\max(A,B,C)-A-B-C)$.
 
@@ -109,6 +109,32 @@ $$
 $$
 
 These are exactly the fractions for which a pure state can give the uniform readout. For equal original populations the lower endpoint is $1/9$. The amplitudes $(2,2,-1)/3$ on $\{0,4,8\}\subset\mathbb Z_{12}$ attain it. For unequal populations the upper endpoint is strictly below one, so increasing the third population can also destroy exact flatness. [Three-site radius and phase witnesses](https://github.com/the-omega-institute/trureturing-experiments/blob/ec341972d75f6058bb3708e3692873997fd76d34/experiments/ch39-omega-research/replay/ch08-three-site-pure-radius.md)
+
+**Adding the missing site (hand derivation).** In $\mathbb Z_d$ with $d\ge7$, the three sites $\{0,1,3\}$ have distinct directed differences. Filling site $2$ lets several coherences cancel at the same difference. Which weights then permit rank two? Take unnormalized weights $(A^2,b,c,D^2)$ on $0,1,2,3$, with $A,D>0$, $b,c\ge0$, and zero elsewhere. Divide by their sum to obtain the coordinate probabilities and prescribe an exactly uniform cyclic Fourier readout. The minimum rank is two precisely when the following cubic has a real root in the indicated closed interval. Otherwise the minimum is three.
+
+$$
+G(s)=(A-Ds)^2(b-A^2s^2)-(D+As)^2(c-D^2s^2)=0,
+\qquad |s|\le\min(\sqrt b/A,\sqrt c/D).
+$$
+
+Write the unnormalized Gram matrix as $M=XX^*$. For each column of $X$, the squared modulus of its Fourier polynomial expands into its pairwise autocorrelation. Summing over columns and using character orthogonality recovers the sums of $M_{ij}$ at fixed $j-i$. The six residues $\pm1,\pm2,\pm3$ are distinct, so flatness is equivalent to $M_{03}=M_{02}+M_{13}=M_{01}+M_{12}+M_{23}=0$. The end rows are nonzero and orthogonal, ruling out rank one. The diagonal matrix is feasible, and the support bound in Chapter 8 gives a representative of rank at most $\lfloor\sqrt{4+6}\rfloor=3$. [Finite autocorrelation identity](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+In rank two choose the end rows $(A,0),(0,D)$. The lag-two equation then gives the middle rows $(\bar u,Av),(-D\bar v,z)$. The lag-one equation reads $Au+Dz=v(D\bar u-A\bar z)$. At $t=|v|$, put $U(t)=\sqrt{b-A^2t^2}$ and $Z(t)=\sqrt{c-D^2t^2}$, the magnitudes of $u,z$. The triangle inequalities give
+
+$$
+|AU(t)-DZ(t)|\le t\bigl(DU(t)+AZ(t)\bigr).
+$$
+
+At $t=0$ the left side is nonnegative and the right side is zero. By continuity equality holds at some $r\in[0,t]$. One of $s=\pm r$ therefore satisfies $(A-Ds)U(r)=(D+As)Z(r)$, giving $G(s)=0$. Conversely, at any admissible root choose real $u,z$ of magnitudes $U(|s|),Z(|s|)$ with $(A-Ds)u=-(D+As)z$. The squared equality in $G$ guarantees such signs even if a magnitude vanishes. Taking $v=s$ constructs real Gram rows realizing both readouts. The fourth-degree terms in $G$ cancel.
+
+For weights $(1,1,h,1)$, $h\ge0$, the cubic factors as $(1+s)[4s^2-3s+1-h(1+s)]$. The root $s=-1$ is admissible for $h\ge1$. For $-1<s\le1$ the other factor gives
+
+$$
+h=s^2+\frac{(1-s)^3}{1+s}
+  =8\sqrt2-11+\frac{4(1+s-\sqrt2)^2}{1+s}.
+$$
+
+Here $s^2\le h$ automatically. On $(-1,\sqrt2-1]$ the expression takes every value in $[8\sqrt2-11,\infty)$. Thus the minimum rank drops from three to two exactly when the probability $h/(3+h)$ at the added site reaches $(5-3\sqrt2)/8$. At equality put $s=\sqrt2-1$ and $u=\sqrt{1-s^2}$. The middle rows $(u,s),(-s,-su)$ give the boundary state explicitly. [Exact phase elimination and boundary checks](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7247934901)
 
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
 
