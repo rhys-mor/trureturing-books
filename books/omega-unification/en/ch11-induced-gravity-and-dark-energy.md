@@ -642,6 +642,30 @@ G(r,y)=\frac{27e^{-v_m/2}(1-m)(q-m)^5(b-m^2)}
 $$
 The larger root ranges over $b/m<y<q$, and its partner $r=m-(b-m^2)/(y-m)$ increases strictly with $y$. The gap therefore has a sharp infimum as $y\uparrow q$, approximately $2.8898756284\times10^{-5}$. Normalizing the positive and negative coefficient parts of $P$ separately to total weight $27$ gives two spectra with disjoint supports. One heat measurement at decimal inverse cutoff $3.82669826089806$ with absolute error at most $1.44\times10^{-5}$ distinguishes every pair obtained this way. If a fraction $1-\theta$ of each spectrum is a common background ($0<\theta\le1$), both the heat-trace gap and the guaranteed error tolerance scale by $\theta$. This reading uses the proper-time heat trace. The order-33 readings in Chapter 13 use winding-phase derivatives. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246161859)
 
+**Fixed cutoff maximizing the worst-case heat-trace gap (hand derivation).** In the normalized family above, let $a=b/m$ and $c=(qm-b)/(q-m)$, so $0<c<m<a<q$. As $y$ increases from $a$ to $q$, $r$ increases strictly from $0$ to $c$. Where should the next heat-trace measurement be made to maximize the infimum gap over the family? Put $x=q^t$, $S=r+y$ and $\alpha=-1/(2\log q)$. By $ry=mS-b$ and the normalization above, for $c<x<a$ the absolute heat-trace gap is
+
+$$
+\frac{27 x^\alpha(1-x)(q-x)^5}{(1+q)^5}
+\frac{b-x^2+(x-m)S}{1-b+(1+m)S}.
+$$
+
+The derivative of the second fraction with respect to $S$ has the sign of $(1+m)x-(m+b)$. To the left and right of $x_*=(m+b)/(1+m)$, the infimum gap is therefore given by the limiting root pairs $(c,q)$ and $(0,a)$, respectively. Their limiting gap functions are
+
+$$
+\begin{aligned}
+G_-(x)&=\frac{27x^\alpha(1-x)(q-x)^6(x-c)}{(1+q)^6(1+c)},\\
+G_+(x)&=\frac{27x^{\alpha+1}(1-x)(q-x)^5(a-x)}{(1+q)^5(1+a)}.
+\end{aligned}
+$$
+
+At $x_*$, interval arithmetic gives logarithmic derivatives of about $18.29096$ and $-23.81991$, respectively. Each logarithm is a sum of logarithms of positive affine factors and a positive multiple of $\log x$, so it is strictly concave. The infimum thus increases strictly up to the intersection and decreases strictly after it. For $0<x\le c$ or $a\le x\le q$, an admissible root can equal or approach $x$, giving zero infimum. If heat readings are also allowed at $0<t<1$, so $q<x<1$, the limiting roots $(c,q)$ already give an upper bound $|G_-(x)|$ on the infimum. Using $x^\alpha\le1$ and $x-c\le1-c$ and maximizing $(1-x)(x-q)^6$ on $[q,1]$ gives
+
+$$
+|G_-(x)|\le\frac{27(1-c)6^6(1-q)^7}{7^7(1+q)^6(1+c)}<2.243\times10^{-5}.
+$$
+
+Thus even among all positive inverse cutoffs, the unique optimal location is $t_*=\log x_*/\log q$. At the intersection the original fraction is independent of $S$, so every normalized pair has the same gap. At the decimal inverse cutoff $3.71386466244759$, the gap is approximately $3.6373572454\times10^{-5}$, an improvement of about $25.87\%$ over the worst-case gap at $x=m$. One heat-trace measurement with absolute error at most $1.81\times10^{-5}$ therefore distinguishes every such normalized pair. [Hand derivation, interval certificate and independent integral check](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246713781)
+
 **Sharp bound for fixed integer multiplicities (`ARGUED`).** The reference and comparison spectra may have any positive integer multiplicities. Order the positive reference masses. Let $h$ of these levels have at least two states. They divide the single-state levels into runs of lengths $\ell_0,\ldots,\ell_h$, allowing empty runs. The exact number of readings needed to identify the reference at any prescribed distinct positive inverse cutoffs is $r+1$. Set $\delta=1$ when the reference has a massless level and $\delta=0$ otherwise.
 
 $$
