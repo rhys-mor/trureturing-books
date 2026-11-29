@@ -68,6 +68,24 @@ under `Omega.IntRatio.Equivalent`.
 Since $k \neq 0$, its squared magnitude $K := \lvert k\rvert^2 \in \mathbb{N}$ is strictly nonzero. Signed squaring satisfies $(kq)^2 = q^2 \cdot K$ and $\operatorname{normSq}(kp, kq) = \operatorname{normSq}(p, q) \cdot K$. Both numerator and denominator are scaled by the strictly positive natural factor $K$: if $\operatorname{normSq}(p, q) = 0$, both sides remain `undefined`; otherwise cross-multiplication cancels $K$ identically, establishing `Omega.IntRatio.Equivalent`. The full proof is checked by the Lean kernel.
 :::
 
+**A fidelity separation bound at a finite horizon (NUM)**
+
+Suppose the candidate slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. A reading $r$ is ambiguous at error radius $E$ if it belongs to the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two different slopes.
+
+Direct subtraction gives
+
+$$
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+A shared reading requires the absolute difference of the fidelities to be at most $2E$. Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Within the error bound below, the difference formula restricts any pair that could share a reading to $\lvert ad-bc\rvert=1$, and the reading must have the form $1-1/q$ with $q\le M$. An exhaustive exact check of the resulting integer constraints shows that if
+
+$$
+M^5E^2\le \left(1+\frac{31}{20(z+1)}\right)^2,\qquad E\ge 0,
+$$
+
+each allowed reading fits at most one candidate slope. Testing a given rational error budget against this separation bound uses only rational arithmetic. [Finite-height precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
+
 ## 2.2 Complementary Conservation, the Rational Cayley Circle, and the Three Causal Anchors {#sec-ch02-anchors-and-cayley}
 
 In classical trigonometry, the Pythagorean identity $\cos^2\theta + \sin^2\theta = 1$ sits downstream of $\pi$, radian measure, and infinite power series. On $\mathbb{QP}^1$, complementary conservation collapses to adding two integer squares over a shared positive denominator—zero angles, zero radicals, zero axioms:

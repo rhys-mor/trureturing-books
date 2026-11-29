@@ -66,6 +66,24 @@ $$
 由于 $k \neq 0$，其绝对值平方 $K := \lvert k\rvert^2 \in \mathbb{N}$ 严格非零。有号整数平方恒满足 $(kq)^2 = q^2 \cdot K$，且 $\operatorname{normSq}(kp, kq) = \operatorname{normSq}(p, q) \cdot K$。因此分子与分母同乘严格正自然数因子 $K$：当 $\operatorname{normSq}(p, q) = 0$ 时两端同为 `undefined`，否则交叉相乘直接消去公因子 $K$，给出 `Omega.IntRatio.Equivalent` 等价。完整证明由 Lean 内核检查。
 :::
 
+**有限视界内的保真度分辨界（NUM）**
+
+设候选斜率与允许的读数均为 $[0,1]$ 内分母不超过 $M$ 的既约分数。以 $[0:1]$ 为参照，斜率 $t$ 的保真度为 $\kappa(t)=1/(1+t^2)$。若 $r$ 同时落在两个不同斜率的闭区间 $[\kappa(t)-E,\kappa(t)+E]$ 内，则在允许误差 $E$ 下，这个读数无法区分二者。
+
+直接相减得到
+
+$$
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+区间有公共读数时，保真度之差的绝对值至多为 $2E$。取 $z=2^{25}+7/16$ 及 $M=\lceil z^4\rceil$。在下述误差界内，差值公式将可能共用读数的斜率限制为 $\lvert ad-bc\rvert=1$，读数又必须形如 $1-1/q$，其中 $q\le M$。对这些整数约束逐项作精确检验可知，只要
+
+$$
+M^5E^2\le \left(1+\frac{31}{20(z+1)}\right)^2,\qquad E\ge 0,
+$$
+
+每个允许的读数至多与一个候选斜率相容。只需有理数运算便可判定给定的误差预算是否落在这个分辨界内。[有限高度精度契约](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
+
 ## 2.2 互补守恒、有理凯莱单位圆与三枚因果锚点 {#sec-ch02-anchors-and-cayley}
 
 在传统三角学里，毕达哥拉斯恒等式 $\cos^2\theta + \sin^2\theta = 1$ 要先经过圆周率 $\pi$、弧度制 $\theta$ 与无穷幂级数才能立起。在齐次射影线 $\mathbb{QP}^1$ 上，互补守恒退化成一行纯粹的整数分子相加——既不需要角度，也不需要根号，而且在零公理 `OmegaMath` 中全程无公理证明：
