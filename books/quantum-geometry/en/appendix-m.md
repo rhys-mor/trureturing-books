@@ -260,7 +260,7 @@ $$
 \end{aligned}
 $$
 
-This complete mathematical finite set is not a certified complete zero table: omitted low zeros or truncated analytic multiplicities in an actual certificate must still be charged separately. The displayed tail bound estimates linear-multiplicity mass; the squared-multiplicity tail and a matching arithmetic approximation upper bound are not estimated here. The integral and numerical comparisons above are manual derivations, not separately checked in Lean.
+This complete mathematical finite set is not a certified complete zero table: omitted low zeros or truncated analytic multiplicities in an actual certificate must still be charged separately. The displayed tail bound estimates linear-multiplicity mass; the squared-multiplicity tail is controlled separately below, while a matching arithmetic approximation upper bound remains unavailable here. The integral and numerical comparisons above are manual derivations, not separately checked in Lean.
 
 **The literature input.** J.-F. Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function*, *Adv. Math.* **170**(1), 56–70, 2002, Theorem 1.3 ([fixed preprint math/0103058v2](https://arxiv.org/abs/math/0103058v2), DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)), treats the continuous-dilation space $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ and distance $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$. Since $V_N\subseteq\mathcal B_{1/N}$, we have $d_N\ge D(1/N)$. Squaring his nonnegative lower bound and taking the lower limit along $a=1/N$ gives
 
@@ -286,6 +286,49 @@ L\ge\sum_{\rho\in G}\frac{m_\rho^2}{|\rho|^2}
 $$
 
 First let $G$ exhaust the zeros, so the first term tends to the finite number $C_{\mathrm{Li}}$, then take the supremum over $F$. All summands are nonnegative and their denominators are strictly positive; hence $E=0$ forces precisely $m_\rho=1$ for every zero.
+
+**Squared-multiplicity tails and finite truncation of the total defect (manual derivation).** The same multiplicity convention also gives a computable convergence rate. By [@prop-appm-explicit-unit-zero-count], for $x\ge4$, the total analytic multiplicity in $(x,x+1]$ is at most $128\log(x+3)$, without RH or simplicity. For any real $H\ge4$, put
+
+$$
+\begin{aligned}
+\mathcal E(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(m_\rho-1)}{|\rho|^2},\\
+\mathcal S_2(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho^2}{|\rho|^2},\qquad \ell_H:=\log(H+3).
+\end{aligned}
+$$
+
+In each positive-ordinate window $(H+j,H+j+1]$, let $M_j$ be the total multiplicity. Nonnegativity gives $\sum m_\rho^2\le M_j^2\le128^2\log^2(H+j+3)$. Also $|\rho|^2>(H+j)^2$, so conjugate pairing yields
+
+$$
+0\le\mathcal E(H)\le\mathcal S_2(H)
+\le32768\sum_{j=0}^\infty
+ \frac{\log^2(H+j+3)}{(H+j)^2}.
+$$
+
+The function $f_2(x)=\log^2(x+3)/x^2$ is positive and decreasing for $x\ge4$, since
+$f_2'(x)=2\log(x+3)[x/(x+3)-\log(x+3)]/x^3<0$. For $x\ge H$, we also have $\log(x+3)\le\ell_H+\log(x/H)$. Substitute $x=Hu$ and use $\int_1^\infty u^{-2}(\log u)^r\,du=r!$ for $r=0,1,2$, by successive integrations by parts, to obtain
+
+$$
+\begin{aligned}
+\int_H^\infty f_2(x)\,dx
+ &\le\frac{\ell_H^2+2\ell_H+2}{H},\\
+\mathcal S_2(H)\le W_H
+ &:=32768\left[\frac{\ell_H^2}{H^2}
+       +\frac{\ell_H^2+2\ell_H+2}{H}\right].
+\end{aligned}
+$$
+
+The series comparison retains $f_2(H)$ and hence the entire first window; zeros exactly at $H$ belong only to the finite part. We have $W_H=O(\log^2 H/H)\to0$, and this tail bound requires no critical-line localization. There are only finitely many distinct zeros at bounded height, so both the total squared-multiplicity sum and $E$ are finite real numbers. Under the RH localization used above, the Burnol–Li decomposition therefore becomes an equality of convergent series, $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$.
+
+If $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$, then $E_H\le E\le E_H+W_H$. For example, for integers $k\ge2$, the inequality $\ell_{2^k}<k+1$ gives
+
+$$
+W_{2^k}<32768\left[
+ \frac{(k+1)^2}{2^{2k}}+\frac{(k+2)^2+1}{2^k}\right].
+$$
+
+At $H=2^{40}$, the right side is $1765/2^{25}+1681/2^{65}<1766/2^{25}<1/10001$; the last step is the integer comparison $1766\cdot10001=17661766<33554432$. This gives an explicit truncation error for the total defect. Computing $E_H$ still requires certification of the finite zero table's completeness and actual analytic multiplicities; omitted low zeros or understated multiplicities cannot be charged to $W_H$. Even if that complete finite table contains only simple zeros, it yields only $E\le W_H$ and does not exclude multiple zeros higher up. These tail and convergence arguments are manual derivations, not separately checked in Lean; the distance upper bound attaining $C_{\mathrm{Li}}$ remains the open condition below.
 
 **Trial sequences and simplicity up to finite height (manual consequence).** Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
 
