@@ -12,6 +12,7 @@
 
 - [Chapter 4 Magnetic Shell Mass Operators, Gauge Crossing Thresholds, and Monotone Mass Obstructions](ch04-gauge-crossings-and-monotone-barriers.md)
 - [Chapter 5 Gauge Kinetic Traces, Two-Scale Balancing, and Perturbative UV Ceilings](ch05-kinetic-trace-and-uv-ceilings.md)
+  - [5.4 Perturbative UV Ceilings and Simple-Group Embedding Barriers](ch05-04-perturbative-uv-ceilings.md)
 - [Chapter 6 Higgs Mass Matching, the Rank-Five Neutral Portal Floor, and Low-Energy Experimental Bounds](ch06-higgs-portals-and-electroweak-scale.md)
 
 # Volume III Questions 2 & 3: Chiral Generations, Flavor Hierarchies, and Proton Stability
@@ -24,6 +25,7 @@
 
 - [Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads](ch10-regge-gravity-and-spin2.md)
 - [Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity](ch11-induced-gravity-and-dark-energy.md)
+  - [11.4 Honest Balance Sheet for Question 4: Model-Internal Proofs vs. First-Principles Gaps](ch11-04-gravity-balance-sheet.md)
 
 # Volume V Cross-Question Coupling, Weight Selection, and Unified Verdict
 
