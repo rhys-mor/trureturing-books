@@ -840,6 +840,84 @@ $$
  =-\frac{M_0(s_0)}4\ne0.
 $$
 
-This explains how to prevent cancellation; it does not yet exclude the zero. For the same selected $r$, one must still prove a prime-error bound making the difference holomorphic in $\operatorname{Re}s>1/2$, such as $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$, where $\Delta_r$ replaces $\rho_7$ by $\rho_r$ in the definition of $\Delta_7$. The density bound supplies selection for every fixed $\sigma>1/2,T$; it requires no single $r$ to handle all heights, and supplies neither uniform constants as $\sigma\downarrow1/2$ nor an effective least $r$. The selector in [@thm-ou-appb-twist-polar-bridge] concerns the Dirichlet family; the dihedral extension still lacks arithmetic error control for the same parameter. General Hecke, Dedekind, and Artin GRH and simplicity of zeros remain open.
+This explains how to prevent cancellation; it does not yet exclude the zero. For the same selected $r$, one must still prove a prime-error bound making the difference holomorphic in $\operatorname{Re}s>1/2$, such as $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$, where $\Delta_r$ replaces $\rho_7$ by $\rho_r$ in the definition of $\Delta_7$. The density bound supplies selection for every fixed $\sigma>1/2,T$; it requires no single $r$ to handle all heights, and supplies neither uniform constants as $\sigma\downarrow1/2$ nor an effective least $r$. We now average these discrepancies directly to test whether prime-error control accompanies the selection.
+
+**Which prime-error term survives quadratic averaging?** The following is a manual derivation (`ARGUED`). For $x,X\ge2$ and $r\in\mathcal R_X$, group all unramified odd powers by their underlying prime, putting
+
+$$
+\begin{aligned}
+c_p(x)&=(\log p)\sum_{\substack{m\ge1\text{ odd}\\p^m\le x}}b_\rho(p,m)
+                    \qquad(p\equiv1\pmod5),\\
+U(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x),\\
+T_r(x)&=\sum_{\substack{p\le x\\p\equiv1\ (\mathrm{mod}\ 5)}}c_p(x)\eta_r(p),\\
+C_r(x)&=(\log r)\sum_{\substack{j\ge1\\r^{4j}\le x}}b_\rho(r,4j),\\
+\Delta_r(x)&=U(x)-T_r(x)+C_r(x).
+\end{aligned}
+$$
+
+The last line is exact. For $p\nmid5\cdot23r$, the quadratic mask vanishes on even powers. An odd $m$ is invertible on the unit group modulo $5$, so $p^m\equiv1$ requires exactly $p\equiv1$, and $\eta_r(p)^m=\eta_r(p)$. All powers of $5$ are excluded. At $23$, the selected exponents are $4j$; the unramified quadratic twist equals $1$ on these powers, so the two inertia-invariant lines contribute equally. At $r$, the twisted representation has no inertia invariants, while $r\equiv2\pmod5$, leaving exactly $C_r$ from the original representation. The unramified even-power cancellation cannot be applied here. Since $|b_\rho|\le2$,
+
+$$
+|C_r(x)|\le\tfrac12\log x,\qquad
+C_r(x)=0\quad\text{if }x<X^4.
+$$
+
+Set $c_p(x)=0$ at all other primes. The coefficients are independent of $r$ and supported on odd primes. Using $|c_p(x)|\le2\log x$ and the Chebyshev bounds $\pi(x)\ll x/\log x$ and $\sum_{p^m\le x}\log p\ll x$ gives
+
+$$
+\sum_p|c_p(x)|^2\ll x\log x,\qquad
+\sum_p|c_p(x)|\ll x.
+$$
+
+Thus the Heath–Brown real-character large sieve cited above gives directly, for every fixed $\varepsilon>0$,
+
+$$
+\begin{aligned}
+\sum_{r\in\mathcal R_X}|\Delta_r(x)-U(x)-C_r(x)|^2
+ &=\sum_{r\in\mathcal R_X}|T_r(x)|^2\\
+ &\ll_\varepsilon(X+x)(Xx)^\varepsilon x\log x.
+\end{aligned}
+$$
+
+There is no restriction $x<X^2$ here: the sieved indices are already squarefree primes, so no character value must be extracted from the square part of a general integer. The outer sum can still be enlarged to all odd squarefree integers up to $2X$. This is a second moment about $U+C_r$, rather than about zero.
+
+The mean also retains $U$. Only this next step uses the external Dirichlet GRH cited in this chapter. For each supported $p$, quadratic reciprocity gives $\eta_r(p)=(-1)^{(p-1)/2}(r/p)$. Character orthogonality modulo $40$ expresses its prime sum through Dirichlet characters of conductor dividing $40p$. All are nonprincipal because $p\nmid40$. Under Dirichlet GRH, the standard truncated explicit formula gives $\sum_{n\le t}\Lambda(n)\chi(n)\ll\sqrt t\log^2(40pt)$. Removing higher prime powers and partially summing against $1/\log r$ on $X<r\le2X$ gives a prime sum $\ll\sqrt X\log^2(40pX)/\log X$. Divide by $\#\mathcal R_X\sim X/(16\log X)$ and use the absolute coefficient sum above to obtain, uniformly for sufficiently large $X$,
+
+$$
+\begin{aligned}
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\eta_r(p)
+ &\ll X^{-1/2}\log^2(40pX),\\
+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}\Delta_r(x)
+ &=U(x)+\frac1{\#\mathcal R_X}\sum_{r\in\mathcal R_X}C_r(x)
+   +O\!\left(\frac{x}{\sqrt X}\log^2(40xX)\right).
+\end{aligned}
+$$
+
+To test the intersection with zero avoidance, fix $A\ge1$ and $\nu>0$, and set $X=x^A$. Then $C_r(x)=0$. The second moment and Markov's inequality give
+
+$$
+\frac{\#\{r\in\mathcal R_X:|T_r(x)|>x^{1/2+\nu}\}}
+     {\#\mathcal R_X}
+\ll_{A,\varepsilon}
+x^{(A+1)\varepsilon-2\nu}(\log x)^2=o(1)
+\quad\left(0<\varepsilon<\frac{2\nu}{A+1}\right).
+$$
+
+The proportion of parameters with bad zeros at fixed $\sigma>1/2,T$ also tends to zero. Hence every sufficiently large scale has an $r$ with no bad zero and with $\Delta_r(x)=U(x)+O(x^{1/2+\nu})$. This controls the discrepancy only at that scale, and the selected $r$ may depend on $x$. The sieve's arbitrarily small power loss also cannot simply be replaced by a fixed logarithmic loss.
+
+The remaining $U$ is precisely the arithmetic part of the new zero problem. Write the full untwisted progression sum as
+
+$$
+\begin{aligned}
+\Psi_{\rho,5}(x)&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p,\\
+\Psi_{\rho,5}(x)-U(x)
+ &=\sum_{\substack{p^m\le x,\ m\ge2\text{ even}\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+                         b_\rho(p,m)\log p
+ =O(\sqrt{x}\log x).
+\end{aligned}
+$$
+
+The final absolute bound follows by counting powers for each $p\le\sqrt x$ and retains the powers of $23$. If one first proves $U(x)=O(\sqrt{x}\log^2x)$ for all sufficiently large $x$, partial summation already makes $\mathcal P_{\rho,5}(s)$ holomorphic on $\operatorname{Re}s>1/2$. Its earlier residue is $-\frac14\sum_\lambda m_\lambda(s_0)$, with every multiplicity having the same sign. Thus this input itself excludes right-half-strip zeros of all four untwisted factors, including $L(s,\rho)$. Quadratic averaging has not established this input. To contradict a pole of the difference, one still needs an error bound as $x\to\infty$ for the same selected $r$; selecting anew at each scale and external Dirichlet GRH do not supply it. [@thm-ou-appb-twist-polar-bridge] supplies selection for the Dirichlet family, while this dihedral extension still lacks the arithmetic control.
 
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
