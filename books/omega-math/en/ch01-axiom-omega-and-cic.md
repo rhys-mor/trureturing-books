@@ -284,6 +284,18 @@ Both outcomes occur on the same finite group. Take $G=S_3\times\{+1,-1\}$ with t
 
 The permutation reading gives quotient $S_3$, where the order of $(12)$ and $(23)$ still changes the product. The parity reading gives the abelian group of order two, where both orders give the even class. Passing to reading classes restores extensional separation. The reading still distinguishes the order of transport exactly when some commutator remains visible in the quotient.
 
+**A four-point test for directed readings.** On the alternating group $A_4$, let $H=\{e,(12)(34)\}$ and let $q$ be the quotient map to $A_4/V_4\cong\mathbb Z/3\mathbb Z$, where $V_4$ is the Klein four group and $q((123))=1$. Set the reading to $1$ within a left coset of $H$, to $s$ between distinct cosets in the same residue, and to $u$ or $v$ when the residue difference $q(y)-q(x)$ is $1$ or $2$, respectively. Take all three parameters rational in $[0,1]$. Left translation preserves coset equality and the residue difference.
+
+Each residue contains two left cosets. Sum the sample weights in each of those cosets, and write $T_j$ and $D_j$ for the sum and difference of the two totals in residue $j$. The cross term within a residue depends on $s$, and the two directions between distinct residues contribute $(u+v)T_iT_j$ per unordered pair. The Gram form becomes
+
+$$
+Q=\frac{1-s}{2}\sum_j D_j^2
+  +\frac{1+s-u-v}{2}\sum_j T_j^2
+  +\frac{u+v}{2}\left(\sum_j T_j\right)^2.
+$$
+
+Thus every rational Gram form is nonnegative exactly when $u+v\le 1+s$. If the inequality fails, take two coset representatives in the first residue with weights $1/2$ each and two in the second with weights $-1/2$ each. These four points give $Q=1+s-u-v<0$. For example, $(s,u,v)=(1/2,1,1/2)$ lies on the boundary. Changing $v$ to $51/100$ gives $-1/100$ at the same four-point probe. The quadratic form depends on the directional sum $u+v$, and swapping the inputs reverses the directional difference $u-v$. [Derivation and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7252260333)
+
 **An identity class that is a vector space over $\mathbb F_3$ (hand derivation).** Suppose the reading quotient is $S_3$ and its identity class $V$ is a finite-dimensional $\mathbb F_3$ vector space, with the group operation written additively on $V$. If $h$ represents a transposition, then $h^2\in V$, so $t=h^3$ represents the same transposition and satisfies $t^2=e$. Fix any such $t$. If the 3-cycle $r$ has a representative $u$ with $u^3=e$, look in that reading class for a representative that pairs with $t$.
 
 Let $R$ and $S$ be conjugation on $V$ by $u$ and $t$, respectively. Expanding $(vu)^3$ shows that the representatives whose cubes are the identity are exactly $vu$ with $v\in W=\ker(I+R+R^2)$. The map $F(g)=tg^{-1}t^{-1}$ sends these representatives to themselves as a set and satisfies $F^2=\mathrm{id}$. If $F(u)=bu$, then $F(vu)=(b-RSv)u$. In the coordinates on $W$, the map exchanges $0$ and $b$, so it fixes their midpoint $b/2$. In $\mathbb F_3$, division by two is multiplication by two. The resulting representative $g=(b/2)u$ satisfies $tgt^{-1}=g^{-1}$. Together $g$ and $t$ satisfy the defining relations of $S_3$ and give a choice of representatives that preserves ternary transport. The fixed coordinates form $b/2+\{v\in W:(I+RS)v=0\}$. Thus once the cube test passes, every transposition representative that squares to the identity has a partner. The number of partners is determined by the actions of $R$ and $S$ on $W$.
