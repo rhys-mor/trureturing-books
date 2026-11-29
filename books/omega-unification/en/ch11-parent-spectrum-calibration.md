@@ -115,6 +115,12 @@ At least one hidden scalar has negative quadratic mass $m_i^2+\zeta_i R$ at any 
 
 To derive the universal bound, take a positive $R$ at which all hidden quadratic masses are nonnegative. Then $-\zeta_i\le m_i^2/R$. The Newton deficit that must be supplied by these couplings exceeds $0.9732$. With $y_i=m_i^2/Q^2$, each contribution is bounded using $y_i E_2(y_i)\le0.165729$, whose maximum occurs near $y_i=0.61006$. Combining the resulting Newton bound with $Q<1.382gf$ gives the stated limit. This tests the scalar quadratic operator on a prescribed curved background. Determining a new vacuum after a mass crosses zero requires the interacting potential.
 
+Under the same single-cutoff and unit species assumptions, let $r_{\rm sup}$ be the supremum of $R_* /(gf)^2$ over solutions of both the Newton and vacuum calibration equations. Using the mass information from the vacuum equation in the Newton term gives
+$$
+0.00092701<r_{\rm sup}\le 0.000946 .
+$$
+The upper bound allows each hidden scalar to have its own mass and curvature coupling. As a function of $t=E_3(y)$, the response $H(t)=y E_2(y)$ is concave. The vacuum equation fixes the mean of $t$, so $H$ at that mean bounds the average response for any mass distribution. The lower bound comes from a solution at $Q=1.168gf$ with all $263996$ hidden scalars sharing a mass $0.57846<m/(gf)<0.58658$ and a coupling $360.95<-\zeta<366.06$. Every hidden scalar in this solution retains strictly positive quadratic mass throughout $0\le R/(gf)^2\le 0.00092701$. Attainment of the supremum remains open.
+
 What happens when the overall cutoff scale changes at fixed masses and mixture weights? For the same visible spectrum, allow any finite number of additional minimally coupled real singlets of arbitrary finite mass. Fix any normalized positive distribution of $x=Q^2/M_P^2$ with finite positive mean, and dilate every node by $x\mapsto e^s x$. There is exactly one overall scale at which the averaged Newton response equals $1$. At that scale $d\langle K\rangle/ds>0.92237$. Equivalently, the response to a common change in $\log Q$ exceeds $1.8447$. This scale change moves even a continuously distributed cutoff away from Newton calibration.
 
 To obtain the bound, write $X=\langle x\rangle$, $a=(gf/M_P)^2$ and $\bar z=\overline{m_V^2}/M_P^2$. Keeping the matter at $gf$, dropping positive hidden contributions and bounding the negative vector terms gives
