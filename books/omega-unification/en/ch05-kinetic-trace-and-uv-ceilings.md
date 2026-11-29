@@ -175,6 +175,26 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
    4.9114 \times 10^{14} < Q/\mathrm{GeV} < 5.1633 \times 10^{14} \quad (Q \approx 5 \times 10^{14}\;\mathrm{GeV}), \qquad 33.1367 < \alpha_G^{-1} < 33.2625 \quad (\alpha_G^{-1} \approx 33.2).
    $$
 
+**Sharp later-trace bounds from any earlier inverse cutoff (hand derivation, `ARGUED`).** Fix the positive spectral weights. Suppose two towers balance at $u_0,u_0+h$ and share a finite reading at any earlier inverse cutoff $v=u_0-ph>0$, where $h,p>0$. Divide the thermal weights at $u_0$ by the common reading $A=S(u_0)>0$ to obtain a probability measure in the coordinate $x=e^{-hy}$. The balance readings fix $m=E[x]$, and the earlier reading fixes $R=E[x^{-p}]$. At any later inverse cutoff $u_0+qh$, with $q>1$, the normalized reading is $E[x^q]$.
+
+A cap $Y>0$ on the squared mass ratio gives $x\in[b,1]$, where $b=e^{-hY}$. For $a\le m\le c$ with $a<c$, let $T_{a,c}(k)$ be the mean of $k$ under the two-point law on $a,c$ with mean $m$ and weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$. Put $g(x)=x^{-p}$ and $f(x)=x^q$. Jensen's inequality and the endpoint chord give the conditions $b\le m\le1$ and $g(m)\le R\le T_{b,1}(g)$. Equality at the lower bound concentrates the spectrum at $x=m$. Equality at the upper bound confines it to $b,1$. If $R$ lies strictly between the bounds, strict monotonicity of the chord slopes gives unique $s\in(b,m)$ and $t\in(m,1)$ such that $T_{b,t}(g)=T_{s,1}(g)=R$. This also shows that the conditions suffice. The exact range of the normalized later reading is then
+
+$$
+[\,T_{b,t}(f),\ T_{s,1}(f)\,].
+$$
+
+To verify both bounds, write $D_c k(x)=k(x)-k(c)-k'(c)(x-c)$. Since $f''(x)/g''(x)=q(q-1)x^{p+q}/[p(p+1)]$ strictly increases, the derivative ratio $(f'(x)-f'(c))/(g'(x)-g'(c))$ strictly increases as well. It is the weighted average of the curvature ratio over the segment with endpoints $x,c$, with weight $g''$. For fixed $c$, increasing $x$ removes smaller values on the left or adds larger values on the right. Averaging once more with weight $|g'(z)-g'(c)|$ gives the same monotonicity for $K_c(x)=D_c f(x)/D_c g(x)$. The function
+
+$$
+H_{a,c}(x)=f(c)+f'(c)(x-c)+K_c(a)D_c g(x)
+$$
+
+is a linear combination of $1,x,g(x)$, so the readings fix its integral. For $x\ne c$, the error is $D_c g(x)(K_c(x)-K_c(a))$ and has the sign of $x-a$. Taking $(a,c)=(b,t)$ gives the lower bound, and taking $(a,c)=(1,s)$ gives the upper bound. Equality confines the thermal weights to the two contacts, with weights fixed by the mean. Mixing the two spectra attains every reading between the bounds.
+
+Without a mass cap and with $0<m<1$, every finite $R\ge g(m)$ is feasible, since $T_{a,1}(g)$ increases from $g(m)$ to infinity as $a$ decreases from $m$ to zero. When $R>g(m)$, the two-point law on $s,1$ still attains the upper bound. The infimum is $f(m)$ and strict Jensen inequality excludes equality. As $a\downarrow0$, mix in the law on $a,1$ with weight $(R-g(m))/(T_{a,1}(g)-g(m))$ and put the remaining thermal weight at $m$. The mean and negative-power moment stay exact while the mixing weight tends to zero, so the later reading tends to $f(m)$. When $R=g(m)$, the spectrum has a single level. When $m=1$, all the weight is at the massless level and $R=1$.
+
+For example, take $u_0=3h$, $v=h$, and $b=1/4$. Put integer multiplicities $8192,2187$ at $x=1/4,2/3$ or $8125,256$ at $x=2/5,1$. Both spectra read $3506,776,464$ at $h,3h,4h$, respectively, and attain the sharp endpoints $296$ and $1696/5$ at $5h$. The two balance readings and the same cap alone allow the normalized interval $[3364/9409,193/388]$. The earlier reading narrows it to $[37/97,212/485]$. With the three readings and the cap specified, an observed heat trace at $5h$ outside the sharp bounds excludes this fixed positive-weight model.
+
 ## 5.2 Exact Left-Rank Floors, Higher-Moment Positivity Obstructions, and Two-Scale Irreconcilability {#sec-ou-ch05-s02}
 
 The $r = 400$ two-loop construction looks like a lifeline for trace-generated gauge kinetics. Yet probing three natural questions—how many charged left layers must survive, what happens at second and third thermal derivatives, and whether balance survives a second cutoff scale—exposes sheer mathematical cliffs.
