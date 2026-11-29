@@ -82,6 +82,12 @@ $$
 以未扭曲 Gram 行列式作辅助数；基与单射性保证它非零。分别在 $j$ 与 $j\circ\mathrm{conj}$ 下重组向量，混合配对的整性给出重组后 Gram 行列式的局部范数至多为 $1$。两个重组矩阵的行列式下界产生 $2e_\ell$ 的代价，$\gamma$ 的归一化产生 $kg$；同一源基的体积因子在比值中抵消。最后一款把辅助数放进数域，对其范数应用有理数乘积公式。完整证明由 Lean 内核检查。
 :::
 
+**同一个辅助数从哪里来？** 以下接口来自紧凑版外部源码（`EXT-LEAN`）。[`depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33)先固定完整数据 $D$ 与各处阶数 $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$（$w=D.\operatorname{nominalWeight}$），再选一个 $t\ne0$，满足每个复共轭的 $|\sigma t|\le\exp(fmb/k)$。这个 $t$ 同时适用于所有理想为 $(\overline\pi_G)$ 的允许模数、所有素数 $p$ 与局部嵌入：总能选到十二副本 jet 的系数，使 $|\iota_p(J/t)|_p\ge p^{-F(p)}$；$J$ 保留 $\kappa_0^{12}$ 与 $\prod_\sigma n_\sigma!$，$F(p)=D.\operatorname{forcedPart}(p)$ 是预测的强制整除量。系数可随局部选择变化，$t$ 则不能逐素数重选；它也不是导读中表示秩间距的整数参数 $t=5r$。
+
+[`heightLe_inv_ratio`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean#L154)把这个 $t$ 与有限多个整代数部分相乘、取根，得到另一个非零公共辅助数 $V_{\rm aux}$，其所有复共轭至多为 $e^{B_0}$（$B_0=D.B_0$）。整测试形式把 jet 的局部下界转成 $\operatorname{HeightLe}(6B_0-\mathcal U,(\rho_\iota^{-1})_\iota)$；这里 $\mathcal U=D.\operatorname{dirCost}$，$j\in D.\operatorname{LiftIndex}$，$q$ 满足 `IsRankOne j`，$\theta$ 满足 `IsFitFamily`，且 $\rho_\iota=q.\operatorname{ratio}((\theta_\iota)^j)$。这个转换仍支付类群平均因子与平方分母；对 $q=(\nu,z)$，[`denomBound`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean#L235)为 $g^{4fz}(gd)^{\sum_\tau(c_\tau-z)}$，$g=g_0g_1$。因此 $F(p)$、阶乘与分母控制是同一局部—整体估计的组成部分。
+
+[`exists_comparison_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean#L200)另构造满射 $A$ 与比较映射 $G_\vartheta$；令 $u_\vartheta=\operatorname{goodLift}(\vartheta,j)$，则 $u_\vartheta^*G_\vartheta=\gamma_\vartheta A$、$\gamma_\vartheta\ne0$，且 $|\gamma_\vartheta/\gamma_1|^2=\Gamma(\vartheta)/\Gamma(1)$，$\Gamma$ 为 `heckeValueProd`。这里的 $\gamma$ 与 jet 的 $t$ 作用不同。未扭曲比较形式的全部复共轭大小界、与扭曲导子互素处的整性、测试条件及 `IsFitFamily` 的同余分母界，在 [`heightLe_liftVolume_ratio`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L103)中与逆 Hecke 值比汇合，给出 $\operatorname{HeightLe}(d_{\rm row}k(\log b\,B_0-\mathcal U),(\lambda_j(1)/\lambda_j(\theta_\iota))_\iota)$；$d_{\rm row}=D.\operatorname{rowDim}$，$\lambda_j=\operatorname{liftVolume}(\cdot,j)$，$j\in D.\operatorname{LiftIndex}$，$\theta$ 须满足完整 `IsFitFamily`。只恢复小素数分裂，尚未提供这些统一控制。
+
 **Theorem C 如何使用这个接口？** 以下追踪固定版本的外部源码，最后的代数整理是手工推导（`ARGUED`）。在 [`New/Endgame/LongForms.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean) 中，在完整 `Data` 与尺度假设下，令 $D=\operatorname{rowDim}$、$h=\operatorname{mainHeight}$、$B=\operatorname{logB}\cdot\operatorname{budget}$。取 $n\ge(1-4/b^2)D$ 个独立行，要求 `IndexLe(y,δ)`，且未扭曲提升的平方余体积对所有复共轭均不超过 $e^V$。[`IndexLe` 的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130)要求对每个素数、每个局部嵌入与每个模数和 $\ell$ 互素的允许扭曲，都有一个整矩阵把行组合的提升送入整形式，且其行列式范数至少为 $e^{-e_\ell}$；矩阵可随扭曲而变，只有复处的格子数据不够。
 
 `heightLe_volume_rows` 用粗行补成基，再调用上述行列式界；`heightLe_volume_ratio_sq` 则汇总各次提升的高度界。对满足完整 `IsFitFamily` 条件的辅助扭曲，非零体积比 $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ 满足
@@ -93,7 +99,7 @@ $$
 \end{aligned}
 $$
 
-高度在乘积中相加，平方使上界加倍。由 $Z^2Z^{-2}=1$，乘积公式给出
+[高度在乘积中相加](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul)，[平方使上界加倍](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow)。由 $Z^2Z^{-2}=1$，乘积公式给出
 
 $$
 \begin{aligned}
@@ -914,6 +920,29 @@ $$
 这些因子在同一右半平面也都不为零。
 
 这不以 RH 为前提，将局部分裂修补与解析选择接在同一枚素数上。它没有给出 $N_0=1680$ 下其余 theta 构造，也没有给出 $R_{d,M}$ 的算术上界。若沿用原判据的量词次序，只需先在所需余项模数 $M$ 上，对细化同余类中的每枚 $d$ 证明该上界，再调用选择；起始门槛可以依赖 $d$。所引紧凑版判据使用同一个公共模数；把选择模数改为 $S$，不会自动把 $R_{d,S}$ 的界转为 $R_{d,1680}$ 或 $R_{d,1}$ 的界。这里的同余与 Euler 因子组合是手工推导，不是已经验证的替代证明，也未给出紧凑版源码的实测缩减。
+
+**分裂条件保护的几何估计。** 回到原来的完整 `Parameters`（仍要求 $18480\mid N_0$），[`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)在非分裂素数处取 $|\varpi|_p=p^{-\rho_p}$；惰性情形 $\chi_d(p)=-1$、尺度 $r=1$ 时，给出形式幂级数恒等式 $\Theta(\varpi Z)=\exp(\kappa\Psi(Z))V(Z)$，其中 $\Psi,V$ 整、$\Psi(0)=0$、$|\kappa|_p=p^{1-1/(p-1)}$，且 $\Psi$ 的模极大理想导数精确记录奇数次 Frobenius 配对。这里 $\rho_p=1/(p^2-1)$（惰性）或 $1/(2(p-1))$（分歧）。正规形的证明把 $p\ge13$ 传给形式参数的系数估计；它不只是要求指数参数 $|\kappa|_p>1$。
+
+::: {.theorem #thm-ou-appb-frobenius-depth title="Frobenius 配对给出的六份系数下界" lean="D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs"}
+设 $P$ 满足原库的完整参数条件，固定层 $s$、素数 $p$ 及到 $\mathbb C_p$ 的局部嵌入，且 $\chi_d(p)\ne1$。指标为 $X=\Phi_s\times\{*\}$；$|\alpha|=\sum_x\alpha_x$。取 $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ 且 $\Theta(0)=1$，非负函数 $N$ 定义在 $X$ 上的多重指标上。假设 `IsCarriedBy(N,1,Θ)` 与 `IsCarriedBy(N,5,Θ⁻¹)`：对 $H=\Theta$ 或 $\Theta^{-1}$ 的每个系数 $H_\alpha$，可将 $\alpha$ 分成相应的 $1$ 或 $5$ 份，使各份 $N$ 值之积至少为 $|H_\alpha|_p$。给定多重指标 $n$ 与 $i,y:\Phi_s\to\mathbb N$，假设库中的完整 `IsFrobPacking(p,n,i,y)` 条件成立（将 $n_\sigma=n_{(\sigma,*)}$ 识别）。则存在 $b,\tau\le n$ 及六个多重指标 $\alpha_1,\ldots,\alpha_6$，满足
+
+$$
+\begin{aligned}
+|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
+|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
+\prod_{j=1}^6N(\alpha_j)&\ge
+p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
+\end{aligned}
+$$
+:::
+
+::: proof
+正规形中的单位导数系数允许沿选定配对逐次取射流；配对的排斥条件避免更早的奇数次 Frobenius 项抵消最低项，容量条件保证所需多重指标不超过 $n$。指数因子每次贡献 $p^{1-1/(p-1)}$，撤销变量缩放贡献 $p^{\rho_p|b|}$，普通导数与 Taylor 系数之间的阶乘给出最后一项。将所得系数与 $\Theta^{-1}$ 相乘，非阿基米德三角不等式选出一个乘积项；$1+5$ 份承载假设给出六份分解。完整证明由 Lean 内核检查。
+:::
+
+配对并非任意选择。记 $w_\sigma=\operatorname{nominalWeight}(\sigma)$、$F(p)=\operatorname{forcedPart}(p)$；[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking)在完整 `Data` 与 $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$ 下构造它，并将损失控制在 $F(p)+\sum_\sigma v_p(\operatorname{depthLossInt}(n_\sigma))$；第一种备选还要求 $\chi_d(p)=-1$ 与每个 $i_\sigma=1$；两种界分别比较 $\sum_\sigma(v_p(n_\sigma!)-y_\sigma)$ 或 $\sum_\sigma((1/(p-1)-\rho_p)n_\sigma+4b_2-y_\sigma)$。这一步也使用 $p\ge13$。上述定理允许分歧素数，但此时非零 $y_\sigma$ 不被允许，不能把惰性正规形直接套到分歧情形。
+
+外部紧凑源码的 [`Data.depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33)把六份界补成十二份射流，并吸收 `depthLossInt` 等损失：在其完整假设下，同一个 $t\ne0$ 的所有复共轭满足 $|\sigma(t)|\le e^{fm_0b/k}$（$m_0=\operatorname{Data.m}$），且对每个素数、局部嵌入与允许模数，存在原文规定的缩放后 Taylor 系数 $a_\alpha$，在每个 $\sigma$ 处总阶恰为 $m_\sigma$，使 $|\iota_p(\kappa_0^{12}(\prod_\sigma m_\sigma!)a_\alpha/t)|_p\ge p^{-F(p)}$，其中 $\kappa_0=\operatorname{vacuumScale}$、$F=\operatorname{forcedPart}$。这是外部源码接口（`EXT-LEAN`），不借用上方定理的徽章。模数 $1680$ 的重参数化须保留或重新证明这些带常数、阶乘与统一 $t$ 的界；补回小素数分裂只恢复了它们的一项输入，尚不能实例化仍含 $18480\mid N_0$ 的原参数结构。
 
 现在假设 $\rho$ 是 $\zeta$ 的一个零点，$1/2<\beta<\operatorname{Re}\rho<1$；取 $y=|\operatorname{Im}\rho|$，再选择 $d$。设其解析重数为 $m\ge1$，则
 
