@@ -561,7 +561,11 @@ where $A,B$ are the squared distances to the two endpoints. The expression incre
 $$
 R(t)\le (10000/10011)r^{4t+5}.
 $$
-The first loss of attainment between $193/4$ and $77$ and the exact ratio after that loss remain open.
+The two remaining terminal pairs give the same product. With $H(A,B)=(A+B)/2-1/4-(A-B)^2/4$, it is
+$$
+P(t,h)=H(hr^{-5},hr^{-t-2})\,H(hr^{-4},hr^{-t-1})^2.
+$$
+The projected check already excludes the other thirty-two pairs at $t=76$ with $h=r$. On $76\le t\le79$, $P$ decreases strictly with $t$ and increases strictly with $h$. Rational enclosures give $76.73<t_0<76.74$ for the root $P(t_0,1)=1/16$ and $78.42<t_1<78.43$ for $P(t_1,r)=1/16$. For $t_0<t<t_1$, take the unique $1<h(t)<r$ with $P(t,h(t))=1/16$ to obtain $R(t)\le r^{4t+5}/h(t)$. For $t\ge t_1$ this gives $R(t)\le r^{4t+4}$. At $t=77$ the divisor $h(77)$ exceeds $1.00155$. The first loss of attainment occurs between $193/4$ and $76.74$. Its location and the exact ratio after it remain open.
 
 Even when the spatial curvature action is completely fixed, recovering a Lorentzian spin-2 propagator requires an independent test of **extrinsic shear** across time slices. On a spatial three-torus with unit lapse and zero shift, set $h = a(t)^2\bigl[dz^2 + H_{AB}(t, z)\,dx^A dx^B\bigr]$ where $H$ is symmetric positive definite with $\det H = 1$, $J_\mu = H^{-1}\partial_\mu H$, and $h_0 = \dot{a}/a$. The spatial scalar curvature and extrinsic curvature invariant take the exact closed forms ([4D deficit and shell spectral weights](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E5%9B%9B%E7%BB%B4%E8%A7%92%E4%BA%8F%E4%B8%8E%E7%90%83%E5%A3%B3%E8%B0%B1%E6%9D%83%E9%87%8D.md)):
 
