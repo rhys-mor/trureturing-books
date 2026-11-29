@@ -835,6 +835,12 @@ Allowing all invariant terms through degree sixteen, fixing the edges reachable 
 
 How can the tree vacuum distinguish color from weak isospin? In the three active five-dimensional spaces $A,B,C$, keep the identity pairing between $A$ and $C$ and prescribe $D=\operatorname{diag}(p,p,p,q,q)$ between $B$ and $C$, with $p=1+\epsilon$, $q=1-\epsilon$ and $0<\epsilon<1$. The tree root and the two alternating forms fix the singlet space pointwise. The singular subspaces of the first form separate $B$ from $A\oplus C$. Since $q>0$, the full kernel of the second form satisfies $(A\oplus C)\cap\ker\Omega_2=A$. Preserving the pairings requires $g_C=\overline{g_A}$ and $g_B=D^{-1}g_A D$. Unitarity of the latter makes $g_A$ commute with $D^2$, and the determinant in the parent group is $\det g_A$. The full stabilizer of this specified vacuum is therefore the Standard Model gauge group $S(\mathrm U(3)\times\mathrm U(2))$.
 
+The three fields also admit a potential that selects this split vacuum. Fix $0<\epsilon<1$ in its coefficients and set $a=1+\epsilon$, $b=1-\epsilon$. Keep the tree-frame constraints above. In the remaining fifteen dimensions the first form has a five-dimensional kernel $B$ and a ten-dimensional unitary symplectic complement. Require the second form to pair $B$ only with that complement and its row space there to be Lagrangian for the first form. If $P_B$ denotes the squared modulus of the second form on $B$, impose
+$$
+(P_B-a^2 I)(P_B-b^2 I)=0,\qquad \operatorname{tr}P_B=3a^2+2b^2.
+$$
+A sum of invariant squared residuals of field degree at most $38$ then has precisely the $\mathrm{SU}(567)$ orbit with stabilizer $S(\mathrm U(3)\times\mathrm U(2))$ as its zero set. Including the residual $\Omega_1(I-H)(4I-H)$ makes the Hessian positive on all $321502$ physical real scalar directions. Within each repeated eigenvalue block the linearized matrix equation fixes the entire Hermitian block. Variations of its eigenspaces are gauge rotations. This construction takes the splitting as an input to the potential.
+
 Choose one color coordinate and one weak coordinate. Write $x,y,z$ for the corresponding gauge-field amplitudes in $A,B,C$, using the conjugate-representation generator in $C$. With the kinetic normalization above, the squared-mass matrix $H$ in units of $(gf)^2$ has quadratic form $|x-z|^2+(|qy-pz|^2+|py-qz|^2)/2$. Both real generators for each coordinate pair have the same spectrum and decouple from the other channels. Let $\lambda$ be the smallest root of
 
 $$
