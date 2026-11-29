@@ -253,15 +253,17 @@ The four-point matrix in the example already gives the upper bound. Write $q=h^{
 The ten symmetries of a regular pentagon realize the entire closed interval. Take $g$ to be the one-step rotation and $h$ a reflection. Order each coset of the rotation subgroup by rotation power. In each five-point block put one on the diagonal, $t$ between neighbors and zero elsewhere. Put zero between the blocks. Common left and right translations permute the cosets and preserve pentagon adjacency. The smallest eigenvalue of each block is $1-(1+\sqrt5)t/2$, so positive semidefiniteness holds at the upper endpoint as well. Both probe readings vanish, and $gh$ and $hg$ lie two steps apart on one pentagon, giving $k=0$. The full proof is checked by the Lean kernel.
 :::
 
-The pentagon realizes the readings for which the two orders are completely distinguishable. If we let the discrepancy $J=1-K(gh,hg)$ vary as well, must we change groups and probes to find all possible pairs of overlap $t=K(1,g)$ and discrepancy $J$? For $n>0$, picture two dials with $n$ positions each. One operation $a$ advances the left dial by a single step. Another operation $s$ interchanges the dials. Starting at zero, advancing and then interchanging leaves the step on a different dial from interchanging and then advancing.
+The pentagon realizes the readings for which the two orders are completely distinguishable. If we let the discrepancy $J=1-K(gh,hg)$ vary as well, must we change groups and probes to find all possible pairs of overlap $t=K(1,g)$ and discrepancy $J$? For $n>0$, picture two dials with $n$ positions each. One operation $a$ advances the left dial by a single step. Another operation $s$ interchanges the dials. For $n\ge2$, starting at zero, advancing and then interchanging leaves the step on a different dial from interchanging and then advancing.
 
 Write $A_n=\mathbb Z/n\mathbb Z$ for $n>0$ and set $A_0=\mathbb Z$. The group of these operations is $W_n=(A_n\times A_n)\rtimes C_2$, where the nonidentity element of $C_2$ interchanges the coordinates. A group element records two dial positions and the parity of the number of interchanges. Throughout, a kernel is real, symmetric, entrywise nonnegative, one on the diagonal, invariant under common left and common right translation, and positive semidefinite on every finite list of points.
 
 ::: {.lemma #lem-ch29-coordinate-transfer title="Preserving the readings on two dials" lean="D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.fixed_cyclic_reduction"}
 Let $n\ge0$ be an integer. Suppose $K$ is such a kernel on any group $G$ and $g,h\in G$ satisfy $g^n=1$. There exists a kernel $L$ of the same kind on $W_n$ whose fixed probes $a,s$ satisfy
+
 $$
 L(1,a)=K(1,g),\qquad L(1,s)-L(a,s)=0,\qquad L(as,sa)=K(gh,hg).
 $$
+
 If every entry of $K$ is rational, this same $L$ can be chosen with rational entries.
 :::
 
