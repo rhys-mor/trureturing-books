@@ -192,6 +192,23 @@ $$
 
 [返回正文](ch11-induced-gravity-and-dark-energy.md#sec-ch11-uv-cliff-gram)
 
+### 秩一 CKM 端点的共同酉对齐 {#sec-ou-appa-ckm-common-alignment}
+
+沿[第 8 章](ch08-flavor-hierarchy-and-ckm.md)的共轭路径 $a=\varepsilon/2+29\varepsilon^3/48$，把 $(A,B_-)$ 同时酉共轭后与 $(A,B_+)$ 比较。保持两个端点重投影的稳定子有两个实维度。在 $\mathfrak u(3)$ 的七维正交补中，除三个非对角位置各自的两个实方向外，还需保留 $i\operatorname{diag}(1,-1,0)$。它与顶底平面内的虚混合共同决定高阶成本。
+
+把最优变换写为 $\exp(K)\operatorname{diag}(1,1,-i e^{i\delta_*})$ 乘一个整体相位。下式给出 $\varepsilon\downarrow0$ 时的最优相移和两部门的最小平方成本。
+
+$$
+\begin{aligned}
+\delta_* &= \frac{12199}{7680}\varepsilon^2-\frac{459}{640}\varepsilon^3-\frac{69079717}{29491200}\varepsilon^4+O(\varepsilon^5),\\
+\min_U F(U)&=2\varepsilon^4-\frac{175}{18}\varepsilon^6+\frac{90443}{1296}\varepsilon^8-\frac{3721}{384}\varepsilon^9-\frac{127631991289}{238878720}\varepsilon^{10}+O(\varepsilon^{11}).
+\end{aligned}
+$$
+
+固定法线相位后先在七个横向方向配方，再用角向曲率 $40/9$ 求相位。十阶成本同时包含横向修正与法线相移带来的降幅。 [七方向推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252084909) · [四阶相移与十阶成本](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252253303)
+
+也可以把相位作为输入。将路径改为 $a=\varepsilon/2+\tau\varepsilon^3$，并在七维正交补中用 Cayley 变换 $Q(K)$ 写出最优矩阵 $Q(K)\operatorname{diag}(1,1,\lambda)$（略去整体相位）。给定开下半圆上的相位 $\lambda=x+iy$，在 $\tau_0=29/48-(10/9)x/y$ 附近存在唯一的实解析调谐支，使每个充分小的正 $\varepsilon$ 都精确取得该相位。以 $\lambda=-i$ 为例，须取 $\tau=29/48-(12199/6912)\varepsilon^2+(51/64)\varepsilon^3+O(\varepsilon^4)$。 [固定相位的调谐支与四阶系数](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252254432)
+
 ### A.3.1 维数十八的单右味圆权分解 {#sec-ou-appa-ch09-flavor-weights}
 
 沿用第 9.2 节的固定汤川背景，取左圆重合且仅一个右侧的圆重合。把重合右侧记作 $f$，另一侧记作 $a$。后者生成独立的 $SU(2)$。令 $m=n_{e^c}$，场组成满足 $0\le m\le3$、$n_Q+n_u+n_d=9$ 和 $n_Q+2n_u=9+m$，这里 $n_Q$ 计 $Q^\dagger$。轻子味环面要求每条味线恰占一枚反轻子。给定 $m$ 后，这三条线的场种分派给出系数 $\binom3m$。[第 9.2 节的场与味权约束](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
@@ -330,6 +347,24 @@ $$
 阈值余权的正性可用二阶差商检验。令 $f(h(u))=1/u$，$L(u,v)=566+39(u+v)+u^2+uv+v^2$，$q_w(u,v)=(39+u+v+w)/L(u,v)$。二阶差商 $f[h(u),h(v),h(w)]$ 等于 $(1+wq_w(u,v))/(uvw L(u,w)L(v,w))$。对任意两个正节点，$q_w$ 的矩阵半正定。为见此，令 $r=39+u+v$，则 $\partial_u\partial_v\log q_w=(r^2-566+2uv)/L^2-1/(r+w)^2>0$。写 $s=u+v$，乘去正分母后的下界为 $1132199+148980s+5907s^2+78s^3$。在两节点围成的方形上积分即得二阶主子式非负。因此二阶差商矩阵也半正定，重节点取连续极限。在 $\Lambda$ 的特征基中逐项作线性插值，插值项的积分是 $f(\Lambda)$。余项由差商矩阵的对角合同及 Schur 乘积正性给出 $\int f(h(u))\,dN\succeq f(\Lambda)$。乘回 $S^{1/2}$ 即证阈值余权非负。
 
 三点确有必要。将两条对角谱各自归一为概率，分别取 $\delta_9$ 和 $(\delta_8+\delta_{10})/2$。均值同为 $9$，$D$ 矩分别是 $12870$ 与 $13560$。若共用两个质量，概率与均值已唯一确定两点权，因而不能得到不同的 $D$ 矩。两谱可各缩到一半裸归一化，其余由两个轻极点各放 $I/4$ 补足。原圆弧场的真实两源和四档读数仍需由主配分函数给出。 [三点构造与复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7250641486)
+
+### 双真空读数的质量上界 {#sec-ou-appa-vacuum-mass-bound}
+
+沿用 [§11.3.1](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits) 的零裸真空项和固定外部 $M_P$，记 $B_w(z)=\int_w^\infty t^{-3}e^{-zt}\,dt$、$z=m^2/M_P^2$。参考的 $N\ge2$ 个等权正单位态都在 $s>0$，对照的 $N$ 个态取任意有限非负平方质量。比较 $u>0$ 与 $v=u+h$ 处的逐态平均读数，两个偏差分别记为 $e_1,e_2$。令 $f=B_u$、$g=B_v$、$p=(N-1)/N$、$C_h=(f+g)/2$。可将一态移到任意大的有限质量，恰从 $\max(|e_1|,|e_2|)$ 的允许值达到下述阈值开始。对于参考单层，$W_1=N^{-1}\sum_i|z_i-s|$，故质量上界和输运上界同时失效。
+
+为计算阈值，先在紧化区间 $[0,\infty]$ 上取 $f(\infty)=g(\infty)=0$。令 $A_w(z)=\int_w^\infty t^{-2}e^{-zt}\,dt$。$g\circ f^{-1}$ 的斜率为 $A_v/A_u$。因为 $A_v$ 的条件积分均值严格大于短段 $A_u-A_v$ 的均值，$A_v/(A_u-A_v)$ 对 $z>0$ 的对数导数严格为负。故 $A_v/A_u$ 随 $f(z)$ 严格上升，$g\circ f^{-1}$ 严格凸。$g\circ C_h^{-1}$ 的斜率为 $2(A_v/A_u)/(1+A_v/A_u)$，也严格上升。连续性将严格凸性延至闭区间。
+
+若一态在无穷端，其余 $f$ 坐标的均值为 $x$，则 $e_1=px-f(s)$，$e_2\ge p(g\circ f^{-1})(x)-g(s)$。若 $C_h(s)\le pC_h(0)$，取 $t_h$ 使 $pC_h(t_h)=C_h(s)$。在边界谱 $(\infty,t_h,\ldots,t_h)$，Jensen 不等式作用于 $g\circ C_h^{-1}$，给出 $e_2=-e_1>0$。若 $x\le f(t_h)$，首项负误差至少为 $\varepsilon_*=f(s)-pf(t_h)$。若 $x\ge f(t_h)$，第二项正误差至少为 $\varepsilon_*$。若 $C_h(s)>pC_h(0)$，因为短段上 $e^{-st}$ 的 $t^{-3}$ 加权均值严格大于全区间均值，后者又严格大于尾段均值，所以 $C_h(s)/C_h(0)<f(s)/f(0)$。每个边界谱都满足 $e_1\le pf(0)-f(s)<0$。令其余态都取零质量，第二误差严格大于第一误差，因为 $(f(s)-g(s))/(f(0)-g(0))>f(s)/f(0)>p$，且两误差之和仍为负。故此时 $\varepsilon_*=f(s)-pf(0)$。
+
+低于边界最小误差，紧性给出有限质量上界。若有中心根，在任意大的有限 $X$ 放一态，令其余态在 $t(X)$，由 $C_h(t(X))=C_h(t_h)-C_h(X)/(N-1)$ 配平平均。新坐标是旧边界坐标向常坐标 $C_h(s)$ 的严格凸组合。由 $g\circ C_h^{-1}$ 的严格凸性，$0<e_2=-e_1<\varepsilon_*$。若没有中心根，把边界谱的无穷态改为充分大的有限质量，两项误差也进入预算。固定态数保证每个远离参考的态都带 $1/N$ 的权重。对无质量上限的任意正实权谱，任意正误差预算都可在远端加入一份足够小的权重，故没有正的阈值。
+
+[《OMEGA 数学》§7.3 的有限割线](https://github.com/the-omega-institute/trureturing-books/blob/1a5a9ce005a7c851b4b88e5fdd11c872680b2820/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-fidelity-derivation) 对应这里以 $u$ 为基点、对实函数 $w\mapsto-B_w(z)$ 取步长 $h$。其割线 $G_h=(f-g)/h$ 是 $w^{-3}e^{-wz}$ 在短段的平均，导数界 $(3+e^{-1})u^{-4}$ 来自 $ze^{-wz}\le 1/(ew)$，故 $G_h$ 在整个质量半轴一致趋于 $e^{-uz}/u^3$，误差至多 $h(3+e^{-1})/(2u^4)$。若 $f(s)\le pf(0)$，以 $pf(t_0)=f(s)$ 定义 $t_0$，则 $\varepsilon_*(h)/h\to\lambda_*=(e^{-us}-p e^{-ut_0})/(2u^3)>0$。这里严格正号来自 $e^{-uz}$ 作为 $f(z)$ 的函数严格凹，其斜率 $u/\int_u^\infty t^{-2}e^{-(t-u)z}dt$ 随 $z$ 严格上升。
+
+沿 $h\downarrow0$、$\varepsilon_h\to0$ 且 $\varepsilon_h/h\to\lambda$ 的路径，若 $\lambda<\lambda_*$ 而质量无界，则紧化极限至少有一个无穷态。第一读数固定其余态的平均 $f$ 值为 $f(t_0)$，Jensen 不等式使热读数亏差至少为 $2u^3\lambda_*$，与原误差预算矛盾。若 $\lambda\ge\lambda_*$，对每个固定且足够大的 $X$，上述有限态构造的极限坐标严格收缩边界谱，故两项原误差的模除以 $h$ 后趋于严格小于 $\lambda_*$ 的值。每个这样的 $X$ 最终可行。若 $f(s)>pf(0)$，任何单态都有 $f(z_i)\ge N(f(s)-\varepsilon_h)-(N-1)f(0)$，误差趋零时始终给出统一质量上界。
+
+若保留质量带 $[0,Z]$ 并固定 $N$，§11.3.1 的弱极限条件还须加上 $\nu=N^{-1}\sum_{i=1}^N\delta_{z_i}$。沿 $h\downarrow0$、$\varepsilon_h\to0$、$\varepsilon_h/h\to\lambda\in[0,\infty]$，这些条件对等权谱也充分。必要性用 $[0,Z]^N$ 的紧性和核的一致收敛。$\lambda=0$ 只剩参考谱。$\lambda>0$ 时将目标的 $f(z_i)$ 坐标略向共同均值 $f(s)$ 收缩，得到内点和严格的差读数余量，再把每一坐标加上 $C_h(s)-f(s)$ 并用 $C_h^{-1}$ 还原质量。平均读数精确匹配，原误差之模除以 $h$ 后收敛到收缩后热读数亏差的一半（热核取 $e^{-uz}/u^3$）。令收缩量随 $h$ 分阶段趋零，便逼近目标。$\lambda=\infty$ 时略去亏差上界。
+
+取 $u=s=1$、$N=3$，二分求解 $pC_h(t_h)=C_h(s)$。可直接在 $x=1/t$ 下求积 $B_w(z)=\int_0^{1/w}x e^{-z/x}\,dx$，也可用 $B_w(z)=((1-wz)e^{-wz}+(wz)^2 E_1(wz))/(2w^2)$，其中 $E_1(x)=-\gamma-\log x-\sum_{k\ge1}(-x)^k/(k\,k!)$。在 $h=0.1$，$t_h\approx0.716734597894$，$\varepsilon_*\approx0.00157116417526$。令 $X=8$，得 $t(X)\approx0.716785172747$，两原始误差约为 $\pm0.00156848431075$，均在门槛之内。以 $h=0$ 的单核方程计算，$t_0\approx0.706516852279$，$\lambda_*\approx0.019486503024$。本推导适用于正等权的一圈模型。
 
 ## A.4 本地复现环境、断言规程与标准核验命令 {#sec-ou-appa-reproducibility}
 
@@ -491,6 +526,27 @@ $$
 正海因子给每条基本链的任意 $\delta$ 开球统一的条件概率下界 $q(\delta)$。固定其余链后，该键只影响一个轴移和一个闭合对角移。计入伴随，四个有向项各占四个自旋分量。依行列式的列多线性，$P_\mu$ 在该键的五十个实矩阵坐标中次数至多 $2(16\cdot5+2\cdot16\cdot10)=800$。次数至多 $800$ 的限制多项式空间在左平移下封闭，维数至多 $M$。正交投影核的对角由平移不变性为常数，因而 $\sup P_\mu\le M\int P_\mu\,\mathrm d\mathrm{Haar}$。另一方面，沿 $\operatorname{diag}(e^{it},e^{-it},1,1,1)$ 的任意共轭子群，两表示的正、负权空间各有维数 $1$、$3$，故两个 Laurent 方向的次数均至多 $D=2\cdot16(1+3)$。任意相对群元可分成四个同一特征基下的这种子群元。四次短弧 Lagrange 插值将全群积分与球内积分比较，每次系数绝对值和至多 $(2D+1)(128D/\delta)^{2D}$，再用 Haar 的双边不变性在半径 $\delta/2$ 的球内平均。该半径的 Haar 体积至少为 $(\delta/5)^{50}$，由五十维矩阵范数球装填得到。结合底律的密度下界即得 $q(\delta)$，海条件分母为零的纤维在重加权边缘律下为零测。[短弧插值、活动链图与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7251401789)
 
 每个试探态至多涉及 $16n^4$ 条基本链，每个支撑点至多用八个轴向单键和两条各含四键的对角路径。依次取条件期望，试探块成功的概率至少为 $q(\delta)^{16n^4}$。在周期盒内铺 $\lfloor L/b\rfloor^4$ 个不交块，成功块上的试探态及其核像均有互不相交的支撑。由 $H_R^2$ 的极小极大原理，每个成功块贡献至少一个落入 $[-r,r]$ 的本征值，再取期望并用 $\lfloor L/b\rfloor/L\ge 1/(2b)$。在格点中均匀取根后，根谱测度的各阶矩是有界局部链函数的期望，局部弱收敛时这些矩收敛，且谱位于同一紧区间。对闭窗 $[-r,r]$ 应用弱收敛的闭集上极限不等式，再把它嵌入开窗，即得极限的同一下界。迹按每格点计，按每内部态计时还须除以 $4\dim R$。
+
+### A.4.2 合流真空积分的输运系数 {#sec-ou-appa-vacuum-confluent-transport}
+
+沿用[第 11 章的实权正谱](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits)，取零裸真空项和共同已知总权，将两谱及读数同除以总权。固定中心逆截止 $u>0$、质量带 $[0,Z]$ 和参考概率谱 $\mu=\sum_i p_i\delta_{s_i}$，其中 $p_i>0$，$s_i$ 互异。记 $I$ 为内层的指标集，假定 $I$ 非空。令 $r=2d-e-1$，$d$ 和 $e$ 分别是总层数及占据的端点数。以下的 $W_1$ 以平方质量 $z=m^2/M_P^2$ 为距离。
+
+在 $u+a_jh$ 的 $r+1$ 个原始读数各有绝对误差上限 $\varepsilon$，偏移满足 $0=a_0<\cdots<a_r$。定义 $c_{kj}=\prod_{0\le l\le k,\,l\ne j}(a_j-a_l)^{-1}$、$b_{k,h}=h^{-k}\sum_{j\le k}c_{kj}B(u+a_jh,\cdot)$ 和 $\tau=\varepsilon/h^r$。插值多项式最高项消去所有低次幂，故 $b_{k,h}\to b_k=\partial_u^k B(u,\cdot)/k!$，误差为 $O(h)$。这项射流展开在全带上对函数及质量一阶导数一致，在正内层附近也对二阶导数一致。对 $k\ge1$，所需的 $u$ 导数由 $\partial_u B=-u^{-3}e^{-uz}$ 给出。对于 $B$ 自身，$B_z(u,0)=-1/u$ 由积分收敛得到。设 $\Delta f=\int f\,d(\nu-\mu)$，则 $|\Delta b_{k,h}|\le \tau h^{r-k}\sum_j|c_{kj}|$。
+
+用 $1,b_0,\ldots,b_{r-1}$ 在全部参考层插值 $b_r$ 的值，并在内层插值一阶导数。可逆性来自计重零点界。对 $g\in\operatorname{span}(1,b_0,\ldots,b_m)$ 和 $m\ge1$，$e^{uz}g'(z)$ 是次数至多 $m-1$ 的多项式加上 $J(z)=\int_u^\infty t^{-2}e^{-(t-u)z}\,dt$ 的倍数。$J$ 连续至零质量端，其 $m$ 阶导数在 $z>0$ 严格定号。Rolle 定理给出 $g'$ 至多 $m$ 个零点，正内点计重，端点至多计一次。若 $J$ 的系数为零，则直接数多项式的根，常函数单独处理。$m=0$ 用 $B_z<0$。所以非零 $g$ 至多有 $m+1$ 个零点，计数规则相同。低阶插值有 $r+1$ 个条件，超过低阶空间的齐次零点上限 $r$。全阶插值余差恰好达到零点上限 $r+1$。其内层是严格双零，端点的向内一阶导数非零，否则在 Rolle 推出的 $r$ 个内部导数零点以外还会有一个端点导数零点。取余差的符号 $\sigma$ 使所得 $q_0$ 在参考支集外严格为正。令 $\kappa_i=q_0''(s_i)>0$（$i\in I$）。同样插值 $b_{k,h}$ 得 $q_h$，小 $h$ 下由矩阵逆的连续性保留上述局部线性和二次控制。
+
+设 $L=\sum_j|c_{rj}|$。低阶除差的误差至多为 $O(h\tau)$，故 $\int q_h\,d\nu\le (L+O(h))\tau$。把质量归集到最近参考层。用低阶空间插值各层指标函数，并将内层导数设为零。所得函数与最近层指标之差受 $q_h$ 的常数倍控制，所以各归集权重偏离 $p_i$ 至多 $O(\tau)$。远离参考层的输运和端点附近的输运均为 $O(\tau)$。在固定小内层邻域内，对任意给定 $\eta>0$ 有 $q_h(z)\ge(\kappa_i-\eta)(z-s_i)^2/2$。加权柯西–施瓦茨给出内层的总位移至多为 $\sqrt{2(L+O(h))\tau\sum_{i\in I}(p_i+O(\tau))/(\kappa_i-\eta)}$。修正归集权重的代价为 $O(\tau)$。取上极限后令 $\eta\downarrow0$，得到系数上界。
+
+为达到上界，让端点保持原位，在内层 $i$ 把权重等分到 $s_i+\eta_i\pm\sqrt T/\kappa_i$，同时允许所有层的权重微调并保持总和一。先以共同平方半宽参数 $T$ 写出两点读数的对称平均，它在 $T=0$ 有解析延拓。低阶矩对 $d-1$ 个自由权重和 $d-e$ 个内层中心的雅可比由低阶插值矩阵的转置给出，乘上内层的正权重并消去常数行，故可逆。末行取 $\Delta q_h$，其对这些变量的一阶导数为零，对 $T$ 的导数趋于 $A=\sum_{i\in I}p_i/(2\kappa_i)>0$。带参数隐函数定理给出一组真实谱，同时实现各原始误差 $\sigma\varepsilon\operatorname{sgn}(c_{rj})$。解有 $T=(L/A+O(h+\tau))\tau$，各权重和中心的改变量为 $O(\tau)$。小 $\tau>0$ 下两侧分裂点跨越参考层且留在带内。最近层距离给出每个运输计划的代价下界，修正归集权重只加 $O(\tau)$。于是
+
+$$
+\sup_\nu W_1(\nu,\mu)\sim C\sqrt{\tau},\qquad
+C=\left(2L\sum_{i\in I}\frac{p_i}{\kappa_i}\right)^{1/2}.
+$$
+
+若 $\tau$ 沿某子列有正下界，选一个更小且固定的 $\tau_*>0$ 代入同一局部构造。误差 $\tau_* h^r$ 在预算内，谱的输运距离在子列上保持正下界。由此得到任意 $h,\varepsilon\to0$ 时恢复的充要门槛。上述局部解析步骤只移动正内层，允许端点 $0$ 的 $B$ 缺少二阶质量导数。
+
+例如 $u=1,\ Z=3$，参考层位 $(0,1)$、权重 $(1/3,2/3)$、偏移 $(0,1,3)$。最高除差权为 $(1/3,-1/2,1/6)$，$L=1$。由 $1,B(1,z),-e^{-z}$ 插值 $b_2=(3+z)e^{-z}/2$，在 $0,1$ 匹配值，在 $1$ 匹配斜率。取正余差得 $\kappa_1\approx0.08746091514920936$（内层 $z=1$），$C\approx3.904472421893944$。取 $h=10^{-6}$ 与 $\varepsilon=h^4$，从上述等权分裂解出层权、中心和半宽，再以 $2E_3(x)=(1-x)e^{-x}+x^2E_1(x)$ 复算原始积分。给交替目标预留相对余量 $h$ 时，所得 $W_1/(Ch)$ 约为 $1.00000249013$。$e=0$、一个内层及偏移 $(0,1)$ 时恢复正文的 $C=2/\sqrt D$。
 
 ## A.5 临界弦长的边束计数 {#sec-ou-appa-clock-bundle-count}
 

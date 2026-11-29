@@ -164,7 +164,18 @@ Every four-clock minimum has at most $2m$ hidden states. After padding these mod
 
 For example, set $A=0$ and take a three-site chain with zero diagonal, both edge weights $1/4$, and $U=[e_1/16,\varepsilon e_3]$. For sufficiently small $\varepsilon>0$, the full model remains a strict contraction and the four-clock minimum contains the entire chain. At $\varepsilon=0$ it retains only the first two coordinates. The clock values approach their limits smoothly, but at $x=2$ the minimum-dimensional prediction at the first port jumps up by $1/95232$ at the limit. The two resolvent entries at the head of the chain are $63/124$ and $32/63$, and the polynomial parts determined by the four moments agree. [Four-clock Gram compression and the resolvent jump](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7249162252)
 
-With exact four-clock readings, the exterior trace gap $\delta_x=\operatorname{Tr}(S_{\min}(x)-S(x))$ quantifies the compression error. Suppose $\|H\|\le\rho\le1$ is known. At each spectral point $t$, the resolvent weight $1/(x-t)$ lies between $1/(x+\rho)$ and $1/(x-\rho)$. Taking the trace of the residual identity gives
+**How clock error propagates to exterior frequencies (direct calculation).** Fix the visible block $A$ and take both the reference and actual models to be finite-dimensional self-adjoint strict contractions. Suppose the reference satisfies $q^\circ=\operatorname{rank}N_0^\circ$, so $H^\circ$ preserves $\operatorname{ran}U^\circ$. Fix a real frequency $x>1$ and measure clock error by the maximum operator norm of the four differences in $S(z)$. The reference moments give $C=(xN_0^\circ-N_1^\circ)^\dagger N_0^\circ$, which satisfies $(xI-H^\circ)U^\circ C=U^\circ$. In the actual model put $R=U-(xI-H)UC$, $\Gamma=R^*R$, and $\Lambda=R^*HR$. Completing the Schur square gives $S(x)=P_x+p_4(x)R^*(xI-H)^{-1}R$, where $P_x$ is the moment term from the cubic quotient plus $p_4(x)[C^*N_0+N_0 C-C^*(xN_0-N_1)C]$.
+
+Since $1/(x+1)\le 1/(x-t)\le (x+t)/(x^2-1)$ for $-1\le t\le1$,
+$$
+P_x+p_4(x)\frac{x\Gamma+\Lambda}{x^2-1}
+\preceq S(x)\preceq P_x+p_4(x)\frac{\Gamma}{x+1}.
+$$
+Writing $R=U(I-xC)+HUC$ shows that $\Gamma,\Lambda$ depend linearly on moments through orders two and three, respectively, and vanish at the reference. Interpolation at the four roots bounds the largest moment error by $4/3$ times the clock error. The exterior response of every compatible actual model therefore changes at most linearly with clock error, with a constant given by the reference moments and $x$. This bound also applies when the minimum memory rank for the actual readings changes.
+
+A scalar port shows that the linear order is sharp. Take $A=0$ and a reference four-clock weight $M=1/16$ concentrated at $0$. Choose actual moments $(M,0,s,0)$ with $0<s<M$. The clock error is exactly $2s$. At nodes $(-a,0,a)$ put four-clock weights $(s/(2a^2),M-s/a^2,s/(2a^2))$ for $\sqrt{s/M}\le a<1$. A four-clock weight $w_t$ at node $t$ gives the residue $p_4(t)w_t$ in $S(z)$. The family starts at the two-state compression and approaches the spectral endpoints, sweeping the interval $F_-\le F<F_+$ found above. At $x=2$ and $s=1/256$, the full compatible response interval is $(15/512,25/768]$. Its midpoint gives a worst-case error of $5/3072$. With $M$ and $x=2$ fixed, the ratio of the worst-case error to the clock error approaches $7/32$ as $s$ goes to zero.
+
+When the four clocks are known exactly, the exterior trace gap $\delta_x=\operatorname{Tr}(S_{\min}(x)-S(x))$ quantifies the compression error. Suppose $\|H\|\le\rho\le1$ is known. At each spectral point $t$, the resolvent weight $1/(x-t)$ lies between $1/(x+\rho)$ and $1/(x-\rho)$. Taking the trace of the residual identity gives
 
 $$
 (x-\rho)\frac{\delta_x}{-p_4(x)}

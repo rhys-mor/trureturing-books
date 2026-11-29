@@ -782,24 +782,15 @@ $$
 
 把一个内点层等权分到 $z-h$ 和 $z+h$，输运距离为 $h$ 阶、读数差为 $h^2$ 阶。把端点层向内移动 $h$，输运距离与读数差的绝对值均为 $h$ 阶。这给出两种最优指数。少一次读数时，在相邻参考层之间各插一个新层，两端有空余时也各插一层。这样得到 $k+1$ 个新旧交错层。有序观测矩阵为 $k$ 行，其中包括已知总权重时的常数行。带号最大子式交替。选取总体符号使新层系数都为正，将其小倍数加到原参考谱上，就得到读数完全相同的另一座正谱。端点的线性指数在平方质量坐标中成立。把无质量层移到平方质量 $h$，在质量坐标中距离为 $\sqrt h$。
 
-两个逆截止靠近时，观测间距也进入误差界。沿用零裸项，取共同总权为一，固定 $u>0$ 和单个内点参考层 $0<s<Z$。在 $u,u+h$ 处，各真空积分与参考读数的绝对差均至多为 $\varepsilon$。在 $[0,Z]$ 上的所有对照概率谱中，记 $\omega_h(\varepsilon)$ 为平方质量平均位移 $\int |z-s|\,d\nu(z)$ 的上确界。用上文的固有时均值 $R_u(s)=I_1(s)/I_2(s)$，可得锐首项
+两个逆截止靠近时，读数间距进入稳定界。沿用零裸项，取共同总权为一，固定 $u>0$、$0<s<Z$ 和参考谱 $\delta_s$。在 $u,u+h$ 处各允许绝对读数偏差 $\varepsilon$。对 $[0,Z]$ 上任意正实权概率谱，最大的平方质量输运在 $h\downarrow0$、$\varepsilon/h\to0$ 时等价于 $2\sqrt{\varepsilon/(hD)}$，其中 $D=e^{-us}(R_u(s)-u)/u^2>0$，$R_u(s)=I_1(s)/I_2(s)$。
 
-$$
-\omega_h(\varepsilon)\sim\frac{2}{\sqrt{D}}\sqrt{\frac{\varepsilon}{h}},
-\qquad D=\frac{e^{-us}}{u^2}\bigl(R_u(s)-u\bigr)>0,
-\qquad h\downarrow0,\quad \varepsilon/h\to0 .
-$$
+写 $B_w(z)=B(w,z)$，从 $B_{u+h}-r_hB_u$ 减去其在 $s$ 的值，其中 $r_h=B'_{u+h}(s)/B'_u(s)$。所得 $q_h$ 在 $s$ 有双零，其积分至多为 $(1+r_h)\varepsilon$。$q_h/h$ 的极限在 $s$ 曲率为 $D$、在别处严格为正，因为 $e^{uz}[-B'_u(z)]$ 严格递减。离开 $s$ 的固定小邻域，输运为 $O(\varepsilon/h)$，邻域内由二次项给出锐上界。取 $s-d,s+d$ 两层，调权使首项偏差为 $-\varepsilon$，再取 $d\sim 2\sqrt{\varepsilon/(hD)}$ 使第二项为 $+\varepsilon$。两层权重均趋于一半。 [推导与两层复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7243211314)
 
-为看清间距的作用，写 $B_w(z)=B(w,z)$，令 $r_h=B'_{u+h}(s)/B'_u(s)$。从 $B_{u+h}-r_hB_u$ 减去它在 $s$ 处的值，所得 $q_h$ 在 $s$ 处的一阶导数也为零。其积分至多为 $(1+r_h)\varepsilon$，其中 $r_h\to1$。两核之差只涉及短区间 $[u,u+h]$。除以 $h$ 后，$q_h/h$ 的极限在 $s$ 处曲率为 $D$，在 $s$ 以外严格为正，后一点来自 $e^{uz}[-B'_u(z)]$ 的严格递减性。因此，任一固定小邻域外的输运为 $O(\varepsilon/h)$，邻域内的二次项给出上述首项的上界。取两个平方质量 $s-d,s+d$，调节左层权重使首个读数差为 $-\varepsilon$。此时输运恰为 $d$，而 $q_h$ 的均值为 $hd^2(D+o(1))/2$。由连续性，可取 $d\sim2\sqrt{\varepsilon/(hD)}$ 使第二个读数差恰为 $+\varepsilon$。两层权重均趋于一半。 [合流首项的推导与两层复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7243211314)
+仍取 $[0,Z]$ 上任意正实权概率谱，令 $h\downarrow0$、$\varepsilon_h\to0$ 且 $\varepsilon_h/h\to\lambda\in[0,\infty]$。可行谱的弱极限恰为满足 $\int B_u\,d\nu=B_u(s)$ 和 $0\le H(s)-\int H\,d\nu\le 2u^3\lambda$ 的概率谱，其中 $H(z)=e^{-uz}$。$\lambda=\infty$ 时略去第二式的上界。两核差商一致趋于 $H/u^3$，而 $H$ 作为 $B_u$ 的函数严格凹。反过来，向适当端点混入 $O(h)$ 权重即可配平两读数的平均，剩余偏差互为相反数。若 $\lambda>0$ 且误差略超预算，再向参考层混入趋零的权重即可。$\lambda=0$ 时严格凹性迫使 $\nu=\delta_s$。任意 $\lambda>0$ 都可混入小份匹配 $B_u(s)$ 的端点谱而产生正输运。例如 $u=s=1,Z=3$、$\lambda=1/16$ 允许逼近纯端点谱，其输运距离约为 $1.79481244$。 [极限谱与端点权重复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7243389068)
 
-因此，要从逐渐重合的两次观测恢复单层，误差必须比间距更快趋零。设 $h,\varepsilon\to0$ 且 $\varepsilon/h\to\lambda$。令 $H(z)=e^{-uz}$。可行谱的弱极限恰为满足下式的概率测度（$\lambda=\infty$ 时略去上界）。
+若改为已知恰有 $N\ge2$ 个等权正单位态，参考仍只有一层 $s>0$，两读数按态数平均，则即使移去质量上限也有正的误差门槛（手工推导）。令 $p=(N-1)/N$、$C_h=(B_u+B_{u+h})/2$。若 $C_h(s)\le p C_h(0)$，用 $pC_h(t_h)=C_h(s)$ 决定剩余 $N-1$ 态的共同平方质量，门槛为 $B_u(s)-pB_u(t_h)$。否则剩余态全取零质量，门槛为 $B_u(s)-pB_u(0)$。低于门槛时所有可行质量一致有界，达到门槛便可有任意重的有限质量态。固定态数迫使最重的一态带走恰 $1/N$ 的权重。对 $u=s=1$、$N=3$，门槛随 $h\downarrow0$ 约为 $0.0194865h$。 [门槛推导与复算](appendix-a.md#sec-ou-appa-vacuum-mass-bound)
 
-$$
-\int B_u\,d\nu=B_u(s),\qquad
-0\le H(s)-\int H\,d\nu\le 2u^3\lambda .
-$$
-
-两核的差商 $(B_u-B_{u+h})/h$ 一致趋于 $H/u^3$，故两个读数所允许的误差相加。以 $B_u$ 为横坐标时，$H$ 严格凹，因为斜率 $u/(e^{uz}[-B'_u(z)])$ 随横坐标严格下降。反过来，对满足上式的谱，向适当端点混入 $O(h)$ 的权重，就能使两次读数的平均值与参考谱完全相合，两项误差恰好互为相反数。对 $\lambda>0$，若误差刚超过预算，再向参考层混入趋零的权重即可。$\lambda=0$ 时严格凹性迫使 $\nu=\delta_s$。在两端按权配出 $B_u(s)$，再把这组端点层以足够小的正比例混入参考层，就能在任意 $\lambda>0$ 下保有正输运距离。例如 $u=s=1,\ Z=3$ 时，$\lambda=1/16$ 就能逼近输运距离约为 $1.79481244$ 的纯端点谱。[极限谱的构造与端点权重复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7243389068)
+这一锐界也适用于含端点的实权参考谱（手工推导，`ARGUED`）。若 $d$ 个占据层中有 $e$ 个位于已知平方质量带 $[0,Z]$ 的端点，并且至少有一个内层，令 $r=2d-e-1$，在 $u+a_jh$ 取 $r+1$ 次读数，偏移 $0=a_0<\cdots<a_r$ 固定。对原始读数各偏离参考值至多 $\varepsilon$ 的所有带内概率谱，最坏 $W_1$ 趋零当且仅当 $\varepsilon/h^r\to0$，其间的锐首项为 $C\sqrt{\varepsilon/h^r}$。每占据一个端点便少需一次读数，误差门槛也少一阶。譬如一层无质量、一层在带内时，三次读数要求 $\varepsilon=o(h^2)$。证书在端点呈线性、在内层呈二次，故首项的系数由内层分裂决定。[系数、推导与复算](appendix-a.md#sec-ou-appa-vacuum-confluent-transport)
 
 **合用真空与牛顿读数（手工推导）。** 若总谱权和裸真空常数都未知，同一正标量谱的牛顿项也能提供一条独立约束。取平方质量 $z\in[0,Z]$，设参考谱为 $M_*\delta_s$，其中 $M_*>0$、$0<s<Z$。观察 $w_0=u<w_1<w_2=u+L$ 处的三个真空读数 $b+\int B(w_i,z)\,d\mu(z)$，再读取 $w_2$ 处的归一化牛顿项 $\int A(w_2,z)\,d\mu(z)$，其中 $A(w,z)=w^{-1}E_2(wz)$。对最小耦合实标量，这一读数等于该谱对 $K$ 的贡献乘 $12\pi$。这里 $b$ 不随截止变化，牛顿项已扣除已知背景。令 $h_i=w_i-w_{i-1}$，四项各允许绝对误差 $\varepsilon$。固定 $u,Z$、参考谱及其裸项。候选 $(\mu,b)$ 遍历 $[0,Z]$ 上的有限非零正 Borel 测度与实裸项，各项读数距相应参考读数均至多 $\varepsilon$。 [候选谱类与联合误差界](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7251597737) 沿 $L\downarrow0$，归一化正谱能一致恢复恰当 $\Delta=4\varepsilon/(h_1h_2)\to0$。在 $\Delta>0$ 且趋于零时，平方质量输运的最坏距离满足
 
