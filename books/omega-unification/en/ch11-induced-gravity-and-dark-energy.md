@@ -666,6 +666,47 @@ $$
 
 Thus even among all positive inverse cutoffs, the unique optimal location is $t_*=\log x_*/\log q$. At the intersection the original fraction is independent of $S$, so every normalized pair has the same gap. At the decimal inverse cutoff $3.71386466244759$, the gap is approximately $3.6373572454\times10^{-5}$, an improvement of about $25.87\%$ over the worst-case gap at $x=m$. One heat-trace measurement with absolute error at most $1.81\times10^{-5}$ therefore distinguishes every such normalized pair. [Hand derivation, interval certificate and independent integral check](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7246713781)
 
+**A sixth-order correction in squared-mass spacing (hand derivation and interval calculation, `ARGUED`).** Fix inverse cutoff $1$ and a zero bare vacuum term. Take nine positive squared masses $z_i=m+(i-4)h$, $0\le i\le8$, $0<h<m/4$. Use the same spectral weights in every reading $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. For sufficiently small $h$, two spectra of positive real weights totaling $27$ each can match $H^{(0)}(1),\ldots,H^{(4)}(1)$ and $J_0,J_1$ simultaneously. Let $G(m,h)$ be their positive $J_2$ gap.
+
+Set $X=e^{-ht}$ and $q=e^{-h}$. Take the coefficients of the following polynomial as the signed weight differences and scale them to have absolute sum $54$.
+
+$$
+(X-1)(X-q)^5 Xh^2R_h(t),\qquad
+R_h(t)=\frac{2(\cosh(ht)-1)}{h^2}+b_h\frac{\sinh(ht)}h+a_h .
+$$
+
+The root multiplicities at $1,q$ match total weight and the heat derivatives. Choose $a_h,b_h$ to make $R_h$ orthogonal to $1,t$ under the density
+
+$$
+d\nu_h=e^{-mt}t^{-3}\frac{2\sinh(ht/2)}h
+\left(\frac{2\sinh(h(t-1)/2)}h\right)^5\,dt,\qquad t>1 .
+$$
+
+The two orthogonality conditions match $J_0,J_1$. The coefficient system has a positive determinant by strict positive covariance, since $\sinh(ht)/h$ increases strictly with $t$. Orthogonality forces at least two sign changes of $R_h$ on $(1,\infty)$. Since $Xh^2R_h$ is quadratic in $X$, there are exactly two. All eight polynomial roots are positive, and the leading coefficient is positive for sufficiently small $h$, so the coefficients alternate in sign. Subtracting the secant through the two sign-change points from $t^2$ in the $J_2$ integral gives a positive gap. Evaluating the polynomial at $X=-1$ gives the normalizing factor and hence
+
+$$
+\begin{aligned}
+\frac{G(m,h)}{h^8}
+&=\frac{27\int_1^\infty t^2R_h(t)\,d\nu_h}
+{(2\cosh(h/2))^5(4-a_hh^2)}\\
+&=C(m)\bigl(1+b(m)h^2+d(m)h^4+e(m)h^6+O(h^8)\bigr).
+\end{aligned}
+$$
+
+Expand the two orthogonality equations in $h^2$. The next pair of coefficients of $a_h,b_h$ at each order uses the same two-by-two moment matrix for the limiting density $e^{-mt}(t-1)^5t^{-2}$. With $M_j$ its $j$th moment, $M'_j=-M_{j+1}$ supplies the midpoint derivatives. On a compact neighborhood take $4r<\inf m$. A polynomial times $e^{-(m-4r)t}$ bounds the integrand derivatives on $|h|\le r$. The denominators are nonzero at $h=0$, giving the even expansion uniformly on that neighborhood.
+
+The coefficient $b$ has a simple zero at $m_*\approx3.803589612392212$, with $C(m_*)>0$. Compare spacings $h$ and $h/2$ at the same midpoint $m=m_*+\lambda_*h^2$, where $\lambda_*=-240d(m_*)/(192b'(m_*))$ is approximately $1.735383925878$. This choice cancels the fourth-order term in the ratio. Put $s=h^2$. Normalize each gap by the eighth power of its spacing and divide their difference by $C(m)$. The $s^3$ term comes from the quadratic Taylor term of $b$, the linear term of $d$, and the constant term of $e$. The fine-grid normalized gap divided by $C(m)$ tends to $1$, giving
+
+$$
+\begin{aligned}
+\frac{G(m,h)}{G(m,h/2)}&=256+Lh^6+O(h^8),\\
+L&=96b''(m_*)\lambda_*^2+240d'(m_*)\lambda_*+252e(m_*),\\
+-78.763929&<L<-78.763921 .
+\end{aligned}
+$$
+
+The interval calculation solves the orthogonality equations order by order over a rational bracket for $m_*$. For sufficiently small positive spacings, the ratio approaches $256$ from below. Halving the coarse spacing again and resetting the common midpoint for the new pair reduces the deviation to about $1/64$ of its previous value. Solving the original spectral weight equations with coarse spacings $1/160,1/320,1/640$ gives successive contraction factors of about $63.9980$ and $63.9995$. These effects concern mass spacing at a fixed inverse cutoff. The order-33 readings in Chapter 13 use winding-phase derivatives.
+
 **Sharp bound for fixed integer multiplicities (`ARGUED`).** The reference and comparison spectra may have any positive integer multiplicities. Order the positive reference masses. Let $h$ of these levels have at least two states. They divide the single-state levels into runs of lengths $\ell_0,\ldots,\ell_h$, allowing empty runs. The exact number of readings needed to identify the reference at any prescribed distinct positive inverse cutoffs is $r+1$. Set $\delta=1$ when the reference has a massless level and $\delta=0$ otherwise.
 
 $$
