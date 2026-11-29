@@ -490,6 +490,14 @@ $$
 
 For $\alpha=e$ all $c_i$ are real and the branches coincide. For $\alpha=\tau$, the IC24 normal-ordering best-fit inputs and $m_1=30\,\mathrm{meV}$ give $14.546$ and $21.968\,\mathrm{meV}$. The muon-row inverse zero at the same point violates the triangle inequality. For these fixed inputs and light-neutrino exchange, a measurement of the effective mass can further distinguish the two Majorana-phase solutions. [Oscillation inputs and definition of effective mass](https://arxiv.org/html/2410.05380v2#S2)
 
+When do the reflected solutions predict the same double beta decay amplitude magnitude? For $\alpha=\mu,\tau$ set $q_i=V_{ei}V_{\alpha i}^*$ and $k_i=m_i^2/|V_{\alpha i}|^4$. Orthogonality of the rows gives $\sum q_i=0$, so all three $\operatorname{Im}(q_i q_j^*)$ in the cyclic order $1,2,3$ equal a common signed invariant $J_{e\alpha}$. For the triangle orientation above, the difference of the squared effective masses factors as
+$$
+(m_{\beta\beta}^{(+)})^2-(m_{\beta\beta}^{(-)})^2
+=8\ell_1\ell_2\sin\theta\,J_{e\alpha}
+  \sum_{\rm cyclic} k_i k_j\operatorname{Re}(q_i q_j^*).
+$$
+The factors contain the area of the inverse-mass triangle, Dirac CP violation and a real weight depending on the masses and mixing. The identity follows by expanding both squared magnitudes with $c_i=k_i q_i^2$. The branches split only if all three factors are nonzero. For the normal-order tau example above at $m_1=30\,\mathrm{meV}$ the difference is about $-271.005\,\mathrm{meV}^2$. Reversing the Dirac phase exchanges the branches. With unknown Majorana phases a measurement of the effective mass also admits the globally conjugate solution. [CP invariant for three-flavor mixing](https://arxiv.org/html/2410.05380v2#S2)
+
 Even for one family assignment the allowed lightest masses can fall in two separate intervals. The test reduces to the sign of a quartic. Set $s=m_{\rm lightest}^2>0$, $m_i^2=s+d_i$, $p_i=|V_{\alpha i}|^2$ and $N_i=p_i^2\prod_{j\ne i}(s+d_j)$. The inverse-mass triangle exists precisely when
 $$
 (\textstyle\sum_i N_i)^2-2\textstyle\sum_i N_i^2\ge0.

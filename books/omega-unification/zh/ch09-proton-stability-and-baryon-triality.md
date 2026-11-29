@@ -491,6 +491,14 @@ $$
 
 若 $\alpha=e$，所有 $c_i$ 都是实数，两支重合。选 $\alpha=\tau$，取 IC24 正序最佳拟合输入与 $m_1=30\,\mathrm{meV}$，两支分别给出 $14.546$ 和 $21.968\,\mathrm{meV}$，同一点的 $\mu$ 行逆零元与三角不等式不相容。在这些固定输入及轻中微子交换假设下，测得的有效质量可进一步区分两种马约拉纳相位解。[振荡输入与有效质量定义](https://arxiv.org/html/2410.05380v2#S2)
 
+两个镜像解对双贝塔衰变的预言何时相同？对 $\alpha=\mu,\tau$，令 $q_i=V_{ei}V_{\alpha i}^*$，$k_i=m_i^2/|V_{\alpha i}|^4$。两行正交给出 $\sum q_i=0$，故三个按 $1,2,3$ 循环排列的 $\operatorname{Im}(q_i q_j^*)$ 相等，记为 $J_{e\alpha}$。沿用上面的三角形取向，振幅模平方之差分解为
+$$
+(m_{\beta\beta}^{(+)})^2-(m_{\beta\beta}^{(-)})^2
+=8\ell_1\ell_2\sin\theta\,J_{e\alpha}
+  \sum_{\rm cyclic} k_i k_j\operatorname{Re}(q_i q_j^*).
+$$
+这里三项分别对应逆质量三角形的面积、狄拉克型 CP 破坏及一个依赖质量与混合的实因子。由 $c_i=k_i q_i^2$ 展开两个模平方即可得到分解。两支分离需要三个因子同时非零。对上文 $m_1=30\,\mathrm{meV}$ 的正序 $\tau$ 行样例，差值约为 $-271.005\,\mathrm{meV}^2$。翻转狄拉克相位会交换两支；单次测得有效质量，在马约拉纳相位未知时，也容许整体共轭的解。[三味混合的 CP 不变量](https://arxiv.org/html/2410.05380v2#S2)
+
 同一味选择允许的最轻质量也可能分成两个区间。这个问题可化为四次多项式的符号检验。令 $s=m_{\rm lightest}^2>0$，$m_i^2=s+d_i$，$p_i=|V_{\alpha i}|^2$，并取 $N_i=p_i^2\prod_{j\ne i}(s+d_j)$。三角形存在当且仅当
 $$
 (\textstyle\sum_i N_i)^2-2\textstyle\sum_i N_i^2\ge0.
