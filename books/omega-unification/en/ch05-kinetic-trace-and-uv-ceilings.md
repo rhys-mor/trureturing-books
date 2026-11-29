@@ -540,6 +540,22 @@ $$
 
 Look closely at the upper edge $8.53494$—it sits within $0.002\%$ of the intrinsic Behrend arc ratio $a = \theta_{804}/\theta_{12} = 8.535113359\ldots$! Yet rigorous interval bounding refuses to conflate nearness with equality: testing the entire thousandth-band $[0.999a, 1.001a]$ directly against all perturbative two-loop crossings shows that the geometry requires $W > 25.05236$ while every perturbative crossing demands $W < 25.04818$, leaving an irreducible gap $> 0.00418$ ($> 0.02442$ at exact $r = a$) that $h \le 0.01$ finite-grid discretization errors cannot bridge. **On the #35 zero window, $r = a$ is strictly excluded.**
 
+The arc geometry fixes the mass ratios. For a finite spectrum with freely chosen heavy masses, how high can the common mass floor rise while still allowing a crossing? Use the central inputs of §4.1, continuous sharp one-loop matching, and integer copies of the whole $L,R,H,C$ blocks in [@def-ou-ch05-kinetic-trace]. Require equal heavy thermal traces at every cutoff, with total heavy trace at most $8$ per gauge factor. Set $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $Q$ is the crossing scale and $m\ge M_Z$ is the mass floor. Equality of the finite thermal traces forces each pair to balance at each distinct mass. Subtract the color inverse coupling from each of the other two. The matching conditions then require net Dirac exposures
+
+$$
+x=\frac{22}{3}(t-t_x),\qquad y=\frac{67}{3}(t_y-t),
+$$
+
+where $t_x<t_y$ are the zeros of the $L/R$ and $H/C$ exposures. The reference scale $Q_x\approx5.0145\times10^{13}\,\mathrm{GeV}$ corresponds to $t_x$. When both exposures are nonzero, $L/R$ uses at least $4$ trace units and can supply only one net Dirac exposure. This leaves at most four for $H/C$, each bounded by $2(t-f)/3$. Thus for $t_x<t<t_y$,
+
+$$
+f\le\min\left\{t-11(t-t_x),\ t-\frac{67}{8}(t_y-t)\right\}.
+$$
+
+The first term decreases and the second increases. The largest floor occurs where they meet. To attain it, put one $L$ Dirac set, two $R$ complex scalar sets, four $H$ Dirac doublets and eight $C$ complex scalar triplets together at the floor. They cross in $(1.54315,1.54316)\times10^{14}\,\mathrm{GeV}$. At $t_y$, even assigning the full trace to $L/R$ gives a maximum floor in $(4.14969,4.14970)\times10^8\,\mathrm{GeV}$. Beyond $t_y$, the first term keeps decreasing. The largest floor for a crossing strictly above $Q_x$ therefore lies in $(6.58248,6.58249)\times10^8\,\mathrm{GeV}$.
+
+Below $t_x$, the second term still bounds the floor and is strictly smaller than its value at the intersection. At $Q_x$ itself, the required $L/R$ exposure vanishes and all eight trace units can go to $H/C$. Placing eight $H$ Dirac doublets and sixteen $C$ complex scalar triplets at the same mass attains the largest floor for any crossing, in $(9.35292,9.35293)\times10^8\,\mathrm{GeV}$. For floors above the limit for later crossings and at or below this value, every crossing occurs at $Q_x$. Since the inverse couplings run linearly in $t$ between sharp thresholds, checking the endpoint readings verifies positive running for each attaining spectrum. [Written derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3270#issuecomment-7250110285)
+
 Even more remarkably, this $0.1\%$ window turns the choice of Riemann zero into a numerically resolvable physical test:
 
 - **Switching to zero `#78` ($\gamma_{78} \approx 196.8765$)**: keeping the exact same spin-balanced tower and thousandth-band $0.999a \le r \le 1.001a$, all four Poincaré–Miranda margins exceed $0.00263$, restoring a certified crossing inside the band ($26.994 < \log(Q/\mathrm{TeV}) < 27.008$, natural clock-box density $(0.00005/\pi)^2$).
