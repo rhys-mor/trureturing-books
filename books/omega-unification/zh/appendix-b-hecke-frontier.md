@@ -26,12 +26,12 @@ Deligne 意义下的临界整数 $j$ 要求 $L_\infty(s,\psi)$ 在 $s=j$ 及对�
 **Dirichlet GRH 已覆盖的虚二次特例。** 范数拉回给出一类可分解为两个狄利克雷因子的 Hecke $L$ 函数。[`QuadField.eulerProd_one_eq_zeta_mul`](lean:D5/S3/Zeros/GRH/Lib/CM/Genus/QuadraticZeta.QuadField.eulerProd_one_eq_zeta_mul)已经给出其中未扭曲的一步：对素数 $d\equiv7\pmod8$、$K=\mathbb Q(\sqrt{-d})$ 及实数 $\sigma>1$，库中的 $\operatorname{eulerProd}(1,\sigma)=\zeta(\sigma)L(\sigma,\chi_d)$，$\chi_d(n)=(n/d)$。更一般的公式以下为手工推导（`ARGUED`）：设 $K$ 为任意虚二次域，判别式为 $D_K$，本原二次特征为 $\eta=\chi_K$；把本原狄利克雷特征 $\chi$ 视为有限阶 idele 类特征，令 $\theta=\chi\circ N_{K/\mathbb Q}$，则
 
 $$
-L_K(s,\theta)=L(s,\chi)L\bigl(s,(\chi\eta)^{\rm prim}\bigr).
+L_K(s,\theta)=L(s,\chi)L\bigl(s,(\chi\eta)^{\mathrm{prim}}\bigr).
 $$
 
-这里 $(\chi\eta)^{\rm prim}$ 是乘积诱导的本原特征，各函数保留其本原 Euler 因子。类域论把范数拉回对应到 Galois 特征的限制；指数为二的置换表示分成对称、反对称两条线 $1\oplus\eta$，故 $\operatorname{Ind}_{G_K}^{G_{\mathbb Q}}\theta\simeq\chi\oplus\chi\eta$，其中 $G_F=\operatorname{Gal}(\overline{\mathbb Q}/F)$，角色与其 Galois 对应使用同一记号。Artin $L$ 函数在诱导下不变（Milne，[Class Field Theory](https://www.jmilne.org/math/CourseNotes/CFT.pdf)，VIII §10），而每个素数处惯性不变子空间上的 Frobenius 行列式随直和相乘，因此分歧因子也保留。先在 $\operatorname{Re}s>1$ 比较 Euler 乘积，再由亚纯延拓得到全平面恒等式。
+这里 $(\chi\eta)^{\mathrm{prim}}$ 是乘积诱导的本原特征，各函数保留其本原 Euler 因子。类域论把范数拉回对应到 Galois 特征的限制；指数为二的置换表示分成对称、反对称两条线 $1\oplus\eta$，故 $\operatorname{Ind}_{G_K}^{G_{\mathbb Q}}\theta\simeq\chi\oplus\chi\eta$，其中 $G_F=\operatorname{Gal}(\overline{\mathbb Q}/F)$，角色与其 Galois 对应使用同一记号。Artin $L$ 函数在诱导下不变（Milne，[Class Field Theory](https://www.jmilne.org/math/CourseNotes/CFT.pdf)，VIII §10），而每个素数处惯性不变子空间上的 Frobenius 行列式随直和相乘，因此分歧因子也保留。先在 $\operatorname{Re}s>1$ 比较 Euler 乘积，再由亚纯延拓得到全平面恒等式。
 
-本原化不可省略。若 $\chi=\eta$，则 $\theta=1$、$(\chi\eta)^{\rm prim}=1$，公式给出 $\zeta_K(s)=\zeta(s)L(s,\eta)$；若改用模 $|D_K|$ 的主特征，会误多出 $\prod_{p\mid D_K}(1-p^{-s})$。在 $0<\operatorname{Re}s<1$ 内，两因子均全纯，零点重数相加，故本章引述的 Dirichlet GRH 已覆盖这些范数拉回 $L$ 函数，特别是每个虚二次域的 $\zeta_K$；这个临界带推论仍是手工组合。
+本原化不可省略。若 $\chi=\eta$，则 $\theta=1$、$(\chi\eta)^{\mathrm{prim}}=1$，公式给出 $\zeta_K(s)=\zeta(s)L(s,\eta)$；若改用模 $|D_K|$ 的主特征，会误多出 $\prod_{p\mid D_K}(1-p^{-s})$。在 $0<\operatorname{Re}s<1$ 内，两因子均全纯，零点重数相加，故本章引述的 Dirichlet GRH 已覆盖这些范数拉回 $L$ 函数，特别是每个虚二次域的 $\zeta_K$；这个临界带推论仍是手工组合。
 
 对 $K$ 上的有限阶 Hecke 角色 $\psi$，范数拉回条件恰等价于 $\psi^\tau=\psi$，其中 $\tau$ 为 $K/\mathbb Q$ 的非平凡自同构。一个方向由 $N(\tau x)=N(x)$ 得到。反方向在 Galois 记号下，复共轭 $c$ 的阶为 $2$，且 $c\notin G_K$，故 $G_{\mathbb Q}=G_K\rtimes\langle c\rangle$；共轭不变性使 $\psi$ 可通过指定 $\chi(c)=1$ 延拓为连续有限阶 $G_{\mathbb Q}$ 特征。Kronecker–Weber 定理将其识别为本原狄利克雷特征，类域论再把限制识别为范数拉回；两个延拓相差 $\eta$。
 
@@ -158,19 +158,50 @@ K_g(u)&=e^{u/2}h(e^u)>0,\qquad K_g(-u)=K_g(u),\\
 \end{aligned}
 $$
 
-偶性来自 $h$ 的反演式；$K_g(u)\le\exp(|u|/2-2\pi e^{|u|}/\sqrt{23})$ 保证所有指数矩可积。即使保留这些性质，也不能推出 Fourier 变换只有实零点。直接平移这个核就得到精确反例：
+偶性来自 $h$ 的反演式；$K_g(u)\le\exp(|u|/2-2\pi e^{|u|}/\sqrt{23})$ 保证所有指数矩可积。乘积还能控制核的形状。以下为手工推导（`ARGUED`）。令 $c=2\pi/\sqrt{23}$、$x_n=cn e^u$，并置 $\ell(u)=\log K_g(u)$，则
 
 $$
 \begin{aligned}
-\widetilde K(u)&=K_g(u)+\tfrac14\bigl(K_g(u-4)+K_g(u+4)\bigr),\\
-\widetilde\Xi(w)&=\int_{\mathbb R}\widetilde K(u)e^{iwu}\,du
- =\bigl(1+\tfrac12\cos(4w)\bigr)\Xi_g(w),\\
-w_0&=\frac{\pi+i\log(2+\sqrt3)}4,\qquad
-\widetilde\Xi(w_0)=0.
+\ell(u)&=\frac u2-ce^u
+ +\sum_{n\ge1}\bigl[\log(1-e^{-x_n})+\log(1-e^{-23x_n})\bigr],\\
+\ell''(u)&=-ce^u-\sum_{n\ge1}\bigl[\mathcal C(x_n)+\mathcal C(23x_n)\bigr],\\
+\mathcal C(x)&=\frac{x\bigl((x-1)e^x+1\bigr)}{(e^x-1)^2}>0\qquad(x>0).
 \end{aligned}
 $$
 
-$\widetilde K$ 仍严格为正、偶对称且双指数衰减，但 $\cos(4w_0)=-2$，且 $0<\operatorname{Im}w_0<1/2$。同样定义的 $\widetilde\Lambda(s)=\widetilde\Xi(-i(s-1/2))$ 仍满足反射函数方程，并在实轴上严格为正。这个比较核不保留原 Hecke Euler 乘积；它准确说明，仅有正核、函数方程与实轴非消失仍不足。原因子的 GRH 还须排除 $\Xi_g$ 在 $|\operatorname{Im}w|<1/2$ 中的非实零点。下文把同一缺口写成具体的素数和估计。
+在任意紧 $u$ 区间上，级数及前两阶导数都由多项式乘几何衰减的级数控制，故可逐项求导。恒等式 $\frac{d}{du}\log(1-e^{-x_n})=x_n/(e^{x_n}-1)$ 给出曲率公式；$x-1+e^{-x}>0$（其在 $0$ 处为零而导数在 $x>0$ 为正）给出 $\mathcal C(x)>0$。再用偶性得到全局界
+
+$$
+\ell''(u)<-ce^{|u|}<0\qquad(u\in\mathbb R).
+$$
+
+因此 $K_g$ 严格对数凹，唯一峰值在 $u=0$，且在 $u>0$ 严格递减。这比正性更强，仍不足以确定 Fourier 零点的位置。一个保留严格对数凹性的比较族可以说明这一点。令 $\varepsilon\ge0$，置
+
+$$
+\begin{aligned}
+G_\varepsilon(u)&=e^{-(u/8)^2-\varepsilon\cosh u}
+                    \bigl(2+\cosh(u/8)\bigr),\\
+(\log G_\varepsilon)''(u)
+&=\frac1{64}\left[-2+\frac{1+2\cosh(u/8)}{(2+\cosh(u/8))^2}\right]
+   -\varepsilon\cosh u\\
+&\le-\frac5{192}-\varepsilon\cosh u<0.
+\end{aligned}
+$$
+
+这里用到 $3(1+2v)\le(2+v)^2$ 对 $v\ge1$ 成立，因为两端之差为 $(v-1)^2$。每个 $G_\varepsilon$ 都严格为正且偶对称；$\varepsilon>0$ 时还双指数衰减。采用 $\widehat G(w)=\int_{\mathbb R}G(u)e^{iwu}\,du$ 的约定，Gaussian 积分在 $\varepsilon=0$ 给出
+
+$$
+\begin{aligned}
+\widehat G_0(w)&=8\sqrt\pi\,e^{-16w^2}
+                  \bigl(2+e^{1/4}\cos(4w)\bigr),\\
+w_*&=\frac{\pi+i\operatorname{arcosh}(2e^{-1/4})}{4},\qquad
+\widehat G_0(w_*)=0.
+\end{aligned}
+$$
+
+因 $1<2e^{-1/4}<2$，$w_*$ 是单零点且 $0<\operatorname{Im}w_*<1/2$。对任意固定 $M>0$，$G_0(u)e^{M|u|}$ 可积；$0<G_\varepsilon\le G_0$ 因此保证 $\widehat G_\varepsilon\to\widehat G_0$ 在复紧集上一致收敛。在完全位于 $0<\operatorname{Im}w<1/2$ 的充分小圆盘内孤立 $w_*$，Rouché 定理便保证：所有充分小的 $\varepsilon>0$ 都在该圆盘内保留一个零点。这是存在性论证，没有指定数值 $\varepsilon$。
+
+完成函数 $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ 仍为整函数、满足 $s\leftrightarrow1-s$ 的函数方程，且在实轴上严格为正。这个族说明，即使再加上严格对数凹性和双指数衰减，也不能仅凭这些核性质排除带内非实零点。比较族没有保留原 Hecke Euler 乘积；原因子的 GRH 仍须排除 $\Xi_g$ 在 $|\operatorname{Im}w|<1/2$ 中的非实零点。下文把同一缺口写成具体的素数和估计。
 
 **新增解析输入具体是什么？** 仍按手工推导（`ARGUED`），令 $m\ge1$。对 $p\ne23$ 置 $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$；在 $p=23$ 则使用上述不变线，置 $b_\rho(23,m)=1$。未分歧系数为
 
