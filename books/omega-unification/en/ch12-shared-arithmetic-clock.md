@@ -153,6 +153,18 @@ A three-band mass close to its lower bound also constrains the later readings jo
 
 A seven-point radial clock tests the converse. Use the six certified contact points and one point at height $2\times10^{17}$. The clock matches all six input cells and has $p(B)-W\approx9.26656\times10^{-11}$. The other five readings take their higher codes while reading 11 takes its lower code. Attaining all six higher codes in the radial relaxation requires a maximum height above a threshold of about $8.68908\times10^{17}$. Whether the original selector admits a zero above that threshold remains open. [Finite witness](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244293318) · [Height threshold certificate](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
 
+With arbitrary positive real heights, the minimum support for the six input cells and all six higher held-out codes is exactly five. Rational combinations of the timing kernels force positive mass in each of five disjoint radial intervals for the same twelve cells. The clock below attains that bound with one point per interval and satisfies $9.99999\times10^{-11}<p(B)-W<10^{-10}$. [Five-interval lower bound](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7248962732) · [Higher codes](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
+
+| Radial coordinate $y_i$ | Arithmetic weight $p_i$ |
+| ---: | ---: |
+| `0.000000000000000099999172682` | `0.389087231802587775991834854` |
+| `0.000008430821890643067310717` | `0.002513251480379839813425127` |
+| `0.001212673177909804370781574` | `0.373990367508371725882557949` |
+| `0.004902090924918292352242785` | `0.234409149162038477652483061` |
+| `0.999999999999000000700741764` | `0.000000000046622180659699009` |
+
+The decimals in the table are exact. From lowest to highest, the three height bands contain the fourth, third and first points, respectively. Substituting into $F(j)=\sum_i p_i(1-y_i)/(1+(j^2-1)y_i)$ places every reading more than $2.68\times10^{-24}$ from the nearest endpoint of its cell. The first point gives a maximum height between $2.90\times10^{17}$ and $2.91\times10^{17}$. The second point lies in the selector gap just below the top band. The threshold of about $8.68908\times10^{17}$ above applies to the radial relaxation with the certified gaps enforced.
+
 At the exact shifted-center inputs, over $99.931\%$ of the total mass splits into three peaks of roughly $23.44\%$, $37.4\%$, and $39.1\%$. No single zero can hold more than $39.1568\%$ of $p$ or $39.0755\%$ of $\nu$ (nearly halving the $68.6803\%$ cap from two flavor probabilities alone). At or below this scale, the top band forces support on zeros of index at least $106{,}969{,}920{,}543{,}671$ and puts over $23.893\%$ of mass above $\gamma = 1.5 \times 10^{13}$, while a strictly positive residual weight $p(\gamma < 2 \times 10^8) > 2.44066534 \times 10^{-11}$ remains forced at the bottom.
 
 ::: {.remark #rem-ou-ch12-stiffness-sensitivity title="Neutral-Shell Stiffness Sensitivity and Unmaskable Response Drops"}
