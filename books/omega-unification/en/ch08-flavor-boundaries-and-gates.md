@@ -144,4 +144,10 @@ $$
 $$
 The IC24 inputs give a necessary lower bound of $0.28021$. Each dimensionless ratio permits a separate mass unit in its sector. The construction only assumes diagonality in the specified bases and permits degeneracies of $A_s$. A proposed action can be tested by computing the corrections that it induces in the two low-energy mass squares and dividing each by its own spectral gap.
 
+How close is the misalignment bound to an achievable matching? Fix the three quark sines and phase at $(0.22501,0.04183,0.003732,1.147)$ and take the 6.1 IC24 normal-order lepton best fit. The smallest possible maximum of the six matched angles lies between $17.9517^\circ$ and $18.682^\circ$. The lower endpoint follows by repeating the two-permutation calculation at these fixed inputs. For the upper endpoint reverse both quark bases and set $S=(I-iH)^{-1}(I+iH)$. The Hermitian matrix $10^7H$ has diagonal $(6855158,-12850090,6547706)$ and upper off-diagonal entries in row order
+$$
+-2338125+215212i,\qquad 195762+1695322i,\qquad 2313346-63843i .
+$$
+With $V'$ the reordered quark mixing matrix, the six overlap magnitudes are the absolute diagonal entries of $S$ and $U^\dagger S V'$. This constructs a map achieving the upper bound. Its microscopic origin remains to be supplied by a unified action. [Lepton best-fit inputs](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf)
+
 We have measured the flavor cliffs; yet the second half of Question 3 looms with an older, starker threat. Once quarks and leptons share a unified ledger, **will the proton decay?** The next chapter confronts the dimension-six $QQQL$ operator head-on and measures the exact algebraic and anomaly-inflow price of baryon triality.
