@@ -147,7 +147,23 @@ Three structural barriers organize the pure-scalar trace regime:
 
    At the third thermal derivative, positivity fails outright: every positive spectral measure on $y \ge 1$ obeys $\int (y-1)(y-t)^2 e^{-y}\,\mathrm{d}n \ge 0$ for all $t$, which by completing the square (the same mechanism as [@thm-ou-ch05-rational-schur]) forces $C \ge B + (B-M)^2/(M-W)$. Across the entire window, this lower bound exceeds the target third moment $C$ by **more than $4.89948$** ($> 4.899$)—**no finite or infinite collection of heavy right states can match derivatives $0$ through $3$ simultaneously.**
 
-A quick pair of hand checks lays bare both why single-scale balancing shatters at any second cutoff and how rational Schur completion locks in the third-moment positivity wall:
+   **With below-threshold right modes allowed, the choice of the two heavy left modes still matters.** Fix the $18$ low right modes at their common squared mass ratio $v=e^{-2s}$ with $2.55\le s\le2.605$, and subtract their contribution from the left moments. If both heavy left modes lie in $(2.150,2.158)$, take $t=2.154$. Any nonnegative complementary heat measure must satisfy $C-2tB+t^2M=\int y(y-t)^2\,\mathrm d\mu\ge0$. The low left modes have $0\le y\le30/400^2$. With $v_-=e^{-5.21}$ and $v_+=e^{-5.10}$, the target moments across the parameter window satisfy
+
+   $$
+   \begin{aligned}
+   C-2tB+t^2M
+   &\le 18(30/400^2)t^2+2(2.158)(0.004)^2\\
+   &\quad-18v_-e^{-v_-}(t-v_+)^2<-0.435.
+   \end{aligned}
+   $$
+
+   The last term uses the increase of $ve^{-v}$ over the low-mass window. Even arbitrary nonnegative real heat weights cannot supply the missing moments for this pair from the same band. [Source spectrum and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7248445179)
+
+   Keep the same low modes and choose one heavy left mode from each of $(1.2710,1.273)$ and $(4.4,5.4)$. Now positive real heat weights can supply all four moments. To see that the second band is populated, set the values at the original vertices to zero. Counting Dirichlet modes arc by arc gives $60$ directions in the band. Restoring the two components at each of the $19$ vertices costs at most $38$ in the count by interlacing, leaving at least $22$ directions. This holds for continuous arcs and edge-preserving subdivisions of step $h\le0.01$. Write $H_0=\bigl(\begin{smallmatrix}W&M\\M&B\end{smallmatrix}\bigr)$ and $H_1=\bigl(\begin{smallmatrix}M&B\\B&C\end{smallmatrix}\bigr)$. Interval arithmetic gives $0<W<0.403$, $M>0$, $\det H_0>0.1394$, and $\det H_1>0.00708$. Both matrices are positive definite, so $F(z)=\det(H_1-zH_0)$ has positive roots. Since $F(M/W)=-(WB-M^2)^2/W^2<0$, they are distinct and bracket $M/W$. Assign positive weights at the roots to match $W$ and $M$. The quadratic recurrence then recovers $B$ and $C$.
+
+   The same calculation gives $\det(H_1-H_0/2)<-0.09749$. If the complementary spectrum lay entirely in $y\ge1/2$, this would be a positive semidefinite Gram matrix for the weight $(y-1/2)\,\mathrm d\mu$. Thus every nonnegative realization requires some heat weight at $y<1/2$. A single unit copy there contributes $e^{-y}>e^{-1/2}>0.403>W$. The split-band choice therefore restores feasibility with real weights while a right spectrum with integer multiplicities still cannot match all four moments. [Band count, positive quadrature, and multiplicity obstruction](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7248499096)
+
+The following two hand calculations connect the failure of single-scale shifting at a second cutoff with the Schur positivity condition on the third moment.
 
 ::: {.example #ex-ou-ch05-three-copy-and-stieltjes title="Hand Check: Single-Scale Three-Copy Shift vs. the Stieltjes Third-Moment Lower Bound"}
 1. **Why single-scale value matching breaks away from $u = 1$**: pairing every left mode $y_i$ with $3$ right copies shifted to $\tilde{y}_i = y_i + \log 3$ satisfies exact balance at $u = 1$,
@@ -172,7 +188,7 @@ A quick pair of hand checks lays bare both why single-scale balancing shatters a
    Across the rank-20 skip-layer window, this elementary bound exceeds the target $C$ by more than $4.89948$; more generally, whenever the retained heavy left spectrum has only $d_0$ distinct squared ratios $a_i$, the separating test polynomial $(y - y_R)\prod_{i=1}^{d_0}(y - a_i)^2$ terminates moment equality strictly before degree $2d_0 + 1$.
 :::
 
-Once a wholly heavy spectrum is ruled out, the same four moments can bound the heat weight that must lie below threshold. The following is a hand derivation (`ARGUED`). In the model with arbitrary nonnegative real heat weights $\mu$, write $L=\mu([0,1))$. If $B>M$, then $MC\ge B^2$ gives $a=(C-B)/(B-M)>1$. The polynomial $(1-y)(1-y/a)^2$ lies below $\mathbf 1_{[0,1)}(y)$ for every $y\ge0$. Integrating and maximizing the resulting quadratic in $1/a$ gives
+When the four moments admit a nonnegative real heat measure, they can also bound the heat weight below threshold. The following is a hand derivation (`ARGUED`). In the model with arbitrary nonnegative real heat weights $\mu$, write $L=\mu([0,1))$. If $B>M$, then $MC\ge B^2$ gives $a=(C-B)/(B-M)>1$. The polynomial $(1-y)(1-y/a)^2$ lies below $\mathbf 1_{[0,1)}(y)$ for every $y\ge0$. Integrating and maximizing the resulting quadratic in $1/a$ gives
 
 $$
 L\ \ge\ W-M+\frac{(B-M)^2}{C-B}.
