@@ -395,4 +395,62 @@ $$
 
 In the average before subtraction of the twisted family, all zero multiplicities add with the same sign: a zero of any twist leaves a pole. The signed difference cancels every such residue by permuting the characters. This identity would hold even for a zero off the critical line, so the identically zero observation cannot serve as a zero-exclusion estimate for dihedral GRH.
 
+**What noncancellation does the nonblind eight-twist average need?** Return to $\eta_7=\chi_{-7}$ and $\rho_7=\rho\otimes\eta_7$. Applying the character average to $\Delta_7$ locates the remaining zero-detection obligation exactly. The following remains a manual derivation (`ARGUED`). For $e\in\{0,1\}$ and $\lambda\in\mathcal X_5$, put
+
+$$
+L_{e,\lambda}(s)=L(s,\rho\otimes\eta_7^e\otimes\lambda),\qquad
+D_{e,\lambda}(s)=-\frac{L'_{e,\lambda}(s)}{L_{e,\lambda}(s)}.
+$$
+
+Every character product is again reduced to its primitive character. At $5$, $\eta_7(5)=-1$ exchanges the two transposition Frobenius eigenvalues, so the $\lambda=1$ local factor in each family is $(1-5^{-2s})^{-1}$. The other three $\lambda$ ramify at $5$, leaving no inertia invariants in either family. Thus each average requires the same subtraction $C_5/4$: for $\operatorname{Re}s>1$,
+
+$$
+\mathcal P_{\rho\otimes\eta_7^e,5}(s)
+=\frac14\left(\sum_{\lambda\in\mathcal X_5}D_{e,\lambda}(s)-C_5(s)\right).
+$$
+
+The prime $7$ behaves differently. Here $\lambda(7)=\lambda(2)$, and the nontrivial inertia action of $\eta_7$ removes every invariant vector from the second family. Hence
+
+$$
+\begin{aligned}
+L_{0,\lambda,7}(s)&=(1-\lambda(2)^2 7^{-2s})^{-1},\qquad
+L_{1,\lambda,7}(s)=1,\\
+C_7(s)&=\frac14\sum_{\lambda\in\mathcal X_5}
+ \left(-\frac{L'_{0,\lambda,7}(s)}{L_{0,\lambda,7}(s)}\right)
+ =\frac{2\log7}{7^{4s}-1}.
+\end{aligned}
+$$
+
+The last equality selects powers with $4\mid m$, each with trace $2$, matching the floor term in $\Delta_7$. At $23$, $\eta_7(23)=1$, and both families have local factor $(1-\lambda(3)23^{-s})^{-1}$, cancelling term by term. The exact eight-twist identity retaining all primitive local factors is therefore
+
+$$
+\begin{aligned}
+\mathcal D_7(s)&=\mathcal P_{\rho,5}(s)-\mathcal P_{\rho_7,5}(s)\\
+&=\frac14\sum_{\lambda\in\mathcal X_5}
+       \bigl(D_{0,\lambda}(s)-D_{1,\lambda}(s)\bigr)\\
+&=\mathcal Q_7(s)+C_7(s),\\
+\mathcal Q_7(s)&=
+ \sum_{\substack{p,\ m\ge1,\ p\nmid805\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ \frac{(1-\eta_7(p)^m)b_\rho(p,m)\log p}{p^{ms}}
+ \qquad(\operatorname{Re}s>1).
+\end{aligned}
+$$
+
+The correction $C_5/4$ cancels between the two averages; $C_7$ is the surviving ramified contribution. To study only the unramified sum $\mathcal Q_7$, subtract $C_7$ from the eight-twist average. The identities first hold in the half-plane of absolute convergence; the finite sum of logarithmic derivatives supplies meromorphic continuation. Both corrections are holomorphic in $\operatorname{Re}s>0$ and cannot change critical-strip zero residues.
+
+Hecke induction gives $L_{e,\lambda}=L_K(s,\psi\cdot((\eta_7^e\lambda)\circ N_{K/\mathbb Q}))$. The second character has order dividing $4$, so it cannot cancel $\psi$, whose order is $3$; all eight functions are entire. For $0<\operatorname{Re}s_0<1$, let $m_{e,\lambda}(s_0)$ be the zero multiplicity and put
+
+$$
+\begin{aligned}
+M_e(s_0)&=\sum_{\lambda\in\mathcal X_5}m_{e,\lambda}(s_0),\\
+\operatorname*{Res}_{s=s_0}\mathcal D_7(s)
+&=\operatorname*{Res}_{s=s_0}\mathcal Q_7(s)
+ =-\frac{M_0(s_0)-M_1(s_0)}4.
+\end{aligned}
+$$
+
+Thus $s_0$ leaves a pole exactly when the total multiplicities differ; when they agree, all simple principal parts cancel. The families can no longer be paired by representation isomorphisms: at $7$, every representation in the first has inertia-invariant dimension $2$, and every representation in the second has dimension $0$. This distinction does not prove that their zero sets are disjoint; cancellation in the displayed formula does not require shared zeros to have the same character index.
+
+Even an independent bound $\Delta_7(x)=O(\sqrt{x}\log^2x)$ would, by partial summation, make $\mathcal D_7(s)=s\int_1^\infty\Delta_7(x)x^{-s-1}\,dx$ holomorphic in $\operatorname{Re}s>1/2$, forcing only $M_0=M_1$ there. To exclude a zero $s_0$ of $L_{0,1}=L(s,\rho)$ using this bound, one must also prove $M_0(s_0)\ne M_1(s_0)$; nonvanishing of the entire second family there is sufficient. The selector in [@thm-ou-appb-twist-polar-bridge] controls quadratic twists of Dirichlet characters. An analogous simultaneous nonvanishing selection for this dihedral family requires a new argument.
+
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
