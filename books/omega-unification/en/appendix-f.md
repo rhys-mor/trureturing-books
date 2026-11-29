@@ -569,7 +569,7 @@ Without a mass cap and with $0<m<1$, every finite $R\ge g(m)$ is feasible, since
 
 For example, take $u_0=3h$, $v=h$, and $b=1/4$. Put integer multiplicities $8192,2187$ at $x=1/4,2/3$ or $8125,256$ at $x=2/5,1$. Both spectra read $3506,776,464$ at $h,3h,4h$, respectively, and attain the sharp endpoints $296$ and $1696/5$ at $5h$. The two balance readings and the same cap alone allow the normalized interval $[3364/9409,193/388]$. The earlier reading narrows it to $[37/97,212/485]$. With the three readings and the cap specified, an observed heat trace at $5h$ outside the sharp bounds excludes this fixed positive-weight model.
 
-## Contact spectra for heat-trace shortfalls from 5.052 to 5.909 {#sec-ou-appf-contact-spectra}
+## Contact spectra for heat-trace shortfalls from 5.052 to 5.924 {#sec-ou-appf-contact-spectra}
 
 Use the subthreshold heat weight, exponent, and exposure budget of [Section 5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02).
 
@@ -682,6 +682,10 @@ From $5.871$ to $5.883$, rank eight regains finite attainment when it crosses $3
 From $5.883$ to $5.893$, rank seven crosses $2+J_5$ again. The shortfalls at the three exponents are approximately $5.885387992938$, $5.887159706652$, and $5.888923005334$. The finite spectrum with six copies of $p$, one $q$, and eight copies of $a$ attains from the crossing onward. Rank eight keeps its finite optimum, strictly above the lifts from ranks five and seven. Rank nine lifts from rank eight, and every $N\ge11$ lifts from rank ten. The rank-twenty-six Jensen base margin exceeds $0.08329724792$.
 
 From $5.893$ to $5.909$, rank six regains finite attainment when it crosses $1+J_5$. The three crossings are approximately $5.899972772275$, $5.901768375157$, and $5.903563501933$. Its spectrum has two equal hot weights $p=W(B_6/2)$, twelve copies of $a$, and a remainder $6-11a-2p$. Ranks seven and eight keep their contact spectra, and rank nine continues to lift from rank eight. Rank ten first changes from its contact with eleven copies of $p$ to twelve equal hot weights. The three switch shortfalls are approximately $5.895571820552$, $5.899123046728$, and $5.902673455359$, with both spectra attaining at the switch. The common budget is $12T((10-4a)/12)$, with shortfalls approximately $5.901683976028$, $5.905182705144$, and $5.908680847164$. The outgoing spectrum has twelve copies of $p$, one $q$, and four copies of $a$, with $12p+q=10-3a$ and $12T(p)+T(q)=B_{10}$. Rank ten attains finitely throughout, and every $N\ge11$ still lifts from rank ten. The rank-twenty-six Jensen base margin exceeds $0.07953820976$, with shifted prefix increment below $0.952$.
+
+From $5.909$ to $5.924$, rank eight changes from its contact with six copies of $p$, one $q$, and nine copies of $a$ to seven equal hot weights, eight copies of $a$, and a cold remainder. The switch shortfalls at the three exponents are approximately $5.910539513935$, $5.913521113169$, and $5.916501663248$. Both spectra attain at the switch.
+
+Rank seven reaches its common spectrum of seven copies of $1-a$ and eight copies of $a$ at $B_7=7T(1-a)$. The corresponding shortfalls are approximately $5.915803563077$, $5.918252673458$, and $5.920701372872$. The outgoing spectrum has seven copies of $p$, one $q$, and seven copies of $a$. It still attains at the crossing with $1+J_6$, at shortfalls approximately $5.916863924272$, $5.918992733846$, and $5.921123034074$. Rank six keeps its two equal hot weights. Rank eight strictly beats the lifts from ranks six and seven, and rank nine lifts from rank eight. Rank ten keeps the finite contact with twelve copies of $p$, and every $N\ge11$ lifts from rank ten. The rank-twenty-six Jensen base margin exceeds $0.07417238398$, and the shifted prefix increment stays below $0.952$.
 
 ## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 
