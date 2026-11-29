@@ -453,4 +453,62 @@ Thus $s_0$ leaves a pole exactly when the total multiplicities differ; when they
 
 Even an independent bound $\Delta_7(x)=O(\sqrt{x}\log^2x)$ would, by partial summation, make $\mathcal D_7(s)=s\int_1^\infty\Delta_7(x)x^{-s-1}\,dx$ holomorphic in $\operatorname{Re}s>1/2$, forcing only $M_0=M_1$ there. To exclude a zero $s_0$ of $L_{0,1}=L(s,\rho)$ using this bound, one must also prove $M_0(s_0)\ne M_1(s_0)$; nonvanishing of the entire second family there is sufficient. The selector in [@thm-ou-appb-twist-polar-bridge] controls quadratic twists of Dirichlet characters. An analogous simultaneous nonvanishing selection for this dihedral family requires a new argument.
 
+**What conductor does a new auxiliary prime cost?** To avoid a specified zero, vary the auxiliary quadratic character while retaining the four-character average modulo $5$. The following is a manual derivation (`ARGUED`). Take a prime $r\equiv7\pmod{40}$, put $\eta_r=\chi_{-r}$ and $\rho_r=\rho\otimes\eta_r$, and define
+
+$$
+L_{r,\lambda}(s)=L(s,\rho_r\otimes\lambda),\qquad
+\lambda\in\mathcal X_5.
+$$
+
+Here $-r$ is a fundamental discriminant, so $\eta_r$ has primitive conductor exactly $r$; also $r\ne5,23$ and $\eta_r(5)=-1$. The field $\mathbb Q(\sqrt{-r})$ ramifies at $r$, whereas $KC$ can ramify only at $5,23$. Thus the auxiliary field is outside $KC$ and avoids the earlier complete-blindness criterion. The exact primitive Artin conductors in this family are
+
+$$
+\begin{aligned}
+\operatorname{cond}(\rho\otimes\lambda)
+ &=23\cdot5^{2\mathbf1_{\lambda\ne1}},\\
+\operatorname{cond}(\rho_r\otimes\lambda)
+ &=23r^2\cdot5^{2\mathbf1_{\lambda\ne1}}
+ =\begin{cases}23r^2,&\lambda=1,\\575r^2,&\lambda\ne1.\end{cases}
+\end{aligned}
+$$
+
+These follow locally, without guessing the conductor from an apparent level. All finite ramification is tame, so the Artin conductor exponent is the codimension of inertia invariants. At $23$, both twisting characters are unramified and preserve the original invariant line, giving exponent $1$. At $r$, $\rho\otimes\lambda$ is unramified; nontrivial scalar quadratic inertia removes both invariant dimensions, giving exponent $2$. At $5$, $\lambda=1$ is unramified, while each of the other three primitive characters acts nontrivially on inertia, giving exponent $2$. All other exponents vanish. Equivalently, the finite conductor ideal of the Hecke character $\psi\cdot((\eta_r\lambda)\circ N_{K/\mathbb Q})$ is $r\mathcal O_K$ for $\lambda=1$ and $5r\mathcal O_K$ for $\lambda\ne1$: residue-field norms in unramified local extensions are surjective, so these tame characters survive pullback. The ideal norms are $r^2,25r^2$; multiplying by $|D_K|=23$ agrees with the displayed formula.
+
+Complex conjugation in the original representation has eigenvalues $1,-1$; a finite-order Dirichlet twist can only exchange them. Every function therefore retains archimedean factor $\Gamma_{\mathbb C}(s)$, with analytic conductor of size $\operatorname{cond}(\rho_r\otimes\lambda)(T+2)^2$ at height $T\ge1$. Primitive reduction also retains the actual local factors: $L_{r,\lambda,r}=1$ at $r$, and $(1-\eta_r(23)\lambda(3)23^{-s})^{-1}$ at $23$. The latter need not match the untwisted factor term by term, but the four-character average selects only $4\mid m$, where $\eta_r(23)^m=1$; the two averaged contributions still agree exactly. At $5$, both families still subtract the same $C_5/4$. The original representation's contribution at $r$ remains in the difference and cannot be dropped.
+
+**Which count suffices for selection at finite height?** Fix $1/2<\sigma<1$, $T\ge1$, and $X\ge2$, and set
+
+$$
+\begin{aligned}
+\mathcal R_X&=\{r:X<r\le2X,\ r\text{ prime},\ r\equiv7\pmod{40}\},\\
+N_{r,\lambda}(\sigma,T)
+ &=\sum_{\substack{L_{r,\lambda}(s)=0\\\sigma\le\operatorname{Re}s<1,\ |\operatorname{Im}s|\le T}}
+      m_{r,\lambda}(s),\\
+Z(X;\sigma,T)&=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+                         N_{r,\lambda}(\sigma,T).
+\end{aligned}
+$$
+
+These functions remain entire: the norm-pullback character has order dividing $4$ and cannot cancel the order-three character $\psi$. The count retains analytic multiplicities, and each auxiliary prime with a bad zero contributes at least $1$. Thus the number of bad primes is at most $Z(X;\sigma,T)$. The prime number theorem in a fixed residue class gives $\#\mathcal R_X\sim X/(16\log X)$. A sufficient finite-scale condition and one sufficient asymptotic target are, respectively,
+
+$$
+\begin{aligned}
+Z(X;\sigma,T)&<\#\mathcal R_X,\\
+Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
+\end{aligned}
+$$
+
+The first line ensures that at least one $r$ makes all four functions simultaneously nonzero throughout the specified region. If established, the second line would allow this selection for every sufficiently large $X$. For example, it would suffice to show, for each fixed $\sigma,T$, that $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$ with $\delta(\sigma)>0$; no such dihedral zero-density estimate is proved here. A bad-prime count of $o(X)$ alone does not suffice, since the candidate primes themselves number only about $X/\log X$. The parameter also matters: with conductor cap $Y=2300X^2$ for this family, a bound $O_{\sigma,T}(Y^\theta)$ automatically supplies the needed saving only for $\theta<1/2$; at $\theta=1/2$, a sufficient logarithmic saving is still required.
+
+The quantifiers fix the strip and height before choosing $X,r$. Given a hypothetical zero $s_0=\beta+i\gamma$ with $1/2<\beta<1$, choose $1/2<\sigma\le\beta$ and $T\ge\max\{1,|\gamma|\}$. If the selection condition holds, then $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$, while $L(s_0,\rho)=0$ gives $M_0(s_0)\ge1$. The same character average consequently yields
+
+$$
+\operatorname*{Res}_{s=s_0}
+ \bigl(\mathcal P_{\rho,5}-\mathcal P_{\rho_r,5}\bigr)
+ =-\frac{M_0(s_0)-M_r(s_0)}4
+ =-\frac{M_0(s_0)}4\ne0.
+$$
+
+This explains how to prevent cancellation; it does not yet exclude the zero. For the same selected $r$, one must still prove a prime-error bound making the difference holomorphic in $\operatorname{Re}s>1/2$, such as $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$, where $\Delta_r$ replaces $\rho_7$ by $\rho_r$ in the definition of $\Delta_7$. Selection for fixed $\sigma,T$ requires no single $r$ to handle all heights, and supplies neither uniform constants as $\sigma\downarrow1/2$ nor an effective least $r$. The selector in [@thm-ou-appb-twist-polar-bridge] concerns the Dirichlet family; the extension here needs the dihedral count and arithmetic error control for the same parameter.
+
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
