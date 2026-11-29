@@ -886,6 +886,16 @@ $$
 \left[\frac{67-2d}{69},\min\!\left(\frac{2d}{9},\frac{67+2d}{65}\right)\right].
 $$
 
+At a mass floor of $2\times10^8\,\mathrm{GeV}$, which energies rule out a crossing for the entire strong-coupling input interval? In log energy $t$, the adjacent edges of the two crossing intervals are $\ell=(11t_x-f)/10$ and $r=(67t_y+2f)/69$. Their slopes with respect to $a_3$ are $-1/20$ and $-8/69$, respectively. Over $0.117\le\alpha_s(M_Z)\le0.119$, the common gap runs from $T_L$, the value of $\ell$ at $\alpha_s(M_Z)=0.119$, to $T_R$, the value of $r$ at $\alpha_s(M_Z)=0.117$.
+
+For $T_L\le t\le T_R$, the minimum spread between the largest and smallest inverse couplings, taken over both the input and all allowed spectra, is exactly
+
+$$
+\min\left\{8(t-T_L),\frac{69}{8}(T_R-t)\right\}.
+$$
+
+When $k\le1$, the shortage of $L/R$ exposure gives the first term. When $k=2$, the shortage of $H/C$ exposure gives the second. To attain the corresponding bound, take the appropriate endpoint input, put the pairs in the limited sector at the mass floor, and tune the common mass in the other sector until two inverse couplings coincide. The two edge energies lie in $(1.77770,1.77772)\times10^{14}\,\mathrm{GeV}$ and $(4.14433,4.14434)\times10^{14}\,\mathrm{GeV}$, respectively. The bound peaks at $t=(64T_L+69T_R)/133$, at an energy in $(2.75782,2.75784)\times10^{14}\,\mathrm{GeV}$, where the minimum spread lies between $0.559102$ and $0.559103$. [Hand derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3708#issuecomment-7256485499)
+
 An interval is empty if its left endpoint exceeds its right endpoint. The two intervals first appear at $d=670/177$ and $d=201/52$. The first always ends at or below $3/5$, and the second always begins at or above $55/69$. The second at $d=9/2$ touches $z=1$ and then extends above it, where the $H/C$ pair switches from an $H$ Dirac block to a $C$ Dirac block. Every point of either interval is attained. Setting the normalized log masses of the two sets of pairs to $t-11|t-t_x|/k$ and $t-67|t-t_y|/(2j)$ gives exactly the exposures required, with all three inverse couplings above $8$ along the flow. For example, at a floor of $2\times10^8\,\mathrm{GeV}$ the two crossing intervals are approximately $[9.59\times10^{13},1.74\times10^{14}]\,\mathrm{GeV}$ and $[4.37\times10^{14},7.94\times10^{14}]\,\mathrm{GeV}$, alongside the isolated crossing at $z=0$. The largest floor for any crossing is about $3.13634\times10^9\,\mathrm{GeV}$. For a crossing strictly later than $z=0$ it is about $2.66178\times10^9\,\mathrm{GeV}$. In the fixed arc tower above, the two-loop inputs include the arc geometry. [Written derivation and rational interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3307#issuecomment-7250365538)
 
 ### Isospectral Dirac Operators: Vertex-Support Floor ($k \ge 3$) and Block Cholesky Construction
