@@ -410,6 +410,22 @@ $$
 The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$. The corresponding adjacency eigenvalues have magnitude less than $\sqrt{19}<2\sqrt5$.
 :::
 
+::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
+The six free generators of Chapter 14 give the six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
+
+Let $N_0=71644981210233326310635361499670402764$. For each of the first $6025$ even values of $N$ above $N_0$, a finite symmetric rational spectral measure has these properties. The two reflected windows carry exactly $8/N$ at each of $\pm2/5$. With those atoms fixed, the greatest compatible even count is $N_0+12050$. If both windows must be empty, the moments are compatible at $N_0$ and incompatible from $N_0+2$ onward.
+
+To perform the exact check, take $z=25x^2$. Remove the trivial and window atoms from the pushforward measure of total mass $N$. The remaining moment functional is
+
+$$
+L_N(z^j)=N25^jt_j-2\cdot900^j-16\cdot4^j,\qquad 0\le j\le53.
+$$
+
+Put $g=(64z-121)(64z-441)$. For each of the eight square-free products $w$ of $z$, $500-z$, and $g$, take the largest square moment matrix $L_N(wz^{i+j})$ with degrees at most $53$. All eight matrices are positive definite at $N_0+2$ and $N_0+12050$. Pairing the odd-multiplicity real roots in the closed gap and absorbing square factors expresses polynomials nonnegative on $[0,121/64]\cup[441/64,500]$ as weighted sums of squares within the original degree bound. Strict positivity places the moment vector in the interior of the moment-curve hull. This permits a representation by rational square nodes in the two interval interiors and rational weights. The matrices are affine in $N$, which gives feasibility between the checked endpoints. At the next even count the matrix for $(500-z)g$ has negative determinant, and its quadratic form in a negative direction stays negative for all greater $N$.
+
+This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether the girth condition forces nine graph eigenvalues into this window remains open.
+:::
+
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
 
 Volume V moves from finite arithmetic to the free rotation generators $S_5$. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
