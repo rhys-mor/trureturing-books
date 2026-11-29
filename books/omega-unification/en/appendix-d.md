@@ -40,6 +40,50 @@ $$
 
 For $S=\{0,1,3,6,9\}$ modulo $12$, the subset $T=\{0,3,6,9\}$ lowers the bound from four to three. There are readouts with a unique shared state of rank three. [Subset bound and explicit witness](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7233048570)
 
+### D.2.1 Four-Dimensional Fourier Readouts and Minimum Rank {#sec-ou-appd-four-site-readouts}
+
+**The four-dimensional Fourier pair (hand derivation).** For a shared state in four dimensions, use $F_4=(i^{jk}/2)_{j,k=0}^3$, with $p=\operatorname{diag}(\rho)$ and $q=\operatorname{diag}(F_4^*\rho F_4)$. For $u=(2,-1,2,-1)^T$ and $v=(4,i,-4,-i)^T$, the state $\rho=(uu^*+vv^*)/44$ gives
+$$
+p=(10,1,10,1)/22,\qquad q=(1,25,9,9)/44.
+$$
+This pair has a unique shared state, of rank two. For fixed $p$ in four dimensions, mixed states can therefore give a strictly larger set of second readouts than the convex hull of the pure-state readouts with that same $p$.
+
+Let $A$ be the Hermitian circulant with first row $(0,5+2i,2,5-2i)$. Then $F_4^*AF_4=\operatorname{diag}(c)$ for $c=(12,-6,-8,2)$. Put $S=\operatorname{diag}(3,18,3,18)+A$. Its blocks on the positive and negative eigenspaces of the two-step shift are
+$$
+\begin{pmatrix}5&10\\10&20\end{pmatrix},\qquad
+\begin{pmatrix}1&4i\\-4i&16\end{pmatrix}.
+$$
+Both blocks are positive semidefinite of rank one, and $u,v$ span the kernel. Every state $X$ realizing $p,q$ satisfies $\operatorname{tr}(SX)=3(p_0+p_2)+18(p_1+p_3)+c\cdot q=0$, so $X=UHU^*$ with $U=[u\ v]$. Equal diagonal entries at positions $0,2$ and $1,3$ force the real and imaginary parts of the off-diagonal entry of $H$ to vanish, respectively. The two remaining diagonal equations give $H=I_2/44$. If a convex combination of pure states with first readout $p$ gave $q$, each state with positive weight would attain zero for the nonnegative functional $\operatorname{tr}(SX)$. The only state in the kernel with that $p$ has rank two. [Exact four-dimensional counterexample](https://github.com/the-omega-institute/trureturing-books/issues/1657#issuecomment-7232238573)
+
+**Which first readouts give a gap?** Let $E=(p_0+p_2)/2$, $O=(p_1+p_3)/2$, $\delta_e=(p_0-p_2)/2$, and $\delta_o=(p_1-p_3)/2$. For the four-dimensional Fourier pair and fixed $p$, the mixed-state readouts extend strictly beyond the convex hull of pure-state readouts with that same $p$ exactly when
+$$
+EO>0,\qquad E\ne O,\qquad
+\left(\frac{\delta_e}{E}\right)^2+\left(\frac{\delta_o}{O}\right)^2<1.
+$$
+A zero entry restricts the state to a support of size at most three. The phase Gram maximum theorem in [Section 8.1](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction) then supplies a pure maximizer for every linear functional of the second readout.
+
+For fully supported $p$, a linear functional separating the two readout sets corresponds to a Hermitian circulant objective. The diagonal matrix with entries $p$ is strictly feasible. The dual slack $S$ adjusts only the diagonal, and optimal states are supported on $\ker S$. Slacks of ranks zero and three always permit a pure optimum. For rank one, the kernel condition gives a closed sum of vectors with lengths determined by $p$ and $S$. The same lengths form a closed planar polygon, giving the desired phases. For rank two, if diagonal unitary conjugation makes the slack real, take the real part of an optimal state. Its at most two real outer-product factors give the real and imaginary parts of a single vector with the same first readout.
+
+The even principal block and its Schur complement reduce the remaining rank-two slacks to the two eigenspaces of the two-step shift. The kernel has basis $(1,r,1,r)^T$, $(1,is,-1,-is)^T$ for nonzero real $r,s$. The opposite entries of the slack being equal forces $r^2,s^2$ to lie on the same side of $1$ or both equal $1$. When the squares coincide, every feasible first readout in the kernel admits a rank-one representative there. For distinct squares, $p$ determines the Hermitian coefficient matrix $\begin{pmatrix}a&z\\\bar z&b\end{pmatrix}$ in the kernel basis uniquely. A gap requires this matrix to be positive definite. Then $E=a+b$ and $O=r^2a+s^2b$ give $E\ne O$, and $E^2\ge4ab$, $O^2\ge4r^2s^2ab$, and $|z|^2<ab$ give the strict ellipse inequality. Conversely, inside this region take $a=b=E/2$ and choose distinct squares sufficiently close to $O/E$ with that mean. The diagonal equations give a positive definite coefficient matrix, and two rank-one blocks assemble into a slack with circulant off-diagonals. Its kernel contains exactly one optimal state at this $p$, of rank two. [Full derivation of the criterion](https://github.com/the-omega-institute/trureturing-books/issues/1663)
+
+**Minimum rank for prescribed readouts (hand derivation).** Write the state as $XX^*$ with rows $x_0,\ldots,x_3$ in $X$. Set $A=x_0+x_2$, $B=x_0-x_2$, $C=x_1+x_3$, and $D=x_1-x_3$. The four Fourier vectors are $(A+C,B-iD,A-C,B+iD)/2$. Write $a,b,c,d$ for the squared norms of $A,B,C,D$. For given $p,q$, search over $a$ alone, with $b=2(p_0+p_2)-a$, $c=2(q_0+q_2)-a$, and $d=2(p_1+p_3)-c$. All four numbers must be nonnegative. Write
+
+$$
+g=(p_0-p_2,\ q_1-q_3,\ p_1-p_3,\ q_0-q_2),\qquad m=(ab,bd,dc,ca).
+$$
+
+The $g_j$ are real overlaps along the cycle $A,B,D,C,A$, with an extra factor $i$ on the second edge. Every realization satisfies $g_j^2\le m_j$. If a norm vanishes, removing that vertex and its incident edges leaves paths on which phases can be assigned one edge at a time. The inequalities then suffice for a pure state.
+
+If $abcd>0$, the phase differences for a pure state cancel around the cycle, leaving the second edge's factor $i$. Thus a pure state exists exactly when some choice $\epsilon_j\in\{-1,1\}$ satisfies
+
+$$
+\prod_{j=1}^4\bigl(g_j+i\epsilon_j\sqrt{m_j-g_j^2}\bigr)=i\,abcd.
+$$
+
+Divide each factor by $\sqrt{m_j}$ and multiply the second by $-i$ to recover the successive phase ratios. Invert the sums and differences to obtain the $x_j$.
+
+When $abcd>0$, denote $g_j/\sqrt{m_j}$ in order by $r,w,t,s$. Regard the complex vectors as real vectors. Along $B,A,C$, the two known normalized inner products put the normalized $B,C$ inner product in the interval with center $rs$ and half-width $\sqrt{(1-r^2)(1-s^2)}$. Along the other path, the normalized $B,-iD$ inner product is $w$, so the normalized $B,D$ inner product can range over $[-T,T]$, where $T=\sqrt{1-w^2}$. Combining this with the known $C,D$ inner product $t$ gives the $B,C$ interval $[-M,M]$, with $M=1$ if $|t|\le T$ and $M=T|t|+|w|\sqrt{1-t^2}$ otherwise. The endpoint is the maximum of $ht+\sqrt{(1-h^2)(1-t^2)}$ over $|h|\le T$. If the intervals intersect, one can place $B,D$ in real dimension four, then place $C$ and $A$ in that space. This gives a witness in complex dimension two. The minimum rank is one if some $a$ passes the pure-state test, using the edge inequalities for a zero norm and the phase product for positive norms. Every other feasible pair has minimum rank two. If no $a$ passes a feasibility test, the pair is infeasible. [Interval endpoints and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/1667)
+
 ## D.3 Exact Pure-State Radius on Three Sites {#sec-ou-appd-three-site-radius}
 
 Fix positive coordinate probabilities $p_1,p_2,p_3$ on three sites of $\mathbb Z_d$, with zero probability elsewhere. Let $R$ be the smallest Euclidean distance from the uniform Fourier probability vector $u$ to a pure state's Fourier readout $q$ at these fixed probabilities. Label the edges around the triangle and set $A=\sqrt{p_1p_2}$, $B=\sqrt{p_2p_3}$, $C=\sqrt{p_3p_1}$. In a progression, site 2 is the midpoint. Write $T=\max(0,2\max(A,B,C)-A-B-C)$.
