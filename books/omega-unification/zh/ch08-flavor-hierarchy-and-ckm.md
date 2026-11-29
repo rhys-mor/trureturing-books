@@ -392,11 +392,20 @@ $$
 
 固定整对质量矩阵后，若 $0<\theta<\pi/2$，最小破缺等于 $F$ 当且仅当顶底平面的法线同时落在 $A,B$ 的核中。取等时，两条顶线各占两个轮换坐标，并且两线偏角之和恰为 $d$。若两线只共用一个坐标，最近轮换线相同会迫使 $\theta<d$，最近轮换线不同则会迫使 $\pi/2-\theta<d$。因此它们共用同一个坐标平面。对谱简单的部门，谱隙估计取等还要求最轻质量线本身是轮换本征线，只能取该平面的法线。秩一部门自动湮灭法线。两谱均简单时，等号条件化为 $|V_{ud}|=1$。若 $|V_{ud}|<1$，最小破缺严格大于 $F$。[等号判据与定量裕量的推导](https://github.com/the-omega-institute/trureturing-books/issues/1875)
 
-**秩一端点的共轭相位。** 在顶底平面取正交单位向量 $t,v$，令 $n$ 为单位法线。设 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$，并用 $P_x=xx^*$ 表示单位向量 $x$ 的投影。取 $A_\varepsilon=P_t+\varepsilon P_c$、$B_q=P_b+(2/5)P_{\cos z\,s+q\sin z\,n}$，其中 $|q|=1$。在 $\varepsilon=0$ 时，让法线乘以 $\bar q^2$ 的共同酉变换将 $B_q$ 送到 $B_{\bar q}$，并保持 $A_0$。当 $0<\varepsilon<1$ 时，两组 CKM 矩阵的平方模仍逐项相等，有向四元积 $J=\operatorname{Im}(V_{cs}V_{tb}\overline{V_{cb}V_{ts}})$ 则随共轭变号。
+**秩一端点的共轭相位。** 在顶底平面取正交单位向量 $t,v$，令 $n$ 为单位法线。设 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$，并用 $P_x=xx^*$ 表示单位向量 $x$ 的投影。取 $A=P_t+\varepsilon P_c$、$B_q=P_b+hP_{Cs+qSn}$，其中 $C=\cos z$、$S=\sin z$、$|q|=1$。在 $\varepsilon=0$ 时，让法线乘以 $\bar q^2$ 的共同酉变换将 $B_q$ 送到 $B_{\bar q}$，并保持 $A_0=P_t$。当 $0<\varepsilon,h<1$ 时，两套质量平方谱均为简单谱。将 $q$ 换为 $\bar q$ 会逐项共轭 CKM 矩阵，保留全部九个模平方，同时反转 $J=\operatorname{Im}(V_{cs}V_{tb}\overline{V_{cb}V_{ts}})$ 的符号。直接计算重叠可得 $J=-(432/3125)CS\operatorname{Im}q$。
 
-能读出这个符号的共同酉不变量多项式，按两套厄米质量平方阵的实坐标计，最低总次数为六。由迹生成定理，逐次齐次的不变量是迹词乘积的线性组合。长度至多五的二字母词至少有一个字母出现至多两次，反读等于循环移位，故其迹为实数。长度六的 $A^2B^2AB$ 则可读出虚部。对三阶矩阵，展开对易子的三次幂并取迹，得到 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=\det[A,B]/(2i)$。对按递增顺序排列的简单谱，Jarlskog 恒等式给出 $\det[A,B]/(2i)=\Delta_A\Delta_B J$，其中 $\Delta_A,\Delta_B$ 分别为两套谱的三个正谱隙之积。
+能读出这个符号的共同酉不变量多项式，按两套厄米质量平方阵的实坐标计，最低总次数为六。由迹生成定理，逐次齐次的不变量是迹词乘积的线性组合。长度至多五的二字母词至少有一个字母出现至多两次，反读等于循环移位，故其迹为实数。长度六的 $A^2B^2AB$ 则可读出虚部。对三阶矩阵，展开对易子的三次幂并取迹，得到 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=\det[A,B]/(2i)$。对按递增顺序排列的简单谱，Jarlskog 恒等式给出 $\det[A,B]/(2i)=\Delta_A\Delta_B J$，其中 $\Delta_A,\Delta_B$ 分别为两套谱的三个正谱隙之积。此处两套谱分别为 $(0,\varepsilon,1)$ 与 $(0,h,1)$，因此
 
-例如取 $\varepsilon=1/7$、$\tan(z/2)=1/5$，$q=i$ 给出 $J=-5184/105625$ 和 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$，$q=-i$ 给出相反的值。若倾角随开隙一起趋零，取 $\tan(z/2)=(\sqrt{389}/25)\varepsilon$，则六次迹的虚部首项为 $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$。两个小因子分别来自上型轻谱隙和倾角。[迹生成定理](https://doi.org/10.1016/0001-8708(76)90027-X) · [共轭相位算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+$$
+W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
+    =\varepsilon(1-\varepsilon)h(1-h)J .
+$$
+
+例如固定 $h=2/5$，取 $\varepsilon=1/7$、$\tan(z/2)=1/5$，$q=i$ 给出 $J=-5184/105625$ 和 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$，$q=-i$ 给出相反的值。若倾角随开隙一起趋零，取 $\tan(z/2)=(\sqrt{389}/25)\varepsilon$，则六次迹的虚部首项为 $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$。两个小因子分别来自上型轻谱隙和倾角。[迹生成定理](https://doi.org/10.1016/0001-8708(76)90027-X) · [共轭相位算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
+若也让下型轻谱隙随 $h$ 趋零，$h=0$ 或 $z=0$ 时，$q$ 与 $\bar q$ 给出相同的矩阵对。再加上 $\varepsilon=0$ 时的共同酉等价，任意固定的 $C^3$ 共同酉不变量在两组矩阵之间的读数差便在三个坐标平面上都为零。该不变量定义在秩一端点的开邻域上，沿三个参数依次用微积分基本定理，得到联合界 $O(|\varepsilon h z|)$，且对单位圆上的 $q$ 一致成立。
+
+当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$ 时，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
 **接近正交且上型轻块近等对角时（手工推导）。** 取正交端点的上、下型重线 $e_0,e_1$ 和顶底平面法线 $e_2$ 为单位基。把下型参考质量基在平面内朝上型重线转过 $\mu\varepsilon$（$\mu>0$）。除去共同因子 $\varepsilon$，记两个秩一轻块的非对角元为 $C,S$，上型对角元为 $p,p_2$，下型在 $e_0$ 上的对角元为 $v$。两轻块有界且耦合模有正下界。平方成本为非对角元模平方之和除以 $\varepsilon^2$，每对指标只计一次。令 $q=|C|^2$、$\ell=(p-p_2)/\varepsilon^{3/2}$，再用
 
@@ -671,15 +680,6 @@ $$
 
 将试探基代回两部门的原矩阵，可独立取得上界。对保留法线的基，则在二维平面内用加权成本给下界、用实旋转给上界。在表 2 的中心输入与 $\varepsilon=1$ 处，有理区间夹定 $D_{\mathrm{plane}}-D_*$ 约为 $1.124926\times10^{-7}$，二阶近似约为 $7.558872\times10^{-8}$。实际收益超出二阶近似的量介于 $3.690385\times10^{-8}$ 与 $3.690390\times10^{-8}$ 之间。这个双侧界使用中心输入。[二阶推导与整盒横向下降](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [有限尺度区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247212092)
 
-**两套轻谱隙同时闭合时的共轭相位（手工推导）。** 固定顶底夹角，在实正交标架 $(t,v,n)$ 中取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$ 和 $c=(4v+3n)/5$。记 $P_x=xx^*$，令 $A=P_t+\varepsilon P_c$、$B_q=P_b+hP_{Cs+qSn}$，其中 $C=\cos z$、$S=\sin z$、$|q|=1$。当 $\varepsilon=0$ 时，固定 $t,v$ 并将 $n$ 乘以 $\bar q^2$ 的共同酉变换把 $q$ 送到 $\bar q$。当 $h=0$ 或 $z=0$ 时，两组矩阵分别相同。因此，从秩一端点的开邻域上取任意固定的 $C^3$ 共同酉不变量，其共轭相位读数之差在三个坐标平面上都为零。沿三个参数依次应用微积分基本定理即得联合界 $O(|\varepsilon h z|)$，且在单位圆上对 $q$ 一致成立。
-
-当 $0<\varepsilon,h<1$，两套质量平方谱均为简单谱。把 $q$ 换为 $\bar q$ 会逐项共轭 CKM 矩阵，保留全部九个模平方，同时反转 $J=\operatorname{Im}(V_{cs}V_{tb}\overline{V_{cb}V_{ts}})$ 的符号。直接计算重叠得 $J=-(432/3125)CS\operatorname{Im}q$，而对易子行列式给出
-$$
-W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
-    =\varepsilon(1-\varepsilon)h(1-h)J .
-$$
-因此，当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
-
 **正交端点附近，首阶取优的平面仍有高阶代价（手工推导）。** 取端点重线的单位向量 $e_0,e_1$ 与平面单位法线 $e_2$。将下型参考质量基在顶底平面内转向上型重线，使夹角为 $\pi/2-\mu\varepsilon$，并令归一次重谱为 $a\varepsilon,b\varepsilon$，其中 $\mu,a,b>0$。当两轻块的首阶非对角元均非零，且首阶最优分角在两侧都为正时，平面最优破缺 $D_{\mathrm{plane}}$ 与全基最优破缺 $D_*$ 有相同的首阶系数。平衡两部门的平方破缺后，偏转法线的二次代价为正，而轻块的非对角元可以产生线性变化。原基中 $O(\varepsilon^2)$ 的偏转因而能给出 $O(\varepsilon^3)$ 的破缺改进。若三阶系数消失，将分角的漂移计入法线方向的变分后，仍得到严格为正的五阶系数。因而在这两个轻块与内点分角的条件下，对充分小的正 $\varepsilon$，固定平面总会高估最小破缺。[五阶系数的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7239062129)
 
 例如取 $\mu=a=b=1$，端点次重线由 $c=(e_1+e_2)/\sqrt2$、$s=(e_0+i e_2)/\sqrt2$ 张成。两侧在首阶各分一半偏角，但 $D_{\mathrm{plane}}-D_*=(\sqrt3/16)\varepsilon^3+O(\varepsilon^4)$。[匹配上下界、三阶消失条件与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1983#issuecomment-7238976867)
@@ -795,7 +795,20 @@ $$
 
 ## 8.4 正向夸克混合重构、最小定向耦合与跨零点刚性 {#sec-ch08-ckm-reconstructions}
 
-在排清了五类朴素禁行路线之后，十九点球壳的弧相位与边界端口究竟能走多远？四组精确的正向构造给出了清晰回答，同时也顺手量出了跨零点刚性的极限尺度。
+清楚界定输入，才能判断壳层弧相位与边界端口重构了什么。即使知道共同左手代空间上所有实线性组合 $xA+yB$ 的谱，并另外给定带符号的 $J$，三代混合仍可能有两个解（手工推导）。取 $A=H_u$、$B=H_d$，两套质量平方谱都非简并，并按递增排序。在 $A$ 的本征基中，组合谱确定 $B$ 的对角元，并固定三个非对角模平方 $q=(|B_{23}|^2,|B_{31}|^2,|B_{12}|^2)$ 的两道独立线性约束。记 $z=B_{12}B_{23}B_{31}$。沿这条直线，$\operatorname{Re}z$ 由 $\det B$ 给出，$\operatorname{Im}z$ 由 $J$ 和下型谱隙给出。只需再指定任意一个 CKM 模平方，便能定出在线上的位置，因为下型谱投影是 $B$ 的二次多项式，其第 $i$ 个对角元随 $q_i$ 严格线性变化。 设 $P_i$ 为 $A$ 的本征线投影。取共同复厄米空间上的加权边配对，闭环量就是 $z=\operatorname{tr}(P_1BP_2BP_3B)$。 [投影闭环与双解的推导](https://github.com/the-omega-institute/trureturing-books/issues/1849#issuecomment-7250709936)
+
+例如取
+
+$$
+A=\operatorname{diag}(1,2,3),\qquad
+B_t=2I+\begin{pmatrix}
+0&\sqrt t&-i\sqrt{1-2t}\\
+\sqrt t&0&\sqrt t\\
+i\sqrt{1-2t}&\sqrt t&0
+\end{pmatrix}.
+$$
+
+对 $0\le t\le 1/2$，两套质量平方谱均为 $(1,2,3)$，组合 $xA+yB_t$ 的三个本征值恒为 $2(x+y)$ 及 $2(x+y)\pm\sqrt{x^2+y^2}$。直接计算得 $J=t\sqrt{1-2t}/2$ 与 $|V_{tb}|^2=(1-t)/2$。于是 $t=3/14$ 和 $t=3/7$ 给出同一个正 $J=3/(14\sqrt{7})$，而 $|V_{tb}|^2$ 分别为 $11/28$ 和 $2/7$。这是对重构输入的信息量检验。壳层模型仍须解释由什么作用选定这些输入。下面四组构造逐一给出校准所用的味系数或边界数据，并检验其跨零点刚性。
 
 ### 8.4.1 六面电弱单态、二十八圈镜像三角与跨七零点有理响应
 

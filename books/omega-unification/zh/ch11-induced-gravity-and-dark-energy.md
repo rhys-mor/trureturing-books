@@ -288,7 +288,17 @@ $$
 
 一阶驻定处，牛顿倒数等于质量加权的对数项，二次发散部分不作贡献。取 $c=10^{-122}$，对 #11661、#11934、#12207，满足匹配和一阶驻定的有限有符号测度在 $(0,1]$ 上的总变差下确界依次约为 $316387.026$、$328912.837$、$315973.947$，三者均不取到。允许 $x=0$ 后，每个谱都有唯一的四点最优解，其中零截止的权重为负。Arb 区间证书同时核对矩条件与对偶函数的四个接触值，并验证其余各处的绝对值严格小于一。达到对偶下界要求测度集中在这四点。四个矩向量线性无关，因而矩条件唯一确定权重。把零截止移到趋于零的正截止，再用五个固定正截止的独立矩向量修正矩残差，修正权重趋于零，故两种定义域给出相同下确界。[五个截止矩的精确修复](lean:D5/S3/Topology/Measures/AtomicMomentRepair.exists_exact_moment_repair) · [总变差与取到性的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/1963#issuecomment-7240332362)
 
-若三条谱必须共用一组截止位置和权重，正负项需要抵消到什么程度？仍在电弱对称原点取零裸项和无隐场，同时要求三个零点的 $K=1$、$W=10^{-122}$、$DK=DW=0$。一组有 $13$ 个正截止位置的归一化有符号测度能精确满足全部条件。它的总变差约为 $2.022\times10^9$。反过来，把三条谱的读数组成同一个对偶函数，在全截止区间控制其绝对值，可得任何共同测度的总变差都超过 $1.9658\times10^9$。因此，即使取三条谱分别标定时最大的最优代价，共同标定的代价仍超过它的 $5976$ 倍。[共同权重及全区间下界](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7245635148)
+三条谱共用一组截止位置与权重。仍在电弱对称原点取零裸项和无隐场。令 $r$ 为共同尺度因子，$D=r\,d/dr$。在下述谱线条件下，对任意整数 $N\ge1$，可从 $(0,1)$ 的任意非空开子区间内选取至多 $6(N+1)+1$ 个有理截止位置，使同一归一化有符号测度在 $r=1$ 对三条谱给出 $K=1$、$W=10^{-122}$，且 $D^jK=D^jW=0$（$1\le j\le N$）。由 $C=W/K^2$，曲率也同时驻定到第 $N$ 阶。
+
+**手工推导。** 对校准行的任一线性关系求一次对数导数，换元 $t=1/x$ 后乘以 $t^2$，原热核积分便化成按质量平方分组的指数多项式。沿 $t\to\infty$ 依次抽出最慢衰减的指数，得到每组的多项式系数恒为零。若在合并同质量项后，每条谱各有两条本谱独有的正质量线，且两线上均有 $g\ne0$、$\alpha/(zg)$ 互异，则每条线都给出本谱的真空多项式等于牛顿多项式乘以一次单项式后的常数倍。两种比例不同，故这两个多项式都为零。全部校准行连同归一化由此线性无关。由有理点的稠密性，可在所选区间内取有理节点使评估矩阵可逆。固定三谱的研究说明报告了上述谱线条件。 [谱线条件与驻定构造](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7250406586) · [固定可见谱的质量平方区间算法](https://github.com/the-omega-institute/trureturing-experiments/blob/53b87f9bd8d5b6ab5dfa6f02dfdf10351a556a59/experiments/ch39-omega-research/replay/ch39-cutoff-total-variation-attainment.py#L268)
+
+取测度支撑于 $x\in(0,1]$，固定的抵消预算给驻定阶设定上限。记 $A_i=\sum_k|\alpha_{ik}|$，任何实现第 $N$ 阶的共同测度对每条谱 $i$ 都满足 $\|\mu\|_{\rm TV}\ge 2\pi(N+1)/A_i$。令 $t=1/r$，将 $tK_i(1/t)$ 用 $\eta=(t-1)/(t+1)$ 写到单位圆盘上。在 $\operatorname{Re}t>0$，热核积分与 $x\le1$ 将函数模控制在 $A_i\|\mu\|_{\rm TV}/(2\pi)$ 以内。驻定条件使前 $N+1$ 个泰勒系数为 $1,2,\ldots,2$，非负 Fejér 核的加权和为 $N+1$，给出所需下界。把《OMEGA 数学》的截断系数换成 $\log r=0$ 处的实热核导数除以阶乘，圆盘坐标复合保留齐次消失的阶数。Fejér 平均在此控制解析函数的圆周值，半平面的模界由本节的热积分给出。 [《OMEGA 数学》§8.1 的射流](https://github.com/the-omega-institute/trureturing-books/blob/265384e74068a7b43938443a5052bfb37dc7e03b/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring) · [§10.1 的非负平滑核](https://github.com/the-omega-institute/trureturing-books/blob/265384e74068a7b43938443a5052bfb37dc7e03b/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#sec-ch10-flat-fourier-pathology) · [热核换元与 Fejér 估计](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7250406586)
+
+对于一阶驻定，十三点构造的总变差约为 $2.022\times10^9$。把三条谱的读数组成同一个对偶函数，在全截止区间控制其绝对值，可得任何一阶共同测度的总变差都超过 $1.9658\times10^9$。共同标定的代价超过逐谱最优代价中最大者的 $5976$ 倍。 [共同权重及全区间下界](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7245635148)
+
+若三条谱的物理质量标尺共同偏移，这组双驻定还能保护牛顿标定吗？固定上述十三点的权重与相对布局，把所有平方质量乘以 $e^\lambda$，再把所有截止 $x$ 乘以 $e^t$，保持外部 $M_P$ 固定。记 $s=t-\lambda$，原谱在共同截止位移 $s$ 处的读数为 $K_i(s),W_i(s)$。新的读数分别为 $e^\lambda K_i(s)$ 与 $e^{2\lambda}W_i(s)$。当 $0<\lambda\le10^{-26}$、$|s|\le10^{-12}$ 且 $t\le0$ 时，任何共同截止重标都不能恢复三条谱的精确牛顿标定。即使允许在该邻域内选最好的 $t$，最大牛顿误差 $\max_i|e^\lambda K_i(s)-1|$ 的最小值仍介于 $0.01803(e^\lambda-1)$ 与 $0.01804(e^\lambda-1)$ 之间。若 $-10^{-26}\le\lambda<0$，最小值恰为 $1-e^\lambda$，在 $t=\lambda$ 处达到。
+
+**手工推导与区间计算。** 双驻定给出 $K_i(s)=1-A_i(s)s^2/2$。由三谱的二阶导数及整段三阶导数界，$A_i(s)$ 依次落在 $(1.48752613,1.48752616)$、$(1.54050822,1.54050824)$、$(1.48593329,1.48593332)$。对后两谱，消去共同的 $s^2$ 项即得最大误差至少为 $(A_2-A_3)(e^\lambda-1)/(A_2+A_3)$。选 $s=-\sqrt{4(1-e^{-\lambda})/3.02644}$ 给出上界，且始终满足截止上限。整段内各 $W_i''<-4.8\times10^{-8}$。因此对 $10^{-114}\le\lambda\le10^{-26}$，若重标后最大牛顿误差不超过 $0.019(e^\lambda-1)$，便必有 $s^2>0.63\lambda$，三条真空读数全部转负。此处保持固定的一圈谱形和有符号权重，检验的是共同质量标尺的局部漂移及单一共同截止的补偿能力。 《OMEGA 数学》§7.1.1 的二阶射流给出复合展开的系数。从同一十三节点系统解出的权重出发，对每条实谱在中心计算二阶导数，在 $|s|\le10^{-12}$ 上包住三阶导数，将这些界代入积分余项，便得到上面的 $A_i$ 区间和 $W_i^{\prime\prime}$ 上界。 [十三节点权重、三谱导数及区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7250712017)
 
 第 $11431$ 枚零点由规范与味窗口选出，未参与这组三谱的引力标定。保持十三个截止和权重，在该枚的可见谱上得到 $K\approx1.15794$、$W\approx-1.96462\times10^{-7}$、$DK\approx-1.44554$、$DW\approx1.32206\times10^{-6}$，四项均失配。原三谱的矩方程已唯一确定这十三个位置的权重。在原位置之外增加四个正截止，并把第四条谱也纳入标定，十七项约束可以同时精确满足，这组新权重的总变差约为 $1.0654\times10^{12}$。[味候选的独立预测与四谱重新标定](https://github.com/the-omega-institute/trureturing-books/issues/2809#issuecomment-7245668463)
 
@@ -560,7 +570,22 @@ $$
 
 在仅要求两条匹配方程和权重归一化时，正的导数下界仍允许翻号距离任意大。在小 $x$ 处，无质量层给出 $k(x)\sim x/(12\pi)$、$w(x)/k(x)\sim93x$。质量间隙使正质量层的修正呈指数衰减。对 $c=10^{-122}$，方程 $w(x_*)/k(x_*)=c$ 在 $c/186<x_*<2c/93$ 有单根。取两个节点 $x,y$，令权重为 $(p,1-p)$，其中 $p=(1-k(y))/(k(x)-k(y))$，即精确匹配 $K=1$。对充分小的 $y>0$，隐函数定理给出精确匹配 $W=c$ 的 $x=x(y)\to x_*$。负权趋于有限值 $1-1/k(x_*)$。在任意固定的独立对数位移盒内，负权的真空贡献一致趋零，正权贡献则有严格正的最小值。这族布局有量级为 $1/c$ 的共同有限总变差上界。这样的预算仍可能容许任意大的翻号半径。
 
-若布局另有共同标度驻定，则真空读数沿共同标度的导数为零，故 $aJ_+\le bJ_-$，其中 $J_-$ 是负权节点的加权平方和。下调正权、上调负权时有 $W(t)\le(bJ_+e^{-2t}-aJ_-e^{2t})/2$，故任意 $t>\tfrac12\log(b/a)$ 都给出 $W<0$。若设普朗克上限，只下调正权节点，对 $t>\log(b/a)$ 仍有 $W<0$。两种变形中的 $K(t)$ 都是解析函数，且 $K(0)=1$，故任意位于上述范围的开时间区间都包含曲率为负的点。
+只要求共同缩放的真空斜率为零时，$aJ_+\le bJ_-$，其中 $J_-$ 是负权节点的加权平方和。下调正权截止并上调负权截止，$W(t)\le(bJ_+e^{-2t}-aJ_-e^{2t})/2$，故 $t>\tfrac12\log(b/a)$ 就能翻负。若须遵守普朗克上限，只下调正权截止，$t>\log(b/a)$ 仍足够。两条路径上的 $K(t)$ 均为实解析函数且 $K(0)=1$，所以任一达到上述条件的开时间区间都含有 $K(t)\ne0$、曲率为负的点。
+
+**手工推导。** 同时要求牛顿与真空驻定，可使翻号位移的上界与目标值 $c$ 成正比，比例由可见谱控制。沿用三枚可见谱、零裸项和无隐场。取共用的有限归一有符号截止测度，在三谱均满足 $K=1$、$W=c=10^{-122}$、$DK=DW=0$。热核递推给出 $k-Dk=-(2\pi)^{-1}\sum_{z_k>0}\alpha_k z_k E_1(z_k/x)$。无质量项恰好消去，且 $u^2E_1(u)\le ue^{-u}\le1/e$。因此 $|k-Dk|\le M_ix^2$，其中 $M_i=(2\pi e)^{-1}\sum_{z_k>0}|\alpha_k|/z_k$。对每一谱积分，$K_i-DK_i=1$ 给出 $J\ge1/M_i$，无需预设总变差上限。
+
+在每条谱上，正权部分贡献了绝对真空斜率总量的一半，故至少为 $aJ/2$。由 $\sum_k|g_k|=1606$、$Dw\ge ax^2$ 及 $ue^{-u}\le1/e$，有 $|D\log(Dw)|<12$。只把正权截止乘以 $e^{-t}$，沿途向下的真空斜率至少为 $(aJ/2)e^{-12t}$。因此取 $t=3c/(aJ)$，只要 $e^{-12t}>2/3$，三个真空读数就同时翻负。沿途任一谱的牛顿偏差至多为 $32t\sqrt{TJ}$，这里用到了 $L^2\le TJ$。
+
+对 $t>0$，真空读数还可从初始正权斜率 $S_i=\int Dw_i(x)\,d\mu^+(x)$ 得到双边界。沿途斜率的大小在 $S_i e^{-12s}$ 与 $S_i e^{12s}$ 之间（$0\le s\le t$）。由 $W_i(0)=c$ 积分得到
+
+$$
+1-\frac{S_i}{12c}(e^{12t}-1)\ \le\ \frac{W_i(t)}{c}\ \le\
+1-\frac{S_i}{12c}(1-e^{-12t}).
+$$
+
+离散布局的 $S_i$ 是正权节点处 $Dw_i$ 的加权和。取 $k-Dk$ 对应于在对数尺度射流中用常数项减去一次项。有限位移的界则来自本节对实热核斜率的积分。 [《OMEGA 数学》§7.1.1 的射流运算](https://github.com/the-omega-institute/trureturing-books/blob/265384e74068a7b43938443a5052bfb37dc7e03b/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [单侧翻号的实分析推导](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7250406906)
+
+采用谱区间计算报告的 $M_{12207}<3.43\times10^{10}$，上述位移 $t=3c/(aJ)$ 小于 $2.09\times10^{-112}$。若总变差 $T\le10^{10}$，三条牛顿读数沿途均满足 $|K-1|<3.61\times10^{-111}$，曲率随真空读数一同翻负。上文的十三点共同标定满足这个总变差条件。这里沿固定权重的形变允许牛顿读数在上述误差内移动。所有位移按 $\log x=2\log(Q/M_P)$ 计。 [十三点节点、权重方程与总变差证书](https://github.com/the-omega-institute/trureturing-books/issues/2798#issuecomment-7245635148) · [可见谱输入算法](https://github.com/the-omega-institute/trureturing-experiments/blob/53b87f9bd8d5b6ab5dfa6f02dfdf10351a556a59/experiments/ch39-omega-research/replay/ch39-cutoff-total-variation-attainment.py#L268)
 
 这三枚固定谱的无条件曲率灵敏度也严格为正。令 $s$ 为 $H(x)=Dw(x)-2cDk(x)$ 的唯一正零点。正质量层使 $s>x_*$。用 $(j-1)E_j(u)+uE_{j-1}(u)=e^{-u}$ 可把判断化为 $x_*$ 处的指数小余项。一个质量小于 $57\kappa$ 的带荷重层压倒质量均大于 $96\kappa$ 的负普罗卡贡献。令 $q=w(s)/k(s)>c$，小截止段和其余正轴上的估计给出 $|w(x)-qk(x)|\le50|H(x)|$。按带号权求和即得 $S_C\ge(q-c)/50>0$。这个下界可以比 $c$ 小一个指数因子。[完整推导与谱校验](https://github.com/the-omega-institute/trureturing-experiments/blob/d59dc6b6a7e2877bc0181d62646a02180e34a09a/experiments/ch39-omega-research/replay/ch39-independent-cutoff-sensitivity.md)
 
