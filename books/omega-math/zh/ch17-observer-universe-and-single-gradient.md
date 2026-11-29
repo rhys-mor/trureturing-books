@@ -50,6 +50,8 @@ $$
 
 给出有限转移表后，可以直接检查第三项。从所有允许初态组成的有序状态对出发，用广度优先搜索逐对枚举动作。动作在两边都合法且读数相同时，先比较单步代价。两边代价相同，就把尚未访问的后继对放入队列，并记录到达它的前驱和动作。若代价不同，沿前驱记录重建动作词，再接上当前动作。到达这一步前每条记录的边都具有相同代价，所以这两次执行在最后一步首次得到不同的累计代价。若队列耗尽，每条可达同步边都已经检查，档案时钟可以恢复。
 
+设两个允许初态各有同一动作的自环，两边都给出读数 $0$，但代价分别是 $0$ 和 $1$。执行一步就留下相同的档案，累计代价却不同。后继对正是队列初始化时已标记为访问过的初态对。先比较代价才能找到这个反例，访问标记只用于决定是否再把后继对放入队列。
+
 在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="有限维可观测克雷洛夫子空间的严格增长次数界与永久稳定性" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}

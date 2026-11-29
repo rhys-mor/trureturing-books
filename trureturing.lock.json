@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "5ad2c386f72d1b7f2996b499ab79ac4d1c9d97ea",
-  "pinned_at": "2026-11-29T01:02:48Z",
+  "pinned_at": "2026-11-29T01:23:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -30947,6 +30947,19 @@
       "statement_id": "sha256:1c213b74a781d946fe79b6b4b2c3478f5dfbeec368cda042fafce785769e637b",
       "line": 48,
       "signature": "lemma Data.exists_isFrobPacking {n : _ → ℕ} (hn : ∀ σ, D.nominalWeight σ ≤ n σ ∧ n σ ≤ D.nominalWeight σ + D.x ^ 42) (hp : p.Prime) (h : chiK P.d p ≠ 1) : ∃ i y, IsFrobPacking p n i y ∧ let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertCoefficient.norm_coeff_le_of_deriv_inert_coefficient": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertCoefficient",
+      "name": "norm_coeff_le_of_deriv_inert_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:e9a48f7c5d7103475fb60981d26b203673208ff6ab95b4dfe7e20137bc2c1428",
+      "line": 137,
+      "signature": "theorem norm_coeff_le_of_deriv_inert_coefficient {p Q : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hQ : Q + 1 = p ^ 2) {ϖ : ℂ_[p]} (hπ : ‖ϖ ^ Q‖ ^ 2 = (p : ℝ)⁻¹ ^ 2) {m n Z μ : ℂ_[p]⟦X⟧} (hn : d⁄dX n ∈ seriesToCp.range) (hw : d⁄dX Z ∈ seriesToCp.range) (hZ : ∀ j, ¬ Q ∣ j → coeff (j + 1) Z = 0) (hm : d⁄dX m = n * d⁄dX Z) (hμ : μ = (ϖ ^ (p + 1) / p)⁻¹ • rescale ϖ (congruencePart Q (p + 1) m)) : ‖coeff (p + 1) μ‖ ≤ 1 ∧ ‖coeff (p + p ^ 2) μ‖ ≤ 1 ∧ (ϖ ^ Q)⁻¹ • (μ - coeff (p + 1) μ • X ^ (p + 1) - coeff (p + p ^ 2) μ • X ^ (p + p ^ 2)) ∈ seriesToCp.range",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
