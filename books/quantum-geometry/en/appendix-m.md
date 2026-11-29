@@ -381,6 +381,48 @@ $$
 
 The same $W_H$ therefore controls the total defect unconditionally; a finite table containing no multiple or off-line zeros does not make the total defect vanish. The algebra, reflected summation and truncation comparison are manual derivations, not separately checked in Lean; no matching distance upper bound is supplied.
 
+**A faster tail for the localization defect (manual derivation).** The two components of the total defect need not share the same truncation budget. Still assuming neither RH nor simplicity, put
+
+$$
+\mathcal D_{\mathrm{off}}(H):=D_{\mathrm{off}}-D_{\mathrm{off},H}
+=\frac12\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2}.
+$$
+
+For $\rho=\beta+i\gamma$, the strip condition $0<\beta<1$ gives $(1-2\beta)^2\le1$ and $|\rho|^2|1-\rho|^2\ge\gamma^4$. The factor $2$ from conjugate pairing cancels the defining $1/2$, so [@prop-appm-explicit-unit-zero-count] yields
+
+$$
+0\le\mathcal D_{\mathrm{off}}(H)
+\le128\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^4}\qquad(H\ge4).
+$$
+
+Analytic multiplicities still enter linearly; each window's total multiplicity need not be squared. The function $f_4(x)=\log(x+3)/x^4$ is positive and decreasing for $x\ge4$, since $f_4'(x)=[x/(x+3)-4\log(x+3)]/x^5<0$. Retaining $\ell_H=\log(H+3)$ and $\log(x+3)\le\ell_H+\log(x/H)$ for $x\ge H$, keep the first window and integrate:
+
+$$
+\begin{aligned}
+\int_H^\infty f_4(x)\,dx
+ &\le\frac1{H^3}\int_1^\infty
+       \frac{\ell_H+\log u}{u^4}\,du
+ =\frac{\ell_H/3+1/9}{H^3},\\
+\mathcal D_{\mathrm{off}}(H)\le Z_H
+ &:=128\left[\frac{\ell_H}{H^4}
+              +\frac{\ell_H/3+1/9}{H^3}\right]
+ =O\!\left(\frac{\log H}{H^3}\right).
+\end{aligned}
+$$
+
+The integrals $\int_1^\infty u^{-4}\,du=1/3$ and $\int_1^\infty u^{-4}\log u\,du=1/9$ follow by direct integration and one integration by parts. The windows remain left-open and right-closed, $(H+j,H+j+1]$; zeros exactly at height $H$ belong only to the finite part. At $H=256=2^8$, the inequality $\ell_{256}<9$ gives a fully rational certificate:
+
+$$
+\mathcal D_{\mathrm{off}}(256)\le Z_{256}
+<128\left[\frac9{2^{32}}+\frac{28}{9\cdot2^{24}}\right]
+=\frac{7249}{301989888}<\frac1{40000}.
+$$
+
+The last step is the integer comparison $7249\cdot40000=289960000<301989888$. Thus $D_{\mathrm{off},H}\le D_{\mathrm{off}}\le D_{\mathrm{off},H}+Z_H$, while the multiplicity component retains $E_H\le E\le E_H+W_H$; its conservative envelope decays only as $O(\log^2 H/H)$. The faster localization tail comes from the defect kernel's two squared-modulus denominators and supplies no corresponding error rate for simplicity. Computing the finite parts still requires a certified complete zero table and accurate multiplicities; a vanishing localization defect in that table bounds the total localization defect by $Z_H$. This tail estimate requiring no RH assumption and the rational comparison are manual derivations, not separately checked in Lean, and do not constitute an independent localization proof.
+
 **Trial sequences and simplicity up to finite height (manual consequence).** Return to the externally verified RH localization. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
 
 $$
