@@ -576,6 +576,16 @@ $$
 
 在固定总指标尺度 $B\le CU$（$C\ge1/48$ 固定），把 $\cosh(ax)$ 截为 $1+(ax)^2/2$，可将误差控制到 $O_{\lambda,C}(1/L)$。这里先按 $U^{-1}\int_U^V$ 积分，合并给出同一 $(A,B)$ 的分解，再对每对总指标取绝对值求和，上界对 $U\le V\le2U$ 一致。此尺度下 $h,k$ 有界。固定 $h,k$ 后，每行、每列只有有界个近共振点。Cauchy–Schwarz 与除数平方和给出 $O_{\lambda,C}(L^3)$ 的归一绝对权，乘以余项 $O(L^{-4})$ 即得上界。若只取常数项 $1$，在 $V=3U/2$ 时绝对误差至少为常数乘 $(\log L)^{-2}$。取 $U/64\le B\le U/48$、$|A-e^\lambda B|\le1/128$，此处唯一分解是 $h=k=1$，实部相位为正。互素点的归一除数权至少为常数乘 $(L/\log L)^2$，而 $\cosh(ax)-1$ 一致至少为常数乘 $L^{-2}$。[互素区块计数](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246224084)
 
+固定高度截面还可以直接检验全部分解相加后的符号。沿实际双钟差 $X=e^\lambda$ 的渐近分母取 $U=Q^2$，保留原相位、全部公因子、上述两支、$m,n\in I$ 和 $1/U$ 频差带，取 $U/16\le B<U/8$。令 $H_Q(v)$ 为此截面在 $[U,vU]$ 的窗和除以 $U$。置 $s=B/U$、$z=A-XB$，并令 $I_{hk}=[1/16,1/8]\cap[k/64,k/32]\cap[h/(64X),h/(32X)]$。在《OMEGA 数学》§13.3 的单位行列式整数基中，$hd\mid A$ 和 $ke\mid B$ 定义指数为 $hkde$ 的子格。按最短向量分行，用二元型除数和平均计数误差，再把小除数与互补因子配对，得到以 $UL_U^2$ 归一的完整除数权密度 $ds\,dz/(hk)$。对两支共用的高斯核，在 $|z|\le Xs$ 内积分相位，得到 $2Xs\sin(t)/t$。于是对 $1\le v\le2$ 一致有（手工推导，`ARGUED`）
+
+$$
+\frac{H_Q(v)}{L_U^2}\longrightarrow
+4e^{-2}\sqrt X\sum_{h=3}^{8}\sum_{k=3}^{7}\frac{c_hc_k}{hk}
+\int_{I_{hk}}\int_1^v F\!\left(\log\frac{t^2hk}{4\pi^2Xs^2}\right)\frac{\sin t}{t}\,dt\,ds .
+$$
+
+这里 $t$ 为高度除以 $U$，$c_h=(\mu*\mu)(h)$ 来自原磨光器的固定指标极限。$c_3,\ldots,c_8$ 依次为 $-2,1,-2,4,-2,0$。用 $1057/1000<X<529/500$ 夹住各区间端点，正系数乘区间长之和大于 $3/50$，负系数绝对值乘区间长之和小于 $49/1000$。由于 $mn/U^2\le1/1024$，窗内 $F>19/20$。因此极限至少为 $(4e^{-2}\sqrt X/125)\int_1^v\sin(t)/t\,dt$，每个 $v>1$ 都严格为正。$Q=1013$ 时，有理枚举给出 $3509$ 个不同总指标对和 $6087$ 个几何允许的分解（`CERT`，含系数为零的分解）。评价全四次矩仍需控制更高截面、其余 $m,n$ 尺度及频差带外的贡献。[推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7247723451)
+
 去掉 $B\le CU$ 后，Baluyot 原权的指数衰减将全条带的归一绝对权控制在 $O_\lambda(U^{1/2}L^4)$。因此保留到 $2\lceil L/\log L\rceil$ 阶，核替换误差为 $O_\lambda(U^{-1/2}L^4)$。这一步把双支核的估计化成有限个取偶次幂的带符号算术和。整个互素条带的带符号近共振仍待估计。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [截断误差推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246377558)
 
 即使把乘积比值限制为既约分数，在实际磨光器的四次矩展开中仍有需要相消的异号贡献（手工推导，`ARGUED`）。令 $L=\log U$、$a=1/L$、$X=e^\lambda$，取 Hughes–Young 近似泛函方程的四个相等移位 $a$ 与 $G(z)=e^{z^2}$，沿用上述 Baluyot 原权。限制两支的 $m,n\in I=[U/64,U/32)$，把磨光器平方的指标记作 $h,k$，总指标为 $A=hm,B=kn$。在 $|\lambda-\log(A/B)|\le1/U$、$\gcd(A,B)=1$ 的条带内，两支各自仍有实部异号的两个区块。归一窗取 $U^{-1}\int_U^{3U/2}$。正块取 $B\in[U/64,U/48]$、$|A-XB|\le1/128$，此时只有 $(h,k)=(1,1)$。负块取 $B\in[U/33,2U/65]$、$|A-XB|\le1/128$ 且 $2\mid A$，此时只有 $(h,k)=(2,1)$。前者的磨光系数为 $1$，后者为 $2b_2<0$ 且 $|b_2|\gg1$。原 Mellin 核在这两个区块一致为正，$\cos((\lambda-\log(A/B))t)\ge\cos(3/2)>0$，故每格点的归一实部绝对值至少为常数乘 $d_2(A/h)d_2(B)/U$，其中 $d_2$ 是除数函数。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [Hughes–Young，命题 2.1 与式 (40)–(41)](https://arxiv.org/pdf/0709.2345#page=6)
