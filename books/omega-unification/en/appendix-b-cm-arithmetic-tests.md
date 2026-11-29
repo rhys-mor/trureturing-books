@@ -340,6 +340,103 @@ $$
 
 This extension controls the complete first arithmetic shift, while still covering only a restricted support class. It does not establish positivity for arbitrary support.
 
+Interior energy extends the support range to $\log25$. This is again a manual derivation (`ARGUED`): every complex-valued $f\in C_c^\infty(\mathbb R)$ supported in an interval of length at most $\log25$ satisfies
+
+$$
+\mathcal W_{\rho,5}(f)\ge\frac1{100}\|f\|_2^2.
+$$
+
+The central exterior potential is now negative, so its minimum alone no longer suffices. Translate a containing interval to $[0,L]$ and integrate over $I=(0,L)$, where $L=\log25$, retaining $a=\log16$, $d=L-a$, $E=(0,d)\cup(a,L)$, and $c=\log2/4$. The only prime powers below $25$ congruent to $1$ modulo $5$ are still $11$ and $16$, with traces $0$ and $-1$. The first primitive local correction in $\mathcal E_5$ is exactly at the endpoint $2\log5=L$ and vanishes because $C(\pm L)=0$; since $23^4>25$, no term at $23$ is missing either. The complete identity and the strip estimate for its autocorrelation therefore still apply.
+
+Split the function into its interval mean and fluctuation, putting
+
+$$
+\begin{aligned}
+N&=\|f\|_2^2,\qquad m=L^{-1/2}\int_0^L f(u)\,du,\\
+g(u)&=f(u)-m/\sqrt L\quad(u\in I),\\
+\|g\|_{L^2(I)}^2&=N-|m|^2.
+\end{aligned}
+$$
+
+Since $K$ decreases, retaining the interior energy gives
+
+$$
+\begin{aligned}
+\frac12\int_I\int_I K(|u-v|)|f(u)-f(v)|^2\,du\,dv
+ &\ge L K(L)\|g\|_{L^2(I)}^2,\\
+\mathcal W_{\rho,5}(f)
+ &\ge\int_0^L\bigl(a_0+V_L(u)-c\mathbf1_E(u)\bigr)|f(u)|^2\,du\\
+ &\quad+L K(L)(N-|m|^2).
+\end{aligned}
+$$
+
+This step does not require $g$ to vanish at the endpoints: interior differences cancel its mean. Put $t(u)=|2u/L-1|$. The expansion
+$h(x)=2\sum_{j\ge0}e^{-(2j+1)x/2}/(2j+1)$ shows that $h''$ is convex, so $V_L''(u)\ge2h''(L/2)$. Integrating twice from the center yields
+
+$$
+\begin{aligned}
+V_L(u)&\ge2h(L/2)+h''(L/2)(u-L/2)^2\\
+ &\ge2h(L/2)+t(u)^2,\\
+h''(L/2)&=\frac{3\sqrt5}{16},\qquad
+ \frac{3\sqrt5 L^2}{64}>\frac{16}{15}>1,\\
+L K(L)&=\frac{5L}{24}>\frac23,\qquad
+ a_0+2h(L/2)>-\frac3{20},\\
+c&<\frac7{40},\qquad E\subset\{u:t(u)>5/7\}.
+\end{aligned}
+$$
+
+Finite rational arithmetic proves all these coarse bounds. The positive logarithm series gives
+$\log5>2\sum_{j=0}^3(2/3)^{2j+1}/(2j+1)=122492/76545>8/5$, hence $L>16/5$; combining this with $\sqrt5>20/9$ gives the curvature bound. Since $\sqrt5<47/21$, we have $\coth(L/8)>34/13$, and therefore
+
+$$
+\begin{aligned}
+a_0+2h(L/2)
+ &>\frac18-2\log(39/34)\\
+ &>\frac18-2\left(\frac5{34}-\frac{25}{2\cdot34^2}
+                          +\frac{125}{3\cdot34^3}\right)\\
+ &=-\frac{17641}{117912}>-\frac3{20}.
+\end{aligned}
+$$
+
+Also, $e^{7/10}>\sum_{j=0}^4(7/10)^j/j!>2$ proves $c<7/40$; $25^6<16^7$ proves $d/L<1/7$, giving the strip inclusion.
+
+The remaining mean term is a rank-one loss. Take
+
+$$
+\begin{aligned}
+D(t)&=\frac{38}{75}+t^2-\frac7{40}\mathbf1_{\{t>5/7\}},\\
+J&=\int_0^L D(t(u))|f(u)|^2\,du,\\
+\mathcal W_{\rho,5}(f)-\frac{N}{100}
+ &\ge J-\frac23|m|^2.
+\end{aligned}
+$$
+
+Here $38/75=2/3-3/20-1/100$, and $D>0$. Weighted Cauchy–Schwarz controls the mean:
+
+$$
+\begin{aligned}
+\frac23|m|^2&\le qJ,\qquad
+q=\frac23\int_0^1\frac{dt}{D(t)},\\
+D_i&=\frac{38}{75}+\left(\frac i7\right)^2
+       -\frac7{40}\mathbf1_{\{i\ge5\}}\quad(0\le i\le6),\\
+q&\le\sum_{i=0}^6\frac{2}{21D_i}<\frac{247}{250}<1.
+\end{aligned}
+$$
+
+Under normalized interval measure, $t(u)$ is uniform on $[0,1]$. On each cell $[i/7,(i+1)/7]$, $D(t)\ge D_i$ almost everywhere; the partition includes the potential's only jump. The final rational bound holds term by term:
+
+| $i$ | Strict upper bound for $2/(21D_i)$ |
+| --- | --- |
+| $0$ | $188/1000$ |
+| $1$ | $181/1000$ |
+| $2$ | $162/1000$ |
+| $3$ | $138/1000$ |
+| $4$ | $115/1000$ |
+| $5$ | $114/1000$ |
+| $6$ | $90/1000$ |
+
+These seven upper bounds sum to $247/250$. Thus $J-\tfrac23|m|^2\ge(1-q)J\ge0$, proving the bound for the entire support class. Interior energy controls fluctuations, while the weighted mean estimate retains the exterior potential's variation with position. No sign assumption on the autocorrelation or critical-line assumption on zeros was used. The stronger margins $\delta_0$ and $\delta_{19}$ for shorter intervals remain valid; arbitrary-support positivity still requires the arithmetic input below.
+
 ### The Arithmetic Input Still Needed for Arbitrary Support
 
 Beyond this short interval, the missing input remains an independent arithmetic inequality
