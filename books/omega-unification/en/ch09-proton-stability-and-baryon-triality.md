@@ -473,6 +473,17 @@ $$
 
 Indeed $u_i=U_{ei}^2/m_i$ sum to zero, so $\left|\sum_i m_i^2u_i\right|=|d u_1+D u_2|$ and $2\operatorname{Re}(u_1\overline u_2)=\ell_3^2-\ell_1^2-\ell_2^2$. The mass sum is strictly increasing in $t$. At the central IC24 inverted-ordering inputs the admissible $t$ interval runs from approximately $1.12558$ to $2.88670\,\mathrm{meV}$. As $t$ traverses that interval, $m_{\beta\beta}$ decreases strictly from approximately $48.2030$ to $18.1670\,\mathrm{meV}$. These endpoints use fixed mixing angles and splittings. [NuFit oscillation inputs and definition of effective mass](https://arxiv.org/html/2410.05380v2#S2.T1)
 
+When the inverse-mass zero lies in the $\mu$ or $\tau$ row, an absolute mass measurement can leave two distinct effective masses for double beta decay. Write $U=V\operatorname{diag}(e^{i\phi_i/2})$ with the Dirac phase in $V$. For the selected row $\alpha$ set $z_i=U_{\alpha i}^2/m_i$, $\ell_i=|z_i|$ and $c_i=m_i^2(V_{ei}/V_{\alpha i})^2$, assuming nonzero entries in that row. Fix the common phase by taking $z_1=\ell_1$. Closure $z_1+z_2+z_3=0$ leaves two reflected triangles and gives
+
+$$
+m_{\beta\beta}^{(\pm)}
+=\left|(c_1-c_3)\ell_1+(c_2-c_3)\ell_2 e^{\pm i\theta}\right|,
+\qquad
+\cos\theta=\frac{\ell_3^2-\ell_1^2-\ell_2^2}{2\ell_1\ell_2}.
+$$
+
+For $\alpha=e$ all $c_i$ are real and the branches coincide. For $\alpha=\tau$, the IC24 normal-ordering best-fit inputs and $m_1=30\,\mathrm{meV}$ give $14.546$ and $21.968\,\mathrm{meV}$. The muon-row inverse zero at the same point violates the triangle inequality. For these fixed inputs and light-neutrino exchange, a measurement of the effective mass can further distinguish the two Majorana-phase solutions. [Oscillation inputs and definition of effective mass](https://arxiv.org/html/2410.05380v2#S2)
+
 An additional Abelian gauge factor has an absolute normalization cost once its primitive charges are fixed. Write $X=3B-9\sum_\alpha n_\alpha L_\alpha$ for integers with $\sum_\alpha n_\alpha=1$, add the three conjugate neutrinos with charges $9n_\alpha$, and take one complex charge-$9$ scalar and one $X$-neutral Higgs doublet. On an interval where these fields are active and both Abelian factors run independently of any simple-group completion, use conventional hypercharge $Y$ and the kinetic matrix $K$ for gauge potentials coupled to charges $(Y,X)$ with unit coefficients. At one loop,
 
 $$
