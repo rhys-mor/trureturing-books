@@ -149,6 +149,25 @@ A quick pair of hand checks lays bare both why single-scale balancing shatters a
    Across the rank-20 skip-layer window, this elementary bound exceeds the target $C$ by more than $4.89948$; more generally, whenever the retained heavy left spectrum has only $d_0$ distinct squared ratios $a_i$, the separating test polynomial $(y - y_R)\prod_{i=1}^{d_0}(y - a_i)^2$ terminates moment equality strictly before degree $2d_0 + 1$.
 :::
 
+Once a wholly heavy spectrum is ruled out, the same four moments can bound the heat weight that must lie below threshold. The following is a hand derivation (`ARGUED`). In the model with arbitrary nonnegative real heat weights $\mu$, write $L=\mu([0,1))$. If $B>M$, then $MC\ge B^2$ gives $a=(C-B)/(B-M)>1$. The polynomial $(1-y)(1-y/a)^2$ lies below $\mathbf 1_{[0,1)}(y)$ for every $y\ge0$. Integrating and maximizing the resulting quadratic in $1/a$ gives
+
+$$
+L\ \ge\ W-M+\frac{(B-M)^2}{C-B}.
+$$
+
+This turns the same Schur remainder into a bound on heat weight. If the right-hand side is positive, equality is attained on $y=0,1,a$. Put weight $w_a=(B-M)/(a(a-1))$ at $a$, weight $M-aw_a$ at $1$, and the remaining weight at $0$. The inequality $MC\ge B^2$ ensures the threshold weight is nonnegative. Substitution recovers all four moments. For spectra with integer multiplicities the inequality still holds, and equality requires those multiplicities to be admissible. [Four-moment derivation](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7247678523)
+
+For $B<M$, a known maximum mass can also change the sharp bound. Take $(W,M,B,C)=(1,1/2,3/8,3/8)$ and impose $y\le T$ with $T\ge2$. Set $b=T/(4T-1)$ and let $h$ be the secant of $(y-b)^{-2}$ through $1$ and $T$. The polynomial $1-(y-b)^2h(y)$ is at most one on $[0,1)$ since $h(y)>0$ there. On $[1,T]$ it is nonpositive since the secant lies above the convex function. Integrating gives the sharp bound below. Equality is attained at $b,1,T$ with weights $L(T)$, $1-L(T)-w_T$, and $w_T$, respectively.
+
+$$
+\begin{aligned}
+L(T)&=\frac{(4T-1)^3}{16T(3T-1)(2T-1)},\\
+w_T&=\frac{1}{16T(2T-1)(T-1)}.
+\end{aligned}
+$$
+
+All three weights are positive and reproduce the same four moments. At $T=2$ at least $343/480$ of the heat weight lies below threshold. With no upper cutoff, the quadratic minorant $1-((4y-1)/3)^2$ gives $L\ge2/3$, and $L(T)$ tends to $2/3$. Equality would force the spectrum onto the two contact points $1/4,1$. The zeroth and first moments then fix the weights at $2/3,1/3$, giving a third moment of $11/32$ where the data require $3/8$. The unbounded problem therefore has an unattained infimum. The weight on the high-mass end tends to zero while its contribution still supplies the fixed difference in the third moment. [Finite-cutoff derivation and calculation](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7247897403)
+
 3. **Universal two-scale discrepancy at $u = 8, 16, 20, 24, 36$ and at the intrinsic arc ratio $u = a^2 \approx 72.85$**.
    Drop slope matching entirely, allow arbitrary numbers and arbitrary positive masses of right states, and allow arbitrary pruning of heavy left layers. Balancing $S_L(1) = S_R(1)$ at $Q$ still implies $S_L(u) - S_R(u) \ge S_{L,\mathrm{low}}(u) - e^{1-u} S_L(1) - c_u \mathcal{W}_R$ for every $u > 1$. Combining this pointwise inequality with the perturbative RG upper bound on total right exposure $\mathcal{W}_R$ certifies strictly positive discrepancies $S_L(u) - S_R(u) > 0$ at every tested lower scale—culminating at the Behrend shell's intrinsic ratio of longest to shortest edge arc length $a = \theta_{804}/\theta_{12} = 8.535113359\ldots$ ($u = a^2 \approx 72.85$, second cutoff $Q/a$):
 
