@@ -327,4 +327,86 @@ $$
 
 A single half-integer gate cannot return. With exactly two jumps the second must invert the first, and the return probability has constant term one. Three or more jumps contribute $O(h^3)$ to the sum of squares because every angle is bounded. Conditional on $Q_h\ne1$, a single jump dominates as $h\downarrow0$. The two principal angles have equal mass, so the conditional sum of squares tends to $5\pi^2/18$. The reconstructed gate law supplies the inverse-pair coefficient. This comparison concerns the observable window correction in the RH bound. The difference of the actual prime remainders in the two subsamples requires a separate estimate.
 
+`ARGUED` With the same scalar prime displacement clock, the variance correction on return can start at quadratic or cubic order. For each angle $\theta$ and body diagonal $j$, let $w_{\theta j}$ be the total jump probability on the inverse pair and $d_{\theta j}$ the difference between its two orientation probabilities. The quadratic coefficient above is
+
+$$
+C_2=\tfrac12\sum_{\theta,j}\theta^2(w_{\theta j}^2-d_{\theta j}^2),\qquad
+0\le C_2\le 5\pi^2/72 .
+$$
+
+The mass of each angle level is $1/2$, so the sum of $w_{\theta j}^2$ within it is at most $1/4$. Concentrating each level on one axis with the two orientations equally probable attains the upper bound. The lower bound is attained exactly when each inverse pair has at most one orientation of positive mass.
+
+When $C_2=0$, three jumps already guarantee a return contribution. In this case the real-part level with principal angle $2\pi/3$ has at most four positive-mass gates, each of which cubes to the identity. Let $C_3$ be the coefficient of $h^3$ in the conditional sum of squares on return. Counting only paths that draw the same gate on all three jumps gives
+
+$$
+C_3\ge \tfrac12(2\pi/3)^2\sum_{\theta(q)=2\pi/3}p(q)^3
+\ge \pi^2/576 .
+$$
+
+The last inequality uses the level mass $1/2$ and convexity of the cube. There are finitely many three-jump paths, and paths with more jumps contribute $O(h^4)$ to the sum of squares. The return probability is $1+O(h)$. Hence for $C_2=0$ the conditional sum of squares is $C_3h^3+O(h^4)$, whereas for $C_2>0$ the leading term is $C_2h^2$. Both orders occur. Fixing one orientation per occupied inverse pair realizes the cubic case. This difference in gate sequences enters the preceding Fejér bound through the conditional window variance.
+
+`CERT` The cubic lower bound $\pi^2/576$ is attainable. Use the following doubled integer quaternions, dividing by $2$ before applying a gate,
+
+$$
+(-1,-1,1,1),\quad(-1,-1,1,-1),\quad(-1,-1,-1,1),\quad(-1,1,1,1),\quad(1,-1,-1,1).
+$$
+
+Use each of the first four gates with probability $1/8$ and the last with probability $1/2$. Number the gates from $1$ to $5$ in the displayed order. None of the $25$ ordered pairs multiplies to the identity. Among the $125$ ordered triples, precisely $(j,j,j)$ with $1\le j\le4$ return. To check, multiply the listed integer quaternions and compare the products to $(4,0,0,0)$ for pairs and $(8,0,0,0)$ for triples. Hence $C_2=0$ and $C_3=4(1/8)^3(2\pi/3)^2/2=\pi^2/576$. The example preserves the scalar prime displacement clock with equal mass on the two principal angles.
+
+`CERT` A returning three-gate word and its reversal can have exactly the same scalar displacement and different transport endpoints. Use the half-integer Hurwitz gates and keep each displacement sign attached to its gate. A returning pair consists of a gate and its inverse, so the reversed pair also returns. Three gates suffice. Take the doubled coordinates $2P=(1,1,1,1)$, $2Q=(-1,1,-1,1)$ and $2R=(-1,-1,1,1)$. Quaternion multiplication gives $PQR=1$ and $RQP=i$, with AXIOM-Ω endpoint reading $1/2$. The three real displacements have the same sum in either order on every replay. Reversal permutes the gates while applying each in its original direction.
+
+Draw the three gates independently and uniformly from the $16$ half-integer units and retain the records with $PQR=1$. Exactly $128$ of all $4096$ triples are retained. Write $B$ for records returning in both orders and $F$ for records returning only in the forward order. There are $32$ records in $B$ and $96$ in $F$. In $F$ each of the six reverse endpoints $\pm i,\pm j,\pm k$ occurs $16$ times. Count the gates of principal angle $2\pi/3$ in each record. In $B$, $24$ triples contain one and $8$ contain three. In $F$, $24$ contain none and $72$ contain two. The count compares the integer triple product with $(8,0,0,0)$ and then sorts by the reverse product and the three real-part signs.
+
+Draw independent fair displacement signs for the gates, let $S$ be their sum of signed principal angles, and write $u=\cos(\xi\pi/3)$ and $v=\cos(2\xi\pi/3)$. The conditional characteristic functions differ by
+
+$$
+\mathbb E[\cos(\xi S)\mid B]-\mathbb E[\cos(\xi S)\mid F]
+=(3u^2v+v^3-u^3-3uv^2)/4=(v-u)^3/4 .
+$$
+
+Both second moments are $5\pi^2/6$ and the fourth moments also agree. Since $v-u=-\pi^2\xi^2/6+O(\xi^4)$, the first difference occurs at the sixth moment, where $B$ exceeds $F$ by $5\pi^6/6$. At unit frequency the difference of the calibrated conditional displacement readings is $-1/4$. In the frozen Fejér bound the two quadratic corrections agree, while the exponential moment factors differ by $(\cosh(\pi/3)-\cosh(\pi/6))^3/4$. The conditional readings select records using the forward and reverse endpoints of the same gate triple.
+
+`CERT` The $64$ bilateral instructions of §38.18 distinguish three observers' return tests directly. Draw each instruction $H_{\alpha,\beta}(z)=u_\alpha z\bar u_\beta$ independently and uniformly, with $u_\alpha=(1+\alpha_1i+\alpha_2j+\alpha_3k)/2$. Select three-instruction words whose forward action fixes **every input**, then replay those same instructions in reverse order. Within this selection the reverse word acts as the identity on every input with probability $1/10$. Its signed output on input $1$ returns with probability $1/4$. Its Hopf direction $zi\bar z$ on that input returns with probability $3/5$.
+
+Enumerate the $8^3$ trigram triples on each side. There are $8$ triples with forward product $-1$, all with reverse product $-1$. The $24$ triples with forward product $1$ have reverse products distributed uniformly over $\{\pm i,\pm j,\pm k\}$, with $4$ occurrences each. The full forward action is the identity when its two products are both $1$ or both $-1$, giving $24^2+8^2=640$ words. All $64$ double-negative words reverse to the identity action. Among the remaining $576$, the two reverse factors are independent uniform pure imaginary units. The output on the identity input equals $1$ with probability $1/6$, equals $-1$ with probability $1/6$, and equals each pure imaginary unit with probability $1/9$. Exactly $\pm1,\pm i$ preserve the measured Hopf direction, giving the three stated fractions.
+
+For example, in the book's left-to-right execution order the addresses $(2,273,4290)$ act as the identity on every input, while their reversal sends $1$ to $-1$. A scalar clock gives an exact comparison. Suppose each native instruction contributes its left trigram's principal angle with an independent fair sign. Every scalar increment is then $\pm\pi/3$. In every nonempty selection above determined by the gate words, the sum $S$ of the three increments has $\mathbb E\cos(\xi S)=\cos^3(\xi\pi/3)$. The entire scalar prime smoothing window agrees in this preparation, while the transport return fractions can be measured for each specified observer.
+
+`ARGUED` One fixed input tests whether the reversal of any of the $640$ words still acts as the identity on all inputs. Prepare $z=(1+i+j)/\sqrt3$ and use the same $z$ as the AXIOM-Ω reference. The identity action gives score one. Every other reversal acts by $g(z)=Lz\bar R$, and the two factors $L,R$ range independently over the signed imaginary coordinate units. Let $O_z$ be the spatial rotation matrix of $v\mapsto zv\bar z$. Then $\langle g(z),z\rangle=L\cdot O_zR$. The largest score for a nonidentity action is consequently $(1+\max_{ij}|(O_z)_{ij}|)/2$. The proposed $z$ gives
+
+$$
+O_z=\tfrac13
+\begin{pmatrix}1&2&2\\2&1&-2\\-2&2&-1\end{pmatrix}.
+$$
+
+Every nonidentity action scores at most $5/6$, with equality attained. The smallest gap from the identity score is $1/6$, corresponding to minimum endpoint chord distance $\sqrt{2/3}$. If the candidate readings each have absolute error at most $\eta$, their intervals are disjoint for $\eta<1/12$ and can touch at equality.
+
+This gap is optimal over all unit inputs for a single reference equal to the input. In fact any real $3\times3$ orthogonal matrix $O$ satisfies $\max_{ij}|O_{ij}|\ge2/3$. Suppose all entries had absolute value less than $2/3$. The row norms ensure that every entry is nonzero. In the inner product of two rows one term must have the opposite sign from the other two. Drop that column and take the absolute coordinates of the two remaining planar vectors. Each length exceeds $\sqrt5/3$, and after normalization each coordinate is less than $2/\sqrt5$. Both direction angles lie strictly between $\arctan(1/2)$ and $\arctan 2$. Their inner product before normalization therefore exceeds $(5/9)(4/5)=4/9$, where $4/5$ is the cosine of the difference between the endpoint angles. The dropped term has absolute value less than $4/9$, contradicting orthogonality. All signed axis pairs occur in the reversal sample, giving the universal bound on the single-reference gap, attained at the input displayed above.
+
+`ARGUED` If the reversed action varies between preparations, how can binary readings recover the mass $p$ of the global identity? Allow several input settings under one unknown gate law. Each trial uses one AXIOM-Ω binary measurement referenced to the input, with positive probability $\kappa_\Omega(z,gz)$. For input $z_k$, let $s_k=2\mathbb E\kappa_\Omega(z_k,gz_k)-1$ be the mean signed reading. For imaginary coordinate axes $i,j$, pair the two opposite nonidentity actions. Write $D_{ij}$ for their mass difference, taking $L=e_i,R=e_j$ as the positive action. Then
+
+$$
+s_k=p+\sum_{i,j} D_{ij}(O_{z_k})_{ij}.
+$$
+
+Use the four inputs $1,i,j,k$ equally often, with settings independent of the gate. This gives $p=(s_1+s_2+s_3+s_4)/4$ because the four diagonal rotation matrices sum to zero. On pooled records the probability of a positive result is $(1+p)/2$. In the uniform return sample above it is exactly $11/20$.
+
+Four inputs are also the minimum for identifying $p$ from the separate single-binary means under an arbitrary unknown gate law. Give the identity and all $18$ nonidentity actions positive mass. Then $p$ and the nine $D_{ij}$ can vary independently in an open neighborhood. Pair totals can compensate for a change in $p$, while pair differences vary separately. Consequently the linear observations identify $p$ exactly when real weights $w_k$ exist with $\sum_k w_k=1$ and $\sum_k w_k O_{z_k}=0$. Otherwise a sufficiently small perturbation in their kernel preserves every mean and changes $p$.
+
+Set $H=\sum_k w_k z_kz_k^{\mathsf T}$, viewing spinors as real four-dimensional columns. The conditions on the weights are equivalent to $H=I/4$. Indeed $\operatorname{tr}H=1$, and the vanishing means of the three rotation diagonals give equal coordinate-square means of $1/4$. Sums and differences of the paired off-diagonal entries give zero means for all six spinor-coordinate cross products. The rank of $H$ thus requires at least four inputs even for signed weights. With exactly four inputs the column matrix $Z$ is invertible, and $Z\operatorname{diag}(w)Z^{\mathsf T}=I/4$ forces each weight to be positive. Scaling each column by $2\sqrt{w_k}$ yields an orthogonal matrix. The unit inputs were therefore mutually orthogonal with weights $1/4$. This result assumes one binary measurement per trial and a common gate law across the settings.
+
+`ARGUED` The three-instruction experiment's observer dependence persists for long words. Draw $n$ independent uniform native bilateral instructions and condition on the forward action being the identity on every input. As $n\to\infty$, the conditional probabilities of a global return, a signed endpoint return on input $1$, and a return of its Hopf direction under reversal tend, respectively, to
+
+$$
+1/32,\qquad 1/8,\qquad 1/2 .
+$$
+
+In each nonempty selection the scalar displacements from independent fair signs on the left trigrams still have exact characteristic function $\cos^n(\xi\pi/3)$.
+
+It suffices to track two spinors on one side. At step $n$ write $F_n=u_n\cdots u_1$ for the forward product and $R_n=u_1\cdots u_n$ for the reverse product. The pair $(F_n,R_n^{-1})$ is updated by left multiplication by $(u,u^{-1})$. Let $H$ be the Hurwitz unit group and $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. In the abelian quotient $H/Q_8$ the two coordinates lie in inverse cosets, confining the states to a subgroup of at most $24\cdot8=192$ pairs.
+
+`CERT` Start at the identity pair. At each step extend each state by the eight possible updates and add their path counts. The $8^4$ paths of exactly four steps reach all $192$ pairs, with at least $15$ paths to each. The four-step law consequently contains the uniform subgroup law with weight $192\cdot15/8^4=45/64$. Further left multiplication preserves the uniform law, so the total variation distance to it after $n$ steps is at most $(19/64)^{\lfloor n/4\rfloor}$.
+
+In the limit the one-sided forward product is uniform on $H$. Conditional on either specified central sign for this product, the reverse product is uniform on $Q_8$. Independence of the two sides makes the forward global return probability tend to $2/24^2=1/288$, so conditioning on this event preserves convergence. The two reverse factors are then independent uniform elements of $Q_8$. They equal the same central sign with probability $2/8^2$, and they coincide with probability $1/8$. Their quotient is uniform on $Q_8$, four elements of which fix direction $i$. These facts give the three limits above.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
