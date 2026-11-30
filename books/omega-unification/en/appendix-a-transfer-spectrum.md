@@ -328,7 +328,18 @@ $$
 d_{2,2}=4\bigl[(S_{00}-S_{11})+i(S_{01}+S_{10})\bigr].
 $$
 
-Use the four-factor acceptance law with the center label erased, and set $X=\gamma$ and $a=b=\omega/2$. For this same normalized law the bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|>0.00867$ give $|d_{2,2}|>0.00866$. By the identity, the largest absolute difference among the four preset probes is at least $|d_{2,2}|/(8\sqrt2)$. Separate enclosures of the real and imaginary parts of the relevant harmonics can tighten a signed interval for a specified setting. [Bounds for the four-factor acceptance law](ch03-s04-s04-prime-frequency-clock-filters.md)
+Use the four-factor acceptance law with the center label erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For this same normalized law the bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|>0.00867$ give $|d_{2,2}|>0.00866$. By the identity, the largest absolute difference among the four preset probes is at least $|d_{2,2}|/(8\sqrt2)$.
+
+For the unshifted radial probe, write $r_j=\operatorname{Re}m(j\omega)$. Both doubled-angle responses are $\cos(\omega X)$, so the shared-minus-independent gap is
+
+$$
+S_{00}=\frac14\operatorname{Var}(\cos(\omega X))
+=\frac{1+r_2-2r_1^2}{8}.
+$$
+
+The bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|\le0.00869$ give $0.12391374<S_{00}<0.1260863$. For the same normalized law, the chapter gives $0.74799<L<0.74801$ for the orthogonal-loop mean $L=(3-4r_1+r_2)/4$. Substituting into $S_{00}=L/2-1/4+r_1/2-r_1^2/4$ gives $0.1239949994<S_{00}<0.1240050006$.
+
+The Fourier support at frequency zero, which supplies the acceptance normalization, excludes $\log 2$, as does the support at $\omega$. Omitting just the $\log 2$ term from the explicit formula with the denominator held fixed changes only $r_2$. The full $S_{00}$ minus the value with that term omitted is half the prime-2 contribution to $L$, between $-0.001005$ and $-0.000995$. The radial interval uses only real parts. Other offsets can involve imaginary parts. Independent enclosures from the finite zero sum and the prime-power formula, each of width at most $10^{-5}$ for both components of $d_{2,2}$, still require rigorous bounds on the pole, gamma, and truncation errors with the same normalization. [Four-factor acceptance and orthogonal-loop bounds](ch03-s04-s04-prime-frequency-clock-filters.md)
 
 Reverse the rotations while keeping each record's two angles fixed. With $J=\operatorname{diag}(-1,-1,1)$, we have $J R_x^{\mathsf T}J=R_x$ and $J R_y^{\mathsf T}J=R_y$ at every angle. The reversed rotation is therefore $JR^{\mathsf T}J$. Its difference in mean squared projections for $n,v$ equals the forward difference for analyzer $Jv$ and source $Jn$. Agreement across the full family of probes is invariant under reversal. The difference for a fixed probe can change.
 
