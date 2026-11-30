@@ -47,6 +47,8 @@ $$
 
 如果仪器能沿任意横向轴次测，怎样判定所有未来的读数相同？按 $+j,-j,+k,-k$ 的顺序记四类剩余数为 $N_1,\dots,N_4$。取它们的隐藏混合平均，组成 $H(x,y,z)=\mathbb E[(x+y)^{N_1}(x-y)^{N_2}(x+z)^{N_3}(x-z)^{N_4}]$。均匀抽门给出对称多线性式，其对角就是 $H$；由极化可恢复不同轴序列的概率。反过来，沿 $j,k$ 的两种符号测试向量已张成三个坐标方向。因此，知道剩余门数时，两种制备在所有横向轴序列上同读恰好当 $H$ 一致。上面的两种制备在 $y=0$ 和 $z=0$ 上取值相同，换轴检验读到的正是独立使用任一轴时消失的混合项。[门输运、横向轴等价与真实零点读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282456722)
 
+若隐藏取走 $1\le m\le16$ 枚门，而每套标定只能固定一根横向轴，可以沿多根轴分别测量。只要每根轴有足够的精确零点读数，恢复全部换轴实验所需的最少轴数在 $m$ 为奇数时是 $m$，在 $m$ 为偶数时是 $m+1$。例如隐藏两门时，每根斜轴即使测遍频率，任选两轴仍会留下歧义，三根适当的轴就够了。[最少测量方向与两根斜轴的碰撞例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282604604)
+
 [整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)。
 
 - <a id="ou-right-corner-coordinate-height"></a>[有理方形的直角界与读数](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-right-corner-coordinate-height)
