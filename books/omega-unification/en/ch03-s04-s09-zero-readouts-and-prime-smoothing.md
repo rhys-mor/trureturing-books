@@ -880,6 +880,10 @@ The finite window has a checkable error bound. If every other support point has 
 
 The zero-angle test also applies to independently drawn identically distributed half-steps added with opposite signs, since two copies of the same atom can cancel. If both steps retain the same spectral label, draw $\Theta\sim\mu$ and take $\Theta/2$ twice. Each marginal reading is symmetric and the sum equals $\Theta$ exactly. A two-step apparatus can thus reproduce the entire circular law by using memory. Matching individual durations or a single harmonic mean supplies less information than the asserted distributional identity.
 
+`ARGUED` Can two independent half-steps with different, possibly asymmetric laws reproduce one Cayley reading? Keep the circular law normalized by the Li coefficient above. Its support consists of the phases $\pm\theta_\gamma$ and their limit point $0$. Its only accumulation point is $0$, because a bounded height contains only finitely many nontrivial zeros and $\theta_\gamma\to0$ as $\gamma\to\infty$. This support property already restricts independent decompositions.
+
+Let the closed supports of two independent increments on the circle be $A,B$. The support of their sum is exactly $A+B$. For any $a\in A,b\in B$ and any neighborhood of $a+b$, take neighborhoods of $a,b$ small enough that their sum lies inside it. Independence gives positive probability to the pair. The converse follows because $A+B$ is compact and contains the sum almost surely. If $A+B$ is the infinite support above, at least one factor support is infinite. Suppose it is $A$, and choose an accumulation point $a_*$ of $A$. Every $b\in B$ gives an accumulation point $a_*+b$ of $A+B$. Uniqueness of the accumulation point forces all $b$ to coincide. Thus every exact independent two-step model has one deterministic phase and the other law is determined up to a fixed rotation. The argument uses only support and allows multiple zeros. An apparatus that gives both stages genuine phase fluctuations needs dependence between the stages to realize this law.
+
 `ARGUED` When both half-steps are calibrated to the principal half-angle $\Theta/2$, how many readings return exactly to zero after erasing the label and redrawing independently? Write $p_\gamma=m_\gamma/(\lambda_1|\rho|^2)$ for the combined probability of the two signs. Two independent half-angles sum to zero exactly when they came from the same ordinate with opposite signs. Principal half-angles lie in $(-\pi/2,\pi/2)$, so wrapping gives no additional cancellations. The zero-angle probability is
 
 $$
@@ -888,6 +892,43 @@ P_0=\tfrac12\sum_{\gamma>0}p_\gamma^2
 $$
 
 The last step uses only $\lambda_1<0.024$ and $\gamma_1<14.2$, giving the first pair total probability $p_{\gamma_1}>1/5$. Retaining the same label and sign on both half-steps gives total angle $\Theta$, whose zero-angle probability is zero. Thus the two total-phase laws have total variation distance at least $P_0$. An instrument with finite angular resolution can compare frequencies in $[-h,h]$. As $h\downarrow0$ the difference between the two ideal window probabilities tends to $P_0$. Assigning that difference to a particular finite width requires controlling the weight of the high zeros inside the window.
+
+`CERT` Retention of the same label on two half-steps can be tested at fixed angular resolution. Record whether the total phase lies in a window centered at zero with half-width $0.0005$ radians. Allow a circular distance error of at most $0.000002$ radians in the final phase. For the two preparations specified here, independent redraws hit the window at least one percentage point more often than shared labels.
+
+Let $\widehat\gamma_j$ be the $j$th positive ordinate in Odlyzko's table, with stated accuracy $3\times10^{-9}$. Put $w_j=[0.023096(1/4+(\widehat\gamma_j+3\times10^{-9})^2)]^{-1}$. This bounds the combined mass of both signs of entry $j$ from below since $\lambda_1<0.023096$. The first $1500$ ordinates are distinct and below $1981$, so each Cayley angle exceeds $0.000502$. With a shared label these readings stay outside the window even under the largest allowed shift toward zero. With independent redraws, opposite signs of the same entry among the first eight always hit. Rounding each $w_j$ down to a multiple of $10^{-12}$ gives the following hit probability bounds:
+
+$$
+P_{\rm shared}\le 1-\sum_{j=1}^{1500}w_j<0.023501,\qquad
+P_{\rm independent}\ge \tfrac12\sum_{j=1}^{8}w_j^2>0.033570 .
+$$
+
+The first bound allows every remaining zero to hit, and the second uses only known cancellation events. Both inequalities also cover systematic shifts within the stated error budget. [Odlyzko's zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`ARGUED` A single cosine reading of the total phase can also distinguish the two half-step preparations. Let $\Theta$ have the symmetric Cayley law normalized by the Li coefficient, and set $Y=\cos(\Theta/2)$ and $c_*=\cos(\theta_1/2)>0$. With the same label and sign on both halves, the mean cosine is $S=\mathbb E\cos\Theta=\lambda_2/(2\lambda_1)-1$. For independent redraws symmetry and the cosine addition formula give mean $I=(\mathbb EY)^2$. With $v=1-S$ and $u=1-\mathbb EY$,
+
+$$
+v=2\mathbb E[(1-Y)(1+Y)],\qquad
+\frac v4\le u\le\frac{v}{2(1+c_*)},\qquad I-S=v-2u+u^2 .
+$$
+
+Since $c_*\le Y\le1$, the difference satisfies $I-S\ge vc_* /(1+c_*)>0$. This comparison assumes direction symmetry, the same principal half-angle law for both stages, and a calibrated cosine readout. Substituting the preceding numerical value of $\lambda_2/\lambda_1$ and using $c_*>28/\sqrt{785}$ from $\gamma_1>14$ gives a mean difference of about $0.000402$. This harmonic measurement requires no choice of a narrow window around zero angle. Its mean resolution is set by the size of the contrast.
+
+`ARGUED` Once the marginal reading on each stage has been calibrated to the same principal half-angle law, one total-phase cosine reading tests whether the stages retain the same signed label almost surely, for any joint law with those marginals. Let $X,Y$ be the signed principal half-angles, with $|X|,|Y|\le\theta_1/2$. Write $\Delta=\mathbb E\cos(X+Y)-S$, where $S=\mathbb E\cos(2X)=\mathbb E\cos(2Y)$ is the reading with a shared label and sign. The sum identity for two cosines gives
+
+$$
+\Delta=\mathbb E[\cos(X+Y)(1-\cos(X-Y))]
+\ \ge\ \cos(\theta_1)\,\mathbb E[1-\cos(X-Y)] .
+$$
+
+The support gives $\cos(\theta_1)>0$. Consequently $\Delta=0$ holds exactly when $X=Y$ almost surely. The identifiable label here is a signed ordinate. Multiple zeros at the same ordinate give a single angle reading. For any $0<d\le\theta_1$ the same identity gives
+
+$$
+\Pr(|X-Y|\ge d)\le\frac{\Delta}{\cos(\theta_1)(1-\cos d)} .
+$$
+
+In a finite preparation with labels separated by at least $d$, this controls the probability of different labels. For the full spectrum the half-angles of high zeros approach one another, and the bound controls mismatches of angular size at least $d$. Applying it to an apparatus requires separate checks of both marginal laws and the total-phase readout.
+
+Condition on the principal half-angles of the first two conjugate pairs. If the absolute error in the measured sum is strictly below half the smallest gap between a matched and a mismatched sum, one bit reveals whether the labels match. The conditional Li weights then determine the exact minimum mutual information for each allowed mismatch probability. [Finite-label derivation](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
 
 `ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
 
