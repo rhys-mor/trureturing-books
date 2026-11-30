@@ -851,3 +851,27 @@ $$
 It integrates the squared modulus of the geometric sum $N^{-1}\sum_{j=0}^{N-1}e^{ij(\phi-\theta)}$ against $\mu$. The integrand equals one at $\phi=\theta$, tends to zero elsewhere, and is bounded by one. Hence $A_N(\theta)\to\mu(\{\theta\})$. At a positive-mass angle the ordinate is $\gamma=\tfrac12\cot(\theta/2)$ and its multiplicity is $2\lambda_1(1/4+\gamma^2)\mu(\{\theta\})$. The Li coefficients thus give both the preceding two-step angle and, with the full sequence available, the individual zeros with multiplicity.
 
 The finite window has a checkable error bound. If every other support point has circular distance at least $\delta>0$ from the test angle, the sine quotient for the geometric sum gives $0\le A_N(\theta)-\mu(\{\theta\})\le(1-\mu(\{\theta\}))/(N^2\sin^2(\delta/2))$. If every nonconstant normalized moment also has absolute measurement error at most $\epsilon$, the additional window error is less than $\epsilon$ for $\epsilon>0$. The Cayley angles of high zeros accumulate at zero, so the angular resolution required depends on the target.
+
+`ARGUED` If one direct spectral reading has this Cayley angle law $\mu$, can it equal the sum of two independent, identically distributed, direction-symmetric half-step phases? Addition on the circle is modulo $2\pi$, so the requirement is $\mu=\nu*\nu$ with $\nu$ invariant under sign reversal. All the mass of $\mu$ lies on countably many nonzero angles. Zero angle is only an accumulation point and $\mu(\{0\})=0$. If the atoms of $\nu$ have total mass $a$, the atoms of its convolution square have total mass exactly $a^2$. Indeed, convolution of an atomless component with any probability measure stays atomless. The required $\nu$ would therefore be purely atomic. Any positive-mass atom $x$ would have $\nu(\{-x\})=\nu(\{x\})>0$ by symmetry, forcing $(\nu*\nu)(\{0\})>0$, a contradiction.
+
+The zero-angle test also applies to independently drawn identically distributed half-steps added with opposite signs, since two copies of the same atom can cancel. If both steps retain the same spectral label, draw $\Theta\sim\mu$ and take $\Theta/2$ twice. Each marginal reading is symmetric and the sum equals $\Theta$ exactly. A two-step apparatus can thus reproduce the entire circular law by using memory. Matching individual durations or a single harmonic mean supplies less information than the asserted distributional identity.
+
+`ARGUED` When both half-steps are calibrated to the principal half-angle $\Theta/2$, how many readings return exactly to zero after erasing the label and redrawing independently? Write $p_\gamma=m_\gamma/(\lambda_1|\rho|^2)$ for the combined probability of the two signs. Two independent half-angles sum to zero exactly when they came from the same ordinate with opposite signs. Principal half-angles lie in $(-\pi/2,\pi/2)$, so wrapping gives no additional cancellations. The zero-angle probability is
+
+$$
+P_0=\tfrac12\sum_{\gamma>0}p_\gamma^2
+\ \ge\ \frac{1}{2\lambda_1^2(1/4+\gamma_1^2)^2}>\frac1{50}.
+$$
+
+The last step uses only $\lambda_1<0.024$ and $\gamma_1<14.2$, giving the first pair total probability $p_{\gamma_1}>1/5$. Retaining the same label and sign on both half-steps gives total angle $\Theta$, whose zero-angle probability is zero. Thus the two total-phase laws have total variation distance at least $P_0$. An instrument with finite angular resolution can compare frequencies in $[-h,h]$. As $h\downarrow0$ the difference between the two ideal window probabilities tends to $P_0$. Assigning that difference to a particular finite width requires controlling the weight of the high zeros inside the window.
+
+`ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
+
+$$
+\inf_\beta\sup_{\gamma>0}|\cos(\theta_\gamma+\beta)|
+=\sin(\theta_1/2)=\frac{1}{\sqrt{1+4\gamma_1^2}}.
+$$
+
+On the angle circle modulo $\pi$, the set where the absolute cosine is at most $b$ is an interval of total width $2\arcsin b$. Containing the first and limiting angles, separated by $\theta_1<\pi/2$, gives the lower bound. Centering the interval with $\beta=\pi/2-\theta_1/2$ attains it. The residual is about $0.03535$. The first zero has zero overlap for either orientation of the quarter turn. Choosing the positive quarter turn sets $\beta=\pi/2-\theta_1$ and gives the second zero score $(1+\cos(\theta_2+\beta))/2\approx0.51158$. The negative quarter turn sets $\beta=-\pi/2-\theta_1$ and gives the complementary score $0.48842$. A single-label right angle gives $1/2$ in either orientation.
+
+`CERT` Native gates give a signed control for the experiment. Addresses $(1,330)$ in order implement $q\mapsto qi$ and $(91,30030)$ implement $q\mapsto-qi$. At $q=j$ the routes end at $-k$ and $k$. They have the same standard Hopf direction and a sign-sensitive spinor comparison distinguishes them. To reproduce the same oriented quarter turn on every zero increment one can use the label-dependent offset $\pi/2-\theta_\gamma$. Putting the spectral labels and the native spinor experiment on a common phase reference is an additional physical calibration.
