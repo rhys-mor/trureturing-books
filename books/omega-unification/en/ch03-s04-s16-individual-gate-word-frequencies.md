@@ -59,6 +59,59 @@ Applying the same count to the full phase space normalizes the frequency of each
 
 The count also controls height conditional on the word. A subinterval of half-width at least $a/H$ still has bandwidth $H-O(\log H)$, so the same estimate applies with its own center and width. A shorter subinterval fits inside one of half-width $a/H$, whose count is $O(ma\log T/H)$. Divide by the count for $E$ in the parent window. On every subinterval, the probability of the rescaled height $(\gamma-U)/a$ conditional on $E$ then differs from uniform probability on $[-1,1]$ by $O(2^d/H+1/\log T)$, uniformly in the word.
 
+### Stable Words Under a Shared Ordinate Error {#ou-poisson-word-shared-height-error}
+
+`ARGUED` A height error moves all six phases when they are read from the same zero. Allow a height change $|h|\le\eta$, and write $\lambda_p=\log p/(2\pi)$ and $a_{\rm ph}=2^{-d-1}$. The phase for $p$ moves over $[-\lambda_p\eta,\lambda_p\eta]$. The whole word survives every such $h$ exactly when each coordinate survives the corresponding range of phase shifts. A change in any single coordinate already changes the word.
+
+In one circle coordinate, the zeros of the first $d$ cosine tests occur at the multiples of $a_{\rm ph}$ except the folding points $0,1/2$, where all these cosines are nonzero. The two outermost folded bins each come from one circular arc of length $2a_{\rm ph}$. Every other bin comes from two reflected arcs of length $a_{\rm ph}$. Trim $\lambda_p\eta$ from each end of every arc. Write $c_p=1$ if the word uses an outermost bin for $p$, and $c_p=2$ otherwise. Its exact Haar mass stable under the ordinate error is
+
+$$
+64^{-d}\prod_p\left(1-c_p\lambda_p\eta/a_{\rm ph}\right)_+ .
+$$
+
+Here $(v)_+=\max(v,0)$. Endpoint assignments affect a set of Haar measure zero. For $d\ge2$, every complete word retains positive phase volume exactly when $\eta<a_{\rm ph}/(2\max_p\lambda_p)$. At $d=1$, both bins reach a folding point, so the threshold is $a_{\rm ph}/\max_p\lambda_p$.
+
+Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Under classical RH, both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
+
+$$
+O\!\left(\frac1{\log T}+\sum_p\frac1{H\ell_p}\right).
+$$
+
+In the coordinate-by-coordinate shift, the box bound enlarges each of the other five sides to $\ell_q+H^{-1}$. The expected cost of the $p$th boundary strips is $O(H^{-1}\prod_{q\ne p}(\ell_q+H^{-1}))$ by the first absolute moment of the displacement. Dividing by the box volume and summing gives the Poisson error. The broad and narrow kernels then recover the sharp cutoff, with the broad count of the same trimmed event bounding outside contributions. The absolute strip estimate also applies when a side is too short for the relative estimate.
+
+### Whole-Word Agreement After a Fixed Height Offset {#ou-poisson-word-fixed-height-offset}
+
+`ARGUED` At an actual zero $\gamma$, evaluate the word at $\gamma$ and at $\gamma+h$ for a prescribed real offset $h$. Write $n=2^{d+1}$. Keep $n$ equal cells on one phase circle. Cells numbered $k$ and $n-1-k$ fold into the same bin and give the same cosine signs.
+
+At phase offset $j/n$, the target cell is $k+j\bmod n$. For $j=0\bmod n$, each cell retains its label. The remaining offsets preserve the label exactly when $k+j\equiv n-1-k\bmod n$, or $2k\equiv n-1-j\bmod n$. Since $n$ is even, odd $j$ has exactly two solutions and nonzero even $j$ has none. Let $C_n(s)$ be the agreement probability at offset $s$ for a uniform circle phase. Its grid values are
+
+$$
+C_n(j/n)=
+\begin{cases}
+1,&j=0\bmod n,\\
+2/n,&j\text{ odd},\\
+0,&j\text{ nonzero and even modulo }n.
+\end{cases}
+$$
+
+If the fractional part of $ns$ is $\beta$, a uniform position in the source cell lands at adjacent integer offsets with probabilities $1-\beta$ and $\beta$. Thus $C_n$ is the periodic piecewise-linear interpolant of the grid values. For $|s|\le 1/n$, it is $C_n(s)=1-(n-2)|s|$.
+
+The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. Under classical RH, the probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
+
+### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
+
+`ARGUED` Write $A(h)=\prod_p C_n(\lambda_p h)$ for the whole-word agreement probability in the Haar phase model. Over a long interval of offsets, the six phases jointly approach their uniform law. For any nonzero integral vector $(k_p)$, prime factorization gives a nonzero frequency $\sum_p k_p\lambda_p$. The corresponding character average over $0\le h\le R$ tends to zero. Approximation by trigonometric polynomials gives Haar probability on the six-torus.
+
+Take $0<\varepsilon\le1/4$ and require $A(h)\ge1-\varepsilon$. Each factor is at least $1-\varepsilon$, above the maximum $2/n$ obtained outside the two line segments adjacent to phase zero. Put $v_p=(n-2)\operatorname{dist}(\lambda_p h,\mathbb Z)$. The six factors are then $1-v_p$. Set $L=-\log(1-\varepsilon)$ and change variables by $y_p=-\log(1-v_p)$. The condition becomes $\sum_p y_p\le L$, with Jacobian factor $\exp(-\sum_p y_p)$. The two directions in each phase contribute a factor $2/(n-2)$. Slicing the simplex at fixed $\sum_p y_p$ gives the limiting fraction of offsets as $R\to\infty$,
+
+$$
+D_n(\varepsilon)=
+\left(\frac{2}{n-2}\right)^6\frac1{5!}
+\int_0^L t^5 e^{-t}\,dt .
+$$
+
+As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window under classical RH, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
+
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
 `ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
