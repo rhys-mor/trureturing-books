@@ -318,6 +318,30 @@ Pair the signed ordinates, counting multiplicity. The paired rational kernels ha
 
 The odd part of the paired kernel is $O(\gamma^{-3})$, so $|\Im F(t)|=O(|t|)$. The loss $1-|F(t)|^2$ has twice the displayed leading expression with the same error order. Thus dividing the arithmetic loss by the timing error gives unbounded gain near zero, while the conditional `CERT` enclosure for the native four-center preparation of Poisson width $10^{-5}$ puts the coefficient $A$ within $0.000001\times10^{-10}$ of $10^{-10}$ for this preparation. Two equal orthogonal legs add their scalar times exactly. Measuring the real-part deficits $D(t)$ and $D(2t)$ at the single-leg and combined times isolates the coefficient through $[2D(t)-D(2t)]/(|t|\log2)\to A$. This is a prediction for a chosen arithmetic readout and a specified distribution of ordinates.
 
+Can a detector with a finite range of zero heights resolve this cusp at short delays? Keep records with $|\Gamma|\le H$ from the same Poisson mixture and renormalize. Let the actual delay be $tU$, where the rate $U$ has a fixed law independent of the ordinate, $0<m\le U\le M$, and $\mathbb E U=1$. Write $D_H^U(t)=\mathbb E[1-\cos(tU\Gamma)\mid |\Gamma|\le H]$. At fixed $H$ of positive acceptance probability the first term is $t^2\mathbb E[U^2]\mathbb E[\Gamma^2\mid |\Gamma|\le H]/2$. If $t\to0$ and $H|t|\to\lambda\in(0,\infty)$, the leading coefficient depends on the observable frequency range,
+
+$$
+\frac{D_H^U(t)}{(A/2)|t|\log(1/|t|)}
+\longrightarrow \mathbb E[U K(\lambda U)],\qquad
+K(x)=\frac2\pi\int_0^x\frac{1-\cos y}{y^2}\,dy .
+$$
+
+`ARGUED` Condition on $U=v$. The paired kernel has leading tail $2A/\gamma^2$. Replace the positive zero count by the smooth density above and put $y=|t|v\gamma$. The integral multiplying $\log(1/|t|)$ now ends at a point tending to $\lambda v$. Integration by parts of the counting error adds a cutoff term of order $O(H^{-2}\log H)$ to the interior remainder. These estimates are uniform for $m\le v\le M$, and the acceptance probability tends to $1$. When $H|t|\to\infty$, the omitted mass is $O(\log H/H)$, so the full cusp coefficient $A/2$ is recovered. For the full spectrum the loss differs from that of a constant unit rate by $-(A/2)|t|\mathbb E[U\log U]+o(|t|)$, by averaging the short-delay expansion above over $v$.
+
+`CERT` Take equiprobable rates $U=3/4,5/4$. Relative to the constant rate $U=1$, the normalized coefficient increases by between $0.01984$ and $0.01985$ at $\lambda=\pi/2$ and decreases by between $0.01785$ and $0.01786$ at $\lambda=3\pi/2$. The direction of each change also follows from curvature. The second derivative of $vK(\lambda v)$ equals $2\sin(\lambda v)/(\pi v)$, positive throughout the rate interval in the first experiment and negative throughout it in the second.
+
+`ARGUED` Can a scan of the frequency cutoff recover the distribution of clock rates? Write $C(\lambda)=\mathbb E[UK(\lambda U)]$ for the normalized leading coefficient above. Differentiating the integral at its upper endpoint gives
+
+$$
+\mathbb E\cos(\lambda U)=1-\frac{\pi}{2}\lambda^2 C'(\lambda).
+$$
+
+Exact knowledge of the coefficient curve on any open interval therefore determines the law of the bounded positive rate. Boundedness makes the cosine transform entire. Its derivatives at the origin give all even moments. The moments determine the law of $U^2$ on its compact support, and its positive square root recovers $U$. This argument uses exact values of the limiting coefficient curve.
+
+For any $m$ specified positive cutoff parameters there are two different positive rate laws of mean $1$ that give the same coefficient at all of them. Choose $m+3$ distinct, equally spaced positive rates $v_j$ symmetrically about $1$ and begin with uniform weights. The matrix with rows $1,v_j$ and each $v_jK(\lambda_i v_j)$ has rank at most $m+2$. Adding or subtracting a sufficiently small multiple of any nonzero null vector from the weights preserves positivity and every specified reading.
+
+`CERT` For example take $v=(1/2,3/4,5/4,3/2)$ and calibrate at $\lambda=\pi/2$. In the three-row matrix just described, number columns from $0$ and let $w_j$ be $(-1)^j$ times the determinant after deleting column $j$. Use the two sets of weights $1/4\pm w_j/(4\sum_k|w_k|)$. At $\lambda=\pi$ the coefficient for the plus sign exceeds that for the minus sign by between $0.00465$ and $0.00466$.
+
 `MODEL` At a fixed total delay $t\ne0$, sharing one sampled signed zero along the entire path always gives mean phase $F(t)$. If each segment independently resamples the native four-center Poisson law, and the positive segment fractions $\alpha_j$ sum to $1$, the mean is $\prod_j F(t\alpha_j)$. Under classical RH the cusp above gives a partition-dependent reading. Write $H=\sum_j\alpha_j\log(1/\alpha_j)$ for the partition entropy, using natural logarithms. `ARGUED` As the largest fraction tends to zero,
 
 $$
