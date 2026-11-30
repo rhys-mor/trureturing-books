@@ -190,6 +190,8 @@ $$
 
 如果仪器只读取高度 128 以下的 42 枚正纵标，可以使这些读数逐枚精确相同。取 $h=1/2752$，对每个纵标 $\gamma$ 配一个独立的三值变量，以 $1:2\cos(h\gamma):1$ 的权重取 $0,1,2$。再加两枚公平的 $0,1$ 位，记总和为 $K$。两种制备分别以 $K$ 为偶数、奇数为条件，令 $d=h|K-43|$。其余变量取值相同时，用最后一位指定奇偶，内端点恰差一格。特征函数差在每枚指定纵标处都含消失的因子 $1-2\cos(h\gamma)e^{ih\gamma}+e^{2ih\gamma}$。同一原生门和同一总时长下，两种折路的搬运距离仍为 $1/5504$。这是指定读数下两种正交制备的精确等价。[连续调频的上下界与 42 枚零点的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7285408925)
 
+同一制备类也有统一上界。若两种内端点律在这 42 枚正纵标上同读，其余弦变换之差在正负纵标和原点消失，原点的一阶导数也为零。用这些节点作 Hermite 插值，再用有限余弦和逼近搬运距离的试验函数，得到两种折路律的搬运距离小于 $0.00224211$。若保留 $N$ 枚互异正纵标且 $LT\le N/4$，在同一 $\beta,L$ 下，最大可能的搬运歧义与 $\beta L/N$ 同阶。[有限清单的宽度界及区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7285609116)
+
 若随弧缩短而扩大带宽，需要扩多快？令 $B\to\infty$，把中心泊松谱限制到 $|\Gamma|\leq B$ 后重新归一化，沿用[截断谱的归一化](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-spectrum-cutoff-refinement) $A_{\rm P}$。记三通道矩阵的最小特征值为 $\sigma(B,t)$。
 
 若 $tB\to0$，计重数的零点计数律经分部求和给出 $\mu_2\sim A_{\rm P}B\log B/\pi$ 和 $\mu_4\sim A_{\rm P}B^3\log B/(3\pi)$。因 $\mu_2^2=o(\mu_4)$，且在整个带宽内余弦二次项的相对误差为 $O((tB)^2)$，偶子空间乘积公式给出
