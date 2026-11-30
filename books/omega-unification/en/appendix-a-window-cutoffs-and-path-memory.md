@@ -37,6 +37,38 @@ $$
 
 Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
 
+## Recovering positive-height probabilities from signed covariances {#ou-app-two-axis-weight-recovery}
+
+`ARGUED` Let $\mu=\sum_jp_j\delta_{g_j}$ be a probability law on the distinct positive zero heights, with $g_1<g_2<\cdots$ and $p_1p_2p_3>0$. At equal delays, subtracting independent redraws from a shared draw gives the covariance block of $\sin(tG),\cos(tG)$. Write $m(t)=\mathbb E e^{itG}$. Center $e^{itG}=\cos(tG)+i\sin(tG)$, square and average to obtain
+
+$$
+D(t)=C_{cc}-C_{ss}+i(C_{sc}+C_{cs})
+=m(2t)-m(t)^2=\int e^{itx}\,d\nu(x),
+\qquad \nu=(g\mapsto2g)_*\mu-\mu*\mu .
+$$
+
+The difference of the two probability measures satisfies $\|\nu\|_{\mathrm{TV}}\le2$. At the sum of distinct heights $g_i+g_j$ it has coefficient $-2p_ip_j$ if no other unordered pair, including a repeated height, has the same sum. `CERT` For $g_1+g_2,g_1+g_3,g_2+g_3$, the distances to the nearest competing sums exceed $3.98881,2.89849,1.03688$, respectively. Let $B_{ij}=-\nu(\{g_i+g_j\})$. The identity $B_{12}B_{13}/B_{23}=2p_1^2$ gives the first weight by its positive root. For $n>1$ put $\sigma=g_1+g_n$. In every ordered pair summing to $\sigma$ other than $(1,n),(n,1)$, both indices lie below $n$. Also $\sigma/2<g_n$, so its mass is already known, with value zero if it is absent from the zero spectrum. The recursion is therefore
+
+$$
+2p_1p_n=\mu(\{\sigma/2\})-
+\sum_{\substack{i,j<n\\g_i+g_j=\sigma}}p_ip_j-\nu(\{\sigma\}).
+$$
+
+Exact complex $D$ on any nonempty open delay interval determines the inputs to this recursion. If two readings agree on the interval, the Fourier transform of the difference of their signed measures vanishes there. Positive support makes the transform holomorphic in the upper half-plane and continuous up to the real axis. Schwarz reflection through the interval of zeros and the identity theorem give zero throughout the upper half-plane. Boundary continuity and Fourier uniqueness for finite measures then identify the two signed measures. This argument requires exact readings throughout the open interval.
+
+**Which lines can finite delays resolve?** Since $D(-t)=\overline{D(t)}$, signed readings over $0\le t\le T$ suffice for the following integral. Suppose each other possible line is at distance at least $d>0$ from the target frequency $\sigma$. The triangular window multiplies the line at frequency $x$ by $\operatorname{sinc}^2(T(x-\sigma)/2)$, where $\operatorname{sinc}(u)=\sin(u)/u$ and $\operatorname{sinc}(0)=1$. The total variation bound gives
+
+$$
+A_T(\sigma)=\frac1T\int_{-T}^T(1-|t|/T)e^{-i\sigma t}D(t)\,dt,
+\qquad |A_T(\sigma)-\nu(\{\sigma\})|\le\frac{8}{T^2d^2}.
+$$
+
+With measurement error at most $\eta$ in the average itself, negating its real part estimates $B_{ij}$ with error at most $\eta+8/(T^2d^2)$. `CERT` Among the sums $g_1+g_j$ for $2\le j\le128$, the smallest separation lies in $(0.00036042417546,0.00036042417548)$, between $g_1+g_{115}$ and $g_{42}+g_{52}$. Checking every pair among the first $128$ heights covers the finite part. Any sum involving zero $129$ or higher is at least $g_1+g_{129}$.
+
+For the first Li preparation, the first $128$ zeros are simple and their probabilities are $p_j=1/[W(g_j^2+1/4)]$, where $W=1+\gamma_E/2-\log(4\pi)/2$. Take $T=10^7$ and $\eta\le10^{-6}$. In the first-weight formula, decrease both numerator amplitudes by their error bounds and increase the denominator amplitude by its bound to give a positive lower bound for $\widehat p_1$. Reverse the endpoints for an upper bound. Together these give $|\widehat p_1-p_1|<1.42\times10^{-5}$. For $2\le j\le128$, estimate each weight by $\widehat p_j=\widehat B_{1j}/(2\widehat p_1)$. The minimum separation above gives $\epsilon=\eta+8/(T^2d^2)$ in the bound $|\widehat p_j-p_j|\le(\epsilon/2+p_j|\widehat p_1-p_1|)/\widehat p_1$. With the unrounded interval for the first weight and $p_j\le p_2$, each error is below $1.02\times10^{-5}$. [Interval calculation for the line separation and error bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295589999)
+
+If the first three weights have no common positive lower bound, two sequences of preparations can give arbitrarily close readings while their probability laws stay far apart. Start with masses $q,1-q$ on just the first two heights, where $0<q<1/2$. Swapping the weights preserves every signed covariance because the two-point covariance block is $q(1-q)$ times the outer product of the difference between the two reading vectors with itself. Multiply each law by $1-\delta$ and add the same tail of mass $\delta$, positive at every remaining height. Boundedness of sine and cosine makes the difference of the covariance curves tend uniformly to zero as $\delta\downarrow0$, while the total variation distance between the laws tends to $1-2q$.
+
 ## Two-axis readings with positive-ordinate Li weights {#ou-app-li-two-axis}
 
 ### The short-time matrix and a moving cutoff {#ou-app-li-two-axis-short-time}
