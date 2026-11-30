@@ -170,7 +170,7 @@ $$
 
 记 $M_n(c)=\int\chi_nF_c\,dH$。写成 $X=2+2\cos(2\phi)$ 后，$\phi\in[0,\pi]$ 上的哈尔权重为 $dH=(2/\pi)\sin^2\phi\,d\phi$。特征标 $\chi_n=\sin((2n+1)\phi)/\sin\phi$ 由两正弦的积化和差式给出 $\chi_n\,dH=[\cos(2n\phi)-\cos(2(n+1)\phi)]\,d\phi/\pi$，故 $k<n$ 时 $X^k$ 的投影为零。减除后的被积函数在无穷远处一致为 $O(s^{-2})$，可交换积分次序。令 $0<r=r(s)<1$ 满足 $r+r^{-1}=s+2$。将 $(1+r e^{\pm 2i\phi})^{-1}$ 两个因子分别按几何级数展开，得到 $k\ge0$ 时 $\pi^{-1}\int_0^\pi\cos(2k\phi)/(s+X)\,d\phi=r(-r)^k/(1-r^2)$。取相邻余弦积分之差，得 $\int\chi_n/(s+X)\,dH=r(-r)^n/(1-r)$。[《OMEGA 数学》§11.2 的哈尔权重](https://github.com/the-omega-institute/trureturing-books/blob/3a39936de2aa668e833ca7aaae0202500b176164/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)
 
-若阈值 $c$ 已知，把顶点 $L_c(s)=a+bs$ 加倍会使每个矩变为四倍。这一平方关系决定了弱信号的恢复精度。设 $z=(a,b)$，取高于局域多项式次数的 $N\ge3$。从这一阶起的三个复矩满足
+固定已知阈值 $c$，取高于局域多项式次数的 $N\ge3$。把顶点 $L_c(s)=a+bs$ 加倍会使 $M_N,M_{N+1},M_{N+2}$ 这三个复矩变为四倍。局域多项式对这三阶均无贡献。设 $z=(a,b)$，这一平方关系决定了弱信号的恢复精度。三个复矩满足
 
 $$
 y_j=(-1)^{N+j}M_{N+j},\qquad y=Aq(z),\qquad q(z)=(a^2,2ab,b^2)^{\mathsf T},\qquad
