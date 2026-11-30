@@ -381,7 +381,7 @@ $$
 
 Every nonidentity action scores at most $5/6$, with equality attained. The smallest gap from the identity score is $1/6$, corresponding to minimum endpoint chord distance $\sqrt{2/3}$. If the candidate readings each have absolute error at most $\eta$, their intervals are disjoint for $\eta<1/12$ and can touch at equality.
 
-This gap is optimal over all unit inputs for a single reference equal to the input. In fact any real $3\times3$ orthogonal matrix $O$ satisfies $\max_{ij}|O_{ij}|\ge2/3$. Suppose all entries had absolute value less than $2/3$. The row norms ensure that every entry is nonzero. In the inner product of two rows one term must have the opposite sign from the other two. Drop that column and take the absolute coordinates of the two remaining planar vectors. Each length exceeds $\sqrt5/3$, and after normalization each coordinate is less than $2/\sqrt5$. Both direction angles lie strictly between $\arctan(1/2)$ and $\arctan 2$. Their inner product before normalization therefore exceeds $(5/9)(4/5)=4/9$, where $4/5$ is the cosine of the difference between the endpoint angles. The dropped term has absolute value less than $4/9$, contradicting orthogonality. All signed axis pairs occur in the reversal sample, giving the universal bound on the single-reference gap, attained at the input displayed above.
+This gap is optimal over all unit inputs for a single reference equal to the input. In fact any real $3\times3$ orthogonal matrix $O$ satisfies $\max_{ij}|O_{ij}|\ge2/3$. Suppose all entries had absolute value less than $2/3$. The row norms ensure that every entry is nonzero. In the inner product of two rows one term must have the opposite sign from the other two. Drop that column and take the absolute coordinates of the two remaining planar vectors. Each length exceeds $\sqrt5/3$, and after normalization each coordinate is less than $2/\sqrt5$. Both direction angles lie strictly between $\arctan(1/2)$ and $\arctan 2$. Their inner product before normalization therefore exceeds $(5/9)(4/5)=4/9$, where $4/5$ is the cosine of the difference between the endpoint angles. The dropped term has absolute value less than $4/9$, contradicting orthogonality. All signed axis pairs occur in the reversal sample. With the input itself as reference, the gap between the identity score and the nearest nonidentity score is therefore at most $1/6$. The displayed input attains this bound.
 
 `ARGUED` If the reversed action varies between preparations, how can binary readings recover the mass $p$ of the global identity? Allow several input settings under one unknown gate law. Each trial uses one AXIOM-Ω binary measurement referenced to the input, with positive probability $\kappa_\Omega(z,gz)$. For input $z_k$, let $s_k=2\mathbb E\kappa_\Omega(z_k,gz_k)-1$ be the mean signed reading. For imaginary coordinate axes $i,j$, pair the two opposite nonidentity actions. Write $D_{ij}$ for their mass difference, taking $L=e_i,R=e_j$ as the positive action. Then
 
@@ -408,5 +408,162 @@ It suffices to track two spinors on one side. At step $n$ write $F_n=u_n\cdots u
 `CERT` Start at the identity pair. At each step extend each state by the eight possible updates and add their path counts. The $8^4$ paths of exactly four steps reach all $192$ pairs, with at least $15$ paths to each. The four-step law consequently contains the uniform subgroup law with weight $192\cdot15/8^4=45/64$. Further left multiplication preserves the uniform law, so the total variation distance to it after $n$ steps is at most $(19/64)^{\lfloor n/4\rfloor}$.
 
 In the limit the one-sided forward product is uniform on $H$. Conditional on either specified central sign for this product, the reverse product is uniform on $Q_8$. Independence of the two sides makes the forward global return probability tend to $2/24^2=1/288$, so conditioning on this event preserves convergence. The two reverse factors are then independent uniform elements of $Q_8$. They equal the same central sign with probability $2/8^2$, and they coincide with probability $1/8$. Their quotient is uniform on $Q_8$, four elements of which fix direction $i$. These facts give the three limits above.
+
+`CERT` The signed endpoint and Hopf observers approach their long-word limits at rate $4^{-n}$. Write their conditional return probabilities as $P_S(n),P_H(n)$. Along even $n$, the quantities $4^n(P_S(n)-1/8)$ and $4^n(P_H(n)-1/2)$ tend to $71/2,26$, respectively. Along odd $n$ their limits are $10,8$.
+
+The one-sided $192$-state recurrence gives these coefficients. Let $v_n$ be the vector of path counts on all states and $T$ the integer matrix for one extension. Computing the first seven vectors verifies $p(T)v_0=0$ in each coordinate, where
+
+$$
+p(X)=X(X-8)(X-4)(X+4)(X-2)(X+2).
+$$
+
+Multiplication by $T^n$ gives the identity at every step. The roots are distinct. After normalization by the factor $8$ per step, the leading one-sided correction is of order $t=2^{-n}$, with remainder $O(t^2)$. For each specified central sign $s$, let $a_s,b_s,c_s$ be the joint probabilities that the forward product equals $s$ and that the reverse product equals $1,-1,i$, respectively. Each of the six pure units has the same joint probability $c_s$ because cube rotations permute the trigrams and act transitively on those six units. Set $w_s=192(a_s,b_s,c_s)$. Solving for the root coefficients from the initial six vectors gives the following limits of $(w_s-(1,1,1))/t$, with $s=1$ followed by $s=-1$ in each row.
+
+$$
+\begin{array}{c|rrr|rrr}
+n\ \mathrm{even}&68&4&-4&4&4&-4\\
+n\ \mathrm{odd}&-10&-10&6&-10&22&-10
+\end{array}
+$$
+
+Put $U_s=a_s+b_s+6c_s$. The conditioning denominator is $\sum_s U_s^2$. The numerator for the signed endpoint is $\sum_s(a_s^2+b_s^2+6c_s^2)$. The Hopf numerator is $\sum_s[(a_s+b_s+2c_s)^2+(4c_s)^2]$, grouping the quaternion subgroup fixing direction $i$ and its other coset. Subtracting $1/8$ of the denominator from the endpoint numerator gives a sum of squared deviations of the eight probabilities from their within-level mean. Subtracting $1/2$ of the denominator from the Hopf numerator gives $\sum_s(a_s+b_s-2c_s)^2/2$. Thus the linear corrections vanish for both observers. Substituting the table yields the stated limits.
+
+`ARGUED` Can paired zeros distinguish the $B,F$ classes of the uniform three-gate half-integer experiment when their ordinary variances agree? Draw a spectral label independently of the word and use the ordinates $\pm\gamma$ of a conjugate pair on the RH critical line to read $\cos(\gamma S)$. Multiplying the ordinate by the displacement sets the phase scale for this experiment. From the preceding characteristic functions, putting $x=\cos(\pi\gamma/3)$ gives the $B$ minus $F$ contrast
+
+$$
+D(\gamma)=(2x^2-x-1)^3/4 .
+$$
+
+The first positive ordinate $\gamma_1$ satisfies $14.134<\gamma_1<14.135$. [Odlyzko's table of zeros](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+Thus $2<\gamma_1-12<3$, giving $-1<x<-1/2$ on this scale. The factorization $2x^2-x-1=(2x+1)(x-1)$ gives $d=D(\gamma_1)>0$. A reading tagged with the first pair therefore distinguishes the two conditional windows.
+
+If the label is erased and only the total weight $w$ of the first pair is known, suppose the remaining positive spectral weights are carried by unknown real frequencies. A sufficient condition for a strictly positive pooled contrast is
+
+$$
+w>\frac{729}{729+2048d}.
+$$
+
+Indeed $-9/8\le2x^2-x-1\le2$, with the lower bound attained at $x=1/4$. The mean contrast on the unknown part is therefore at least $-729/2048$, while the first pair contributes $wd$. In the model allowing any real frequencies at the remaining weights, this threshold is sharp. Choosing $\cos(\pi\gamma/3)=1/4$ gives exact cancellation at equality. Restricting the remaining support to actual zeros retains sufficiency. Evaluating their actual contribution requires the corresponding ordinates and weights.
+
+`CERT` With the zero labels erased, averaging over the full spectrum can preserve the three-gate reversal contrast or reverse its sign. Use the [positive Poisson spectral weights of this chapter](ch03-s04-poisson-preparations-and-clock-readouts.md) with half-width $a=1/2$ and real center $u$. Let $\Delta(u)$ be the mean of the preceding $D(\gamma)$ over all signed ordinates. With a common gate law and phase calibration the enclosures are
+
+$$
+0.2419<\Delta(0)<0.5170,\qquad
+1.9292<\Delta(21)<1.9324,\qquad
+-0.2104<\Delta(25)<-0.2072 .
+$$
+
+The enclosures include all unlisted zeros. Set $K(y)=a/(a^2+y^2)$ and $Z(u)=\operatorname{Re}(\xi'/\xi)(1/2+a+iu)$, counting zero multiplicities. On the first $128$ positive ordinates, put $w_j=(K(u-\gamma_j)+K(u+\gamma_j))/Z(u)$, $A=\sum_jw_jD(\gamma_j)$ and $r=1-\sum_jw_j$. The global bounds on the preceding cubic give $A-729r/2048\le\Delta(u)\le A+2r$. At $u=0$ use $Z(0)=1+\gamma_{\rm E}/2-\log(4\pi)/2$. At the other two centers use the logarithmic derivative of the completed $\xi$ function. Interval evaluation of the zeros, kernel weights and remainder gives respectively $0.11670<r<0.11671$, $0.00131<r<0.00132$ and $0.00130<r<0.00131$.
+
+The contrast $D$ is bounded. For centers in any compact interval the Poisson kernel is dominated by a constant times $1/(1+\gamma^2)$, so $\Delta$ is continuous. At least one center in $21<u<25$ therefore gives identical pooled readings for the two conditional windows. Keeping the spectral labels at that center permits the positive first-pair contrast of the preceding passage to distinguish them. The spectral center varies while the gate selections and native jump angles stay fixed.
+
+`CERT` One of these cancellation centers can be calibrated in isolation. Keep $a=1/2$ and put $H(u)=Z(u)\Delta(u)$. Throughout $24\le u\le24+1/8$,
+
+$$
+-0.276<H'(u)<-0.228 .
+$$
+
+Moreover $H(24.08)>0$ and $H(24.11)<0$. Hence exactly one center $u_*$ in the stated interval gives $\Delta(u_*)=0$, with $24.08<u_*<24.11$. Since $Z(u_*)>0$, this is also a simple zero of the normalized reading. For any center in that interval, if a measured unnormalized contrast $\widehat H$ satisfies $|\widehat H-H(u)|\le\epsilon$, then $|u-u_*|\le(|\widehat H|+\epsilon)/0.228$.
+
+The derivative check includes every omitted zero. Beyond the first $128$ pairs we have $|\gamma|>283$, so $|u-\gamma|>258$ at the selected centers and $|\partial_u K(u-\gamma)|\le2K(u-\gamma)/258$. Subtracting the listed mass from the full normalizer at the left endpoint bounds the unnormalized omitted mass there by $0.00272$. Integrating the logarithmic slope bound keeps that mass below $0.00272\exp[(2/258)/8]<0.00273$ throughout the interval. Since $|D|\le2$, the total omitted contribution to $H'$ has magnitude less than $0.000043$. These estimates also give a summable uniform bound for termwise differentiation. Divide the interval into $32$ equal parts and sum the interval derivatives of the listed kernels on each. All these sums lie in $(-0.2751,-0.2288)$. Adding the omitted derivative gives the stated slope enclosure. The two signs that bracket the root follow from the full-spectrum remainder calculation above.
+
+`ARGUED` Does the negative contrast at center $25$ persist if the phase gain is reduced continuously? Replace the phase of each label by $h\gamma S$ and let $\Delta_u(h)$ be the conditional contrast at fixed center $u$ and width $a>0$, using the full Poisson zero spectrum. Put $A=a/Z_a(u)$. As $h\to0$,
+
+$$
+\Delta_u(h)=\frac{A\pi}{32}\log\!\left(\frac{65536}{28125}\right)|h|
++O\!\left(h^2\log^2(1/|h|)\right).
+$$
+
+The linear coefficient is positive. At any fixed nonzero label, $D(h\gamma)=-\pi^6(h\gamma)^6/864+O((h\gamma)^8)$. Thus averaging any fixed finite set of nonzero labels with fixed positive weights gives a negative contrast for sufficiently small $h>0$. The full spectrum changes the observed sign in the small-phase limit.
+
+To compute the coefficient, set $t=\pi h/3$ and expand $\mathbb E[(\cos(2t\gamma)-\cos(t\gamma))^3]/4$ as $\sum_{k=0}^6 b_k\mathbb E\cos(kt\gamma)$, where
+
+$$
+16(b_0,b_1,b_2,b_3,b_4,b_5,b_6)=(3,-9,9,-4,3,-3,1).
+$$
+
+The coefficients satisfy $\sum b_k=0$ and $\sum kb_k=0$. Substituting the chapter's [short-delay expansion for paired zeros](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) cancels both the $|t|\log(1/|t|)$ term and the constant term proportional to $k$. The leading remainder is $(A/2)|t|\sum_{k=1}^6kb_k\log k$, where the sum equals $(3/16)\log(65536/28125)$. The finitely many harmonic remainders all have the stated error order. Boundedness of the label contrasts gives continuity of the full-spectrum reading in the gain. For $a=1/2,u=25$ the preceding enclosure gives $\Delta_{25}(1)<0$, while the contrast is positive at sufficiently small positive gain. At least one gain $0<h<1$ therefore gives equal readings for the two return classes.
+
+`ARGUED` At phase step $t=\pi h/3$, accept only zero labels $|\gamma|\le H$ and renormalize their mass. Put $L=\log(1/t)$. When $tH/L\to c>0$, the threshold for a positive small-gain three-gate reversal contrast is $c_*=2/[\pi\log(65536/28125)]$. The contrast is eventually negative for fixed $c<c_*$ and positive for fixed $c>c_*$. It remains negative at $tH=c_*L$. Adding $c_*\eta\log L$ makes the contrast positive for $\eta>1$. At $\eta=1$, the remaining constant offset and the phase at the band edge can decide the sign. [Derivation of the rejected tail and its edge phase](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)
+
+`ARGUED` A cancellation at $u_*$ still permits a detectable reading if the same label can be retained across two comparisons. In each comparison independently prepare the two conditional windows $B,F$ and subtract their binary phase readings. At a given label $\gamma$ this difference has conditional mean $D(h\gamma)$. Make the two comparisons independent conditional on the same label. The mean product is then $J_u(h)=\mathbb E[D(h\gamma)^2]$. With independently redrawn labels its mean is $\Delta_u(h)^2$. The shared-label experiment can redraw the gate words for each comparison.
+
+`CERT` For $a=1/2,h=1$ throughout $24.08\le u\le24.11$, one has $J_u(1)>0.45$, including at the exact cancellation center where $\Delta_{u_*}(1)=0$. At the midpoint $u_0=24.095$, the first $128$ zero pairs alone contribute more than $0.4783$ with full-spectrum normalization, and all omitted terms are nonnegative. Each unnormalized Poisson kernel satisfies $|\partial_u\log K|\le1/a=2$. Its sum $Z$ obeys the same logarithmic slope bound. Hence each label's normalized weight across this interval is at least its midpoint weight times $e^{-4(0.015)}$, giving the claimed lower bound.
+
+`ARGUED` At small gain this shared-label comparison has its own observable scale. Put $t=\pi h/3$ and expand $(\cos(2x)-\cos x)^6/16$ as $\sum_{k=0}^{12}q_k\cos(kx)$. The coefficients sum to zero and satisfy $\sum kq_k=-15/64$. The latter identity follows by squaring the earlier cubic cosine expansion and collecting the sum and difference frequencies. The same full-spectrum short-delay expansion gives
+
+$$
+J_u(h)=\frac{15A}{128}|t|\log(1/|t|)+O(|t|).
+$$
+
+Sharing the label retains a first-order term with a logarithm, whereas separately drawn labels give the square of the mean contrast. Relating label memory to a one-step and two-step orthogonal experiment requires specifying whether its two stages share the spectral preparation.
+
+`ARGUED` If the zero label retains only partial memory between comparisons, can the observer tell whether a single relaxation rate accounts for its reading? Assume the label is stationary under the chosen Poisson law $\mu$ and evolves by a strongly continuous reversible continuous-time Markov semigroup $P_t$. Gate words and phase outcomes for the two comparisons are prepared independently conditional on their respective labels. Fix the gain and center and put $f(\gamma)=D(h\gamma)-\Delta_u(h)$ and $V=\mathbb E_\mu f^2>0$. Comparisons separated by time $t$ give normalized covariance $R(t)=\langle f,P_tf\rangle_\mu/V$. At unit gain at the cancellation center above, $V>0.45$.
+
+Comparing a delay with twice that delay measures the error of a proportional-decay prediction for the observed quantity. Reversibility gives $P_t^*=P_t$, hence
+
+$$
+R(2t)-R(t)^2=\frac{\|P_tf-R(t)f\|_{L^2(\mu)}^2}{V}\ge0 .
+$$
+
+For example, a difference at most $\epsilon^2$ bounds the relative root-mean-square error after one delay of the prediction $R(t)f$ by $\epsilon$. Equality at a single $t>0$ implies that some $\lambda\ge0$ satisfies $P_sf=e^{-\lambda s}f$ for every $s\ge0$. Indeed the spectral representation writes the reversible semigroup as $e^{-sL}$ for a nonnegative generator. The squared discrepancy is the variance of $e^{-t\lambda}$ under the normalized spectral measure of $f$. The exponential is strictly monotone on $[0,\infty)$, so zero variance concentrates that measure at one rate. Conversely a single rate gives equality at every delay. The test determines the decay of the gate contrast. Other observables of the same label process can have different rates.
+
+`ARGUED` Keeping the label marginal stationary while allowing oriented transport can reverse the sign of the doubled-delay test. Select the first three zero pairs and thin the chosen Poisson weights to make the pairs equiprobable. For each pair take its acceptance probability to be the smallest of the three original pair weights divided by its own weight, rejecting all other labels. Use $h=1$. Interval evaluation gives $D(\gamma_1)>0$, $D(\gamma_2)>1$ and $D(\gamma_3)<0$. The centered observable $f$ has positive variance.
+
+Drive the labels around the fixed cycle $\gamma_1\to\gamma_2\to\gamma_3\to\gamma_1$ at Poisson times of rate $\lambda>0$. The sign within a pair may be sampled independently and fairly because $D$ is even. The uniform marginal stays stationary. The cyclic shift has two nonconstant eigenvalues $e^{\pm2\pi i/3}$. Its continuous-time transport $P_t$ acts on the real mean-zero plane as a contraction times a rotation. Every nonzero real $f$ on this plane has normalized correlation
+
+$$
+R(t)=e^{-3\lambda t/2}\cos(\sqrt3\lambda t/2),\qquad
+R(2t)-R(t)^2=-e^{-3\lambda t}\sin^2(\sqrt3\lambda t/2).
+$$
+
+A negative doubled-delay difference therefore rules out the preceding stationary reversible preparation. Conversely, using equality to infer single-rate relaxation also requires knowing that transport is reversible within that argument. For example, at $\sqrt3\lambda t/2=2\pi$ this oriented clock gives exact equality while its oscillation is visible at other delays. The clocks can use the same single-label marginal and observable.
+
+`ARGUED` Autocorrelations at a single gain cannot distinguish the clockwise and counterclockwise three-label cycles, even at all delays. Two phase gains suffice to read their orientation. In the same uniform three-label preparation let $i$ denote the index of a zero pair. Take $v_0(i)=1$, $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Set $V_{ij}=v_j(i)$, with rows in order of increasing positive ordinate and columns in the order of these three functions. For a delay $\tau$, use independent readout noise at the two times of one trial and collect the cross means $M_{ab}=\mathbb E[v_a(I_0)v_b(I_\tau)]$. The entries involving the constant can be filled from single-time means. If $P_\tau$ has initial states as rows and final states as columns, then
+
+$$
+M=V^{\mathsf T}P_\tau V/3,\qquad P_\tau=3V^{-\mathsf T}MV^{-1}.
+$$
+
+`CERT` Evaluating the first three positive ordinates gives $0.5648<\det V<0.5649$, so the formula recovers every transition probability. Two nonconstant settings are necessary in the worst case for this measurement model. For any real observable $v$, the scalar $v^{\mathsf T}P_\tau v$ is invariant under transposing $P_\tau$. The opposite cycles above therefore have the same single-gain autocorrelation at every delay.
+
+For the forward cycle of rate $\lambda$, the directed contrast between distinct settings is
+
+$$
+M_{12}-M_{21}
+=\frac{2\det V}{3\sqrt3}\,e^{-3\lambda\tau/2}\sin(\sqrt3\lambda\tau/2).
+$$
+
+A single forward shift gives cross contrast $\det V/3$. Exponentiating the shift on the centered plane gives the displayed expression. The reverse cycle changes its sign, and the absolute initial slope is $\lambda\det V/3$. At integer multiples of a half turn the contrast for that particular delay vanishes. The reconstructed $P_\tau$ identifies the forward and backward transition probabilities at that delay. Testing reversibility of the full continuous semigroup requires sufficient delay data or its short-time generator.
+
+`ARGUED` Even when the two gains recover transition matrices at **every delay**, a three-time record can retain hidden memory. Index the three selected zero labels by $\mathbb Z/3$. The first clock assigns independent uniform labels to every site of a doubly infinite sequence. The second draws independent uniform $U,V$ for each block of three sites and writes $U,V,-U-V$ in that order. Different blocks are independent. Choose an independent uniform offset among the three possible block alignments to make the sequence stationary under shifts. Both clocks advance one site at Poisson times of rate $\lambda$, independently of the sequence, and read the current site.
+
+Both clocks have two-time transition matrices $P_\tau=e^{-\lambda\tau}I+(1-e^{-\lambda\tau})\Pi$, with every entry of $\Pi$ equal to $1/3$. At the start, pivot and endpoint, use independent readings of the conditional character means for $\chi(j)=e^{2\pi i j/3}$ and take their product. For dimensionless leg durations $u=\lambda s,v=\lambda t$, the independent mark clock gives $e^{-(u+v)}$. The block clock adds $uv e^{-(u+v)}/3$, contributed by one jump per leg spanning a complete block. The excess peaks at $e^{-2}/3$ when $u=v=1$.
+
+`ARGUED` In the right spherical triangle the direct angle $d$ and the leg lengths $a,b$ satisfy $\cos d=\cos a\cos b$. Under the clock $T(x)=-K\log\cos x$ with $w=\lambda T(d)$ fixed, equal legs maximize the excess at $w^2e^{-w}/12$. At fixed jump rate and shrinking $d$ its leading term is $\lambda^2K^2d^4/48$. Timing each leg at constant speed $v$ gives leading term $\lambda^2d^2/(6v^2)$.
+
+`ARGUED` With dimensionless duration $m$ on each leg, ideal label observations need $\Theta(m^{-2})$ independent records for both testing errors at most $1/4$. Taking one randomly selected gain with fair-sign replacement at each time requires $\Theta(m^{-4})$ records. If the label can be retained for $r$ independent unit-gain sign readings per time, the least fixed depth that recovers the ideal record order is $\Theta(\log(1/m))$. [Three-label laws, the two instruments and the depth bounds](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-memory)
+
+`ARGUED` What does the three-gate reversal reading measure on the prime side? Use the centered Poisson zero spectrum of half-width $a>0$, with $A=a/Z_a(0)$. Before reading the gate phase, weight each record by $2[\cosh(aw)-\cos(w\gamma)]$ from the [prime-frequency filter](ch03-s04-s04-prime-frequency-clock-filters.md), where $w>0$. After averaging over zeros, the explicit formula assigns each harmonic $\cos(kt\gamma)$ a prime-power window of half-width $w$. Its shape is $W(x)=\sinh(a(w-|x|))/a$ for $|x|\le w$ and zero outside. Use the unconditioned weighted mean and evaluate the pole and gamma terms separately in the formula.
+
+Fix any prime $p$ and first take $t=\log p$. Choose narrow windows so each positive-frequency window contains only its central power $p^k$, $1\le k\le6$, and the window at zero contains no prime power. It suffices that $w<\tfrac12\log(1+p^{-6})$, since adjacent integer logarithms are at least $\log(1+p^{-6})$ away from these centers. Put $z=p^{-1/2}$. Every selected power has $\Lambda(p^k)=\log p$, so the prime term in the gate contrast is exactly
+
+$$
+-AW(0)\log p\sum_{k=1}^{6} b_k z^k>0 .
+$$
+
+Multiplying the sum by $16/z$ gives $-9(1-z)-z^2(4-3z)-z^4(3-z)$, which is negative for $0<z<1$. Now take $t=(\log p)/6$. Unique factorization makes $p^{k/6}$ nonintegral for $1\le k<6$. The same $w$ can be decreased to exclude prime powers from all these windows. Only harmonic $6$ then retains $p$, giving prime term $-AW(0)(\log p)/(16\sqrt p)<0$. The same native gates have prime contributions of opposite signs at the two phase gains. Identifying that sign from the total instrument reading requires accounting for the corresponding pole and gamma backgrounds.
+
+`ARGUED` A delay scan can expose the prime term in the slope of the **total reading**. With the same fixed narrow window and unconditioned mean, denote the total by $H(t)$ and its right derivative minus its left derivative by $[H']_{t_0}$. Near either resonance the windows of all nonconstant harmonics are separated from frequency zero. The pole term is smooth. Here the gamma background is a smooth density convolved with the compact window, so differentiation may act on the smooth density. The constant harmonic has zero delay derivative. These backgrounds therefore make equal contributions to the two one-sided slopes.
+
+A prime power centered at $kt_0=\log n$ contributes a slope jump of $2A\cosh(aw)\,k b_k\Lambda(n)/\sqrt n$, since the central slope of $W$ changes from $+\cosh(aw)$ to $-\cosh(aw)$. With the windows strictly narrowed there are no coincident edge hits. Putting $z=p^{-1/2}$ gives
+
+$$
+[H']_{\log p}=2A\cosh(aw)\log p\sum_{k=1}^{6}k b_k z^k<0,\qquad
+[H']_{(\log p)/6}=\tfrac34 A\cosh(aw)(\log p)z>0 .
+$$
+
+The first sign follows from $16\sum k b_k z^k/z=(1-z)^2(6z^3-3z^2-9)$. At either delay the jump is the limit $\lim_{\epsilon\downarrow0}[H(t_0+\epsilon)-2H(t_0)+H(t_0-\epsilon)]/\epsilon$. The same gate reading can therefore distinguish the response at a single prime from its entire family of powers. At finite resolution the smooth background still contributes to the difference.
 
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
