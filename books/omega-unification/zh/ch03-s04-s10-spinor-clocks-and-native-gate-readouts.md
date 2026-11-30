@@ -13,6 +13,21 @@ $$
 
 设两腿时长占比固定为 $p,1-p$，$0<p<1$，即 $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$。当 $h\downarrow0$，有 $d_*/h\to 2\sqrt{p(1-p)}$；等分时极限为 $1$。所以只读这个共同的时钟并抹去次序，会在有向端点上产生线性阶的不可消除误差。保留次序后可以分别以 $Q_+$、$Q_-$ 为直弧终点。上述实位移的拼接结论与这种旋子观测可以在同一实验中分别检验。
 
+<a id="spinor-ou-native-ternary-descent"></a>
+
+`ARGUED` 在给读数类套用拼接估计前，先要确认类本身能相乘。[原生 Hopf 纤维的算术比较](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)用带符号有理单位旋子群 $G$、三个坐标圆 $T_i,T_j,T_k$ 及其生成群 $K$，给出被全部原生双侧门保持的等价关系 $x\sim y\iff x^{-1}y\in K$。这是一种门作用下的商。若还要求 AXIOM-Ω 迁移 $[x,y,z]=xy^{-1}z$ 在类上与代表元无关，则必须且只须 $K\triangleleft G$。充分性来自商群运算；必要性来自取中槽为 $1$ 恢复乘法，再把 $n\sim1$ 左乘 $g$、右乘 $g^{-1}$，得到 $gng^{-1}\sim1$。这正是[《OMEGA MATH》§1.3“把整行相同的点合成一类”的正规性判据](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L310)。
+
+在此不受分母限制的 $G$ 中，$K$ 并不正规。坐标圆的本原方程 $A^2+B^2=C^2$ 模 $3$ 表明每个生成元的坐标分母都与 $3$ 互素。该性质在四元数乘法下保持，所以所有 $K$ 元素均如此。取
+
+$$
+r=(1+2i+2j)/3,\qquad N(r)=1,\qquad
+r^{-1}ir=(i+8j+4k)/9\notin K.
+$$
+
+由于 $i\in K$，有 $1\sim i$，但 $[1,1,r]=r$ 与 $[i,1,r]=ir$ 不等价：其相对旋子正是上式。因此把一个输入换成等价代表元，就改变了输出类。有序缝合不能修复这个代数歧义；在这样的类上，连待比较的乘积都尚未定义。具有恰好这些整行类、又在全部左右平移下不变的保真度也不存在，否则上述正规性判据会迫使 $K$ 正规。
+
+这项反例的载体边界是实质性的。换成实单位旋子载体 $G_{\mathbb R}$ 及其由三个实坐标圆生成的 $K_{\mathbb R}$ 后，欧拉分解给出 $K_{\mathbb R}=G_{\mathbb R}$，只剩一类，无法保留法则 III 的非交换性。在分母与 $3$ 互素的有理子群上，[模 $3^n$ 三类商](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)来自包含 $K$ 的正规核 $\rho_1^{-1}(A_3)$，能够三元拼接；它不声称原来的 $K$ 正规。在任意非零有理四元数的射影群上，[约化范数特征 $\chi_3$](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L186)则给出二元商。这两个有限商都是阿贝尔的，都丢失了非交换输运所需的信息。RH 及其零点选门分布不改变这几项确定性代数事实；将谱平滑与极小圆弧输运视作同一可复合观测，还须给出保留足够信息的映射及其制备、误差假设。
+
 `ARGUED` 保留门次序时，可以在旋子群本身重做拼接检验。固定一条有向路径及其几何时间参数。对每个子区间 $[u,v]$ 给出单位四元数读数 $A_{u,v}$，取 $A_{u,u}=1$，采用弦距离 $d(P,Q)=\|P-Q\|$。若任意 $u<v<w$ 都满足
 
 $$
@@ -127,6 +142,24 @@ $$
 $$
 
 每个参考只需统计一个取值在 $[-1,1]$ 内的乘积。前述两种跳钟对任意单次有符号分数或二值方向测量的结果概率都相同，因为前者至多一次、后者至多二次地依赖旋子坐标。因此在这个增广读数模型下，两次共用端点测量对重建任意原生端点律既充分又必要。
+
+`ARGUED` 前面的实验从自旋端点恢复抽样信息。反过来，若随机门的标识可供记录，保留几位才能区分两条等时测量路线？设两路分别沿 $i$ 作一次、沿 $i,j$ 依次作两次未读 Lüders 弱测量，每次测量保留横向 Bloch 分量的比例为 $0\le\lambda\le1$。随后两路都施加同一抽样规则，均匀选取八个原生右旋子 $q_s=(1+s_1 i+s_2 j+s_3 k)/2$，在自旋上施加 $R_s:w\mapsto q_s w\bar q_s$。左卦也独立均匀抽取。经典标签由门标识生成，编码在选定后与自旋输入无关。保留至多 $b$ 位时，两路联合输出信道的最大未减半 diamond 距离为
+
+$$
+D_0=0,\qquad D_1=\frac{1-\lambda}{\sqrt2},\qquad D_2=1-\lambda.
+$$
+
+第一路减第二路的门前差映射湮灭恒等算符，其 Bloch 矩阵为 $(1-\lambda)M$，其中 $M=\operatorname{diag}(1,0,\lambda)$。八个 $R_s$ 分成两组，分别沿两个方向循环三条坐标轴。每组的四种符号配置由同一循环复合四种保定向坐标变号给出，故各组均值为零。对 $w=(x,0,z)$，组内的非对角乘积也相消。两组对角分别为 $(z^2,x^2,0)$ 与 $(0,z^2,x^2)$，从而
+
+$$
+\mathbb E_s[(R_sw)(R_sw)^{\mathsf T}]=\tfrac12\operatorname{diag}(z^2,x^2+z^2,x^2).
+$$
+
+零位时，平均差为零。一位标签记作 $f\in\{-1,1\}$，可依赖左右两卦。因未分标签的平均差为零，两个经典输出块的 Bloch 矩阵分别为 $\pm(1-\lambda)A/2$，其中 $A=\mathbb E[f R_s M]$，期望遍及左右两卦。任取单位输入方向 $v$ 和单位分析轴 $n$，对 $w=Mv$ 用 Cauchy–Schwarz 及上式得 $|n\cdot Av|\le\lVert w\rVert/\sqrt2\le1/\sqrt2$。
+
+上述矩阵界也控制带辅助系统的最优判别。秩至多二的实 Bloch 矩阵可用输入和输出旋转化为 $\operatorname{diag}(a,c,0)$，其中 $a\ge|c|$。对湮灭恒等算符的差映射，这等于恒等共轭与三种 Pauli 共轭的带符号和，系数依次为 $(a+c,a-c,-a+c,-a-c)/4$。绝对值之和是 $a$，而沿第一轴的纯态达到 $a$，所以 diamond 范数等于最大奇异值。两个经典输出块的迹范数相加，于是一位时的上界为 $(1-\lambda)/\sqrt2$。同理，门前差映射的范数是 $1-\lambda$，抽门并附上标签是共同的信道后处理，故任意位数都受这个上界约束。
+
+沿 $i$ 极化时，$R_s i$ 等概率取 $\pm j,\pm k$。一位记录它在 $(j+k)/\sqrt2$ 上的投影符号，据此校正测量结果，得到极化差 $(1-\lambda)/\sqrt2$。两位记录完整的有符号方向，沿该方向测量即得 $1-\lambda$。因此等先验下的单次最优成功率为 $1/2+D_b/4$。[随机右卦与经典标签的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7289078969)
 
 ## 3.4.1.1.10.2 哪些原生输入或有理输入能识别随机双侧门？ {#spinor-ou-bilateral-gate-shared-inputs}
 
