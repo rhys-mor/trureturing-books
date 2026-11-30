@@ -256,6 +256,35 @@ $$
 \|F_0\|_2\le\frac{E_{2,T}}{\sqrt{2\kappa(1-q^2)}}.
 $$
 
+`ARGUED` For a readout that already passes the one-choice test, the axis geometry of the native loops gives the optimal constant for the two-choice test. Write $F(X)=f(Xu)$ and let $f_\ell$ be the degree-$\ell$ spherical harmonic part of $f$, with sphere area normalized to a probability measure. In a shared Haar frame, the four two-letter words give just two readouts. The words $g^2,gh$ give $F(Xg^2)$, and $hg,h^2$ give $F(Xg^2e)$. Let $r=\Pr(w\in\{g^2,gh\})$, the probability that the leftmost factor of the written product is $g$. Draw the two words independently of each other and of the common Haar frame. The root mean square readout difference $E_{2,r}$ satisfies
+
+$$
+E_{2,r}^2
+=2r(1-r)\|F-R_eF\|_2^2
+=4r(1-r)\sum_{\ell\ge1}(1-P_\ell(t))\|f_\ell\|_2^2,
+\qquad t=u\cdot eu .
+$$
+
+Here $P_\ell$ is the Legendre polynomial normalized by $P_\ell(1)=1$. Conditional on $Xu=y$, the vector $Xeu$ is uniform on the latitude circle with dot product $t$ against $y$. This averaging commutes with rotations, so it acts by a scalar in each spherical harmonic degree. Evaluate it at $y$ on the zonal harmonic $z\mapsto P_\ell(y\cdot z)$ to find the scalar $P_\ell(t)$. Expanding $\|F-R_eF\|_2^2$ gives the formula.
+
+The two relative rotation axes above have cosine $662/1187$. The angle of $e$ has cosine $2(562/625)^2-1$. Resolving $u$ along and perpendicular to the axis of $e$ gives $t=13654421/18546875$. Set $z_\theta=t+i\sqrt{1-t^2}\cos\theta$. The Legendre integral gives $P_\ell(t)=\pi^{-1}\int_0^\pi z_\theta^\ell\,d\theta$. Since $|z_\theta|\le1$, every $\ell\ge4$ satisfies
+
+$$
+|P_\ell(t)|\le\frac1\pi\int_0^\pi|z_\theta|^4\,d\theta
+=\frac{3+2t^2+3t^4}{8}<t.
+$$
+
+The last inequality follows from $73/100<t<74/100$. Both $P_2(t)=(3t^2-1)/2$ and $P_3(t)=(5t^3-3t)/2$ are also strictly below $P_1(t)=t$. Thus for $0<r<1$,
+
+$$
+\left\|F-\int F\right\|_2
+\le\frac{E_{2,r}}{\sqrt{4r(1-r)(1-t)}} .
+$$
+
+Every nonzero linear readout $f(y)=v\cdot y$ attains equality. The optimal constant applies on the space of one-choice-invariant readouts. [Integral representation of Legendre polynomials](https://dlmf.nist.gov/18.10.E5)
+
+With the classical RH zero sampling above, we have $E_{2,r}=E_{2,T}$ and the marginal for the leftmost written factor satisfies $|r-1/2|\le\Delta$. For $\Delta<1/2$ the denominator can therefore be bounded below by $\sqrt{(1-4\Delta^2)(1-t)}$. On this space the sampling bias enters the squared difference only through the probability that the leftmost factors differ, so the relative loss is quadratic in the bias. The value of $t$ comes from the tangent transport of the equal-clock loops.
+
 ### Two Pairwise Comparisons Suffice at the Second Choice {#ou-s3-two-choice-minimal-comparisons}
 
 `ARGUED` In the equal-clock right-multiplication model, each comparison fixes a pair of two-letter words and tests equality for every common initial frame $X$. Comparing $gg$ with $gh$ and $gg$ with $hg$ makes the continuous readout $F$ invariant under right multiplication by $d=g^{-1}h$ and $e=g^{-1}dg$, respectively. The two relative rotations generate a dense subgroup, so $F$ is constant. For a single pair whose relative rotation $r$ has unit axis $u_r$, the nonconstant readout $F(Y)=v^{\mathsf T}Yu_r$ passes the comparison for any fixed unit vector $v$. If the relative rotation is the identity, every readout passes. Thus two comparisons using three positive words are minimal.
