@@ -187,6 +187,21 @@ $$
 
 采用有理输入 $q=(3+4i)/5$，在 $2\tau$ 时第一条路线的状态仍为 $q$，第二条路线达到 $(3-4i)/5$。二者的实内积为 $-7/25$，即使忽略整体符号，中点的射影距离仍为 $\arccos(7/25)>0$。终点与整条程序用时相同的观察者会判它们等价，读出中点的观察者可以将它们区分。填充给路径加入一次可观测的往返，因此上述计数本身并未给未填充的单条恒速圆弧增加时长。
 
+### 十九点壳能否实现最短提升的同钟比较？ {#ou-fixed-shell-log-clock-gap}
+
+取[第一章的十九点壳](ch01-behrend-shell-and-frequencies.md#def-ou-ch01-behrend-shell)，半径平方为 $R=867$，保留平方弦长不超过 $804$ 的边。在每条边上选取生成该球面转动的最短旋子，令旋子角 $\alpha$ 等于球心角的一半，并采用时钟 $T(\alpha)=-K\log\cos\alpha$，$K>0$。对保留三角形的直路 $AC$ 和折路 $ABC$，记平方弦长 $AB,BC,AC$ 依次为 $x,y,z$。在这个具体处方下，没有一组三点给出相同时钟。
+
+`ARGUED` 由半角公式 $\cos^2\alpha=1-x/(4R)$，有
+
+$$
+\frac{T_{AB}+T_{BC}-T_{AC}}{K}=-\frac12\log r,\qquad
+r=\frac{(4R-x)(4R-y)}{4R(4R-z)}.
+$$
+
+若 $r=1$，必有 $4R(x+y-z)=xy$，所以 $3\cdot17^2$ 整除 $xy$。在保留的平方弦长中，$17$ 的倍数只有 $68,136,544$，三者都只有一个因子 $17$ 且均不被 $3$ 整除。因此两个弦长必须各贡献一个因子 $17$，其积却缺少因子 $3$。同一整除障碍也排除了壳面球面三角形在 $B$ 处的直角，其条件为 $2R(x+y-z)=xy$。
+
+`CERT` 精确比较给出可测尺度。枚举壳上所有三点，保留三条边均满足弦长界的 $529$ 组，每组依次取各顶点作中点，共 $1587$ 个比较。把上述有理数的 $\max(r,1/r)$ 取最小，得 $868/867$，共 $6$ 组取到，故最小绝对钟差为 $(K/2)\log(868/867)$。一组坐标是 $A=(1,5,29), B=(13,13,23), C=(17,7,23)$，对应 $(x,y,z)=(244,52,296)$。这个偏差量化了在固定离散壳、最短提升与给定计时律下寻找同钟路线的限制。
+
 ### 正交转轴何时在旋量球上产生直角？ {#ou-native-halfturn-spinor-corner}
 
 `ARGUED` 让两段按 $C_i$ 后接 $C_j$ 执行，把每段的两个端点用短大圆弧连接。在单位旋量 $q=w+xi+yj+zk$ 上，三个依次到达的点为 $q,C_iq,C_kq$。记相邻实内积依次为 $a,b$，首尾实内积为 $c$。在 $0<a,b<1$ 的范围内，弧在中点的两条切线垂直当且仅当 $c=ab$，因为将首尾点分别投影到中点切平面后，内积为 $c-ab$。坐标计算给出
@@ -334,7 +349,7 @@ $$
 
 ### 遍及球面的标架比较能确定什么？ {#ou-frame-spatial-curvature-control}
 
-如果把比较扩展到每一点，度量与同参数大圆本身能把输运限制到什么范围？设联络光滑、保持圆球度量，且具有与 $\nabla^0$ 相同的带参数测地线。在一点取差张量 $A=\nabla-\nabla^0$。测地线方程给出 $A(X,X)=0$，极化后 $A$ 在前两个输入上反对称。度量相容又使 $\langle A(X,Y),Z\rangle$ 在后两个输入上反对称。因此它是三形式。在定向三维切空间上三形式只有一个独立系数，故在左平移坐标中有唯一光滑实函数 $f$ 使 $A(X,Y)=f(q)[X,Y]$。上面的可变系数族于是给出了全部这样的联络。
+`ARGUED` 如果把比较扩展到每一点，度量与同参数大圆本身能把输运限制到什么范围？设联络光滑、保持圆球度量，且具有与 $\nabla^0$ 相同的带参数测地线。在一点取差张量 $A=\nabla-\nabla^0$。测地线方程给出 $A(X,X)=0$，极化后 $A$ 在前两个输入上反对称。度量相容又使 $\langle A(X,Y),Z\rangle$ 在后两个输入上反对称。因此它是三形式。在定向三维切空间上三形式只有一个独立系数，故在左平移坐标中有唯一光滑实函数 $f$ 使 $A(X,Y)=f(q)[X,Y]$。上面的可变系数族于是给出了全部这样的联络。
 
 令 $X,Y$ 为任意一对正交单位左不变场，记 $Z=X\times Y$。代入曲率式得到
 
@@ -364,7 +379,7 @@ $$
 
 ### 用一对已标定方向恢复空间变化 {#ou-frame-horizontal-recovery}
 
-同一对左不变正交方向 $X,Y$ 若能在各基点重复使用，完整的**带符号**无穷小标架回转还能决定空间变化。继续取 $Z=X\times Y$，于是 $[X,Y]=2Z$。除上述 $K$ 外，算子 $R^f(X,Y)$ 给出
+`ARGUED` 同一对左不变正交方向 $X,Y$ 若能在各基点重复使用，完整的**带符号**无穷小标架回转还能决定空间变化。继续取 $Z=X\times Y$，于是 $[X,Y]=2Z$。除上述 $K$ 外，算子 $R^f(X,Y)$ 给出
 
 $$
 Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
@@ -376,33 +391,14 @@ $$
 
 还有一个恢复步骤。只要 $Xf$ 或 $Yf$ 在一点非零，取相应方向 $D$，就有 $f=(1-(DK)/(4Df))/2$。从该点起，已恢复的三个方向导数给出其余各点的值。若处处 $Xf=Yf=0$，李括号保证 $f$ 为常数。这个辨识使用带定向的标架读数及其基点变化；单独测量标架旋转角的绝对值会丢失求方向导数所用的符号。
 
-### 配对零点探针能读出这个三角形的输运差吗？ {#ou-native-right-frame-rh-clock}
+[零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。
 
-`MODEL` 比较同一个有理三角形上的平坦输运与圆球 Levi-Civita 输运。仪器若能把完整相对标架的主旋转角 $\Phi\geq0$ 转换为时钟滞后 $g\Phi$，$g>0$ 为固定增益，则可用成对的黎曼零点探测其幅度。平坦情形 $\Phi=0$。在 $\lambda=1/2$ 的圆球情形，三角形所在大二球的[球面超额](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)给出 $\tan(\Phi/2)=\tan^2(a/2)=1/n^2$，因此
-
-$$
-\Phi=2\arctan(n^{-2}),\qquad E=3-\operatorname{tr}H=\frac4{n^4+1}.
-$$
-
-假设经典 RH，以本章中心泊松谱给出独立读数，单次点击概率为 $u=(1-F_\eta(g\Phi))/2$。平坦时永不点击，圆球情形在每个固定 $n$ 的点击概率都为正。令 $0<\alpha<1$ 为允许的漏检概率。由全谱尖点 $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$，所需独立读出数满足
-
-$$
-M_{\rm full}\sim\frac{\log(1/\alpha)}{2g c_\eta}\frac{n^2}{\log n}.
-$$
-
-若在有正质量的固定带宽内重新归一化，记该谱二阶矩为 $V_B>0$，则 $u\sim V_Bg^2/n^4$，所需次数渐近于 $n^4\log(1/\alpha)/(V_Bg^2)$。这些公式均由无点击概率 $(1-u)^M$ 得到。
-
-另一种仪器先把标架比较写成一个经典比特。在三个正交单位切向量 $v$ 中等概率选一个，以 $(1-v\cdot Hv)/2$ 为点击概率，平均恰为 $E/6$。再将这个比特送入[固定增益的算术通道](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport)，其条件传输概率为 $r(g)=(1-F_\eta(g))/2$。每次使用新制备的独立试次时，圆球相对平坦的最终点击概率为 $2r(g)/[3(n^4+1)]$，漏检预算要求的次数渐近于 $3n^4\log(1/\alpha)/(2r(g))$。直接读取输运角与只能读取已测比特，对应不同的物理接口。
-
-怎样让这一极小标架角在显式公式中选中一个确定的素数？改用[四中心的素数频率过滤](ch03-s04-s04-prime-frequency-clock-filters.md)，沿用其频率 $\omega$、半宽 $h=\omega/2$ 与有标签的接受规则。`MODEL` 设接受后的相位读出使用已知载频与标架角的和 $t=\omega+g_n\Phi$。给每个三角形取
-
-$$
-g_n=\frac{\omega}{2\arctan(n^{-2})}\sim\frac{\omega n^2}{2}.
-$$
-
-平坦时读出位于 $t=\omega$，其傅里叶窗口没有素数幂。圆球时读出位于 $t=2\omega$，窗口只含 $\log2$。两种制备共用同一个接受规则，故既有全谱归一化和光滑背景的界可同时使用。反过来，要使上端点越过 $\log2$ 而使素数二获得非零权重，必须满足 $g_n\Phi>\log2-h-\omega>0$。因此把这个固定的素数项引入窗口，本身就需要至少与 $n^2$ 同阶的增益。
-
-取接受记录的实统计量 $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$，其绝对值至多为一。既有证书给出平坦时 $|\mathbb E T|<1.09\cdot10^{-8}$，圆球时 $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$。两者相差大于 $0.02139$。把阈值放在两个保守界限的中点，按 Hoeffding 不等式，$\lceil8\log(1/\alpha)/0.02139^2\rceil$ 次独立接受读出足以使任一候选的误判概率至多为 $\alpha$。获得这些已接受样本所需的原始制备次数是随机量，期望等于接受读出数除以约 $3.853\cdot10^{-11}$ 的接受率。所得采样界与弧长无关，代价体现在增益和接受率上。
+- <a id="ou-native-right-frame-rh-clock"></a>[配对零点探针能读出这个三角形的输运差吗？](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+- <a id="ou-native-frame-phase-gram"></a>[缩短弧时，零点相位比较还剩多少分辨率？](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)
+- <a id="ou-index-covolume-route-comparison"></a>[双侧比较与标定读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-index-covolume-route-comparison)
+- <a id="ou-native-paired-harmonic-memory"></a>[分开读取各段时钟，能否判定它们共用了同一个零点？](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
+- <a id="ou-native-proper-route-marginals"></a>[每条较短子路径都已标定，整段拼接还有自由度吗？](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-proper-route-marginals)
+- <a id="ou-rh-prime-smoothing-window"></a>[已验证的 RH 对平滑后的素数余项给出什么？](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-rh-prime-smoothing-window)
 
 ### 无原点三元比较能否判定第四个角？ {#ou-native-ternary-rectangle}
 
@@ -543,17 +539,7 @@ $$
 
 只扫一个纬度与扫两个纬度，在有限带宽下也有区别。因奇数 $\ell$ 的 $P'_\ell(0)\ne0$，半球扫描对各奇数次均有响应。对每个正偶数次，乘子 $2\pi\int_c^1P_\ell$ 在 $c=0$ 处的导数为 $-2\pi P_\ell(0)\ne0$。所以给定任意截止次数 $D\geq2$，再加上一个高度 $c=\epsilon$，只要 $|\epsilon|>0$ 足够小，即可辨识不超过 $D$ 的每个次数。对两组提升扫描给予相同权重且固定 $D$，当 $\epsilon\to0$ 时，反演算子的范数为 $1/|\epsilon|$ 量级。移动极小的纬度就能解除退化，同时可测的新信息对误差相应更敏感。
 
-## 3.4.1.1.3.6 旋转标架下的带符号零点读数 {#calibration-ou-right-spectral-orientations}
-
-`MODEL` 控制取向分布，可以恢复在均匀直角扫描中被消去的带符号算术信息。对有序直角比较使用参考联络及其实数闭路积分 $J$，保留旋转标签 $U=J/L$。在均匀取向下，$U$ 在 $[-1,1]$ 上均匀分布。独立于标架抽取完整 RH 泊松纵标，记 $z=\lambda L>0$。调节标定系数 $\lambda$，记录 $e^{izU\Gamma}$ 的复均值。第二次扫描用 $1+\eta U$ 对标架重加权，固定 $0<|\eta|\leq1$，此权重非负且在均匀标架下均值为一。分别记均匀和倾斜均值为 $G_0(z)$ 与 $G_\eta(z)$。令 $F(t)=\mathbb E e^{it\Gamma}$，则
-
-$$
-G_0(z)=\frac1z\int_0^z\Re F(t)\,dt,\qquad \Im G_\eta(z)=\frac{\eta}{z^2}\int_0^z t\,\Im F(t)\,dt.
-$$
-
-因此将 $zG_0(z)$ 求导即可由均匀标架测出 $\Re F$。谱律与其符号反射在该扫描下给出相同读数。取向偏置则给出 $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$。如果扫描覆盖每个正的 $z$，即可恢复完整特征函数。对于上述积分反演，连续性已经足够。
-
-在零附近，[泊松制备的全谱尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$。配对纵标的导数 $\mu$ 给出 $\Im G_\eta(z)=\eta\mu z/3+o(z)$。这些结论比较同一几何弧角和同一带符号谱律。观测要求具备经过标定的标架标签及几何相位的实数提升。可控的取向偏置提供了符号信息。
+<a id="calibration-ou-right-spectral-orientations"></a>[旋转标架下的带符号零点读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
 
 接续阅读[球面时钟定律](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-positive-right-clock)。
 
