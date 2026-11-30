@@ -323,6 +323,13 @@ $$
 
 If each of the three readings of $U$ has absolute error at most $\delta$ and the analytic background is known exactly, the recovered value has error at most $4\delta/h$. Endpoint errors $+\delta$ and midpoint error $-\delta$ attain the bound. Narrowing the window isolates a single prime power and amplifies fixed-amplitude sample errors by an explicit factor.
 
+Curvature can also calibrate the path itself. Fix the variance of the [two-sided Gaussian prime-power trace](ch03-s04-s04-prime-frequency-clock-filters.md) at $v=192^{-2}$ and center the window at $\log2$. The two positive durations have known sum $S=1/32$. Put $d=|a-b|$, and let $\beta=(1-c)/2$ be the probability of opposite signs in the unbiased spin preparation. Shift the same trace by the direct and broken increments and write $D(t)$ for the difference of their expectations. Divide by the peak height $H=(\log2)/\sqrt{4\pi v}$ of the prime 2 and read $M_0=D(\log2)/H$ and $M_2=[vD''(\log2)+D(\log2)]/H$. Consider first the positive peak at the prime 2 alone. Put $y=d^2/v$ and $Y=S^2/v=36$. At displacement $d$ the Gaussian contributes the factor $e^{-y/2}$, and applying $v\partial_t^2+1$ gives $ye^{-y/2}$. For $\beta>0$ the common preparation probability cancels in the ratio of the second reading to the first, giving
+$$
+Q_0(y)=Y-\frac{Y-y}{1-e^{-(Y-y)/2}}.
+$$
+
+The slope lies between $1/2$ and $1$, so this ratio determines $y$. Adding all other prime powers and negative images changes the slope by less than $10^{-760}$ throughout $0\le y<36$. Once $d$ is known, substitution into the peak reading recovers $\beta$ and the unordered pair of durations. The preparation with equal signs on every trial has $\beta=0$ and gives two zero readings. The slope controls the error in recovering $y$ from the ratio. Errors on the instrument readings also depend on the denominator $|M_0|$, which tends to zero if the probability of opposite signs or the duration of one leg tends to zero. [Full prime-power curvature bound, degenerate preparations and numerical inversion](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7284548887)
+
 ### 3.4.1.1.9.5.3 The prime-power jump clock {#ou-prime-power-jump-clock}
 
 The same orthogonal composition rule permits a different error response. Take geometric time $t=-\log\cos a$ and $\beta>1$. For each prime $p$ and integer $k\ge1$, run an independent Poisson process of rate $p^{-k\beta}/k$. At each jump choose displacement $+k\log p$ or $-k\log p$ with equal probability, independently. The rates sum to $\log\zeta(\beta)<\infty$, so only finitely many jumps occur in a finite time almost surely. Write $K_t$ for the total displacement law at time $t$. This clock satisfies
