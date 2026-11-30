@@ -425,6 +425,12 @@ $$
 
 在对数钟时 $y=\log x$ 读取 $F_\tau(y)=\mathbb E_{p_\tau}\cos(\gamma y)$。积分显式公式由 $U(e^y)$ 加上常数项和平凡零点修正给出 $F_0$。在 $y=\log(p^k)$ 处，其一阶导数跃量为 $\log p/(M\sqrt{p^k})$。附加项 $\tau B(y)$ 光滑，其中 $B(y)=\sum_j b_j\cos(\gamma_j y)$，所以各处斜率跃量相同。包围区间给出 $-0.270735<B(\log 2)<-0.270731$。若基准读数和 $B(\log 2)$ 已校准，则钟读数的绝对误差至多为 $\eta>0$ 时，反求 $\tau$ 的误差小于 $3.7\eta$。[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284810974)
 
+紧支窗也能把短弧的方向读成四个独立数据。改用对数坐标，在 $\pm\log n$ 放质量 $\Lambda(n)/\sqrt n$。设两段的总时长属于 $jh$（$j=1,2,3,4$），固定右卦使两次正交探针读到相同符号。记第 $j$ 档正、负方向的概率质量差为 $d_j$。单次比较钟在同一总时长上独立选取公平符号。以 $W(u)=(1-(u/r)^2)_+^4,\ r=1/4$ 定义核 $W(t/h)/h$。在 $\log p+ih$ 取两步减去单次的读数，再乘以 $2h\sqrt p/\log p$。中心素数 $p$ 对 $d_j$ 的系数恰为 $W(i-j)-W(i+j)=\mathbf1_{i=j}$。方向读数的归一化已经包含中心素数的权重。
+
+记从 $\log p$ 到左右最近的其他对数素数幂地址的距离为 $\Delta_-,\Delta_+$，按双侧测度计入负地址。从零开始缩放，只要 $h\le\min\{\Delta_-/(3+r),\Delta_+/(8+r)\}$，各窗就只收到中心素数的贡献，四个读数各自精确等于 $d_i$。分母来自最远的两个偏移 $1-4$ 与 $4+4$。对 $p=127$，首先进入的是右侧的 $128=2^7$；对 $p=257$，则是左侧的 $256=2^8$。按这一读法辨认极短弧的方向，线性读出的条件数为一。用 RH 显式公式重放时，窗宽也决定所需频带；对固定中心，截到 $|\gamma|\le B/h$（$B\ge2$）的归一化零点余项为 $O_p(\log(2+B/h)/B^3)$，由窗的四次分部积分与单位频带内的零点计数得到。[紧支窗口、首个相邻素数幂与真实频率的截断](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7279752537)
+
+若读点只能定位到相邻档距的某个比例，仍可保持四档同样清晰。设各读点实际在 $\log p+(i+b_i)h$，两种制备共用这些位置，且每个 $|b_i|\le E<1/2$。把窗口中央 $|u|\le E$ 做成高度为一的平顶，让它在 $|u|\ge1-E$ 处消失。只要 $h\le\min(\Delta_-/4,\Delta_+/9)$，窗口仍然只读到中心素数。第 $i$ 档正好落在平顶内，任何其他档离平顶中心都至少有 $1-E$，因此四个读数依旧逐项等于 $d_i$。半个档距是四个独立定位读点的锐界。允许偏移依次取半格、负半格、半格、负半格时，前两次测量落在同一点，后两次也落在同一点。四个方向量此时最多只有两个独立读数。即使额外知道首符号无偏，一般仍有不同的方向分布给出相同数据。[平顶窗、半格同读的有理算例与频带代价](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280129512)
+
 ### 3.4.1.1.9.5.3 素数幂跳跃钟 {#ou-prime-power-jump-clock}
 
 同样的正交拼接允许另一种误差行为。取几何钟 $t=-\log\cos a$ 和 $\beta>1$。对每个素数 $p$ 和整数 $k\ge1$，以速率 $p^{-k\beta}/k$ 独立发生泊松跳跃，各次以相同概率取位移 $+k\log p$ 或 $-k\log p$。所有速率之和是 $\log\zeta(\beta)<\infty$，故有限时间中的总跳数几乎必然有限。记时间 $t$ 的总位移分布为 $K_t$。该钟给出
