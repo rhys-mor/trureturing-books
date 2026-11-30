@@ -108,6 +108,12 @@ Unequal legs can allow recovery of every turn law even at larger displacements. 
 
 `ARGUED` Write $\mu$ for the law of the single-pair displacement $u$ and put $\nu(du)=\mu(du)/\sin u$. For odd $k$ the even-count data give $2(\int\sin(ku)\,\nu(du))^2$. The product-to-sum identity expresses this as the cosine moment at $k$ of one positive measure. This measure is the sum of the images of $\nu\otimes\nu$ under $|u-w|$ and $\pi-u-w$. They are supported on $[0,h-l]$ and $[\pi-2h,\pi-2l]$. Both intervals lie strictly below $\pi/2$, so the odd cosine moments determine the sum. Indeed $\cos((2j+1)x)$ is $\cos x$ times a degree-$j$ polynomial in $\cos^2x$ with nonzero leading coefficient. When the intervals are disjoint, restriction gives the second image directly. Even if they touch at one endpoint, each image carries half the total mass, fixing the allocation of any atom there. Reflecting the second image gives the real-line self-convolution $\nu*\nu$. The positive square root of its bilateral Laplace transform on the real axis determines $\nu$. Multiplication by $\sin u$ then recovers $\mu$.
 
+### Choosing coordinates to reconstruct one spinor {#ou-adaptive-hopf-coordinate-recovery}
+
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Choosing the probe axes in sequence allows reconstruction of an individual input.
+
+[Spinor readout with labeled gates](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout) gives the five adaptive coordinates, their error bound, and a counterexample for four readings.
+
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 
 With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
