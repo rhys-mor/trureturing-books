@@ -60,7 +60,7 @@ $$
 
 用本节四因子筛选作制备时，经典 RH 给出非平凡零点 $\rho=1/2+i\gamma$。若两臂的边缘律均取接受条件下 $|\gamma|$ 的分布，则刻度读数为 $R(s)=\mathbb E_0[Q(\gamma)(1-f_s(|\gamma|))]/\mathbb E_0[Q(\gamma)]$，其中 $\mathbb E_0$ 按筛选前的四中心正负谱取平均。两次这样的读数定出接受谱上的闭路上界。要用等号检验味动力学是否逐次共用绝对高度，还须由壳作用给出两臂联合制备、刻度互换时的旋子标定，以及在共同参照下测量闭路亏损的方法。[经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/d70dc5b9fd7d224ebfee30caccf650aeb847790e/D5/S3/Zeros/GRH.lean)
 
-**共用频率的两次正交旋转能留下多少联合信息？** 以经典 RH 的声明 `D5/S3/Zeros/GRH.riemannHypothesis` 为输入，在实际正零点纵坐标上取非负频率窗权重 $w_\gamma$，总权重有限且为正，按重数归一化后抽取高度 $G$。记 $m(k)=\mathbb E e^{ikG}$。在固定右手正交标架中，先绕 $x$ 轴旋转 $tG_1$，再绕 $y$ 轴旋转 $sG_2$，即取 $R_y(sG_2)R_x(tG_1)\in SO(3)$，其中 $s,t\ge0$。比较 $G_1=G_2=G$ 与两次独立抽取同一边缘律的制备。频率窗、旋转表示和联合抽样规则均为 `MODEL` 选择。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+**共用频率的两次正交旋转能留下多少联合信息？** 经典 RH 给出非平凡零点的实部为 $1/2$。每个不同的正高度 $\gamma$ 取窗权重 $w_\gamma\ge0$，以 $n_\gamma$ 表示重数，设 $Z=\sum_{\gamma>0}n_\gamma w_\gamma$ 满足 $0<Z<\infty$。以概率 $\Pr(G=\gamma)=n_\gamma w_\gamma/Z$ 抽取高度。记 $m(k)=\mathbb E e^{ikG}$。在固定右手正交标架中，先绕 $x$ 轴旋转 $tG_1$，再绕 $y$ 轴旋转 $sG_2$，即取 $R_y(sG_2)R_x(tG_1)\in SO(3)$，其中 $s,t\ge0$。比较 $G_1=G_2=G$ 与两次独立抽取同一边缘律的制备。频率窗、旋转表示和联合抽样规则均为 `MODEL` 选择。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 两种制备的旋转均值之差（共用减去独立）记为 $D_{s,t}$（手工推导，`ARGUED`）。第一步旋转后的 $z$ 分量为 $y\sin(tG_1)+z\cos(tG_1)$。第二步将这一分量送入 $x,z$ 平面，系数依次为 $\sin(sG_2),\cos(sG_2)$。其余矩阵元只依赖单臂边缘律，取差时相消。令 $u_k=(\sin(kG),\cos(kG))^{\mathsf T}$，则输出 $x,z$ 行与输入 $y,z$ 列构成的子块恰为 $\operatorname{Cov}(u_s,u_t)=\mathbb E[u_su_t^{\mathsf T}]-\mathbb E[u_s]\mathbb E[u_t]^{\mathsf T}$。
 
@@ -76,11 +76,11 @@ $$
 
 在同刻度 $s=t$ 上，这一精确最大值化为 $\Delta(t,t)=(1-|m(t)|^2+|m(2t)-m(t)^2|)/2$。第一项 $1-|m(t)|^2$ 正是 $\mathbb E|e^{itG}-m(t)|^2$。故 $\Delta(t,t)=0$ 当且仅当相位 $e^{itG}$ 几乎处处恒定。异刻度可能丢失这项判别力。
 
-例如取任意两个不同的实际正高度 $\gamma_1<\gamma_2$ 各半，令 $t=\pi/(\gamma_2-\gamma_1)$、$\phi=t\gamma_1$。第一步的两相位相差 $\pi$，所以 $m(t)=0$。若取第二刻度 $s=2t$，第二步的旋转恒定，协方差为零，所有这种双步投影均值都相同。两种制备的单臂读数始终相同，包括相位仍在变化的第一臂。
+例如取两个不同的实际正高度 $\gamma_1<\gamma_2$，使归一化后 $\Pr(G=\gamma_1)=\Pr(G=\gamma_2)=1/2$，令 $t=\pi/(\gamma_2-\gamma_1)$、$\phi=t\gamma_1$。第一步的两相位相差 $\pi$，所以 $m(t)=0$。若取第二刻度 $s=2t$，第二步的旋转恒定，协方差为零，所有这种双步投影均值都相同。两种制备的单臂读数始终相同，包括相位仍在变化的第一臂。
 
 沿用这两枚高度而取 $s=t$，则 $m(2t)=e^{2i\phi}$，最大差恰为 $1$。把单位源向量取为 $(0,\sin\phi,\cos\phi)$，第一步分别送它到 $(0,0,1)$ 与 $(0,0,-1)$。共用高度时，第二步把这两条路径都送到 $(\sin\phi,0,\cos\phi)$。独立抽取时，这个向量及其反向各以一半概率出现，均值为零。沿该共用高度的终点方向分析，便在这个两点窗上达到最大差 $1$。
 
-每次纯旋转都是等距变换。观察时保留哪些分量、第二步是否重抽高度，决定了能读回多少联合信息。这里的连续相位钟有自己的旋转标定，原生六十四卦门的方向字典则由其离散旋子给出。若用原生指令实现这里的两步旋转并用于物理读钟，还须另行确定可达性、制备规则与读出标定。[原生门能检验哪些方向？](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
+每次纯旋转都是等距变换。两种制备在平均有向投影上能够给出的最大差异就是 $\Delta(s,t)$。这里的连续相位钟有自己的旋转标定，原生六十四卦门的方向字典则由其离散旋子给出。若用原生指令实现这里的两步旋转并用于物理读钟，还须另行确定可达性、制备规则与读出标定。[原生门能检验哪些方向？](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
 
 个别零点相对平滑计数的偏移，在辨认球壳时也能直接看见。取第一章中含正对角点且至少有两站的完整非负整点壳，把点投影到单位球面，并给每个无序不同点对相同权重。对夹角 $\theta$，用载频 $f=\log 2-\theta/(32s)$、$s=19/160$，取十二次窗 $W(t)=[\sin(t/384)/(t/384)]^{12}$。带内唯一可能的素数幂是 $2$。在窗心零处，从极点与无穷位项中减去高度 $56000$ 以内正负零点的窗加权余弦和，再对点对取均值，记所得实数为 $R$。逐枚核验截止内的 $72152$ 枚正零点都在临界线上，并在整个临界带控制截止外的尾项，得到误差小于 $4.8140\times10^{-23}$。因此，$10^{-22}<R<10^{-16}$ 恰好选出原十九点壳及其整体二倍幂伸缩。原壳用实际零点算得 $R\approx3.31\times10^{-22}$，沿用同一壳、窗、非素数项和高度截止，用 光滑计数 $\bar N$ 的上升支上满足 $\bar N(g_n)=n-1/2$ 的 $72151$ 个正中点及其负镜像求和，得到 $R\approx0.53744$，超出了识别区间。 [完整壳定义](ch01-behrend-shell-and-frequencies.md#sec-ou-1-1) · [素数 2 单窗的临界带尾界](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E7%B4%A0%E6%95%B0%E4%BA%8C%E5%8D%95%E7%AA%97%E6%95%B4%E5%A3%B3%E5%88%A4%E5%AE%9A%E5%8F%AA%E9%9C%80%E6%9C%89%E9%99%90%E4%B8%B4%E7%95%8C%E7%BA%BF%E8%AE%A4%E8%AF%81.md) · [同窗的光滑计数对照](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E4%B8%A4%E9%A1%B9%E6%9C%89%E9%99%90%E9%9B%B6%E7%82%B9%E8%AF%BB%E6%95%B0%E8%AF%86%E5%88%AB%E5%AE%8C%E6%95%B4%E5%8D%81%E4%B9%9D%E7%82%B9%E5%A3%B3.md)
 
