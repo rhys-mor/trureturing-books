@@ -798,6 +798,8 @@ $$
 
 这个界也说明原始频率读数的精度怎样传到时钟。设两档都能连续测量固定频带 $[-T,T]$（$T>0$）上的余弦期望，且可同时测量固定有界窗心区间的高斯素数热迹。固定弧长、原点、频带和窗参数，令 $A=\log(1/\epsilon)$。当所有读数之差均不超过 $\epsilon$ 且 $\epsilon\to0$ 时，原时钟律最大的可能输运距离与 $(\log A)/A$ 同阶。上界来自两档距离律各自的反演与上述不等式。在避开两原点的一小段内，两个绝对距离都只是平移或反射，交错二项点质量构成的例子因而能在两档同时达到这个误差阶。[输运界与频带算例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7286774030)
 
+若原点能靠得任意近，标定间距与辨认方向的精度会分开。设 $0,+b,-b$ 三档都有标签，$0<b<S$ 未知。比较两种制备时，每档完整距离律的 $W_1$ 误差至多为 $\epsilon$。由三档距离的二阶矩相加减可求 $b^2$。当 $\epsilon\to0$，间距的最大歧义为 $(2+o(1))\sqrt{S\epsilon}$。有符号时钟却可相距整个区间的直径 $2S$：取两种确定增量 $+S,-S$ 以及共同的 $b<\epsilon/2$，两侧读数各只差 $2b$。这说明要把直路与折路的近似同读转成方向上的误差界，实验还须给出原点间距的正下界。[平方根系数的锐例与方向反例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7287161695)
+
 在零附近，[泊松制备的全谱尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$。配对纵标的导数 $\mu$ 给出 $\Im G_\eta(z)=\eta\mu z/3+o(z)$。这些结论比较同一几何弧角和同一带符号谱律。观测要求具备经过标定的标架标签及几何相位的实数提升。可控的取向偏置提供了符号信息。
 
 `ARGUED` 黎曼零点能否给连续两步提供一个天然的直角？取本章冻结判据中的凯莱相位 $z_\gamma=(\rho-1)/\rho$，其中 $\rho=1/2+i\gamma$。以经典 RH 为输入，每个 $z_\gamma$ 都在单位圆上。每个正纵坐标按重数取一份，记录向量 $V_n=(1-z_\gamma^n)_{\gamma>0}$，复坐标采用实内积。将共轭零点配对，经典李系数便是 $\lambda_n=\|V_n\|^2$。单位圆上有 $|1-z^n|\le n|1-z|$，且 $\lambda_1=\sum_{\gamma>0}|\rho|^{-2}=M/2$，这里 $M$ 是本章 Fejér 界中的质量，因而这些向量的平方范数有限。李系数也可由 Guinand–Weil 显式公式从算术一侧表示。[Bombieri 与 Lagarias](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
