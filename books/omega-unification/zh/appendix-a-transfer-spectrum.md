@@ -269,6 +269,70 @@ $$
 
 取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
 
+### 两次正交旋转的平方投影 {#sec-ou-appa-squared-orthogonal-projections}
+
+`ARGUED` 沿用正文的固定轴取样模型。以 $\delta\mathbb E$ 表示共享减独立。对单位向量 $w$ 令 $Q_w=ww^{\mathsf T}-I/3$。 [四相位算例](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-four-phase-squared-probe)
+
+$$
+(n^{\mathsf T}Rv)^2=\frac13+\operatorname{tr}(Q_n RQ_vR^{\mathsf T}).
+$$
+
+实对称 $3\times3$ 矩阵有六个坐标，零迹条件留下五维空间。在这个空间中，$Q_{e_i}$ 张成对角部分，从 $Q_{(e_i+e_j)/\sqrt2}$ 减去 $(Q_{e_i}+Q_{e_j})/2$ 得到各非对角方向。因此所有平方差为零，等价于算子 $B(U)=\delta\mathbb E[RUR^{\mathsf T}]$ 在该空间为零。
+
+在复化空间使用希尔伯特–施密特内积 $\langle A,B\rangle=\operatorname{tr}(A^*B)$。令 $u_x=(e_y-i e_z)/\sqrt2$、$u_y=(e_z-i e_x)/\sqrt2$。绕 $j$ 轴转 $\theta$ 时，$u_j$ 乘上 $e^{i\theta}$，所以单位特征张量
+
+$$
+E^j_2=u_j\otimes u_j,\qquad
+E^j_1=\frac{e_j\otimes u_j+u_j\otimes e_j}{\sqrt2}
+$$
+
+分别乘上 $e^{2i\theta}$ 和 $e^{i\theta}$。它们的共轭给出 $-2,-1$ 模态，$Q_{e_j}$ 归一化后给出零模态。第一臂作用在 $E^x_\ell$ 上，第二臂沿 $E^y_k$ 取分量。由此
+
+$$
+\langle E^y_k,B(E^x_\ell)\rangle
+=\langle E^y_k,E^x_\ell\rangle
+\bigl[m(kb+\ell a)-m(kb)m(\ell a)\bigr].
+$$
+
+任一指标为零时，括号因边缘律相同而为零。对 $|k|,|\ell|\in\{1,2\}$，用 $\langle u\otimes v,p\otimes q\rangle=\langle u,p\rangle\langle v,q\rangle$ 展开得
+
+$$
+\bigl|\langle E^y_k,E^x_\ell\rangle\bigr|=
+\begin{cases}
+1/4,& |k|=|\ell|=2,\\
+1/2,& \min(|k|,|\ell|)=1.
+\end{cases}
+$$
+
+十六个重叠都非零。因此算子 $B$ 为零恰好要求十六个混合谐波差逐项为零。即使某一臂的增益为零，或其相位模 $2\pi$ 几乎处处恒定，矩阵元式仍成立，此时全体差都为零。
+
+在正文的短弧区间内，取 $X$ 的独立副本 $X'$。有向 $xy$ 读数差的两倍是 $(\sin(bX)-\sin(bX'))(\sin(aX)-\sin(aX'))$ 的期望。该乘积非负，且在 $X\ne X'$ 时严格为正。只要 $X$ 非恒定，这个事件的概率就为正。
+
+用 $c_1,s_1$ 表示第一臂的余弦、正弦，$c_2,s_2$ 表示第二臂的对应值，逐对复算用
+
+$$
+R=\begin{pmatrix}
+c_2 & s_2s_1 & s_2c_1\\
+0 & c_1 & -s_1\\
+-s_2 & c_2s_1 & c_2c_1
+\end{pmatrix}.
+$$
+
+四相位算例的第一臂 $(c_1,s_1)$ 依次为 $(1,0),(0,1),(-1,0),(0,-1)$，第二臂 $s_2=0$，$c_2$ 依次为 $1,-1,1,-1$。共享矩阵按相差 $\pi$ 的行把含 $c_1,s_1$ 的项对消，其余项也平均为零。独立矩阵的均值由两臂均值相乘，其乘积为零矩阵。所选探针给出 $50n^{\mathsf T}Rv=(18+32c_2)c_1+24(c_2-1)s_1$。对径向探针，$n^{\mathsf T}Rv=c_1c_2$。用 $\cos^2\theta=(1+\cos2\theta)/2$ 并消去只含单臂的项，可得径向平方差为 $[D_{2b,2a}]_{zz}/4$，其中 $D_{s,t}$ 沿用正文的有向均值差。
+
+保持每条记录的两臂角不变并换序。令 $J=\operatorname{diag}(-1,-1,1)$，则对每个角，$J R_x^{\mathsf T}J=R_x$、$J R_y^{\mathsf T}J=R_y$，故反序旋转为 $JR^{\mathsf T}J$。反序在同一对 $n,v$ 上的平方均值差，等于正序在探测轴 $Jv$、制备 $Jn$ 上的差。全体探针是否同读与门序无关，固定探针的差可随门序改变。
+
+**有限窗的界与取等。** 设 $x_i$ 的概率为 $p_i>0$，令 $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$。共享减独立的平方均值差可写成
+
+$$
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]
+=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+$$
+
+每个 $f_{ij}\in[0,1]$，故差的绝对值至多 $1-\sum_i p_i^2$。任意两点 $x_1<x_2$ 的正权窗都可取等。取 $a=\pi/[2(x_2-x_1)]$、$b=2a$，令 $u=(0,1,1)/\sqrt2$、$v=R_x(-ax_1)u$、$n=R_y(bx_1)u$。消去首相位后，有向读数的两行是 $(1,0)$ 和 $(0,-1)$。平方后共享均值为 $1$，独立均值为 $p_1^2+p_2^2$，而同一探针的有向均值均为 $p_1-p_2$。
+
+**半转的射影读出。** 在两相位等权的单个有理旋子算例中，第一臂取 $1,i$，第二臂取 $1,j$，作用为四元数共轭，输入为 $e_z$。两个共享配对都给 $e_z$，两个交叉配对给 $-e_z$。共享的 $z$ 向有向均值为 $1$，独立的均值为 $0$。在 Hopf 输出上，$e_z$、$-e_z$ 是同一条 $\operatorname{RayEquiv}$ 射线，故该探针的平方读数恒为 $1$。这项计算针对所列旋子与输出射线。 [原生门的观察商与时钟](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+
 ## 十九站高斯壳的键流与通量反演 {#sec-ou-appa-shell-flux-current}
 
 沿用第 $11431$ 个正零点的荷五空间核 $H$，并在 $135$ 条定向边上分别增加实角 $\xi_e$。角度以荷五核中的相位弧度计，边的非对角元模长为一。时间采用连续复高斯作用，写 $F_\beta=-\beta^{-1}\log Z$，在零温用基态能量。实键流 $j_\beta=\nabla F_\beta$ 由自由能定义。令 $B$ 是边乘站点的有向关联矩阵。站点重相位对应 $\xi\mapsto\xi+B\theta$，自由能不变，于是 $B^Tj_\beta=0$。用 $S=\ker B^T$ 中的角向量表示局部规范类。

@@ -269,6 +269,70 @@ Give the three upper nodes masses $2243/13440,9237/55552,139051/833280$, respect
 
 Take $c=805/214$ and $R=28215/45796$. Both pairs satisfy $(w-c)(v-c)=-R$. Write $Q(w)=U+(w-c)V$. Subtract the two readings to solve for $UV$, then substitute to find $U^2-RV^2$. These terms specify the complex square $(U+i\sqrt R\,V)^2$, whose square roots give $Q(w)=\pm(1+w)/1024$. The residues at the three distinct poles recover the mass difference within each pair. The only ambiguity is simultaneous exchange of every node with its reciprocal. With queries $(2,3)$ and $(3,5)$, a nonzero affine polynomial vanishing at the shared coordinate $w=10/3$ can give the same two readings as a balanced preparation. [Agreement derivation and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
 
+### Squared projections of two orthogonal rotations {#sec-ou-appa-squared-orthogonal-projections}
+
+`ARGUED` Use the fixed-axis sampling model of the four-phase example. Write $\delta\mathbb E$ for shared minus independent. For a unit vector $w$, set $Q_w=ww^{\mathsf T}-I/3$. [The four-phase example](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-four-phase-squared-probe)
+
+$$
+(n^{\mathsf T}Rv)^2=\frac13+\operatorname{tr}(Q_n RQ_vR^{\mathsf T}).
+$$
+
+A real symmetric $3\times3$ matrix has six coordinates, and the zero-trace constraint leaves five dimensions. The $Q_{e_i}$ span the diagonal part of this space. Subtracting $(Q_{e_i}+Q_{e_j})/2$ from $Q_{(e_i+e_j)/\sqrt2}$ gives each off-diagonal direction. Thus every squared gap vanishes exactly when the operator $B(U)=\delta\mathbb E[RUR^{\mathsf T}]$ vanishes on this space.
+
+Use the Hilbert–Schmidt inner product $\langle A,B\rangle=\operatorname{tr}(A^*B)$ on the complexified space. Set $u_x=(e_y-i e_z)/\sqrt2$ and $u_y=(e_z-i e_x)/\sqrt2$. A rotation about axis $j$ through $\theta$ multiplies $u_j$ by $e^{i\theta}$, so the unit tensors
+
+$$
+E^j_2=u_j\otimes u_j,\qquad
+E^j_1=\frac{e_j\otimes u_j+u_j\otimes e_j}{\sqrt2}
+$$
+
+acquire factors $e^{2i\theta}$ and $e^{i\theta}$, respectively. Their conjugates give modes $-2,-1$, and normalizing $Q_{e_j}$ gives mode zero. The first arm acts on $E^x_\ell$ and the second acts on the component along $E^y_k$. This gives
+
+$$
+\langle E^y_k,B(E^x_\ell)\rangle
+=\langle E^y_k,E^x_\ell\rangle
+\bigl[m(kb+\ell a)-m(kb)m(\ell a)\bigr].
+$$
+
+Matching marginals make the bracket zero whenever either index is zero. For $|k|,|\ell|\in\{1,2\}$, expanding with $\langle u\otimes v,p\otimes q\rangle=\langle u,p\rangle\langle v,q\rangle$ gives
+
+$$
+\bigl|\langle E^y_k,E^x_\ell\rangle\bigr|=
+\begin{cases}
+1/4,& |k|=|\ell|=2,\\
+1/2,& \min(|k|,|\ell|)=1.
+\end{cases}
+$$
+
+All sixteen overlaps are nonzero. Thus $B$ vanishes exactly when the sixteen mixed harmonic differences vanish individually. The matrix-element formula also covers zero gain or an almost surely constant angle modulo $2\pi$ in either arm, in which case all differences vanish.
+
+On the short-arc interval in the main text, take an independent copy $X'$ of $X$. Twice the signed $xy$ gap is the expectation of $(\sin(bX)-\sin(bX'))(\sin(aX)-\sin(aX'))$. The product is nonnegative and is strictly positive whenever $X\ne X'$, which has positive probability for a nonconstant $X$.
+
+Write $c_1,s_1$ for the cosine and sine of the first angle and $c_2,s_2$ for those of the second. For each pair the replay uses
+
+$$
+R=\begin{pmatrix}
+c_2 & s_2s_1 & s_2c_1\\
+0 & c_1 & -s_1\\
+-s_2 & c_2s_1 & c_2c_1
+\end{pmatrix}.
+$$
+
+The first-arm pairs $(c_1,s_1)$ in the four-phase example are $(1,0),(0,1),(-1,0),(0,-1)$ in order. The second arm has $s_2=0$ and the sequence $1,-1,1,-1$ for $c_2$. In the shared mean, rows separated by $\pi$ cancel terms involving $c_1,s_1$, and the remaining terms also average to zero. The product of the two arm means gives the independent mean and is the zero matrix. The probe in the table gives $50n^{\mathsf T}Rv=(18+32c_2)c_1+24(c_2-1)s_1$. For the radial probe, $n^{\mathsf T}Rv=c_1c_2$. Using $\cos^2\theta=(1+\cos2\theta)/2$ cancels the single-arm terms and gives the radial squared gap $[D_{2b,2a}]_{zz}/4$, with $D_{s,t}$ the signed mean difference from the main text.
+
+Reverse the rotations while keeping each record's two angles fixed. With $J=\operatorname{diag}(-1,-1,1)$, we have $J R_x^{\mathsf T}J=R_x$ and $J R_y^{\mathsf T}J=R_y$ at every angle. The reversed rotation is therefore $JR^{\mathsf T}J$. Its squared gap for $n,v$ equals the forward gap for analyzer $Jv$ and source $Jn$. Agreement across the full family of probes is invariant under reversal, whereas the gap for a fixed probe can change.
+
+**A sharp bound for two-point windows.** Let $p_i>0$ be the probability of $x_i$ in a finite window and put $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$. The shared-minus-independent gap is
+
+$$
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]
+=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+$$
+
+Since $f_{ij}\in[0,1]$, the absolute gap is at most $1-\sum_i p_i^2$. Every positive-weight window on two points $x_1<x_2$ can attain this bound. Choose $a=\pi/[2(x_2-x_1)]$, $b=2a$, $u=(0,1,1)/\sqrt2$, $v=R_x(-ax_1)u$ and $n=R_y(bx_1)u$. After canceling the first phase offsets, the signed readings have rows $(1,0)$ and $(0,-1)$. The squares average to $1$ under sharing and $p_1^2+p_2^2$ under independent redraws. The signed means for this probe both equal $p_1-p_2$.
+
+**Projective readout of half-turns.** In a specific rational rotor example with two equally weighted phases, take $1,i$ on the first arm and $1,j$ on the second, acting by quaternion conjugation on input $e_z$. Both shared pairs give $e_z$ and both cross pairs give $-e_z$. The signed $z$ component has mean $1$ under sharing and $0$ under independent redraws. In the Hopf output, $e_z$ and $-e_z$ represent the same $\operatorname{RayEquiv}$ line, so the squared reading of this probe is always $1$. This calculation concerns the specified rotors and output line. [Native gate observation quotients and clocks](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+
 ## Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell {#sec-ou-appa-shell-flux-current}
 
 Use the charge-five spatial kernel $H$ at the $11431$st positive zero and add a real angle $\xi_e$ to each of its $135$ oriented bonds. Angles are the phases in radians of the charge-five kernel, whose off-diagonal bond entries have unit modulus. Use the continuous-time complex Gaussian action, with free energy $F_\beta=-\beta^{-1}\log Z$ and the ground-state energy at zero temperature. The real bond current is $j_\beta=\nabla F_\beta$. Let $B$ be the oriented edge-by-vertex incidence matrix. Site rephasing sends $\xi\mapsto\xi+B\theta$ and preserves the free energy, so $B^Tj_\beta=0$. Use angle vectors in $S=\ker B^T$ to represent local gauge classes.
