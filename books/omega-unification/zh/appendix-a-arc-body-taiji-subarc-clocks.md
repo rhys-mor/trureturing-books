@@ -1,6 +1,6 @@
 # 太极子弧的输运与时钟
 
-## 太极子弧的霍普夫相位与超长 {#ou-taiji-subarc-holonomy-excess}
+## 太极子弧的霍普夫相位与超长 {#ou-taiji-subarc-holonomy-excess-details}
 
 `ARGUED` 采用单位 $S^3$ 的定轴霍普夫联络与[太极 S 分界弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。在图册 $z=2u-1+2iw$ 中，上半弧满足 $|z|^2+\operatorname{Re}z=0$。逆立体投影把它送到余纬 $b=\pi/4$ 的小圆。若用 Cayley 标定，经典 RH [@thm-ou-ch03-imported-rh] 通过 $|(\rho-1)/\rho|=1$ 给出单位图册尺度。
 
@@ -17,7 +17,7 @@ $$
 
 取 S 分界弧端点 $(u,w)=(1/8,\sqrt3/8)$ 与 $(3/8,\sqrt3/8)$。其底空间单位方向点积为 $27/35$，故 $\tan d=2\sqrt6/9$。相位为 $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$，区间积分将其夹在 $0.0149430072310882017639$ 与 $0.0149430072310882017641$ 弧度之间。反向绕行使相位变号。在以圆球底空间为空间的静态积度量下，若两路共同速度为 $0<v<1$，则坐标时与固有时之差的大小分别为 $\Delta/v$ 与 $\sqrt{1-v^2}\Delta/v$。这些弧长采用底空间的圆度量。此处若使用平面零 $\pi$ 弧长钟，需要换算度量。
 
-### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock}
+### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
 
@@ -53,7 +53,7 @@ $$
 
 这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
 
-### 原生门词与平面钟 {#ou-taiji-gate-planar-clock}
+### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
 
@@ -72,7 +72,7 @@ $\theta_A$ 处的一次已校准速率读数以至少 $1/25$ 的间隔分开六�
 
 对固定门，跟踪目标轴 $i'=bi\bar b$ 得 $\pi_{i'}(H(q))=\operatorname{Ad}_a\pi_i(q)$，并保持相应水平空间。若因子随时间变化，对 $aqb^{-1}$ 求导会给联络读数添上 $\langle\pi_i(q),a^{-1}\dot a\rangle-\langle i,b^{-1}\dot b\rangle$。比较动态输运时，门词还需配合插值路径。
 
-### 用一次太极方向读数恢复下降后的门作用 {#ou-taiji-gate-action-direction-inverse}
+### 用一次太极方向读数恢复下降后的门作用 {#ou-taiji-gate-action-direction-inverse-details}
 
 `ARGUED` 经固定霍普夫轴下降的两步门词诱导 24 个映射 $G=\epsilon A$，其中 $\epsilon=\pm1$，$A$ 属于四面体旋转群 $A_4$。它们由三种循环坐标置换与任意坐标换号组成。八个对角映射各有 128 种有序实现，其余十六个各有 64 种。
 

@@ -905,10 +905,10 @@ Take three independent uniform endpoints on an arc of half-length $r$ as the ref
 
 For the distinguished-endpoint experiment, prepare the first two angles symmetrically and give the third a specific role. Let the reference angles be independent and uniform on $[-r,r]$, $0<r\le\pi/8$. Set $m=\sin(4r)/(4r)$, $U(t)=\sin(2t)/\sin(2r)$ and $V(t)=(m-\cos(4t))/(1-\cos(4r))$. The two densities $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ leave every pair law unchanged because $U$ and $V$ have zero mean. With $d_{ij}=2\kappa_{ij}-1$, the readout $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$ uses the three squared overlaps on the same triple. Its mean difference is $(256c/405)r^4+O(cr^6)$. A rotation of the whole arc preserves $H$. [Distinguished-endpoint law and finite-radius calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
 
-<a id="ou-taiji-subarc-holonomy-excess"></a>[Hopf phase and excess length of a Taiji subarc](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess)
+<a id="ou-taiji-subarc-holonomy-excess"></a>[Hopf phase and excess length of a Taiji subarc](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
 
-<a id="ou-taiji-planar-round-clock"></a>[Equal arrival with the planar and round clocks](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-planar-round-clock)
+<a id="ou-taiji-planar-round-clock"></a>[Equal arrival with the planar and round clocks](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-planar-round-clock-details)
 
-<a id="ou-taiji-gate-planar-clock"></a>[Native gate words and the planar clock](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-planar-clock)
+<a id="ou-taiji-gate-planar-clock"></a>[Native gate words and the planar clock](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-planar-clock-details)
 
-<a id="ou-taiji-gate-action-direction-inverse"></a>[One Taiji direction report and the descended gate action](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-action-direction-inverse)
+<a id="ou-taiji-gate-action-direction-inverse"></a>[One Taiji direction report and the descended gate action](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-action-direction-inverse-details)

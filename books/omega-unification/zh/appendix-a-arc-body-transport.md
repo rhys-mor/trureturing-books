@@ -907,10 +907,10 @@ $\xi$ 足够小时，下端控制损失，给出 $\sqrt{8\xi}+O(\xi^{3/2})$。�
 
 在预先指定端点的实验中，制备时让首两点对称，并给第三点一个固定角色。参考角独立均匀分布于 $[-r,r]$，其中 $0<r\le\pi/8$。令 $m=\sin(4r)/(4r)$、$U(t)=\sin(2t)/\sin(2r)$、$V(t)=(m-\cos(4t))/(1-\cos(4r))$。由于 $U,V$ 均值均为零，密度 $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ 保持每一组两点边缘。令 $d_{ij}=2\kappa_{ij}-1$，用同组三点的三个平方重叠可读得 $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$。两种制备的 $H$ 均值相差 $(256c/405)r^4+O(cr^6)$。共同转动整段圆弧保持 $H$。 [指定端点的制备与有限半径计算](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
 
-<a id="ou-taiji-subarc-holonomy-excess"></a>[太极子弧的霍普夫相位与超长](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess)
+<a id="ou-taiji-subarc-holonomy-excess"></a>[太极子弧的霍普夫相位与超长](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
 
-<a id="ou-taiji-planar-round-clock"></a>[平面钟与圆球钟的同到达比较](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-planar-round-clock)
+<a id="ou-taiji-planar-round-clock"></a>[平面钟与圆球钟的同到达比较](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-planar-round-clock-details)
 
-<a id="ou-taiji-gate-planar-clock"></a>[原生门词与平面钟](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-planar-clock)
+<a id="ou-taiji-gate-planar-clock"></a>[原生门词与平面钟](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-planar-clock-details)
 
-<a id="ou-taiji-gate-action-direction-inverse"></a>[用一次太极方向读数恢复下降后的门作用](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-action-direction-inverse)
+<a id="ou-taiji-gate-action-direction-inverse"></a>[用一次太极方向读数恢复下降后的门作用](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-action-direction-inverse-details)
