@@ -68,6 +68,22 @@ $$
 
 对于三个未知参数 $(y,Y,\beta)$，两个固定标量窗读数在参数开集上是连续的。若它们联合单射，补一个恒零坐标就会给出三维开集到 $\mathbb R^3$ 的连续单射，但像落在平面内，与域不变性矛盾。三个精确普通读数正好达到下限。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，同一平滑读数可经 Guinand–Weil 显式公式写为实纵标的相位和以及极点、伽马项。这里的反演使用指定制备律。
 
+<a id="ou-prime-sarc-weak-ruler"></a>
+
+**素数窗中的弱标尺读数（手工推导）。** 取半径 $1/4$ 的太极 S 弧，令 $s\in[-\pi/4,\pi/4]$ 为从接点 $J$ 量起的带符号弧长。用同一切向坐标系，取非空闭区间 $I\subset(0,\pi/2)$ 内的有向标尺 $v_\theta=(\cos\theta,-\sin\theta)$。令 $p_\theta(s)=v_\theta\cdot(\gamma(s)-J)$，并将 $bp_\theta(s)$ 输入正文的素数平滑读数 $R_Q$，其中 $0<b\le4$，故输入在 $[-2,2]$ 内。取 $Q\ge4096$，包括 $Q=\infty$。观测报告为 $(T(s)/4,\lambda R_Q(bp_\theta(s)))$，其中 $\lambda>0$，两路的差分别按欧氏距离和绝对值测量，再取较大者。记 $G_Q(\lambda)$ 为报告差除以 $|s-t|$ 的下确界，两个候选可各自在 $I$ 内取角度。[太极 S 弧的标尺角度界](https://github.com/the-omega-institute/trureturing-books/blob/fb133afb1b4be34db2375829d30cd41afaf5649b/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+对于 $u\ge0$，置 $m(u)=\min_{\theta\in I}p_\theta(u)$。该最小值存在且为 $1$-Lipschitz，$m(u)\le u$，也有由几何标定给出的正比例下界。反射使切向不变、位置反号。选取使 $m(u)$ 最小的同一角度量一对镜像点，令
+$$
+M_Q=\inf_{0<u\le\pi/4}\frac{R_Q(bm(u))-R_Q(-bm(u))}{2u}.
+$$
+正文的割线界为 $[c,3c]$。记 $K=3cb$、$k=2/\pi$，则
+$$
+\frac{\lambda M_Q}{1+\lambda K/k}\le G_Q(\lambda)\le\lambda M_Q.
+$$
+上界来自镜像点。对异臂的两个候选，记弧长绝对值为 $u,v$、$w=(u+v)/2$ 和 $d=|u-v|/(u+v)$。由单调性，标尺差最小时两候选分别使用 $m(u)$ 和 $-m(v)$。两侧的得分增量各为 $K$-Lipschitz，把它们的自变量同时移到 $w$，总共至多改变 $K|u-v|$。所以按弧长差归一化后，标尺项至少为 $\lambda(M_Q-Kd)$，切向弦长项至少为 $kd$。取两者较大即得下界。同臂点由切向项单独保证至少 $k$。因 $M_Q\le K$，这也达到所求下界。因此 $G_Q(\lambda)/\lambda$ 随 $\lambda$ 减小趋于 $M_Q$。
+
+令 $\beta_Q=\sup_{[-2,2]}|R_Q'-R_\infty'|$。应用正文的谱尾估计，有 $\beta_Q=O(Q^{-2}\log Q)$。镜像割线的变化至多为 $b\beta_Q$。当 $\lambda K\le k$ 时，异臂点已给出不超过 $k$ 的下确界，同臂点只需满足上述切向界。任一异臂点对的输入差至多为 $b|s-t|$，所以 $|G_Q(\lambda)-G_\infty(\lambda)|\le\lambda b\beta_Q$。例如单调控制函数 $R(x)=x+x^3/6$ 的全窗平均斜率为 $5/3$。用 $b=1$ 和精确平衡的标尺时，决定 $M$ 的是接点附近斜率为 $1$ 的割线，因而 $M=2/\sqrt{\pi^2+4}$。经典 RH 为 $R_Q$ 的算术表达提供实际临界线零点。位置到时延的转换由仪器模型指定。[完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297273860)
+
 <a id="ou-prime-reversed-clock-scans"></a>
 
 **用反序扫描抵消一阶时漂（`MODEL / ARGUED / CERT`）。** 若窗心随时间漂移，同样六拍的读取次序会改变能分辨的制备。取 $h=1/1024$，两种制备在 $\pm jh$（$j=1,2,3$）分别放置 $1/6$ 和 $1/6\pm d_j$ 的质量，其中 $d=(5,-4,1)/60$。它们的绝对位移律与有向均值相同。把相对公平制备的差与 $\sum_{m\ge2}\Lambda(m)m^{-1/2}\delta_{\log m}$ 及半宽 $w=1/16$ 的峰高一核 $(1-u^2/w^2)_+^6$ 卷积。第 $i$ 档取 $\log2+ih+\delta_t$ 与 $\log(5/2)+ih+\delta_t$ 的窗值之差，除以 $(\log2)/\sqrt2$。每拍的公平参照和两窗共用 $\delta_t=\delta+\beta t$，其中 $|\beta|\le h/2$，六拍为 $t=-5,-3,-1,1,3,5$。每扫取第三档减第一档，报告两扫的平均值。
