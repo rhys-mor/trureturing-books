@@ -132,8 +132,6 @@ $$
 
 在本节抹去中心标签的四因子接受律下，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
-AXIOM-Ω 给出三元迁移与有理保真度的模型结构。原生指令实现还须落实可达门字、共同总钟、抽样制备和读出标定。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [零点读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) · [原生门的方向](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
-
 **有限个余弦读数能把短时方差定到多准？** `MODEL` 沿用右手标架、先绕 $x$ 后绕 $y$ 的顺序和两种同边缘制备。两臂都用转角增益 $t$，以 $e_y$ 入射，沿有向轴 $e_x$ 分析。分析轴换号也会使单次投影换号，因此探针保留轴的方向标记。选中的矩阵元为 $\sin(tG_2)\sin(tG_1)$。于是，共用减独立的平均投影差为 $\operatorname{Var}(\sin(tG))$（`ARGUED`）。若 $\mathbb E G^2<\infty$，除以 $t^2$ 后趋于 $\operatorname{Var}(G)$。若另有 $\mathbb E G^4\le M_4$，这个商与方差相差至多 $2M_4t^2/3$。
 
 预先选定步长 $h>0$，只读 $A_j=\mathbb E\cos(jhG)$，$1\le j\le N$。在 $v=1/64$ 的固定高斯窗中，这些量由 $R_v(jh)/R_v(0)$ 给出，$R_v$ 是扣除极点与伽马项的素数读数。固定窗的方差是一个确定的数。反演问题允许改变制备权重，只给两条原始矩上界 $\mathbb E G^2\le247$、$\mathbb E G^4\le73653$。固定高斯窗满足这两条上界。[显式公式与矩上界复算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments)
@@ -152,9 +150,13 @@ $$
 
 在实际正纵标上，每个固定 $h$ 和有限 $N$ 仍容许同读异方差的配重。允许 $h$ 任意大且读数精确时，量词改变了。如果每个有限整数关系 $\sum_i k_i\gamma_i=0$ 都满足 $\sum_i k_i\in4\mathbb Z$，只用前两项读数就能让最坏误差对 $h$ 取下确界为零。实际纵标是否满足这个条件仍是开放问题。有限步长预算和读数误差要进入保证式时，最优误差还取决于预算与精度。[固定网格的方差半径与四分之一圈相位](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-quarter-phase)
 
-第一 Li 权的全谱二阶矩发散，短时读数因而需要另一种归一化。
+AXIOM-Ω 给出三元迁移与有理保真度的模型结构。原生指令实现还须落实可达门字、共同总钟、抽样制备和读出标定。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [零点读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) · [原生门的方向](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
 
-**短时读数需要多高的零点？** 让两臂同刻度 $s=t$，取全体正高度的第一 Li 权。由 [@thm-ou-ch03-imported-rh]，非平凡零点在临界线上。记 $W=\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)$，每个不同高度的概率为 $n_\gamma/[W(\gamma^2+1/4)]$，其中 $n_\gamma$ 为解析重数。这一边缘律和前述共用、独立两种抽样规则共同规定了此处的连续时钟（`MODEL`）。令 $C(t)$ 为 $D_{t,t}$ 在输出 $(x,z)$、输入 $(y,z)$ 上的子块，两侧均按正弦、余弦排序。
+**能从两轴的有向投影反推出每个高度的抽取概率吗？** `ARGUED` 设不同的正零点高度已知，按 $g_1<g_2<\cdots$ 排列，前三个高度的概率 $p_1,p_2,p_3$ 都为正。让两臂取相同时延，保留共用高度与独立重抽的投影差及其符号。记等时延的协方差块为 $C(t)=\operatorname{Cov}(u_t,u_t)$，行列均按正弦、余弦坐标 $s,c$ 排列。取复数读数 $\mathcal{D}(t)=C_{cc}(t)-C_{ss}(t)+i[C_{sc}(t)+C_{cs}(t)]=m(2t)-m(t)^2$。只要知道复数读数 $\mathcal{D}(t)$ 在任一非空开时延区间上每一点的精确值，就能确定每个高度的概率。在读数的频谱中，前三个高度的两两和各占一条独立的谱线。$g_i+g_j$ 处的系数为 $-2p_ip_j$，因为独立重抽可以按两种顺序取得这两个高度。将三条线的系数分别取负，记为 $B_{12},B_{13},B_{23}$。于是 $p_1=\sqrt{B_{12}B_{13}/(2B_{23})}$。由此沿 $g_1+g_n$ 逐个求其余权重。即使别的高度对也给出这个和，那些高度的权重都已在前面求出。同一高度的多重零点只给出该高度的总概率。若前三个权重中最小的一个趋近于零，这种反推可能放大误差。
+
+`CERT` 以全体正高度的第一 Li 权为例，前三条线的 $B_{12},B_{13},B_{23}$ 约为 $0.0423891,0.0299515,0.0135501$，由此算出第一高度约占 $21.645\%$。在这组权重下，把有向读数观测到时延 $T=10^7$，若每个三角窗平均系数的测量误差至多 $10^{-6}$，则首个概率的绝对误差小于 $1.42\times10^{-5}$，接下来 $127$ 个概率的绝对误差各小于 $1.02\times10^{-5}$。[精确反推、有限时延误差界与小权重的例子](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+**短时读数需要多高的零点？** 让两臂同刻度 $s=t$，取全体正高度的第一 Li 权。由 [@thm-ou-ch03-imported-rh]，非平凡零点在临界线上。记 $W=\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)$，每个不同高度的概率为 $n_\gamma/[W(\gamma^2+1/4)]$，其中 $n_\gamma$ 为解析重数。这一边缘律和前述共用、独立两种抽样规则共同规定了此处的连续时钟（`MODEL`）。
 
 `ARGUED` 缩短刻度时，任意固定非空高度窗给出 $O(t^2)$ 的矩阵差。全谱中，高度约为 $1/t$ 的零点仍能转过有限的角，其质量决定了较大的读数尺度。令 $L=\log(1/t)$，则逐项有
 
@@ -162,6 +164,8 @@ $$
 \frac{C(t)}{tL/(2\pi W)}
 =\begin{pmatrix}\pi/2&-\log 2\\-\log 2&\pi/2\end{pmatrix}+O(1/L).
 $$
+
+这时的 $C(t)$ 是在第一 Li 权下计算的等时延协方差块。由于 $\gamma^2/(\gamma^2+1/4)\to1$，且全谱的正纵标有无穷多个，二阶矩发散，短时读数需要另一种归一化。
 
 两个奇异值在同一尺度上的系数分别为 $\pi/2+\log 2$ 和 $\pi/2-\log 2$。取源向量 $(0,1,-1)/\sqrt2$ 与分析轴 $(1,0,-1)/\sqrt2$，便得到 $\Delta(t,t)$ 的首阶系数 $\pi/2+\log 2$。若每臂只接受 $G\le B(t)$ 并按接受质量归一化，同一归一化下恢复完整矩阵的充要条件是 $tB(t)\to\infty$。若 $tB(t)\to\beta\in(0,\infty)$，极限保留相位 $0\le u\le\beta$ 的积分，而且第一个对角元严格大于第二个。若 $tB(t)\to0$，极限为零。[计数缩放与截止证明](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
 
