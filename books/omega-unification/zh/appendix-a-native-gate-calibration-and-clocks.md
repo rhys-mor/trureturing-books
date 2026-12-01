@@ -181,11 +181,18 @@ $$
 单位种子态上相对旋子的标量保真度为 $\kappa=(1-d_H/2)^2$。设 $H=\{r\equiv1\bmod16\}$，$K=\{r\equiv1\bmod4\}$，则 $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$。记 $S$ 为模 $16$ 的六个除主特征和 $\chi_4$ 以外的特征之和。正交性给出 $S=8\,1_H-1-\chi_4$，从而
 
 $$
-\kappa=\frac14+\frac18S,\qquad
-\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+\kappa=\frac14+\frac18S,\qquad \kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
 $$
 
 奇偶特征 $\chi_4$ 在保真度均值中精确相消，在二阶矩中保留。用同一平滑算术权重取平均，均值相对 $1/4$ 的偏差至多为 $\sqrt6/8$ 乘相应六项 $W_\chi/W_0$ 的欧氏范数，其中各特征提升到模 $128$。上节的权重界给出 $O(X^{-1/2})$。在 $X=4096$，有理区间把均值偏差夹在 $-0.001568299$ 和 $-0.001568298$ 之间。 [剩余类登记与保真度矩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
+
+<a id="ou-native-parity-registration-averaging"></a>
+
+[保留变爻奇偶的登记平均](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-parity-registration-averaging-details)
+
+<a id="ou-native-joint-registration-averaging"></a>
+
+[有向标量与平方保真度的联合登记](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-joint-registration-averaging-details)
 
 ## 累积误差与路径用时
 
@@ -515,6 +522,20 @@ $$
 
 等长路线可具有相同端点与时钟读数；其端点切向、闭路回转角以及标架的定向面积可分别测量。[同钟路线的切向与完整输运推导](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)给出一次与两次转向的比较。
 
+`ARGUED` 比较绕第一坐标轴和绕第二坐标轴的两个半转。它们的非对角元全为零，八个原生右卦的读数逐个相同，第一根基向量经两次实验后却指向相反方向。再添一次读数，就能分辨这两个半转。在共同基点配准同一组正交基，送一个单位切向量 $v$ 绕行一周，测它与初始方向的内积。对闭路输运 $U\in SO(3)$，这个读数是 $h_v(U)=v^TUv$。
+
+每个符号三元组 $s\in\{-1,1\}^3$ 的原生读数为 $r_s(U)=\mathrm{tr}(R_sU)/3$，其中 $R_s=(ss^T-I+[s]_\times)/2$，且 $[s]_\times w=s\times w$。用 $s_i$ 和 $s_js_k$ 分别作权重求八个读数的均值，即可取出相应一对非对角元的反对称部分和对称部分。因此，两次输运 $U,V$ 的八个读数完全相同，当且仅当 $E=U-V$ 是对角矩阵。记其算子范数为 $d=\lVert E\rVert_2$。由 $E=U(I-U^TV)$ 及三维旋转固定一根轴可知，$E$ 的奇异值为 $d,d,0$。对角差矩阵非零时，它的两个非零元的绝对值因而均为 $d$。
+
+记 $x_i=v_i^2$。在八个原生读数都相同且 $d>0$ 的旋转对中，$|h_v(U)-h_v(V)|/d$ 的最小值为 $\min_{i<j}|x_i-x_j|$。任取两个不同坐标的权重，加上任意正负号再求和，其绝对值至少为这个间隔，而绕相应坐标轴的两个半转恰好达到它。将权重排为 $x\le y\le z$，相邻间隔若都至少为 $g$，就有 $1=x+y+z\ge3x+3g$。所以探头能保证的最大比值为 $1/3$，恰在平方坐标取 $(0,1/3,2/3)$ 的排列时达到。一个最优方向为 $v=(0,1,\sqrt2)/\sqrt3$。
+
+采用这个方向，若两路在每个原生右卦上的读数差至多为 $\epsilon$，第九个读数之差至多为 $\eta$，则 $\lVert U-V\rVert_2\le3\eta+15\sqrt2\,\epsilon$。这个界允许九个读数均带误差，其中只对八个原生读数完全相同的情形给出锐系数。两路端点钟即使同读，仍可在共同标架中用这组探头比较绕行输运。[符号均值与旋转的同读情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307046165) · [稳定性推导与误差的精确核对](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307885626)
+
+若探头只安装一次，两条路线可能共用同一个未知偏角。允许偏装多少，仍能把所有原生同读的旋转对分开？失去分辨的方向落在六个大圆 $v_i=\pm v_j$ 上。把名义方向各坐标的绝对值排为 $a\le b\le c$，到最近大圆的角距离为 $\arcsin(\min(b-a,c-b)/\sqrt2)$。若较小的间隔是 $m$，则 $1\ge a^2+(a+m)^2+(a+2m)^2\ge5m^2$。最大的临界角为 $r_*=\arcsin(1/\sqrt{10})$，名义方向取 $(0,1,2)/\sqrt5$ 的带符号排列时达到。偏角严格小于 $r_*$ 就能保证分辨。到临界角时，探头可以指向 $(0,1,1)/\sqrt2$，绕第二、第三坐标轴的两个半转在此同读。若相对这一最优安装的共同偏角至多为 $\delta<r_*$，每个因子 $|v_i\pm v_j|$ 均至少为 $\sqrt2\sin(r_*-\delta)$。故对原生读数相同的两路，第九读数之差至少保留算子距离的 $2\sin^2(r_*-\delta)$ 倍。
+
+已知安装角的容差时，可以把探头转到保留读数幅度最多的方向。例如，设仪器对每个正零点高度 $\gamma$ 的标定偏角预算为 $\delta(\gamma)=\arctan(\log16/\gamma)$。最大球帽出现在第一枚正零点 $\gamma_1$，所以为它优化的同一安装给出全体正零点上的最优统一保证。令 $d=\log16/\gamma_1$，取名义方向 $(0,\sin\theta,\cos\theta)$，其中 $\tan\theta=(1-\sqrt2\,d)/(\sqrt2-d)$。在这个偏角预算下，两个限制读数幅度的探头都在同一坐标平面内，向相反方向偏转，较小的平方坐标间隔分别为 $\sin^2(\theta-\delta)$ 和 $\cos(2(\theta+\delta))$。令二者相等即得上述方向。全域最优安装可以取在此平面内，因为对两组间隔指定下界得到的两个圆锥是凸的，且对第一坐标变号对称。将球帽中心与其镜像平均再归一化，保留了对每个支撑半空间的余量。最优角约为 $30.67792^\circ$，第九读数差与算子距离之比的锐下界约为 $0.11230725$，反演误差增益约为 $8.90414$。此处素数幂和零点高度给出仪器的角度标定。[球帽优化、接触方向与第一零点的复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308957432)
+
+若每次试验前分别装回探头，同一偏角预算会给出不同结论。名义方向取 $(0,1,2)/\sqrt5$，沿 $(0,2,-1)/\sqrt5$ 正反各偏装 $2\arctan(1/20)$。两个实际方向的第二坐标平方为 $x_\pm=(399\pm80)^2/(5\cdot401^2)$。绕第二坐标轴取两个旋转，正弦相同且为正，余弦依次为 $\pm c$，其中 $c=(x_+-x_-)/(2-x_+-x_-)$。八个原生读数相同。余弦为正时取 $x_-$，余弦为负时取 $x_+$，由 $x_-+(1-x_-)c=x_+-(1-x_+)c$，第九读数也相同。两次输运的算子距离为 $31920/159601$。名义方向只要有一个平方坐标严格介于零与一之间，任意小的独立偏装都能用同一构造产生同读。名义方向若落在坐标轴上，精确安装时就有不可区分的两个半转。[临界偏角、独立装夹与一种素数幂钟标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308214542)
+
 ### 等弧长太极两路的连续姿态标定 {#ou-continuous-gate-tag-registration}
 
 沿用[霍普夫纤维钟的共同弧长参数](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-finite-slew)，可以在两路行进中逐帧比较完整姿态。
@@ -621,6 +642,31 @@ $$
 因 $D,E$ 随 $L$ 三次增长，取偶数深度 $n=(3/\beta)\log L+O(1)$ 并选足够大的加性常数，可使谱隙项至多为 $1/2$。随后控制 $\varepsilon<1/(4D)$ 即可。由上述零点词估计，$\log T$ 取 $L^{3(1+\log 2/\beta)}$ 的充分大常数倍即可达到该界。
 
 计算深度界时，只需控制自旋 $1,\ldots,4L$ 上的两步算子。以 $\rho_\ell$ 表示自旋 $\ell$ 的矩阵表示，令 $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$。用单位四元数的二维复矩阵作用在 $2\ell$ 次对称幂上，单项式基的 Gram 矩阵为 $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$。矩阵元属于 $\mathbb Q(i)$，所以可用精确主子式检验 $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ 的正定性。一旦所有检验通过，条件中的 $s_n$ 就可取 $q_*^{\lfloor n/2\rfloor}$。对 $L=1$，有理闭路在四个自旋上均通过 $q_*=97/100$ 的检验。此时 $D=34$、$E=164$，深度 $n=354$ 给出 $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$。故在这个深度，全部词可供精确求积，在 RH 抽样情形中 $\varepsilon<1/136$ 已足够。
+
+## 有界加速度下的固有时采样 {#ou-two-axis-proper-time-acceleration}
+
+`ARGUED` 对两个非平行有向 Hopf 轴精确采样，已知带符号初始旋子，固定实验室总时 $L$ 与速率上限 $0<v<1$。在单位空间球面上，设环境速度绝对连续且加速度范数至多为 $A$。若最大采样间隔 $\Delta$ 满足 $v\Delta<\pi/2$，逐段较近提升给出各采样的带符号旋子。记 $d_j$ 为时长 $\Delta_j$ 内的球面端点距离，则测地线估计满足
+
+$$
+0\le \sum_j\sqrt{\Delta_j^2-d_j^2}-\tau(q)
+\le \frac{A^2 L\Delta^2}{24(1-v^2)^{3/2}} .
+$$
+
+在时长 $h$ 的间隔内，球面端点距离至少为欧氏弦差 $h|\bar u|$，其中 $\bar u$ 是平均环境速度。$\sqrt{1-|u|^2}$ 的 Hessian 界把误差控制在 $\int|u-\bar u|^2/[2(1-v^2)^{3/2}]$。由 $|u(s)-u(t)|\le A|s-t|$，速度方差至多为 $A^2h^3/12$，逐段相加即得。估计值使用每段采样之间的最短弧。[证明与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302849227)
+
+当均匀间隔为 $h$ 的所有带符号采样相同且端点速度可选，轨迹相对静止的最大固有时亏损为 $A^2Lh^2/24+O(h^4)$。每段平均速度为零，方差界与 $|u|\le Ah/2$ 给出上界系数。为取得同一首项，在固定大圆上令第 $j$ 段角速度为 $(-1)^jA_h(t-T_{j-1}-h/2)$，其中 $A_h=A/\sqrt{1+A^2h^4/16}$。每段的角速度积分为零，接缝速度匹配。环境加速度平方至多为 $A_h^2+A_h^4h^4/16\le A^2$。速率平方的积分为 $A_h^2Lh^2/12$，由此得到固有时锐系数。[锐系数与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302901744)
+
+### 移动测地线上的采样 {#ou-two-axis-proper-time-moving-samples}
+
+`ARGUED` 对时长为 $h$ 的间隔，设 $s=d/h$，其中 $d$ 是带符号端点距离。测地线估计与实际固有时之差的上界为
+
+$$
+\frac{A^2-s^4}{24(1-s^2)^{3/2}}h^3+O_{A,v}(h^4).
+$$
+
+以首旋子作法坐标的基点，速度的横向分量为 $O_{A,v}(h)$，横向度规偏离恒等为 $O_v(h^2)$，故速率平方的修正为 $O_{A,v}(h^4)$。环境法向加速度的平方已经占用 $|\dot q|^4=s^4+O_{A,v}(h)$，其余预算给出速度方差的系数 $A^2-s^4$。平均速率处的 Hessian 范数为 $(1-s^2)^{-3/2}$。
+
+当均匀采样点位于固定恒速大圆上，且 $0<s<v$、$s^2<A$ 时，累计首项系数可取锐。在角速度 $s$ 上加交替斜坡，斜率绝对值取 $B_h=\sqrt{A^2-(s+Bh/2)^4}$，其中 $B=\sqrt{A^2-s^4}$。斜坡保留各带符号采样，并在接缝匹配速度。径向和切向的加速度平方符合预算，固有时亏损为 $(A^2-s^4)Lh^2/[24(1-s^2)^{3/2}]+O(h^3)$。在 $s=\sqrt A$ 的可行边界，轨迹只能沿最短弧恒速行进。[移动采样与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7303135222)
 
 ## 由标架比较测量空间曲率
 
@@ -897,31 +943,4 @@ $$
 
 ## 用两项或三项时钟谐波读取两个 CKM 概率 {#sec-ou-appa-ckm-harmonic-means}
 
-**`MODEL`** 在第 12 章标定的六面模型中，高度 $g$ 通过 $c=C\cos\phi$ 决定两个 CKM 概率，其中 $C=816/\sqrt{667443}$，$\phi=(\theta_{804}-\theta_{724})g$，$\theta_d=\arccos(1-d/1734)$。仪器在每个高度都转过完整角度。**`ARGUED`** 绕 $x$、$y$ 轴的实际空间转角分别为 $\alpha=j\phi$、$\delta$ 时，$R_y(\delta)R_x(\alpha)$ 的 $yy$ 投影对任意 $\delta$ 都等于 $\cos\alpha$。固定相位原点与归一化，即可测得 $m_j=\mathbb E_\nu\cos(j\phi)$，取 $m_0=1$。频率偏移 $\Delta\omega$ 会让第一臂的转角改变 $jg\Delta\omega$，须单独标定。**`CERT`** 取下表每行系数与 $(1,m_1,\ldots,m_n)$ 的点积，除以 $10^{17}$ 即得估计值。末列给出下文标定区间内任一高度所确定的六面模型在精确读数下的逐点近似误差上界，对任意味概率律 $\nu$ 取平均后仍成立。**`ARGUED`** 若每个实测均值的绝对误差至多为 $\epsilon$，上夸克行再加 $0.000911497\epsilon$，粲夸克行再加 $0.000781507\epsilon$。这两个因子分别控制两种阶数下非常数系数的绝对值之和。 [双轴有向投影](ch03-s04-s04-prime-frequency-clock-filters.md) · [六面模型](ch12-shared-arithmetic-clock.md)
-
-| 模型量 | $n$ | 常数项 | $m_1$ | $m_2$ | $m_3$ | 误差小于 |
-|---|---:|---:|---:|---:|---:|---:|
-| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 2 | 91523392902452 | −91143526741350 | −6115759429 | — | $2.239\times10^{-12}$ |
-| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 2 | 97695580352502 | 78143873795638 | 6754972061 | — | $3.961\times10^{-12}$ |
-| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 3 | 91523392902452 | −91143526741350 | −6115759418 | −223792 | $1.14\times10^{-16}$ |
-| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 3 | 97695580352502 | 78143873795638 | 6754972068 | 396001 | $7.24\times10^{-17}$ |
-
-**`MODEL`** 参考矩阵 $Y(c)$ 写在按质量递增排列的上型夸克质量基底 $(u,c,t)$ 中。令 $V_0$ 为标准 CKM 矩阵，混合角 $\theta_{12},\theta_{23},\theta_{13}$ 的正弦和 CP 相位依次取精确值 $(0.22501,0.04183,0.003732,1.147)$，相位以弧度计。标定点的下型 Yukawa 奇异值取 $y=(0.0000135,0.000268,0.01401)$。置 $B_{ij}=(V_0)_{ij}y_j\,\overline{(V_0)_{jj}}/|(V_0)_{jj}|$，并固定 $Y_{ii}=B_{ii}$。令 $s=e^{i\arccos(c)/3}$。对 $i\ne j$，若 $i-j\equiv1\pmod3$，取 $(u_s,v_s)=(s,\bar s^2)$，否则取 $(\bar s,s^2)$。令 $Y_{ij}=a_{ij}u_s+b_{ij}v_s$，其中实系数 $a_{ij},b_{ij}$ 由标定条件 $Y_{ij}(c_*)=B_{ij}$ 唯一确定，$c_*=C\cos((\theta_{804}-\theta_{724})\gamma_{11661})$。**`ARGUED`** 置 $H=YY^\dagger/(0.01401)^2$，写特征多项式为 $p(t)=t^3-e_1t^2+e_2t-e_3$。当最大本征值 $t$ 为正且是单根时，其谱投影的前两个对角元就是所求的两个概率，均由 $[(H^2)_{ii}+(t-e_1)H_{ii}+e_3/t]/p'(t)$ 给出。表中的多项式以 $T_j(x)=\cos(j\phi)$ 为基底，其中 $x=\cos\phi$。 [参考矩阵标定](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L38-L86)
-
-**`CERT`** 取精确的十进制端点 $(a,b)=(11282.45619319082459115659611507693504937,\,11282.45619319082459115659611507693504938)$。Python-flint 0.9.0 在 256 位精度下核验 `acb.zeta_zero(11661)` 的虚部严格落在 $(a,b)$ 内，并用 `arb.zeta_nzeros` 在两端求得正纵坐标累计计数 $N(a)=11660$、$N(b)=11661$。计数包含解析重数，故区间内的零点为单根。模型误差界以上述精确参数为输入，适用于 $[a,b]$ 内任一标定高度。所引存档复算使用按序号求得的零点包围。复算全区间时，在构造参考矩阵之前，将 `singlet(11661)` 内的高度换成包住 $[a,b]$ 的 Arb 区间，并固定文中给出的估计式系数。概率计算将 $x\in[-1,1]$ 等分为 1024 段，在每段核验 $p(0.85)<0<p(1.15)$、$p'>0$ 于 $[0.85,1.15]$ 及 $p''(0.85)>0$，从而隔离出单重的正最大本征值。每段中点包围残差和一阶导数，整段包围二阶导数，给出表中的误差界。[钉版模型的标定高度](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L13-L17) · [谱投影与最大本征值检查](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-two-ckm-probabilities.py#L37-L58) · [按序号标定的谐波与四相位复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
-
-**`ARGUED`** 若允许相位圆上的任意概率律，在 $\phi=k\pi/3$（$k=0,1,2,3$）四点取基础权重 $1,2,2,1$，按 $k$ 的奇偶分组并分别归一。两种制备都给出 $m_1=m_2=0$。对每项概率，只用头两个均值的估计器至少在一种制备上的误差达到平均概率差的绝对值之半。**`CERT`** 以同一标定区间为输入，在这四个相位做 Arb 区间计算，上夸克和粲夸克的绝对半差分别超过 $2.2379\times10^{-12}$ 和 $3.9600\times10^{-12}$。**`OPEN`** 限制到筛选后的 ζ 零点时，锐下界仍待确定。
-
-**`MODEL`** 读取带符号的 Jarlskog 不变量 $J$ 时，在参考分支 $e^{i\beta/3}$ 上取内禀味角 $\beta=\arccos c$，由按 $j\beta$ 标定的读头给出 $s_j=\mathbb E_\nu\sin(j\beta)$。测量 $m_j$ 时第一臂转过 $j\phi$。
-
-**`ARGUED`** 采用从 $1$ 开始的下标，在上述上型夸克质量基底中分解 $H=V\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)V^\dagger$。若 $V$ 为酉矩阵且实本征值满足 $\lambda_1<\lambda_2<\lambda_3$，冻结的循环恒等式 `down_cycle_im` 给出 $J=\operatorname{Im}(V_{12}V_{23}\overline{V_{13}V_{22}})=\operatorname{Im}(H_{12}H_{23}H_{31})/\Delta$，其中 $\Delta=(\lambda_2-\lambda_1)(\lambda_3-\lambda_1)(\lambda_3-\lambda_2)$ 为 $p$ 的判别式的正平方根。反转循环方向会共轭乘积，使虚部变号。将味分支取共轭也会使 $J$ 变号。在参考矩阵上，分子等于 $\sin\beta\,Q(c)$，其中 $\deg Q\le3$。提取 $\sin\beta$ 后，利用 $\sin\beta\,U_{j-1}(\cos\beta)=\sin(j\beta)$ 构造估计式。 [冻结的循环恒等式](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Gauge/KobayashiMaskawaJarlskogRigidity.lean#L483-L485) · [参考读出的符号约定](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L48-L64)
-
-**`CERT`** 以同一标定区间为输入，Arb 将 $c\in[-1,1]$ 等分为 1024 段，在每段上验证 $p$ 的判别式为正，并包围提取 $\sin\beta$ 后的残差。在精确读数下，用 $(1573280984609831s_1+214106105710785s_2-2451200400255s_3)/10^{19}$ 估计 $\mathbb E_\nu J$ 的绝对误差小于 $6.11\times10^{-9}$。[按序号标定的带符号读数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
-
-### 两个 CKM 窗口所需的最小味谐波阶数 {#ou-prime-clock-ckm-selector-degree}
-
-**`ARGUED`** 取所有 $0<\gamma\le T$ 的正纵坐标，按解析重数计数。由引入的 RH 定理 [@thm-ou-ch03-imported-rh] 得 $\rho=1/2+i\gamma$，故尖截断求和中有 $x^\rho=\sqrt{x}\,e^{i\gamma\log x}$。在同一纵坐标上取六个素数相位 $\psi_r=\gamma\log p_r$，其中 $(p_1,\ldots,p_6)=(2,3,5,7,11,13)$，并取已标定的味相位 $\phi=(\theta_{804}-\theta_{724})\gamma$。当 $T\to\infty$ 时，七个相位的联合分布趋于乘积 Haar 律。由唯一分解，任一非平凡的纯素数模频率非零。对于味指标 $j\ne0$ 的模，因子 $e^{ij(\theta_{804}-\theta_{724})}$ 是代数数。若总频率为零或某个素数幂 $q$ 的 $\pm\log q$，则 $j(\theta_{804}-\theta_{724})=\log R$，其中 $R$ 是正有理数。若 $R\ne1$，Gelfond–Schneider 定理排除等式 $e^{ij(\theta_{804}-\theta_{724})}=R^i$。若 $R=1$，由于 $\theta_{804}>\theta_{724}$ 且 $j\ne0$，实频率等式也不成立。含端点的 Landau 公式与 Weyl 判据给出乘积律。因此，只依赖六个素数相位且 Haar 均值为正的固定连续非负权，在极限中保留均匀味相位。若该权为三角多项式，每个固定的非零味谐波的均值为 $O(\log T/T)$，因为分子的有限频谱没有共振模，分母按 $N(T)$ 增长。上文两个三阶估计给出的模方极限均值分别落在以 $91523392902452/10^{17}$ 和 $97695580352502/10^{17}$ 为中心的对应认证误差内。 [Gonek 文中的固定频率陆道公式（式 1）](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf) · [尖截断的陆道估计](appendix-c.md#尖截断的陆道和) · [混合频率与有限高度读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303088018)
-
-**`MODEL`** 在已标定的六面模型中，取第八章宽度一基准的两个窗口 $(0.003731,0.003733)$ 和 $(0.04182,0.04184)$，用它们检验跃迁模的**均方根**。允许均值为正的连续非负联合选择权，其关于 $\phi$ 的三角多项式阶数至多 $K$，系数对素数角可有任意连续依赖。在极限实验中使两项同时入窗的最小 $K$ 为 $19$。**`ARGUED`** 积分掉素数角留下归一化的非负三角多项式 $f(\phi)$。Fejér–Riesz 分解给出 $f=|\sum_{h=0}^K b_h e^{ih\phi}|^2$、$\sum|b_h|^2=1$。第一余弦均值是相邻非对角元为 $1/2$ 的路径矩阵的 Rayleigh 商，故至多为 $\cos(\pi/(K+2))$。用上夸克一行的误差界以及另两个余弦均值的模至多一，得到必要条件 $m_1>0.9888112874$。阶数至多十八时，路径矩阵给出的上界为 $\cos(\pi/20)<0.987689$。
-
-在十九阶取 $b_h=\sqrt{2/21}\sin((h+1)\pi/21)$、$0\le h\le19$，把所得模方和均匀密度按 $1-10^{-5}$、$10^{-5}$ 的比例混合。前三个均值为 $(1-10^{-5})\sum_{h=0}^{19-j}b_hb_{h+j}$。**`CERT`** 代入两个带误差界的表达式，两个均方根分别在 $(0.00373216849,0.00373216851)$ 和 $(0.04182969619,0.04182969621)$ 内，均处于目标窗口内部。用共同的纯素数制备权乘上这个密度时，两项味读数的极限相同。**`OPEN`** 该密度按两项基准构造。从作用量推出相应的味依赖仍待解决。[基准来源](ch08-flavor-boundaries-and-gates.md) · [谐波证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003) · [最小阶数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303088018)
+详见 [用两项或三项时钟谐波读取两个 CKM 概率](appendix-a-native-ckm-clock-harmonics.md).
