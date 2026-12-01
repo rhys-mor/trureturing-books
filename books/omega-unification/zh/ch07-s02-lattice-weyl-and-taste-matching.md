@@ -60,6 +60,22 @@ $$
 
 取 $U_{x,2}=\operatorname{diag}(D_c,C(a))^p$、$U_{x,3}=\operatorname{diag}(I_3,C(b))^p$，其余链取单位元。定向 $12$、$13$ 面按奇偶性给出相应的分块矩阵或其逆。取厄米虚部后，$12$ 面的色谱分裂，而 $|a|^2+|b|^2=1$ 保证每站至少有一个面的弱谱分裂。偶层链全为单位元，故三边重建给出 $F(U)=I$。由 Cayley 公式，$|v|\le1$ 时有 $\|C(v)-I_2\|\le2\epsilon$。外平方表示至多使链误差加倍，因此两个受影响的方向合计给出 $D\le8\epsilon<1$。面误差随 $\epsilon$ 一致趋零。前述极分解输运遂在此族及其规范轨道上给出规范等变的单位截面，其切向测度流满足局域界。 [三链重建与谱压缩复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
 
+### 希格斯标架的截面与仅依赖边的下降判据 {#ou-higgs-frame-wilson-section}
+
+取 $G=S(U(3)\times U(2))$、$W=E\oplus(\Lambda^2E)^*$ 与质量 $-1$ 的 Wilson 正谱行列式。每站给一个非零弱基本表示希格斯双重态，单位方向记为 $n_i$。以 $g$ 记 Wilson 绝对谱隙，$V_{ij}$ 把站 $j$ 输运到站 $i$，在四个 Wilson 方向上取 $\delta=\max|n_i-V_{ij}n_j|$。若 $4\delta<g$，在边与希格斯场对的空间上，正谱行列式线有光滑规范等变单位截面，正谱丛的秩为偶数。
+
+将 $e_1$ 送至 $n_i$ 的唯一 $S_i\in SU(2)$ 对齐各站标架。在这些标架中置 $z=V'_{ij}e_1$、$D=\operatorname{diag}(1,\det V'_{ij})$，令 $K(z)\in SU(2)$ 将 $e_1$ 送至 $z$。于是 $V'_{ij}=K(z)D$。保持色边 $C_{ij}$，弱边取插值 $\exp(t\log K(z))D$。剩余群在对齐后的弱标架上按 $\operatorname{diag}(1,\det V_i)$ 作用，这条插值等变。$W$ 中仅弱双重态与色弱张量的对偶发生变化，各方向跃迁项距输入至多 $\delta$，故谱隙至少为 $g-4\delta$。在 $t=0$ 处，$E=\mathbf1\oplus F$，其中 $F=C\oplus(\det C)^{-1}$、$\det F=1$。$F\oplus F^*$ 与 $F$ 的中间外幂都有不变实结构。四元数型旋量给出规范辛行列式体积，沿 $t$ 作 Kato 输运并回到原站标架即得截面。[希格斯标架插值与有限测度联络](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301044735)
+
+若只以边为输入，取弱图 Laplace 算子的单重最低本征态并要求它处处非零，再归一化各站方向。任意共同相位 $z$ 使所得截面乘以 $z^k$，其中
+$$
+ k=r_{\mathbf1}+r_{C\otimes L}-r_L-r_C,\qquad L=(\det C)^{-1},
+$$
+$r_A$ 是约化背景中系数为 $A$ 的 Wilson 正谱秩。此式来自对齐标架的 $\operatorname{diag}(z,z^{-1})$ 旋转与 $r_A=r_{A^*}$。全群中心 $Z(t)=(t^{-2}I_3,t^3I_2)$ 固定所有边，对行列式按 $t^{3k}$ 作用。故 $k=0$ 时，上述谱域有仅依赖边的光滑等变截面；$k\ne0$ 时该轨道不容许等变单位向量。取有一条平行线、另一条线具非平凡周期输运的对角平坦弱边，可得满足谱条件的非空开邻域。Laplace 本征态的选择在格长变化下是否一致空间局域，另需估计。[相位特征与显式有限谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301075999)
+
+在四维表示方格缺陷之和 $S=\sum_{i<j}e_{ij}<1/5$ 的整个域内，原边行列式的中心特征恒平凡。扣除自由秩，将五个物质块共同细分，并在同一光滑取样上采用复格指标比较。每个重层都保持超额秩。重构后色与弱因子的总行列式在每个细网格面上的输运为恒等，面通量绝对值小于 $2\pi$，故 $c_1(C)+c_1(V)=0$。令 $x_i$ 为五个陈根，$q_i=(-2,-2,-2,3,3)$。极化三次迹，得到电荷加权的四次陈特征 $-(\sum x_i)(\sum q_ix_i)$，其积分为零。因此输入处的电荷组合 $-2r_C+3r_V+4r_{(\Lambda^2C)^*}-r_{(C\otimes V)^*}-6r_{(\det V)^*}$ 为零。在满足上述谱隙和本征线条件处，共同相位障碍由此消去。[四轴秩比较、行列式通量与斜周期](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301151280)
+
+在八层 Regge–Higgs 模型中，以 $T$ 记五锚希格斯范数亏损平方均值，以 $w_*>0$ 记容许的最小单纯形体积分数。对 $R>0$，$T<w_*/[5(15+51R^2)^2]$ 保证 $\delta<1/R$，因为在仿射希格斯场的二次范数多项式上，顶点评值与边差平方泛函的对偶范数平方分别为 $225$ 与 $2520$。谱隙至少为 $g>0$ 且整代超额秩为奇数时，取 $R=4/g$ 即得 $T$ 的严格正下界。对单一弱基本表示块，自由谱隙为一，希格斯标架使全部弱边接近恒等，故偏离自由秩或谱隙闭合已强制 $T\ge w_*/3452805$。在 $\Gamma_c$ 且 $\beta=\xi=0$ 时，权重 $e^{-\Gamma_c VT}$ 使这些位形随体积指数衰减。常值希格斯且 $T=0$ 的位形仍可有范数缺陷等于二的色方格。[单纯形 Gram 矩阵、自由秩界与实闭路势垒](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300991439)
+
 固定一个站点，无序正交弱线对对应 Bloch 球上的一条无向轴，故连续等变的选取会给出映射 $S^5\to\mathbb{RP}^2$。当 $b=0$ 时，绕 $a$ 的弱旋转固定整场，迫使所选轴为 $[a]$。由于 $S^5$ 单连通，该映射可提升到 $S^2$，且提升在 $b=0$ 的二球面上只能是 $a\mapsto a$ 或 $a\mapsto-a$，度数为 $1$ 或 $-1$。然而固定一个单位向量 $b_0$，沿 $(\cos t\,a,\sin t\,b_0)$ 从 $t=0$ 走到 $\pi/2$，便在 $S^5$ 内将这个二球面缩到一点，所以提升的限制必须有度数零。矛盾表明这个场族上不存在全局弱旗。重建场出现曲率的方向仍需构造局域、规范等变的测度。
 
 空间有曲率时，参考测度也可以严格平行。沿用质量 $-1$ 的整代 Wilson 核，取 $G=S(U(3)\times U(2))$、$W=E_5\oplus(\Lambda^2 E_5)^*$ 和共同实自旋边界，时间方向取反周期。假设 Wilson 核有固定正绝对谱隙，每柱的规范时间绕行为单位元，且所有时间—空间小面平坦。以从零层出发的时间链有序积作规范变换，可将时间链全置为单位元，混合小面平坦随即使空间链逐层相同。记空间移位为 $T_j$，置 $A=\sum_{j=1}^3(1-\operatorname{Re}T_j)$、$S_j=\operatorname{Im}T_j$、$C=i\gamma_5\gamma_t$。时间周期为 $N_t$ 时，动量 $p=(2m+1)\pi/N_t$ 的核满足
