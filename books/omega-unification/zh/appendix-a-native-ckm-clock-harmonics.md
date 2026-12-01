@@ -31,7 +31,7 @@ $$
 
 **`CERT`** 以同一标定区间为输入，Arb 将 $c\in[-1,1]$ 等分为 1024 段，在每段上验证 $p$ 的判别式为正，并包围提取 $\sin\beta$ 后的残差。在精确读数下，用 $(1573280984609831s_1+214106105710785s_2-2451200400255s_3)/10^{19}$ 估计 $\mathbb E_\nu J$ 的绝对误差小于 $6.11\times10^{-9}$。[按序号标定的带符号读数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
 
-### 两个 CKM 窗口所需的最小味谐波阶数 {#ou-prime-clock-ckm-selector-degree}
+## 两个 CKM 窗口所需的最小味谐波阶数 {#ou-prime-clock-ckm-selector-degree}
 
 **`ARGUED`** 取所有 $0<\gamma\le T$ 的正纵坐标，按解析重数计数。由引入的 RH 定理 [@thm-ou-ch03-imported-rh] 得 $\rho=1/2+i\gamma$，故尖截断求和中有 $x^\rho=\sqrt{x}\,e^{i\gamma\log x}$。在六个素数 $(p_1,\ldots,p_6)=(2,3,5,7,11,13)$ 的相位 $\alpha_j=\gamma\log p_j$ 取样的同一正零点高度上，使用已标定的味角 $\phi=(\theta_{804}-\theta_{724})\gamma$。当高度上限趋于无穷，七个相位具有乘积 Haar 律。一个混合傅里叶模的味指标 $j$ 非零时，角因子 $e^{ij(\theta_{804}-\theta_{724})}$ 是代数数。若总频率为零或等于带符号的素数幂对数，这个数就等于某个正有理数 $R$ 的 $i$ 次幂。$R\ne1$ 时 Gelfond–Schneider 定理排除该等式；合并后的有理因子为一时，实频率等式会强迫 $j(\theta_{804}-\theta_{724})=0$。含端点的 Landau 公式与 Weyl 判据给出乘积律。特别地，只依赖六素数相位、Haar 均值为正的固定连续非负权，在极限中保留均匀味角。若权为只依赖六个素数相位且 Haar 均值为正的固定三角多项式，则每个固定的非零味谐波的均值为 $O(\log T/T)$，因为分子的有限频谱没有共振模，分母按 $N(T)$ 增长。[谐波读数](appendix-a-native-ckm-clock-harmonics.md)中的两个三阶估计给出的模方极限均值分别落在以 $91523392902452/10^{17}$、$97695580352502/10^{17}$ 为中心的对应认证误差内。[Gonek 文中的固定频率陆道公式（式 1）](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf) · [尖截断的陆道估计](appendix-c.md#尖截断的陆道和) · [混合频率与有限高度读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303088018)
 
