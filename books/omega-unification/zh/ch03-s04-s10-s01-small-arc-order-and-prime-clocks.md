@@ -80,12 +80,14 @@ $$
 
 写 $\phi(u)=\mathbb E\cos(uv)$。由积化和差，
 
-$$8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.$$
+$$
+8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.
+$$
 
 由于 $0\le v\le1$，该式给出 $F$ 的整函数延拓。在 $L=n\pi$ 处，令 $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$，则 $4b_n=3-8F(n\pi)+b_{2n}$。迭代 $J$ 次后，余项 $b_{2^Jn}/4^J$ 的绝对值至多 $4^{-J}$。这给出 $\cos(\pi v)$ 的全部切比雪夫矩，从而确定 $v$ 的分布。这里使用了精确曲线在实测区间外的延拓。对于上文的折叠指数钟，给定 $x=A/\gamma$ 时，第 $n$ 个余弦均值为 $x^2/(x^2+4n^2)$。当 $x$ 有界时，所有 $b_n$ 给出 $G(y)=\mathbb E[yx^2/(1+yx^2)]$ 在 $y=1/(4n^2)$ 的值，由零点附近的解析性确定 $x^2$ 的各阶矩。在逆平方正零点钟下，$x$ 处的原子质量是 $m_\gamma x^2$，所以能恢复归一化高度与重数。求绝对高度还需给定尺度 $A$。
 
-上节的双参考方案从固定角长的路线差读出同一个 $z^2$。正序端点对 $U=(1+i+j+k)/2$ 的命中概率为 $[\cos(Lv)+\sin L]^2/4$。将其总体曲线 $P$ 精确延拓后，由 $P(L)-P(-L)=\sin L\,\phi(L)$ 也能恢复 $\phi(L)$。标定到 $k$ 的参考在两种次序下都直接测得 $z^2$。严格 Omega 核验有理例的整数射影读数，连续角长的反演由本节的解析推导给出。 [双参考恒等式](https://github.com/the-omega-institute/trureturing-books/blob/0af9c7fc19038d88c7766d93e4d115d04dcddb0b/books/omega-unification/zh/ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-quartic-readout) · [整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
+上节的双参考方案从固定角长的路线差读出同一个 $z^2$。正序端点对 $U=(1+i+j+k)/2$ 的命中概率为 $[\cos(Lv)+\sin L]^2/4$。将其总体曲线 $P$ 精确延拓后，由 $P(L)-P(-L)=\sin L\,\phi(L)$ 也能恢复 $\phi(L)$。对两种先后次序，标定到 $k$ 的参考的条件命中概率都是四元数第四坐标的平方 $z^2$。严格 Omega 见证核验有理端点的整数代表对 $U$ 的读数。连续角长的反演和稳定性界由本节的解析推导给出。 [双参考恒等式](#ou-small-arc-quartic-readout) · [整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
 
-**要多精确才能区分两个分割律？** 取 $v=j/N$，分别以公平二项分布 $\operatorname{Bin}(N,1/2)$ 在偶数和奇数条件下抽取 $j$。若以 $|v-v'|$ 衡量距离，两个分布的运输距离 $W_1$ 为 $1/N$。这是因为在 $0\le j<N$ 时，截至第 $j$ 格的累积概率差为 $(-1)^j\binom{N-1}{j}/2^{N-1}$，其绝对值在各格上的积分恰为 $1/N$。两个特征函数之差为 $2^{1-N}(1-e^{iu/N})^N$。将其实部代入上式，在 $0\le L\le\ell\le\pi/2$ 上，命中率之差不超过 $(1/4+2^{-N})(\ell/N)^N$。例如 $N=16$ 时，两种分割相距 $1/16$，而整个可测角长范围内的命中率差小于 $2\times10^{-17}$。
+**要多精确才能区分两个分割律？** 取 $v=j/N$，分别以公平二项分布 $\operatorname{Bin}(N,1/2)$ 在偶数和奇数条件下抽取 $j$。若以 $|v-v'|$ 衡量距离，两个分布的运输距离 $W_1$ 为 $1/N$。这是因为在 $0\le j<N$ 时，截至第 $j$ 格的累积概率差为 $(-1)^j\binom{N-1}{j}/2^{N-1}$，其绝对值在各格上的积分恰为 $1/N$。两个特征函数之差为 $2^{1-N}(1-e^{iu/N})^N$。将其实部代入上式，在 $0\le L\le\ell\le\pi/2$ 上，命中率之差不超过 $(1/4+2^{-N})(\ell/N)^N$。例如 $N=16$ 时，两种分割相距 $1/16$，而整个可测角长范围内的命中率差小于 $2\times10^{-17}$。对任意分割律，上界比 $N$ 的每个负幂都衰减得快，因此不存在以该区间内 $F$ 的最大误差控制 $W_1$ 的统一正 Hölder 指数。
 
-若允许给实际正零点重新配权，固定钟速 $A$，频率比的反演也没有统一的正 Hölder 指数。为看出这一点，选 $N+2$ 个真实高度，对每个写出条件矩 $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$。矩阵有非零核向量，其正负部归一化成支撑不交的两组概率。余弦的泰勒余项使它们的命中率差在整个区间至多为 $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$。由黎曼–冯·曼戈尔特计数的 $O(\log T)$ 余项，固定充分大的 $D$，每个充分高的 $(T,T+D]$ 都有零点。可在 $(3Dj,3Dj+D]$ 中各取一个，$j=N,\ldots,2N+1$。所选高度为 $O(N)$，间距至少 $2D$，所以两组频率比之间的 $W_1$ 至少为 $c_A/N^2$。阶乘上界的任意固定正幂都比它衰减更快。这里比较的是可重配的频率概率。书中的完整逆平方钟对所有正零点指定权重。 [弧长扫描反演与精度界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)
+若允许给实际正零点重新配权，固定钟速 $A$，以 $|x-x'|$ 为运输成本，频率比律之间的运输距离也无法由同一区间内 $F$ 的最大误差按任何统一的正 Hölder 指数控制。为看出这一点，选 $N+2$ 个真实高度，对每个写出条件矩 $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$。矩阵有非零核向量，其正负部归一化成支撑不交的两组概率。余弦的泰勒余项使它们的命中率差在整个区间至多为 $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$。由黎曼–冯·曼戈尔特计数的 $O(\log T)$ 余项，固定充分大的 $D$，每个充分高的 $(T,T+D]$ 都有零点。可在 $(3Dj,3Dj+D]$ 中各取一个，$j=N,\ldots,2N+1$。所选高度为 $O(N)$，间距至少 $2D$，所以两组频率比之间的 $W_1$ 至少为 $c_A/N^2$。阶乘上界的任意固定正幂都比它衰减更快。这里比较的是可重配的频率概率。书中的完整逆平方钟对所有正零点指定权重。 [弧长扫描反演与精度界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)
