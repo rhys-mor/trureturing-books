@@ -256,28 +256,7 @@ The appendix derives the bare Gaussian residue for each squared-edge norm and te
 
 To test for equal residues in the two transverse traceless (TT) channels, fix a mirror and a transverse direction. At each scale, suppose $G(w)=\gamma E(-1+\gamma w)$ consists of a reflection-even contact term affine in squared frequency, hence affine in $w$, and a spectral term $\int_{[0,\infty)}\gamma\,d\nu(u)/(1-u+\gamma uw)$, where $\gamma\downarrow0$ and $\nu$ is a finite positive semidefinite matrix measure. For $u>0$, set $x=(1-u)/(\gamma u)$. Let $L$ interpolate $G$ at $\pm3i$. For $f_x(w)=1/(x+w)$, the directed difference $(\delta_0 f)(a,b)=f(b)-f(a)$ from $-3i$ to $3i$, divided by $6i$, gives the slope $-1/(x^2+9)$. The interpolant of $f_x$ is therefore $(x-w)/(x^2+9)$. [The degree-zero coboundary in §9.2 of *OMEGA Mathematics*](https://github.com/the-omega-institute/trureturing-books/blob/af3f5e04e7c13c6cad271f0374e5ada7c871e6f4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
 
-Subtracting $L$ removes the affine term and the constant contribution from $u=0$. The kernel calculation gives
-
-$$
-H(w)=\frac{G(w)-L(w)}{w^2+9}=\int_{\mathbb R}\frac{d\rho(x)}{x+w},
-$$
-
-where $\rho$ is obtained by weighting $d\nu$ on $u>0$ by $1/[u(x^2+9)]$ and pushing it forward to $x$. The weight is positive and tends to zero as $u\downarrow0$ at each fixed scale. Write $-isH(-is)=R_s+iI_s$ with $R_s,I_s$ Hermitian. The kernel of $R_2-R_1$ is $3x^2/[(1+x^2)(4+x^2)]$. The exact identity
-
-$$
-H(w)-R_1/w+I_1=-\frac{1+w^2}{w}\int_{\mathbb R}\frac{x\,d\rho(x)}{(x+w)(1+x^2)}
-$$
-
-and Cauchy–Schwarz give a quantitative error bound. At each nonreal frequency $w$, the operator norm on the left is at most $C(w)\sqrt{\operatorname{tr}R_1\,\operatorname{tr}(R_2-R_1)}$, where the least constant valid at every scale is
-
-$$
- C(w)=\frac{|1+w^2|}{\sqrt{3}\,|w|}
-       \frac{|w+2i|+|w-2i|}{2|\Im w|}.
-$$
-
-To compute it, write $w=a+ih$. Dividing the modulus of the error kernel by the geometric mean of the two reading kernels gives $|1+w^2|\sqrt{x^2+4}/(\sqrt{3}|w|\,|x+w|)$ for $x\ne0$. At zero the error kernel vanishes. Positivity bounds the operator norm of the integral by the integral of the modulus against the trace measure. Cauchy–Schwarz applied to the two reading kernels then gives the bound. The ratio $\sqrt{x^2+4}/|x+w|$ is the stretch of $M=\left(\begin{smallmatrix}1&-a/h\\0&2/h\end{smallmatrix}\right)$ on the vector $(x+a,h)$, which it maps to $(x,2)$. These directions are dense in the real projective line. The trace and determinant of $M^{\mathsf T}M$ give the largest singular value $(|w+2i|+|w-2i|)/(2|h|)$.
-
-Every finite nonzero $x$ supplies a sharpness witness whenever $1+\gamma x>0$. Place mass $u(x^2+9)Q$ at $u=(1+\gamma x)^{-1}$ for a rank-one orthogonal projector $Q$. The filtered atom has unit trace and realizes the ratio for that direction. Consequently the optimal bound on a nonempty compact set of nonreal frequencies uses the maximum of $C$ there. On the imaginary axis the squared stretch is $(x^2+4)/(x^2+h^2)$. For $0<|h|<2$ with $|h|\ne1$, take nonzero $x\to0$. For $|h|>2$, take $x\to+\infty$. At $|h|=2$ every admissible nonzero single rank-one atom attains equality. At $w=\pm i$ the error vanishes identically.
+The affine subtraction gives $H(w)=(G(w)-L(w))/(w^2+9)$. The positive spectral representation and the sharp error bound follow from the kernel calculation. [Sharp nonreal-frequency error bounds for the transverse traceless channels](appendix-h-regge-edge-norm.md#ou-regge-tt-nonreal-bound)
 
 For the TT projector $P$ and $b>0$, the target $bP/w$ has interpolant $-bwP/9$ and filtered value $bP/(9w)$. Thus affine subtraction yields locally uniform convergence to $bP/w$ off the real axis exactly when $R_1\to bP/9$, $I_1\to0$, and $\operatorname{tr}(R_2-R_1)\to0$. Necessity follows by interpolation and evaluation at $-i,-2i$. For sufficiency, use the bound and subtract $L+bwP/9$ from $G$.
 

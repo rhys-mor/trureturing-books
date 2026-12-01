@@ -256,28 +256,7 @@ $$
 
 要检验两个横向无迹（TT）偏振的极点留数是否相等，固定镜面与横向方向。设各尺度的守恒源交换 $G(w)=\gamma E(-1+\gamma w)$ 由反射偶接触项与谱项 $\int_{[0,\infty)}\gamma\,d\nu(u)/(1-u+\gamma uw)$ 组成，其中 $\gamma\downarrow0$，$\nu$ 是有限半正定矩阵测度，接触项在平方频率中至多为仿射，因而在 $w$ 中也是如此。对 $u>0$ 令 $x=(1-u)/(\gamma u)$。记 $L$ 为 $G$ 在 $\pm3i$ 的仿射插值。对 $f_x(w)=1/(x+w)$，按有向差 $(\delta_0 f)(a,b)=f(b)-f(a)$ 取 $3i$ 与 $-3i$ 处的值之差，再除以 $6i$，得斜率 $-1/(x^2+9)$，故插值式为 $(x-w)/(x^2+9)$。[《OMEGA 数学》§9.2 的零阶上边缘](https://github.com/the-omega-institute/trureturing-books/blob/af3f5e04e7c13c6cad271f0374e5ada7c871e6f4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
 
-扣除 $L$ 时，仿射项与 $u=0$ 的常数贡献同时消去。对其余谱核作上述减法即得
-
-$$
-H(w)=\frac{G(w)-L(w)}{w^2+9}=\int_{\mathbb R}\frac{d\rho(x)}{x+w},
-$$
-
-其中 $\rho$ 是在 $u>0$ 处用 $1/[u(x^2+9)]$ 加权后推到 $x$ 的谱测度。权因子为正，且在每个固定尺度上随 $u\downarrow0$ 趋零。写 $-isH(-is)=R_s+iI_s$，其中 $R_s,I_s$ 为厄米分量。$R_2-R_1$ 的谱核是 $3x^2/[(1+x^2)(4+x^2)]$。由恒等式
-
-$$
-H(w)-R_1/w+I_1=-\frac{1+w^2}{w}\int_{\mathbb R}\frac{x\,d\rho(x)}{(x+w)(1+x^2)}
-$$
-
-和柯西–施瓦茨不等式可定量控制余项。对每个非实频率 $w$，左端的算子范数至多为 $C(w)\sqrt{\operatorname{tr}R_1\,\operatorname{tr}(R_2-R_1)}$，其中对所有尺度都适用的最小常数是
-
-$$
- C(w)=\frac{|1+w^2|}{\sqrt{3}\,|w|}
-       \frac{|w+2i|+|w-2i|}{2|\Im w|}.
-$$
-
-为求这个常数，令 $w=a+ih$。把余项核的模除以两个读数核的几何平均，在 $x\ne0$ 处得到 $|1+w^2|\sqrt{x^2+4}/(\sqrt{3}|w|\,|x+w|)$；在 $x=0$ 处余项核为零。谱的正性使积分的算子范数受核的模对迹测度的积分控制，再对两个读数核用柯西–施瓦茨不等式即可。比值 $\sqrt{x^2+4}/|x+w|$ 是将向量 $(x+a,h)$ 映到 $(x,2)$ 的矩阵 $M=\left(\begin{smallmatrix}1&-a/h\\0&2/h\end{smallmatrix}\right)$ 在该方向上的伸长率。这些方向在实射影直线上稠密。由 $M^{\mathsf T}M$ 的迹与行列式，最大奇异值为 $(|w+2i|+|w-2i|)/(2|h|)$。
-
-每个非零有限 $x$ 在 $1+\gamma x>0$ 时都给出锐性见证：在 $u=(1+\gamma x)^{-1}$ 放置质量 $u(x^2+9)Q$，其中 $Q$ 是秩一正交投影，滤波后即得单位迹原子。这样可逐个实现上述方向的比值，因而非实紧集上的最优常数就是 $C$ 在其上的最大值。在虚轴上，伸长率的平方为 $(x^2+4)/(x^2+h^2)$。当 $0<|h|<2$ 且 $|h|\ne1$ 时令非零 $x\to0$，当 $|h|>2$ 时令 $x\to+\infty$；当 $|h|=2$ 时任一可取的非零原子都达到等号。在 $w=\pm i$ 处余项恒为零。
+扣除仿射项后，$H(w)=(G(w)-L(w))/(w^2+9)$。由核函数计算可得正谱表示及其锐误差界。 [横向无迹通道在非实频率处的锐误差界](appendix-h-regge-edge-norm.md#ou-regge-tt-nonreal-bound)
 
 令 $P$ 为双 TT 投影，$b>0$。目标 $bP/w$ 的插值为 $-bwP/9$，相应的 $H$ 为 $bP/(9w)$。因此，允许扣除仿射项时，$G$ 在非实域局部一致趋于 $bP/w$ 的充要条件是 $R_1\to bP/9$、$I_1\to0$ 且 $\operatorname{tr}(R_2-R_1)\to0$。插值及在 $-i,-2i$ 处求值给出必要性。用误差界并从 $G$ 扣除 $L+bwP/9$，即得充分性。
 
