@@ -274,6 +274,27 @@ $$
 
 This proves reflection positivity for the positive-time curvature Gaussian. The first two amplitudes rotate at twice the transverse angle and occur in the transverse traceless electric Weyl components with nonzero on-shell factor $E^2/2$. The conformal scalar has vanishing Weyl tensor and nonzero on-shell Ricci curvature proportional to $p_\mu p_\nu\phi$. The relative scalar-to-tensor weight is $1/3$. These weights concern the specified free field. An interaction selecting this prescription and a universal coupling to matter remain open. [Scaling argument, reflection form and six-component check](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296371675)
 
+### A geometric time reflection at fixed lattice spacing {#ou-regge-geometric-three-layer}
+
+On the flat four-dimensional chain triangulation with metric $g=I-\mathbf1\mathbf1^{\mathsf T}/5$, the exchange $\Theta(x_1,x_2,x_3,x_4)=(x_2,x_1,x_3,x_4)$ reverses the orthogonal normal to the hyperplane $n=x_1-x_2=0$ and fixes each of its points. Let $z_j$ translate by $e_j$, let $z_S=\prod_{j\in S}z_j$, and write $q_S$ for the perturbation of the squared length of the edge from a vertex to its translate by $\sum_{j\in S}e_j$. With $R=\{1,2,3\}$ take
+
+$$
+J=\prod_{j\in R}(z_j-1)q_R
+ -(z_R-1)\sum_{i\in R}\prod_{j\in R\setminus\{i\}}(z_j-1)q_{\{i\}} .
+$$
+
+A vertex displacement changes $q_S$ by $(z_S-1)\sum_{i\in S}v_i$, with the common factor of two absorbed in the displacement components. Both terms in the variation of $J$ therefore cancel. The exchange fixes $J$. In the first term each translation uses a subset of $R$ and the edge step has zero normal component. In each singleton term the product of differences omits the singleton coordinate and the extra shift $z_R$ has zero normal component. Thus every edge endpoint lies in $-1\le n\le1$. The translate $z_1^2 J$ puts them all in $1\le n\le3$.
+
+Fix the tangential character $(z_1z_2,z_3,z_4)=(-1,1,-1)$ and parametrize the normal circle by $z_1=iX,\ z_2=i/X,\ X=e^{it}$. On it $J=2(z_1-1)(z_2-1)q_{\{3\}}$ with squared multiplier $16u$, where $u=\cos^2 t$. The translation and its mirror give the real phase factor $\cos(4t)$. Write $K=-D^2(S_R/\sqrt5)$ for the signed bare Hessian and $D_w$ for the diagonal norm with short and long weights $w,1$. At $z_3=1$ the third coordinate-edge source annihilates every displacement. Its resolvent $F(\lambda,u)=[(K-\lambda D_w)^{-1}]_{\{3\},\{3\}}=P(\lambda,u)/Q(\lambda,u)$ has removable value $F(0,u)=3(u-105)/(2(2u-195))$. The full inertia gives one negative eigenvalue $\lambda_-$. Replacing its inverse by its absolute value changes the third-edge covariance to
+
+$$
+C_w(u)=F(0,u)+\frac{2P(\lambda_-,u)}{\lambda_-\,\partial_\lambda Q(\lambda_-,u)} .
+$$
+
+For the characteristic polynomial of $D_w^{-1}K$ and that of the principal submatrix obtained by deleting the third-edge row and column, coordinate exchange gives invariance under $X\mapsto X^{-1}$. Reality on the unit circle together with this exchange gives invariance under $X\mapsto-X$. The normal coordinates of a simplex chain are either zero and one or zero and minus one, so each entry has Laurent powers from minus one to one. The determinant has Laurent powers of absolute value at most fifteen. The two symmetries make each coefficient a polynomial of degree at most seven in $u=(X+X^{-1})^2/4$. Eight distinct exact values of $u$ determine both polynomials. Interval evaluation brackets $\lambda_-$ between $-1/2$ and $-1/8$ and verifies a nonzero denominator derivative throughout the circle. Averaging $16u\cos(4t)C_w(u)$ on $0\le t\le\pi/2$ with 4,096 outward-rounded intervals encloses the central-circle pairing in $(-0.125,-0.105)$ for $w=1$ and $(-0.064,-0.047)$ for $w=3$. Using $-D^2 S_R$ divides both pairings by $\sqrt5$. [One-simplex Hessian](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py) · [Exact resolvent and interval integration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296920356)
+
+To obtain a finite source, translate $z_1^2 J$ along the three tangent directions using the polynomial $H_m=c_m[(1-z_1z_2)(1+z_3)(1-z_4)]^m$. Choose $c_m>0$ so that $|H_m|^2$ has integral one on the tangential torus with normalized Haar measure. The normal integral is continuous near the selected character, since its circle avoids the zero momentum. The four-dimensional infrared bound makes this integral absolutely integrable over tangential characters. The squared filters concentrate at the chosen character with exponentially decaying uniform tails outside any fixed neighbourhood. Thus the reflection pairing of $H_m z_1^2J$ converges to the corresponding negative central value. At every sufficiently large finite order it is strictly negative. All coefficients are real, vertex-displacement conservation holds, and tangential translation keeps both edge endpoints in the same three layers. [Full inertia and infrared estimate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159)
+
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 
 Use Chapter 10's pole benchmark at fixed broadening $\gamma=3/10$. The filtered spectrum has support in $x>-b$, where $b=10/3$. Allow the final readout error $|e^*I_2e+2/5|\le\varepsilon$ and write $W=e^*\rho(\{0\})e$. Define a positive measure and its moments
