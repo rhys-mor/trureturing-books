@@ -425,7 +425,7 @@ $$
 
 若制备保持每一个原生双侧门，也在对数 Hopf 纤维流的一切实时间下平稳，则其概率只能是圆 Haar。这一结论容许一开始就考虑奇异测度。若制备相对于 Haar 绝对连续，一个非零步长的平稳已经足够。在几乎每条非停滞纤维上，保持旋转的条件律是圆上的均匀概率，而原生门又给出第二条旋转轴。全时平稳还排除了两个例外纤维的质量：它们变换到另一轴后与每条常规纤维至多相交两点，且不变性排除原子。若只要求一个共振步长的平稳，奇异制备则可能停留在有限 Hurwitz 轨道。
 
-在 $K=1$ 的归一化时钟中，$n$ 个独立平稳寄存器的最先到时给出指数率 $A=2n$。允许自由选择一套零点权重，使其同时给出四个味均值和前三个 ξ 时刻时，最少需要 **八个**寄存器。已有的尺度下界排除一至三个，三时刻禁带排除五个，全谱区间不等式再排除四、六、七个。取八个时，第 37、93、96、164、5946、6320 枚零点上的严格正律满足全部七项条件。若要求全体整数时刻，有界伸缩检验给出至少 501 个的下界；501 个能否实现仍待确定。[平稳性证明、三个分离不等式与六点正律](https://github.com/the-omega-institute/trureturing-experiments/blob/fa1d6034fb5906b130921c5e2b81b495e547011c/experiments/ch39-omega-research/replay/ch39-hopf-stationary-haar.md)
+取[六面汤川标定的味窗](ch08-flavor-boundaries-and-gates.md)和[参照 ξ 时钟](ch12-shared-arithmetic-clock.md)。临界线输入为已引入的定理 [@thm-ou-ch03-imported-rh]。整数时刻 $j$ 的期望亏量是 $j^2/((\gamma/A)^2+j^2)$ 的平均，与单位尺度的逆平方参照律比较。在 $K=1$ 的归一化时钟中，$n$ 个独立平稳寄存器的最先到时给出指数率 $A=2n$。允许自由选择一套零点权重，使其同时给出四个味均值和前三个 ξ 时刻时，最少需要 **八个**寄存器。已有的尺度下界排除一至三个，三时刻禁带排除五个，全谱区间不等式再排除四、六、七个。取八个时，第 37、93、96、164、5946、6320 枚零点上的严格正律满足全部七项条件。若要求全体整数时刻，有界伸缩检验要求至少 501 个。参照半径律的唯一性要求 $A\gamma_1$ 是正零点高度。取 $n=501$ 时 $A=1002$，128 位 Arb 区间给出 $\gamma_{15149}<14162.219<14162.99459<1002\gamma_1<14162.99460<14163.037<\gamma_{15150}$。这两个相邻零点排除了 501 个，因此至少需要 502 个，能否达到仍待确定。[平稳性证明、三个分离不等式与六点正律](https://github.com/the-omega-institute/trureturing-experiments/blob/fa1d6034fb5906b130921c5e2b81b495e547011c/experiments/ch39-omega-research/replay/ch39-hopf-stationary-haar.md)
 
 在这个最小寄存器数上，能够共同匹配的初始时刻恰有六个。八个独立寄存器配同一组权，支撑取第 93、95、96、164、238、396、752、5330 枚零点，即可精确匹配前六个参考时刻，且四个标定的味均值严格入窗。任何匹配前六刻并使上夸克平方模和有符号 CP 落在各自闭窗内的概率律，其第七个亏量都比参照高出至少 $1.0579\times10^{-12}$。前七个时钟及常数张成的有理函数空间中，有一函数的参照均值大于 101.66，而两个味窗给出的全谱上界为 61，含前 1024 枚以外的无穷尾。上述八点制备在第七个时刻的差为 $3.59650085136\times10^{-11}$。[全谱证明与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/8a9b3752d28cceae6a0e02dd09e76532d53c3096/experiments/ch39-omega-research/replay/ch39-six-of-seven-arrival-times.md)
 
@@ -433,23 +433,23 @@ $$
 
 在这台四寄存器装置中，共用频率还有双侧限制。逐分块测量再平均时，首两只共用自旋子的概率必须介于 4.4% 和 44.2% 之间，闭区间 [4.51%,44.16%] 中每一点均可达到。55 段正的 Bernstein 系数覆盖整个内区间，外侧排除含无穷零点尾。每个共享概率可选一个高度律同时给出三个时刻与四个味均值。先固定高度律时，第一刻随独立分支的概率严格增加，故至多适配一个概率。[全谱界与连续区间见证](https://github.com/the-omega-institute/trureturing-experiments/blob/ed9892a67d6ef1eb26d13166148d53bd6cd2b644/experiments/ch39-omega-research/replay/ch39-four-register-probability.md)
 
-两个读头若只共用一枚按 ξ 逆平方律抽取的正零点序号，给定序号后各自独立，能否产生上述共享自旋子的观测？把两边的 Haar 边缘分成同样多的等面积格，测量两端格标签是否相同。对上述两种四寄存器制备，逐分块测量时首次排除这种共同输入需 186 格，使用相干制备的分块权重时需 246 格。所有更粗偶数格都可复现相等率，所有更细偶数格都被排除。例如在 186 格，最大相等率为 0.40305260，逐分块测量的目标为 0.40322581。这里观测的是相等率一项，完整联合分布还给出额外约束。[有限装箱及共用零点标签的最优渐近](https://github.com/the-omega-institute/trureturing-experiments/blob/f1a31eec5681998db5ad31a7d34684a5ccdd5d13/experiments/ch39-omega-research/replay/ch39-xi-common-ordinal.md)
+两个读头若只共用一枚按 ξ 逆平方律抽取的正零点序号，给定序号后各自独立，能否产生上述共享自旋子的观测？把两边的 Haar 边缘分成同样多的等面积格，测量两端格标签是否相同。对上述两种四寄存器制备，只考察偶数格分辨率，逐分块测量时首次排除这种共同输入需 186 格，使用相干制备的分块权重时需 246 格。所有更粗偶数格都可复现相等率，所有更细偶数格都被排除。例如在 186 格，最大相等率为 0.40305260，逐分块测量的目标为 0.40322581。这里观测的是相等率一项，完整联合分布还给出额外约束。[有限装箱及共用零点标签的最优渐近](https://github.com/the-omega-institute/trureturing-experiments/blob/f1a31eec5681998db5ad31a7d34684a5ccdd5d13/experiments/ch39-omega-research/replay/ch39-xi-common-ordinal.md)
 
 若两只读头只共享标签 $H$，给定 $H$ 后独立，各自均匀落在 $M$ 格，则同格率的最大值取决于标签的概率 $w_i$。令 $T_{ij}$ 为第 $i$ 个标签与第 $j$ 格的联合质量，行和为 $w_i$，列和为 $c=1/M$。两头取同一最优条件分布可达到 $S^*_M=\max_T\sum_{ij}T_{ij}^2/w_i$。写 $w_i=k_ic+s_i$、$0\le s_i<c$。每行至多贡献 $(k_ic^2+s_i^2)/w_i$，各行同时取等当且仅当所有余量 $s_i$ 能整块放入 $M-\sum k_i$ 个容量 $c$ 的格。令第二只读头以私有随机性在最优读法与均匀读法间选择，可连续得到 $1/M$ 到 $S^*_M$ 间的任一同格率。
 
-四寄存器的两个复制概率为 $2/5$ 和 $4-\sqrt{66/5}$，对应的同格率为 $\lambda+(1-\lambda)/M$。采用零点序号 $(1,34,37,164,238)$ 上的指定五点谱，第一种同格率恰在 $2\le M\le6$ 可达，第二种恰在 $2\le M\le7$ 可达。64 格时这组谱权的最优值仅为 $0.0611806052335129158$。在黎曼假设下，若共享标签换为按重数区分、按逆平方加权的全体正零点，两个截止格数分别升为 $185$ 和 $244$。64 格时全谱最优值为 $0.55838057049733026$，覆盖两个目标同格率。[同格率定理与逐格验证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311921369)
+四寄存器的两个复制概率为 $2/5$ 和 $4-\sqrt{66/5}$，对应的同格率为 $\lambda+(1-\lambda)/M$。采用零点序号 $(1,34,37,164,238)$ 上的指定五点谱，第一种同格率恰在 $2\le M\le6$ 可达，第二种恰在 $2\le M\le7$ 可达。64 格时这组谱权的最优值仅为 $0.0611806052335129158$。由已引入的临界线定理，若共享标签换为按重数区分、按逆平方加权的全体正零点，两个截止格数分别升为 $185$ 和 $244$。64 格时全谱最优值为 $0.55838057049733026$，覆盖两个目标同格率。[同格率定理与逐格验证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311921369)
 
 记录两个有序标签可以检验更强的条件。若目标以概率 $\lambda$ 复制同一 Haar 格、其余时候独立均匀抽两格，则只共用一个逆平方零点序号所能产生的最大整表复制概率渐近于 $4Mw_M$，两头使用相同条件核也可达到首系数。四寄存器逐分块测量的复制权重从 83 格起被整表排除，相干制备所用的分块权重从 99 格起被排除。[秩障碍及锐渐近构造](https://github.com/the-omega-institute/trureturing-experiments/blob/7396dafefe1835c1bf84aea96d69d260ceba0447/experiments/ch39-omega-research/replay/ch39-xi-common-table.md)
 
-在 64 格同时记录两只读头时，完整表有 4,096 个概率。给定共享标签 $H$，令两头按同一个格概率向量 $p_H$ 独立抽样。若按重数区分的全体正零点具有归一化逆平方权重，则在黎曼假设下，这一读法能同时给出均匀边缘和复制权 $2/5$ 的完整表 $J_\lambda=(1-\lambda)uu^\top+(\lambda/64)I$，其中 $u$ 是均匀向量。具体把第 5 至 22 个零点分派到 18 个指定格，其余 46 格由谱尾等质量分组提供。每格的指定输出在二阶矩中各贡献 $\lambda/64$。背景分布余下一个秩一协方差缺口，前四个零点和另取的 $0.0054$ 尾质量作相反偏移，补齐这一项并保持均值。把每个 $p_H-u$ 同乘 $\sqrt{\lambda'/(2/5)}$ 就得到任意 $0\le\lambda'\le2/5$ 的全表，包含第二个复制权 $4-\sqrt{66/5}$。
+在 64 格同时记录两只读头时，完整表有 4,096 个概率。给定共享标签 $H$，令两头按同一个格概率向量 $p_H$ 独立抽样。若按重数区分的全体正零点具有归一化逆平方权重，则由已引入的临界线定理，这一读法能同时给出均匀边缘和复制权 $2/5$ 的完整表 $J_\lambda=(1-\lambda)uu^\top+(\lambda/64)I$，其中 $u$ 是均匀向量。具体把第 5 至 22 个零点分派到 18 个指定格，其余 46 格由谱尾等质量分组提供。另从尾部取质量 $0.00275$ 的一组，以信号系数一分给第 5 枚零点的信号格。该格的信号系数二阶矩中，第 5 枚零点供给余下的 $0.00625-0.00275$。该格与其余各信号格的信号系数二阶矩均为 $\lambda/64$。背景分布余下一个秩一协方差缺口，前四个零点和另取的 $0.0054$ 尾质量作相反偏移，补齐这一项并保持均值。把每个 $p_H-u$ 同乘 $\sqrt{\lambda'/(2/5)}$ 就得到任意 $0\le\lambda'\le2/5$ 的全表，包含第二个复制权 $4-\sqrt{66/5}$。
 
 改用四寄存器的五个既定谱权，即使两头可使用不同条件分布，完整表的截止仍更早。在 $M\ge2$ 中，$2/5$ 只在 $M=2$ 可达，$4-\sqrt{66/5}$ 只在 $M=2,3$ 可达。三格时，两个最大原子的权重大于 $84/150$ 和 $33/150$，而第一种表每个对角位置只容纳 $30/150$，每个非对角位置只容纳 $10/150$。四个条件概率向量的区间证书排除了满足这九个容量的所有选择。第二种表可由五个标签合成三个组显式实现。[$64$ 格构造与五点谱证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312568453) · [构造与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b7769c25ab1aa191c77424549a916a13d9dda30b/experiments/ch39-omega-research/replay/ch39-sixty-four-copy-table.md)
 
-在 RH 下对完整的逆平方零点序号律，64 格的第三只读头给出定量检验。给定公共零点序号，三头按同一概率向量独立采样，每只读头的边缘均匀。令 $D=(1-2/64)\Pr(X_1\ne X_2)-\Pr(X_1,X_2,X_3\text{ 全异})$。在一条分支复制同一格、另一条分支独立均匀抽样的目标制备给出 $D=0$。若两头全表精确等于 $J_\lambda$，则 $\lambda=2/5$ 时有 $D>0.05132$，$\lambda=4-\sqrt{66/5}$ 时有 $D>0.03001$。若两头概率矩阵的算子范数误差至多 $10^{-4}$，且单头边缘仍精确均匀，相应的总体差仍分别大于 $0.04302$ 与 $0.02365$。用有限样本检验这些界还需估计抽样误差。 [证明与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4086f9015c94ff2a17510cfbfb03586cd3822064/experiments/ch39-omega-research/replay/ch39-three-reader-noise.md) · [有限精度下的总体概率差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313243278)
+由已引入的临界线定理，对完整的逆平方零点序号律，64 格的第三只读头给出定量检验。给定公共零点序号，三头按同一概率向量独立采样，每只读头的边缘均匀。令 $D=(1-2/64)\Pr(X_1\ne X_2)-\Pr(X_1,X_2,X_3\text{ 全异})$。在一条分支复制同一格、另一条分支独立均匀抽样的目标制备给出 $D=0$。若两头全表精确等于 $J_\lambda$，则 $\lambda=2/5$ 时有 $D>0.05132$，$\lambda=4-\sqrt{66/5}$ 时有 $D>0.03001$。若两头概率矩阵的算子范数误差至多 $10^{-4}$，且单头边缘仍精确均匀，相应的总体差仍分别大于 $0.04302$ 与 $0.02365$。用有限样本检验这些界还需估计抽样误差。 [证明与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4086f9015c94ff2a17510cfbfb03586cd3822064/experiments/ch39-omega-research/replay/ch39-three-reader-noise.md) · [有限精度下的总体概率差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313243278)
 
 另取一种制备，使共享分支上的**所有读头**复制同一格。给定唯一的公共零点序号，各头依同一个条件分布独立采样，每头在 $M\ge3$ 格上的边缘均匀。记 $C_2$ 为前两格不同的概率，$C_3$ 为前三格两两不同的概率。若 $C_3=(1-2/M)C_2$，每个正权序号的条件分布必为均匀分布或集中在一个格上。这两项观测由此决定任意多个读头的联合分布。取完整逆平方序号律，在 $M\ge3$ 中，复制权 $2/5$ 恰在 3 至 25 格可达，$4-\sqrt{66/5}$ 恰在 3 至 31 格可达。此前的四寄存器制备只让首对共享。[碰撞恒等式与有限装箱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/0801ce37c6c397131cd80240fb00a60be78b8883/experiments/ch39-omega-research/replay/ch39-three-common-readers.md)
 
-严格 OmegaMath 中的 `Omega.ThreeHeadGap.tripleGap` 与 `Omega.ThreeHeadGap.collisionGap` 核验了交换环上的三重求和恒等式，两条声明的公理闭包均为空。实概率的逐点不等式在官方后端依赖 `propext`、`Classical.choice` 和 `Quot.sound`。对 $M\ge3$ 的归一化非负实概率向量，`Omega.ThreeHeadGap.collisionEqualityIff` 在同一后端用相同三项公理证明了取等分类的两个方向。取等充要条件是该向量为均匀分布或单点质量。 [Lean 源码与打印的公理闭包](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312352964) · [概率模型与取等分类](https://github.com/the-omega-institute/trureturing-experiments/blob/0801ce37c6c397131cd80240fb00a60be78b8883/experiments/ch39-omega-research/replay/ch39-three-common-readers.md) · [实数逐点取等充要条件的 Lean 证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312555518)
+在 trureturing 修订 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 OmegaInit/OmegaMath 后端，外部 Lean 编译得到的 `Omega.ThreeHeadGap.tripleGap` 与 `Omega.ThreeHeadGap.collisionGap` 核验了交换环上的三重求和恒等式，两条声明的公理闭包均为空。实概率的逐点不等式在官方后端依赖 `propext`、`Classical.choice` 和 `Quot.sound`。对 $M\ge3$ 的归一化非负实概率向量，`Omega.ThreeHeadGap.collisionEqualityIff` 在同一后端用相同三项公理证明了取等分类的两个方向。取等充要条件是该向量为均匀分布或单点质量。 [Lean 源码与打印的公理闭包](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312352964) · [概率模型与取等分类](https://github.com/the-omega-institute/trureturing-experiments/blob/0801ce37c6c397131cd80240fb00a60be78b8883/experiments/ch39-omega-research/replay/ch39-three-common-readers.md) · [实数逐点取等充要条件的 Lean 证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312555518)
 
 设隐变量 $x$ 来自任意概率空间，$p(x)$ 是由 $M\ge3$ 个非负数构成的可测概率向量，各分量之和为一。给定 $x$ 后，各读头都按同一个 $p(x)$ 独立采样。沿用上文的全异概率 $C_2,C_3$，若 $C_3=(1-2/M)C_2$，则对几乎处处的 $x$，$p(x)$ 为均匀分布或单点质量。若单字母边缘也均匀，令 $\alpha=C_2/(1-1/M)$，则 $0\le\alpha\le1$，每个长度为 $L$ 的非空有序词 $w$ 均满足
 
@@ -457,7 +457,7 @@ $$
 \Pr(w)=\alpha M^{-L}+\mathbf{1}_{\{w\text{ 为常值词}\}}\frac{1-\alpha}{M}.
 $$
 
-标准实数后端的 `ThreeReaderProbability.aeShape`、`ThreeReaderProbability.allWordProbabilities` 与 `ThreeReaderProbability.uniformMixtureWeight_mem` 各自的公理闭包均为 `propext`、`Classical.choice` 和 `Quot.sound`。[条件分布分类与有限词概率的 Lean 证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312783440)
+在同一 trureturing 修订上，经标准实数后端外部 Lean 编译，`ThreeReaderProbability.aeShape`、`ThreeReaderProbability.allWordProbabilities` 与 `ThreeReaderProbability.uniformMixtureWeight_mem` 各自的公理闭包均为 `propext`、`Classical.choice` 和 `Quot.sound`。[条件分布分类与有限词概率的 Lean 证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312783440)
 
 若 $M\ge2$，含二元字母表，在单字母边缘均匀时，四读头的观测也能确定上述词概率。记 $a=\Pr(X_1=X_2)$、$b=\Pr(X_1=X_2,\ X_3=X_4)$，两对所取的字母可以不同。给定隐变量后条件独立，故对 $q=\sum_i p_i^2\in[1/M,1]$ 有 $a=E q$、$b=E q^2$。若 $Mb+1=(M+1)a$，则非负量 $(1-q)(Mq-1)$ 的均值为零，因而几乎处处取零，条件分布同样为均匀分布或单点质量，且 $\alpha=(1-a)/(1-1/M)$。在二元情形，存在两种共同输入制备，其每个有序三字词的概率相同，四字词分布的总变差却可达 $1/8$。[四读头定理与二元边界例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312958504)
 
@@ -639,3 +639,21 @@ $$
 **奇偶质量配平后的最优倍数。** 在 $T=0$ 时，任意三行概率矩阵都有一列 $j$ 的三个权重不超过 $1/2$。取 $e=\mathbf1-4\delta_j$、$f=0$，其中 $\delta_j$ 是第 $j$ 个坐标的单位列。于是地址总变差为 $3$，三个报告各有 $|(Pe)_i|\le1$。将差列缩小即可在任何给定奇偶质量下实现见证。若第一类的质量为零，就把同一差列放到第二类。三个不同的纯登记已达到上界 $3$，所以已知奇偶质量时，全概率族的最优反演倍数为 $3$。
 
 对平滑素数幂地址律 $\mu_X$，以 $U_X(r)=(1+\eta_X\chi_4(r))/8$ 为参照，其中 $\eta_X=W_{\chi_4}/W_0$ 是奇偶特征的期望。两律的奇偶质量相同，$U_X$ 在每个奇偶类内均匀。用三个不同纯登记时，有 $D_P(\mu_X,U_X)\le\operatorname{TV}(\mu_X,U_X)\le3D_P(\mu_X,U_X)$。Parseval 等式与柯西–施瓦茨不等式还给出 $\operatorname{TV}(\mu_X,U_X)\le\bigl(\sum_{\chi\notin\{1,\chi_4\}}|\mathbb E_{\mu_X}\chi|^2\bigr)^{1/2}/2$，其中求和只含模 $16$ 的六个剩余特征。[固定奇偶质量的锐界与参照律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7315081797)
+
+## 严格正权原生分布确实需要八次读数 {#ou-native-eight-counts}
+
+`MODEL / CERT` 固定带符号 Hurwitz 单位群 $H$、种子 $q=(2,5,10,20)/23$ 与全部 288 个带符号原生根 $F=HqH$。从 $F$ 上同一分布独立抽取 $X,Y$，保留带符号端点 $z=XY^{-1}$。在参考 $1,i,j,k$ 的每一处，对同一保留端点作 $K$ 次条件独立带符号试验，正读数的条件概率为 $(1+z_j)/2$。对于这个种子上的任意严格正权原生根分布，每个参考八次即可恢复带符号自相关。七次时，即便基本读数为同一个小正数，计数律也可能在两个不同的自相关上相同。
+
+计数概率张成各坐标次数不超过 $K$ 的张量 Bernstein 多项式。交换 $X,Y$ 把 $z$ 变成其逆，因此输出律对四元数共轭对称。它的观测等价于读取次数盒内虚部三个指数之和为偶数的单项式矩。3192 个相对端点在反演下并成 1597 类。$K=8$ 时，以整数端点分子求值的矩矩阵模 65521 秩为 1597。这个非零子式给出对指定支撑上所有实反演对称输出律的恢复。
+
+下界取中点 $w_x=(1+1_{x\in Hq})/312$。令 $D_{z,x}$ 对所有使 $xy^{-1}$ 属于反演类 $z$ 的 $y\in F$ 累加整数 $1+1_{y\in Hq}$。$D$ 因而等于在 $w$ 处反演类质量的导数乘同一正常数。以反演偶单项式矩的求值矩阵左乘 $D$，记所得为 $N_K$。由于 $w_{-x}=w_x$，中央奇单项式对应的导数行全为零。整数矩阵给出的全空间秩为
+
+| 矩阵 | $D$ | $N_5$ | $N_6$ | $N_7$ | $N_8$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 秩 | 129 | 59 | 96 | 123 | 129 |
+
+可按以下方法重放。枚举四元数坐标中范数为二的 24 个整数向量，分别为 $(\pm1,\pm1,\pm1,\pm1)$ 及四条带符号坐标轴的二倍。按 $a(2,5,10,20)b$ 生成以 92 为公共分母的 288 个原生根分子，其中每对中央反号只取一个 $a$，而 $b$ 取全部 24 项。对每对分子 $x,y$ 计算 $x\bar y$，并与其共轭合并。构造 $D$ 时每个根的权重先取一，再对 $b=2$ 的根加一。构造 $N_K$ 时，取反演偶且总次数为偶数的单项式。各矩行的公共尺度可直接略去。$D$ 到 $N_7$ 的秩均由整数矩阵精确求得，并与模 65521 的秩一致。$K=8$ 时，模该素数的 129 阶子式达到 $D$ 给出的秩上界。任意输出律所用的 1597 阶满秩则采用全部反演偶单项式，包括中央奇单项式。
+
+$D$ 与 $N_K$ 都读取总质量。$K=7$ 的秩差给出有理零质量方向 $v$，使 $v\in\ker N_7$ 而 $v\notin\ker D$。可取 $v$ 为中央偶方向，因为在 $w$ 处中央奇方向的导数为零。对充分小的有理 $\epsilon>0$，$p_\pm=w\pm\epsilon v$ 都是严格正权分布。两个自相关的二次差等于沿 $v$ 的导数乘 $2\epsilon$，所以七次计数律一致，带符号自相关相异。
+
+若需要同一个正基本读数，可对两个分布同时加中央奇权重 $4\eta w_x\langle x,q\rangle$，取 $0<\eta<1/4$，再选足够小的 $\epsilon$ 保持正权。所加权重之和为零。对每个单位根，$1,i,j,k$ 左乘所得的四个像构成标准正交基，而 $w$ 在这些左乘下不变，所以它的二阶矩是四分之一恒等矩阵。加入奇权重后，两组根的均值都为 $\eta q$。中央偶测度与中央奇测度在任一顺序下卷积都为零，因为中央对合的平均幂等元与差分幂等元之积为零。共同加入的中央奇部分保留了两个自相关的差。两个自相关的四元数均值同为 $\eta^2$，因此原生模型可取任意小于 $1/16$ 的正标量校准。有理 $\eta$ 给出有理权重。保留标记校准的零点坐标使用冻结的临界线输入。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
