@@ -438,7 +438,7 @@ $$
 
 六帧开关的分辨力还取决于坐标的精度。阈值准确时，每帧绝对误差至多 $4.990\times10^{-14}$ 仍能保证分辨；误差容许到 $5.231\times10^{-14}$ 时，两种半径已有安装能交出同一份六帧报告。若阈值可有 $5\times10^{-9}$ 的设定误差，这两个界分别为 $2.369\times10^{-14}$ 和 $2.474\times10^{-14}$。后一组共报取阈值的正端偏移。两台仪器都以记录中的首帧选表，余下五帧各取两侧真值的中点。[误差的保证界与可实现的六帧报告](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302415617)
 
-在同一试次中，用 $Q=4096$ 的素数二窗随实际弧进度触发曝光。预标定窗心，并要求窗口在允许的时间内达到每一帧的目标读数，包括起点与末帧。每次曝光时，原始窗测量误差与触发判定容差之和至多为 $2.71\times10^{-17}$。另容许 $10^{-18}$ 的光学误差和 $10^{-19}$ 的独立归一化进度误差。用实际零点谱的两个窗端读数以及弧上坐标的速率界换算后，每帧的总坐标误差小于 $2\times10^{-14}$。[素数窗校时与精度](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302072893) · [逐帧误差换算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302141466)
+在同一试次中，用 $Q=4096$ 的素数二窗随实际弧进度触发曝光。把归一化实际弧进度记为 $t\in[0,1]$。预先标定窗心 $u(t)$，使整个行程中 $R_Q(u(t))=R_Q(-2)+Wt$，其中 $W=R_Q(2)-R_Q(-2)>0$。原始读数的触发残差至多为 $\eta$ 时，实际进度与目标进度相差至多 $\eta/W$。要求窗口在允许的时间内达到每一帧的目标读数，包括起点与末帧。每次曝光时，原始窗测量误差与触发判定容差之和至多为 $2.71\times10^{-17}$。另容许 $10^{-18}$ 的光学误差和 $10^{-19}$ 的独立归一化进度误差。用实际零点谱的两个窗端读数以及弧上坐标的速率界换算后，每帧的总坐标误差小于 $2\times10^{-14}$。[素数窗校时与精度](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302072893) · [逐帧误差换算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302141466)
 
 ### 哪些种子让双侧门沿同一大圆同向续行？ {#ou-bilateral-gate-continuation-fibers}
 
