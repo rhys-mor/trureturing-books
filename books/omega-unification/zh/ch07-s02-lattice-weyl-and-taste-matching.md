@@ -28,6 +28,20 @@
 
 每一对背景取 $\cos\phi\ge0$ 的代表。在条带 $|\phi|\le0.19$ 外，该对背景对归一化均值的贡献至多为 $\cos(0.19)$。在条带内，对于两个奇数荷，代表的行列式与配对者之比均至多为 $1.219(1-10^{-8})^{-19}$。在零亏量下，对于各质量幂系数 $f_k$，把 $1.219 f_k(a+\pi,b)-f_k(a,b)$ 除以正的常数傅里叶系数。在 $(a,\phi)$ 的 $256\times17$ 网格上求值，再减去双线性插值余项界 $(d_a^2\sup|H_{aa}|+d_\phi^2\sup|H_{\phi\phi}|)/8$，其中 $H$ 是归一化差，$d_a,d_\phi$ 是相应网格步长。有效谐波 $(u,v)$ 的物理频率为 $q(u+v)$ 与 $qv$，按傅里叶系数绝对值求和即可控制两个二阶导数。两奇数荷所得下界分别超过 $0.00573$ 和 $0.00208$。非负指数保持有向比值不等式，令 $R=[1.219(1-10^{-8})^{-19}]^{24}$，合并配对权后有 $\mathbb E\cos\phi\le (R-1)/(R+1)<0.982892$。将精确比值 $(R-1)/(R+1)$ 代入标定行后再取舍，即得所述均方根下界。反幂说明符号条件有实质作用。在零质量与零亏量处，取半周平移不变的先验，全部质量均分在 $(0,0)$ 和 $(\pi,0)$ 的两个收缩邻域中，再乘 $D_1(0)^{-12} D_{-3}(0)^{-4}$，第一余弦趋于 $0.999016486020\ldots$。[三代界与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303982125) · [固定版本的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/0d3463ca3e779ecf71c2d9fbdec4c1e3c105e8e3/experiments/ch39-omega-research/replay/ch39-three-family-determinant-strip.py)
 
+#### 五个行列式在正零点钟上的味预测 {#ou-five-determinant-physical-flavor}
+
+`MODEL` 在每个黎曼正高度上取它的两枚壳钟角以及六面参考汤川矩阵。试验权取 $W_{g,m}=[D_1(m)^6D_2(m)^3D_{-3}(m)^2D_{-4}(m)^3D_6(m)]^g$，其中 $g$ 是手征费米子代数，$m$ 为共同的非负质量偏移。在高度极限中，实际辐边亏量趋于零。由同一钟环面的等分布和一致连续性，得到下列零亏量加权均值。对可观测量 $F$，将 $W_{g,m}F$ 在全部正高度非平凡零点 $0<\gamma\le T$ 上按解析重数求和，再除以同一批零点上的 $W_{g,m}$ 之和。极限归一化因子是零亏量权的正 Haar 积分。两列均方根分别对应 $|V_{ub}|$、$|V_{cb}|$。CP 一列是第 11661 个零点标定的正汤川支上的带符号 Jarlskog 不变量。
+
+| 代数 | 质量偏移 | 上夸克跃迁模均方根 | 粲夸克跃迁模均方根 | 有符号 CP 均值 |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 0.031140896584 | 0.030499324727 | 0.000108758419290 |
+| 2 | 0 | 0.031370267018 | 0.030297092885 | 0.000116039097705 |
+| 3 | 0 | 0.031414111831 | 0.030258088317 | 0.000122981823767 |
+| 3 | 1 | 0.030961473092 | 0.030655526113 | 0.000112437216523 |
+| 3 | 10 | 0.030391502008 | 0.031140738035 | 0.000101504294383 |
+
+`NUM` 表中数值由区间结果四舍五入得到。三代、零质量时，第一味余弦均值按所示精度为 $-0.07854726183006$，上夸克基准窗口要求该均值大于 $0.9888112874$。每个荷的行列式对每枚物理钟角的次数至多为 $3|q|$，故味相位的边缘分布次数至多为 $108g$。对最多三代，$649\times649$ 的网格能精确分辨其直至 $324$ 次的矩。两个均方根由经过核验的三次余弦表达式求得。对有符号 CP，使用 $4096$ 点求和及宽度 $0.01$ 的解析带误差包围标定观测量的傅里叶系数，再按同一边缘分布对各项积分。[物理权重与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305317108) · [参考 CP 观测量](https://github.com/the-omega-institute/trureturing-experiments/blob/b3c89c59e6df582a7b2ab315d78eda88dca66c8e/experiments/ch39-omega-research/replay/ch39-six-face-flavor-degree.py) · [固定版本的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0d3463ca3e779ecf71c2d9fbdec4c1e3c105e8e3/experiments/ch39-omega-research/replay/ch39-five-determinant-flavor-means.py)
+
 ## 7.2.2 五步单纯形重叠核、十九点壳升维与有限程味匹配
 
 进入真正的四维欧氏格点时，常数通量共用的有理度量是 $g = I - J/5$（该度量将在[第十章](ch10-regge-gravity-and-spin2.md)同样充当四维单纯形雷吉引力的平直底座）。在这一度量上构造**五步单纯形威尔逊—重叠核**（[`ch39-simplex-overlap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-overlap.py)）：
