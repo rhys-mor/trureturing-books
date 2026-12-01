@@ -91,6 +91,7 @@
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
     - [The squared-edge inner product and the transverse traceless residue](appendix-h-regge-edge-norm.md)
   - [H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
+    - [H.2.1 Reflection Positivity and Elapsed Time for Native Arc Paths](appendix-h-native-reflection-and-elapsed-time.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [I.2 Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
