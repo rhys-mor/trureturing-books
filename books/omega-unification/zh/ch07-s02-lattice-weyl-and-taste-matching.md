@@ -37,6 +37,37 @@
 
    完整测度流还包含参考测度的连接。它对两条不同链的二阶变分可分为反对称的曲率部分与对称部分，两者的身份不同。曲率部分只由手征投影决定，与参考测度的具体构造无关；这是测度项的可积性条件（文献结果，未在本书形式化：M. Lüscher，*Abelian chiral gauge theories on the lattice with exact gauge invariance*（1999），第 3.4 节，[10.1016/S0550-3213(99)00115-7](https://doi.org/10.1016/S0550-3213%2899%2900115-7)）。由此，参考连接的曲率等于终点三个标准重叠块的贝里（Berry）曲率，完整测度的曲率等于十九点壳投影的贝里曲率，加藤输运项的曲率恰为两者之差。曲率部分也有与体积无关的显式常数：凡方格误差不超过 $1/200$，参考连接的曲率在一代十五个分量上合计不超过 $2.606 \times 10^6\,e^{-0.15069244\,d}$，任一正零点常数壳的完整测度曲率不超过 $1.184 \times 10^{16}\,e^{-0.003047586\,d}$。对称部分则不由手征投影与容许性条件决定：在不限定局域范围的容许参考测度类中，给参考测度乘以一个局域的规范不变相位，就能把对称部分放大到任意倍，并使其衰减慢于任一给定的率。因此对称部分须对所选的参考测度构造另行估计（[曲率部分的显式界与对称部分的任意性](https://github.com/the-omega-institute/trureturing-experiments/blob/c9b3a7d9d302879ba9a8d632ed831bdb31cb1dc3/experiments/ch39-omega-research/replay/%E5%A4%96%E5%B0%94%E6%B5%8B%E5%BA%A6%E6%B5%81%E7%9A%84%E6%9B%B2%E7%8E%87%E9%83%A8%E5%88%86%E6%98%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%B1%80%E5%9F%9F%E8%80%8C%E5%AF%B9%E7%A7%B0%E9%83%A8%E5%88%86%E5%8F%AF%E9%9A%8F%E5%8F%82%E8%80%83%E9%80%89%E6%8B%A9%E4%BB%BB%E6%84%8F%E6%94%BE%E5%A4%A7%E4%B8%94%E8%A1%B0%E5%87%8F%E4%BB%BB%E6%84%8F%E5%8F%98%E6%85%A2.md) · [常数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/c9b3a7d9d302879ba9a8d632ed831bdb31cb1dc3/experiments/ch39-omega-research/replay/ch39-shell-measure-curvature-locality.py)）。对称部分里与相位选取无关的那一部分可以单独定出：它随相位的变动是相位泛函的海森矩阵，不随相位改变的是它的旋度，而旋度恒等于曲率的一阶导数；在凸的或单连通的场区域上，对称部分模去相位海森矩阵后的等价类由旋度完全决定，全局情形未判定。曲率导数同样有与体积无关的显式界：参考端点上，三条链的十五个分量合计不超过 $7.929 \times 10^7\,e^{-0.07534622\,P}$，$P$ 为三个基点的周长，对一切相位选取成立；若直接计算指数而不采用粗放界 $e^{6b} \le 1/(1-6b)$，并完整计入多维链图卡上的全部同链碰撞情形（$10$ 个六预解项加上三方向同落一链时至多 $4$ 个五预解混合导数项，给出 $80\rho^6 e^{6b} + 16\rho^5 e^{4b} < 88\rho^6 e^{6b}$，因参考端点与常数壳上 $80 + 16/(\rho e^{2b})$ 分别小于 $86.344$ 与 $80.138$，均严格小于 $88$），则可将相位无关旋度前因子在全图卡范围内收紧为参考端点 **$6.84 \times 10^7\,e^{-0.075346220\,P}$** 与常数壳 **$1.514 \times 10^{19}\,e^{-0.001523793\,P}$**（追踪议题 `#2840`）。在纯超荷切片上平凡场的一个凸邻域内，若取沿每条射线平行输运的定相，超荷方向的参考对称部分不超过 $2.434 \times 10^{12}\,e^{-0.11301933\,d}$；但这条定相规则规范不变当且仅当十五分量加权的手征密度在该邻域上恒为零，小格点上的数值迹象指向它不为零，尚未证明。所以这些界还不是任何容许参考测度的对称部分常数，对所选构造的显式常数仍待给出（[对称部分的相位无关部分与射线定相](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/%E5%87%B8%E7%89%87%E4%B8%8A%E5%A4%96%E5%B0%94%E6%B5%8B%E5%BA%A6%E6%B5%81%E5%AF%B9%E7%A7%B0%E9%83%A8%E5%88%86%E6%A8%A1%E7%9B%B8%E4%BD%8DHessian%E7%94%B1%E6%9B%B2%E7%8E%87%E5%AF%BC%E6%95%B0%E5%86%B3%E5%AE%9A%E4%B8%94%E7%BA%AF%E8%B6%85%E8%8D%B7%E5%87%B8%E7%89%87%E4%B8%8A%E7%9A%84%E5%B0%84%E7%BA%BF%E5%AE%9A%E7%9B%B8%E5%8F%82%E8%80%83%E9%83%A8%E5%88%86%E4%BB%A5%E7%8E%87%E9%9B%B6%E7%82%B9%E4%B8%80%E4%B8%80%E4%B8%89%E6%8C%87%E6%95%B0%E5%B1%80%E5%9F%9F.md) · [常数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-measure-symmetric-part-ray-gauge.py)）。
 
+**完整物理群的有限体积等变行列式截面。** 设 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，站点规范群为 $K=G^\Gamma$，$G=S(U(3)\times U(2))$。取整代物质 $W=E\oplus(\Lambda^2E)^*$，在 $W$ 中取六个方格方向的最大缺陷，令 $X=\{\sum_{i<j}e_{ij}<1/5\}$。在 $X$ 的每个连通分支上，质量 $-1$ 的 Wilson 正谱行列式线都存在对整个 $K$ 等变的光滑单位截面。斜周期格及任意固定的共同标量边界特征标同样适用。对截面取协变导数得到有限体积测度流，其对体积一致的指数局域性仍待证明。同一场域上的裸 Kato 联络可以具有非零曲率。[完整的等变比较与下降证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301191917)
+
+把站点群按分块对角方式嵌入 $P=SU(5|\Gamma|)$，在 $P$ 上作自由左乘。对角作用的商 $B=(X\times P)/K$ 是具有有限 CW 同伦型的光滑流形。方格范数条件是半代数的，紧矩阵群轨道可由分离轨道的不变量多项式描述。行列式线在 $B$ 上下降为普通复线丛。取一个有限 CW 模型的二维骨架 $Z$，相对胞腔上链复形在二次及以下为零，故整数第一 Chern 类可在 $Z$ 上检出。限制至 $Z$ 的族可以有非平凡的站点丛，因此构造需保留各站点纤维的特殊酉体积元。
+
+先在平坦特征标中把共同边界特征标变到平凡特征标，各方格输运及 Wilson 谱隙判据保持。反复四轴二分，每个完整循环将六面缺陷和乘以至多 $1773/2500$。96 个循环后各缺陷均小于 $\epsilon=10^{-15}$。插入副本时每个重块缩至 $\gamma_5$，因在 $SU(5)$ 上 $\det W(g)=1$，其正谱行列式平凡。定义表示 $E$ 中五个主角的绝对值之和小于 $2\pi$，故相对主对数无迹，任意两个主角之和在对偶外平方中也仍在主支。这些细分保持整个紧参数族的行列式拓扑类。对斜周期格，沿 $i$ 轴的 $m$ 个副本经 $(x,c)\mapsto D_i x+c\hat i$ 对应到 $\mathbb Z^4/D_i\Lambda$，其中 $D_i$ 将该坐标乘以 $m$。[副本旋转、四轴收缩与连续体比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063)
+
+在 $Y=Z\times(\mathbb R^4/\Lambda)$ 上，由弱网格的十六顶点立方胞投影重构五秩定义丛 $\mathcal E$。记谱投影为 $R$，锚点列为 $Z^w_u=f_u U_{uw}$，其中 $\sum f_u^2=1$。取极分解等距映射及行列式体积元
+$$
+ J_w=R Z^w\big((Z^w)^*R Z^w\big)^{-1/2},\qquad
+ d=\frac{\sum_w f_w^2\,\det(J_w)\,d_w^{\rm site}}
+         {\left|\sum_w f_w^2\,\det(J_w)\,d_w^{\rm site}\right|}.
+$$
+由 $\|R-Z^w(Z^w)^*\|\le5760\epsilon$ 和 $\|Z^w-Z^vU_{vw}\|\le144\epsilon$ 得 $\|J_w-J_vU_{vw}\|<35000\epsilon$。诱导的行列式单位向量相差至多 $5\cdot35000\epsilon$，故定义 $d$ 的加权平均不为零，在公共面上由相同权重粘合为整体截面。在每条边上，两端的标架实现原链输运，而链的行列式为一，因此 $d$ 沿边平行。记投影联络为 $\nabla^0$，写 $\nabla^0_{\det}d=\omega d$，则 $\nabla=\nabla^0-\omega I/5$ 保持 $d$ 并保持每条边的原输运。去除迹部分至多将曲率上界加倍。计入诱导的外平方联络后，曲率乘原面面积的界至多为 $12\cdot10^9\epsilon$，故把插入的站点移到等距真实采样处时始终有 $5\sum e_{ij}\le0.00036$。
+
+这样得到同一光滑竖直联络的任意细采样，其行列式类与初始格点族相同。两个耦合块均取正号的双份 Wilson–Dirac 比较，在复 $K$ 理论中把 $Z$ 上的相对质量指标与 $\operatorname{Ind}D^+_{\mathcal W}$ 识别。紧参数论证也适用于有限 CW 底。取收敛参数子列后，重构投影在竖直 $C^k$ 范数中连续。用局部极分解识别纤维，得到 $o(1)$ 的联络差与 $a\,o(1)$ 的单边输运差。离散 $H^1$ 界、全部 81 个帽函数重叠项和固定周期环面上的 Rellich 紧性使假设的近核序列在连续体极限保留非零范数。质量比较的三条边上，连续体分块算子的平方至少为 $\min(1,M^2)$，由此排除近核。正物理质量缩至行列式平凡的常手性块。对该固定紧族，充分小的 $a$ 满足 $1-aM<\sqrt{1-ca^2}$，故负物理质量端点 $-aM$ 可保持谱隙接到 $-1$。于是复指标行列式平凡就推出原行列式在 $Z$ 上平凡。[插值估计与质量端点](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063) · [Aoki 等，第二版](https://arxiv.org/pdf/2407.17708v2)
+
+乘积空间 $Y$ 的维数至多为六。沿胞腔延拓 $\mathcal E$ 的一个单位向量时，单位球纤维是 $S^9$。在正交补中延拓第二个向量时，单位球纤维是 $S^7$。两次延拓均存在，余下的三秩丛继承行列式体积元。因此
+$$
+ \mathcal E\simeq\mathbf1^2\oplus F,\qquad
+ \Lambda^2F^*\simeq F,\qquad
+ \mathcal W=\mathcal E\oplus(\Lambda^2\mathcal E)^*
+       \simeq\mathbf1^3\oplus 2(F\oplus F^*).
+$$
+取 Hermitian 度量后，$F\oplus F^*$ 是 $F$ 的底层实丛的复化。以实丛为系数的四维手性 Dirac 指标是虚四元数丛，故复行列式平凡。这证明 $Z$ 上的整数第一 Chern 类为零，进而 $B$ 上的该类连同挠部分也为零。
+
+取 $B$ 上已下降的复线丛的光滑单位截面，拉回为 $s(U,p)$，于是 $s(kU,kp)=k\,s(U,p)$。固定 $p_0\in P$，用在 $p_0$ 为零的实提升写 $s(U,p)=s(U,p_0)e^{i\varphi(U,p)}$。因 $P$ 单连通，此提升存在且光滑。用归一化 Haar 测度定义
+$$
+ \sigma(U)=s(U,p_0)\exp\left(i\int_P\varphi(U,p)\,dp\right).
+$$
+改变 $p_0$ 时，实提升减去常数，而参考向量乘以补偿相位。因此所得截面与 $p_0$ 无关，Haar 测度的左不变性给出 $\sigma(kU)=k\sigma(U)$。[等变截面、曲率界及适用范围](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301191917)
+
 用三条链绕过一条边，可以从规范场本身构造参考测度。取第一轴长度为偶数的矩形周期格，沿用质量 $-1$ 的整代 Wilson 核和共同实自旋边界。保留第一方向的所有链及偶层出发的横向链。对奇层出发的横向链 $(x,j)$，令 $a=x-\hat 1$，取
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
