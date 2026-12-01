@@ -22,6 +22,12 @@
 
 `ARGUED` 允许这些行列式在各自固定质量上取实幂再相乘。令荷一的绝对指数总和至多六，荷负三的至多二，覆盖一代手征费米子的分量数。再乘任意半周平移不变的非负权，并按正且有限的总质量归一。共同因子为正处，配对权重之比以 $R=1.624^6\,1.570^2$ 为上界。积分配对差得 $|\mathbb E\cos\phi|\leq(R-1)/(R+1)<0.956728$。代入已标定的上夸克行，用一控制后两个余弦均值的绝对值，得到 $\sqrt{\mathbb E|V_{ub}|^2}>0.00657098$，高于基准上端 $0.003733$。当亏量趋零、其余因子为固定连续函数且极限总质量为正时，该环面估计也适用于黎曼正高度上的极限分布。另加高度筛选会改变测度，需要重新核对。[标定概率及统一误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
 
+#### 三代费米子的正行列式幂 {#ou-three-family-shell-phase-bias}
+
+`NUM` 仍作半周平移比较，在固定非负质量上取非负行列式幂。允许荷一总指数至多十八、荷负三至多六，覆盖全部三代。在总质量正且有限时，仍可乘任意半周平移不变的偶荷权。扩大至这些重数后，标定的上夸克行仍给出 $\sqrt{\mathbb E|V_{ub}|^2}>0.00439666$。
+
+每一对背景取 $\cos\phi\ge0$ 的代表。在条带 $|\phi|\le0.19$ 外，该对背景对归一化均值的贡献至多为 $\cos(0.19)$。在条带内，对于两个奇数荷，代表的行列式与配对者之比均至多为 $1.219(1-10^{-8})^{-19}$。在零亏量下，对于各质量幂系数 $f_k$，把 $1.219 f_k(a+\pi,b)-f_k(a,b)$ 除以正的常数傅里叶系数。在 $(a,\phi)$ 的 $256\times17$ 网格上求值，再减去双线性插值余项界 $(d_a^2\sup|H_{aa}|+d_\phi^2\sup|H_{\phi\phi}|)/8$，其中 $H$ 是归一化差，$d_a,d_\phi$ 是相应网格步长。有效谐波 $(u,v)$ 的物理频率为 $q(u+v)$ 与 $qv$，按傅里叶系数绝对值求和即可控制两个二阶导数。两奇数荷所得下界分别超过 $0.00573$ 和 $0.00208$。非负指数保持有向比值不等式，令 $R=[1.219(1-10^{-8})^{-19}]^{24}$，合并配对权后有 $\mathbb E\cos\phi\le (R-1)/(R+1)<0.982892$。将精确比值 $(R-1)/(R+1)$ 代入标定行后再取舍，即得所述均方根下界。反幂说明符号条件有实质作用。在零质量与零亏量处，取半周平移不变的先验，全部质量均分在 $(0,0)$ 和 $(\pi,0)$ 的两个收缩邻域中，再乘 $D_1(0)^{-12} D_{-3}(0)^{-4}$，第一余弦趋于 $0.999016486020\ldots$。[三代界与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303982125) · [固定版本的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/0d3463ca3e779ecf71c2d9fbdec4c1e3c105e8e3/experiments/ch39-omega-research/replay/ch39-three-family-determinant-strip.py)
+
 ## 7.2.2 五步单纯形重叠核、十九点壳升维与有限程味匹配
 
 进入真正的四维欧氏格点时，常数通量共用的有理度量是 $g = I - J/5$（该度量将在[第十章](ch10-regge-gravity-and-spin2.md)同样充当四维单纯形雷吉引力的平直底座）。在这一度量上构造**五步单纯形威尔逊—重叠核**（[`ch39-simplex-overlap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-overlap.py)）：
