@@ -126,7 +126,7 @@ $$
 
 `CERT` 用 $448$ 位 Arb/Acb 球算术计算有限和。积分用网格步长 $h=1/80$，正半轴分别截于 $R=256$（定位）和 $R=80$（计数），原点取半权。令 $f(z)=H(z)D(z)$，其中 $D$ 延拓为两项 $\psi(1/4\pm iz/2)$ 的均值减去 $\log\pi$。在 $|\operatorname{Im}z|\le1/4$，由 $\psi(w)=\psi(1+w)-1/w$ 和 $\psi(1+w)=-\gamma_{\mathrm E}+\sum_{n\ge1} w/[n(n+w)]$ 得 $|D(z)|\le12+|\operatorname{Re}z|$。同时 $|\operatorname{sinc}(cz)|\le e^{c/4}\min(1,1/(c|\operatorname{Re}z|))$，在实部为零处取该上界的第一支。
 
-将带边积分分为离各窗中心不超过 $V=1/c$ 与超过 $V$ 的两段，所得每条带边的 $\int |f|$ 上界记为 $L$。定位窗中各平方因子的模由 $x^2+70^2+1/16$ 控制，计数窗的每个平移项用 $35+|x-j|$ 控制伽马因子。截去的实轴格点用相应递减幂函数的积分上界 $T$ 控制。定位窗在 $|x|\ge R$ 时有 $|P_j(x^2)|\le |x|^{68}$，计数窗尾中各中心距截点至少为 $R-23$。移线后第 $\ell$ 个非零泊松求和频率的贡献至多为 $Le^{-2\pi|\ell|/(4h)}$，所以在 $S(H)$ 的有限球两端各加 $(2L/(e^{40\pi}-1)+T)/(4\pi)$。下载所链接的程序，用 Python 与所列 Python-FLINT 版本运行，即得下列外包区间。[复算程序](../assets/first-two-ordinates-prime-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+将带边积分分为离各窗中心不超过 $V=1/c$ 与超过 $V$ 的两段，所得每条带边的 $\int |f|$ 上界记为 $L$。定位窗中将重根因子按重数拆开后，每个二次因子的模由 $x^2+70^2+1/16$ 控制，计数窗的每个平移项用 $35+|x-j|$ 控制伽马因子。截去的实轴格点用相应递减幂函数的积分上界 $T$ 控制。定位窗在 $|x|\ge R$ 时有 $|P_j(x^2)|\le |x|^{68}$，计数窗尾中各中心距截点至少为 $R-23$。移线后第 $\ell$ 个非零泊松求和频率的贡献至多为 $Le^{-2\pi|\ell|/(4h)}$，所以在 $S(H)$ 的有限球两端各加 $(2L/(e^{40\pi}-1)+T)/(4\pi)$。下载所链接的程序，用 Python 与所列 Python-FLINT 版本运行，即得下列外包区间。[复算程序](../assets/first-two-ordinates-prime-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
 
 | 检验和 | 外包区间 |
 | --- | --- |
