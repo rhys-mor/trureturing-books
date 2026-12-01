@@ -412,7 +412,47 @@ $$
 
 The upper bound on the exact-length limsup follows from $E(m)\le R(m)$, with equality in the limit along $m=\ell_n$.
 
-The lower bound at every length between these peaks remains open. See [@prob-ch39-p2e-tribonacci-exact-length-lower-bound].
+**Manual derivation.** A lower bound between the peaks also holds at almost every length. For each fixed $0<c<4/(8\log\beta)^2$, there is some $\delta>0$ such that, as the integer $M\to\infty$,
+
+$$
+\#\{m\in\mathbb N:m\le M,\ E(m)<c(\log(m+2))^2\}
+=O_c(M^{1-\delta}).
+$$
+
+Put $\eta=\sigma^8=\tau^2$ and $H_j=|\eta^j(A)|=\ell_{2j}$. Expanding eight substitution steps gives image lengths $149,125,81$, with the same first eight letters $ABACABAA$ in $\eta(A),\eta(B),\eta(C)$. The complete-block formulas above give charges $2,1,-4j$ at level $j$, and every block has odd length. For a fixed block $\eta^j(X)$, sample an integer offset uniformly from $0\le t<|\eta^j(X)|$. Let $\mu_j(X)$ be the mean of the local prefix charge $S(t)$ and put $B_j=\max_X|\mu_j(X)|$.
+
+Write $\eta(X)=Y_0Y_1\cdots$. With $j\ge1$ levels remaining, the sampled offset lies in child $i$ with probability $p_i=|\eta^{j-1}(Y_i)|/|\eta^j(X)|$. Conditional on that child, the residual offset is again uniform. Let $g_i$ be the alternating charge of the first $i$ complete children, so that $|g_i|\le596j$. The children all have odd length, so the local prefix charge is $g_i+(-1)^iS(t')$, where $t'$ is the offset within the child. Children $0$ and $7$ are both of type $A$, with equal probabilities at least $1/149$ because $|\eta^j(X)|\le149H_{j-1}$. Their mean terms cancel with opposite signs. Hence
+
+$$
+\begin{aligned}
+\mu_j(X)&=\sum_i p_i\bigl(g_i+(-1)^i\mu_{j-1}(Y_i)\bigr),\\
+B_j&\le596j+(1-2/149)B_{j-1}.
+\end{aligned}
+$$
+
+Starting with $B_0=0$, induction gives $B_j=O(j)$. Reveal the child indices one at a time, starting at level $k$. The conditional expectations of the prefix charge form a Doob martingale. When the first index of the remaining $j$ levels is revealed, the change in conditional expectation is $g_i+(-1)^i\mu_{j-1}(Y_i)-\mu_j(X)$ multiplied by the sign inherited from previous levels. Its absolute value is therefore at most $C_0j$ for an absolute constant $C_0$. At level zero the only offset is zero, and the terminal martingale value is the sampled prefix charge itself. For this finite martingale, the Azuma–Hoeffding inequality bounds the two-sided probability of a deviation of at least $a>0$ from the initial value by $2\exp(-a^2/(2\sum_{j=1}^k(C_0j)^2))$. [Azuma, *Weighted sums of certain dependent random variables* (1967)](https://doi.org/10.2748/tmj/1178243286)
+
+For any fixed $\varepsilon>0$, sufficiently large $k$ satisfies $B_k\le\varepsilon k^2/2$. Setting $a=\varepsilon k^2/2$, using $\sum_{j=1}^k j^2\le k^3$, and multiplying the probability bound by the block length (at most $H_k$) shows that each type of level-$k$ block has at most $O_\varepsilon(H_ke^{-\gamma_\varepsilon k})$ offsets with $|S(t)|>\varepsilon k^2$, where $\gamma_\varepsilon=\varepsilon^2/(8C_0^2)>0$. Uniform sampling thus counts a finite set of actual offsets.
+
+Use the constructed pair of prefixes to fix two starts $u=|U_{2k-1}|$ and $v=|U_{2k}|$ for $k\ge1$. The formula for $q_n$ and the recursion for $U_n$ give
+
+$$
+S(u)-S(v)=8k(k+1),\qquad v-u=|\eta^k(C)|.
+$$
+
+For every $m\ge0$, the two actual intervals of length $m$ have absolute charges $|S(u+m)-S(u)|$ and $|S(v+m)-S(v)|$. Subtracting the increments and applying the triangle inequality gives
+
+$$
+2E(m)\ge8k(k+1)-|S(v+m)-S(u+m)|.
+$$
+
+Decompose $W$ using $W=\eta^k(W)$. We showed above that the $C$ block is shortest and $2|\eta^k(C)|>H_k$. Assigning boundary points to the following block, the translated endpoints $u+m$ and $v+m$ are separated by the shortest block length, so they lie in the same block or in adjacent blocks. The global prefix charges at their block origins differ by at most $4k$ in absolute value. Moreover, as $0\le m\le M\le H_k$, each translated endpoint visits at most three blocks (two complete intervening blocks would already exceed $H_k$ in length), with distinct offsets within each block. Consequently, except for $O_\varepsilon(H_ke^{-\gamma_\varepsilon k})$ lengths, both local endpoint prefix charges have absolute value at most $\varepsilon k^2$. Restoring the global parity signs and accounting for the difference between the block origins gives
+
+$$
+2E(m)\ge8k(k+1)-2\varepsilon k^2-O(k).
+$$
+
+For $M\ge2$, choose the least $k$ with $H_k\ge M$. Then $M\le H_k<149M$, and the length recurrence above gives $\log H_k=8k\log\beta+O(1)$. Choose $\varepsilon>0$ so that $c(8\log\beta)^2<4-\varepsilon$. For sufficiently large $M$, every remaining $m\le M$ satisfies $E(m)\ge(4-\varepsilon)k^2-O(k)\ge c(\log(m+2))^2$. Taking $\delta=\min\{1/2,\gamma_\varepsilon/(8\log\beta)\}>0$ bounds the exceptional count by $O_c(M^{1-\delta})$. Randomness serves only to count offsets within blocks, and the resulting exceptional set of lengths is deterministic for the fixed actual word. See [@prob-ch39-p2e-tribonacci-exact-length-lower-bound].
 
 The bond-word prefix length $m_n$ cannot be identified directly with the specified even site count $N_j$.
 
@@ -422,9 +462,9 @@ For physical spectral quantities, Juhász derives an auxiliary-matrix method fro
 
 Hermisson's discussion of multi-letter substitutions with marginal renormalization eigenvalues and infinite dynamical exponent ([10.1088/0305-4470/33/1/304](https://doi.org/10.1088/0305-4470/33/1/304), [arXiv:cond-mat/9808238](https://arxiv.org/abs/cond-mat/9808238), p. 11) gives no specific scaling for this word in that passage. In Hida's Fibonacci XXZ analysis ([10.1143/JPSJ.73.2296](https://doi.org/10.1143/JPSJ.73.2296), [arXiv:cond-mat/0404606v2](https://arxiv.org/abs/cond-mat/0404606v2)), the scale $\Delta E\sim\exp[-\kappa(\log N)^2]$ in Eq. (38) comes from perturbative renormalization of the interacting isotropic model with separated strong and weak couplings. The free XY case in Eq. (28) instead gives a finite power-law exponent, $\Delta E\sim N^{-z}$. These conclusions do not replace checks of this chain's actual finite matrices, endpoints, parity truncations, and spectral quantity.
 
-[@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. Estimating the full-inverse mass on actual odd repeated windows gives the parameter-uniform bound $73728/N_j$ for the specified prefixes. See [@ex-ch39-p2e-tribonacci-prefix-rate]. At an arbitrary start, the bidiagonal inverse relates the spectral distance to the maximum signed charge among odd-length intervals starting at locally even bonds. For fixed $0<\rho<1$, the sharp asymptotic shows that the zero-energy spectral distance decays faster than any inverse power. The length of the internal interval is free to vary, while $E(m)$ above prescribes an exact length $m$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. At half filling, the alternating-charge bound controls the local inverse on an even interval. This in turn controls the spatial compression of the full negative-energy projection and gives a squared-logarithmic interval entropy bound. [@rem-ch39-p2e-tribonacci-half-filled-interval] The relation between the spatial cut of the chain and its internal window remains to be established. Whether the half-filled entropy is unbounded and what its sharp order of growth is remain open. [@prob-ch39-p2e-fractal-horizon]
+[@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. Estimating the full-inverse mass on actual odd repeated windows gives the parameter-uniform bound $73728/N_j$ for the specified prefixes. See [@ex-ch39-p2e-tribonacci-prefix-rate]. At an arbitrary start, the bidiagonal inverse relates the spectral distance to the maximum signed charge among odd-length intervals starting at locally even bonds. For fixed $0<\rho<1$, the sharp asymptotic shows that the zero-energy spectral distance decays faster than any inverse power. The length of the internal interval is free to vary, while $E(m)$ above prescribes an exact length $m$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. At half filling, the alternating-charge bound controls the local inverse on an even interval. This in turn controls the spatial compression of the full negative-energy projection and gives a squared-logarithmic interval entropy bound. [@rem-ch39-p2e-tribonacci-half-filled-interval] The relation between the spatial cut of the chain and its internal window remains to be established. At half filling, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one, uniformly over starts. At every start a subsequence has bounded midpoint entropy. [@rem-ch39-p2e-tribonacci-bounded-midpoints] At typical half-lengths the midpoint entropy has logarithmic order. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] The leading coefficient remains open. [@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="Exact-Length Alternating-Charge Lower Bound for the Actual Tribonacci Word"}
-For the actual Tribonacci word $W$ and weights $w$ fixed in this section, let $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$. Do there exist $c>0$ and $m_\ast\in\mathbb N$ such that $E(m)\ge c(\log(m+2))^2$ for every $m\ge m_\ast$? [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
+For the actual Tribonacci word $W$ and weights $w$ fixed in this section, let $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$. Do there exist $c>0$ and $m_\ast\in\mathbb N$ such that $E(m)\ge c(\log(m+2))^2$ for every $m\ge m_\ast$? The power-saving count above still permits infinitely many exceptional lengths, leaving the eventual lower bound at every length open. [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
 :::
