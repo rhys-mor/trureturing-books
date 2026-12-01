@@ -45,7 +45,96 @@ Write $S(u)=\sum_\gamma H(\gamma)\cos(u\gamma)$ for the cosine reading of the fu
 
 Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. After drawing a height, use a single fair draw for both signs $\sigma,\tau$ with probability $r$, and draw them independently otherwise. Given the height and the signs, generate two independent $\pm1$ readings $U,V$ with means $\sigma\sin(\gamma/2)$ and $\tau\sin((\ell_0-1/2)\gamma)$. The mean of $UV$ is $(3/4)\mathbb E f_0+(1/4)\mathbb E(f_0f_1)$. For a binary reading the total variation is half the absolute difference of means. Since the first moments agree, the total variation between the product laws is one eighth of the mixed-moment gap. For every preparation on the segment it exceeds $0.01346$. [Explicit formula and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291405279)
 
+## Recovering positive-height probabilities from signed covariances {#ou-app-two-axis-weight-recovery}
+
+`ARGUED` Let $\mu=\sum_jp_j\delta_{g_j}$ be a probability law on the distinct positive zero heights, with $g_1<g_2<\cdots$ and $p_1p_2p_3>0$. At equal delays, subtracting independent redraws from a shared draw gives the covariance block of $\sin(tG),\cos(tG)$. Write $m(t)=\mathbb E e^{itG}$. Center $e^{itG}=\cos(tG)+i\sin(tG)$, square and average to obtain
+
+$$
+\begin{aligned}
+D(t)&=C_{cc}-C_{ss}+i(C_{sc}+C_{cs})\\
+&=m(2t)-m(t)^2=\int e^{itx}\,d\nu(x),\\
+\nu&=(g\mapsto2g)_*\mu-\mu*\mu .
+\end{aligned}
+$$
+
+The difference of the two probability measures satisfies $\|\nu\|_{\mathrm{TV}}\le2$. At the sum of distinct heights $g_i+g_j$ it has coefficient $-2p_ip_j$ if no other unordered pair, including a repeated height, has the same sum. The three sums of distinct heights among the first three zeros satisfy this condition by the separation bounds below. Let $B_{ij}=-\nu(\{g_i+g_j\})$. The identity $B_{12}B_{13}/B_{23}=2p_1^2$ gives the first weight by its positive root. For $n>1$ put $\sigma=g_1+g_n$. In every ordered pair summing to $\sigma$ other than $(1,n),(n,1)$, both indices lie below $n$. Also $\sigma/2<g_n$, so its mass is already known, with value zero if it is absent from the zero spectrum. The recursion is therefore
+
+$$
+2p_1p_n=\mu(\{\sigma/2\})-
+\sum_{\substack{i,j<n\\g_i+g_j=\sigma}}p_ip_j-\nu(\{\sigma\}).
+$$
+
+Exact complex $D$ on any nonempty open delay interval determines the inputs to this recursion. If two readings agree on the interval, the Fourier transform of the difference of their signed measures vanishes there. Positive support makes the transform holomorphic in the upper half-plane and continuous up to the real axis. Schwarz reflection through the interval of zeros and the identity theorem give zero throughout the upper half-plane. Boundary continuity and Fourier uniqueness for finite measures then identify the two signed measures. This argument requires exact readings throughout the open interval.
+
+**Which lines can finite delays resolve?** Since $D(-t)=\overline{D(t)}$, signed readings over $0\le t\le T$ suffice for the following integral. Suppose each other possible line is at distance at least $d>0$ from the target frequency $\sigma$. The triangular window multiplies the line at frequency $x$ by $\operatorname{sinc}^2(T(x-\sigma)/2)$, where $\operatorname{sinc}(u)=\sin(u)/u$ and $\operatorname{sinc}(0)=1$. The total variation bound gives
+
+$$
+\begin{aligned}
+A_T(\sigma)&=\frac1T\int_{-T}^T(1-|t|/T)e^{-i\sigma t}D(t)\,dt,\\
+|A_T(\sigma)-\nu(\{\sigma\})|&\le\frac{8}{T^2d^2}.
+\end{aligned}
+$$
+
+With measurement error at most $\eta$ in the average itself, negating its real part estimates $B_{ij}$ with error at most $\eta+8/(T^2d^2)$.
+
+`CERT` In FLINT 3.6.0, use `acb_dirichlet_hardy_z_zeros` starting at index $1$ with $128$-bit precision to compute $129$ balls. Round the midpoint of ball $j$ to $18$ decimal places to obtain $r_j$. The inputs to the example are $I_j=[r_j-10^{-18},r_j+10^{-18}]$ for $1\le j\le129$. These intervals are disjoint and lie in $(0,285)$. At the same precision, `acb_dirichlet_hardy_z` verifies opposite signs of the Hardy $Z$ function at the endpoints of each interval, and `acb_dirichlet_zeta_nzeros` gives $N(285)=129$, counting analytic multiplicity. Thus each $I_j$ contains the ordinate $g_j$ of exactly one simple zero, and these exhaust the positive ordinates below $285$. [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+
+Using these certified intervals as inputs, compare each target with the sums of all unordered pairs among the first $128$ heights, allowing repeated heights and excluding the target pair itself. The distances from $g_1+g_2,g_1+g_3,g_2+g_3$ to the nearest competing sums exceed $3.98881,2.89849,1.03688$, respectively. Among the targets $g_1+g_j$ for $2\le j\le128$, the smallest separation lies in $(0.00036042417546,0.00036042417548)$, between $g_1+g_{115}$ and $g_{42}+g_{52}$. Any pair involving the $129$th or a higher height sums to at least $g_1+g_{129}$. Its distance from any of these targets is at least $g_{129}-g_{128}>1.62477$, more than three orders of magnitude above the computed minimum. For each of the three initial sums, $g_1+g_{129}$ is also farther away than its nearest competitor in the finite search.
+
+For the first Li preparation, simplicity of the first $128$ zeros gives $p_j=1/[W(g_j^2+1/4)]$ for $1\le j\le128$, where $W=1+\gamma_E/2-\log(4\pi)/2$. Take $T=10^7$ and $\eta\le10^{-6}$. In the first-weight formula, for $B_{12},B_{13},B_{23}$ use $d=3.98881,2.89849,1.03688$, respectively, to compute their individual error bounds $\eta+8/(T^2d^2)$. Decrease both numerator amplitudes by their error bounds and increase the denominator amplitude by its bound to give a positive lower bound for $\widehat p_1$. Reverse the endpoints for an upper bound. Evaluating these endpoints with the ordinate intervals above at $128$-bit precision gives $|\widehat p_1-p_1|<1.42\times10^{-5}$. For $2\le j\le128$, estimate each weight by $\widehat p_j=\widehat B_{1j}/(2\widehat p_1)$. For the $B_{1j}$ errors, use the common lower gap $d=0.00036042417546$ and insert the resulting $\epsilon=\eta+8/(T^2d^2)$ into $|\widehat p_j-p_j|\le(\epsilon/2+p_j|\widehat p_1-p_1|)/\widehat p_1$. With the unrounded interval for the first weight and $p_j\le p_2$, each error is below $1.02\times10^{-5}$.
+
+If the first three weights have no common positive lower bound, two sequences of preparations can give arbitrarily close readings while their probability laws stay far apart. Start with masses $q,1-q$ on just the first two heights, where $0<q<1/2$. Swapping the weights preserves every signed covariance because the two-point covariance block is $q(1-q)$ times the outer product of the difference between the two reading vectors with itself. Multiply each law by $1-\delta$ and add the same tail of mass $\delta$, positive at every remaining height. Boundedness of sine and cosine makes the difference of the covariance curves tend uniformly to zero as $\delta\downarrow0$, while the total variation distance between the laws tends to $1-2q$.
+
 ## Two-axis readings with positive-ordinate Li weights {#ou-app-li-two-axis}
+
+### Phase support, planar rank, and near returns {#ou-app-li-two-axis-rank}
+
+Use the signed readout of the chapter. In a fixed right-handed orthonormal frame, rotate about $x$ by $tG_1$, then about $y$ by $tG_2$. One preparation shares a single draw. The other redraws independently from the same marginal law. Each distinct ordinate has probability $p_\gamma=n_\gamma w_\gamma/Z$, where $n_\gamma$ is its analytic multiplicity, $w_\gamma\ge0$, and $Z=\sum_{\gamma>0}n_\gamma w_\gamma$ satisfies $0<Z<\infty$. Continuous angles and joint sampling are `MODEL` inputs. [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+`ARGUED` Put $u_\gamma=(\sin(t\gamma),\cos(t\gamma))^{\mathsf T}$ and $\mu=\mathbb E u_G$. In the difference of mean rotations, only the block $C(t)=\mathbb E[u_Gu_G^{\mathsf T}]-\mu\mu^{\mathsf T}$ in output rows $(x,z)$ and input columns $(y,z)$ can be nonzero. For any planar vector $v$, we have $v^{\mathsf T}C(t)v=\operatorname{Var}(v^{\mathsf T}u_G)$. A nonzero $v$ lies in the kernel exactly when all positive-probability phase points lie on a line perpendicular to $v$. A line meets the circle in at most two points. Thus one, exactly two, and at least three distinct phases give ranks $0,1,2$, respectively, for finite or countable windows. Distinct ordinates can have coincident phases when $t(\gamma_i-\gamma_j)\in2\pi\mathbb Z$. The $x$ input axis always lies in the kernel of the full three-dimensional matrix.
+
+Let $\lambda_-\le\lambda_+$ be the two eigenvalues of $C(t)$, which are also its singular values. For any unit input $v$ with $C(t)v\ne0$, analyzing in the unit direction of $C(t)v$ gives the largest absolute gap $\|C(t)v\|$. Minimizing over unit planar inputs gives $\lambda_-(t)$. In the antipodal two-point window in the chapter, each trial along the best signed analyzer gives $+1$ or $-1$. Squaring before averaging gives $1$ for both preparations in this example.
+
+**A lower bound from triangle area.** Enumerate the positive-probability ordinates and write $u_i=u_{\gamma_i}$, $p_i=p_{\gamma_i}$. Let $A_{ijk}$ be the area of the triangle through the three phase points. Set $b_i=(1,u_i^{\mathsf T})^{\mathsf T}$. The upper-left entry of the augmented second moment $\sum_i p_i b_i b_i^{\mathsf T}$ is $1$, and the corresponding Schur complement is $C(t)$. For a finite head, the augmented matrix is the product of the matrix with columns $\sqrt{p_i}\,b_i$ and its transpose. Cauchy–Binet expands its determinant as the sum of the squared three-column minors. For a countable window, the finite heads use the original probabilities and converge entrywise to the full matrix. The sum of nonnegative terms increases to its limit. Hence
+
+$$
+\begin{aligned}
+\det C(t)&=\sum_{i<j<k}p_i p_j p_k(2A_{ijk})^2,\\
+\operatorname{tr}C(t)&=1-\|\mu\|^2\le1.
+\end{aligned}
+$$
+
+Since $\lambda_+\le1$, the identity $\det C=\lambda_-\lambda_+$ gives $\lambda_-\ge\det C$. Keeping any one triangle gives $\lambda_-(t)\ge p_i p_j p_k(2A_{ijk})^2$. If the reported block has operator-norm error at most $\eta$, the variational formula for singular values and the triangle inequality give an error of at most $\eta$ in each singular value. If each entry subtracts two coordinate means with absolute errors of at most $\varepsilon$ each, the Frobenius norm of the error is at most $4\varepsilon$, so one can take $\eta=4\varepsilon$.
+
+**A rational phase example.** Take the three synthetic triples $(p_i,\cos(t\gamma_i),\sin(t\gamma_i))$ to be $(1/2,1,0)$, $(1/3,0,1)$, and $(1/6,3/5,4/5)$. The shared preparation takes the three pairs $(i,i)$ with weights $p_i$. The independent preparation takes the nine ordered pairs $(i,j)$ with weights $p_i p_j$. In the order $R_yR_x$, each pair contributes $u_j u_i^{\mathsf T}$ to the block. The three shared pairs give $\mu=(7/15,3/5)^{\mathsf T}$ and the second moment $\left(\begin{smallmatrix}11/25&2/25\\2/25&14/25\end{smallmatrix}\right)$. The nine independent pairs sum to $\mu\mu^{\mathsf T}$. Subtraction gives
+
+$$
+C=\begin{pmatrix}2/9&-1/5\\-1/5&1/5\end{pmatrix},
+\qquad \det C=\frac{1}{225}.
+$$
+
+Twice the triangle area is $2/5$, so the area formula also gives $1/225$. Replace the third phase with the first, keeping all three probabilities. The block becomes $\frac29\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$, and the input along $(1,1)^{\mathsf T}$ gives zero difference for every analyzer. If all three phases coincide, the block is zero.
+
+**The actual positive zero ordinates.** Fix $t>0$. For $k=1,2$, set $x=e^{kt}$. The inclusive Landau bound of Appendix C.1 gives $\sum_{0<\gamma\le T}x^\rho=O_x(T)$ with multiplicity. The integral in the nearest-prime-power term has modulus at most $T$, including when $x$ itself is a prime power. By the frozen critical-line theorem [@thm-ou-ch03-imported-rh], $x^\rho/\sqrt{x}=e^{ikt\gamma}$. Dividing by $N(T)\sim T\log T/(2\pi)$ makes both empirical Fourier modes tend to zero. Thus, in the counting average, the sine and cosine first moments tend to zero, their squared moments tend to $1/2$, and the mixed moment tends to zero. The empirical covariance tends to $I_2/2$. If the whole spectrum had at most two phases, all these finite covariance matrices would have determinant zero, contradicting the limit. This argument uses the counting law to find at least three phase points. A preparation window with strictly positive weight on each distinct actual positive ordinate gives those phases positive probability. [Landau sum with a sharp height cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Zero counting](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+The prime-power slope jumps independently rule out a finite phase set. Use the first Li cosine reading $F(y)=W^{-1}\sum_{\gamma>0}n_\gamma\cos(y\gamma)/(\gamma^2+1/4)$ with positive-ordinate mass $W$. Pairing conjugate zeros in the integrated explicit formula gives $2W e^{y/2}F(y)=U(e^y)-\log(2\pi)+\mathrm{trivialT}(y)$ for $y>0$. There is no zero at ordinate zero on the critical line because the alternating series $\eta(1/2)$ is positive and $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$. The locally finite hinge sum $\sum_{n\ge2}(\Lambda(n)/n)(x-n)_+$ in $U(x)$ gives a right-minus-left derivative jump of $\log p/(2W\sqrt p)$ for $F$ at $\log p$, where $p$ is prime. On the positive axis away from logs of prime powers, $F$ is locally analytic. [Local derivation for the cosine reading](#ou-app-li-two-axis-prime-two) · [Frozen integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+If $t\gamma$ has only finitely many phases $\theta_i$ modulo $2\pi$, set $P(z)=\prod_i(z^2-2\cos(\theta_i)z+1)=\sum_{j=0}^d P_j z^j$. Every translation multiplier $e^{\pm it\gamma}$ is a root of $P$. Absolute convergence gives $\sum_{j=0}^d P_j F(y+jt)=0$. Choose a prime $p$ outside the finite set of prime divisors of the reduced numerators and denominators of the rational values among $e^{jt}$ for $1\le j\le d$. If $e^{jt}$ is irrational, $p e^{jt}$ is irrational. If it is a reduced fraction $a/b$ with $b>1$, multiplying by $p$ leaves it nonintegral. If $b=1$, then $a>1$ and $pa$ has at least two distinct prime factors. Thus at $y=\log p$ only the unshifted term has a derivative jump. Its coefficient is $P_0=1$, a contradiction. The first Li window here supplies a proof about the phase support of the arithmetic spectrum. The rank conclusion applies to any finite-mass window with strictly positive weights across that spectrum.
+
+**Compact intervals and arbitrarily late near returns.** The trigonometric functions are bounded and $\sum_\gamma p_\gamma=1$, so $C(t)$ is continuous. For a fixed window of full support, $\lambda_-(t)>0$ attains a positive minimum on each nonempty compact interval $K\subset(0,\infty)$. The first Li window $w_\gamma=(\gamma^2+1/4)^{-1}$ meets these conditions. Partial summation with $N(T)=O(T\log T)$ gives finite mass.
+
+For late ticks, fix $B>0$, choose an integer $M>B$ and a finite nonempty head $I$, and let $\tau=\sum_{\gamma\notin I}p_\gamma$. For an integer $Q\ge2$, take coordinatewise fractional parts of the $0$ through $Q^{|I|}$ integer multiples of $(M\gamma/(2\pi))_{\gamma\in I}$. Put them in $Q^{|I|}$ equal boxes in the unit cube. The difference of two multiples in the same box gives $1\le q\le Q^{|I|}$. At $t=Mq$ each head phase has chord distance $|e^{it\gamma}-1|$ at most $2\pi/Q$. The mean minimizes the expected squared distance to a constant vector, so
+
+$$
+\begin{aligned}
+0\le\lambda_-(t)\le\lambda_+(t)
+&\le\operatorname{tr}C(t)\\
+&\le\mathbb E\|u_G-(0,1)^{\mathsf T}\|^2\\
+&\le(1-\tau)(2\pi/Q)^2+4\tau.
+\end{aligned}
+$$
+
+Given $\varepsilon>0$, choose the head with $\tau<\varepsilon/8$ and take $Q$ with $(2\pi/Q)^2<\varepsilon/2$. Then some $t>B$ gives both singular values below $\varepsilon$. This step uses only a countable discrete probability window. It bounds the trace, which is the sum of the two phase-coordinate variances. Full support on the actual spectrum also guarantees a strictly positive gain at every positive tick.
 
 ### The short-time matrix and a moving cutoff {#ou-app-li-two-axis-short-time}
 
@@ -87,7 +176,7 @@ If $tB(t)\to0$ and $B(t)\to\infty$, chord length is at most the turning angle, s
 
 Put $H_\beta(c)=\int_0^\beta(1-\cos(cu))\,du/u^2$. For finite positive $\beta$ the difference between the two diagonal entries is $H_\beta(2)-2H_\beta(1)>0$, since $H_\beta(c)/c=\int_0^{c\beta}(1-\cos v)\,dv/v^2$ is strictly increasing for $c>0$. The full-spectrum diagonal entries are equal. If $tB(t)$ fails to tend to infinity, there is a subsequence tending to a finite $\beta$. A zero limit gives a zero block and a finite positive limit gives unequal diagonals. This proves that recovery of the full matrix requires $tB(t)\to\infty$.
 
-**A worked example with a two-ordinate window.** Take $B=23$. For the numerical application to the actual zero spectrum, assume that $0<\gamma\le23$ contains exactly two distinct ordinates, $\gamma_1\in[14.134724,14.134726]$ and $\gamma_2\in[21.022039,21.022041]$, each of analytic multiplicity one, so $N(23)=2$. The pinned list of 128 ordinates gives $14.134725142,21.022039639,25.010857580$ as its first three numerical reference values. Independent certification of the input enclosures, multiplicities and complete count through $23$ remains required. [Pinned ordinate list](https://github.com/the-omega-institute/trureturing-books/blob/de2ec22e3d515d123705fb04cd313e2ebd3645da/books/omega-unification/films/two-quaternion-clocks/data/zeros.json)
+**A worked example with a two-ordinate window.** Take $B=23$. The certificate gives the first two simple zeros at ordinates $\gamma_1\in[14.134724,14.134726]$ and $\gamma_2\in[21.022039,21.022041]$ and places the third ordinate above $23$. It accounts for all positive ordinates below $285$, so the window contains exactly these two simple zeros and $N(23)=2$. [Positive-ordinate certificate](#ou-app-two-axis-weight-recovery)
 
 For any two-point Li-weighted window with unit multiplicities, the conditional probability of the first height is $p=(\gamma_2^2+1/4)/(\gamma_1^2+\gamma_2^2+1/2)$ (using the interval centers, $p\approx0.6885156$). Write $d=f(t\gamma_2)-f(t\gamma_1)$. The block is $C_B(t)=p(1-p)dd^{\mathsf T}$. Under the stated input enclosures, at $t=1/32$ both angles are in the first quadrant and $d_1>0>d_2$, so $C_{12}$ is negative. At $t=1/8$ both are in the second quadrant and $d_1,d_2<0$, so $C_{12}$ is positive. Interval arithmetic conditional on the stated inputs gives $-0.0044069<C_{12}<-0.0044067$ and $0.0709476<C_{12}<0.0709480$, respectively. To reproduce the bounds, evaluate the degree-23 Taylor polynomials for sine and cosine at the central angles and use error radius $t10^{-6}+3^{24}/24!$ before interval multiplication in $p(1-p)d_1d_2$. The signed cross term can thus change sign as the tick varies. Independently of these numerical inputs, every fixed nonempty window gives a zero limit in the short-time normalization.
 
