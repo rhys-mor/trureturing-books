@@ -1,6 +1,8 @@
 # G.7 原生门路径的标定与时钟
 
-### 十二个标架事件概率的有理区间 {#ou-fixed-sample-rational-data}
+原生门作用在单位四元数旋子上。全部 $4096$ 个原生有序门对中，有 $640$ 个在每个输入上都与一枚单门作用相同。[直角构造与门对分类](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates)给出下文沿用的门约定和整数例子。回返检验施加一条预期闭合的门词，测量其末态的偏差。<a id="ou-native-right-corner-order"></a>[两个直角回路的比较](appendix-a-cayley-label-information.md#ou-native-corner-holonomy)给出相同的时钟读数与非零的标架转角。
+
+## 十二个标架事件概率的有理区间 {#ou-fixed-sample-rational-data}
 
 在[二元标架实验](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-binary-trial-count)中，按递增次序排列的事件率满足 $a_i/10^{26}<p_i<(a_i+1)/10^{26}$。两次检验的样本数分别为 $n=4{,}582{,}255{,}514$ 和 $n+1$。在后一情形，报告计数恰好等于第 $i$ 个边界时，以 $u_i/2^{32}$ 的概率判给相邻两个标架中序号较小者。对 $S\sim\operatorname{Bin}(n+1,p)$，判给边界左侧的累积概率为 $\Pr(S<k_i)+(u_i/2^{32})\Pr(S=k_i)$，相邻累积概率之差就是各标架的识别率。在较小样本数处，相邻加权似然在表中各边界相等，因此平局判给哪一侧都得到相同的贝叶斯平均识别率。
 
@@ -18,8 +20,6 @@
 | 10 | 37512514303326691079549220 | 1719038403 | 1719037667 | 2222614806 |
 | 11 | 37516308822314906852589541 | 1719185043 | 1719178242 | 3214909028 |
 | 12 | 37519452997061806168463326 | — | — | — |
-
-原生门作用在单位四元数旋子上。全部 $4096$ 个原生有序门对中，有 $640$ 个在每个输入上都与一枚单门作用相同。[直角构造与门对分类](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates)给出下文沿用的门约定和整数例子。回返检验施加一条预期闭合的门词，测量其末态的偏差。<a id="ou-native-right-corner-order"></a>[两个直角回路的比较](appendix-a-cayley-label-information.md#ou-native-corner-holonomy)给出相同的时钟读数与非零的标架转角。
 
 ## 两个门分量的标定
 

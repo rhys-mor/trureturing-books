@@ -96,6 +96,40 @@ $$
 
 更一般地，对有限整数电荷多重集，若每个 $d>0$ 与 $-d$ 的重数相等，则由自旋荷共轭，所有有隙场上减去自由值后的站点荷密度均为零。若存在未配对电荷，令 $d_*$ 为未配对电荷中最大的绝对值。奇阶矩除以 $d_*^p$ 趋于 $M_{d_*}-M_{-d_*}\ne0$。同一条正弦方向因此在每个充分细的周期格上都能给出任意接近自由场的非零密度。[细格证明与电荷分类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300994914)
 
+`ARGUED` **将局域测度问题归结到普通行列式截面。** 假设在整个弱场真空分支上，整代 Wilson 正谱行列式有普通光滑单位截面，其 Kato 流为 $a$。对定义表示范数为一的链切向量 $\delta U_e=X_e U_e$，设 $|a_e|\le C_0$、$|D_fa_e|\le C_1e^{-\mu d(e,f)}$，各常数与体积无关。则存在对各站点独立规范变换等变的截面，满足
+$$
+ |j_e|\le 5C_0/2+3,\qquad |D_fj_e|\le C_1e^{-\mu d(e,f)} .
+$$
+Q2 仍须在整个分支上构造具有这些局域性质的普通行列式相位。正谱向量丛的高阶 Chern 类影响整个向量丛的标架障碍。
+
+在整个紧站点群 $K=G^\Gamma$ 上对 $a$ 作 Haar 平均得 $\bar a$。对固定 $g$，沿单位元到 $g$ 的路径可将比值 $g^{-1}s(gU)/s(U)$ 同伦到一，故 $g^*a-a$ 为恰当形式。其平均 $\bar a-a$ 闭且沿每条环路积分为零，故等于某个光滑实函数的 $dH$。截面 $s'=e^{iH}s$ 的流为 $\bar a$。规范拉回只用固定端点矩阵对各链生成元作共轭，故 Haar 平均保持所有分离导数界。比值 $s'(gU)/(g s'(U))$ 对场的微分为零。由于 $\det C:G\to U(1)$ 的核半单，该比值是特征标 $\prod_x\det C(g_x)^{k_x}$。
+
+对 $Z=\operatorname{diag}(2iI_3,-3iI_2)$ 记其在站点 $x$ 的规范变分为 $\mathcal V_x$。微分得到
+$$
+ \bar a(\mathcal V_x)=-i\operatorname{Tr}(P\,dW(Z)_x)+6k_x .
+$$
+在自由场处，每个站点上的自旋偏迹为物质空间恒等算子的两倍，且 $\operatorname{Tr}dW(Z)=0$。故 $b_e=\bar a_e(1;Z)/6$ 是散度为 $k_x$ 的实边流，满足 $|b_e|\le C_0/2$。存在同散度的整数边流 $q$，满足 $\lfloor b_e\rfloor\le q_e\le\lceil b_e\rceil$。事实上，只要还有非整数边，它们就必含无向环，否则叶节点的散度不为整数。沿此环推送环流，直到有边达到整数，再重复即可。截面 $s'\prod_e\det C(U_e)^{-q_e}$ 对完整站点群等变。新增的流系数为 $iq_e\operatorname{tr}_C X_e$，大小至多 $3(C_0/2+1)$ 且与场无关。若原流在真空分支上平移协变，则 $b$ 平移不变且散度为零，可直接用平均后的流。
+
+在任一平移不变且常中心圆在行列式上作用平凡的分支，对参考场 $U_*$ 的所有平移取 $\bar a_e(T_yU_*;Z)/6$ 的平均。由常中心作用平凡，平移后的站点矩平均为零，故仍得到上述有界实边流和相同证明。对任意固定光滑背景，经过其充分细的采样的分支满足这些条件。沿连续路径平移其联络，采样后得到一致弱的路径，端点至多差一个站点规范变换。[独立站点平均、整数边流与 Q2 的局域界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302778374)
+
+只须先在某个固定正格面阈值之下构造普通相位。固定 $0<\epsilon<s<1/5$，假设所需各细分周期体积在 $S<\epsilon$ 上有一致局域测度。选择固定的完整四轴加倍循环次数 $m$，使 $(1773/2500)^m s<\epsilon$。所得细分映射 $F$ 将 $S<s$ 送入该域并保持自由场，因此在两端均限于真空分支时结论仍成立。每次细分先加入常 $\gamma_5$ 重块的体积元（站点空间的两个自旋副本），形变其严格正实部的内因子，再作副本旋转得到加倍场，随后用主对数插值构造横向规范链。将后代站点按原始站点分组，沿途算子的隙至少为 $\min(1,\sqrt{1-5s})$，对复制后的站点群等变，且作用范围与所需导数均有界。
+
+用 $F$ 拉回较弱场域上的截面，反向作行列式 Kato 传输并移除固定的重块体积元。各段对流的修正至多差一个路径方向的符号，等于
+$$
+ -i\int_0^1\operatorname{Tr}P(t)[\partial_tP(t),D_eP(t)]\,dt .
+$$
+由有限程与谱隙界，积分围道上的预解式核具有共同的指数衰减界。将 $\partial_tH$ 分成局部项并对围道投影求导。对流有贡献的迹经过 $e$ 邻域的支集；再对 $f$ 求导后还必须经过 $f$ 邻域的支集。保留一部分指数衰减后，对所有中间站点求和只引入体积无关常数，因为在周期四维网格上，对 $\eta>0$ 有 $\sup_x\sum_y e^{-\eta d(x,y)}$ 一致有界。局部混合插入仅在两站点距离有界时同时标记两者。由此得到的值界与分离导数界可通过固定有限步传递。每条细链只使用原始边的有界邻域，每条原始边影响的后代链数也有界，故链式法则保持拉回目标流的相应估计。因此 $S<\epsilon$ 上的一致局域测度可推广至 $S<s$，常数依赖于两个阈值。[固定正阈值之间的局域传递](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886961)
+
+普通相位还有一个只涉及曲率和环路和乐的充分判据。记 $i:X\hookrightarrow M=G^{\mathcal E}$ 为弱场真空域到全链乘积的包含映射。设实 Kato 曲率可延拓为 $M$ 上光滑闭形式 $\widetilde F$，在所有二维循环上的周期均为零，并有一致估计 $|\widetilde F_{ef}|\le Ce^{-\lambda d(e,f)}$、$|D_h\widetilde F_{ef}|\le Ce^{-\lambda\tau(e,f,h)}$，其中 $\tau$ 为连接相应支集的最短树长。还要求每个在 $M$ 中为二链 $\Sigma$ 之边界的 $X$ 中循环 $c$，满足 $\mathrm{Hol}_\nabla(c)=\exp(-i\int_\Sigma\widetilde F)$。
+
+在 $M$ 的独立**链**左平移上作 Haar 平均。取 $g_e$ 的有界可测对数 $Z_e$，令 $g_t=(e^{tZ_e})_e$、$V_Z(U)_e=Z_eU_e$。由 Cartan 公式，
+$$
+ B=\int_M\int_0^1 L_{g_t}^*\iota_{V_Z}\widetilde F\,dt\,dg,\qquad dB=\overline F-\widetilde F,\qquad \overline F=\int_M L_g^*\widetilde F\,dg .
+$$
+对缩并的链求和后，二点指数界给出 $B_e$ 的值界。分离导数对树长指数求和后仍有指数为 $\lambda/2$ 的二点界。由周期假设，$\widetilde F$ 恰当；平均其任意原始形式可知 $\overline F$ 有左不变原始形式。在不变一形式上，李代数微分由括号给出。不同边的因子对易，故只余单边项。在每个固定李代数副本上，对核的补空间取此微分的逆，得到 $\overline F$ 的有界单边原始形式 $\beta$。于是 $a_0=\beta-B$ 是 $\widetilde F$ 的一致局域原始形式。
+
+由填充假设，$X$ 上的平坦差特征标 $\mathrm{Hol}_\nabla(c)\exp(i\int_c a_0)$ 经过 $i_*H_1(X;\mathbb Z)\subset H_1(M;\mathbb Z)=\mathbb Z^{\mathcal E}$ 分解。在 Smith 坐标下取圆群的根即可将它延拓至整个自由格。其逆特征标可由 $\sum_e b_e\,d\arg\det C(U_e)$ 的积分表示，其中在原边基中选取相位可令各 $|b_e|\le1/2$。把此有界单边形式加到 $a_0$ 后即有全部所需周期；对所得平坦联络作平行传输给出普通截面，再用上文各**站点**独立的平均即得规范等变截面。整个弱场分支上具有上述一致估计与填充和乐的闭延拓仍待构造。[曲率延拓与和乐判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303243238)
+
 **物理电弱子群上单代行列式的局部相位。** 在边长 $L$ 足够大的周期四维立方格上，记 $H=\{(\zeta I_3,V):\zeta^3\det V=1\}\simeq U(2)$，同构为 $(\zeta I_3,V)\mapsto\zeta V$。其乘积覆盖为
 $$
  (t,S)\longmapsto(t^2 I_3,t^{-3}S),\qquad \ker=\{(1,I),(-1,-I)\}.

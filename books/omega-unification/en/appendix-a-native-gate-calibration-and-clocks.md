@@ -1,8 +1,10 @@
 # G.7 Calibration and Clocks for Native Gate Paths
 
-### Rational bounds for the twelve frame rates {#ou-fixed-sample-rational-data}
+A native gate acts on a unit quaternion spinor. Of the $4096$ ordered pairs of native gates, $640$ agree on every input with a single gate. The [right-turn construction and pair classification](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates) give the gate convention and the integer example used below. A return test applies a word expected to close and measures the discrepancy at its endpoint. <a id="ou-native-right-corner-order"></a>[Comparing two right-corner loops](appendix-a-cayley-label-information.md#ou-native-corner-holonomy) gives identical clock readings and a nonzero frame rotation.
 
-For the [binary frame experiment](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-binary-trial-count), the ordered rates satisfy $a_i/10^{26}<p_i<(a_i+1)/10^{26}$. The lower and upper sample sizes are $n=4{,}582{,}255{,}514$ and $n+1$. At the upper sample size a report count equal to the $i$th boundary assigns the lower of the two adjacent frames with probability $u_i/2^{32}$. Below that boundary its cumulative probability is $\Pr(S<k_i)+(u_i/2^{32})\Pr(S=k_i)$ for $S\sim\operatorname{Bin}(n+1,p)$. Subtract consecutive cumulative probabilities to obtain each frame's success rate. For the lower bound the adjacent weighted likelihoods are equal at every listed boundary, so the Bayes success is independent of which side receives a tie.
+## Rational bounds for the twelve frame rates {#ou-fixed-sample-rational-data}
+
+For the [binary frame experiment](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-binary-trial-count), the ordered rates satisfy $a_i/10^{26}<p_i<(a_i+1)/10^{26}$. The lower and upper sample sizes are $n=4{,}582{,}255{,}514$ and $n+1$. At the upper sample size a report count equal to the $i$th boundary assigns the lower of the two adjacent frames with probability $u_i/2^{32}$. The cumulative probability of a decision on the lower side of this boundary is $\Pr(S<k_i)+(u_i/2^{32})\Pr(S=k_i)$ for $S\sim\operatorname{Bin}(n+1,p)$. Subtract consecutive cumulative probabilities to obtain each frame's success rate. For the lower bound the adjacent weighted likelihoods are equal at every listed boundary, so the Bayes success is independent of which side receives a tie.
 
 | Frame rank $i$ | $a_i$ | Boundary at $n$ | Boundary at $n+1$ | $u_i$ |
 |---:|---:|---:|---:|---:|
@@ -18,8 +20,6 @@ For the [binary frame experiment](ch03-s04-s16-individual-gate-word-frequencies.
 | 10 | 37512514303326691079549220 | 1719038403 | 1719037667 | 2222614806 |
 | 11 | 37516308822314906852589541 | 1719185043 | 1719178242 | 3214909028 |
 | 12 | 37519452997061806168463326 | — | — | — |
-
-A native gate acts on a unit quaternion spinor. Of the $4096$ ordered pairs of native gates, $640$ agree on every input with a single gate. The [right-turn construction and pair classification](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates) give the gate convention and the integer example used below. A return test applies a word expected to close and measures the discrepancy at its endpoint. <a id="ou-native-right-corner-order"></a>[Comparing two right-corner loops](appendix-a-cayley-label-information.md#ou-native-corner-holonomy) gives identical clock readings and a nonzero frame rotation.
 
 ## Calibrating the two gate components
 
