@@ -95,7 +95,7 @@ D(u)={}&\operatorname{Re}\psi(1/4+iu/2)-\log\pi,
 \end{aligned}
 $$
 
-这里使用文献中的检验函数公式。第三章的冻结声明提供临界线结论，D.9 使用的是积分显式公式。[Guinand–Weil 公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9) · [D.9 的积分显式公式用途](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-prime-two)
+Carneiro、Chandee 与 Milinovich 在《Bounding $S(t)$ and $S_1(t)$ on the Riemann Hypothesis》中采用 $e^{-2\pi ixu}$ 的傅里叶约定。换用这里的角频率约定后，偶性将两个极点项及正负频率的素数项分别合并。第三章的冻结声明提供临界线结论，D.9 使用的是积分显式公式。[arXiv:1309.1526v1（2013），引理 5](https://arxiv.org/abs/1309.1526v1) · [D.9 的积分显式公式](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-prime-two)
 
 取 $(L_1,U_1)=(14.134725139,14.134725145)$，$(L_2,U_2)=(21.022039636,21.022039642)$。定义 $\operatorname{sinc}(z)=\sin(z)/z$，在 $0$ 处取 $1$。令 $d_1,\ldots,d_{17}$ 为复算程序中列出的精确十进制设计系数。定位窗和计数窗为
 
@@ -107,7 +107,7 @@ H_C(u)&=\sum_{j=-23}^{23}\operatorname{sinc}(17(u-j)/50)^8 .
 \end{aligned}
 $$
 
-在正半轴，$H_j$ 于框外非正，在框端点恰为零。因而 $S(H_j)>0$ 只可能来自开框内的正贡献。三个偶窗都是整函数，在每个固定水平带内至少按 $|u|^{-8}$ 衰减。设计小数可用来降低框外的贡献，证明只把它们当多项式系数。复算时输入这些有理数与公式的素数幂、极点和伽马项即可。[设计系数与完整复算程序](../assets/first-two-ordinates-prime-certificate.py)
+在正半轴，$H_j$ 于框外非正，在框端点恰为零。因而 $S(H_j)>0$ 只可能来自开框内的正贡献。三个偶窗均为整函数，在实轴上取实值，并在每个固定水平带内至少按 $|u|^{-8}$ 衰减，满足引理 5 的检验函数条件。设计小数可用来降低框外的贡献，证明只把它们当多项式系数。复算时输入这些有理数与公式的素数幂、极点和伽马项即可。[设计系数与完整复算程序](../assets/first-two-ordinates-prime-certificate.py)
 
 $\operatorname{sinc}(cu)^M$ 的傅里叶变换是 $M$ 个矩形的卷积。记 $B=Mc$、$x_+=\max(x,0)$，其变换为
 
@@ -139,7 +139,9 @@ $$
 
 `MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
 
-这个预算只计纵标替代。举一个有向读数的边界算例，令 $v=n=e_z$，每步在恒等与相应轴的半转之间选择。两步都是恒等或都是半转时终点为 $+e_z$，恰有一步半转时终点为 $-e_z$。两端点在允许两种比例符号的 `RayEquiv` 中属于同一类。沿 $e_z$ 的读数分别为 $+1$ 和 $-1$。《OMEGA MATH》§1.3 的三元比较迁移与有理保真核有各自的定义。《量子几何》§38.18 的单轴 Hopf 纤维是单位旋子的右对易圆陪集。圆弧路线的等价、S 弧共同恒速和双侧原生门的转角，都须按各自的制备、联络与时钟校准。仪器误差须由观测给出。
+这个预算只计纵标替代。取附录半转算例中的 $v=n=e_z$，沿 $e_z$ 的有向读数分别为 $+1$ 和 $-1$。对应的纯虚四元数 $k$ 与 $-k$ 在允许有符号整比例的 `RayEquiv` 中属于同一类。[半转算例的四种选择与射影读出](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+
+《OMEGA MATH》§1.3 的三元比较迁移与有理保真核有各自的定义。《量子几何》§38.18 中，对单位旋子 $q$ 和单位纯虚轴 $n$，单轴 Hopf 读数为 $H_n(q)=qn\bar q$。令 $T_n$ 为与 $n$ 对易的单位旋子圆群。经过 $q$ 的纤维是右乘轨道 $qT_n$，在群论术语中是 $T_n$ 的左陪集。将这两个转角用于圆弧路线等价、共同恒速的 S 弧时钟或双侧原生门，仍须指定相应的共同制备与输运联络，并校准时钟和原生门可实现的转角。仪器误差须由观测给出。
 :::
 
 ::: {.problem #prob-ou-first-two-ordinates-smaller-band title="能否只用八个素数幂？"}
