@@ -61,6 +61,8 @@ $$
 
 因 $f(1-x)=-f(x)$，沿平面弧长均匀取站，两路的平均钟读数完全相同。换一个可由素数实现的取站规则。对同一枚正零点取 $U_p=\{\gamma\log p/(2\pi)\}$，其中花括号取小数部分，用 $U_2,U_3$ 的较大值作站点。由 [@thm-ou-ch03-imported-rh] 和固定频率 Landau 公式，两相位在总体极限上均匀覆盖单位正方形，所选站点的密度为 $2x$。两路平均钟差随之变为 $\Delta=-\operatorname{Li}_2(-u)/\pi^2\approx0.01669022$。若每路平均读数容许闭误差半宽 $\epsilon$，则 $\epsilon<\Delta/2$ 时两路可分，在边界可共报中点。前 $2048$ 个正零点在这套接线上给出平均钟差 $0.01896475$。两钟都已按各路总时长归一，比较有单位的飞行时间还需恢复速度与长度。[镜像抵消、正权积分与逐零点读数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7328852139)
 
+若周期重复路线而读头从未知切口 $a$ 重新置零，中途钟差变为 $f(a+x)-f(a)$。再容许每个读头在所有采样设置下有共同的加性偏置，单一窗的平均读数就无法辨认路线。考虑密度 $1+v_1\cos(2\pi x)+v_2\sin(2\pi x)$，其中 $\|v\|_2\le1$。各窗扣除已知的平均平面进度后，切口与偏置贡献同一个常量，设置之间的差只读出 $f$ 的第一谐波。任取两个窗，总有一个切口使二者的报告相同。三个系数向量在单位圆上相隔 $120^\circ$ 时，对任何切口都能区分两路。对切口和相对偏置取最坏值，三路报告的最大坐标差为 $3u/(8\pi)$。这是三窗可达的最大保证值，因为单位圆盘内三角形的最小投影宽度以正三角形为最大。每项均值的闭误差半宽严格小于 $3u/(16\pi)\approx0.0102400$ 即可保证分离。对前 $2048$ 枚零点的素数 $2$ 站点逐窗归一，临界半宽约为 $0.00988154$。[切口重置公式、最优三窗及全切口区间检验](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7329172231)
+
 ### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
