@@ -50,7 +50,7 @@ $$
 $$
 \|G-G_X\|_{L^2(0,\infty)}\ll_{\epsilon,b} X^{-b}\qquad (X\ge1).
 $$
-因此上述分数部分级数就是 $L^2$ 极限。这里固定阻尼，令 $\epsilon$ 趋零需要另行控制下文的 ζ 比值。[Lean 形式化](https://github.com/the-omega-institute/trureturing/issues/37012)
+对于 $0<X<1$，截断为空和。$X=1$ 的唯一权重为零，而 $X^{-2b}\ge1$，故同一个常数覆盖所有 $X>0$。因此上述分数部分级数就是 $L^2$ 极限。这里固定阻尼，令 $\epsilon$ 趋零需要另行控制下文的 ζ 比值。[固定阻尼下的正半轴 Riesz 收敛率](lean:D5/S3/Weil/Analytic/NymanRieszHalflineRate.halfline_rate_fixed_damping)
 
 **阻尼趋零时的 Poisson 能量。** 令 $s_0=1/2+it$，$\xi(s)=A(s)\zeta(s)$，其中 $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$。置 $\Xi(z)=\xi(1/2+iz)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\Xi$ 的零点均为实数。将相反的零点配对，Hadamard 乘积写为 $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$，其中 $\gamma$ 遍历不同的正零点纵坐标，$m_\gamma$ 为解析重数。由 $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$，乘积在紧集上一致收敛。商
 
@@ -58,7 +58,16 @@ $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
 $$
 
-在上半平面解析且模不超过一。每个实零点到 $z+i\epsilon$ 的距离至少等于它到 $z-i\epsilon$ 的距离，比较各配对因子即可。实边界上，共轭对称给出 $|B_\epsilon(t)|=1$。对 $P_a(t)=a/[\pi(t^2+a^2)]$ 和 $a>0$，将有界调和函数 $\Re B_\epsilon$ 的 Poisson 公式代入 $|1-B_\epsilon|^2$，得到
+在上半平面解析，并连续延至实边界，因为分母在闭上半平面无零点。每个实零点到 $z+i\epsilon$ 的距离至少等于它到 $z-i\epsilon$ 的距离，比较各配对因子可得 $|B_\epsilon(z)|\le1$。实边界上，共轭对称给出 $|B_\epsilon(t)|=1$。
+
+对 $a>0$ 记 $P_a(t)=a/[\pi(t^2+a^2)]$，这是中心为零、尺度为 $a$ 的柯西概率密度。[上半平面 Poisson 能量恒等式](lean:D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy)适用于上半平面内解析、在闭上半平面连续且模不超过一的 $F$，给出
+
+$$
+\int_{\mathbb R}|1-F(t)|^2P_a(t)\,dt
+=2(1-\Re F(ia))-\int_{\mathbb R}(1-|F(t)|^2)P_a(t)\,dt .
+$$
+
+取 $F=B_\epsilon$，单位模边界使末项为零，得到
 
 $$
 \int_{\mathbb R}|1-B_\epsilon(t)|^2P_a(t)\,dt
@@ -77,7 +86,7 @@ $$
 
 **去权后读出重数。** 有限去权逼近的 Mellin 变换使用 $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)及莫比乌斯狄利克雷级数在 $\Re s>1/2$ 的收敛判据，此级数逐点趋于 $1/\zeta(s_0+2\epsilon)$，固定阻尼的 $L^2$ 收敛给出去权误差的变换 $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$。完备化将该 ζ 比值写为 $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$。对充分小的 $\epsilon$，同一对数导数估计将移除 $A$ 比值的范数误差控制为 $O(\epsilon)$。
 
-令 $\mathcal Z$ 为不同的带符号零点纵坐标集合，$c_m=\binom{2m}{m}/4^m$。把 Poisson 公式用于 $B_\epsilon(\,\cdot+i\epsilon)$，再用配对乘积写出模平方，得到
+令 $\mathcal Z$ 为不同的带符号零点纵坐标集合，$c_m=\binom{2m}{m}/4^m$。把同一能量恒等式用于 $F=B_\epsilon(\,\cdot+i\epsilon)$，再用配对乘积写出模平方，得到
 
 $$
 \begin{aligned}
