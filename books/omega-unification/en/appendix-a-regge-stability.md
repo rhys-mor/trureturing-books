@@ -6,7 +6,7 @@ This appendix develops the confluent readings for the finite rate model of [Sect
 
 On the flat chain triangulation with $g=I-\mathbf1\mathbf1^{\mathsf T}/5$, set $H=D_q^2(S_R/\sqrt5)$ for the fifteen squared-edge coordinates $q$, where $S_R=\sum_h A_h\delta_h$, and put $K=-H$. The spectral-rotation prescription (`MODEL`) takes $C=|K|^+$ in the standard Euclidean inner product on the original edge coordinates. This assigns zero covariance on the kernel and $1/|\lambda|$ on each eigendirection with $\lambda\ne0$.
 
-**Rank and inertia on the momentum torus.** Put $z_i=e^{ik_i}$ and $Z=\prod_i z_i$. Delete the four single-coordinate edges from the rows and columns of $H$ and multiply every entry of the remaining eleven-dimensional block by $240Z$. `NUM` Assembling the normalized simplex Hessian over the $24$ step orderings and performing fraction-free elimination gives the determinant
+**Rank and inertia on the momentum torus.** Use the basepoint Fourier convention, with the phase assigned at the starting vertex of each edge. Put $z_i=e^{ik_i}$ and $Z=\prod_i z_i$. Delete the four single-coordinate edges from the rows and columns of $H$ and multiply every entry of the remaining eleven-dimensional block by $240Z$. `NUM` Assembling the normalized simplex Hessian over the $24$ step orderings and performing fraction-free elimination gives the determinant
 
 $$
 4458050224128\,Z^7\prod_i(z_i-1)^2P(z).
@@ -18,7 +18,7 @@ $$
 
 `ARGUED` Summing the principal minors gives the absolute product of the eleven nonzero eigenvalues as a positive constant times $p\det(G^*G)$. As $k\to0$, the limiting rows of $G/|k|$ along each direction are proportional to $(e\cdot\widehat k)e^{\mathsf T}$ for edge steps $e$. The same singleton and pair argument gives full column rank in every direction. Compactness of the unit sphere gives $\det(G^*G)\asymp|k|^8$ uniformly. In the edge-midpoint Fourier convention inversion gives $K(k)=K(0)+O(|k|^2)$. Five eigenvalues stay bounded away from zero, and each of the other six nonzero eigenvalues has absolute value $O(|k|^2)$. Since the product of their absolute values is comparable to $|k|^{12}$, each also has a lower bound proportional to $|k|^2$. The positive semidefinite symbol $C$ is continuous off the origin, and its $O(|k|^{-2})$ upper bound near the origin is integrable in four dimensions. Fourier inversion therefore gives a real translation-invariant Gaussian covariance on the infinite lattice with finite variance for each local edge.
 
-**A source supported strictly at positive time.** Write $T_a$ for translation and $D_a=T_a-I$. For coordinate steps $a=e_i,b=e_j$, write $\mathcal L_{ij}=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$ for the local hinge reading of the squared-edge perturbations. Substitution of a vertex displacement $h_e=2D_e\langle e,\xi\rangle_g$ gives zero. Take
+**A source supported strictly at positive time.** Write $T_a$ for translation and $D_a=T_a-I$. Use the lattice site reflection $\Theta x=-(13)(24)x$. It maps both endpoints of an unoriented edge and reindexes the resulting edge by its positive step. For coordinate steps $a=e_i,b=e_j$, write $\mathcal L_{ij}=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$ for the local hinge reading of the squared-edge perturbations. Substitution of a vertex displacement $h_e=2D_e\langle e,\xi\rangle_g$ gives zero. Take
 
 $$
 A=T_{e_1}(\mathcal L_{13}-\mathcal L_{14}+\mathcal L_{23}-\mathcal L_{24}),
