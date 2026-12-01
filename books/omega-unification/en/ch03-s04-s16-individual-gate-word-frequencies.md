@@ -536,6 +536,32 @@ $$
 +O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
 $$
 
+### An even–odd correction for repeated directed arcs {#ou-six-prime-repeated-arc-parity}
+
+`ARGUED` Sample one nontrivial zero $\rho$ with $0<\operatorname{Im}\rho=\gamma\le T$, counting analytic multiplicity, and let $N(T)$ count the eligible zeros. For $p\in\mathcal P=\{2,3,5,7,11,13\}$ read $x_p=\gamma\log p/(2\pi)\bmod 1$. Draw six independent offsets $v_p$, independent of the zero, each with circle density $K(v)=1+\cos(2\pi v)$ relative to normalized Haar measure. Keep the same offsets throughout the trial. At step $j=0,\ldots,d-1$ take the signs of $\cos(2\pi\,2^j(x_p+v_p))$, with a positive sign at a tie. In prime order the first three signs label $i,j,k$ on the left, and the last three label $i,j,k$ on the right. A trigram $s$ gives $u_s=(1+s_1i+s_2j+s_3k)/2$. A bilateral letter acts by $q\mapsto u_s q\,\bar u_t$. [Six-prime gate calibration](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+Start at any fixed native ray $q\in 2T/\{\pm1\}\simeq A_4$, where $2T$ is the group of Hurwitz units. Apply the sampled word $F(q)=gqh^{-1}$ twice in the same order. Let $p_d(T)$ be the probability that $q^{-1}F(q)=F(q)^{-1}F^2(q)$ in the ray group. The two increments are conjugate by $h$, so this event asks whether $q^{-1}gq$ commutes with $h$. Put
+$$
+ z=(-1/2)^d,\qquad u=(1+2z)/3,\qquad P_d=(1+z+z^2)/3,\qquad
+ k_d=\begin{cases}0&d\ \text{odd},\\(1-u)(-1)^{d/2}/2^{d+1}&d\ \text{even}.\end{cases}
+$$
+Here $P_d$ is the acceptance probability under product Haar phases. For the offset zero clock the critical-line input [@thm-ou-ch03-imported-rh] gives, uniformly for integers $d\ge1$ as $T\to\infty$,
+$$
+ p_d(T)=P_d-\frac{T}{2\pi N(T)}\,k_d\,\frac{2}{\pi}
+ \tan\!\left(\frac{\pi}{2^{d+1}}\right)
+ \sum_{p\in\mathcal P}\frac{\log p}{\sqrt p}
+ +O\!\left(\frac{\log^2(3T)}{N(T)}\right).
+$$
+Odd depths have zero coefficient at order $1/\log T$. At depths two and four the baselines are $7/16$ and $91/256$, and the coefficients multiplying $T/(2\pi N(T))$ are approximately $+0.06615557$ and $-0.00491576$, respectively. [Directed increments and their Haar count](https://github.com/the-omega-institute/trureturing-books/pull/4870)
+
+To find the correction, condition under product Haar measure on all $d$ signs $b_1,\ldots,b_d$ of one prime coordinate. All other bits are independent and fair, since a half-turn flips only the first sign almost surely and doubling preserves Haar measure. On the conditioned side the four letters at each step split equally between the two nonidentity cosets of the Klein four group $V_4$ in $A_4$. The coset is determined by the product of the three signs. The two nontrivial quotient characters thus each have mean $-1/2$, so the endpoint has $V_4$ mass $u$. In the three-dimensional rotation representation, the one-letter mean with fixed sign $b$ on axis $a$ is $(b/2)J_a$, where $J_a v=e_a\times v$. Indeed the rotation of the quaternion $(1+\mathbf s)/2$ sends $v$ to $-v/2+\mathbf s(\mathbf s\cdot v)/2+(\mathbf s\times v)/2$. Averaging the two free signs cancels the first two terms.
+
+The regular character of $A_4$ contains the three quotient characters once and the rotation character three times. Dividing it by $12$ gives the identity indicator. Independence between steps makes the conditional rotation trace $2^{-d}(\prod_j b_j)\operatorname{tr}(J_a^d)$. The trace of $J_a^d$ is zero at odd depth and $2(-1)^{d/2}$ at even depth. Consequently the conditioned identity mass is $u/4$ plus $(-1)^{d/2}2^{-d-1}\prod_j b_j$ at even depths, with the extra term zero at odd depths. On the other side the law is conjugation invariant. Its identity mass is $u/4$, and the total mass $1-u$ of the elements of order three splits equally among the four rotation axes. Its probabilities of commuting with a given identity, nonidentity involution or 3-cycle are therefore $1$, $u$ and $u/4+(1-u)/4=1/4$. Conjugation by the starting ray preserves these probabilities. Moving conditional mass from involutions to the identity changes acceptance by $1-u$ per unit mass. Thus the conditional event probability is $P_d+k_d\prod_j b_j$ for any of the six prime coordinates.
+
+Away from ties the product of signs for that coordinate is $w_d(x)=\operatorname{sgn}(\sin(2\pi\,2^d x)\sin(2\pi x))$ by sine doubling. Its first Fourier coefficient is real. On the first half-circle $w_d$ alternates on $2^d$ intervals of length $2^{-d-1}$. Integrating $\cos(2\pi x)$ on these intervals with alternating signs and doubling by reflection gives $\widehat w_d(1)=2\tan(\pi/2^{d+1})/\pi$. Thus the unsmoothed indicator has coefficient $k_d\widehat w_d(1)$ at both signs of each coordinate frequency. Averaging the six offsets halves each such coefficient and retains only the frequencies $m\in\{-1,0,1\}^6$. The constant is $P_d$.
+
+Each of the $728$ nonzero modes gives $\pm\log r$ for a rational $r>1$, since its frequency is $\sum_p m_p\log p$. By unique factorization $r$ is a prime power only for a single nonzero coordinate, when $r=p$. On the critical line $r^\rho/\sqrt r=e^{i\gamma\log r}$. At a fixed prime the sharp-cutoff Landau sum consequently has main term $-T\log p/(2\pi\sqrt p)$, and the two conjugate modes give the displayed coefficient. For every other fixed $r$ the oscillatory integral in that estimate is bounded independently of $T$. All retained Fourier coefficients have modulus at most one and the finite list of frequencies is independent of $d$, giving the stated uniform error after division by $N(T)$. This probability refers to the specified offset law and repeated algebraic gate action. [Sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Six-prime arc calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299755253)
+
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
 `ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
