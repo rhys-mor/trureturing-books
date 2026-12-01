@@ -137,6 +137,8 @@ $$
 
    怎样用 §38.18.1 的 Hopf 纤维读出两条路的差别？另选位置图 $z=R(2u-1+2iw)$、$R>0$，把同一起始旋量沿标准连接水平搬运。截面 $\psi(z)=(1,z)/\sqrt{1+|z|^2}$ 的连接形式为 $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$，水平相位为 $e^{-i\int A}$。S 弧的两半段关于中心反演，积分抵消。上外半圆的极角从 $\pi$ 减到 $0$，积分为 $-\pi R^2/(1+R^2)$。因此 S 弧终点相对于外弧终点的相位是 $e^{-i\pi R^2/(1+R^2)}$。用 $q=z_1+jz_2$ 表示复旋量 $(z_1,z_2)$，共同复相位作用在四元数右侧。取 $R=1$，两路终点相差右乘 $-i$。依次右乘下文的 $\bar g_1$、$\bar g_2$ 能给出同一作用，因为 $g_2g_1=i$。固定 $i$ 轴的 Hopf 读出看见同一端点，换用 $j$ 轴则看见两个对径点。若再用凯莱模 $R=|(\rho-1)/\rho|$ 标定这个位置图，[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $\operatorname{Re}\rho=1/2$，再由 [@thm-cayley-critical-line-criterion] 得 $R=1$。这一步选取了标尺与连接，谱高仍需单独记录。[相对相位、两门实现与离轴残差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
 
+   在这个单位尺度的位置图中，起点 $z=-1$ 的旋子是 $q_0=(1-j)/\sqrt2$。两路从起点到终点的姿态转角都是 $\pi$。若在起点与共同弧长钟的半程各读一次有序双轴，外弧的相对姿态转角为 $\pi/2$，S 弧为 $\arccos[(\cos(2\alpha)-1)/2]$，其中 $\alpha=\pi(1-1/\sqrt2)/2$ 是 S 弧前半段积出的水平相位角。这两个转角约为 $90^\circ$ 和 $101.370352^\circ$。即使各试次的门地址、初始纤维相位与固定实验室标架未知，只要每次姿态报告的转角误差严格小于两角之差的四分之一，就能判路。达到该值（约 $2.842588^\circ$）时，两路能给出同一对报告。[半程水平提升与临界误差的取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7296278592)
+
 据此，古典太极易学六大核心范畴与零公理 `OmegaMath` / $\mathrm{AXIOM}\text{-}\Omega$ 算子结构建立如下逐行同构总表（`MODEL`）：
 
 | 古典太极与易学原语 | 传统定性哲学描述 | `OmegaMath` / `AXIOM-Ω` 精确数学与观察者结构 |
