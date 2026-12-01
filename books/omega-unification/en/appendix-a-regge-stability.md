@@ -232,14 +232,12 @@ Use the background metric $g=I-\mathbf1\mathbf1^{\mathsf T}/5$. For numerical re
 
 $$
 C_W=W^{-1/2}|W^{-1/2}KW^{-1/2}|^+W^{-1/2}.
-
 $$
 
 Let $U:h\mapsto(e^{\mathsf T}he)_e$ send a symmetric metric variation to its squared-length variations. Take $r\downarrow0$ along $k=r k_0$ and write $K_2(k_0)$ for the quadratic coefficient of the midpoint Fourier symbol. At the flat background five gapped directions are separated from the metric directions. Their mixing starts at $O(r^2)$, so the projector onto the ten-dimensional low-frequency cluster changes by only $O(r^2)$. The leading metric form is determined by $B=U^*K_2(k_0)U$ with inner product $D=U^*WU$. Flipping the negative generalized eigenvalue on the line $Bq=\lambda Dq$ adds the following amount to the signed residue for a conserved stress functional $s$.
 
 $$
 -\frac{2|s^*q|^2}{\lambda\,q^*Dq}.
-
 $$
 
 **Testing two stresses.** Set $W=I$ and $k_0=(1,0,0,0)$. The contravariant stresses $T_A,T_B$ both have zero first row and column. In the remaining three-dimensional block $T_A$ has ones on the diagonal and twos off the diagonal, while $T_B=\operatorname{diag}(1,-1,0)$. Both satisfy $Tk_0=0$ and $\operatorname{tr}(gT)=0$. Their squared metric norms $\operatorname{tr}(gTgT)$ are $6,6/5$, respectively. Edge sources supported on single and double steps perpendicular to the momentum realize both stresses with exact conservation at each $r$. `CERT` The characteristic polynomial of the ten-dimensional slow operator is proportional to $\lambda^4(8\lambda-1)^2(20\lambda-1)^2(880\lambda^2+8\lambda-5)$. Substituting the negative root above changes the two coefficients of $r^{-2}$ from $60,12$ to $175\sqrt{69}/23,12$. After division by the respective squared metric norms the original coefficients are both $10$.
@@ -249,7 +247,6 @@ $$
 $$
 w\sum_i a_i^4+\sum_{i<j}(a_i+a_j)^4
 =3\bigl(\sum_i a_i^2\bigr)^2+(w-3)\sum_i a_i^4 .
-
 $$
 
 Since $\sum_i a_i^2=|k|_g^2$, polarization at $w=3$ gives $D(h,h)=2h:h+(\operatorname{tr}_g h)^2$. At fixed nonzero momentum, after quotienting by the four displacements, both this inner product and the Fierz–Pauli form have $O(3)$ symmetry. The five-dimensional transverse traceless space is positive and the one-dimensional transverse trace space is negative. Spectral rotation flips only the trace direction, giving every conserved traceless stress its signed residue.
@@ -262,7 +259,6 @@ $$
 \frac{20}{|k|_g^2}\left[T:T-\tfrac16|\operatorname{tr}T|^2\right]
 =\frac{20}{|k|_g^2}\left[T:T-\tfrac12|\operatorname{tr}T|^2\right]
 +\frac{20}{3|k|_g^2}|\operatorname{tr}T|^2.
-
 $$
 
 Here $T:T$ is the squared metric norm and the trace uses $g$. The last term is the covariance of the conformal fluctuation $h_{ij}=g_{ij}\phi$ with massless scalar weight $20/3$.
@@ -274,7 +270,6 @@ Take the ordinary Euclidean time reflection fixing the spatial hyperplane pointw
 $$
 \frac{20}{2E}\left[\tfrac12|T^{11}-T^{22}|^2
 +2|T^{12}|^2+\tfrac13|T^{11}+T^{22}|^2\right].
-
 $$
 
 This proves reflection positivity for the positive-time curvature Gaussian. The first two amplitudes rotate at twice the transverse angle and occur in the transverse traceless electric Weyl components with nonzero on-shell factor $E^2/2$. The conformal scalar has vanishing Weyl tensor and nonzero on-shell Ricci curvature proportional to $p_\mu p_\nu\phi$. The relative scalar-to-tensor weight is $1/3$. These weights concern the specified free field. An interaction selecting this prescription and a universal coupling to matter remain open. [Scaling argument, reflection form and six-component check](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296371675)
