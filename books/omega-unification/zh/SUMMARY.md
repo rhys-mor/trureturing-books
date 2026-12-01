@@ -90,6 +90,7 @@
 - [附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性](appendix-h.md)
   - [H.1 雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [H.2 有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
+    - [两步原生圆弧路径的链路反射正性](appendix-h-native-pell-link-reflection.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)

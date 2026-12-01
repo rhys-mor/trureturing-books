@@ -260,7 +260,7 @@ $$
 
 ## 有限曝光如何辨认斜时钟的反射负值？ {#ou-tilted-zero-reflection-shutters}
 
-取[斜时钟上的零点读数](appendix-a-transfer-spectrum.md#ou-same-tilt-zero-reflection) $G_r(t)=\sum_j p_j e^{-h_jt}\cos(rh_jt)$，其中 $h_j$ 是按升序排列的不同绝对零点高度，$p_j$ 是相应概率。反射矩阵把两次曝光时间之和代入同一只钟。
+取[斜时钟上的零点读数](appendix-h-native-pell-link-reflection.md#ou-same-tilt-zero-reflection) $G_r(t)=\sum_j p_j e^{-h_jt}\cos(rh_jt)$，其中 $h_j$ 是按升序排列的不同绝对零点高度，$p_j$ 是相应概率。反射矩阵把两次曝光时间之和代入同一只钟。
 
 把同一只钟向实时方向倾一点，会怎样改变反射读数？取斜率 $r>0$，把实部钟速归一为一，令 $G_r(t)=\Re L((1+ir)t)$。记 $h_1<h_2$ 为最低两个不同的绝对零点高度，$p_1$ 为最低层的全部概率。若在反射的两端使用相同斜率，则在单个时刻 $t/2$ 就可能读到负的对角元。取 $t=(2k+1)\pi/(rh_1)$，最低层贡献 $-p_1e^{-h_1t}$，其余各层的总绝对值至多为 $(1-p_1)e^{-h_2t}$。当 $(h_2-h_1)t>\log((1-p_1)/p_1)$ 时，最低层决定负号。对同样的复时间 $z_j=(1+ir)t_j$，一端取共轭得到的 $L(\bar z_i+z_j)$ 却是向量 $(\sqrt{p_\lambda}e^{-\lambda z_j})_\lambda$ 的 Gram 矩阵。两种配对可以用同一份真实零点谱实现。
 

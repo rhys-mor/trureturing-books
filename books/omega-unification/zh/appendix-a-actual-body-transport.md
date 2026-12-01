@@ -98,7 +98,7 @@ $$
 
 ### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
 
-沿用[转移谱附录的全有理单位球扩展](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)中的完整 64 地址核 $P$、群 $G$、全支撑高度律 $\mu$ 及归一化常数 $Z$，以及该处的实 Haar 准备。以下检验这些既定过程经上面注册后的观测，不改变其权重或准备。保留地址与原始钟所需的最粗状态是射影相等，完整必要性与充分性见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。擦去地址后，每个更粗状态的联合端点／总时长障碍及平稳过去–未来钟相关，见[转移核的原始总时长证明](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening)。
+沿用[转移谱附录的全有理单位球扩展](appendix-h-native-pell-link-reflection.md#ou-native-pell-link-reflection)中的完整 64 地址核 $P$、群 $G$、全支撑高度律 $\mu$ 及归一化常数 $Z$，以及该处的实 Haar 准备。以下检验这些既定过程经上面注册后的观测，不改变其权重或准备。保留地址与原始钟所需的最粗状态是射影相等，完整必要性与充分性见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。擦去地址后，每个更粗状态的联合端点／总时长障碍及平稳过去–未来钟相关，见[转移核的原始总时长证明](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening)。
 
 <a id="ou-boundary-native-endpoint-limit"></a>
 
@@ -288,7 +288,7 @@ $$
 
 严格界来自实际标量轨道：在 $1$ 处，Hamming 距离零、二、三的地址内积分别为 $1,0,-1/2$，均被锐角规则排除；恰有 24 个距离一的地址被接受，内积均为 $1/2$，输出标量平方全为 $1/4$。因此任意正 $w$ 都有 $Ph(1)=-1/4$，且现有全支撑有理律使 $\mu(\{1\})=1/Z>0$。赤道上 $h=0$，但此准备并不局限于赤道。普通时间指标反射给出相反号的 $+\|Ph\|^2$，原有两指令链路反射正性保持成立。
 
-同一严格负界延伸到[转移谱附录指定的持久 RH 标签耦合](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)：保留固定 $\kappa>0$、每个有限绝对虚部、原概率 $p_\lambda$、同一有理轨道测度、严格正重加权，以及给定标签后逐指令按 $P_\lambda$ 组成路径的条件。标量输出不变，故 $P_\lambda h(1)=-1/4$，而隐藏标签后的几何配对为
+同一严格负界延伸到[转移谱附录指定的持久 RH 标签耦合](appendix-h-native-pell-link-reflection.md#ou-native-pell-link-reflection)：保留固定 $\kappa>0$、每个有限绝对虚部、原概率 $p_\lambda$、同一有理轨道测度、严格正重加权，以及给定标签后逐指令按 $P_\lambda$ 组成路径的条件。标量输出不变，故 $P_\lambda h(1)=-1/4$，而隐藏标签后的几何配对为
 
 $$
 -\sum_\lambda p_\lambda\|P_\lambda h\|_\mu^2
