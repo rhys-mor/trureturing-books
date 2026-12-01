@@ -2,7 +2,7 @@
 
 第 13 章的两个时钟目标很接近。绕数阈值随两者是否共用系数而变，临界计数则取决于已知的谱信息。以下沿用同一壳层几何与指定相位。[第 13.4.2 节](ch13-winding-ladder-and-joint-vacuum.md#sec-ou-ch13-plaquette-signed-tv-and-anisotropy)
 
-### C.6.1 69 阶全局真空至少需要五个频率 {#ou-ch13-four-frequency-exclusion}
+## C.6.1 69 阶全局真空至少需要五个频率 {#ou-ch13-four-frequency-exclusion}
 
 在带三条软化辐条的 529 三角形作用上，取处处严格为正、满足反射正性且阶数至多为 69 的单面因子，将其归一化为
 $$
@@ -35,7 +35,7 @@ $$
 
 **软化方程的两组概率坐标（符号界 `CERT`，坐标变换 `ARGUED`）。** 记 $c_i$ 为频率 $i$ 的两个软化正弦分量。行列式 $d_i=\det(c_i,c_{69})$ 在 $t_*$ 上到 $m=20$ 为正，在 $t_z$ 上到 $m=19$ 为正，此后直到频率 $68$ 均为负。软化方程给出相等的总量 $T=\sum_{i\le m}d_ip_i=\sum_{m<i<69}|d_i|p_i>0$。将两块中的 $|d_i|p_i$ 分别除以 $T$，得到两组可独立选取的概率向量。反过来，各概率除以 $|d_i|$，再将其余列的加权和投影到 $c_{69}$ 上，取相反的投影系数作为最后一个权重，最后整体归一化。最后一个权重在每对顶点上均为正，因而在整个乘积上为正。于是，软化方程多面体在 $t_*$ 处与 $\Delta^{19}\times\Delta^{47}$ 射影等价，在 $t_z$ 处与 $\Delta^{18}\times\Delta^{48}$ 射影等价。对两个目标，第 69 次谐波在非常数质量中所占比例的唯一极小值都取在支集 $\{1,68,69\}$。唯一极大值在 $t_*$ 处取于 $\{20,21,69\}$，在 $t_z$ 处取于 $\{19,20,69\}$。共同的归一化因子在对数导数和竞争相位的能量差中均相消。[精确逆变换、极值质量与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300862572)
 
-### C.6.2 系数域与精确钟高 {#ou-ch13-arithmetic-soft-heights}
+## C.6.2 系数域与精确钟高 {#ou-ch13-arithmetic-soft-heights}
 
 `ARGUED` 固定一个目标，要求同一严格正的有限因子 $H(\phi)=c_0+\sum_{k=1}^Dc_k\cos(k\phi)>0$ 在两个不同的辐条亏损值下都使目标驻定，其中 $c_k\ge0$ 且 $c_D>0$。上面的两个软化方程要求 $H'(\arg w_x)=H'(\arg w_y)=0$，其中 $w_x=U(30+i\sqrt3)e^{ix}$、$w_y=U(69-2i\sqrt3)e^{iy}$，且 $U(z)=z/|z|$。置 $q_k=c_k/c_D$，从而 $q_D=1$，令 $F=\mathbb Q(q_1,\ldots,q_{D-1})$。两个软面相位都是域 $F$ 上如下多项式的根
 
@@ -59,7 +59,7 @@ $$
 
 若有三个有理线性无关的可行高度，将它们与 $iu,iv$ 代入六指数定理即得矛盾，故 $\dim_{\mathbb Q}V\le2$。对代数底数 $e^{iu}\ne1$ 及其对数 $iu$ 应用 Gelfond–Schneider 定理得 $V\cap\overline{\mathbb Q}=\mathbb Q$。在有理高度上，有理系数判据也成立。每个原生转子和软面固有相位的所有共轭均为模长一，其乘积及有理幂也保持这一性质。因此正实共轭只能为一。特定编号零点的高度 $\gamma_{2306888100085}$ 是否属于 $V$ 仍待解决。对任一固定的 $D$ 阶实系数有限因子，整条实轴上同时通过两个软化方程的精确高度至多有 $(2D)^2$ 个。每个软面相位只能从同一多项式的至多 $2D$ 个根中选取，而 $u/v$ 无理保证 $h\mapsto(e^{ihu},e^{ihv})$ 单射。正密度的窗口计数允许非零相位容差。[K. Ramachandra，*Contributions to the theory of transcendental numbers I*](https://doi.org/10.4064/aa-14-1-65-72) · [六指数定理](https://mathworld.wolfram.com/SixExponentialsTheorem.html) · [T. Schneider，*Transzendenz von Potenzen*](https://doi.org/10.1515/crll.1935.172.65) · [Gelfond–Schneider 定理](https://mathworld.wolfram.com/GelfondsTheorem.html) · [系数域与钟高分类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297499287)
 
-### C.6.3 编号零点附近的有理高度 {#ou-winding-rational-height-gap}
+## C.6.3 编号零点附近的有理高度 {#ou-winding-rational-height-gap}
 
 `ARGUED` 设某个 $D$ 阶因子的非恒定系数比均为有理数，在既约非零有理钟高 $h=m/n$（$n>0$）处，目标对两个不同的辐条亏损均满足驻点条件。将系数比化为互素的非负整数 $C_k$。记 $K=\{k\ge1:C_k>0\}$、$s=|K|$、$M=\max C_k$、$g=\gcd(n,2)$，则
 
@@ -77,7 +77,7 @@ $$
 
 `CERT` 当 $D\le70$ 时，仅有分母 $1,2,3,4,6,8,10,12,14,16,20$ 通过此界。这些分母均无法在包含 $\gamma_{2306888100085}$ 的开区间 $597041689632+(11/20,9/16)$ 中给出有理高度。结合上文对代数无理高度的排除，若在该区间内某处存在不超过 70 阶、系数比有理的共同真空，则该钟高必须是超越数。`OPEN` 这个编号零点本身的算术性质，以及一般实系数的 69 阶全局真空在该处是否存在，仍是开放问题。[各素点赋值、共轭次数及分母的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297576802)
 
-### C.6.4 两个时钟目标共用一组系数 {#ou-ch13-shared-two-target}
+## C.6.4 两个时钟目标共用一组系数 {#ou-ch13-shared-two-target}
 
 `CERT` 设精确参考相位 $t_*$ 与第 $2{,}306{,}888{,}100{,}085$ 枚零点的时钟相位 $t_z$ 必须**共用一组固定系数**，并在每个共同辐边软化量下都驻定。在原壳上，要让两点的两个软边导数都消失，最低次数恰为 $114$。再加入两个未软化导数后，加法 Wilson 绕数作用的最低次数为 $117$，充分小的每个正振幅上的单面 Boltzmann 问题也有相同的最低次数。若每个目标可各自选系数，则单目标的 Boltzmann 全局最低次数仍在 $\{69,70\}$ 中。
 
@@ -126,7 +126,7 @@ $$
 
 `ARGUED` 对 Boltzmann 因子，十一个权重上的可逆方程组使精确驻点与能量相等在小正振幅时保持成立。严格的四阶导数界、反射界和外部排除界也继续成立。归一化的非恒定总质量 $\alpha(\eta)=\eta\sum_k u_k(\eta)/k$ 在零点的导数为正，故所得解覆盖充分小的每个正 $\alpha$。由紧性，八个竞争点给出的下界同样适用于这一振幅范围。[双阱的降维与全环面构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298159553) · [精确下界与274阶全局见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298209111)
 
-### C.6.5 给定 Boltzmann 振幅时的共同绕数次数 {#ou-ch13-joint-boltzmann-bandwidth}
+## C.6.5 给定 Boltzmann 振幅时的共同绕数次数 {#ou-ch13-joint-boltzmann-bandwidth}
 
 `ARGUED` 记 $D_{\rm joint}(\alpha)$ 为满足 $H(0)=1$、傅里叶系数非负且具有第 13.4.2 节所述共同极小点集的严格正单面因子在规定振幅 $\alpha$ 下的最低次数。其均值为 $\beta=1-\alpha$。对 $D+1$ 次单位根求平均得到 $\beta>1/(D+1)$，因为一个读数为一且其余严格为正。取小振幅 $274$ 阶因子的幂可覆盖所有 $0<\beta<1$。固定非常数因子时，其幂的均值趋于零。固定幂次并连续减小初始振幅时，均值趋于一。[小振幅延拓与取幂](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299479811)
 
@@ -147,13 +147,13 @@ L(-\log B_n)=-L(-\log P_n)/M
 $$
 并保持原归一化约束。调整后的代价 $-\log B_n-M^{-1}\log P_n$ 保持两目标精确驻定、能量相等以及严格的局部正二次界，后者控制 $J$ 的四阶贡献。使用调整后整个乘积的有向软面能差，除以正亏损再除以 $M$，所得反射间隙相对基础作用只改变 $O(1/M)$，仍为正。邻域以外，固定幂 $M$ 放大的基础能隙压过新因子的能量变化。当 $\rho=n^{-2}$ 时，乘积均值不超过 $n^{-2}+1/n$。当 $\rho=1$ 时，单位根平均给出与 $n$ 无关的正下界。连续调节均值可达到 $\beta$，且次数至多为 $n-1+\deg P+\deg Q+274M$。$C$ 和 $\beta_0$ 的数值仍待确定。[伴随面角的区间界及固定额外次数的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299643470)
 
-### C.6.6 两目标间的能垒和 Haar 面积 {#ou-ch13-wilson-well-energy}
+## C.6.6 两目标间的能垒和 Haar 面积 {#ou-ch13-wilson-well-energy}
 
 `CERT` 使用[第 13.4.2 节的能量归一化](ch13-winding-ladder-and-joint-vacuum.md#sec-ou-ch13-plaquette-signed-tv-and-anisotropy)。对每个物理软化量，两精确目标相位之间所有连续路径所需跨越的最低能垒均比共同最低能量高 $(2.2976,2.3003)\times10^{-19}$。两目标之间的极小点图上，约化能量的四阶导数介于 $9498.38$ 与 $9508.90$。双节点 Hermite 余项给出中点的下界以及整段图的上界，离开包围矩形则至少要付出 $8.8\times10^{-11}$ 的能量。能量分辨率细于该能垒时，两势阱属于不同的容许分支。记软化量 $\delta$ 下高于绝对最低能量不超过 $e$ 的归一化 Haar 面积为 $A(e,\delta)$。两正向势阱在零软化处的面积斜率为 $C_*,C_z$，其中 $341.07142<C_*<341.07146$ 且 $341.03530<C_z<341.03534$。
 
 `ARGUED` 在固定反射相位 $-t_j$（$j=*,z$），能量比共同最低值恰高 $D_j\delta$，其中 $D_j=B(t_j)-B(-t_j)>0$。由零亏损处的非退化性，反射局部极小点随 $\delta$ 平滑移动，它的极小值高于共同最低值的能量差为 $D_j\delta+O(\delta^2)$。临界值求导中的相位移动项因梯度为零而消去。在固定正软化量下先令 $e\downarrow0$，只有两正向势阱贡献面积，再令软化量趋零便得到 $C_*+C_z$。沿 ζ 零点纵坐标，物理软化量随高度增大而趋零。[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出非平凡零点在临界线上。固定频率的 Landau 和与[双钟频率分离](ch07-chiral-three-generations.md#thm-ou-ch07-two-clock-frequency-separation)给出沿纵坐标的等分布。在固定正容差下先应用该等分布，再令容差趋零，所得密度斜率为 $2(C_*+C_z)\in(1364.2134,1364.2136)$。若容差随高度截断同时缩小，还需定量的差异度估计。[山口能垒、Hessian 与两种取极限顺序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298444112)
 
-### C.6.7 局部恒力下两个势阱的定向消失 {#ou-ch13-wilson-local-force-folds}
+## C.6.7 局部恒力下两个势阱的定向消失 {#ou-ch13-wilson-local-force-folds}
 
 `CERT` 取上述固定的十八频 Wilson 作用和能量归一化。局部坐标 $x$ 从编号零点目标指向参照相位，在钟相位矩形上通过 $-\lambda x$ 施加恒力。正向临界力 $\lambda_+$ 使由编号零点延续的势阱与相邻鞍点并合消失。负向临界力 $-\lambda_-$ 使由参照相位延续的势阱消失。对物理范围内每个固定的共同亏损，
 $$
@@ -162,7 +162,7 @@ $$
 $$
 `ARGUED` 沿横向极小化曲线，约化能量为 $f(x)-\lambda x$。由于 $x=\pm\ell$ 处能量相等且斜率都为零，$f''$ 在 $[-\ell,\ell]$ 上的零阶矩和一阶矩都为零。由泰勒估计，其两个零点均满足 $.5771<|x|/\ell<.5776$。利用 $f(x)-f(\ell)$ 的 Hermite 余项中四阶与五阶导数的符号，可以区分两个方向的临界力。当力与相应阈值的距离为 $s$ 且势阱与鞍点仍共存时，两者的能量差为 $Cs^{3/2}+O(s^2)$，其中区间证书给出 $11.482<C<11.497$。这可由斜率在两个折叠点附近的二次展开积分得到。此处的恒力定义在局部矩形上。[定向临界力、势垒系数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299046420)
 
-### C.6.8 随高度缩小能量容差时的零点计数 {#ou-ch13-wilson-shrinking-ordinate-windows}
+## C.6.8 随高度缩小能量容差时的零点计数 {#ou-ch13-wilson-shrinking-ordinate-windows}
 
 `ARGUED` 在 $E_\delta$ 的归一化中，记 $Z(T,e)$ 为高度 $T$ 以内的正虚部零点中，在各自物理亏损下能量高出全局极小值至多 $e$ 的个数，按重数计。取 $r=\sqrt e$ 与 $L=\log T$。记 $N(T)$ 为按重数计的全部正纵坐标数。由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点位于临界线上。应用[附录 C.3 手工推导的平移方格估计](#sec-ou-appc-shrinking-windows)，只要同时取 $e\downarrow0$ 且 $rL\to\infty$，就有
 $$
@@ -172,7 +172,7 @@ $$
 
 在 Morse 坐标下，零亏损时的四个分支均为圆盘的像，每一条边界的长度为 $O(r)$。由对称性，面积雅可比的一次项积分为零，总 Haar 面积为 $2(C_*+C_z)e+O(e^2)$。在周期为一的钟坐标中，保留完全落在区域内的二进方格，只细分接触边界的方格，直至边长与 $1/L$ 同阶且高于附录估计的下限。边长为 $h$ 时有 $O(1+r/h)$ 个边界方格。由单个方格的误差 $O(Th+TL^{-2})$，每层及最后的边界覆盖各产生 $O(Tr)$ 的误差。高度超过 $\sqrt T$ 时，物理软化使能量与极小值之差改变 $O(T^{-1})$。将容差向两边放宽或收紧并计入较低处的零点，即得上述计数。如果对所有高度统一采用外加亏损 $d=d(T)\downarrow0$，且 $d/e\to b\in[0,\infty]$，则系数趋于 $C_*[1+(1-bD_*)_+]+C_z[1+(1-bD_z)_+]$，其中 $D_j$ 是镜像阱 $j$ 的极小能量高出全局极小值的差在零亏损处的导数。$b=\infty$ 时两个镜像项都消失。[附录 C.3 的双钟收缩方格](#sec-ou-appc-shrinking-windows) · [高度相关的物理亏损、计数误差与过渡极限](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299064024)
 
-### C.6.9 临界尺度上的计数能由哪些谱数据确定 {#ou-ch13-critical-clock-count-comparison}
+## C.6.9 临界尺度上的计数能由哪些谱数据确定 {#ou-ch13-critical-clock-count-comparison}
 
 `ARGUED` 取 $e(T)=(\log T)^{-2}$，黎曼零点的哪些性质能够约束被接收的零点数？可以构造两个对照谱，它们的零点都在临界线上，均保留误差为 $O(\log T)$ 的黎曼–冯·曼戈尔特主项、所有固定频率的 $T$ 阶 Landau 项、平移方格估计，以及所有已有的紧支撑微观二点相关极限。它们的接收数分别为 $O(1)$ 和 $\Theta(T/\log T)$。实际 ζ 函数的临界计数仍属 `OPEN`。
 
@@ -182,7 +182,7 @@ $$
 
 在 $e(T)=(\log T)^{-2}$ 时，这些谱数据实际上允许任意指定的有限归一化系数 $A\ge0$。接收数有界的谱给出 $A=0$。对 $A>0$，也从接收数有界的谱取得供移纵坐标。在每一个选定的第一钟穿越高度 $t$ 附近，分别按 $\sigma_j/\log t$ 的偏移量放置 $m$ 个互异的零点，所取常数 $\sigma_j$ 互异且充分小。记 $b_1>0$ 为周期一坐标中钟速的第一分量。当第二钟的容差为 $k/\log t$ 时，选中的穿越次数渐近于 $2kb_1T/\log T$。取充分大的 $m$，使 $k=A/(4\pi b_1m)$ 落入二次能量界所允许的范围。穿越高度在 $\sqrt T+1$ 与 $T-1$ 之间的每组插入点均被接收。低处插入和截断边界的贡献为 $o(T/\log T)$，未替换的基准谱至多贡献 $O(1)$ 个命中。因此 $Z'(T,e)\sim 2mkb_1 T/\log T$。由 $N'(T)\sim T\log T/(2\pi)$，得到 $Z'(T,e)/(N'(T)e)\to A$。有界稀疏位移对每个固定频率的和仍只产生 $o(T)$ 的改变量。每插入一点，都可以在固定距离内从两侧任取一侧挪来一个原谱零点。依累计带符号位移的反方向择取位移，使每一项部分和均有界。分部求和给出实轴上的对数乘积比收敛。[指定极限系数与互异零点的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299346383)
 
-### C.6.10 从单面能量读数恢复取极小值的作用 {#ou-ch13-shared-wilson-face-readings}
+## C.6.10 从单面能量读数恢复取极小值的作用 {#ou-ch13-shared-wilson-face-readings}
 
 知道两个目标相位，就能把同时选中它们的加法 Wilson 作用确定到什么程度？在最低阶 $D=274$，归一化导数权重恰有 $263$ 个独立自由度，而且全部 $274$ 个权重可以同时严格为正。要从这一族中辨认出未知的作用，测量归一化单面能量所需的标量读数恰为 $263$ 个。
 
