@@ -404,7 +404,19 @@ Within each character choose unit vectors $v_1,v_2$ on the charge-one and charge
 
 The remaining freedom aligns the third charge. Let $F,B$ be the two source and target bisector frames and $u,v$ the source and target unit vectors for charge $-4$ in the same character. Write $a_0=F^*u$, $b_0=B^*v$, $u_\perp=u-Fa_0$ and $v_\perp=v-Bb_0$. On the planes use $F\mapsto B$ up to a common phase. On the orthogonal complements send the direction of $u_\perp$ to that of $v_\perp$ and extend to a unitary. The two freely chosen phases put the plane and complement contributions in phase, giving overlap $s=|b_0^*a_0|+\|u_\perp\|\|v_\perp\|$.
 
-On the whole input interval $I$, Arb interval arithmetic (`CERT`) bounds the charge-$-4$ leakage amplitudes $\sqrt{1-s^2}$ strictly below $0.671680$, $0.246989$ and $0.420772$ in character order $0,1,2$. For charges $1,2$, the amplitudes in characters $1,2$ are strictly below $0.218384$ and $0.260207$, respectively. The same calculation gives $e>0.671680$, so all five amplitudes lie below the value $e$ attained by charges $1,2$ in the trivial character. Under these conditions the direct sum is a unitary commuting with $S$ whose worst leakage attains the analytic lower bound. For every $g\in I$ the exact minimax leakage probability is $\sin^2((\psi-\theta)/2)$, enclosed by $0.4589387041351790002957666\pm4\times10^{-26}$. This is an optimization on the internal nineteen-site fiber. Its realization by one of the 64 native gates and its extension to a full four-dimensional lattice dynamics require separate constructions. The replay labels characters using $S^{-1}$, which exchanges rows $1$ and $2$ relative to the forward convention here. [Character-by-character derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+On the whole input interval $I$, Arb interval arithmetic (`CERT`) bounds the charge-$-4$ leakage amplitudes $\sqrt{1-s^2}$ strictly below $0.671680$, $0.246989$ and $0.420772$ in character order $0,1,2$. For charges $1,2$, the amplitudes in characters $1,2$ are strictly below $0.218384$ and $0.260207$, respectively. The same calculation gives $e>0.671680$, so all five amplitudes lie below the value $e$ attained by charges $1,2$ in the trivial character. Under these conditions the direct sum is a unitary commuting with $S$ whose worst leakage attains the analytic lower bound. For every $g\in I$ the exact minimax leakage probability is $\sin^2((\psi-\theta)/2)$, enclosed by $0.4589387041351790002957666\pm4\times10^{-26}$. This is an optimization on the internal nineteen-site fiber. Its realization by one of the 64 native gates and its extension to a full four-dimensional lattice dynamics require separate constructions. The replay labels characters using $S^{-1}$, which exchanges rows $1$ and $2$ relative to the forward convention here.
+
+To reproduce both certificates, replace the line `h = acb.zeta_zero(8359).imag` in `run(prec)` of the cited replay with the following five lines at the same indentation.
+
+```python
+lo = arb("8462.06988642754236983937499373538")
+hi = arb("8462.06988642754236983937499373540")
+assert lo.zeta_nzeros() == 8358
+assert hi.zeta_nzeros() == 8359
+h = lo.union(hi)
+```
+
+The ball `h` encloses the whole of $I$. Replace the final probability assertion with `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")` and run at both 256 and 320 bits. [Character-by-character derivation and point replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
 
 ## Static and All-Frequency Exchange with Local Masses {#sec-ou-appa-local-mass-exchange}
 
