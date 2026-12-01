@@ -994,4 +994,6 @@ $$
 
 两对角元之差至少为 $(k-\rho)\tau^2$。较大本征值至多为 $1-r+C\tau^2\delta$，其单位本征向量与该向量重叠的模平方为 $O(\delta)$。当 $\tau$ 充分小时，较小本征值为正且不超过 $1-k\tau^2$。故 $S_N\le C[e^{-k(N-1)\tau^2}+\delta e^{-(\rho-C\delta)(N-1)\tau^2}]$。代入 $\delta$ 的界，令 $k\uparrow\kappa$，便得到所述指数的下极限。若 $\kappa\le\rho$，则对每个 $0<k<\kappa$，整个对角谱的上端均低于 $1-k\tau^2$，且全空间的秩一方程左端趋于 $\rho A(\rho-k)<1$。此时同一范数界在全空间成立。[同时极限证明与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297358749)
 
+[同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates)
+
 [回到恒速计时与平行输运实验。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)

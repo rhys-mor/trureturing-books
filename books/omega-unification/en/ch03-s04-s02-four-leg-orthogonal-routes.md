@@ -994,4 +994,6 @@ For the reverse bound when $\kappa>\rho$, take $\rho<k<\kappa$ and $D>k-\rho$. O
 
 Its diagonal gap is at least $(k-\rho)\tau^2$. The larger eigenvalue is at most $1-r+C\tau^2\delta$, with squared overlap $O(\delta)$ against that vector. The smaller eigenvalue is positive for small $\tau$ and at most $1-k\tau^2$. Thus $S_N\le C[e^{-k(N-1)\tau^2}+\delta e^{-(\rho-C\delta)(N-1)\tau^2}]$. The bound on $\delta$ and the limit $k\uparrow\kappa$ give the claimed lower limiting exponent. For $\kappa\le\rho$, at any $0<k<\kappa$ the full diagonal edge lies below $1-k\tau^2$ and the full rank-one equation tends to $\rho A(\rho-k)<1$. The same norm bound now applies on the whole space. [Simultaneous-limit proof and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297358749)
 
+[Two detectors with different gains on one route](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates)
+
 [Return to the constant-speed timing and parallel transport experiment.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)

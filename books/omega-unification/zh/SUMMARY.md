@@ -21,6 +21,7 @@
     - [3.4.1.1.10 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [3.4.1.1.11 可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)
     - [完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
+    - [双探测器的增益比与首次点击](ch03-s04-s17-paired-first-click-detectors.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
