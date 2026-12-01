@@ -814,6 +814,8 @@ For each frequency set left by the first pass, the second covers its entire clos
 
 The same integer test closes the lower endpoint interval $[0.3105,0.32]$ at the reference phase with $546$ contradiction leaves in $1{,}091$ nodes. At the phase of numbered zero $2{,}306{,}888{,}100{,}085$, its $931$ soft-polytope vertices give a separate exclusion of $[0.312,0.32]$ with $448$ contradiction leaves in $895$ nodes. Thus degree $69$ requires $0.35<\alpha<0.8604$ at the reference, or $0.32<\alpha<0.8598$ at the numbered-zero phase, when each target is selected separately. [Target-specific closed intervals and exact integer replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300222062)
 
+At the numbered-zero phase the closed interval $[0.32,0.35]$ also fails. Among $7{,}291$ leaves, six have disjoint outward interval bounds and the other $7{,}285$ have exact integer contradictions. Thus a degree-$69$ common global factor at this phase also requires $\alpha>0.35$. [Numbered-zero interval and reproducible count](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300427340)
+
 #### Coefficient fields and exact clock heights {#ou-ch13-arithmetic-soft-heights}
 
 `ARGUED` Suppose the same target is stationary at two distinct spoke deficits for one fixed, strictly positive finite face factor $H(\phi)=c_0+\sum_{k=1}^Dc_k\cos(k\phi)>0$ with $c_k\ge0$ and $c_D>0$. The two soft equations above require $H'(\arg w_x)=H'(\arg w_y)=0$, where $w_x=U(30+i\sqrt3)e^{ix}$, $w_y=U(69-2i\sqrt3)e^{iy}$ and $U(z)=z/|z|$. Put $q_k=c_k/c_D$, so $q_D=1$, and let $F=\mathbb Q(q_1,\ldots,q_{D-1})$. Each soft unit is a root of the polynomial over $F$
