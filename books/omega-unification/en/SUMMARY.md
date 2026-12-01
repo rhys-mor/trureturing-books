@@ -63,6 +63,7 @@
   - [C.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 Clock Calibration from Prime-Power Jumps](ch03-s04-s09-s01-prime-jump-calibration.md)
   - [C.10 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
+  - [C.11 Winding certificates and critical counts for joint clock vacua](appendix-c-winding-vacua.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
   - [D.5 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
   - [D.6 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)

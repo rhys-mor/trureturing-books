@@ -63,6 +63,7 @@
   - [C.9 零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 素数幂跳跃的时钟标定](ch03-s04-s09-s01-prime-jump-calibration.md)
   - [C.10 可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)
+  - [C.11 双钟共同真空的绕数证书与临界计数](appendix-c-winding-vacua.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
   - [D.5 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
   - [D.6 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
