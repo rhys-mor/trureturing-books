@@ -1,4 +1,4 @@
-# Frequencies of Individual 64-Gate Words
+# D.8 Frequencies of Individual 64-Gate Words
 
 ## Sharp-cutoff zero-ordinate sampling {#ou-six-prime-individual-gate-words}
 
@@ -524,7 +524,7 @@ Take $w=(1,1,0,0,0,0)$. The triple $(v,v,w)$ and its swap $(v,w,v)$ both have po
 
 This synthetic triple law fixes the order of the error that joint total variation alone can tolerate while guaranteeing unique parity up to relabeling. For actual zero windows the preceding RH-based calibration still gives uniqueness whenever $\epsilon<\beta_{13}/(40000N^6)$. A guarantee at errors of larger order would require additional arithmetic information about the sample, such as bounds on each table’s change in accuracy relative to parity that account for count imbalances between swapped triples.
 
-Theorem [@thm-ou-ch03-imported-rh] places every nontrivial zero on the critical line. For a height window satisfying the conditions above, let $\kappa=1-h\beta_{13}$ be the spectral margin of the exceptional coordinate. For an absolute constant $C$, the bandwidth condition
+[@thm-ou-ch03-imported-rh] places every nontrivial zero on the critical line. For a height window satisfying the conditions above, let $\kappa=1-h\beta_{13}$ be the spectral margin of the exceptional coordinate. For an absolute constant $C$, the bandwidth condition
 
 $$
 H\ge \frac{CN}{\beta_{13}(\kappa+1/N)}
@@ -629,6 +629,24 @@ $$
 =\frac{2}{\pi}\arcsin z
 +O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
 $$
+
+### Two uniform trigrams can hide different triplet actions {#ou-native-triplet-transfer}
+
+`MODEL` In this separately prepared two-step coupling, choose the joint law of the two right trigrams. On the twelve projective Hurwitz frames write $O_{k,s}e_i=s_i e_{i+k}$, with cyclic indices and $s_0s_1s_2=1$. Each right letter is uniform on the eight letters in the two nonzero shift classes, and the two shifts are independent. Their sum modulo $3$ gives product shift probabilities $t=(1/2,1/4,1/4)$. These constraints permit correlations between the signs. The right letters can be used in a bilateral pair with cancelling left factors. The fixed-depth uniform-word limit in the zero-window analysis has independent right letters. [Native alphabet and two-step realization](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302376882)
+
+`ARGUED` Let $B$ be the mean signed rotation of the product and $x^{(k)}_i=B_{i+k,i}$. The twelve product probabilities are uniquely determined by $w_{k,s}=(t_k+s\cdot x^{(k)})/4$. This inverts the four sign characters $1,s_0,s_1,s_2$ on each shift. Thus nonnegativity of the twelve expressions describes the entire feasible region. The product law is reversible when it satisfies detailed balance, $w_g=w_{g^{-1}}$. Here this is equivalent to $B=B^\top$, since inversion transposes the rotation and $t_1=t_2$. The independent reference law $w^0_{k,s}=t_k/4$ satisfies detailed balance and has the singular block $B=0$. For every feasible target, assign to an ordered pair $(a,b)$ the probability $w_{ab}/(64 w^0_{ab})$. Fix either letter and the shift of the other. Its four possible signs exhaust the four product signs, so the tilt has mean one on this part of each row or column. Both one-step marginals remain uniform, and the two input shifts remain independent.
+
+The least mutual information between the two right letters for this fixed product law is $I_{\min}=\sum_{k,s}w_{k,s}\log(4w_{k,s}/t_k)$ nats, with zero-weight terms counted as zero. For uniform marginals, mutual information is the relative entropy from the independent reference. The chain rule splits this into the relative entropy of the product laws and the mean relative entropy of their conditional factorizations. Equality fixes the reference conditional law on every occupied product fiber, and the remaining fibers have zero mass. Thus the displayed tilt is the unique minimizer throughout the closed feasible region. [Information cost and pairwise verification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302410532)
+
+If the left factors cancel deterministically and both full-gate marginals are uniform, the second left trigram is the inverse of the first, which is uniform on eight letters. The two left letters then share exactly $3$ bits. Each gate's uniform marginal makes its own left and right letters independent. By the entropy chain rule, the mutual information between the full gates is the sum of the left-letter and right-letter mutual informations plus the mutual information between the left pair and the right pair. Choosing the two pairs independently therefore attains the bilateral minimum of $3+I_{\min}/\log 2$ bits.
+
+`ARGUED` For a real symmetric $B$, write $O=O_{k,s}$ and $\operatorname{sym}O=(O+O^\top)/2$. The entrywise pairing gives $s\cdot x^{(k)}=\operatorname{tr}(B\operatorname{sym}O)$, whose absolute value is at most $\|B\|_{\mathrm{op}}\|\operatorname{sym}O\|_*$, with $\|\cdot\|_*$ the trace norm. For $k=0$, the trace norm is $3$. For $k=1,2$, the rotation cycles the three axes, has trace zero, and satisfies $O^3=I$, so the symmetric part has eigenvalues $1,-1/2,-1/2$ and trace norm $2$. Thus the largest open operator-norm ball of real symmetric blocks centered at zero with strictly positive weights has radius $\min((1/2)/3,(1/4)/2)=1/8$. To see sharpness, let $J$ be the all-ones matrix. The block $B_*=(I-2J/3)/8$ has norm $1/8$ and gives $w_{1,+++}=w_{2,+++}=0$. For $(101/100)B_*$ the minimum weight is $-1/1600$.
+
+Take $D=\operatorname{diag}(1,2,3)/60$ and let $R$ rotate the first two axes with cosine $3/5$ and sine $4/5$. Both $D$ and $RDR^\top$ have norm $1/20$ and the same ordered eigenvalues. They arise from strictly positive reversible product laws with the same shift probabilities.
+
+`CERT` The inversion formula gives minimum weights $1/16$ and $121/2000$ for $D$ and $RDR^\top$, respectively. The corresponding right-letter minima lie in $(0.00547715,0.00547716)$ and $(0.00564131,0.00564132)$ bits. To check the intervals, compute the weights as exact rationals for the four sign triples in each shift, each counted once. For each $r=4w_{k,s}/t_k$ and for $r=2$, put $z=(r-1)/(r+1)$. Enclose $\log r$ by $2\sum_{j=0}^{11}z^{2j+1}/(2j+1)$ with error at most $2|z|^{25}/(25(1-z^2))$, by the geometric bound on the tail. Sum the former intervals with weights $w_{k,s}$ and divide by the interval for $\log 2$.
+
+`ARGUED` In the fixed axes, take the ordered eigenbases $Q_1=I$ for $D$ and $Q_2=R$ for $RDR^\top$. The relative mixing matrix $U=Q_1^\top Q_2$ has $|U_{12}|=4/5$. An aligned pair with the same spectra and shift law has $U=I$ and $|U_{12}|=0$. The Jarlskog invariant is the imaginary part of a quartet of matrix entries and vanishes for both real relative matrices. The three-class law and the spectrum therefore leave the relative real eigenbasis undetermined. Deriving the physical mixing parameters requires further input from the common dynamics. [Flavor symmetry and mixing](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction)
 
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 

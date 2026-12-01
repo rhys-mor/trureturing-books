@@ -1,4 +1,4 @@
-# 雷吉稳定域与四引力子检验
+# H.1 雷吉稳定域与四引力子检验
 
 本附录先补足[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)中有限速率模型的合流读数证明，随后承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的局部参数矩形、完整动量区、零移位稳定带与在壳散射检验。
 
@@ -343,6 +343,20 @@ $$
 为论证可交换积分，选择小 $T$ 坐标图使 $1/2\le R_v\le3/2$、$|y_v|^2/a\le1/4$。多项式求值及生成树估计给出 $|z|^2+|y|^4\le C a^2(T+r^4)$。对铰链项在 $a\sqrt T$ 中配方，去掉 $-\epsilon a^2V(s)$ 后指数有上界 $C-ca^2T$。固定 $t$ 时 $a^2r^4\le t^2$，得到与 $e^{-c'(|z|^2+|y|^4)}$ 成正比的可积控制。由四次强制增长，补集 $T>T_0$ 对重标度场积分的贡献至多 $Ca^b e^{-c a^2T_0/2}$，故趋于零。上文场次水平估计给出的 $Ca^{-b}e^{-c a^2h}$ 界经重标度提供径向控制 $Ct^{M-b-1+2k}e^{-ct^2}$，在两端均可积。当 $a<1$ 时，四次强制增长和场重标度给出一致有限贡献，乘 $h$ 的正幂后消失。由控制收敛定理得到公式，同一论证中插入 $t^2V(s)$ 的有界连续函数，即得归一化分布极限。
 
 当 $\nu=0$ 时 $\alpha=1$，且 $L_s(0)$ 与 $t$ 无关。对 $k=0$ 的积分换元 $x=t^2V(s)$，得到与 $x^{d-1}e^{-x}$ 成正比的密度，故恒等扇区的重标度极限恰为 Gamma$(d,1)$。非平凡方向上的积分 $L_s(\sqrt t\,\nu)$ 保留切向场的代价。这是在实际周期角已指定时，固定平坦基本表示模型的条件体积预测。
+
+### 对同一 ζ 零点驱动的平坦周期取平均 {#ou-regge-prime-phase-volume}
+
+`ARGUED` 沿用上面的形状测度、希格斯双重态和匹配条件 $\beta=\xi v_*^2$。从 $2,3,5,7$ 中选 $m$ 个不同素数，并在抽样前固定四个可交换周期的分配。每个周期指定为恒等或分给一个选定素数，每个选定素数至少用一次。设 $N(T)$ 为纵坐标满足 $0<\gamma\le T$ 的非平凡 ζ 零点数，按解析重数计。当 $N(T)>0$ 时等权抽取一个纵坐标 $\gamma$，每个按重数计入的零点各占 $1/N(T)$。分给素数 $p$ 的周期矩阵取 $\exp(J\gamma\log p)$。算术相位与规范周期的对应是本制备的模型输入。先对各扇区未归一化的权重取平均，再归一化。若 $\epsilon=\Gamma-\Gamma_c\downarrow0$ 且 $\epsilon^{1/4}\log T\to\infty$，则
+
+$$
+ \epsilon V\ \Longrightarrow\ \operatorname{Gamma}\big((12803-m)/4,1\big).
+$$
+
+这里使用形状与速率参数，每个固定非负阶矩也趋于该 Gamma 律的相应矩。四个周期共用一个素数时，形状为 $6401/2$。同一零点驱动四个不同素数时，形状为 $12799/4$。若先固定满足 $N(T)>0$ 的有限 $T$ 且至少使用两个不同素数，由于不同素数的对数比无理，有限样本的联合周期角与恒等元的距离有正下界。这一次序下 $\epsilon V$ 依概率趋于零。
+
+在相位的傅里叶估计中，由经典 RH 的冻结定理 `riemannHypothesis`，非平凡零点 $\rho$ 满足 $\operatorname{Re}\rho=1/2$，故 $X^\rho/\sqrt X=X^{i\gamma}$，其中 $\gamma=\operatorname{Im}\rho$ [@thm-ou-ch03-imported-rh]。置 $w=\epsilon^{1/4}$、$d=12803/4$，以 $\mu_T$ 记 $m$ 个带符号素数相位角的分布，单位为弧度。取相应坐标的相位边缘分布后，由盒子上界和端带估计可知，当 $w\log T\to\infty$ 时，对每个固定的角坐标长方体 $Q$ 有 $w^{-m}\mu_T(wQ)\to |Q|/(2\pi)^m$。[尖截断的相位盒子与端带估计](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+记 $E:\mathbb R^m\to\mathbb R^4$ 为固定的周期分配，按需重复素数相位坐标，并在恒等周期处填零。于是 $\|Eu\|_\infty=\|u\|_\infty$。由上述方向极限，$\epsilon^d Z_0(\epsilon,wEu)$ 局部一致收敛到一个正函数。在恒等元附近，由固定扇区的上界有 $\epsilon^d Z_0(\epsilon,wEu)\le C(1+\|u\|_\infty^4)^{-d}$。由盒子上界，在恒等元附近的环带 $R<\|u\|_\infty\le2R$ 上，当 $R\ge1$ 时，$\epsilon^d Z_0(\epsilon,wEu)$ 对重标度测度 $w^{-m}\mu_T(w\,\cdot)$ 的积分至多为 $C'R^{m-4d}$。远离恒等元的角度上配分函数一致有界。因此平均配分函数渐近于 $C_E\epsilon^{-(d-m/4)}$，正常数取决于周期分配。固定 $T$ 时将 $\epsilon$ 换为 $(1+t)\epsilon$，权重便乘以 $e^{-t\epsilon V}$。取两配分函数之比得到 Gamma 律的 Laplace 变换。取 $t=-1/2$ 时的比值控制全部矩。[算术方盒估计与平均体积律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
 
 ## 在壳迹权重对读数误差的锐界 {#sec-ou-regge-trace-readout-tolerance}
 
