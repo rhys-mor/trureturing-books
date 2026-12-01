@@ -260,7 +260,7 @@ The shutter width determines which harmonics enter the average. The next calcula
 
 ## Detecting negative reflection with a finite number of exposures {#ou-tilted-zero-reflection-shutters}
 
-Use the [tilted zero clock](appendix-h-native-pell-link-reflection.md#ou-same-tilt-zero-reflection) $G_r(t)=\sum_j p_j e^{-h_jt}\cos(rh_jt)$, where the distinct absolute zero heights $h_j$ are in increasing order and $p_j$ is the probability at each height. The reflection matrix evaluates this clock at the sum of each pair of exposure times.
+Use the [tilted zero clock](appendix-a-transfer-spectrum.md#ou-same-tilt-zero-reflection) $G_r(t)=\sum_j p_j e^{-h_jt}\cos(rh_jt)$, where the distinct absolute zero heights $h_j$ are in increasing order and $p_j$ is the probability at each height. The reflection matrix evaluates this clock at the sum of each pair of exposure times.
 
 What changes if the same clock tilts toward real time? Take slope $r>0$, set the Euclidean clock rate to one, and write $G_r(t)=\Re L((1+ir)t)$. Let $h_1<h_2$ be the two lowest distinct absolute zero ordinates and let $p_1$ be the total probability of the lowest level. Using the same slope on both sides of the reflection can give a negative diagonal entry at a single time $t/2$. Set $t=(2k+1)\pi/(rh_1)$. The lowest level contributes $-p_1e^{-h_1t}$ and the remaining levels contribute at most $(1-p_1)e^{-h_2t}$ in absolute value. The lowest level determines the sign once $(h_2-h_1)t>\log((1-p_1)/p_1)$. At the same complex times $z_j=(1+ir)t_j$, conjugating one argument makes $L(\bar z_i+z_j)$ the Gram matrix of the vectors $(\sqrt{p_\lambda}e^{-\lambda z_j})_\lambda$. Both pairings use the same actual zero spectrum.
 
