@@ -581,6 +581,24 @@ Conditioning on one coordinate gave $P_d+k_dw_d(x)$ with $w_d(x)=\operatorname{s
 
 The Fourier multiplier of $K_H$ is $(1-|n|/H)_+$. The book's six-prime Landau window leaves an error $O(T^{-3/4}\log T)$ per retained mode, and there are fewer than $(2H)^6$ such modes. Only the pure-axis frequencies $\pm n e_p$ give a prime power. On an odd depth every such event coefficient vanishes. At even depth the difference between the finite weighted sum and the stated series is $O(1/H)$ before multiplying by $k_d T/N(T)$, since $|\widehat w_d(n)|\le1$ and $\sum n p^{-n/2}<\infty$. The offset probability bound follows from $K_H(x)\ll1/(H\|x\|^2)$. Resolving the first correction for the sharp sign event with exactly zero offset requires finer boundary estimates. [Six-prime Landau window](ch03-s04-poisson-preparations-and-clock-readouts.md) · [Narrowing offsets and parity](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300103430)
 
+### Distinguishing two starting frames with one prime {#ou-six-prime-rational-seed-parity}
+
+Allow any nonzero rational quaternion ray $x$ as the start. For coordinate imaginary axes $e_i$ let $D_{ij}=1$ when the lines through $x^{-1}e_i x$ and $e_j$ are parallel or perpendicular, and zero otherwise. Write $r_i,c_i$ for the row and column sums. Use $a=(1+2(-1/2)^d)/12$. When only prime phase $z_p$ is fixed and the other five phases have their Haar law, the probability of equal directed arcs is $P_d(x)+k_p w_d(z_p)$. Here $P_d(x)$ is the Haar probability at this start. All six $k_p$ vanish at odd depth. At even depth, in the order $(2,3,5)$ for the left and $(7,11,13)$ for the right, they are
+$$
+ k_{L,i}=\frac{(-1)^{d/2}}{2^{d+1}}\,[1-a(1+r_i)],\qquad
+ k_{R,i}=\frac{(-1)^{d/2}}{2^{d+1}}\,[1-a(1+c_i)] .
+$$
+Each prime carries its own coefficient in the two Landau estimates above.
+
+To see this, use Fourier inversion on $A_4$. The one-dimensional characters retain their Haar-word expectations when the bits $b_1,\ldots,b_d$ on a single axis are fixed. The rotation representation supplies the matrix $2^{-d}(\prod b_j)J_i^d$, where $J_iv=e_i\times v$. At odd depth this matrix is skew-symmetric, so its two inversion terms at $g,g^{-1}$ cancel in every test invariant under inversion of the constrained endpoint. At even depth $J_i^d=(-1)^{d/2}(I-e_ie_i^T)$. The trace of a tetrahedral rotation on that plane is $2$ at identity, $-2$ at the half turn about $i$, and zero for all other elements. Since Fourier inversion gives the rotation character weight $3/12$, conditioning adds signed mass $2^{-d-1}(-1)^{d/2}\prod b_j$ at identity and removes it from the indicated half turn. A left half turn then accepts the identity and the $r_i$ compatible right half turns, each of mass $a$. It cannot share an axis with a third turn, since its conjugated coordinate axis has rational unit coordinates while a unit body diagonal has coordinates of absolute value $1/\sqrt3$. Exchanging sides gives the column sums.
+
+For $x=(1,2,2,4)$ the row sums are $(1,0,0)$ and the column sums $(0,1,0)$. Its conjugate $\bar x$ transposes $D$ and preserves the Haar baseline. Use uniform offsets on five primes and density $1+\cos(2\pi v)$ on prime two alone. At even depth the two order-$T/(2\pi N(T))$ coefficients then differ in absolute value by
+$$
+ \frac{a}{2^{d+1}}\,\frac2\pi\tan\!\frac{\pi}{2^{d+1}}\,
+ \frac{\log2}{\sqrt2}.
+$$
+This comparison assumes the two starting rays can be prepared and the six offsets controlled separately. [Rational seeds, quaternion enumeration and the prime-two comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300195599)
+
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
 `ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
