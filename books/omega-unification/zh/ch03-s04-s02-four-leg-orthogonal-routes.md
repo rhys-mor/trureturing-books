@@ -978,4 +978,20 @@ $$
 
 素数端也可标定这一速率。由 RH 下的配对零点乘积，$Z(b)=\xi'(1/2+b)/\xi(1/2+b)$ 等于归一化前带符号谱上各泊松核权重的总和。当 $s>0$ 且 $b=2\sqrt{s}$ 时，部分分式给出 $A(s)=4[1-aZ(b)/(bZ(a))]/(4s-a^2)$，在 $b=a$ 取连续值。当 $a=1/2$ 且 $s=9/16$ 时，素数项为绝对收敛的 $\sum_{m\ge2}\Lambda(m)/m^2$，给出 $\rho=156.83245740282573$ 和 $\kappa=\rho-9/16$，数值按所列精度舍入。[证明、有限时长无点击概率界与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296984808)
 
+### 高处零点何时影响首次点击？ {#ou-first-click-log-horizon}
+
+假设 RH，沿用上面的制备和重抽规则。置 $t=N\tau^2$、$L=\log(1/\tau)$。对任一满足 $t/L\to c\in(0,\infty)$ 的序列 $\tau\downarrow0$，直到第 $N$ 次试验结束仍未点击的概率具有指数
+$$
+\lim\frac{-\log S_N(\tau)}{t}=\min\{\kappa,\rho+2/c\},\qquad \rho A(\rho-\kappa)=1 .
+$$
+若 $\kappa>\rho$，转折发生在 $c_*=2/(\kappa-\rho)$。时长满足 $c\le c_*$ 时得到第一种迭代极限的速率 $\kappa$。延长到 $c>c_*$ 时，速率降为 $\rho+2/c$，随 $c$ 增大而趋于另一种迭代极限的速率 $\rho$。若 $\kappa\le\rho$，这些观测时长都给出 $\kappa$。取 $a=1/2$，在 $\rho=1,50$ 时临界比分别约为 $0.04021678,0.05351017$。例如固定 $\rho=1$，将 $c$ 从 $0.02$ 提高到 $0.10$，极限指数即从约 $50.73048$ 降为 $21$。这个比较采用同一套经标定的试验，只改变跟踪无点击状态的时长。
+
+置 $d_g^\tau=(1-q_g)/\tau^2$。固定 $D>0$，例外集合 $B=\{|\tau g|>\pi,\ d_g^\tau\le D\}$ 落在非零整数 $j$ 对应的 $2\pi j/\tau$ 附近，距离一致有界。由黎曼–冯·曼戈尔特计数，各带内按重数计至多有 $O_D(\log(2+|j|/\tau))$ 个零点，每个零点的泊松权重为 $O_a(\tau^2/j^2)$。求和得 $\delta=\mu(B)=O_{a,D}(\tau^2L)$。反过来，固定 $\epsilon>0$，在带 $|g-2\pi/\tau|<\epsilon$ 内，零点计数的主项为 $\epsilon L$ 量级，超过 RH 下的余项 $O(L/\log L)$。其中每个权重与 $\tau^2$ 同阶，故带内质量至少是 $\tau^2L$ 的一个正常数倍，且 $d_g^\tau\le\epsilon^2/4$。从带内出发并一直保留最初的零点，给出生存率下界，为 $\tau^2L(1-r)^{N-1}(1-\tau^2\epsilon^2/4)^N$ 的正常数倍。令 $\epsilon\downarrow0$，可知指数的上极限至多为 $\rho+2/c$。[RH 条件下的零点计数余项界](https://doi.org/10.1007/s00208-012-0876-z)
+
+另一个生存率下界来自固定有限集 $F$。令其包含一个最低零点高度，将单步算子压缩到 $F$，一旦离开该集合即计作损失。其最大本征值为 $1-\kappa_F\tau^2+o(\tau^2)$，其中 $\rho\mathbb E[\mathbf1_F/(\rho+d_g-\kappa_F)]=1$。对压缩算子 $T_F$，矩阵 $(I-T_F)/\tau^2$ 趋于相应的对角项减秩一项的生成元。其最低本征向量各分量均严格为正，正比于 $(\rho+d_g-\kappa_F)^{-1}$，与初态重叠的模平方因而有正下界。让有限集逐步扩张并穷尽所有高度，由标量方程得 $\kappa_F\downarrow\kappa$。所以指数的上极限也不超过 $\kappa$。
+
+求反向界时，若 $\kappa>\rho$，取 $\rho<k<\kappa$ 和 $D>k-\rho$。由主带内的单调性，在 $G=B^c$ 上 $d_g^\tau$ 的下界为 $\min(D,d_1-o(1))>k-\rho$。在 $z=1-k\tau^2$ 处，压缩到 $G$ 的秩一方程左端由支配收敛趋于 $\rho A(\rho-k)<1$。故该压缩算子的范数至多为 $1-k\tau^2$。在 $B$ 上范数至多为 $1-r+r\delta$，两空间间耦合的范数至多为 $r\sqrt\delta$。每一步分别估计两个空间内的范数，得到 $S_N$ 的上界，为这三个元素组成的对称矩阵的 $(N-1)$ 次幂在向量 $(1,\sqrt\delta)$ 上的二次型。
+
+两对角元之差至少为 $(k-\rho)\tau^2$。较大本征值至多为 $1-r+C\tau^2\delta$，其单位本征向量与该向量重叠的模平方为 $O(\delta)$。当 $\tau$ 充分小时，较小本征值为正且不超过 $1-k\tau^2$。故 $S_N\le C[e^{-k(N-1)\tau^2}+\delta e^{-(\rho-C\delta)(N-1)\tau^2}]$。代入 $\delta$ 的界，令 $k\uparrow\kappa$，便得到所述指数的下极限。若 $\kappa\le\rho$，则对每个 $0<k<\kappa$，整个对角谱的上端均低于 $1-k\tau^2$，且全空间的秩一方程左端趋于 $\rho A(\rho-k)<1$。此时同一范数界在全空间成立。[同时极限证明与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297358749)
+
 [回到恒速计时与平行输运实验。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
