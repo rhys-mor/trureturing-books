@@ -28,6 +28,10 @@ $$
 
 **一个固定的观察标架能交换两种次序吗？** 设 $R(w,x,y,z)=(w,x,y,-z)$。固定 $L$ 后，对每个 $s$ 都把 $Q_+(s)$ 送到 $Q_-(s)$ 的正向正交变换唯一，等于 $G_L=R(I-2nn^\mathsf{T})$，其中 $n=(\sin L,-\cos L,-\cos L,-\sin L)/\sqrt2$。正序弧满足 $w-z=\cos L$、$x+y=\sin L$，故落在 $n^\perp$ 内。它的两个端点线性无关，中点又有非零 $k$ 分量，因此这条弧张成整个超平面。超平面上的限制与行列式共同确定四个坐标上的作用。特别地，$G_L$ 将共同起点移动角距离 $\arccos(\cos^2 L)$。在 $L=\pi/2$ 时，$G(w,x,y,z)=(z,x,y,-w)$，以它共轭会置换原生的 64 个门址。独立公平抽选恒等或 $G$ 作用于正序端点，得到成对制备的端点律。单一确定标架会保持支撑的拓扑，而这里两种支撑分别是一条闭弧和两条仅在两端相接的弧。[整数实现与原生门置换](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320657691)
 
+`MODEL / ARGUED` 如果沿同一条太极 S 弧布置两台平面标尺，观察者还可以选择在哪里读数。设每台的两条主轴分别保留振幅 $1$ 与 $1/\sqrt2$，第二台相对第一台的有效角度为 $\theta$。比较一次投回与连续两次投回时，允许在两端分别等距换架。只记成功后的射线，两种操作对全部输入可重合的条件是 $\cos^2\theta=3\sqrt2-4$。把成功与失败也记下来，最小的最坏输入概率差是 $(3-\sqrt5)/4$，在 $\cos^2\theta=2\sqrt5-4$ 处达到。路径相同，改变记录项就改变了标尺要找的角度。[奇异值、旗标概率与可达角](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7326513304)
+
+在标尺上另装连续调制器，用素数 $p$ 把方向预置为 $\gamma\log p/2\pmod\pi$。沿 S 弧择取两个有序站点，标准 Hopf 水平搬运能再改变的角度遍及 $[-\alpha,\alpha]$，其中 $\alpha=\pi(1-1/\sqrt2)/2$。记上段两个目标在第一象限内的角为 $r,f$，且 $r>f$。预置角落入以 $\pm r$ 为中心、半宽 $\alpha$ 的两弧之一，就可择站达到射线目标。旗标目标同理。由冻结的经典 RH 和 Landau 显式公式，正零点的这些素数相位按重数等分布。两类实验可在同一零点预置下各择站点的极限比例是 $(4\alpha-2(r-f))/\pi\approx0.431431$。前 $1024$ 个正零点中，素数 $2$ 有 $495$ 个可供两类实验使用，素数 $3$ 有 $485$ 个，两根接线共用的有 $219$ 个。[相位弧长、联合密度与逐零点复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7326578741)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
