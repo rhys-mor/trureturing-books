@@ -136,6 +136,28 @@ $$
 
 若把实际谱限制到 $G\le T$ 后重新归一化，设遗漏质量为 $\tau_T=\Pr(G>T)$。每个正弦或余弦均值的误差至多 $2\tau_T$，故单次 $C_{12}$ 的误差至多 $5\tau_T$。若每次有向投影差另有绝对读数误差上界 $\varepsilon$，则 $D(h)-D(2h)$ 的总误差至多 $3(5\tau_T+\varepsilon)/(2h)$。取 $T=h^{-2}$ 与 $\varepsilon=o(h)$ 足以使这个上界趋于零，因为 $\tau_T=O(\log T/T)$。若要在固定非零 $h$ 处分辨两条谱，可用认证的纵坐标区间或计数中点根区间，加上显式的尾界，分别包住各自的有限步长读数，再检验所得区间是否相交。若要把这个比较交给离散卦门或实际仪器，还需给出旋转可达性、两种联合制备和有向投影的标定。
 
+### 从一个实读数分离两项素数幂权 {#ou-li-five-delay-prime-weights}
+
+`ARGUED` 沿用全正高度的第一 Li 律，令 $m(t)=F(t)+iS(t)$、$M=2+\gamma_E-\log(4\pi)$。对 $a>0$，若 $e^a$ 为素数幂，令 $J(a)=\Lambda(e^a)/(M e^{a/2})$，否则令 $J(a)=0$。记 $A=J(a)$、$B=J(2a)$。在相同时延下，协方差的正弦对角元为 $C(t)=[1-F(2t)]/2-S(t)^2$。取其对称差 $D(h)=C(a+h)+C(a-h)-2C(a)$，则
+
+$$
+B=-\lim_{h\downarrow0}\frac{D(h)}h,\qquad
+A=\frac{\pi}{2}\sqrt{-\lim_{h\downarrow0}
+\frac{D(2h)-2D(h)}{h^2\log^2h}} .
+$$
+
+为求两项系数，在各自中心附近取不含其他素数幂对数的小邻域。积分显式公式给出 $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$，其中 $f$ 实解析。正频率支撑确定正弦读数的 Hilbert 变换符号，得到 $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$，其中 $s$ 实解析。在局部积分中，将解析因子在 $h$ 处的值从分子中减去，余下的差商解析，正半区间上核 $1/[\pi(h-v)]$ 的积分产生对数。远处用减去常数项的核，其增量受可积的 $O(|v|^{-2})$ 控制。[余弦斜率跃量的显式公式](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)
+
+对称差中，倍时延的折点贡献 $-B\sinh h$，正弦平方中含 $S(a)h\log|h|$ 的奇项消失。两侧剩下的平方项相加，得
+
+$$
+D(h)=-Bh+h^2[-2(A/\pi)^2\log^2h+c_1\log h+c_0]+O(h^3).
+$$
+
+将 $h$ 加倍再减去原式的两倍，最高对数项的系数变为 $-4(A/\pi)^2$。由于 $A\ge0$，取正平方根即可恢复其值。若 $a=\log(p^k)/2$，则 $B=\log p/(M p^{k/2})$。奇数 $k$ 给出 $A=0$，偶数 $k$ 给出 $A=\log p/(M p^{k/4})$。在 $a=\log2$ 处，第二个极限约为 $-45.6308527023$。
+
+若五次实读数各有绝对误差至多 $\eta$，则 $D(2h)-2D(h)$ 的误差至多为 $12\eta$，故 $\eta=o(h^2\log^2h)$ 足以保留两个极限。将高度截在 $G\le H$ 并重新归一化，每个协方差读数的变化至多为 $6\Pr(G>H)$。Li 尾质量为 $O(\log H/H)$，因此可取 $H=h^{-3}$。固定高度截断产生光滑三角和，其局部差分无法读出上述非零极限。[五时延展开与算例复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296011339)
+
 ## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height-proof}
 
 `ARGUED` 由 [@thm-ou-ch03-imported-rh]，按解析重数等权抽取一个正零点纵坐标 $0<\gamma\le T$，整条路线共用这个纵坐标。未圆滑的有理闭路对与已固定的圆角闭路对使用相同的首素数相位 $x=\gamma\log 2/(2\pi)\bmod 1$，记其分布为 $\nu_T$。第 $j$ 步从 $j=0$ 起计，$\cos(2\pi 2^j x)\ge0$ 时选 $g$，为负时选 $h$。[同钟闭路的二元选择](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)

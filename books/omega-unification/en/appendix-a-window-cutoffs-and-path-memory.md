@@ -136,6 +136,28 @@ At $h=2^{-8},2^{-12}$ this contribution is approximately $-2.37252810,-2.3412466
 
 If the actual spectrum is restricted to $G\le T$ and renormalized, let $\tau_T=\Pr(G>T)$ be the omitted mass. Each sine or cosine mean changes by at most $2\tau_T$, giving a single $C_{12}$ error at most $5\tau_T$. If each signed projection difference also has absolute readout error at most $\varepsilon$, the total error in $D(h)-D(2h)$ is at most $3(5\tau_T+\varepsilon)/(2h)$. Taking $T=h^{-2}$ and $\varepsilon=o(h)$ suffices for this bound to vanish, since $\tau_T=O(\log T/T)$. To distinguish the two spectra at a fixed nonzero $h$, enclose each finite-step reading using certified ordinate intervals or intervals for the midpoint roots plus an explicit tail bound, and test whether the intervals are disjoint. Implementing the comparison with the discrete hexagram gates or a physical instrument also requires reachability of the rotations, both joint preparations, and calibration of the signed projection.
 
+### Separating two prime-power weights with one real reading {#ou-li-five-delay-prime-weights}
+
+`ARGUED` Use the full positive-height first Li law, with $m(t)=F(t)+iS(t)$ and $M=2+\gamma_E-\log(4\pi)$. For $a>0$ set $J(a)=\Lambda(e^a)/(M e^{a/2})$ if $e^a$ is a prime power, and $J(a)=0$ otherwise. Put $A=J(a)$ and $B=J(2a)$. At equal delays the sine diagonal entry of the covariance is $C(t)=[1-F(2t)]/2-S(t)^2$. Its symmetric difference $D(h)=C(a+h)+C(a-h)-2C(a)$ gives
+
+$$
+B=-\lim_{h\downarrow0}\frac{D(h)}h,\qquad
+A=\frac{\pi}{2}\sqrt{-\lim_{h\downarrow0}
+\frac{D(2h)-2D(h)}{h^2\log^2h}} .
+$$
+
+To obtain both coefficients, work near each center in an interval containing no other prime-power logarithm. The integrated explicit formula gives $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$ for real analytic $f$. Positive frequency support fixes the sign in the Hilbert transform for the sine reading, giving $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$ with real analytic $s$. Subtract the value of the analytic factor at $h$ in the numerator of the local integral. The remaining divided difference is analytic, and integrating the kernel $1/[\pi(h-v)]$ on a positive half-interval supplies the logarithm. In the far part, subtracting the constant term of the kernel gives an increment with integrable bound $O(|v|^{-2})$. [Explicit formula for the cosine slope jump](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)
+
+In the symmetric difference the doubled-delay knot contributes $-B\sinh h$. The odd term involving $S(a)h\log|h|$ in the squared sine mean cancels. Adding the squares from the two sides gives
+
+$$
+D(h)=-Bh+h^2[-2(A/\pi)^2\log^2h+c_1\log h+c_0]+O(h^3).
+$$
+
+Doubling $h$ and subtracting twice the original expression changes the leading logarithmic coefficient to $-4(A/\pi)^2$. Since $A\ge0$, the positive square root recovers the weight. If $a=\log(p^k)/2$, then $B=\log p/(M p^{k/2})$. Odd $k$ gives $A=0$ and even $k$ gives $A=\log p/(M p^{k/4})$. At $a=\log2$ the second limit is approximately $-45.6308527023$.
+
+If each of the five real readings has absolute error at most $\eta$, the error in $D(2h)-2D(h)$ is at most $12\eta$. Thus $\eta=o(h^2\log^2h)$ suffices to preserve both limits. Cutting off at $G\le H$ and renormalizing changes each covariance reading by at most $6\Pr(G>H)$. The Li tail mass is $O(\log H/H)$, so $H=h^{-3}$ suffices. A fixed height cutoff gives a smooth trigonometric sum whose local differences lose the nonzero limits above. [Five-delay expansion and numerical example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296011339)
+
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height-proof}
 
 `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Draw one positive zero ordinate $0<\gamma\le T$ with equal weight per analytic multiplicity and use it for the entire route. The unrounded rational pair and the fixed rounded pair use the same first-prime phase $x=\gamma\log 2/(2\pi)\bmod 1$. Write $\nu_T$ for its law. At step $j$, starting with $j=0$, select $g$ when $\cos(2\pi 2^j x)\ge0$ and $h$ when it is negative. [Binary selection of the same-clock loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
