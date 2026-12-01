@@ -151,20 +151,17 @@ $$
 
 ## 给出修正交叉核的四维铰链作用 {#ou-regge-ten-sheet-action}
 
-`ARGUED` 手工推导。`NUM` 有限精确算术证书覆盖 150 个铰链、180 个边变量的星形枚举、1800 个精确导数系数与有限盒矩阵。
+§ARGUED§ 手工推导。§NUM§ 有限盒矩阵由精确算术计算。
 
-在平坦度规 $I-\mathbf1\mathbf1^\mathsf T/5$ 的四维链式剖分上，取各边的平方长度为变量。在格点 $p$，从五个方向中任选一对 $a,b$，其中 $v_1,\ldots,v_4$ 为坐标步长，$v_5=-\sum_{i=1}^4v_i$。对顶点为 $p,p+r,p+s$ 的三角铰链，若 $\det[a,b,r,s]\ne0$，便将其纳入该生成元平面的横向铰链集合。每个顶点的星形邻域中有 150 个铰链，筛选后有 36 个铰链各邻接四个四单纯形，另有 18 个各邻接六个。取每个铰链的 $\varepsilon_h$ 为 $2\pi$ 减去各相邻单纯形在其上的四维内二面角之和。用这些角亏的加权和定义修正项。
+在平坦度规 $I-\mathbf1\mathbf1^\mathsf T/5$ 的四维链式剖分上，取各边的平方长度为变量。对格点 $p$ 和五个生成方向中的任意一对 $a,b$，记 $Z_{ab}(p)$ 为第一轨的横向铰链角亏加权和。截面曲率的构造给出了横向铰链的筛选、权重及 $Z_{ab}$ 在平坦背景上的导数行和基点。[第一轨的横向铰链与导数行](https://github.com/the-omega-institute/trureturing-books/blob/d9f82b99f52f01e59cea9c4d529e5171987e5bec/books/omega-unification/zh/appendix-a-regge-stability.md#L60-L77)
 
 $$
-\begin{aligned}
-Z_{ab}(p)&=\frac16\sum_{h\ {\rm four\text{-}valent}}\varepsilon_h+\frac{\sqrt3}{9}\sum_{h\ {\rm six\text{-}valent}}\varepsilon_h,\\
-S_{\rm hinge}&=\frac1{20}\sum_{p,a<b}Z_{ab}(p)^2.
-\end{aligned}
+S_{\rm hinge}=\frac1{20}\sum_{p,a<b}Z_{ab}(p)^2.
 $$
 
-内层两个和分别遍历入选的四价与六价横向铰链。所有量都由非退化欧氏单纯形的边长和固定的邻接关系定义。五个单纯形方向的排列与整体变号保持横向性及邻接数，因此作用具有 $S_5\times C_2$ 的全部 240 个对称。局部平坦的四维实现上，各铰链角亏都为零。
+所有量都由非退化欧氏单纯形的边长和固定的邻接关系定义。五个单纯形方向的排列与整体变号保持横向性及邻接数，因此作用具有 $S_5\times C_2$ 的全部 240 个对称。局部平坦的四维实现上，各铰链角亏都为零。
 
-记 $h_e$ 为步长 $e$ 的平方边长变分，平移差分为 $D_a=T_a-I$，置 $L_{ab}h=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$。在平坦背景上，$\delta Z_{ab}(p)=(L_{ab}h)(p-a-b)$。验证时，先用余弦定理由单纯形一个顶点发出的四条边构成 Gram 矩阵 $G$。五个重心坐标的梯度给出各面的法向，其内积由 $G^{-1}$ 计算。对归一化内积求导可得二面角的导数。对顶点星形邻域的 120 个四单纯形汇总，十行与 180 个独立边坐标的 1800 个系数逐项精确相同。由于 $Z_{ab}$ 在背景上为零，$S_{\rm hinge}$ 的 Hessian 为 $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$。每行都消去顶点位移。代入 $h_e=2D_e\langle e,\xi\rangle$ 后，只余 $2D_aD_bD_{a+b}$ 作用于 $(a+b)-a-b$ 与 $\xi$ 的内积。[顶点星形邻域枚举与导数核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
+以边的起点 $p$ 为基点，记 $h_e(p)=\delta\ell^2_{p,p+e}$，故 $h_{-e}(p)=h_e(p-e)$。令 $T_e f(p)=f(p+e)$、$D_e=T_e-I$。由于 $Z_{ab}$ 在背景上为零，且平移不改变平方和，$S_{\rm hinge}$ 的 Hessian 为 $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$。每行都消去顶点位移。代入 $h_e=2D_e\langle e,\xi\rangle$ 后，只余 $2D_aD_bD_{a+b}$ 作用于 $(a+b)-a-b$ 与 $\xi$ 的内积。
 
 另一个非线性实现使用三角片的内禀角。生成元片内的六点邻环为 $a,a+b,b,-a,-a-b,-b$，记 $\kappa_{ab}$ 为 $2\pi$ 减去环中央顶点的六个三角形内角之和。三角形在平坦背景的面积为 $A=\sqrt{15}/10$。相差一个平移后有 $4A\,\delta\kappa_{ab}=L_{ab}h$，因此 $(3/25)\sum_{p,a<b}\kappa_{ab}(p)^2$ 给出与 $S_{\rm hinge}$ 相同的平坦背景 Hessian。三角片在平坦环境中弯折时，其内角可以改变，而铰链构造在这一变形过程中始终为零。[六个内禀角与十行的对称性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 
@@ -179,7 +176,7 @@ $$
 \end{aligned}
 $$
 
-两个投影源都规范不变。源所用的边的端点均在 $0\le n\le4$，包括接到固定切片 $n=0$ 和 $n=4$ 的边，每条边的中点都满足 $0<n<4$。若要求每条边的两个端点都严格位于固定切片之间，则该盒上两个混合扇区的规范不变线性源空间维数都为零。站点反射 $\Theta_\pi\colon x\mapsto-\pi x$ 交换两个扇区，其中 $\pi$ 分别取 $(13)(24)$ 和 $(14)(23)$。每个单扇区的反射自配对都为零。第一个反射的两个非对角元均为 $-18669775/72300592$，第二个反射的两个非对角元均为 $+18669775/72300592$。因此相应的 $F_A+F_B$ 和 $F_A-F_B$ 的反射配对均为 $-18669775/36150296$。凡在该盒上保留这一混合扇区协方差的全高斯处方，在这两种反射下都不满足反射正性。双偶扇区的正、负、零惯性为 $(94,2,32)$。这两个负模使未作围道旋转的完整投影高斯权在位移商空间上也无法归一化。[有限盒重放](https://github.com/the-omega-institute/trureturing-experiments/blob/0987c3cc83f40918fedaa72d271eab91cb526646/experiments/ch39-omega-research/replay/ch39-cross-branch-reflection-classification.py) · [固定版本的向量扇区依赖](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py) · [有限盒精确矩阵与反射见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
+两个投影源都规范不变。源所用的边的端点均在 $0\le n\le4$，包括接到固定切片 $n=0$ 和 $n=4$ 的边，每条边的中点都满足 $0<n<4$。若要求每条边的两个端点都严格位于固定切片之间，则该盒上两个混合扇区的规范不变线性源空间维数都为零。站点反射 $\Theta_\pi\colon x\mapsto-\pi x$ 交换两个扇区，其中 $\pi$ 分别取 $(13)(24)$ 和 $(14)(23)$。每个单扇区的反射自配对都为零。第一个反射的两个非对角元均为 $-18669775/72300592$，第二个反射的两个非对角元均为 $+18669775/72300592$。因此相应的 $F_A+F_B$ 和 $F_A-F_B$ 的反射配对均为 $-18669775/36150296$。凡在该盒上保留这一混合扇区协方差的全高斯处方，在这两种反射下都不满足反射正性。双偶扇区的正、负、零惯性为 $(94,2,32)$。这两个负模使未作围道旋转的完整投影高斯权在位移商空间上也无法归一化。评论中的 `box_check` 在裸向量矩阵上加入铰链项，以 `-2*abs(r)` 输出修正后的组合见证，其中 `r` 为一个非对角配对。裸模板与位移商空间计算由固定版本的向量扇区脚本及其依赖提供。[修正混合扇区复算 `box_check`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058) · [裸向量模板与位移商空间](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py) · [标量棋盘格反射分类复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0987c3cc83f40918fedaa72d271eab91cb526646/experiments/ch39-omega-research/replay/ch39-cross-branch-reflection-classification.py)
 
 ## 带符号的周期输运与临界雷吉–希格斯体积 {#ou-regge-central-period-signs}
 
