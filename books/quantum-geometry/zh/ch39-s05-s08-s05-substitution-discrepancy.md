@@ -412,7 +412,47 @@ $$
 
 其中精确长度的上极限由 $E(m)\le R(m)$ 从上方控制，并沿 $m=\ell_n$ 达到。
 
-这些峰值之间的逐长度下界仍是开放问题。见 [@prob-ch39-p2e-tribonacci-exact-length-lower-bound]。
+**手工推导。** 峰值之间，几乎所有长度也有对数平方下界。对每个固定的 $0<c<4/(8\log\beta)^2$，存在 $\delta>0$，使当整数 $M\to\infty$ 时，
+
+$$
+\#\{m\in\mathbb N:m\le M,\ E(m)<c(\log(m+2))^2\}
+=O_c(M^{1-\delta}).
+$$
+
+取 $\eta=\sigma^8=\tau^2$，记 $H_j=|\eta^j(A)|=\ell_{2j}$。展开八步替代可得三个像长为 $149,125,81$，且 $\eta(A),\eta(B),\eta(C)$ 的前八个字母均为 $ABACABAA$。从上面的公式可知，各 $j$ 层完整块的电荷分别为 $2,1,-4j$，块长均为奇数。对固定的 $\eta^j(X)$，在整数偏移 $0\le t<|\eta^j(X)|$ 中均匀抽取一个，记局部前缀电荷（即 $S(t)$）的均值为 $\mu_j(X)$，令 $B_j=\max_X|\mu_j(X)|$。
+
+将 $\eta(X)$ 写成 $Y_0Y_1\cdots$。在剩余层数为 $j\ge1$ 时，抽中的偏移落在第 $i$ 个子块的概率为 $p_i=|\eta^{j-1}(Y_i)|/|\eta^j(X)|$，给定该子块后，块内偏移仍为均匀分布。记前 $i$ 个完整子块的交替电荷为 $g_i$，则 $|g_i|\le596j$。由于每个子块均为奇长，局部前缀电荷为 $g_i+(-1)^iS(t')$，其中 $t'$ 是子块内的偏移。第 $0$、$7$ 个子块都是 $A$ 型，概率相等且至少为 $1/149$，因为 $|\eta^j(X)|\le149H_{j-1}$。这两个子块的均值项以相反的符号抵消，故
+
+$$
+\begin{aligned}
+\mu_j(X)&=\sum_i p_i\bigl(g_i+(-1)^i\mu_{j-1}(Y_i)\bigr),\\
+B_j&\le596j+(1-2/149)B_{j-1}.
+\end{aligned}
+$$
+
+从 $B_0=0$ 归纳得 $B_j=O(j)$。从第 $k$ 层开始逐层揭示子块编号，前缀电荷的条件期望构成 Doob 鞅。揭示剩余 $j$ 层中的第一个编号时，条件期望的改变量等于 $g_i+(-1)^i\mu_{j-1}(Y_i)-\mu_j(X)$ 乘以前面层数传下来的符号。因此其绝对值至多为 $C_0j$（$C_0$ 为绝对常数）。到零层时偏移只能是零，鞅终值就是实际抽中的前缀电荷。Azuma–Hoeffding 不等式对这个有限鞅给出偏离初值至少 $a>0$ 的双尾概率上界 $2\exp(-a^2/(2\sum_{j=1}^k(C_0j)^2))$。[Azuma, *Weighted sums of certain dependent random variables* (1967)](https://doi.org/10.2748/tmj/1178243286)
+
+对任意固定 $\varepsilon>0$，充分大的 $k$ 满足 $B_k\le\varepsilon k^2/2$。取 $a=\varepsilon k^2/2$，并用 $\sum_{j=1}^k j^2\le k^3$，将概率乘以块长（至多 $H_k$），可知每种 $k$ 层块中满足 $|S(t)|>\varepsilon k^2$ 的偏移数至多为 $O_\varepsilon(H_ke^{-\gamma_\varepsilon k})$，其中 $\gamma_\varepsilon=\varepsilon^2/(8C_0^2)>0$。这是均匀抽样对有限个实际偏移的计数。
+
+再用前面构造的前缀对固定两个起点 $u=|U_{2k-1}|$、$v=|U_{2k}|$（$k\ge1$）。由 $q_n$ 的公式及 $U_n$ 的递推得
+
+$$
+S(u)-S(v)=8k(k+1),\qquad v-u=|\eta^k(C)|.
+$$
+
+对于每个 $m\ge0$，两个长度为 $m$ 的实际区段的绝对电荷分别为 $|S(u+m)-S(u)|$ 与 $|S(v+m)-S(v)|$。相减并用三角不等式得
+
+$$
+2E(m)\ge8k(k+1)-|S(v+m)-S(u+m)|.
+$$
+
+按 $W=\eta^k(W)$ 分块。前面已证明 $C$ 块最短，且 $2|\eta^k(C)|>H_k$。把边界点归入后一块，则相距最短块长的 $u+m$、$v+m$ 必落在同一块或相邻两块中。两端点所在块的起点处，全局前缀电荷之差的绝对值至多为 $4k$。又当 $0\le m\le M\le H_k$ 时，每个平移端点至多访问三个块（两个完整中间块的总长已经大于 $H_k$），且访问同一块时偏移互不相同。因此，除去总数为 $O_\varepsilon(H_ke^{-\gamma_\varepsilon k})$ 的长度，其两个端点的局部前缀电荷绝对值均至多为 $\varepsilon k^2$。恢复两端的全局奇偶符号并计入块起点之差，得到
+
+$$
+2E(m)\ge8k(k+1)-2\varepsilon k^2-O(k).
+$$
+
+对 $M\ge2$，取满足 $H_k\ge M$ 的最小 $k$。于是 $M\le H_k<149M$，并由上面的长度递推知 $\log H_k=8k\log\beta+O(1)$。选 $\varepsilon>0$ 使 $c(8\log\beta)^2<4-\varepsilon$。充分大的 $M$ 下，对上述未被除去的所有 $m\le M$，有 $E(m)\ge(4-\varepsilon)k^2-O(k)\ge c(\log(m+2))^2$。取 $\delta=\min\{1/2,\gamma_\varepsilon/(8\log\beta)\}>0$，异常长度数便为 $O_c(M^{1-\delta})$。这里的随机性仅用于计数块内偏移，得到的是固定实际词的确定长度集合。见 [@prob-ch39-p2e-tribonacci-exact-length-lower-bound]。
 
 $m_n$ 是键序列的前缀长度，不能直接等同于前面指定的偶数格点数 $N_j$。
 
@@ -422,9 +462,9 @@ Adamczewski，*Symbolic discrepancy and self-similar dynamics*（[10.5802/aif.20
 
 Hermisson 对多字母替代的边缘重整化特征值与无穷动力学指数的讨论（[10.1088/0305-4470/33/1/304](https://doi.org/10.1088/0305-4470/33/1/304)，[arXiv:cond-mat/9808238](https://arxiv.org/abs/cond-mat/9808238)，第 11 页）没有在该处给出本字的特定标度。Hida 的 Fibonacci XXZ 分析（[10.1143/JPSJ.73.2296](https://doi.org/10.1143/JPSJ.73.2296)，[arXiv:cond-mat/0404606v2](https://arxiv.org/abs/cond-mat/0404606v2)）中，式 (38) 的 $\Delta E\sim\exp[-\kappa(\log N)^2]$ 属于强弱耦合分离下的相互作用各向同性模型的微扰重整化；式 (28) 的自由 XY 情形给出的是有限指数幂律 $\Delta E\sim N^{-z}$。这些结论不替代对本链实际有限矩阵、端点、奇偶截断与所求谱量的核对。
 
-[@thm-ch39-p2e-tribonacci-prefix-log-refutation] 排除了把该统一对数区段界当作逆矩阵估计前提的路线。[@thm-ch39-p2e-tribonacci-uniform-log-squared] 提供的是实际词上、对起点一致的交替电荷控制；结合前面的有限乘积恒等式，它可作为分析跃迁比值的组合输入。用实际奇数重复窗口估计完整逆矩阵的质量，可得指定前缀的参数一致界 $73728/N_j$。见 [@ex-ch39-p2e-tribonacci-prefix-rate]。对任意起点，双对角逆把谱距离联系到链内从局部偶数键起始的奇长区段的最大带符号交替电荷。对固定 $0<\rho<1$，其锐渐近式表明零能谱距离衰减快于任意反幂。这里允许选择链内区段的长度，而上文的 $E(m)$ 先固定精确长度 $m$。见 [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]。半填充时，[@rem-ch39-p2e-tribonacci-half-filled-interval] 用交替电荷界控制偶数区间的局部逆矩阵，再估计全链负能投影的空间压缩，得到区间熵的对数平方上界。该链的空间切口与内部窗的关系仍须建立。半填充熵的无界性与精确增长阶仍见 [@prob-ch39-p2e-fractal-horizon]。
+[@thm-ch39-p2e-tribonacci-prefix-log-refutation] 排除了把该统一对数区段界当作逆矩阵估计前提的路线。[@thm-ch39-p2e-tribonacci-uniform-log-squared] 提供的是实际词上、对起点一致的交替电荷控制；结合前面的有限乘积恒等式，它可作为分析跃迁比值的组合输入。用实际奇数重复窗口估计完整逆矩阵的质量，可得指定前缀的参数一致界 $73728/N_j$。见 [@ex-ch39-p2e-tribonacci-prefix-rate]。对任意起点，双对角逆把谱距离联系到链内从局部偶数键起始的奇长区段的最大带符号交替电荷。对固定 $0<\rho<1$，其锐渐近式表明零能谱距离衰减快于任意反幂。这里允许选择链内区段的长度，而上文的 $E(m)$ 先固定精确长度 $m$。见 [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]。半填充时，[@rem-ch39-p2e-tribonacci-half-filled-interval] 用交替电荷界控制偶数区间的局部逆矩阵，再估计全链负能投影的空间压缩，得到区间熵的对数平方上界。该链的空间切口与内部窗的关系仍须建立。对每个固定阈值，在 $2n$ 个格点的半填充链中，中点熵超过该阈值的半链长 $n$ 占自然密度一，且对起点一致。中点熵的精确增长阶及其是否沿全体长度趋于无穷仍见 [@prob-ch39-p2e-fractal-horizon]。
 :::
 
 ::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="实际 Tribonacci 词的逐长度交替电荷下界"}
-对本节的实际 Tribonacci 词 $W$ 和权重 $w$，令 $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$。是否存在 $c>0$ 与 $m_\ast\in\mathbb N$，使每个 $m\ge m_\ast$ 都满足 $E(m)\ge c(\log(m+2))^2$？[上游问题](https://github.com/the-omega-institute/trureturing/issues/30692)
+对本节的实际 Tribonacci 词 $W$ 和权重 $w$，令 $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$。是否存在 $c>0$ 与 $m_\ast\in\mathbb N$，使每个 $m\ge m_\ast$ 都满足 $E(m)\ge c(\log(m+2))^2$？上面的幂次节省计数仍允许异常长度集合无限，因而逐长度问题尚未解决。[上游问题](https://github.com/the-omega-institute/trureturing/issues/30692)
 :::
