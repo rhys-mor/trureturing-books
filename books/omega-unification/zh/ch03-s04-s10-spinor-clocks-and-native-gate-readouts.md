@@ -392,7 +392,9 @@ $$
 
 制备决定这个作用显出哪个速率。对任意 $\alpha>0$，归一态 $\Psi_\alpha=\sqrt\alpha\,U^{(\alpha-1)/2}\Psi$ 的逐点平方范数给出的密度为 $\alpha u^{\alpha-1}\,du$。在同一流下读取它返回自身两个相位分量的概率，得到 $d_{2\alpha/K}$。也可取 $n$ 个独立且逐点范数恒定的 Haar 寄存器，读出首个到时 $h_n=\min_j h(q_j)$，其尾概率为 $e^{-2nt/K}$。用 $\exp(is h_n)$ 旋转第一个自旋子保持乘积 Haar 测度，计入全部制备即得到 $d_{2n/K}$。
 
-若系统提供自伴频率生成元 $H$，则可相干施加 $e^{ih(q)H}$，并把按 Haar 测度制备的常数辅助态投影回常数子空间。由谱定理，成功分支的算符为 $A(A-iH)^{-1}$，概率算符为 $A^2(A^2+H^2)^{-1}$。从物理 $H$ 得到黎曼零点频率仍需独立论证。[证明与源文约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308552002) · [有限逼近及在零点纵标上所需的时延](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308176499)
+若系统提供自伴频率生成元 $H$，则可相干施加 $e^{ih(q)H}$，并把按 Haar 测度制备的常数辅助态投影回常数子空间。由谱定理，成功分支的算符为 $A(A-iH)^{-1}$，概率算符为 $A^2(A^2+H^2)^{-1}$。从物理 $H$ 得到黎曼零点频率仍需独立论证。[证明与源文约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308552002) · [有限逼近及在零点纵标上所需的时延](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308728133)
+
+书中已在对非零钟差 $\Delta$ 取 $A=(\lambda|\Delta|)^{-1}$，在经典指数增益模型中得到比特均值 $(1-d_A(\gamma))/2$，并在中心化的拉普拉斯相位平均中得到 $d_A$。这里的 Hopf 实验以一次相干投影的概率给出 $d_A$。[指数增益](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/appendix-a-rational-orthogonal-gates.md#L183) · [拉普拉斯相位均值](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch12-shared-arithmetic-clock.md#L60)
 
 **有限时延寄存器。** 对任意 $k$ 个预先指定的正频率，至多 $2k+1$ 个平面寄存器便足以精确匹配全部复振幅。对曲线 $t\mapsto(\cos\gamma_jt,\sin\gamma_jt)_{j=1}^k$ 取指数分布下的期望。如果某个真支撑超平面通过这个期望，则相应仿射泛函在曲线上处处非负，对严格正密度的积分为零，故在整条曲线上为零，与真支撑相矛盾。该期望属于凸包的相对内部，因而由 Carathéodory 定理可以在实际有限时延上取正权重。设计时可针对给定的有限谱选择这些时延。对 $T>0$ 和 $0<\eta<1$，另有一种与谱无关的网格，只需至多 $1+\lceil2T\log(8/\eta)/(A\eta)\rceil$ 个平面，就能使整个 $|\gamma|\le T$ 上的概率绝对误差至多为 $\eta$。把指数时延截在 $L$，再取间距至多 $\delta$ 的最近网格点，可将误差界为 $4e^{-AL}+T\delta$。
 
@@ -402,4 +404,4 @@ $$
 \tau\ge\frac{k\log2-\log(2+(1+2R/A)^2)}{2(A+2R)}.
 $$
 
-由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，由书中的固定频率 Landau 估计，在计重数的正零点纵标上，平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
+由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，在书中所用的临界线前提下，带高度截断的 Landau 估计给出每个固定非零频率的相位和界 $O_\lambda(T)$，其中包括素数幂共振。除以量级为 $T\log T$ 的计重数正纵标总数，便得平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[已有的时钟分割论证](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](appendix-c.md#尖截断的陆道和)
