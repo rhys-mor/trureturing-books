@@ -349,3 +349,11 @@ $\xi$ 足够小时，下端控制损失，给出 $\sqrt{8\xi}+O(\xi^{3/2})$。�
 若共同钟已独立测得，保真度也确定无序分段。固定 $w$，记 $s_w=\sqrt w$、$A_w=2(1+w)$。$u,v$ 是乘积为 $w$、和为 $1+w-A_w\delta$ 的两根。令 $q=\delta_{\max}-\delta$，则失衡幅度为 $|u-v|=\sqrt{4s_w A_w q+A_w^2q^2}$。其斜率在正 $q$ 区间递减，所以误差为 $\xi$ 时，最宽的相容失衡区间从平衡端点开始。记 $d=\min(2\xi,\delta_{\max})$，则失衡幅度的精确极小极大误差是 $\sqrt{4s_w A_w d+A_w^2d^2}/2$。这给出两腿接近平衡程度的锐平方根证书。交换两腿标签保持两个报告标量。
 
 对上述 Cayley 重叠 $w_\gamma$，连续标定满足 $d\tau_\gamma/d\gamma=-1/[\gamma(4\gamma^2+1)]$。沿标定曲线，有符号正弦的导数为 $-1/(8\gamma^3)+O(\gamma^{-5})$，保真度的导数为 $-1/(256\gamma^5)+O(\gamma^{-7})$。所以固定大的 $\gamma$，对原始读数的无穷小误差，虚部的局部反演增益分别渐近于 $8\gamma^3$、$256\gamma^5$。这些导数增益针对指定的连续标定，谱标签把可用虚部限制在零点集合中。
+
+## 限制在一条大圆时，哪些三点读数仍可见？ {#ou-great-circle-three-point-orders}
+
+`ARGUED` 当三个端点都在同一条大圆上时，实 Bargmann 乘积的平均值已由三个成对边缘确定。仍可在同次试验读三边的实保真度 $\kappa_{ij}=\cos^2(\theta_i-\theta_j)$，记录 $O=\prod_{i<j}(1-\kappa_{ij})$。若三条边各用一次给定端点后独立的保真度测验，则 $EO$ 就是三次全部失败的概率。这个读数不必指定哪一个端点特殊，也不必知道圆弧中心。三项 $\cos(2\theta_i+2\theta_j-4\theta_k)$ 的循环平均等于 $(16/3)O$ 加上只依赖两点的项。
+
+以半长为 $r$ 的弧上三个独立均匀端点作参考，对三项谐波的平均逐坐标中心化并用其上确界归一。取正负两种倾斜密度，强度 $0<c<1$，三组成对边缘均保持原样。全失败率分别为 $(8+c)r^6/45+O(r^8)$ 和 $(8-c)r^6/45+O(r^8)$，两率之比趋于 $(8+c)/(8-c)$。对于保持交换、共同转动与反射对称的固定光滑读数，低于六阶的项都由成对边缘决定。若制备之初选定一个端点，可保留四阶三点项。在已可交换的制备上事后指定端点，两种读法的期望仍与循环平均一致。[圆弧上的三体谐波、锐六阶与读数比](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313124445)
+
+在预先指定端点的实验中，制备时让首两点对称，并给第三点一个固定角色。参考角独立均匀分布于 $[-r,r]$，其中 $0<r\le\pi/8$。令 $m=\sin(4r)/(4r)$、$U(t)=\sin(2t)/\sin(2r)$、$V(t)=(m-\cos(4t))/(1-\cos(4r))$。由于 $U,V$ 均值均为零，密度 $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ 保持每一组两点边缘。令 $d_{ij}=2\kappa_{ij}-1$，用同组三点的三个平方重叠可读得 $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$。两种制备的 $H$ 均值相差 $(256c/405)r^4+O(cr^6)$。共同转动整段圆弧保持 $H$。 [指定端点的制备与有限半径计算](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)

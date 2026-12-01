@@ -160,6 +160,12 @@ $$
 
 接续阅读[复算脚本与证书索引](appendix-a.md#sec-ou-appa-script-index)。
 
+### 零点平方倒数权重下的四个味窗口 {#ou-ch12-residue-native-count}
+
+以概率 $\gamma^{-2}/S_2$ 抽取共同正零点纵坐标，其中 $S_2=\sum_{\gamma>0}\gamma^{-2}$ 按重数求和。在这个纵坐标上独立测量原生六三角形干涉仪 $1689$ 次，只接受恰有十次相消输出的试验。在标定的正 Yukawa 分支上，这一规则在均匀相位极限中达到四窗。按零点平方倒数抽样时，粲、奇异夸克跃迁模的均方根仍在各自窗口内，分别位于 $(0.04183023655,0.04183023809)$ 与 $(0.22501109523,0.22501110304)$。上夸克跃迁模的均方根位于 $(0.00372507350,0.00372509358)$，有符号 CP 均值位于 $(0.00003036430260,0.00003036459936)$，分别低于下端点 $0.003731$ 与 $0.00003079$。接受概率介于 $0.00055880589$ 与 $0.00055880826$ 之间。[均匀相位下的原生计数器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259) · [平方倒数权重的区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
+
+这四个读数可以用素数幂算出。取 $\omega=|\theta_{724}-\theta_{804}|$，使用临界线定理，在 Suzuki 公式中配对正负零点纵坐标，得到 $\mathbb E\cos(k\omega\gamma)=1-\Psi(k\omega)/(2S_2)$，其中 $S_2=\xi''(1/2)/(2\xi(1/2))$。对 $t\ge0$，$\Psi(t)$ 的素数幂项为 $-\sum_{n\le e^t}\Lambda(n)(t-\log n)/\sqrt n$，其余各项都是 $t$ 的显式函数。保留 $224$ 阶谐波只需计入不超过 $260813$ 的素数幂。计数权重与每个模平方近似式的乘积次数至多为 $1696$，精确的有限傅里叶求和可以给出余下三角级数的整体界。有符号 CP 读数的无限余项由解析带估计控制。壳层、接受计数和标定全部固定时，抽样规律的变化仍会改变可测读数。[Suzuki 定理 1.1 与式 (1.1)](https://doi.org/10.1112/jlms.12785) · [傅里叶与素数幂复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
