@@ -86,6 +86,8 @@ Even allowing the four entries to vary independently throughout their displayed 
 
 Selecting a physical zero from the unbounded sequence requires a criterion beyond these two finite-precision readings. [Zero-driven equidistribution](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
 
+<a id="711-universal-torus-wide-spectral-gap-and-character-orthonormality"></a>
+
 ### 7.1.1 Universal Torus-Wide Spectral Gap and Character Orthonormality {#sec-ch07-three-mode-gap}
 
 The first striking discovery on this family is that the low-end spectral gap is completely blind to where the dual clocks point. Why do the third and fourth eigenvalues never collide anywhere on the two-clock torus? A clean pruning trick exposes the mechanism immediately: deleting the three inner clock-endpoint sites ($6, 7, 8$) leaves a $16 \times 16$ principal block $D$ that is completely independent of both clock phases! Full-torus Schur-complement certificates ([`ch39-all-zero-three-mode-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-all-zero-three-mode-gap.py)) establish at $\delta = 0$ that $\lambda_3(D) < 8.685 < 9.6001 < \lambda_4(D)$ in all five charge sectors; Cauchy interlacing immediately pins $\lambda_3(L_q)$ strictly below $8.685$.

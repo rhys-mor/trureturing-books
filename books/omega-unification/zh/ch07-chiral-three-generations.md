@@ -86,6 +86,8 @@ $$
 
 要从无界序列中选出物理零点，还需要这两个有限精度读数以外的选择准则。[零点驱动的等分布](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
 
+<a id="711-全双钟环面的一致谱隙与特征标正交性"></a>
+
 ### 7.1.1 全双钟环面的一致谱隙与特征标正交性 {#sec-ch07-three-mode-gap}
 
 这套分解的第一个惊人之处，是低端谱隙对时钟相位的彻底不敏感性。为何无论两只黎曼零点时钟转到环面上的哪个角落，五种荷的第三与第四本征值都绝不相撞？直觉上只需做一个“剪枝手术”：把两类钟边汇入的三处内站（编号 $6, 7, 8$）暂时删去，剩下的 $16 \times 16$ 主块 $D$ 完全不依赖两只钟的相位！经全域区间舒尔补认证（[`ch39-all-zero-three-mode-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-all-zero-three-mode-gap.py)），在 $\delta = 0$ 时五种荷的主块均满足 $\lambda_3(D) < 8.685 < 9.6001 < \lambda_4(D)$；由柯西特征值交错定理，完整 $19 \times 19$ 矩阵的第三特征值立刻被死死压在 $8.685$ 以下。
