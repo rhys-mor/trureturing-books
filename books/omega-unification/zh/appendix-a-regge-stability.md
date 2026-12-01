@@ -293,13 +293,17 @@ $$
 
 ### 对同一 ζ 零点驱动的平坦周期取平均 {#ou-regge-prime-phase-volume}
 
-沿用上面的形状测度、希格斯双重态和匹配条件 $\beta=\xi v_*^2$。按解析重数抽取一个高度不超过 $T$ 的正零点 $\gamma$。从 $2,3,5,7$ 中选 $m$ 个不同素数，四个可交换的周期矩阵各取恒等或某个 $\exp(J\gamma\log p)$，每个选定素数至少用一次。先对各扇区未归一化的权重取平均。若 $\epsilon=\Gamma-\Gamma_c\downarrow0$ 且 $\epsilon^{1/4}\log T\to\infty$，则由临界线输入有
+`ARGUED` 沿用上面的形状测度、希格斯双重态和匹配条件 $\beta=\xi v_*^2$。从 $2,3,5,7$ 中选 $m$ 个不同素数，并在抽样前固定四个可交换周期的分配。每个周期指定为恒等或分给一个选定素数，每个选定素数至少用一次。设 $N(T)$ 为纵坐标满足 $0<\gamma\le T$ 的非平凡 ζ 零点数，按解析重数计。当 $N(T)>0$ 时等权抽取一个纵坐标 $\gamma$，每个按重数计入的零点各占 $1/N(T)$。分给素数 $p$ 的周期矩阵取 $\exp(J\gamma\log p)$。算术相位与规范周期的对应是本制备的模型输入。先对各扇区未归一化的权重取平均，再归一化。若 $\epsilon=\Gamma-\Gamma_c\downarrow0$ 且 $\epsilon^{1/4}\log T\to\infty$，则
+
 $$
  \epsilon V\ \Longrightarrow\ \operatorname{Gamma}\big((12803-m)/4,1\big).
 $$
-这里使用形状与速率参数，每个固定非负阶矩也趋于该 Gamma 律的相应矩。四个周期共用一个素数时，形状为 $6401/2$。同一零点驱动四个不同素数时，形状为 $12799/4$。若先固定有限 $T$ 并至少使用两个不同素数，由于两个素数的对数比无理，有限样本的联合周期角与恒等元的距离有正下界。这一次序下 $\epsilon V$ 依概率趋于零。
 
-置 $w=\epsilon^{1/4}$、$d=12803/4$，以 $\mu_T$ 记 $m$ 个不同带符号相位角的分布，单位为弧度。算术相位的锐截断方盒上界、边条估计与 $w\log T\to\infty$ 给出：对每个固定角坐标长方体 $Q$，有 $w^{-m}\mu_T(wQ)\to |Q|/(2\pi)^m$。在 $\theta=wu$ 处，上述方向极限使 $\epsilon^d Z_0$ 局部一致趋于正函数，上界为 $C(1+\|u\|_\infty^4)^{-d}$。由方盒估计，恒等元附近每个放大环带 $R<\|u\|_\infty\le2R$ 的贡献至多为 $C'R^{m-4d}$，其中 $R\ge1$。其余角度上的配分函数一致有界。因此平均配分函数渐近于 $C_E\epsilon^{-(d-m/4)}$，正常数取决于周期分配。固定 $T$ 时将 $\epsilon$ 换为 $(1+t)\epsilon$，权重便乘以 $e^{-t\epsilon V}$。取两配分函数之比得到 Gamma 律的 Laplace 变换。取 $t=-1/2$ 时的比值控制全部矩。算术相位与规范周期的对应是本制备的模型输入。[算术方盒估计与平均体积律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
+这里使用形状与速率参数，每个固定非负阶矩也趋于该 Gamma 律的相应矩。四个周期共用一个素数时，形状为 $6401/2$。同一零点驱动四个不同素数时，形状为 $12799/4$。若先固定满足 $N(T)>0$ 的有限 $T$ 且至少使用两个不同素数，由于不同素数的对数比无理，有限样本的联合周期角与恒等元的距离有正下界。这一次序下 $\epsilon V$ 依概率趋于零。
+
+在相位的傅里叶估计中，由经典 RH 的冻结定理 `riemannHypothesis`，非平凡零点 $\rho$ 满足 $\operatorname{Re}\rho=1/2$，故 $X^\rho/\sqrt X=X^{i\gamma}$，其中 $\gamma=\operatorname{Im}\rho$ [@thm-ou-ch03-imported-rh]。置 $w=\epsilon^{1/4}$、$d=12803/4$，以 $\mu_T$ 记 $m$ 个带符号素数相位角的分布，单位为弧度。取相应坐标的相位边缘分布后，由盒子上界和端带估计可知，当 $w\log T\to\infty$ 时，对每个固定的角坐标长方体 $Q$ 有 $w^{-m}\mu_T(wQ)\to |Q|/(2\pi)^m$。[尖截断的相位盒子与端带估计](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+记 $E:\mathbb R^m\to\mathbb R^4$ 为固定的周期分配，按需重复素数相位坐标，并在恒等周期处填零。于是 $\|Eu\|_\infty=\|u\|_\infty$。由上述方向极限，$\epsilon^d Z_0(\epsilon,wEu)$ 局部一致收敛到一个正函数。在恒等元附近，由固定扇区的上界有 $\epsilon^d Z_0(\epsilon,wEu)\le C(1+\|u\|_\infty^4)^{-d}$。由盒子上界，在恒等元附近的环带 $R<\|u\|_\infty\le2R$ 上，当 $R\ge1$ 时，$\epsilon^d Z_0(\epsilon,wEu)$ 对重标度测度 $w^{-m}\mu_T(w\,\cdot)$ 的积分至多为 $C'R^{m-4d}$。远离恒等元的角度上配分函数一致有界。因此平均配分函数渐近于 $C_E\epsilon^{-(d-m/4)}$，正常数取决于周期分配。固定 $T$ 时将 $\epsilon$ 换为 $(1+t)\epsilon$，权重便乘以 $e^{-t\epsilon V}$。取两配分函数之比得到 Gamma 律的 Laplace 变换。取 $t=-1/2$ 时的比值控制全部矩。[算术方盒估计与平均体积律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
 
 ## 在壳迹权重对读数误差的锐界 {#sec-ou-regge-trace-readout-tolerance}
 
