@@ -1,6 +1,6 @@
 # 附录 C 固定哈尔窗计数的显式常数
 
-设 $W$ 为第 2 章的固定四相位接受区域，$A_W(T)$ 为不超过高度 $T$ 且落入该区域的正零点纵坐标计数，计入重数。C.2 节给出对每个 $T\ge1$ 均成立的 $|A_W(T)-cm(T)|<4.65T$，其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$（PROVED / CERT）。
+设 $W$ 为第 2 章的固定四相位接受区域，$A_W(T)$ 为不超过高度 $T$ 且落入该区域的正零点纵坐标计数，计入重数。C.2 节给出对每个 $T\ge1$ 均成立的 $|A_W(T)-cm(T)|<4.65T$，其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$（PROVED / CERT）。[第二章的双钟实验与影片](ch02-quaternion-clocks-and-haar-zeros.md)给出了本附录哈尔窗计数所用的时钟背景。
 
 方向 Vaaler 与沿流线 Beurling 估计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.059273$（将 $<0.060$ 收紧并确立纵向首项误差常数）。该全高度常数适用于任意 $H\ge1$ 的[第 12 章分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013) · [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
@@ -48,7 +48,7 @@ $$
 
 余项可从分部求和直接估计。置 $g_t(y)=(1-\cos(ty))/(1+y^2)$。正零点计数与固定 $e^h$ 的余弦扭曲计数，在减去各自连续主项后，累积误差分别为 $O(\log(2+y))$、$O_h(\log^2(2+y))$。在 $1\le y\le1/t$ 上有 $|g_t^\prime(y)|\ll t^2/y$，再往上有 $|g_t^\prime(y)|\ll t/y^2+1/y^3$。将两段各与累积误差相乘求积，总误差为 $O_h(t^2\log^3(2/t))$。平滑主项中把分母换为 $y^2$ 并向零延拓只增添 $O_h(t^2)$；令 $u=ty$ 后，$(1-\cos u)/u^2$ 的积分为 $\pi/2$，乘 $\log u$ 后积分为 $(1-\gamma_{\rm E})\pi/2$。[固定频率的陆道公式](https://doi.org/10.1007/BF02418819)
 
-取 $W_h(t)=\log2/(2S_h(t)-1)$，代入便有 $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$。同时用两个固定窗宽 $h,k$ 读同一只趋零的钟，$W_h-W_k$ 的极限正是两个素数幂系数之差，两窗的活跃比例可分别变化。以 $e^k=6$ 为参考时 $\Lambda(6)=0$。若分别用钟，$t_h/t_k\to c>0$ 会给极限加上 $-\log c$。这里的 $q_1,q_2$ 是总体概率，实验还要分辨非零的 $|q_1-a|$。由 $S_h$ 到 $W_h$ 的局部误差放大因子为 $2\log2/(2S_h-1)^2$，随 $t\downarrow0$ 渐近于 $2\log^2(1/t)/\log2$。[陆道渐近、素数侧数值核对与误差放大](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)
+取 $W_h(t)=\log2/(2S_h(t)-1)$，代入便有 $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$。同时用两个固定窗宽 $h,k$ 读同一只趋零的钟，$W_h-W_k$ 的极限正是两个素数幂系数之差，两窗的活跃比例可分别变化。以 $e^k=6$ 为参考时 $\Lambda(6)=0$。若分别用钟，$t_h/t_k\to c>0$ 会给极限加上 $-\log c$。这里的 $q_1,q_2$ 是总体概率，实验还要分辨非零的 $|q_1-a|$。由 $S_h$ 到 $W_h$ 的局部误差放大因子为 $2\log2/(2S_h-1)^2$，随 $t\downarrow0$ 渐近于 $2\log^2(1/t)/\log2$。[陆道渐近、素数侧数值核对与误差放大](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)若按素数相位筛选高度，普通与平方费耶尔快门给出相同的时钟主项，普通快门还留下一个与 $\log\log T/\log T$ 成正比的修正。[分倍频程的快门计算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters)
 
 <a id="ou-overlapping-prime-power-windows"></a>
 
@@ -258,7 +258,7 @@ $$
 
 改用窗宽占比 $(2,3,4,5,6)/20$。任意两种解释至少共用三路有效读数。将这三路按窗宽从小到大记为 $i,j,k$，取比值 $(Y_j-Y_i)/(Y_k-Y_i)$ 以消去背景和增益。对这组窗宽，任意三路的总强度跨度 $D=P_k-P_i$ 大于 $7/500$，理想比值 $(P_j-P_i)/D$ 对 $z$ 的导数大于 $19/5000$。当 $\eta=10^{-6}$，相邻强度差足以保持读数次序，观测比值与理想比值相差至多 $2\eta/D$。取相容失谐量上下界的中点，误差至多 $5/133$ 弧度。只用连续峰形拟合时，将误差预算加上 $10^{-12}$，相容失谐量的跨度仍小于 $0.076$ 弧度。
 
-在固定球面标架中取极角 $\theta=\pi/3$。以端点为归一化状态，沿极轴及其正交补的投影模平方在任意方位角处均为 $(1/4,3/4)$。对强度读数，独立标定 $z=2\pi+2\phi$。方位角由 $0$ 变为 $1/8$ 弧度时，失谐量由 $2\pi$ 变为 $2\pi+1/4$。对称分窗容许同一份强度报告，异宽分窗在上述误差下则能区分这两个端点。[尖截断传递与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268818218)
+在固定球面标架中取极角 $\theta=\pi/3$。以端点为归一化状态，沿极轴及其正交补的投影模平方在任意方位角处均为 $(1/4,3/4)$。对强度读数，独立标定 $z=2\pi+2\phi$。方位角由 $0$ 变为 $1/8$ 弧度时，失谐量由 $2\pi$ 变为 $2\pi+1/4$。对称分窗容许同一份强度报告，异宽分窗在上述误差下则能区分这两个端点。[尖截断传递与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268818218) 两条路线也可共用端点，通过四次功率读数消去共同增益。 [登记高度箱的三快门与四次功率读数](appendix-a-window-cutoffs-and-path-memory.md#ou-registered-height-four-shutters)
 
 **五个紧排高度窗的相位读数（手工推导）。** 令 $H=2^{48}$，取窗中心 $c_j=c_0+j/9$，其中 $j=0,\ldots,4$、$19/18\le c_0\le3/2$。第 $j$ 个右闭窗的两端为 $H(c_j\pm1/18)$。取 $\phi=0$，在此窗上计算归一化读数 $R_z$，每项乘以窗权 $(1-18^2(\gamma/H-c_j)^2)^2$。直接读其相位，整体负号已含在 $R_z$ 的定义中。五路共用一个未知相位旋转，至少四路报告与旋转后的相位相差至多 $\eta$，按圆周角距离计。每种解释可各自拟合旋转并指定一路任意读数。
 
