@@ -600,6 +600,14 @@ $$
 
 等长路线可具有相同端点与时钟读数；其端点切向、闭路回转角以及标架的定向面积可分别测量。[同钟路线的切向与完整输运推导](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)给出一次与两次转向的比较。
 
+`ARGUED` 比较绕第一坐标轴和绕第二坐标轴的两个半转。它们的非对角元全为零，八个原生右卦的读数逐个相同，第一根基向量经两次实验后却指向相反方向。再添一次读数，就能分辨这两个半转。在共同基点配准同一组正交基，送一个单位切向量 $v$ 绕行一周，测它与初始方向的内积。对闭路输运 $U\in SO(3)$，这个读数是 $h_v(U)=v^TUv$。
+
+每个符号三元组 $s\in\{-1,1\}^3$ 的原生读数为 $r_s(U)=\mathrm{tr}(R_sU)/3$，其中 $R_s=(ss^T-I+[s]_\times)/2$，且 $[s]_\times w=s\times w$。用 $s_i$ 和 $s_js_k$ 分别作权重求八个读数的均值，即可取出相应一对非对角元的反对称部分和对称部分。因此，两次输运 $U,V$ 的八个读数完全相同，当且仅当 $E=U-V$ 是对角矩阵。记其算子范数为 $d=\lVert E\rVert_2$。由 $E=U(I-U^TV)$ 及三维旋转固定一根轴可知，$E$ 的奇异值为 $d,d,0$。对角差矩阵非零时，它的两个非零元的绝对值因而均为 $d$。
+
+记 $x_i=v_i^2$。在八个原生读数都相同且 $d>0$ 的旋转对中，$|h_v(U)-h_v(V)|/d$ 的最小值为 $\min_{i<j}|x_i-x_j|$。任取两个不同坐标的权重，加上任意正负号再求和，其绝对值至少为这个间隔，而绕相应坐标轴的两个半转恰好达到它。将权重排为 $x\le y\le z$，相邻间隔若都至少为 $g$，就有 $1=x+y+z\ge3x+3g$。所以探头能保证的最大比值为 $1/3$，恰在平方坐标取 $(0,1/3,2/3)$ 的排列时达到。一个最优方向为 $v=(0,1,\sqrt2)/\sqrt3$。
+
+采用这个方向，若两路在每个原生右卦上的读数差至多为 $\epsilon$，第九个读数之差至多为 $\eta$，则 $\lVert U-V\rVert_2\le3\eta+15\sqrt2\,\epsilon$。这个界允许九个读数均带误差，其中只对八个原生读数完全相同的情形给出锐系数。两路端点钟即使同读，仍可在共同标架中用这组探头比较绕行输运。[符号均值与旋转的同读情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307046165) · [稳定性推导与误差的精确核对](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307885626)
+
 ### 等弧长太极两路的连续姿态标定 {#ou-continuous-gate-tag-registration}
 
 沿用[霍普夫纤维钟的共同弧长参数](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-finite-slew)，可以在两路行进中逐帧比较完整姿态。
