@@ -190,6 +190,97 @@ $$
 $$
 一致指数局部的导数有有界的二阶绝对矩。因此某个波长为 $L$ 的实波在线性阶保留至少 $1-C/L^2$ 比例的曲率。此结论适用于同一格上的映射，与经细分更换格子所得的严格衰减相容。[红外界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304033127)
 
+`ARGUED` **完整物理群的有限体积等变行列式截面。** 设 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，站点规范群为 $K=G^\Gamma$，$G=S(U(3)\times U(2))$。记 $G$ 的五维定义表示为 $E$，整代物质为 $W=E\oplus(\Lambda^2E)^*$。对方格 $P_{ij}(x)$ 取 $e_{ij}=\max_x\|I-W(P_{ij}(x))\|_{\rm op}$，令 $S=S_W=\sum_{i<j}e_{ij}$、$X=\{S_W<1/5\}$。无量纲质量为 $-1$ 的 Wilson 算子满足 $H_{-1}^2\ge(1-5S)I$。在 $X$ 的每个连通分支上，质量 $-1$ 的 Wilson 正谱行列式线都存在对整个 $K$ 等变的光滑单位截面。斜周期格及任意固定的共同标量边界特征标同样适用。在行列式 Kato 联络下对截面取协变导数得到有限体积测度流，其对体积一致的指数局域性仍待证明。另有计算报告了该场域上的非零裸 Kato 曲率。[完整的等变比较与下降证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) · [裸曲率计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301068033)
+
+一般表示判据在张量长度为二时给出这一代物质的充分条件 $S_E<1/10$，其中 $S_E$ 是以 $E$ 度量的同一方格缺陷和。由 $S_W\le2S_E$，这个范围包含在 $X$ 内。[一般表示判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301986828)
+
+把站点群按分块对角方式嵌入 $P=SU(5|\Gamma|)$，在 $P$ 上作自由左乘。对角作用的商 $B=(X\times P)/K$ 是具有有限 CW 同伦型的光滑流形。方格范数条件是半代数的，紧矩阵群轨道可由分离轨道的不变量多项式描述。行列式线在 $B$ 上下降为普通复线丛。取一个有限 CW 模型的二维骨架 $Z$，相对胞腔上链复形在二次及以下为零，故整数第一 Chern 类可在 $Z$ 上检出。限制至 $Z$ 的族可以有非平凡的站点丛，下文构造 $d$ 的向量来自各站点纤维的行列式体积元。这些体积元也确定端点处各 $W$ 旋量副本的行列式体积元。
+
+先在平坦特征标中把共同边界特征标变到平凡特征标，各方格输运及 Wilson 谱隙判据保持。用主对数插值的横向估计，按固定的四轴次序二分，每个完整循环将六面缺陷和乘以至多 $1773/2500$。96 个循环后各缺陷均小于 $\epsilon=10^{-15}$。插入副本时每个重块缩至 $\gamma_5$，因在 $SU(5)$ 上 $\det W(g)=1$，其正谱行列式平凡。定义表示 $E$ 中五个主角的绝对值之和小于 $2\pi$，故相对主对数无迹，任意两个主角之和在对偶外平方中也仍在主支。这些细分保持整个紧参数族的行列式拓扑类。对斜周期格，沿 $i$ 轴的 $m$ 个副本经 $(x,c)\mapsto D_i x+c\hat i$ 对应到 $\mathbb Z^4/D_i\Lambda$，其中 $D_i$ 将该坐标乘以 $m$。[副本旋转、四轴收缩与连续体比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063) · [横向插值估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300243160)
+
+在 $Y=Z\times(\mathbb R^4/\Lambda)$ 上，由弱网格的十六顶点立方胞投影重构秩五定义丛 $\mathcal E$。在每个胞腔内，取满足 $\sum_u f_u^2=1$ 的顶点权重 $f_u$，记选定有序路径上从 $v$ 到 $u$ 的输运为 $U_{uv}$。在顶点纤维直和上置 $p_{uv}=f_u f_v U_{uv}$，取 $R=\mathbf 1_{(1/2,\infty)}(p)$，其像给出 $\mathcal E$。记锚点列为 $Z^w_u=f_u U_{uw}$。极分解等距映射 $J_w$ 在五次外幂上诱导 $\det(J_w)$。用站点体积元 $d_w^{\rm site}$ 定义
+
+$$
+\begin{aligned}
+ J_w &= R Z^w\big((Z^w)^*R Z^w\big)^{-1/2},\\
+ d &= \frac{\sum_w f_w^2\,\det(J_w)\,d_w^{\rm site}}
+            {\left|\sum_w f_w^2\,\det(J_w)\,d_w^{\rm site}\right|}.
+\end{aligned}
+$$
+
+由 $\|R-Z^w(Z^w)^*\|\le5760\epsilon$ 和 $\|Z^w-Z^vU_{vw}\|\le144\epsilon$ 得 $\|J_w-J_vU_{vw}\|<35000\epsilon$。诱导的行列式单位向量相差至多 $5\cdot35000\epsilon$，故定义 $d$ 的加权平均不为零，在公共面上由相同权重粘合为整体截面。在每条边上，两端的标架实现原链输运，而链的行列式为一，因此 $d$ 沿边平行。记投影联络为 $\nabla^0$，写 $\nabla^0_{\det}d=\omega d$，则 $\nabla=\nabla^0-\omega I/5$ 保持 $d$ 并保持每条边的原输运。去除迹部分至多将曲率上界加倍。在重构所用弱网格的每个胞腔上，记 $i,j$ 方向的步长为 $a_i,a_j$，则诱导的物质曲率满足 $a_i a_j\sup\|F^W_{ij}\|_{\rm op}\le12\cdot10^9\epsilon$。重构联络及中间细链可以取值于 $SU(5)$。此处 $W$ 可延拓到 $SU(5)$，且 Wilson 平方估计仅用其酉平移与表示后的方格缺陷。因此把插入的站点移到等距真实采样处时始终有 $5\sum e_{ij}\le0.00036$。
+
+固定 $\Lambda$、紧底空间 $Z$ 及物理质量界 $M>0$。令 $h=[\mathbb Z^4:\Lambda]$，则 $h\mathbb Z^4\subset\Lambda$。矩形环面 $\widehat T=\mathbb R^4/h\mathbb Z^4$ 覆盖斜周期环面，覆叠变换群 $\Delta=\Lambda/h\mathbb Z^4$ 的阶为 $D_\Delta$。提升标架的覆叠识别满足 $J_{\ell+\ell'}(x)=J_{\ell'}(x+\ell)J_\ell(x)$，作用于旋量与物质张量时包含自旋特征标。在普适覆叠上平移选定的有序顶点路径，路径输运与两端的识别相容。以 $\mathcal J_\ell$ 表示对加权顶点直和所作的相应重标记，得到
+
+$$
+\begin{aligned}
+ Z^{w+\ell}(x+\ell) &= \mathcal J_\ell Z^w(x)J_\ell(w)^{-1},\\
+ p(x+\ell) &= \mathcal J_\ell p(x)\mathcal J_\ell^{-1}.
+\end{aligned}
+$$
+
+函数演算将第二式传给 $R$，极分解归一化将第一式传给 $J_w$，站点行列式体积元又将它传给截面 $d$。顶点重标记在立方胞的竖直坐标中为常数，因此投影联络及其去迹修正均可下降，沿平移路径的输运满足 $U(x+\ell,v+\ell)=J_\ell(x)U(x,v)J_\ell(v)^{-1}$。
+
+在普适覆叠上记 $H_a(w)=\prod_j(1-|w_j|/a)_+$。局部帽函数求和及格范数 $\|u\|_a^2=a^4\sum_{y\bmod\Lambda}|u(y)|^2$ 下的伴随给出
+
+$$
+\begin{aligned}
+ (f_a u)(x) &= \sum_{y\in a\mathbb Z^4}H_a(x-y)U(x,y)u(y),\\
+ (f_a^*\psi)(y) &= a^{-4}\int_{\mathbb R^4}H_a(x-y)U(x,y)^*\psi(x)\,dx .
+\end{aligned}
+$$
+
+直线输运取提升后的端点。在和或积分中平移 $y$ 或 $x$ 即得 $(f_a u)(x+\ell)=J_\ell(x)(f_a u)(x)$ 与 $(f_a^*\psi)(y+\ell)=J_\ell(y)(f_a^*\psi)(y)$。在基本域上换元便得穿过各个接缝时的伴随公式。
+
+在 $z\in Z$ 处，记细网格上按物理单位归一的 Wilson–Dirac 算子为 $D_{W,a}$，连续体 Dirac 算子为 $D$。置 $H_{a,m}=\gamma_5(D_{W,a}+m)$、$H_m=\gamma_5(D+m)$。物理质量为 $-M\le m\le M$，格点上的无量纲质量为 $am$。当 $0\le v\le1$ 时，自伴比较算子为
+
+$$
+ K_{a,z}(m,v)=
+ \begin{pmatrix}
+ -H_{a,m} & +v f_a^*\\
+ +v f_a & H_m
+ \end{pmatrix}.
+$$
+
+归一化拉回 $D_\Delta^{-1/2}\pi^*$ 给出到覆叠不变格点空间和连续体空间的等距同构 $I_a,I_c$，因此
+
+$$
+\begin{aligned}
+ \widehat f_a I_a &= I_c f_a,\\
+ \widehat f_a^* I_c &= I_a f_a^*,\\
+ \widehat H_{a,m} I_a &= I_a H_{a,m},\\
+ \widehat H_m I_c &= I_c H_m .
+\end{aligned}
+$$
+
+斜环面的双份算子是矩形环面算子在该约化子空间的限制，从而在整数意义上保留整个族的同伦。
+
+固定场比较沿用 Aoki 等人在 *The index of lattice Dirac operators and $K$-theory* 中的构造（定理 3.6–3.7 与引理 4.11），并采用下引书面论证给出的修正。上式的右上耦合项为 $+v f_a^*$，其伴随为左下耦合项 $+v f_a$。该论证指出，第二版 §4.6 的右上块印为负号，而引理 4.2 与附录 D.2 的计算保留了中心项与轴向重叠项。完整重叠中，$e\in\{-1,0,1\}^4$ 的权重为 $\prod_i c_{e_i}$，其中 $c_0=2/3$、$c_{\pm1}=1/6$。这 81 项的权重和为一。中心项与轴向项合计为 $16/27$。把每段短输运与按坐标顺序的路径比较，再逐次展开平移之差，得到 $\|f_a^*f_a u-u\|_a\le a\sum_i\|\nabla_i^a u\|_a+O(a^2)\|u\|_a$，其中 $\nabla_i^a=(T_i-I)/a$，$T_i$ 为酉协变平移。故对离散 $H^1$ 范数有界的序列，有 $\|f_a u\|_2^2=\|u\|_a^2+o(1)$。[固定场比较的修正](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063) · [Aoki 等，第二版](https://arxiv.org/pdf/2407.17708v2)
+
+$Y$ 上的重构物质曲率给出一致常数 $c=5\sum_{i<j}\sup_{z,x}\|F^W_{ij}\|$，使步长为 $a$ 的真实采样满足 $5S\le ca^2$。令 $g=\min(1,M)$。对固定矩形覆叠上的每个充分细的相容网格，在整个 $Z$ 上及 $v=1$ 或 $m=\pm M$ 的三条边上，双份算子的谱到零的距离至少为 $g/2$。否则由紧预解式可取 $a_j\to0$、$z_j\to z_*$ 和边界点 $(m_j,v_j)\to(m_*,v_*)$ 处的单位特征向量，其特征值沿子列趋于满足 $|\lambda|\le g/2$ 的 $\lambda$。重构投影及联络依参数 $z$ 在竖直 $C^k$ 范数中连续。用极分解识别纤维后，联络差为 $o(1)$，单边输运差为 $a_j o(1)$，固定参数下的余项为 $o(1)$。离散及连续体的椭圆估计给出一阶导数界。重叠估计与 Rellich 紧性保证极限向量的总范数为一，用光滑截面及其帽函数平均作测试即得特征值为 $\lambda$ 的连续体特征向量。连续体比较算子的对角块为 $(-H_{m_*},H_{m_*})$，两个非对角块均为 $+v_*I$。在这三条边上，其平方为 $((\gamma_5D)^2+m_*^2+v_*^2)I_2\ge g^2I_2$，得到矛盾。限制到不变子空间仍有同一谱隙。对选定的周期格和联络族，细网格阈值关于 $z,m,v$ 一致。[斜周期下降与一致谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+保隙比较在 Riesz 拓扑下连续，故在 $Z$ 上的复 $K$ 理论中识别了两个相对质量类。格点质量类去悬挂为 $[P_{+M}]-[P_{-M}]$，其中 $P_m$ 是 $H_{a,m}$ 在相应端点的正谱丛。连续体质量类去悬挂为复族指标 $\operatorname{Ind}_{\mathbb C} D_{\mathcal W}^+$，其中 $D_{\mathcal W}^+$ 是从正手性到负手性、以 $\mathcal W=\mathcal E\oplus(\Lambda^2\mathcal E)^*$ 为系数的 Dirac 算子族。正质量端点可缩至行列式平凡的常手性块。负端点的无量纲质量为 $-aM$，由充分小的 $a$ 下 $1-aM<\sqrt{1-ca^2}$ 可保隙连到 $-1$。所以指标行列式平凡蕴含 $Z$ 上原 Wilson 行列式平凡。[相对质量类与复指标](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+乘积空间 $Y$ 的维数至多为六。沿胞腔延拓 $\mathcal E$ 的一个单位向量时，单位球纤维是 $S^9$。在正交补中延拓第二个向量时，单位球纤维是 $S^7$。两次延拓均存在，余下的三秩丛继承行列式体积元。因此
+
+$$
+\begin{aligned}
+ \mathcal E &\simeq \mathbf1^2\oplus F,\\
+ \Lambda^2 F^* &\simeq F,\\
+ \mathcal W &\simeq \mathbf1^3\oplus 2(F\oplus F^*).
+\end{aligned}
+$$
+
+取 Hermitian 度量后，$F\oplus F^*$ 是 $F$ 的底层实丛的复化。复族指标只依赖系数丛的 $K$ 类，与所选联络无关。以实丛为系数的四维手性 Dirac 指标是虚四元数丛，故复行列式平凡。这证明 $Z$ 上的整数第一 Chern 类为零，进而 $B$ 上的该类连同挠部分也为零。
+
+取 $B$ 上已下降的复线丛的光滑单位截面，拉回为 $s(U,p)$，于是 $s(kU,kp)=k\,s(U,p)$。固定 $p_0\in P$，用在 $p_0$ 为零的实提升写 $s(U,p)=s(U,p_0)e^{i\varphi(U,p)}$。因 $P$ 单连通，此提升存在且光滑。用归一化 Haar 测度定义
+
+$$
+ \sigma(U)=s(U,p_0)\exp\left(i\int_P\varphi(U,p)\,dp\right).
+$$
+
+改变 $p_0$ 时，实提升减去常数，而参考向量乘以补偿相位。因此所得截面与 $p_0$ 无关，Haar 测度的左不变性给出 $\sigma(kU)=k\sigma(U)$。[等变截面及构造的适用范围](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
 用三条链绕过一条边，可以从规范场本身构造参考测度。取第一轴长度为偶数的矩形周期格，沿用质量 $-1$ 的整代 Wilson 核和共同实自旋边界。保留第一方向的所有链及偶层出发的横向链。对奇层出发的横向链 $(x,j)$，令 $a=x-\hat 1$，取
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
@@ -620,6 +711,29 @@ $$
 **更高阶的精确步数（PROVED / CERT）。** 在共同标架中，采用中心平移不变的动能项，$K=19,\ldots,37$ 的精确最短程依次为 $11,11,12,12,13,13,14,14,15,16,16,17,17,18,18,19,19,20,20$。循环平移的朗斯基行列式给出 $10K\le24r+13$，故渐近斜率的下界为 $5/12$。非中性余弦轨道数与不变射流约束的数目的首项分别为 $r^4/240$ 与 $K^4/2880$。两步核可以匹配至三次项，对非退化轻味，置换不变标量与置换等变动能项即便允许常数输出标架，也无法实现完整四次项匹配。无限制情形仍待解决。 [#3815](https://github.com/the-omega-institute/trureturing-books/issues/3815#issuecomment-7260103488)
 
 **更高阶匹配。** 动能向量在中心平移下不变时，$K=9,\dots,18$ 阶的最小步数依次为 $5,6,6,7,7,8,8,9,10,10$。精确余弦矩计算还给出一个九步 Wilson 标量，在三个轻中心都至少十六阶消失，在两个重中心都等于一。取其幂并加上中心平移不变的开隙修正，任意阶数都可取 $r\le9\lceil K/16\rceil$。修正后的核恰有三个同定向的轻 Weyl 零点。不加对称限制的二步四阶匹配与最优渐近系数仍待确定。 [#3747](https://github.com/the-omega-institute/trureturing-books/issues/3747#issuecomment-7258450369)
+
+### 十二个原生标架能否作用于三个轻模？ {#ou-ch07-tetrahedral-light-symmetry}
+
+`ARGUED` 前文的味匹配使用四维模式。要检验壳自身支持哪些标架对称，回到第 7.1 节的孤立低能带及其循环特征标。对[第 7.1 节定义的单步磁拉普拉斯算子](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)，取[第 7.1.1 节讨论的最低三个本征模](ch07-chiral-three-generations.md#sec-ch07-three-mode-gap)。固定两只钟的相位和共同辐边减重 $0\le\delta\le10^{-8}$。设十二个射影 Hurwitz 标架组成的群 $A_4$ 作用为该背景下磁拉普拉斯算子 $L_q$ 的对称。可以在两个层次检验这一假设。在十九站振幅上，由站点置换和各站单位相位构成的全部复线性对称群，在每个非零整数荷下恰为 $U(1)\times C_3$。在 $|q|=1,2,3,4,6$ 的三维轻子空间上，即使允许任意射影酉作用，只要它与限制后的 $L_q$ 对易，Klein 四元子群 $V_4$ 的射影作用都是平凡的。因此 $A_4$ 的作用通过抽象商群 $A_4/V_4\simeq C_3$，所得三维表示允许重复特征标。这里固定了一个荷扇区中的算子；若变换同时改变联络，还需要给出协变律。
+
+只保留支撑图，并标记两类钟弦和三条减重辐边时，站点有 24 种置换。固定坐标 7 的位置后，可以交换另外两个坐标为 17 和 23 的两站。三对中的任意两对同时互换，连同恒等变换组成 Klein 四元群，再加入坐标循环移位便得到 $A_4$ 作用。沿环积累的相位能读出这些交换。例如固定极点和 $(1,5,29)$，将 $(7,17,23)$ 换成 $(7,23,17)$，三角形环相位从 $12835+18i\sqrt{867}$ 的单位方向变为 $719+2i\sqrt{867}$ 的单位方向。两条环路都只沿固定边。对未标记支撑图的 9,216 个置换，五个有向三角形依次把候选减到 288、48、12、6，最终只剩三种坐标循环移位。每次只在置换前后都避开钟边时比较环相位。局部站点相位在环上抵消。两个单位环相位之比的平方属于 $\mathbb Q(\sqrt{-3})$，若某个非零整数荷使该比值的相应次幂等于一，其平方就是阶整除六的单位根，故原比值的十二次幂等于一。五项检验精确比较这组十二次幂。幸存的循环移位保留每条有向边，连通图上与全部非零跃迁对易的对角酉矩阵只能是标量。[钉版站点次序与相位因子](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py) · [五个三角形与完整整数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303531587)
+
+`CERT` 在 $16\times16$ 个有效相位网格中心对零减重谱作区间核算，可得覆盖整个双角环面的界：
+
+$$
+\lambda_3(L_q)-\lambda_1(L_q)>
+\begin{cases}
+3.358 & |q|=1,\\
+4.535 & |q|=2,\\
+3.345 & |q|=3,\\
+4.471 & |q|=4,\\
+4.295 & |q|=6.
+\end{cases}
+$$
+
+从网格中心移至格内任意点，各角最多变化 $\pi/16$。发生变化的跃迁位于一个六行三列的块及其伴随中，每行至多两项，每列至多四项，因此算子范数变化至多为 $\sqrt8\,\pi/16$。三条辐边减重另贡献至多 $6\delta$ 的范数变化。将网格上第三与第一特征值之差的下界减去两倍总半径，就得到上表。[覆盖全环面的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303531587)
+
+三维空间上的非标量厄米算子至少有一条单重特征线。与它对易的每个射影酉对称都可唯一选取代表，使该线上一个指定单位向量保持固定。这些代表按群乘法结合，在二维正交补上给出通常的酉表示。Klein 四元群的三个非平凡特征标被三循环置换，故在此表示中重数相同；二维空间迫使这三个重数均为零。因此该表示要通过 $C_3$。若要求 $A_4$ 在三维带上射影忠实，其作用必不可约，与其对易的厄米算子都为标量。实际 $L_q$ 限制到轻带后，与最近标量算子的算子范数距离等于谱宽的一半，在五个荷扇区都严格超过 $1.6725$。
 
 ### 同一个变换能否输运三条辐边的全部强度？ {#ou-spoke-global-winding}
 
