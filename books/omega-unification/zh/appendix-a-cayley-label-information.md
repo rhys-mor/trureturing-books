@@ -108,6 +108,39 @@ $$
 
 [固定总用时下的回路重放与换序](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)说明，逐块重放与任意排列给出不同的标架角差界。
 
+### 固定的原生三角门回路换序时，能否保留四阶信号？ {#ou-native-equilateral-order-four}
+
+`MODEL` 将旋量制备为 $q=w+\rho i$，其中 $w,\rho>0$、$w^2+\rho^2=1$。在单位圆球 $S^3$ 上用短测地弧连接相邻门的带符号输出，以列维–奇维塔联络输运同一个已标定切标架。对 $u,v\in\{\pm1\}$，选择左右卦均为 $(1,u,v)$ 的基本地址，它以 $L=(1+i+uj+vk)/2$ 作共轭。例如，左右卦同取 $+++$ 或同取 $++-$ 时，地址依次为 $30030$ 和 $462$。由于 $L^3=-1$，同一门连走三次就回到 $q$。绕 $(1,u,v)$ 的 $120^\circ$ 旋转循环置换 $i,uj,vk$，故三个顶点依某一循环次序为 $w+\rho i,w+\rho uj,w+\rho vk$。各边重叠量相同，等于 $w^2=\cos h$。左右旋子不同的门将 $1$ 移动正距离。门只有有限个，故沿此制备令 $\rho\to0$ 时，只有共轭门能使第一条边趋于零。八个共轭地址两两互逆，每一对给出上述四个三角形之一。取有理数 $0<t<1$ 并置 $(w,\rho)=((1-t^2)/(1+t^2),2t/(1+t^2))$，即可实现一列趋于零的正边长。
+
+`ARGUED` 在 $q$ 的切空间中，这一三角形所在大二球面的一条单位法向为
+$$
+n_{uv}=\frac{(-\rho,w,uw,vw)}{\sqrt{1+2w^2}} .
+$$
+它与三个顶点都垂直。对不同的两个三角形，令 $s$ 为按上式选取的两条法向的内积。若两对符号只有一处不同，则 $s=1/(1+2w^2)$。若两处都不同，则 $s=(1-2w^2)/(1+2w^2)$。因此在 $h\to0$ 时，两条无向法线的较小夹角都趋于 $\arccos(1/3)$。在每个大二球面内，球面余弦公式给出内角 $\arccos(\cos h/(1+\cos h))$。平行输运固定法向，在与其正交的切平面上旋转的角度大小等于球面超额 $\theta=3\arccos(\cos h/(1+\cos h))-\pi$。
+
+将两个不同的三角回路按 $AB$ 和 $BA$ 两种次序连走。两路均回到 $q$，取 $K>0$ 时六段边的钟时均为 $-K\log(\cos h)$，任一固定的阿贝尔联络也给出相同的闭路输运。两条完整路径的标架旋转互为共轭，其各自的主转角亦相等。在同一切空间中直接比较两个终态标架。由于 $0<\theta<\pi/2$，交换子的转角处于主值分支，两个标架的相对主转角为
+$$
+\kappa=4\arcsin\!\left(\sin^2(\theta/2)\sqrt{1-s^2}\right)
+=\frac{\sqrt2}{8}\,h^4+O(h^6).
+$$
+这是因为 $\theta=\sqrt3\,h^2/4+O(h^4)$，而 $\sqrt{1-s^2}=2\sqrt2/3+O(h^2)$。两条路径的终点与各次标量钟读数都相同，相对标架仍在四阶辨出它们的次序。再看下一阶，就能区分上述两类三角形对。置 $c=\cos h$，两类法线夹角的正弦依次为 $2\sqrt{c(1+c)}/(1+2c)$ 和 $2\sqrt{2c}/(1+2c)$，相减给出 $\kappa_2-\kappa_1=h^6/(32\sqrt2)+O(h^8)$。取得小弧极限时，变化的是制备的旋量，门地址保持固定。
+
+`ARGUED` 重复两个门字时，什么量会累积？各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
+
+将每个走完的门字各重复 $m$ 次，相应提升的向量部都乘以 $\sin(m\alpha)/\sin\alpha$，相对提升的标量部为 $1-2D^2\sin^2(m\alpha)$。当 $h$ 足够小时，对每个 $m$ 它均为正。因此两个终态标架的夹角为 $4\arcsin(D|\sin(m\alpha)|)$。由 $\alpha\sim\theta\sqrt{(1+s)/2}$ 与 $D\sim\theta\sqrt{1-s}/(2\sqrt2)$ 可知，任取重复次数，一切重复次数上的角差上确界为 $h^2/2+O(h^4)$。取距 $\pi/(2\alpha)$ 最近的整数即能达到此首项，且 $mh^2\to\sqrt2\pi$。两条路径 $(AB)^m,(BA)^m$ 的终点、逐边计时记录及各自的主转角仍完全相同。
+
+把相对转动本身逐块拼接，得到另一种累积规律。先走 $AB$，再用逆原生门逆向重走 $BA$。对照块先走 $AB$，再沿原路逆向返回。两块都在 $q$ 闭合，十二段边的计时逐项相同。对照块保持标架，第一块则绕 $q$ 处同一条轴转过 $\kappa_1=(\sqrt2/8)h^4+O(h^6)$。取最接近 $\pi/\kappa_1$ 的整数 $m$，便能在 $m\sim4\sqrt2\pi h^{-4}$ 块后使相对主转角距 $\pi$ 至多 $\kappa_1/2$。两种拼接的每项比较都配平了全部标量计时记录，却给出不同的标架预言。两项计算均要求跨块保留输运后的标架。
+
+`MODEL` 用一个预先选定的素数检验这个拼接仪器。用同一初始切标架标定两条路径，把终态的相对主转角作为单位增益谱钟的时差输入。沿上文的有理圆参数族缩弧，旋量坐标和边的重叠量 $\cos h$ 均为有理数。取 $m$ 为距 $\log2/\kappa_1$ 最近的整数，令 $t_h=m\kappa_1$。当 $h$ 充分小时，$t_h<\pi$，不发生主转角折返，且 $|t_h-\log2|\le\kappa_1/2$。在两个 12 边门块中逐项比较标量钟，它们的时差始终为零。取得 $t_h$ 需要跨块保留同一输运标架，并读取实验块与对照块的相对转角。
+
+`ARGUED` 以实验另行提供的零点谱为输入，在高度 $H$ 以内按重数等权采样正零点纵坐标，并读取 $\cos(\gamma t_h)$。因每一项对时差的变化率至多为 $H$，用 $t_h$ 替代 $\log2$ 导致的均值误差至多为 $H\kappa_1/2$。若让 $H\to\infty$ 且 $H\kappa_1\log H\to0$，则由固定时差的朗道公式和零点计数，
+$$
+\frac{\log H}{N(H)}\sum_{0<\gamma\le H}\cos(\gamma t_h)\longrightarrow-\frac{\log2}{\sqrt2}.
+$$
+例如可取 $H=h^{-3}$。书中冻结的经典 RH 给出 $\rho=1/2+i\gamma$，因此固定目标处朗道公式中的 $2^\rho/\sqrt2$ 正是 $e^{i\gamma\log2}$。实验选择了目标时差 $\log2$，得到该极限还使用了谱窗和采样规则。[固定时差的朗道公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+`ARGUED` 达到这个固定时差需要 $m\sim4\sqrt2(\log2)h^{-4}$ 块。每条路径的标量总用时为 $12m[-K\log(\cos h)]\sim24\sqrt2 K(\log2)h^{-2}$。因此单块转角虽可任意小，匹配素数时差所需的总用时随缩弧增长。
+
 ### 零点纵坐标增益能否分辨两个直角回路的顺序？ {#ou-native-spectral-order-deficit}
 
 在[两个原生直角回路](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)中，公共弧参数为 $0<t<1$。每个回路使平行输运的标架转过大小为 $\alpha=2\arctan(t^2)$ 的角。两个有向转轴的内积为 $-a^2$，其中 $a=(1-t^2)/(1+t^2)$。在这个 `MODEL` 中，仪器用同一个有符号零点纵坐标 $\Gamma$ 乘上两个单回路各自的转角 $\alpha$。采用以书中冻结的经典 RH 为输入的完整中心泊松配备。两种顺序仍给出同样的累计钟时，新增的假设指定了仪器如何作用于切标架。记 $u=1-a^4$，令 $W$ 为相对旋转的单位四元数提升的标量部。顶点取自[有理半转构造](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)。将[共用纵坐标的交换子公式](ch03-s04-s04-prime-frequency-clock-filters.md)应用到这两个随尺度变化的转轴，得到
