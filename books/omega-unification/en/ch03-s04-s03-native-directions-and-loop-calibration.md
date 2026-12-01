@@ -1,8 +1,8 @@
-# 3.4.1.1.3 Native Directions and Loop Calibration
+# G.3 Native Directions and Loop Calibration
 
 Which rotations can a finite gate family probe, and what can a closed path measure? The sections below connect the accessible directions and elapsed time to geometric phase, curvature and signed spectral readings.
 
-## 3.4.1.1.3.1 Which directions can the native gates test? {#calibration-ou-four-leg-native-axes}
+## G.3.1 Which directions can the native gates test? {#calibration-ou-four-leg-native-axes}
 
 `ARGUED` There is a sharp angular bandwidth for this six-direction blind spot. At each signed axis $p$ choose a native left frame translation carrying $i$ to $p$, translating the same two-gate comparison. Divide its measured limiting coefficient by the reference value $(1+\sqrt5)/4$. Left translation preserves the reference connection, so the resulting reading is $\kappa(p)$. If the curvature multiplier on the sphere is the restriction of a polynomial of degree at most three, then the mean of these six readings is exactly one. Indeed inversion symmetry kills each monomial of odd total degree both on the sphere and at the six points. The mixed quadratic moments vanish and each coordinate square has mean $1/3$ for both averages. The global curvature integral fixes the spherical mean. At least one normalized reading is therefore at least one. Degree four is the first polynomial degree at which all six can vanish, as realized by [the curvature multiplier in the Hopf construction](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-hopf-phase).
 
@@ -67,6 +67,12 @@ $$
 $$
 
 Here both right triples are $+++$. The two left triples are $+++$ and $++-$.
+
+What do the two returns see when the equal-time semicircular route is refined? `MODEL / ARGUED` On the critical line the Cayley radius is $R=|(\rho-1)/\rho|=1$. Divide the diameter $[-1,1]$ into $n$ equal cells. Traverse a semicircle of radius $1/n$ in each cell and compare the resulting route with the upper outer semicircle. Both have length $\pi$. Write $c_j=-1+(2j+1)/n$ for the cell centers and $w_j$ for the positive connection flux through each half disk. The connection integral vanishes along the real axis, so the outer phase relative to the inner route is $\Phi_n=\pi/2-D_n$, where $D_n=\sum_j S_jw_j$ and $S_j=1,-1$ selects the upper or lower semicircle, respectively. [Critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+First alternate the orientations, starting above. For even $n$ the partner half disk centered at $-c_j$ has equal flux and opposite sign, giving $\Phi_n=\pi/2$ exactly. For odd $n$ the curvature integral yields $w_j=\pi n^{-2}(1+c_j^2)^{-2}+O(n^{-4})$ uniformly in the cell. Leave the first sample unpaired and take successive differences of the others. Their sum tends to half the difference between the endpoint values of the sampled function, hence to zero. The first sample contributes the endpoint value $1/4$, giving $n^2D_n\to\pi/4$ along odd $n$. The normalized return at $6006$ multiplied by $n^2$ tends to $\pi/2$. Adding $1$ to the normalized return at $30030$ and multiplying by $n^4$ gives $\pi^2/8$ in the limit. The cosine is at an extremum at the limiting phase, while the sine retains first-order sensitivity. [Alternating refinements and the two returns](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7303322824)
+
+The prime gates can also select each orientation. Sample a positive zero ordinate $\gamma$ uniformly with multiplicity in $[T,2T)$. At each cell draw six fresh signs independently conditional on the height, with respective means $\cos(\gamma\log p)$ at $p=2,3,5,7,11,13$. Use their product as $S_j$, and write $\mu(\gamma)=\prod_p\cos(\gamma\log p)$, $A_n=\sum_jw_j$ and $B_n=\sum_jw_j^2$. With one height shared across cells, the law of total variance gives $B_n(1-\mathbb E\mu^2)+A_n^2\operatorname{Var}(\mu)$. Drawing an independent height per cell gives variance $B_n[1-(\mathbb E\mu)^2]$. The half-disk flux Riemann sums give $nA_n\to K=\frac{\pi}{2}(\frac{\pi}{4}+\frac12)$ and $n^3B_n\to V=\frac{\pi^2}{2}\int_{-1}^1(1+t^2)^{-4}\,dt$. At fixed prime frequencies the height averages satisfy $\mathbb E\mu\to0$ and $\mathbb E\mu^2\to1/64$. Thus as $n,T$ tend jointly to infinity, a shared height gives $n^2\operatorname{Var}(D_n)\to K^2/64$, whereas independent heights give $n^3\operatorname{Var}(D_n)\to V$. [Conditional addresses and flux variance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7303368955)
 
 `ARGUED` One fixed address suffices for every interior split exactly when $0<R\leq1/\sqrt3$. Indeed the cosine is strictly decreasing on the observed interval if $2F_R\leq\pi$. For every address the transverse parts of the sign triples are either parallel or perpendicular, so each individual return is a constant plus a signed multiple of only the cosine or only the sine. Neither is injective on an interval of length greater than $\pi$. For $1/\sqrt3<R\leq1$ precisely two addresses suffice, using the displayed pair. For $R>1$, even all labeled native returns agree at some two distinct splits because their fiber angles differ by $\pi$. Under the Cayley radius calibration $R=|(\rho-1)/\rho|$, classical RH places every nontrivial zero at the boundary $R=1$. The two addresses there determine each interior split, while opposite endpoint limits have the same pair of readings.
 
@@ -344,7 +350,7 @@ $$
 H=\sqrt{\frac{1+R^2}{1+R^2x^2}},\qquad x=1-2p .
 $$
 
-Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split.
+Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split. For the symmetric split at $R=1$, fix the oriented endpoints and allow a single global rotation. The best maximum chord gap on the unit Hopf sphere is $\sqrt{2-\sqrt2}$ with order-preserving matching, and about $0.783349$ at equal clock times. `ARGUED` [Derivation and numerical replay](appendix-a-hopf-fiber-clocks.md#ou-s-arc-ordered-hopf-tracks)
 
 Let $\xi=(P_p-P_{1-p})/(P_p+P_{1-p})$ with both oriented unwrapped fluxes measured at the same gain. Substituting the complementary flux formula above gives $\xi=xH$. This phase ratio and one duration ratio recover
 
@@ -672,65 +678,15 @@ At any fixed triangle in this family, finite resolution can still produce a fals
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-native-finite-frame-symmetry}
 
-`ARGUED` The single-triangle criterion above assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
-
-$$
-f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
-$$
-
-Each gate acts orthogonally and permutes the planes, so $f$ is gate-invariant. It vanishes on every tested arc. A finite union of proper planes cannot cover the sphere, so choose $c>0$ to give $\max f=M$ for any prescribed $M>1$.
-
-In the left translation frame, add the bilinear tensor $f(q)[X,Y]$ to the flat connection $\nabla^0$, obtaining $\nabla^f$. Each bilateral rotation acts on left coordinates by a single bracket-preserving rotation, so every native gate preserves this connection. The cross-product term preserves the metric and, since $[X,X]=0$, preserves every parametrized great-circle geodesic. Along each chosen arc the frame transport of $\nabla^f$ agrees pointwise with that of $\nabla^0$. Its curvature on left-invariant fields is
-
-$$
-R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
-$$
-
-At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
+The [finite-arc counterexample](appendix-a-native-gate-calibration-and-clocks.md#ou-app-native-finite-frame-symmetry) gives an analytic gate-invariant connection with arbitrarily large curvature.
 
 ### What do measurements throughout the sphere determine? {#ou-frame-spatial-curvature-control}
 
-`ARGUED` What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
-
-Take arbitrary orthonormal left-invariant fields $X,Y$ and put $Z=X\times Y$. Substitution in the curvature expression gives
-
-$$
-R^f(X,Y)Y=4f(1-f)X-2(Yf)Z .
-$$
-
-At a given point one infinitesimal orthogonal direction pair suffices to recover the in-plane component $K(q)=\langle R^f(X,Y)Y,X\rangle=4f(q)(1-f(q))$ from frame transport. If this component vanishes at every point, then $f(q)\in\{0,1\}$. Connectedness leaves precisely two global possibilities $f\equiv0,1$, and both give flat transport. This conclusion uses infinitesimal comparisons throughout the sphere.
-
-There is also a stability bound. Suppose $|K(q)|\leq\epsilon<1$ on the entire sphere. The function $f$ cannot cross $1/2$, where $K=1$, and continuity keeps the entire image on one side. Using $(2f-1)^2=1-K$ gives a single $j\in\{0,1\}$ such that
-
-$$
-\sup_q |f(q)-j|\leq \frac{1-\sqrt{1-\epsilon}}2 .
-$$
-
-The constant choice $f=(1-\sqrt{1-\epsilon})/2$ attains the bound. This estimate controls the connection coefficient. Its spatial derivatives also enter the transverse component of the frame rotation above.
-
-How can sampling at different basepoints yield a global bound? Assume $0\leq f\leq1$, let $L>0$ bound its Lipschitz constant in round angular distance, and denote by $\mu$ the average of $K=4f(1-f)$ in normalized spherical volume. A ball of radius $r\in[0,\pi]$ in the unit three-sphere has volume fraction $v(r)=(r-\sin r\cos r)/\pi$. If $f=1/2$ at some point, then $1/4\leq f\leq3/4$ throughout the ball of radius $r_0=\min(\pi,1/(4L))$ around it. Consequently $\mu\geq3v(r_0)/4$. A mean below this threshold forces the whole sphere onto the same side between the two flat branches.
-
-Choose the flat constant $j\in\{0,1\}$ on that side, and let $m=\max_q|f(q)-j|$. In a ball of radius $\min(\pi,m/(2L))$ about a maximizer, $|f-j|\geq m/2$, while $K\geq2|f-j|$. Thus
-
-$$
-\mu\geq m\,v\!\left(\min\!\left(\pi,\frac{m}{2L}\right)\right).
-$$
-
-For fixed $L$, the expansion $v(r)\sim2r^3/(3\pi)$ gives $m=O((L^3\mu)^{1/4})$ as $\mu\to0$. The fourth-root order can be attained. In a small geodesic ball use a fixed smooth radial bump of height $m$ and radius proportional to $m/L$, vanishing outside the ball. A bound on the slope of the normalized profile fixes the required Lipschitz constant. The bump has height at least $m/2$ on a central ball of fixed relative radius, so its mean curvature has order $m^4/L^3$. The bound uses the true spatial mean. Finite sampling also contributes uncertainty.
+The [global curvature estimate](appendix-a-native-gate-calibration-and-clocks.md#ou-app-spatial-curvature-control) uses measurements of the in-plane response throughout the sphere.
 
 ### Recovering spatial variation from one calibrated plane {#ou-frame-horizontal-recovery}
 
-`ARGUED` If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
-
-$$
-Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
-Yf=-\tfrac12\langle R^f(X,Y)Y,Z\rangle,\qquad
-Zf=\tfrac12\{X(Yf)-Y(Xf)\}.
-$$
-
-The first two identities follow from the curvature formula and the third from the bracket of the left-invariant fields. If a second smooth connection $\nabla^g$ gives the same operator on this one plane at every point, then all three directional derivatives of $f-g$ vanish. Hence $g=f+c$ for a constant $c$. The common in-plane component $K=4f(1-f)$ yields $c(1-2f-c)=0$. Thus these data uniquely determine every nonconstant $f$. A constant coefficient has precisely the ambiguity between $f$ and $1-f$, with the two coinciding at $f=1/2$.
-
-There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
+The [signed recovery formula](appendix-a-native-gate-calibration-and-clocks.md#ou-app-horizontal-curvature-recovery) determines every nonconstant coefficient function from one calibrated plane at all basepoints.
 
 [Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md).
 
@@ -796,7 +752,7 @@ If the instrument keeps the label of each zero height, a question arises across 
 
 How much can the two preparations differ if the measured distributions are only approximately equal? The first two scales are about $0.03537$ and $0.02378$. Between them choose $c=0.03$, set $h(t)=(t/c)^2\epsilon^2/((t-c)^2+\epsilon^2)$, and prepare the unit spin rotation $(1-h^2,2h,0,0)/(1+h^2)$ about a fixed axis. Its value and first derivative at zero scale agree with those of the identity preparation. Every sampled scale satisfies $|t_j-c|>1/200$. With $\epsilon=10^{-8}$, the total variation distance between the two output laws is less than $1.3\times10^{-21}$ for any six preset probes at any sampled height. At $c$, however, the scalar part of the spin rotation vanishes. Calibrate all six recombination phases to the bright port of the identity preparation. It gives six bright outcomes with probability one, while the other preparation gives them with probability $1/64$. Even for rational responses of degree four, the common calibration obtained from exact data can thus be highly sensitive to sampling error. [Error bound across all zero heights and a reading inside the gap](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7275078292)
 
-## 3.4.1.1.3.2 Gate words and closed loops at fixed elapsed time {#calibration-ou-native-clock-loops}
+## G.3.2 Gate words and closed loops at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `MODEL` Start at the signed unit spinor $1$. Join consecutive gate vertices by the shortest arcs of the round unit $S^3$, let each address take time $\tau>0$, and transport a tangent frame by the Levi-Civita connection along each arc. `ARGUED` Two words of two addresses already give the same final gate on every input and different transported frames at this preparation. In execution order take $W_+=(210,33)$ and $W_-=(39,14)$. Multiplying the left and right rotors in each word gives the same ordered pair $((1+i+j-k)/2,(1-i-j-k)/2)$, exactly the pair of address $6$. Their spinor vertices are $1\to k\to i$ and $1\to-k\to i$. Each path turns through a right angle, has length $\pi$, and takes $2\tau$. The endpoint overlap on each leg is zero, at which the logarithmic overlap clock diverges. For a single address with signs $\alpha,\beta$ the real part at this input is $(1+\alpha\cdot\beta)/4\ge-1/2$. Thus each single-address endpoint specifies a unique shortest arc, constant when the endpoint is $1$. Two is the shortest common word length exhibiting this transport ambiguity.
 
@@ -826,7 +782,7 @@ The time required to fill the phase circle depends on the allowed native cycles.
 
 At fixed total time $t$, choose $a_n=\arccos(e^{-t/(4Kn)})$ and use either orientation for each of $n$ circuits. The complete set of lifted limiting readings is $[-t/K,t/K]$, by the same shrinking-mesh argument. Consequently the full circle is attainable in the limit at every $t\geq\pi K$, including times below the threshold for the three-gate cycles. The factor comes from the four signed area contributions of this polygon. These are explicit attainable sets for the two specified circuit families; optimizing over all admissible paths would require a separate bound.
 
-## 3.4.1.1.3.3 Right-angle continuity at the joins {#calibration-ou-native-right-junctions}
+## G.3.3 Right-angle continuity at the joins {#calibration-ou-native-right-junctions}
 
 `ARGUED` An exact right turn at **every** junction imposes a different concatenation rule. Return to [the $A>B$ preparation](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates) and let $p=(A,B,0)$, $u=(0,A,B)$, $v=(-B,0,A)$. Repeating the three gates $30030,14,65$ twice visits the imaginary directions $p,u,v,-p,-u,-v,p$ at common radius $r$. The six-gate action is the identity. Every neighbor overlap is $s$ and every overlap two steps apart is $s^2$, including across the join when the circuit is repeated. Thus all corners are right. The oriented cross products of these directions sum to $2(1+AB)(1,-1,1)$. Using $r^2(1+AB)=1-s^2$, the reference Hopf connection integral is exactly $J=-2a\sin a$, and the positive clock time per circuit is $6T(a)$.
 
@@ -848,7 +804,7 @@ In raw endpoint overlap the minimum separation over all edges is $(1-s^2)g(s)\si
 
 For a statistical alternative, let a path have $M=6n-1$ interior joins and let the probability of an incorrect continuation be at most $p_n$ at each join, conditional on correct continuation so far. Then the probability of any error is at most $Mp_n$, without an independence assumption. Since $a_n^2\sim t/(3Kn)$ at fixed clock time, $p_n=o(a_n^2)$ suffices for the path to follow one strict orientation with probability tending to one. With independent error flags of common rate $p_n$ the exact no-error probability is $(1-p_n)^M$, tending to $e^{-c}$ when $Mp_n\to c$. This last probability concerns uninterrupted right continuation. The phase recorded after a fault also depends on the subsequent instructions.
 
-## 3.4.1.1.3.4 Geometric phase under changes of orientation {#calibration-ou-right-loop-orientations}
+## G.3.4 Geometric phase under changes of orientation {#calibration-ou-right-loop-orientations}
 
 `ARGUED` At every fixed leg angle $0<a<\pi/2$, some orientation of this six-edge right circuit has a nontrivial phase for any smooth principal circle connection on the Hopf bundle. Assume that any unit quaternion $S$ can left translate the entire spinor path $P_a$ while the measured connection stays fixed. This requires continuous control of the frame of the preparation and its paths. Each translated circuit $SP_a$ still closes with the same leg lengths and right angles, including the joins. For the phase chord distance from $1$ after $m\ge1$ repetitions, the sharp bound over smooth connections and orientations is
 
@@ -903,11 +859,13 @@ For $99/100\le\cos a<1$, we have $V_k<V_j<0$. Write $\mu=AB$. The positive linea
 
 The two right trigrams for the same oriented axis differ by a constant rotation in the right fiber. The complex phase difference between distinct axes rules out a passive change of frame that preserves the connection and fiber orientation. A real-part reading identifies $n$ with $-n$, and a loop scanned over continuous axes still measures only one projection $n\cdot V$ per axis. With the first positive zero ordinate $\gamma_1$ setting $a=2\arctan(1/(2\gamma_1))$, the coordinate and proper times at $v=3/5$ are about $0.40234$ and $0.32187$, and the minimum phase chord distance is about $0.002558$. The classical critical-line theorem gives real part $1/2$ for each nontrivial zero, so the centered spectral exponential is a unit phase. Reading at real delay $-(n\cdot V)/\gamma_1$ on the paired ordinates $\pm\gamma_1$ gives $U_n$ and its conjugate. This calibration from geometric phase to delay is part of the model. [@thm-ou-ch03-imported-rh]
 
-## 3.4.1.1.3.5 Curvature from circular paths {#calibration-ou-hat-curvature-inversion}
+## G.3.5 Curvature from circular paths {#calibration-ou-hat-curvature-inversion}
 
 `ARGUED` A finite loop can also test which spatial variations of a Hopf connection an observer can identify. Allow the gate-$30$ circuit at input $1$ and continuously adjustable left frame translations. Its great circle is $q(u)=e^{u v}$ with $v=(i+j+k)/\sqrt3$ and $0\leq u\leq2\pi$. The projected direction rotates about $v$ through angle $2u$ at constant height $c=1/\sqrt3$. It traces the positively oriented boundary of the cap twice. For curvature $-\kappa\omega/2$, the horizontal phase is therefore $\exp(iM_c\kappa(p))$, where the cap center is $p$ and $M_c\kappa(p)=\int_{p\cdot n\geq c}\kappa(n)\,d\omega(n)$. For the reference connection the directly computed lift integral $2\pi/\sqrt3$ and the double-cap flux $-2\pi(1-1/\sqrt3)$ differ by one full turn. If the circle phase is known continuously over all cap centers, its real lift is unique after fixing its mean to $2\pi(1-c)$, since the center sphere is simply connected and the curvature multiplier has mean one.
 
 More generally take a double traversal of a circular latitude with a prescribed $-1<c<1$ and scan its center. On a spherical harmonic of degree $\ell$, the cap integral multiplies that component by $2\pi\int_c^1P_\ell(u)\,du$; this follows by rotation symmetry and evaluating a zonal harmonic about its pole. Here $P_\ell$ is the Legendre polynomial. For $\ell\geq1$ integration of its differential equation gives $(1-c^2)P'_\ell(c)/[\ell(\ell+1)]$ for the integral without $2\pi$. Consequently a harmonic is invisible precisely when $P'_\ell(c)=0$. At a hemisphere all positive even degrees disappear: an arbitrarily small multiple of $P_2(n\cdot i)$ added to the unit multiplier gives the same phases at every center. The native height $1/\sqrt3$ sees this mode. Outside a countable set of heights all degree multipliers are nonzero, so one exact continuous scan determines a smooth curvature and hence the connection up to gauge. This statement uses additional frame and latitude controls for the general scan. [NIST spherical harmonic addition formula](https://dlmf.nist.gov/14.30#E9)
+
+Use the native cap height $h=1/\sqrt3$ and the cap-phase formula above at four centers $e_3,e_1,u_+,u_-$, where $e_1,e_3$ are orthogonal unit vectors and $u_\pm=(5e_3\pm2e_1)/\sqrt{29}$. For this example take the curvature multiplier to be $\kappa(n)=1+Q(n)+aP_4(n\cdot e_3)$, with an unknown degree-two spherical harmonic $Q$ and $a$ equal to $0$ or $1/4$. Write the directly observed circle phase as $Z(p)=\exp(iM_h\kappa(p))$. The product $Z(e_3)^{50}Z(e_1)^8/[Z(u_+)Z(u_-)]^{29}$ cancels the constant and quadratic terms. Its principal arguments for the two preparations are $0$ and $-875\pi/(1044\sqrt3)$, respectively. If each of the four readings has angular error at most $\varepsilon$ radians along the shortest arc, the product has angular error at most $116\varepsilon$. The product error arcs for the two preparations are disjoint when $\varepsilon<875\pi/(242208\sqrt3)$. [NIST spherical harmonic addition formula](https://dlmf.nist.gov/14.30#E9)
 
 Exact recovery from a cap scan has a measurable noise cost. Subtract the known mean-curvature signal and write $f=\kappa-1$. Allow all cap heights as well as all centers and observe the real lifts $M_cf$. On scan data use squared norm $\int_{-1}^1\|M_cf\|_{L^2(S^2)}^2\,dc/(1-c^2)$. It is finite for smooth mean-zero curvature because both limiting caps have zero signal. On each harmonic degree $\ell\geq1$ the scan multiplies the input norm by the exact factor
 
