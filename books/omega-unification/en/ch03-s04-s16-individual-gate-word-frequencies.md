@@ -562,6 +562,25 @@ Away from ties the product of signs for that coordinate is $w_d(x)=\operatorname
 
 Each of the $728$ nonzero modes gives $\pm\log r$ for a rational $r>1$, since its frequency is $\sum_p m_p\log p$. By unique factorization $r$ is a prime power only for a single nonzero coordinate, when $r=p$. On the critical line $r^\rho/\sqrt r=e^{i\gamma\log r}$. At a fixed prime the sharp-cutoff Landau sum consequently has main term $-T\log p/(2\pi\sqrt p)$, and the two conjugate modes give the displayed coefficient. For every other fixed $r$ the oscillatory integral in that estimate is bounded independently of $T$. All retained Fourier coefficients have modulus at most one and the finite list of frequencies is independent of $d$, giving the stated uniform error after division by $N(T)$. This probability refers to the specified offset law and repeated algebraic gate action. [Sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Six-prime arc calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299755253)
 
+### When the phase offsets shrink with height {#ou-six-prime-narrow-arc-parity}
+
+Replace the preceding offset density by the Fejér density $K_H(x)=H^{-1}(\sin(\pi Hx)/\sin(\pi x))^2$, with $H=\lfloor\log T/(2\log30030)\rfloor$. Draw the independent offset for each prime once and retain it for the entire word and its repetition. For fixed $0<\delta<1/2$, the chance that any offset exceeds $\delta$ in circle distance is $O(1/(H\delta))$. Write $p_{d,H}(T)$ for the new probability of equal consecutive directed arcs, with $P_d,k_d$ as in the preceding subsection. For every odd depth,
+$$
+ p_{d,H}(T)=P_d+O(T^{-3/4}\log^7(3T)).
+$$
+At even depth,
+$$
+ p_{d,H}(T)=P_d+\frac{T}{2\pi N(T)}C_d+
+ O\!\left(\frac{|k_d|}{H\log T}+T^{-3/4}\log^7(3T)\right),\qquad
+ C_d=-2k_d\sum_p\log p\sum_{\substack{n\ge1\\ n\ {\rm odd}}}
+ \frac{2p^{-n/2}}{\pi n}\tan\!\frac{\pi n}{2^{d+1}}.
+$$
+The outer sum uses the same six primes. Both error constants are uniform in $d$. The sign of $C_d$ is $(-1)^{d/2+1}$ at every even depth. At depths two, four and six the coefficients are approximately $+0.17561233,-0.01313731,+0.00084304$.
+
+Conditioning on one coordinate gave $P_d+k_dw_d(x)$ with $w_d(x)=\operatorname{sgn}(\sin(2\pi 2^d x)\sin(2\pi x))$. It is even and changes sign under a half-turn. On the first half-circle its sign alternates on $2^d$ equal intervals. Integration yields $\widehat w_d(n)=2\tan(\pi n/2^{d+1})/(\pi n)$ for positive odd $n$, with all even coefficients zero. Set $m=2^d$. Within each block of length $2m$, pairing the odd offsets $n$ and $2m-n$ for $0<n<m$ gives opposite tangents of equal magnitude. The positive one receives strictly larger weight. Each prime's inner sum is therefore positive.
+
+The Fourier multiplier of $K_H$ is $(1-|n|/H)_+$. The book's six-prime Landau window leaves an error $O(T^{-3/4}\log T)$ per retained mode, and there are fewer than $(2H)^6$ such modes. Only the pure-axis frequencies $\pm n e_p$ give a prime power. On an odd depth every such event coefficient vanishes. At even depth the difference between the finite weighted sum and the stated series is $O(1/H)$ before multiplying by $k_d T/N(T)$, since $|\widehat w_d(n)|\le1$ and $\sum n p^{-n/2}<\infty$. The offset probability bound follows from $K_H(x)\ll1/(H\|x\|^2)$. Resolving the first correction for the sharp sign event with exactly zero offset requires finer boundary estimates. [Six-prime Landau window](ch03-s04-poisson-preparations-and-clock-readouts.md) · [Narrowing offsets and parity](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300103430)
+
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
 `ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,

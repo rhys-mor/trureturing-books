@@ -562,6 +562,25 @@ $A_4$ 的正则特征标含三个商群特征标各一份、旋转特征标三�
 
 每个非零模式的频率 $\sum_p m_p\log p$ 都等于某个有理数 $r>1$ 的 $\pm\log r$，共 $728$ 个模式。由唯一分解，恰在只有一个非零坐标时 $r$ 才是素数幂，此时 $r=p$。在临界线上有 $r^\rho/\sqrt r=e^{i\gamma\log r}$。对固定素数，尖锐截断的 Landau 相位和因而有主项 $-T\log p/(2\pi\sqrt p)$，一对共轭模式合计便给出公式中的系数。对其余每个固定 $r$，该估计中的振荡积分均有与 $T$ 无关的上界。保留下来的 Fourier 系数绝对值都至多为一，有限频率表与 $d$ 无关，故除以 $N(T)$ 后的误差对所有深度一致。这里的概率对应所指定的偏移分布与同一代数门字的重复作用。[尖锐截断 Landau 估计](appendix-c.md#尖截断的陆道和) · [六素数定向弧计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299755253)
 
+### 相位偏移随零点高度收窄时的奇偶律 {#ou-six-prime-narrow-arc-parity}
+
+将上一小节的偏移密度换成 Fejér 密度 $K_H(x)=H^{-1}(\sin(\pi Hx)/\sin(\pi x))^2$，其中 $H=\lfloor\log T/(2\log30030)\rfloor$。每个素数独立抽取一次偏移，整个门词及其原样重复均使用同一偏移。对固定的 $0<\delta<1/2$，六个偏移中有一个到零的圆周距离超过 $\delta$ 的概率为 $O(1/(H\delta))$。以 $p_{d,H}(T)$ 记相邻两条定向弧等价的概率，$P_d,k_d$ 的含义见上一小节。对每个奇数深度，
+$$
+ p_{d,H}(T)=P_d+O(T^{-3/4}\log^7(3T)).
+$$
+对偶数深度，
+$$
+ p_{d,H}(T)=P_d+\frac{T}{2\pi N(T)}C_d+
+ O\!\left(\frac{|k_d|}{H\log T}+T^{-3/4}\log^7(3T)\right),\qquad
+ C_d=-2k_d\sum_p\log p\sum_{\substack{n\ge1\\ n\ {\rm odd}}}
+ \frac{2p^{-n/2}}{\pi n}\tan\!\frac{\pi n}{2^{d+1}}.
+$$
+外层求和取同样六个素数。两条误差界的常数对 $d$ 一致。每个偶数深度都有 $\operatorname{sgn} C_d=(-1)^{d/2+1}$。深度二、四、六的系数依次约为 $+0.17561233,-0.01313731,+0.00084304$。
+
+固定一个坐标时，条件概率为 $P_d+k_dw_d(x)$，其中 $w_d(x)=\operatorname{sgn}(\sin(2\pi 2^d x)\sin(2\pi x))$。它是偶函数，平移半圈后变号。在前半圈的 $2^d$ 个等长区间上，它的符号交替。对正奇数 $n$ 积分得到 $\widehat w_d(n)=2\tan(\pi n/2^{d+1})/(\pi n)$，所有偶数频率的系数均为零。令 $m=2^d$。在每个长度为 $2m$ 的区块内，将奇数偏移 $0<n<m$ 与 $2m-n$ 配对，两项正切的绝对值相等、符号相反，正项得到严格较大的权重。因此每个素数的内层和为正。
+
+$K_H$ 的 Fourier 乘子是 $(1-|n|/H)_+$。书中六素数 Landau 频率窗内，每个保留模式的误差是 $O(T^{-3/4}\log T)$，模式数少于 $(2H)^6$。只有单轴频率 $\pm n e_p$ 给出素数幂。奇数深度的事件在每个此类频率上的系数都为零。对于偶数深度，由 $|\widehat w_d(n)|\le1$ 和 $\sum n p^{-n/2}<\infty$，有限加权和与式中无穷级数的差在乘以 $k_d T/N(T)$ 之前为 $O(1/H)$。偏移概率界来自 $K_H(x)\ll1/(H\|x\|^2)$。要在偏移恰为零的锐符号事件上确定首次修正，还需更细的边界估计。[六素数 Landau 频率窗](ch03-s04-poisson-preparations-and-clock-readouts.md) · [收窄偏移下的奇偶律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300103430)
+
 ### 局部高度与六路末位读数的联合律 {#ou-poisson-word-terminal-joint-law}
 
 `ARGUED` 沿用同一高度窗，并取带宽 $H\ge C2^d$。记 $Y=(\gamma-U)/a$，六个末位读数的绝对值为 $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$。对指定门词 $E$、$[-1,1]$ 内任一子区间 $J$ 以及 $0\le z_p\le1$，有
