@@ -14,6 +14,14 @@
 
 若允许色型随高度而变，仍取前十四枚零点等权、$M=1$，只要求十四枚合在一起的平均裸平方迹为 30，则联合制备在全整数色格上也达到最优值。对每个联合最优制备，第一枚零点的主导色型都是 $(0,0,0)$。同一组 70 个三角面上的归一化色 Wilson 迹实部的条件均值在第一枚为正，在第 2 至 14 枚均为负。其余 363 个面在十四枚上均为正。每个面的输运相位固定，符号变化来自给定高度下的色型概率。若先用零色背景下一整代费米子的行列式给前 36 枚零点赋权，再用同一手征块以裸平方质量 1 联合选色并保持全体平均裸平方迹 30，则对任意正的赋权裸平方质量，这 70 个面的读数恰在第 1、26、27、33 枚为正，其余 32 枚均为负。 [联合最优制备的存在性](https://github.com/the-omega-institute/trureturing-experiments/blob/d618e1565cc0c17682bc67c34b1c333d34d26aa9/experiments/ch39-omega-research/replay/ch39-joint-color-attainment.py) · [逐高度的三角面符号](https://github.com/the-omega-institute/trureturing-experiments/blob/d618e1565cc0c17682bc67c34b1c333d34d26aa9/experiments/ch39-omega-research/replay/ch39-chiral-color-triangle-signs.py) · [三十六枚零点的物质赋权与读数](https://github.com/the-omega-institute/trureturing-experiments/blob/ac3d4247a5f9eb810fba5adde7d45c39a80f58be/experiments/ch39-omega-research/replay/%E5%8D%81%E4%B8%89%E4%B8%8E%E5%8D%81%E5%9B%9B%E4%B8%AA%E7%AD%89%E6%9D%83%E9%9B%B6%E7%82%B9%E7%9A%84%E5%8E%9F%E7%89%A9%E8%B4%A8%E8%A1%8C%E5%88%97%E5%BC%8F%E9%80%89%E6%8B%A9.md#%E7%94%A8%E5%89%8D%E4%B8%89%E5%8D%81%E5%85%AD%E6%9E%9A%E7%9A%84%E7%89%A9%E8%B4%A8%E9%AB%98%E5%BA%A6%E6%9D%83%E6%A3%80%E9%AA%8C%E5%90%8C%E4%B8%80%E6%89%B9%E4%B8%89%E8%A7%92%E9%9D%A2)
 
+### 五个壳行列式能给味相位多大的偏置？ {#ou-ch07-shell-determinant-flavor}
+
+`MODEL` 两个物理钟角 $(a,b)$ 给出六面标定中的味相位 $\phi=b-a$。在均匀双钟环面上，用行列式 $D_q(m)=\det(mI+L_q)$ 对背景加权，质量取 $m$ 非负，三条辐边的共同亏量为 $0\leq\delta\leq10^{-8}$。把第一个钟平移 $\pi$ 会使 $\cos\phi$ 反号。偶荷 $2,-4,6$ 在配对背景上给出完全相同的磁矩阵。[六面味标定](ch12-shared-arithmetic-clock.md)
+
+`CERT` 对 $q=1,-3$，配对行列式之比在两个方向上分别小于 $1.624$ 和 $1.570$，对所有质量统一成立。在零亏量处把行列式按 $m$ 的幂展开。每个系数在有效钟角上的傅里叶指标均落在 $[-3,3]^2$ 内。置换积每出现一个正钟指数就占用三个内站列之一，每出现一个负钟指数就占用三个内站行之一。因此 $7\times7$ 傅里叶网格能分辨所有系数。对二十个质量幂分别记常数傅里叶系数为 $C$、第一指标为奇数的各项模长之和为 $A$、第一指标为偶数的非常数项模长之和为 $B$。224 位区间计算给出 $C>B$，两荷分别有 $A/(C-B)<0.23766,0.22154$。这些数控制配对系数之半差与半和的比值，按 $m^k$ 加权求和后仍成立。每条边贡献一个半正定秩一矩阵，所以引入亏量会让行列式乘以 $[(1-\delta)^{19},1]$ 内的因子。[傅里叶系数、权重与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303778408)
+
+`ARGUED` 允许这些行列式在各自固定质量上取实幂再相乘。令荷一的绝对指数总和至多六，荷负三的至多二，覆盖一代手征费米子的分量数。再乘任意半周平移不变的非负权，并按正且有限的总质量归一。共同因子为正处，配对权重之比以 $R=1.624^6\,1.570^2$ 为上界。积分配对差得 $|\mathbb E\cos\phi|\leq(R-1)/(R+1)<0.956728$。代入已标定的上夸克行，用一控制后两个余弦均值的绝对值，得到 $\sqrt{\mathbb E|V_{ub}|^2}>0.00657098$，高于基准上端 $0.003733$。当亏量趋零、其余因子为固定连续函数且极限总质量为正时，该环面估计也适用于黎曼正高度上的极限分布。另加高度筛选会改变测度，需要重新核对。[标定概率及统一误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
+
 ## 7.2.2 五步单纯形重叠核、十九点壳升维与有限程味匹配
 
 进入真正的四维欧氏格点时，常数通量共用的有理度量是 $g = I - J/5$（该度量将在[第十章](ch10-regge-gravity-and-spin2.md)同样充当四维单纯形雷吉引力的平直底座）。在这一度量上构造**五步单纯形威尔逊—重叠核**（[`ch39-simplex-overlap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-overlap.py)）：
