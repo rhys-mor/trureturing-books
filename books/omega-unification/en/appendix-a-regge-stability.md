@@ -226,6 +226,59 @@ To justify integration, choose the small-$T$ chart so that $1/2\le R_v\le3/2$ an
 
 At $\nu=0$, $\alpha=1$ and $L_s(0)$ is independent of $t$. Substitution $x=t^2V(s)$ in the $k=0$ integral gives the density proportional to $x^{d-1}e^{-x}$, so the limit is exactly Gamma$(d,1)$ in the identity-sector scaling. For a nonidentity direction the integral $L_s(\sqrt t\,\nu)$ retains the tangent field cost. This is the conditional volume prediction of the fixed flat fundamental model with its actual period angles specified.
 
+## The squared-edge inner product and the transverse traceless residue {#ou-regge-tt-edge-norm}
+
+Use the background metric $g=I-\mathbf1\mathbf1^{\mathsf T}/5$. For numerical residues take $K=-D^2(S_R/\sqrt5)$ with $S_R=\sum_f A_f\delta_f$. Using $-D^2S_R$ divides both the signed and rotated residues below by $\sqrt5$, giving the same ratios. A positive diagonal matrix $W$ specifies the inner product on the fifteen squared-edge perturbations. In raw edge coordinates the spectrally rotated covariance is
+
+$$
+C_W=W^{-1/2}|W^{-1/2}KW^{-1/2}|^+W^{-1/2}.
+
+$$
+
+Let $U:h\mapsto(e^{\mathsf T}he)_e$ send a symmetric metric variation to its squared-length variations. Take $r\downarrow0$ along $k=r k_0$ and write $K_2(k_0)$ for the quadratic coefficient of the midpoint Fourier symbol. At the flat background five gapped directions are separated from the metric directions. Their mixing starts at $O(r^2)$, so the projector onto the ten-dimensional low-frequency cluster changes by only $O(r^2)$. The leading metric form is determined by $B=U^*K_2(k_0)U$ with inner product $D=U^*WU$. Flipping the negative generalized eigenvalue on the line $Bq=\lambda Dq$ adds the following amount to the signed residue for a conserved stress functional $s$.
+
+$$
+-\frac{2|s^*q|^2}{\lambda\,q^*Dq}.
+
+$$
+
+**Testing two stresses.** Set $W=I$ and $k_0=(1,0,0,0)$. The contravariant stresses $T_A,T_B$ both have zero first row and column. In the remaining three-dimensional block $T_A$ has ones on the diagonal and twos off the diagonal, while $T_B=\operatorname{diag}(1,-1,0)$. Both satisfy $Tk_0=0$ and $\operatorname{tr}(gT)=0$. Their squared metric norms $\operatorname{tr}(gTgT)$ are $6,6/5$, respectively. Edge sources supported on single and double steps perpendicular to the momentum realize both stresses with exact conservation at each $r$. `CERT` The characteristic polynomial of the ten-dimensional slow operator is proportional to $\lambda^4(8\lambda-1)^2(20\lambda-1)^2(880\lambda^2+8\lambda-5)$. Substituting the negative root above changes the two coefficients of $r^{-2}$ from $60,12$ to $175\sqrt{69}/23,12$. After division by the respective squared metric norms the original coefficients are both $10$.
+
+**Why three to one?** The five short steps are the regular simplex generators $v_i$. The ten long steps are $v_i+v_j$, up to orientation. The point symmetries act transitively on each orbit, so up to common scale every invariant positive diagonal inner product assigns weight $w>0$ to short edges and one to long edges. With $a_i=k\cdot v_i$ we have $\sum_i a_i=0$. Expanding gives
+
+$$
+w\sum_i a_i^4+\sum_{i<j}(a_i+a_j)^4
+=3\bigl(\sum_i a_i^2\bigr)^2+(w-3)\sum_i a_i^4 .
+
+$$
+
+Since $\sum_i a_i^2=|k|_g^2$, polarization at $w=3$ gives $D(h,h)=2h:h+(\operatorname{tr}_g h)^2$. At fixed nonzero momentum, after quotienting by the four displacements, both this inner product and the Fierz–Pauli form have $O(3)$ symmetry. The five-dimensional transverse traceless space is positive and the one-dimensional transverse trace space is negative. Spectral rotation flips only the trace direction, giving every conserved traceless stress its signed residue.
+
+Conversely take $k_0=(1,0,0,0)$ again and project $g-k_0k_0^{\mathsf T}/|k_0|_g^2$ onto the complement of the displacements in the $D$ inner product. Call the result $v$. If every traceless conserved stress annihilates the unique negative line, that line on the quotient must be the trace direction, so $Bv$ and $Dv$ must be collinear. Their nonzero two-row minors are $\pm2(w-3)(2w+9)/[25(w+3)]$, leaving $w=3$ as the only positive solution. At fixed lattice spacing the two vector symmetry sectors producing the negative site-reflection pairing are positive modulo displacements. Within those blocks the conserved-source covariance equals the signed inverse, so the counterexample persists for every $w>0$. This lattice site reflection also acts on spatial directions. [Residues, fourth moment and uniqueness minors](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296330009) · [Finite-spacing vector source](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159)
+
+**The free curvature field in the scaling limit.** In the three-dimensional transverse space decompose a conserved stress into its trace and traceless part. At weight ratio $3:1$ the scalar sign reverses. In the action normalization specified above this gives
+
+$$
+\frac{20}{|k|_g^2}\left[T:T-\tfrac16|\operatorname{tr}T|^2\right]
+=\frac{20}{|k|_g^2}\left[T:T-\tfrac12|\operatorname{tr}T|^2\right]
++\frac{20}{3|k|_g^2}|\operatorname{tr}T|^2.
+
+$$
+
+Here $T:T$ is the squared metric norm and the trace uses $g$. The last term is the covariance of the conformal fluctuation $h_{ij}=g_{ij}\phi$ with massless scalar weight $20/3$.
+
+Let $L(k)$ collect the twenty-five unhalved linearized sectional hinge combinations. In midpoint coordinates each row is of second order at the origin, and $r^{-2}L(rp)$ on metric modes tends to twice the corresponding linearized Riemann section. Divide the rows by two and apply the fixed sectional reconstruction to recover the full linearized Riemann tensor. For the unhalved rows the rescaled covariance is $r^{-2}L(rp)C_W(rp)L(rp)^*$ inside the rescaled momentum cell and zero outside. Fixed positive edge weights preserve the optical gap and the order of the six acoustic eigenvalues by equivalence of norms. The uniform bounds $\|L(k)\|\le c_1|k|^2$ and $\|C_W(k)\|\le c_2/|k|^2$ on the centered cell bound the rescaled covariance by $c_3|p|^2$. Dominated convergence against Schwartz test functions now gives the infinite-volume distributional limit, and Wick's rule gives its Gaussian moments. The row estimate uses the chosen sectional combinations. An individual hinge can respond to massive nonmetric modes already at order zero. [Twenty-five sectional readings and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770)
+
+Take the ordinary Euclidean time reflection fixing the spatial hyperplane pointwise. By the adjoint linearized Riemann operator, a smooth curvature smearing supported strictly at positive time gives a conserved stress with the same support. Align spatial axis three with a nonzero momentum $\mathbf p$ and put $E=|\mathbf p|$. Between times $t$ and $-u$, the scalar kernel is $e^{-E(t+u)}/(2E)$. Evaluate the Laplace-transformed stress at $p_0=iE$. Conservation gives $T^{3\nu}=-iT^{0\nu}$. The time-index reflection signs cancel the longitudinal and temporal components, leaving the nonnegative density
+
+$$
+\frac{20}{2E}\left[\tfrac12|T^{11}-T^{22}|^2
++2|T^{12}|^2+\tfrac13|T^{11}+T^{22}|^2\right].
+
+$$
+
+This proves reflection positivity for the positive-time curvature Gaussian. The first two amplitudes rotate at twice the transverse angle and occur in the transverse traceless electric Weyl components with nonzero on-shell factor $E^2/2$. The conformal scalar has vanishing Weyl tensor and nonzero on-shell Ricci curvature proportional to $p_\mu p_\nu\phi$. The relative scalar-to-tensor weight is $1/3$. These weights concern the specified free field. An interaction selecting this prescription and a universal coupling to matter remain open. [Scaling argument, reflection form and six-component check](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296371675)
+
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 
 Use Chapter 10's pole benchmark at fixed broadening $\gamma=3/10$. The filtered spectrum has support in $x>-b$, where $b=10/3$. Allow the final readout error $|e^*I_2e+2/5|\le\varepsilon$ and write $W=e^*\rho(\{0\})e$. Define a positive measure and its moments
