@@ -84,6 +84,8 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 这种静态构造也允许两个规范场因子同时有空间曲率。设 $\delta$ 是超荷小面主辐角绝对值的最大值，$\epsilon_C,\epsilon_V$ 分别是色场与弱场的最大小面偏差。若每个空间二维周期上的超荷磁通均为零，则弱链平坦且 $\max(\epsilon_C+4\delta,6\delta)<1/15$ 时存在全局平行相位。色场平坦且 $\max(\epsilon_V+3\delta,6\delta)<1/15$ 时也成立。对纯超荷场，每个满足 $6\delta<1/15$ 的磁通扇区都有平行相位。这里取静态空间链、恒等时间链、周期自旋，且各空间周期至少为二。[输运到均匀磁通场](appendix-a-periodic-wilson-holonomy.md#ou-static-flux-phase)
 
+在同一有限静态格上的标量通道中，记 $m_{ab}$ 为穿过一个空间坐标二维环面的有向整数磁通。当每个小面的主辐角都满足 $|F_{ab}|<2\arcsin(1/30)$ 时，三个边界扭相分别沿正向转动一周，时间零模行列式的绕数恰为 $(m_{23},m_{31},m_{12})$。三个磁通分量可以同时非零，各小面的曲率也可以不同。对乘积为一的五个对角空间链场，把这个关系应用到完整一代的十五个权。若每个权都满足小面辐角界，则沿任何闭合扭相路径的行列式绕数都是四的倍数，每个这样的静态 Cartan 分支上都有周期时间的全局平行相位。[有限格上的磁通绕数与完整一代](appendix-a-periodic-wilson-holonomy.md#ou-finite-cartan-winding)
+
 在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
 $$
 H(0)=\gamma_5\bigl((3-4a)I+i\sqrt2\,b(X+Y)\bigr),\qquad X=\frac{\gamma_1+\gamma_2}{\sqrt2}\otimes\sigma_1,\quad Y=\frac{\gamma_3+\gamma_4}{\sqrt2}\otimes\sigma_2.
