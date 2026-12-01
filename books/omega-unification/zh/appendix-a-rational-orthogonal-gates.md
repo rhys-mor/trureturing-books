@@ -483,11 +483,11 @@ $$
 
 ### 时钟能读出素数编码指令的哪些部分？ {#ou-prime-instruction-clock}
 
-`MODEL / CERT` 地址含有素数 $p$ 时令 $s_p=+1$，否则令 $s_p=-1$。在[三类状态格](ch03-s04-s16-individual-gate-word-frequencies.md#ou-first-return-to-integral-coordinates)中，增量为 $\delta=s_2s_3s_5-s_7s_{11}s_{13}\bmod 3$。对无平方因子地址 $N=\prod_{s_p=+1}p$，门作用将当前格类加上 $\delta$。
+`MODEL / CERT` 地址含有素数 $p$ 时令 $s_p=+1$，否则令 $s_p=-1$。从单位种子出发，跟踪原生门作用于整数格所得的加法格类，中间状态允许具有半整数坐标。在[三类状态格](ch03-s04-s16-individual-gate-word-frequencies.md#ou-first-return-to-integral-coordinates)中，增量为 $\delta=s_2s_3s_5-s_7s_{11}s_{13}\bmod 3$。对无平方因子地址 $N=\prod_{s_p=+1}p$，门作用将当前格类加上 $\delta$。
 
 六个素数位给状态格选出增量 $\delta\in\mathbb Z/3$。逆平方钟赋予解析重数为 $m$ 的正零点纵坐标 $\gamma$ 概率 $m A^2/\gamma^2$，其中 $A^{-2}=\sum_{\gamma>0}\gamma^{-2}$ 按重数求和。若 $\cos(\gamma\log p)\ge0$，就将 $p$ 纳入门址。三类增量的概率满足 $0.3361<p_0<0.3597$、$0.4464<p_1<0.4700$、$0.1939<p_2<0.2175$。这些区间使用书中的临界线输入、前 1,500 个正零点与剩余总概率的上界。逐拍独立抽取时，第二拍首次返回初始格的概率为 $2p_1p_2\in(0.1731,0.1942)$。固定同一抽中门址时，增量为零则第一拍首返，非零则第三拍首返。两种制度的平均首返时间分别为三拍与 $3-2p_0\in(2.2806,2.3278)$ 拍。[解码器、尾部估计与首返律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [三格类首返复算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/prime-lattice-machine.py)
 
-同一门址也可以成为实际指令的正分母。取 $P=(6,3,2,1)$、$Q=(6,3,2,-1)$。模五的 625 个四元数分子中，两态各自允许 25 个，交集只有零。若同时记录均匀分子的标签和执行成败，两种读数分布的总变差为 $48/625$。隐去分子时，四元数乘法矩阵的 Smith 标准形给出两态在每个分母下相同的成功概率。若保留六素数分母与分子标签，按逆平方钟取平均，两固定态的总变差落在 $(0.0047820,0.0065853)$。将固定正序与独立公平选序相比，该差异减半。[模指令精确计数与零点钟区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [模核与全谱复算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/raw-rule-spectrum.py)
+同一门址也可以成为实际指令的正分母 $m$。给定每个 $m$，在 $(\mathbb Z/m)^4$ 上独立于初态均匀抽取分子，所记录的分子标签是其完整的模 $m$ 剩余类。取 $P=(6,3,2,1)$、$Q=(6,3,2,-1)$。模五的 625 个四元数分子中，两态各自允许 25 个，交集只有零。若同时记录均匀分子的标签和执行成败，两种读数分布的总变差为 $48/625$。对这个均匀分子取平均后隐去其标签，四元数乘法矩阵的 Smith 标准形给出两态在每个分母下相同的成功概率。采用固定分子时，即使隐去其标签也可分辨两态。取 $m=5$，分子 $3-j$ 在 $P$ 上可执行，在 $Q$ 上失败。若保留六素数分母与分子标签，按逆平方钟取平均，两固定态的总变差落在 $(0.0047820,0.0065853)$。将固定正序与独立公平选序相比，该差异减半。[模指令精确计数与零点钟区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [模核与全谱复算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/raw-rule-spectrum.py)
 
 ### 何时所有有限指令序列都有相同的观测律？ {#ou-six-prime-instruction-depth}
 
