@@ -2,6 +2,8 @@
 
 在单位三维球面上，沿两段弧在中间顶点转一个直角，首末旋子的内积等于两段弧长余弦的乘积。再走两段后，可以比较逐段累计的时间和仅由首末旋子算出的时间。下文算术钟采用[泊松制备的短延迟读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)。
 
+即使给定全部两体边缘分布，[球帽上的同场三边比较](appendix-a-arc-body-transport.md#ou-three-edge-small-cap)仍能读出三体制备的差异。
+
 ## 余弦乘积律与维数界 {#ou-four-leg-gram}
 
 `ARGUED` 路径变长后，每个连续子路径能否都满足两段正交的余弦乘积律？在单位圆旋子球 $S^3\subset\mathbb R^4$ 上，设连续顶点为 $q_0,\ldots,q_m$，且 $s_k=q_{k-1}\cdot q_k=\cos a_k$，其中 $0<a_k<\pi/2$。要求每个 $i<j$ 都满足 $q_i\cdot q_j=\prod_{k=i+1}^j s_k$。此时 Gram 矩阵的行列式为 $\prod_{k=1}^m(1-s_k^2)>0$。这是因为每一步的余量 $q_k-s_kq_{k-1}$ 都与此前所有顶点正交，且模长平方为 $1-s_k^2$。因此环境空间需要 $m+1$ 个线性无关的方向。在 $S^3$ 上每次选一个新的垂直方向，三段可以同时满足全部条件，四段便做不到。

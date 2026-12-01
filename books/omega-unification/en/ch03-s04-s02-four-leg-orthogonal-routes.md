@@ -2,6 +2,8 @@
 
 On the unit three-sphere, follow two arcs that meet at a right angle. The inner product of the first and last spinors equals the product of the cosines of the two arc lengths. After two more legs, one can compare the time accumulated along the route with the time inferred from its endpoints. The arithmetic clock uses the [short-delay readings of the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
 
+The [three-edge comparison on a spherical cap](appendix-a-arc-body-transport.md#ou-three-edge-small-cap) tests what the entire collection of two-spinor marginal laws can miss.
+
 ## The cosine product and the dimension bound {#ou-four-leg-gram}
 
 `ARGUED` Can the two-leg cosine product hold on **every contiguous subpath** as a route grows? On the unit round spinor sphere $S^3\subset\mathbb R^4$, let $q_0,\ldots,q_m$ be successive vertices and let $s_k=q_{k-1}\cdot q_k=\cos a_k$ with $0<a_k<\pi/2$. Require $q_i\cdot q_j=\prod_{k=i+1}^j s_k$ for every $i<j$. The Gram matrix then has determinant $\prod_{k=1}^m(1-s_k^2)>0$. Indeed, the successive residuals $q_k-s_k q_{k-1}$ are perpendicular to all earlier vertices and have squared length $1-s_k^2$. This requires $m+1$ independent ambient directions. Three legs can meet all the conditions on $S^3$ by choosing one new perpendicular direction at each step. Four legs cannot.

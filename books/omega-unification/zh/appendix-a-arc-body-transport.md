@@ -271,6 +271,14 @@ $$
 
 相关实 Bloch 三角形旋子恒等式见钉版形式化 [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean) 中的 `triangle_gram` 与 `shortest_gate_triangle_holonomy`。
 
+### 小球帽上的三边比较能读出什么？ {#ou-three-edge-small-cap}
+
+`ARGUED` 在单位四元数的圆球面 $S^3$ 上固定帽心，取充分小的正半径 $r$，以帽体积中的三个独立样本作参考分布。令 $P_i=q_iq_i^\top$、$A_i=P_i-EP_i$、$F=\operatorname{tr}(A_1A_2A_3)$，用密度 $1\pm cF/\|F\|_\infty$ 定义两种严格正的制备，其中 $0<c<1$。积分掉任何一个自旋子，另两个的整张联合表完全相同。一次试验同时记录三个实比较值，便能计算实 Bargmann 乘积 $B=(q_1\cdot q_2)(q_2\cdot q_3)(q_3\cdot q_1)$。两种均值相差 $(48c/875)r^4+O(cr^6)$。共同 Haar 旋转后，单个自旋子即为 Haar 分布，这个乘积仍可直接计算。三阶 Gram 行列式 $G=1+2B-\sum_{i<j}(q_i\cdot q_j)^2$ 的均值差是上述数值的两倍。理想读数 $G/r^4$ 有界，均值差趋于 $96c/875$。
+
+若一个共同的 ξ 零点高度指定了**精确弧长** $r$，从同一中心独立选取各向同性切向，得到的是球帽边界上的三个端点。此时同一归一化下，$B$ 的均值差为 $(2c/9)r^4+O(cr^6)$，也可对每个高度代入精确响应后求平均。若三个端点都限制在同一条固定大圆，中心化投影矩阵均为同一二维实平面上的对称无迹矩阵，三个的乘积取迹恒为零，这个制备无法分开。同场的三个边读数、弧长的取法和切向的自由度共同决定可见的三体差。[球帽体积、定长端点与精确响应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312898737)
+
+在整个球面上，取三个独立的 Haar 自旋子作为参考分布，令 $A_i=P_i-I/4$，用 $1+tF$ 对三点加权，其中 $F=\operatorname{tr}(A_1A_2A_3)$。在非负区间的两个端点 $t=-8/3$ 和 $t=16/3$，任意两只自旋子的联合分布都是独立 Haar 对。对同一次制备的三个自旋子，令三条边各自给出条件独立的符号 $S_{ij}$，其中 $\Pr(S_{ij}=+1\mid q_1,q_2,q_3)=(1+q_i\cdot q_j)/2$。三个符号乘积的条件均值为 $B$。由精确 Haar 矩 $E_0 B=1/16$ 与 $E_0(BF)=1/192$，两端的 $\Pr(S_{12}S_{23}S_{31}=+1)$ 分别为 $151/288$ 和 $157/288$，相差 $1/48$。施加同一个双侧门保持所有边内积，用独立的逆平方零点序号选择该门也成立。 [整球的奇偶率与精确 Haar 矩](https://github.com/the-omega-institute/trureturing-experiments/blob/b1937ac978ea3ff3f7eb1f9e6ace809011937d4b/experiments/ch39-omega-research/replay/ch39-spinor-triangle-law.md)
+
 ## 固定法向钟读数时最大的输运差 {#ou-body-fixed-normal-clock-transport}
 
 `ARGUED` 对锐角法向直角三角形，记 $u=N_A\cdot N_B$、$v=N_B\cdot N_C$、$w=N_A\cdot N_C=uv$。用逆 Gauss 映射把三条最短法向弧拉回正则边界。以 $J$ 表示直达和折线路径在同一终点标架中的主值相对切向转角，以 $\delta=\sin^2(J/2)$ 表示投影保真度损失。每条实际路径上的输运与对应的法向弧输运相同，故可在法向球面使用上面的 Gram 公式。
