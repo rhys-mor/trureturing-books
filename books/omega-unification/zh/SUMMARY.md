@@ -11,6 +11,7 @@
   - [3.4.1.1 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
     - [3.4.1.1.1 各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)
     - [3.4.1.1.2 四段正交路径的几何与计时](ch03-s04-s02-four-leg-orthogonal-routes.md)
+    - [3.4.1.1.2a 双探测器的增益比与首次点击](ch03-s04-s17-paired-first-click-detectors.md)
     - [3.4.1.1.3 原生方向与闭路校准](ch03-s04-s03-native-directions-and-loop-calibration.md)
     - [3.4.1.1.4 素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [3.4.1.1.5 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
@@ -21,7 +22,6 @@
     - [3.4.1.1.10 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [3.4.1.1.11 可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)
     - [完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
-    - [双探测器的增益比与首次点击](ch03-s04-s17-paired-first-click-detectors.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 

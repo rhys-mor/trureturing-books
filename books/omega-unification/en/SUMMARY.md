@@ -11,6 +11,7 @@
   - [3.4.1.1 Poisson Preparations and Clock Readouts](ch03-s04-poisson-preparations-and-clock-readouts.md)
     - [3.4.1.1.1 Endpoints and Hopf Observations of Isotropic Arc Pairs](ch03-s04-s01-isotropic-arc-pair-observations.md)
     - [3.4.1.1.2 Geometry and Timing of Four-Leg Orthogonal Routes](ch03-s04-s02-four-leg-orthogonal-routes.md)
+    - [3.4.1.1.2a Gain ratios of two first-click detectors](ch03-s04-s17-paired-first-click-detectors.md)
     - [3.4.1.1.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
     - [3.4.1.1.4 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [3.4.1.1.5 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
@@ -21,7 +22,6 @@
     - [3.4.1.1.10 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [3.4.1.1.11 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
     - [Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
-    - [Gain ratios of two first-click detectors](ch03-s04-s17-paired-first-click-detectors.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 

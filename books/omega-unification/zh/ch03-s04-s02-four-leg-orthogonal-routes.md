@@ -968,20 +968,8 @@ $$
 
 对于满足 $\tau\sim\lambda(1+\sqrt5)a^2/4$ 的两门相位，上述两种记录数的量级分别为 $1/[a^2\log(1/a)]$ 与 $a^{-4}$。两种方案使用相同的单次谱律，以及上述无背景点击的理想二元探测器，并把几何相位作为额外的时钟输入。
 
-### 首次点击前重抽零点纵坐标 {#ou-first-click-refreshed-zero}
+### 首次点击与观测时长 {#ou-first-click-refreshed-zero}
 
-`MODEL` 取宽度 $a>0$、以零为中心的全体带符号零点纵坐标的泊松制备 $\mu$，按重数计。初始纵坐标取自 $\mu$。每次试验后独立地以概率 $r=\rho\tau^2$ 决定是否重抽，其中 $\rho>0$ 且固定时延须满足 $0\le r\le1$。决定重抽时，从 $\mu$ 抽取新值，与所有重抽决定及此前各次抽样独立。其余时候保留原值。给定整条纵坐标路径，各次探测结果相互独立，在纵坐标 $g$ 处的点击概率为 $\sin^2(\tau g/2)$。设 $S_N(\tau)$ 为前 $N$ 次试验均无点击的概率。$\tau=0$ 时每次均无点击。$r=1$ 时，有 $S_N(\tau)=(\mathbb E_\mu q_g)^N$，其中 $q_g=\cos^2(\tau g/2)$。
+在单探测器模型中，试验之间重抽纵坐标的概率与时延的平方成正比。[单探测器的重抽规则与生存概率估计](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
 
-`ARGUED` 记 $d_g=g^2/4$、$d_1=\min_g d_g$，在 $s>-d_1$ 上定义 $A(s)=\mathbb E[(s+d_g)^{-1}]$。方程 $\rho A(\rho-\kappa)=1$ 在 $d_1<\kappa<\rho+d_1$ 内有唯一根。在长度为 $N=\lfloor t/\tau^2\rfloor$ 的实验中，先令 $\tau$ 趋于零，再增大 $t$，极限无点击概率按指数 $\kappa$ 衰减。若先固定时延做任意长的实验，再缩短时延，按 $N\tau^2$ 折算的指数为 $\min(\rho,\kappa)$。两者相异恰好发生在 $\rho<1/A(0)$。取宽度 $a=1/2$，Arb 区间计算（`CERT`）给出的阈值舍入为 $155.47809110559218$。[单探测器的生存概率估计](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
-
-素数端也可标定这一速率。由冻结的临界线定理 [@thm-ou-ch03-imported-rh] 将零点写成 $1/2+ig$，再用配对零点乘积可知，$Z(b)=\xi'(1/2+b)/\xi(1/2+b)$ 等于归一化前带符号谱上各泊松核权重的总和。当 $s>0$ 且 $b=2\sqrt{s}$ 时，部分分式给出 $A(s)=4[1-aZ(b)/(bZ(a))]/(4s-a^2)$，在 $b=a$ 取连续值。当 $a=1/2$ 且 $s=9/16$ 时，$Z(3/2)$ 中的素数项是绝对收敛的 $-\sum_{m\ge2}\Lambda(m)/m^2$。`CERT` Arb 区间计算给出 $\rho=156.83245740282573$ 和 $\kappa=\rho-9/16$，数值按所列精度舍入。[证明、有限时长无点击概率界与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296984808)
-
-### 高处零点何时影响首次点击？ {#ou-first-click-log-horizon}
-
-冻结的临界线定理 [@thm-ou-ch03-imported-rh] 给出全体非平凡零点的表示 $1/2+ig$，其中 $g\in\mathbb R$。固定宽度返回带的零点下界所需的 RH 条件由该定理提供。`ARGUED` 沿用上面的制备和重抽规则，置 $t=N\tau^2$、$L=\log(1/\tau)$。对任一满足 $t/L\to c\in(0,\infty)$ 的序列 $\tau\downarrow0$，直到第 $N$ 次试验结束仍未点击的概率具有指数
-
-$$
-\lim\frac{-\log S_N(\tau)}{t}=\min\{\kappa,\rho+2/c\},\qquad \rho A(\rho-\kappa)=1 .
-$$
-
-若 $\kappa>\rho$，转折发生在 $c_*=2/(\kappa-\rho)$。时长满足 $c\le c_*$ 时得到第一种迭代极限的速率 $\kappa$。延长到 $c>c_*$ 时，速率降为 $\rho+2/c$，随 $c$ 增大而趋于另一种迭代极限的速率 $\rho$。若 $\kappa\le\rho$，这些观测时长都给出 $\kappa$。Arb 区间计算（`CERT`）给出 $a=1/2$、$\rho=1,50$ 时的临界比约为 $0.04021678,0.05351017$。例如固定 $\rho=1$，将 $c$ 从 $0.02$ 提高到 $0.10$，极限指数即从约 $50.73048$ 降为 $21$。这个比较采用同一套经标定的试验，只改变跟踪无点击状态的时长。 [临界比的区间计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297358749) · [单探测器的对数时长推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates) · [同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [回到恒速计时与平行输运实验。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+<a id="ou-first-click-log-horizon"></a>观测时长达到对数尺度时，高处零点可能改变首次点击的速率。[单探测器的对数时长推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [回到恒速计时与平行输运实验。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
