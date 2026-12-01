@@ -182,7 +182,7 @@ $$
 D_\sigma(y)=e^{2\sigma}2(2-y)+e^{4\sigma}\mu^2(4+y)/6 .
 $$
 
-当 $0<\mu^2<12$ 时，解析延拓的自由极点 $D_0(y_*)=0$ 位于 $y_*=(24+4\mu^2)/(12-\mu^2)>2$。在该极点，前向共形顶点为 $\partial_\sigma D_\sigma(y_*)|_0=2\mu^2M(y_*)=24\mu^2/(12-\mu^2)>0$。这一检验针对平直恒等联络背景上的一个有质量模式。相互作用晶格延拓后是否存在物理单粒子态、它与光子的相对耦合，以及同一极点能否延续到太阳系尺度，都需要进一步的动力学输入。[第 11 章仿射物质作用](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors) · [钉版动能、势能与铰链耦合](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/破缺希格斯势使有限Regge配分函数出现严格体积阈值.md)
+当 $0<\mu^2<12$ 时，解析延拓的自由极点 $D_0(y_*)=0$ 位于 $y_*=(24+4\mu^2)/(12-\mu^2)>2$。在该极点，前向共形顶点为 $\partial_\sigma D_\sigma(y_*)|_0=2\mu^2M(y_*)=24\mu^2/(12-\mu^2)>0$。这一检验针对平直恒等联络背景上的一个有质量模式。相互作用晶格延拓后是否存在物理单粒子态、它与光子的相对耦合，以及同一极点能否延续到太阳系尺度，都需要进一步的动力学输入。[第 11 章仿射物质作用](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors) · [钉版动能、势能与铰链耦合](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/破缺希格斯势使有限Regge配分函数出现严格体积阈值.md) · [极点与边长变分的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296683172)
 
 ## 接近平凡平坦联络时的临界尺度 {#ou-regge-flat-holonomy-critical-scale}
 
