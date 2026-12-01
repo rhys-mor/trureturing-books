@@ -76,6 +76,26 @@ For example, take $(t,h)=(1/3,4/9)$. In the orthonormal frame $e_1,(m\times e_1)
 
 Here the endpoints at integer prime ticks carry equal weights. The character reading modulo $3$ for a fixed native bilateral gate uses prime powers with weights $\Lambda(p^k)=\log p$. Classical RH and Dirichlet GRH [@thm-ou-ch03-imported-rh] control the corresponding zero terms in its explicit formula. The derivation appears in [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md). [Original worked example](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
+### What can a spectral clock recover from intermediate time markers? {#periodic-ou-finite-timed-markers}
+
+`MODEL` Give the two routes a common time origin and rate. At elapsed times $t_j$ let the instrument add known complex amplitudes $c_j$ to its record. Combine all amplitudes at a repeated time to obtain a finite measure $\mu=\sum_j c_j\delta_{t_j}$. In one comparison both routes use the same signed zero ordinate $\Gamma$ from the centered Poisson preparation, which gives positive mass to every ordinate. A phase-stable instrument returns $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$. An intensity instrument returns $|A_\mu(\Gamma)|^2$. Compare either pair of returns at the common ordinate before averaging the squared difference. The [phase transport at a right junction](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport) supplies the direct and broken routes compared below.
+
+`ARGUED` The coherent comparison has zero mean-square difference exactly when the two finite measures coincide. For distinct real times $s_j$ and complex $b_j$, the frozen classical RH input and Landau's fixed-frequency estimate from the beginning of this section imply
+$$
+\frac1{N(T)}\sum_{0<\gamma\le T}\left|\sum_j b_j e^{i\gamma s_j}\right|^2
+\longrightarrow\sum_j |b_j|^2 .
+$$
+Indeed for $s_j\ne s_k$ the cross term involves a phase sum of size $O_{s_j-s_k}(T)$, while $N(T)\sim T\log T/(2\pi)$ counts the positive ordinates with multiplicity. Zero mean-square difference under the Poisson weights forces equality at every ordinate. Applying this limit to the atoms of $\mu-\nu$ proves the claim. [Landau estimate for the spectral phase](#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For the intensity comparison, define $\widetilde\mu(E)=\overline{\mu(-E)}$. The intensity is the amplitude of $\mu*\widetilde\mu$, with coefficients $c_j\overline{c_k}$ at differences $t_j-t_k$. The same proof shows that zero mean-square intensity difference is equivalent to equality of the two autocorrelation measures. If one direct arc and two orthogonal legs have common endpoints and duration $T$, identical markers only at times $0,T$ give identical readings in both channels. A positive marker at the junction $0<s<T$, together with positive endpoint markers, creates the positive lag $s$ in the two-leg autocorrelation. The direct record has only the lags $0,\pm T$, so the intensity channel also distinguishes the marked junction. On a regular time grid, the expansion of the squared modulus into pairs also has a frozen Lean proof. [Finite-signal autocorrelation identity](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+`CERT` Longer time lists can share every lag. Take unit amplitudes at the times in either of Bloom's two sets, scaled by any $\varepsilon>0$,
+$$
+\varepsilon(0,1,4,10,12,17),\qquad
+\varepsilon(0,1,8,11,13,17).
+$$
+Both have the positive differences $\varepsilon\{1,2,\ldots,13,16,17\}$, each once. They have common endpoints, and reflection about the temporal midpoint does not map one list to the other. Their intensities agree at every frequency. The unweighted positive-zero average of their squared amplitude difference tends to $6$ for every fixed $\varepsilon>0$, since exactly six coefficients of the difference measure have magnitude one. At $\varepsilon=1/7$, evaluating at the first positive zero with $192$-bit intervals gives an amplitude separation in $(2.25904,2.25906)$. For the centered Poisson law write $1-\Re F(t)\sim c|t|\log(1/|t|)$ as $t\to0$. If $d_i$ are the signed coefficients at the unscaled times $x_i$, then $\sum_i d_i=0$ and $-\sum_{i,j}d_i d_j|x_i-x_j|=12$. Expanding the weighted mean square over these finitely many delays gives a separation of $12c\varepsilon\log(1/\varepsilon)(1+o(1))$ as $\varepsilon\downarrow0$. These two finite timing records illustrate the readout ambiguity without requiring prescribed native paths through all six times. [Bloom's six-point example](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [Poisson clock at short delays](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
 ## G.4.2 From a single phase axis to arbitrary frame rotations {#periodic-ou-periodic-so3-extension}
 
 For the comparison of one turn with two, start with the [native words and constant-speed clock](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), then apply the [spinor-sphere right-angle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) to a particular input. When the two legs have different observers, the [cost of coupling their axis laws](#periodic-ou-axis-law-transport) quantifies the residual loss.
@@ -227,6 +247,39 @@ $$
 D=T\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&-1\end{pmatrix}.
 $$
 The constant matrix has determinant $-4$. An outer-product difference has rank at most two, forcing $T=0$ and recovering a unique input up to sign. The count refers to the seven lines available to the instrument when preparing and reading directions in a common frame.
+
+### How many angular readings survive missing or incorrect records? {#ou-native-frame-angular-record-errors}
+
+Compare a [direct arc and two orthogonal legs](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias). Suppose the same relative frame rotation can be prepared repeatedly. On each trial the instrument reports the angle between one chosen unit vector transported along the two routes. Use the [three coordinate rays and four body diagonals](#periodic-ou-five-fixed-angular-probes). Choose the number of trials on each ray in advance. We ask to recover an arbitrary relative rotation up to inversion. All correctly retained angles are read exactly.
+
+For these seven rays a subset distinguishes all such rotations precisely when it contains at least two coordinate rays and three diagonals. The successful five-ray sets above prove sufficiency. Rotations of the same nonzero angle about coordinate axes $i$ and $j$ have identical readings on all diagonals and on the third coordinate axis. For a pair of retained diagonals choose coordinates in which their lines are $(1,1,1)$ and $(1,1,-1)$. Compare equal-angle rotations about the unit vectors proportional to $(1,-1,1)$ and $(1,-1,-1)$. Their squared projections agree on the three coordinates and on the two retained diagonals. They differ on both other diagonals. Signed permutations produce such a pair for any choice of two retained diagonals.
+
+Sort the three coordinate repetition counts as $c_1\le c_2\le c_3$, and the four diagonal counts as $b_1\le b_2\le b_3\le b_4$, allowing zero counts. The least number of trial positions on which distinct inverse classes differ is
+$$
+d_{\min}=\min(c_1+c_2,\ b_1+b_2).
+$$
+Indeed, the agreeing rays must omit at least two coordinate rays or at least two diagonals. The examples above attain each bound by choosing the two least-repeated rays as the differing pair. This also covers an inadequate set of probes, for which $d_{\min}=0$.
+
+Suppose at most $e$ entries are marked missing and at most $r$ of the remaining entries report arbitrary incorrect angles. Uniform recovery is possible exactly when $d_{\min}\ge L=2r+e+1$. After deleting the marked entries, distinct lists then still differ in more than $2r$ places. Below the threshold, erase up to $e$ positions of disagreement in a closest pair of lists and split the remaining disagreements into two sets of size at most $r$. A received list can match each candidate within its error allowance.
+
+For $L=2k$ the smallest total number of trials is $7k$. For $L=2k+1$ it is $7k+5$. In each family of $m$ rays, let $a$ be the smallest count. If $a\le\lfloor L/2\rfloor$, the other $m-1$ counts must be at least $L-a$, giving a total of at least $a+(m-1)(L-a)$, minimized on this range at its largest $a$. Larger $a$ makes every count at least $\lceil L/2\rceil$. Thus for even $L$ use $k$ trials per ray. For odd $L$ use $k$ on one ray of each family and $k+1$ on all others. Seven trials tolerate one marked loss. Twelve tolerate one incorrect angle at an unknown position. These counts concern repeatable rotations and errors in individual records. A calibration bias shared by a whole ray changes that error model.
+
+What angular precision remains if honest records also have measurement noise? Use the same repetitions, with $d_{\min}>2r+e$, and report $h_v=\sin^2(\beta_v/2)$ for the measured separation $\beta_v$. Allow each honest record absolute error at most $\varepsilon$ in $h_v$. Take two rotations consistent with one received list, represented by $x,y$ as in the [five-direction construction](#periodic-ou-five-fixed-angular-probes). Delete the marked entries and the suspect records in either fit. This removes at most $e+2r$ trials. The surviving rays still contain two coordinate axes and three diagonals. On those five rays the two predicted losses differ by at most $2\varepsilon$ each.
+
+Set $D=xx^\mathsf{T}-yy^\mathsf{T}$, $P_v=I-vv^\mathsf{T}$ and $\mathcal A(D)_v=\operatorname{tr}(P_vD)$ on a surviving set of five rays. Their Gram matrix has entries $1+(v\cdot w)^2$. In the coordinate and diagonal groups the contrast eigenvalues are $1$ and $8/9$ (twice), respectively. On the two normalized group means the block is
+$$
+\begin{pmatrix}3&4\sqrt6/3\\4\sqrt6/3&38/9\end{pmatrix}.
+$$
+Its determinant is $2$ and its smaller eigenvalue is $\ell=(65-\sqrt{3577})/18$. Signed permutations give the same spectrum for every successful native set of five.
+
+For the representative set in the preceding calculation the kernel matrix has eigenvalues $2,1,-2$. Normalize it to $K$ of Frobenius norm one. Then $\|Kw\|\ge1/3$ for every unit $w$. Take a unit vector in the null space of $D$, which has rank at most two. With $P=I-ww^\mathsf{T}$, the identity $DP=D$ gives $|\langle D,K\rangle_F|\le\|D\|_F\|KP\|_F\le\sqrt{8/9}\|D\|_F$. The component perpendicular to $K$ therefore has norm at least $\|D\|_F/3$. Combining the Gram bound with the five honest comparisons gives
+$$
+\|xx^\mathsf{T}-yy^\mathsf{T}\|_F\le\frac3{\sqrt\ell}\|\mathcal A(D)\|_2
+\le6\sqrt{5/\ell}\,\varepsilon.
+$$
+To read the half-angle vector error from this matrix bound, choose the sign of $y$ so that $x\cdot y\ge0$. Put $r=\|x\|$, $s=\|y\|$, $b=x+y$ and $d=\|x-y\|$. Expanding $2D=b(x-y)^\mathsf T+(x-y)b^\mathsf T$ gives $2\|D\|_F^2=\|b\|^2d^2+[b\cdot(x-y)]^2$. Since $\|b\|\ge d$, this yields $d\le2^{1/4}\sqrt{\|D\|_F}$. If $r,s\ge m>0$, then $\|b\|^2\ge2m^2$ and $d\le\|D\|_F/m$. For nonzero $r,s$ the smaller angle $\gamma$ between the two unoriented axis lines satisfies $\|D\|_F^2=(r^2-s^2)^2+2r^2s^2\sin^2\gamma$. Thus $\sin\gamma\le\|D\|_F/(\sqrt2\,rs)$. The identity rotation has no distinguished axis.
+
+For the principal rotation angles $\theta=2\arcsin r$ and $\phi=2\arcsin s$, the largest-eigenvalue bound gives $|r^2-s^2|\le\|D\|_{\rm op}$. Also $|r^2-s^2|=\sin((\theta+\phi)/2)\sin(|\theta-\phi|/2)\ge\sin^2(|\theta-\phi|/2)$ for $\theta,\phi\in[0,\pi]$. Consequently $|\theta-\phi|\le2\arcsin\sqrt{\min(1,\|D\|_{\rm op})}$. At a common unit axis $n$, take $x=n$ and $y=\sqrt{1-\xi}\,n$ with $0<\xi<1$. Every reported loss changes by at most $\xi$, while the principal angles differ by exactly $2\arcsin\sqrt\xi$. The analogous square-root loss at the identity occurs for $x=0$, $y=\sqrt{\xi}\,n$. Repetition under a deterministic error bound permits the same error on every trial. On an interior band $m\le r,s\le M<1$ with $m>0$, differentiation of $2\arcsin\sqrt z$ instead gives the linear angle bound $|\theta-\phi|\le\|D\|_{\rm op}/[m\sqrt{1-M^2}]$.
 
 ### How does a spectral clock record a right-angle junction? {#periodic-ou-spectral-clock-corners}
 

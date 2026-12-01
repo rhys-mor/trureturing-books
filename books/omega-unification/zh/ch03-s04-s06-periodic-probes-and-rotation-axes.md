@@ -76,6 +76,26 @@ $$
 
 这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
+### 谱时钟能从中途的时间标记恢复什么？ {#periodic-ou-finite-timed-markers}
+
+`MODEL` 让两条路线共用时间原点和钟速。在经过时刻 $t_j$ 时，仪器把已知复振幅 $c_j$ 计入记录。先合并同一时刻的振幅，得到有限测度 $\mu=\sum_j c_j\delta_{t_j}$。一次比较中，两条路线共用从中心泊松配备抽取的同一个有符号零点纵坐标 $\Gamma$，每个纵坐标都有正概率。具有稳定相位参考的仪器读出 $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$，强度仪器读出 $|A_\mu(\Gamma)|^2$。两种仪器都先在共用的纵坐标上比较两条路线的读数，再对差的模平方取均值。下面所用的直达与折线路径见[直角接缝的相位输运](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport)。
+
+`ARGUED` 相干通道中，读数的均方差为零当且仅当两个有限测度相同。任取不同实数时刻 $s_j$ 和复数 $b_j$。由冻结的经典 RH 输入和本节开头的朗道固定频率估计，
+$$
+\frac1{N(T)}\sum_{0<\gamma\le T}\left|\sum_j b_j e^{i\gamma s_j}\right|^2
+\longrightarrow\sum_j |b_j|^2 .
+$$
+当 $s_j\ne s_k$ 时，交叉项的相位和为 $O_{s_j-s_k}(T)$，而按重数计的正零点数 $N(T)\sim T\log T/(2\pi)$。泊松权下均方差为零要求每个零点上的两次读数都相同。将上式用于 $\mu-\nu$ 的各个原子即得结论。[谱相位的朗道估计](#periodic-ou-projective-periodic-harmonics) · [冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+在强度通道里，置 $\widetilde\mu(E)=\overline{\mu(-E)}$。强度等于 $\mu*\widetilde\mu$ 的振幅读数，它在时间差 $t_j-t_k$ 上累加系数 $c_j\overline{c_k}$。用同一证明可知，强度的均方差为零当且仅当两个自相关测度相同。若直达弧与两段正交弧有相同的端点和总时间 $T$，只在时刻 $0,T$ 添加相同标记，两通道都给出相同结果。若端点标记为正，再在两段弧的接缝 $0<s<T$ 添加正标记，它的自相关就出现正时间差 $s$。直达路线只有时间差 $0,\pm T$，故强度通道也能辨出这个已标记的接缝。对于等间隔时间网格，振幅模平方的逐对展开也有冻结的 Lean 证明。[有限信号的自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+`CERT` 更长的时间表可能具有完全相同的时间差。取 Bloom 的两组时刻，各标记振幅均为一，并将时间同时乘以任意 $\varepsilon>0$，
+$$
+\varepsilon(0,1,4,10,12,17),\qquad
+\varepsilon(0,1,8,11,13,17).
+$$
+两者的正时间差都是 $\varepsilon\{1,2,\ldots,13,16,17\}$，各出现一次。两表端点相同，绕时间中点反射也不能使两表重合。它们的强度在每个频率上一致。因为差测度恰有六个系数的模为一，对每个固定 $\varepsilon>0$，在正零点上不加权平均的振幅差模平方都趋于 $6$。取 $\varepsilon=1/7$，用 $192$ 位区间在第一个正零点处计算，两振幅的距离落在 $(2.25904,2.25906)$。对中心泊松分布，设 $t\to0$ 时 $1-\Re F(t)\sim c|t|\log(1/|t|)$。以 $d_i$ 记原表时刻 $x_i$ 上的有符号差系数，则 $\sum_i d_i=0$ 且 $-\sum_{i,j}d_i d_j|x_i-x_j|=12$。按有限个时间差展开，$\varepsilon\downarrow0$ 时的泊松加权均方差为 $12c\varepsilon\log(1/\varepsilon)(1+o(1))$。这里两张时间表展示了读数的歧义，计算只需指定六个标记时刻。[Bloom 的六点例](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [泊松时钟的短时延展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
 ## G.4.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
 只比较一次与两次的读者可从[原生门字与恒速钟](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)入手，再用[旋量球上的直角判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)检验具体输入。若两条腿由不同观察者选轴，可查[轴分布的输运成本](#periodic-ou-axis-law-transport)。
@@ -227,6 +247,39 @@ $$
 T\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&-1\end{pmatrix}.
 $$
 该常数矩阵的行列式为 $-4$。外积之差的秩至多为二，故 $T=0$，从而恢复唯一的无向输入。这个计数使用同一标架制备和记录方向，约束的是读数装置可选的七条线。
+
+### 角度记录有缺失或误报时，需要测多少次？ {#ou-native-frame-angular-record-errors}
+
+比较[一条直达弧和两条正交边](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)。设实验能反复制备同一相对标架旋转。每次选择一个单位向量，测量它经两路输运后的夹角。探针可选[三个坐标轴向和四条体对角线](#periodic-ou-five-fixed-angular-probes)，各方向的测量次数事先确定。目标是从读数恢复任意相对旋转，允许整体取逆。设所有保留且正确的夹角都能精确读出。
+
+七条线中，一个子集能够区分所有这样的旋转，当且仅当它含至少两条坐标轴和三条体对角线。上文的五方向构造给出充分性。以同一个非零角分别绕坐标轴 $i,j$ 旋转，在全部体对角线和第三坐标轴上的读数相同。对于两条指定的体对角线，可取坐标使它们方向为 $(1,1,1)$ 和 $(1,1,-1)$。比较绕正比于 $(1,-1,1)$ 和 $(1,-1,-1)$ 的单位向量所做的等角旋转。在三条坐标轴和这两条体对角线上，两个转轴的投影平方逐项相等，在其余两条对角线上逐项不同。通过带符号的坐标置换，任意一对指定对角线都有这样的例子。
+
+将三种坐标轴的采集次数排序为 $c_1\le c_2\le c_3$，将四种体对角线的采集次数排序为 $b_1\le b_2\le b_3\le b_4$，允许次数为零。两个既不相同也不互逆的旋转，其读数列表至少有如下数量的位置不同，且下界可达。
+$$
+d_{\min}=\min(c_1+c_2,\ b_1+b_2).
+$$
+因为读数相同的方向集合必然漏掉至少两条坐标轴或至少两条对角线。上述例子可把不同读数安排在各类中采集次数最少的两条线上。它也包括探针不足时的 $d_{\min}=0$。
+
+设至多 $e$ 条记录被标记为缺失，其余记录中至多 $r$ 条误报任意角度。对所有旋转都能恢复的充要条件是 $d_{\min}\ge L=2r+e+1$。在此条件下，删去缺失项后，两组候选列表仍有超过 $2r$ 个位置不同。若达不到门槛，在一对差异最少的列表中删去至多 $e$ 个有差异的位置，再把剩余差异分为各含至多 $r$ 项的两组，即可构造出同时符合两个候选的观测记录。
+
+若 $L=2k$，最少共需 $7k$ 次采集。若 $L=2k+1$，最少共需 $7k+5$ 次。对含 $m$ 条线的每一类，记最少采集次数为 $a$。当 $a\le\lfloor L/2\rfloor$ 时，其余 $m-1$ 条各需至少 $L-a$ 次，总数下界 $a+(m-1)(L-a)$ 在此范围右端最小。若增大 $a$ 超出该范围，则每条线至少有 $\lceil L/2\rceil$ 次。故偶数情形每条线取 $k$ 次，奇数情形每类选一条线取 $k$ 次，其余各取 $k+1$ 次。一次已标明的缺失需要七次采集。一次位置未知的误报需要十二次。这里要求旋转可反复制备，误报按单条记录计数。若同一方向的全部读数共用一个标定偏差，误差模型随之改变。
+
+若正确记录也带有测量误差，转轴和转角还可分辨到多细？仍取 $d_{\min}>2r+e$ 的采集次数。对测得的夹角 $\beta_v$ 报告 $h_v=\sin^2(\beta_v/2)$，每条正确记录在 $h_v$ 上的绝对误差至多为 $\varepsilon$。取与同一组记录相容的两个旋转，按[五方向构造](#periodic-ou-five-fixed-angular-probes)分别以 $x,y$ 表示。删去缺失记录和任一拟合判为误报的记录，共删至多 $e+2r$ 条，余下方向仍含两条坐标轴和三条体对角线。在这五个方向上，两种预测的亏损逐项相差至多 $2\varepsilon$。
+
+置 $D=xx^\mathsf{T}-yy^\mathsf{T}$、$P_v=I-vv^\mathsf{T}$，在一组保留下来的五个方向上定义 $\mathcal A(D)_v=\operatorname{tr}(P_v D)$。五个投影矩阵的格拉姆矩阵元素为 $1+(v\cdot w)^2$。坐标轴组与对角线组中，垂直于各自组均值的方向对应特征值 $1$ 和 $8/9$，后者为二重。在两组归一化的均值方向上，矩阵块为
+$$
+\begin{pmatrix}3&4\sqrt6/3\\4\sqrt6/3&38/9\end{pmatrix}.
+$$
+其行列式为 $2$，较小的特征值为 $\ell=(65-\sqrt{3577})/18$。带符号的坐标置换保持这些特征值，每一组能够反演的五个原生方向都有同样的谱。
+
+在上文的代表方向组中，核矩阵的特征值是 $2,1,-2$。将它归一化至弗罗贝尼乌斯范数为一，记为 $K$，则对所有单位向量 $w$ 有 $\|Kw\|\ge1/3$。由于 $D$ 的秩至多为二，可从其核中取单位向量 $w$。置 $P=I-ww^\mathsf{T}$，由 $DP=D$ 得 $|\langle D,K\rangle_F|\le\|D\|_F\|KP\|_F\le\sqrt{8/9}\|D\|_F$。因此 $D$ 垂直于 $K$ 的分量范数至少为 $\|D\|_F/3$。结合格拉姆矩阵与五个正确读数的界，得
+$$
+\|xx^\mathsf{T}-yy^\mathsf{T}\|_F\le\frac3{\sqrt\ell}\|\mathcal A(D)\|_2
+\le6\sqrt{5/\ell}\,\varepsilon.
+$$
+由矩阵界求半角向量误差时，选择 $y$ 的符号使 $x\cdot y\ge0$。记 $r=\|x\|$、$s=\|y\|$、$b=x+y$、$d=\|x-y\|$。展开 $2D=b(x-y)^\mathsf T+(x-y)b^\mathsf T$ 得 $2\|D\|_F^2=\|b\|^2d^2+[b\cdot(x-y)]^2$。由 $\|b\|\ge d$，得到 $d\le2^{1/4}\sqrt{\|D\|_F}$。若 $r,s\ge m>0$，则 $\|b\|^2\ge2m^2$，故 $d\le\|D\|_F/m$。当 $r,s$ 都非零时，设 $\gamma\in[0,\pi/2]$ 为两条无向转轴的夹角，则 $\|D\|_F^2=(r^2-s^2)^2+2r^2s^2\sin^2\gamma$，从而 $\sin\gamma\le\|D\|_F/(\sqrt2\,rs)$。单位旋转没有唯一的转轴。
+
+对于主旋角 $\theta=2\arcsin r$ 和 $\phi=2\arcsin s$，由最大特征值的扰动界得 $|r^2-s^2|\le\|D\|_{\rm op}$。又因 $\theta,\phi\in[0,\pi]$，有 $|r^2-s^2|=\sin((\theta+\phi)/2)\sin(|\theta-\phi|/2)\ge\sin^2(|\theta-\phi|/2)$。因此 $|\theta-\phi|\le2\arcsin\sqrt{\min(1,\|D\|_{\rm op})}$。固定单位转轴 $n$，取 $x=n$、$y=\sqrt{1-\xi}\,n$，其中 $0<\xi<1$。各方向的亏损相差至多 $\xi$，主旋角却恰好相差 $2\arcsin\sqrt\xi$。在单位旋转处，取 $x=0$、$y=\sqrt{\xi}\,n$ 同样达到平方根量级。确定性误差界允许每次重复都出现同样的误差。若 $m\le r,s\le M<1$ 且 $m>0$，对 $2\arcsin\sqrt z$ 求导即可得到内部区间的线性角差界 $|\theta-\phi|\le\|D\|_{\rm op}/[m\sqrt{1-M^2}]$。
 
 ### 谱时钟怎样记录直角拼接？ {#periodic-ou-spectral-clock-corners}
 

@@ -145,6 +145,81 @@ $$
 - [有限精度的回返检验](appendix-a-native-frame-return-tests.md#ou-app-native-finite-precision)
 - <a id="ou-rational-quarter-turn-resolution"></a>[有理轴的分母限额与标架分辨率](appendix-a-native-frame-return-tests.md#ou-app-native-rational-quarter-turn-resolution)
 
+## 用平滑素数幂分配门址 {#ou-smoothed-prime-power-native-scheduling}
+
+沿用共用标架的斜率菱形 $d(s)=(\sigma_xas,\sigma_yb(1-s))$，其中 $s$ 是余弦设置的分配概率，$L$ 是两项参考标定的增益下界。 [门址舍入与得分阈值](appendix-a-window-cutoffs-and-path-memory.md#ou-native-64-label-slope-grid)
+
+取 $X>3$，把模 $128$ 的 $64$ 个奇剩余类按 $2j+1\mapsto j$ 对应到门址。独立抽取奇数 $m\le X$，其权重为 $\Lambda(m)(1-m/X)$。权重只落在奇素数幂上。记 $W_\chi=\sum_{m\le X}\Lambda(m)(1-m/X)\chi(m)$，其中 $\chi$ 遍历模 $128$ 的狄利克雷特征。主特征给出总质量 $W_0>0$。记门址分布为 $\mu_X$。由特征正交性，对任意含 $k$ 个门址的集合 $A$ 有
+
+$$
+\begin{aligned}
+\mu_X(A)-\frac{k}{64}
+  &=\frac{\sum_{\chi\ne\chi_0}W_\chi\sum_{r\in A}\overline{\chi(r)}}{64W_0},\\
+\left|\mu_X(A)-\frac{k}{64}\right|
+  &\le \frac{\sqrt{k(64-k)}}{64}E_X,\qquad
+E_X=\frac{\big(\sum_{\chi\ne\chi_0}|W_\chi|^2\big)^{1/2}}{W_0}.
+\end{aligned}
+$$
+
+第一式中把 $A$ 视作相应的奇剩余类集合，主特征项除以同一总质量后恰好是 $k/64$。第二式用到非主特征系数的平方和 $64k-k^2$。例如选取模 $4$ 余 $1$ 的 $32$ 个门址，偏差精确为 $W_{\chi_4}/(2W_0)$，其中 $\chi_4$ 是模 $4$ 的非主特征在模 $128$ 上的提升。
+
+一次线性平滑把零点项的分母变为 $\rho(\rho+1)$。对本原特征，将 Ethan S. Lee 第 4 节式 (22) 前的积分显式公式除以 $X$，得到非平凡零点项 $-\sum_\rho X^\rho/[\rho(\rho+1)]$，余下的留数与平凡零点项至多为 $O(1+\log X)$，另有黎曼 $\zeta$ 函数极点贡献 $X/2$。非主特征的本原导子与 $128$ 有相同的素因子 $2$，提升后的权重和保持相同。主特征从 $\zeta$ 的和中删去 $2$ 的幂，所删权重至多为 $\log X$。冻结的经典 RH 和狄利克雷 GRH 分别把 $\zeta$ 和非主本原 $L$ 函数的非平凡零点放在临界线上。固定导子的零点计数使分母倒数绝对可和。因此 $W_0=X/2+O(\sqrt X)$，非主特征的 $W_\chi=O(\sqrt X)$，从而 $E_X=O(X^{-1/2})$。[积分显式公式与零点计数](https://arxiv.org/pdf/2301.13457#page=15) · [冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [冻结的狄利克雷 GRH](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)
+
+若把连续最优权重 $s_*$ 舍入到 $k/64$，再用集合 $A$ 的实际权重 $\mu_X(A)$，得分误差阈值相对连续最优值的损失至多为
+
+$$
+\frac{LC}{2}\sqrt{a^2+b^2}
+\left(\left|s_*-\frac{k}{64}\right|+\frac{\sqrt{k(64-k)}}{64}E_X\right).
+$$
+
+这里完整圆周取 $C=1$，已知取向的单提升取 $C=\sin(h/2)$。空集和全集精确实现纯设置。以上误差界要求门址抽取独立于候选状态及用于得分的算术样本。以 $X=4096$ 为例，逐项用有理区间包围对数，得到 $0.179029<E_X<0.179031$，模 $4$ 余 $1$ 的半集权重比 $1/2$ 多 $0.000383$ 至 $0.000384$。 [算术门址推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308792211)
+
+### 保留变爻壳的剩余类登记 {#ou-native-gate-shell-residues}
+
+若比较要区分变爻壳，可以用保留变爻掩码的登记。把内外卦记为三个二进制位组成的地址 $a,b$，令 $t=a\mathbin{\mathrm{xor}}b=t_0+2t_1+4t_2$，$p=(t_0+t_1+t_2)\bmod2$，$u=t_1+2t_2$。把这对门址登记为 $r=(-1)^p5^{4a+u}\pmod{128}$。因为 $5$ 模 $128$ 的阶为 $32$，从 $r$ 可读回符号 $p$ 和指数 $4a+u$，进而恢复 $a,b$。模 $4$ 读出奇偶，模 $16$ 读出整个 $t$。四个壳 $d_H=0,1,2,3$ 分别对应模 $16$ 余数 $\{1\},\{7,11,15\},\{5,9,13\},\{3\}$。每个模 $16$ 奇剩余类有八个模 $128$ 提升。模 $8$ 及更低的二幂模数，每个这样的归约纤维至少有十六枚门址。八枚纯卦因此确定了四壳同时可读的最小二幂模数 $16$。 [六十四个双侧旋子的变爻分层](https://github.com/the-omega-institute/trureturing-books/blob/79d3970974ce7dee229c07d4cde7ede2198725a3/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+单位种子态上相对旋子的标量保真度为 $\kappa=(1-d_H/2)^2$。设 $H=\{r\equiv1\bmod16\}$，$K=\{r\equiv1\bmod4\}$，则 $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$。记 $S$ 为模 $16$ 的六个除主特征和 $\chi_4$ 以外的特征之和。正交性给出 $S=8\,1_H-1-\chi_4$，从而
+
+$$
+\kappa=\frac14+\frac18S,\qquad
+\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+$$
+
+奇偶特征 $\chi_4$ 在保真度均值中精确相消，在二阶矩中保留。用同一平滑算术权重取平均，均值相对 $1/4$ 的偏差至多为 $\sqrt6/8$ 乘相应六项 $W_\chi/W_0$ 的欧氏范数，其中各特征提升到模 $128$。上节的权重界给出 $O(X^{-1/2})$。在 $X=4096$，有理区间把均值偏差夹在 $-0.001568299$ 和 $-0.001568298$ 之间。 [剩余类登记与保真度矩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
+
+### 保留变爻奇偶时的最优登记平均 {#ou-native-parity-registration-averaging}
+
+对素数幂抽样所得的模 $16$ 余数 $r$，独立选取 $j=0,1,2,3$，以 $5^jr$ 查门址。登记概率为 $\nu_j$，每次都保留模 $4$ 的变爻奇偶。平均保真度函数在 $r=5^{-j}$ 处等于 $\nu_j$，在奇数变爻壳上恒等于 $1/4$。减去 $1/4$ 后得到函数 $g$，在偶壳的四个余数上依次取 $\nu_j-1/4$，其余为零。因此 $g$ 与主特征、$\chi_4$ 均正交。
+
+给定任一门址分布，记 $\mathcal E$ 为其六个非主、非奇偶特征期望的欧氏范数。对平滑素数幂权重，各项期望为 $W_\chi/W_0$。平均保真度相对 $1/4$ 的偏差至多是 $\mathcal E\,\sqrt{(\sum_j\nu_j^2-1/4)/8}$。这是均匀内积下 $g$ 的范数乘以门址分布的六模态范数。在八个模 $16$ 余数上取概率 $(1+\varepsilon g(r))/8$，对任意充分小的非零实数 $\varepsilon$ 都能取等。只允许 $k$ 个登记时，由 $\sum_j\nu_j^2\ge1/k$ 得到最小的普适系数
+
+$$
+\sqrt{\frac{4-k}{32k}},\qquad 1\le k\le4.
+$$
+
+任取 $k$ 个互异登记并等权即可达到这个系数。用四个登记等权，均值逐点等于 $1/4$，对每个有限 $X$ 都成立。其余固定登记的实际算术权重误差为 $O(X^{-1/2})$，由本节已用到的冻结经典 RH 与狄利克雷 GRH 给出。若事先知道门址分布，四个单独登记的均值的平均恰为 $1/4$，用其中的最小值和最大值作两点配权也可精确达到 $1/4$。
+
+对一次随机登记后的保真度先平方再平均。四个等权登记下，这个二阶矩相对 $5/32$ 的偏差仍为 $(3/32)\mathbb E[\chi_4(r)]$。如果两个矩都要对任意门址权重达成均匀登记值，则登记分布的七个非主特征期望必须全为零，因为两个矩合起来含有全部七个模态。特征反演于是要求在模 $16$ 的八个单位上等权。这里的乘法只改变算术样本查到的门址，均值和二阶矩都是单位种子态的门址统计。 [登记平均的锐界与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
+
+### 有向标量与平方保真度的联合登记 {#ou-native-joint-registration-averaging}
+
+在单位种子上，有向标量部 $\sigma=1-d_H/2$ 在一爻变和三爻变两壳上分别为 $1/2$ 和 $-1/2$。平方保真度 $\kappa=\sigma^2$ 在两壳上相同。沿用独立登记 $r\mapsto5^jr$，令 $e_j=\nu_j-1/4$。登记平均后，$(\sigma,\kappa)$ 减去均匀基准 $(1/4,1/4)$，在 $5^{-j}$ 处得到 $(e_j,e_j)$，在 $3\cdot5^{-j}$ 处得到 $(-e_j,0)$。
+
+两列都与主特征及 $\chi_4$ 正交。记 $D^2=(\sum_j\nu_j^2-1/4)/8$，均匀内积下的 Gram 矩阵与最大特征值为
+
+$$
+D^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+\lambda_{\max}=D^2\frac{3+\sqrt5}{2}.
+$$
+
+因此二元均值偏差的欧氏范数至多为 $\tfrac{1+\sqrt5}{2}D\mathcal E$，其中 $\mathcal E$ 沿用前面的六个特征期望范数。取最大特征值方向对应的实线性读数 $f$，使门址概率为 $(1+\varepsilon f(r))/8$，便能取等。取充分小的非零实数 $\varepsilon$ 以保证概率非负。若登记至多有 $k$ 个，其中 $1\le k\le4$，则在任意 $k$ 个互异登记上等权使 $D=\sqrt{(4-k)/(32k)}$ 达到最小值。
+
+用 $\Lambda(m)(1-m/X)$ 对奇素数幂 $m\le X$ 加权并归一化，其中 $X>3$。这六个模态属于模 $128$ 的非主谱，因此 $\mathcal E\le E_X=O(X^{-1/2})$。前述估计使用 Ethan S. Lee 第 4 节式 (22) 前的积分显式公式，冻结的经典 RH 控制主特征的 $\zeta$ 项，冻结的狄利克雷 GRH 控制非主特征项。 [平滑权重的归一化与余项](https://github.com/the-omega-institute/trureturing-books/blob/c52de86154cad97450819d0bf852782fa3c80bbf/books/omega-unification/zh/appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
+
+若事先知道门址分布，记 $M=\mu(K)$，$x_j=\mu(5^{-j})-M/4$，$y_j=\mu(3\cdot5^{-j})-(1-M)/4$。四个单独登记的偏差 $(x_j-y_j,x_j)$ 的等权平均为零。由平面凸包定理，至多三个登记就能同时配平两项。取 $M=1/2$，$64x=(3,-1,-1,-1)$，$64y=(1,2,-2,-1)$，八个概率全为正，四条偏差向量的任意一对都不共线。这时至少需要三个登记，权重 $(4,5,7,0)/16$ 精确配平。 [联合均值的锐界及三登记见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
+
+保留登记编号并记录有向标量的四类频率，还可以从[三个登记恢复模 $16$ 的门址分布](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-signed-residue-law)。
+
 ## 累积误差与路径用时
 
 ### 固定门数下的最坏闭合误差 {#ou-closed-error-finite-polygon-optimum}
@@ -473,6 +548,10 @@ $$
 
 等长路线可具有相同端点与时钟读数；其端点切向、闭路回转角以及标架的定向面积可分别测量。[同钟路线的切向与完整输运推导](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)给出一次与两次转向的比较。
 
+`ARGUED` 比较绕第一坐标轴和绕第二坐标轴的两个半转。它们的非对角元全为零，八个原生右卦的读数逐个相同，第一根基向量经两次实验后却指向相反方向。再添一次读数，就能分辨这两个半转。在共同基点配准同一组正交基，送一个单位切向量 $v$ 绕行一周，测它与初始方向的内积。对闭路输运 $U\in SO(3)$，这个读数是 $h_v(U)=v^TUv$。
+
+用什么方向能同时分辨全部闭路旋转，取决于探头如何安装。配准方向已知时，一根探头就够；须容许偏装时，共用一次安装与两路分别安装给出不同的分辨界。[探头方向、原生读数与安装容差](appendix-a-arc-body-transport.md#ou-native-tangent-probe-calibration)
+
 ### 等弧长太极两路的连续姿态标定 {#ou-continuous-gate-tag-registration}
 
 沿用[霍普夫纤维钟的共同弧长参数](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-finite-slew)，可以在两路行进中逐帧比较完整姿态。
@@ -579,6 +658,31 @@ $$
 因 $D,E$ 随 $L$ 三次增长，取偶数深度 $n=(3/\beta)\log L+O(1)$ 并选足够大的加性常数，可使谱隙项至多为 $1/2$。随后控制 $\varepsilon<1/(4D)$ 即可。由上述零点词估计，$\log T$ 取 $L^{3(1+\log 2/\beta)}$ 的充分大常数倍即可达到该界。
 
 计算深度界时，只需控制自旋 $1,\ldots,4L$ 上的两步算子。以 $\rho_\ell$ 表示自旋 $\ell$ 的矩阵表示，令 $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$。用单位四元数的二维复矩阵作用在 $2\ell$ 次对称幂上，单项式基的 Gram 矩阵为 $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$。矩阵元属于 $\mathbb Q(i)$，所以可用精确主子式检验 $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ 的正定性。一旦所有检验通过，条件中的 $s_n$ 就可取 $q_*^{\lfloor n/2\rfloor}$。对 $L=1$，有理闭路在四个自旋上均通过 $q_*=97/100$ 的检验。此时 $D=34$、$E=164$，深度 $n=354$ 给出 $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$。故在这个深度，全部词可供精确求积，在 RH 抽样情形中 $\varepsilon<1/136$ 已足够。
+
+## 有界加速度下的固有时采样 {#ou-two-axis-proper-time-acceleration}
+
+`ARGUED` 对两个非平行有向 Hopf 轴精确采样，已知带符号初始旋子，固定实验室总时 $L$ 与速率上限 $0<v<1$。在单位空间球面上，设环境速度绝对连续且加速度范数至多为 $A$。若最大采样间隔 $\Delta$ 满足 $v\Delta<\pi/2$，逐段较近提升给出各采样的带符号旋子。记 $d_j$ 为时长 $\Delta_j$ 内的球面端点距离，则测地线估计满足
+
+$$
+0\le \sum_j\sqrt{\Delta_j^2-d_j^2}-\tau(q)
+\le \frac{A^2 L\Delta^2}{24(1-v^2)^{3/2}} .
+$$
+
+在时长 $h$ 的间隔内，球面端点距离至少为欧氏弦差 $h|\bar u|$，其中 $\bar u$ 是平均环境速度。$\sqrt{1-|u|^2}$ 的 Hessian 界把误差控制在 $\int|u-\bar u|^2/[2(1-v^2)^{3/2}]$。由 $|u(s)-u(t)|\le A|s-t|$，速度方差至多为 $A^2h^3/12$，逐段相加即得。估计值使用每段采样之间的最短弧。[证明与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302849227)
+
+当均匀间隔为 $h$ 的所有带符号采样相同且端点速度可选，轨迹相对静止的最大固有时亏损为 $A^2Lh^2/24+O(h^4)$。每段平均速度为零，方差界与 $|u|\le Ah/2$ 给出上界系数。为取得同一首项，在固定大圆上令第 $j$ 段角速度为 $(-1)^jA_h(t-T_{j-1}-h/2)$，其中 $A_h=A/\sqrt{1+A^2h^4/16}$。每段的角速度积分为零，接缝速度匹配。环境加速度平方至多为 $A_h^2+A_h^4h^4/16\le A^2$。速率平方的积分为 $A_h^2Lh^2/12$，由此得到固有时锐系数。[锐系数与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302901744)
+
+### 移动测地线上的采样 {#ou-two-axis-proper-time-moving-samples}
+
+`ARGUED` 对时长为 $h$ 的间隔，设 $s=d/h$，其中 $d$ 是带符号端点距离。测地线估计与实际固有时之差的上界为
+
+$$
+\frac{A^2-s^4}{24(1-s^2)^{3/2}}h^3+O_{A,v}(h^4).
+$$
+
+以首旋子作法坐标的基点，速度的横向分量为 $O_{A,v}(h)$，横向度规偏离恒等为 $O_v(h^2)$，故速率平方的修正为 $O_{A,v}(h^4)$。环境法向加速度的平方已经占用 $|\dot q|^4=s^4+O_{A,v}(h)$，其余预算给出速度方差的系数 $A^2-s^4$。平均速率处的 Hessian 范数为 $(1-s^2)^{-3/2}$。
+
+当均匀采样点位于固定恒速大圆上，且 $0<s<v$、$s^2<A$ 时，累计首项系数可取锐。在角速度 $s$ 上加交替斜坡，斜率绝对值取 $B_h=\sqrt{A^2-(s+Bh/2)^4}$，其中 $B=\sqrt{A^2-s^4}$。斜坡保留各带符号采样，并在接缝匹配速度。径向和切向的加速度平方符合预算，固有时亏损为 $(A^2-s^4)Lh^2/[24(1-s^2)^{3/2}]+O(h^3)$。在 $s=\sqrt A$ 的可行边界，轨迹只能沿最短弧恒速行进。[移动采样与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7303135222)
 
 ## 由标架比较测量空间曲率
 
