@@ -314,6 +314,15 @@ $$
 
 `ARGUED` The same zero sampling law bounds the probability that a single endpoint measurement misses a norm prime. Fix a rational homogeneous input $a$ with $N=\sum a_j^2=pr^2$, where $p$ is prime and $0\ne r\in\mathbb Q$. Apply a word of depth $d\ge1$ with left and right unit rotors $g,h$ to $a/\sqrt N$. By the preceding criterion for a nonzero intensity, the endpoint loses its prime label exactly when $I=\operatorname{Re}(ga\bar h)^2/N=0$. Write $\delta=4^{-d}$. Under the Haar law the unoriented probe line $[\bar gh]$ has weight $(1+2\delta)/12$ on each of the four coordinate axes and $(1-\delta)/12$ on each of the eight half-integral directions. Using the [one-sided rotor convolution](https://github.com/the-omega-institute/trureturing-books/blob/f48cfbdc4b38e06fe89ad5562a98a16f3e22cc2c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3), sum these weights over the coordinate axes and half-integral lines that give zero. At $d=1$ their respective weights are $8/64$ and $4/64$ per line, recovering the single-gate counts above. Maximized over inputs in the given norm square class, the probability of a zero reading is $1/2$ for $p=2$, $(1+2\delta)/6$ for $p\equiv1,5\bmod8$, $(1+2\delta)/12$ for $p\equiv3\bmod8$, and zero for $p\equiv7\bmod8$. Summing the individual-word estimate above over the zero words for each input gives a relative correction $O(2^d/\log T)$ to each of the first three maxima in the same height range. In the last class a single exact rational intensity reading identifies $p$ for every gate word. [Direction convolution, extremal inputs and word counts](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7322894023)
 
+`ARGUED` At the same depth, the coordinate start $q_0$ and the endpoint $q_2$ after two half-steps have the same marginal Haar intensity law. Retaining paired readings recovers the fidelity from the means at two adjacent depths. Choose two real unit spinors $x,y$. Prepare both afresh for each trial, apply the same hidden normalized bilateral gate word drawn under the six-prime phase Haar law above, and measure both intensities against the fixed reference state $1$. At depth $d\ge1$, write $\kappa=(x\cdot y)^2$, $E_d=\mathbb E[(I_x-I_y)^2]$, $D=xx^t-yy^t$ and $K=\sum_i D_{ii}^2$. For probe line $b$ the intensity difference is $b^tDb$, and $\operatorname{tr}D=0$. The four coordinate probe lines contribute $K$ to the unweighted sum of squared differences. Averaging sign products on the eight half-integral lines cancels the mixed terms, so the unweighted total over all twelve lines is $\operatorname{tr}(D^2)=2(1-\kappa)$. Inserting the word weights of the two families gives
+
+$$
+ E_d=\frac{1-4^{-d}}6(1-\kappa)+\frac{4^{-d}}4K,\qquad
+ \kappa=1-2(4E_{d+1}-E_d).
+$$
+
+The two depths may be sampled independently. Within each trial the two inputs share one word. Absolute errors of at most $\varepsilon$ in each mean give an error of at most $10\varepsilon$ in the recovered fidelity. For the coordinate arc in §15.5.2, comparing the start to the endpoints after one and two half-steps gives $1/2$ and $0$, respectively. With a single gate, the start and the second endpoint give different exact intensities with probability $1/4$. The first and second endpoints do so with probability $3/4$. [Probability of separation with a shared word](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324647437) · [Fidelity from two depths](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324678178)
+
 How much timing error can the apparatus tolerate when the same zero selects both beats? At the $89$th positive zero, read each prime $p$ at height $t$ as $\operatorname{sgn}\cos(t\log p)$. The first beat takes the left and right triples $(2,3,5)$ and $(7,11,13)$. If the second beat replaces all ports with $(17,19,23)$ and $(29,31,37)$, observe a return to the scale plane with the real axis sent to its perpendicular in that plane. If only the two middle ports change, giving $(2,19,5)$ and $(7,31,13)$, observe a return to the plane with the real axis sent back to itself. Require each wiring's target probability to exceed $1/8$. The timing offset may be common or may vary by port. A repeated port can reuse its first sample or take a fresh one.
 
 With point sampling, the symmetric timing tolerance is about $0.01059844$ in zero-ordinate units. At each fresh acquisition, independently add a uniform shift on $[-h,h]$, with $h=1/50$, and a symmetric smooth jitter of half-width $10^{-8}$. The tolerance shared by all four combinations of offset and sampling rules rises to about $0.01645630$. The limiting wiring reads prime $13$ twice. Write $d_{13}$ for the height from the zero to its next sign change. Near the critical positive offset $r$, the probability of retaining the nominal sign on one acquisition is $(d_{13}+h-r)/(2h)$. The smooth jitter has zero mean and the distribution function is affine throughout this interval. Setting the probability for two independent acquisitions equal to $1/8$ gives $r=d_{13}+h(1-1/\sqrt2)$. This is the timing margin gained by smoothing for this gate classification. [Zero enclosure, gate table and window bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7323844635)
@@ -669,6 +678,88 @@ $$
 $$
 
 Each trial first constructs and retains the same $H$, then measures it with two ordinary calls. Trials redraw independently. Constructing $XY^{-1}Z$ separately requires the ability to implement the inverse of the sampled process, for example synthesis from known labels or separately supplied inverse access. The two readout calls count queries to the retained composite process. Preparation, retention, inverse access and the calibrated response are assumptions of the ideal access model.
+
+**Two adjacent orthogonal bias directions.** `ARGUED` The three slots can have equal bias strength while their cubic correction vanishes or yields a rotation block of rank one. Keep the independent sampling above and add a fixed phase $\phi_{\tau,p}$ at each prime in slot $\tau\in\{X,Y,Z\}$, setting
+
+$$
+s_{\tau,p}=\operatorname{sgn}_+\cos(\gamma_\tau\log p+2\pi v_{\tau,p}+\phi_{\tau,p}),\qquad
+c_{\tau,p}=\ell_p\cos\phi_{\tau,p}.
+$$
+
+Integrating the offset gives conditional mean $k\cos(\gamma_\tau\log p+\phi_{\tau,p})$. The main term in the fixed-frequency explicit formula above is real, so taking real parts replaces the single-coordinate coefficient $\ell_p$ by exactly $c_{\tau,p}$. Mixed frequencies still have no main term. Phase factors have modulus one, so the same finite-frequency estimate gives
+
+$$
+\Pr_T(s_\tau)=\frac1{64}\left(1+a_T\sum_p c_{\tau,p}s_{\tau,p}\right)
++O_{\ell^1}(e_T).
+$$
+
+The remainder bound is uniform over the fixed phases, and fixed translations preserve the Haar baseline. Every target $c_{\tau,p}\in[-|\ell_p|,|\ell_p|]$ is realized by $\phi_{\tau,p}=\arccos(c_{\tau,p}/\ell_p)$. Set every right-side phase to $\pi/2$, making its first-order coefficients zero. Write the left coefficient vectors in slot order as $x=c_{X,L}$, $y=c_{Y,L}$ and $z=c_{Z,L}$, and put $\delta_v(u_s)=v\cdot s/8$, extended by zero on $V$. Each $\delta_v$ has the same zero class sums and convolution cancellation as above, so the full process law is
+
+$$
+\mathcal L_T(H)=U^{*3}\otimes U^{*3}+a_T^3\Delta\otimes U^{*3}+O_{\ell^1}(e_T),\qquad
+\Delta=\delta_x*\delta_y^\vee*\delta_z.
+$$
+
+Its left rotation block is the exact ternary matrix product
+
+$$
+R(x,y,z)=\widehat\Delta(\rho)
+=\frac{[x]_\times[y]_\times^{\mathsf T}[z]_\times}{8}
+=\frac{(x\cdot y)[z]_\times-y(x\times z)^{\mathsf T}}8.
+$$
+
+Here $[x]_\times[y]_\times^{\mathsf T}=(x\cdot y)I-yx^{\mathsf T}$ and $x^{\mathsf T}[z]_\times=(x\times z)^{\mathsf T}$. The three one-dimensional Fourier blocks vanish, so the preceding Fourier inversion gives $\Delta=0$ exactly when $R=0$. A zero vector in any slot makes the product zero. For three nonzero vectors, if $x\cdot y\ne0$, the two sides of $(x\cdot y)[z]_\times=y(x\times z)^{\mathsf T}$ have ranks two and at most one, respectively, and cannot agree. Thus the full cubic coefficient vanishes precisely under
+
+$$
+\Delta=0\quad\Longleftrightarrow\quad x\cdot y=0\ \text{and}\ x\times z=0
+\qquad(x,y,z\ne0).
+$$
+
+In particular, for nonzero vectors satisfying $x\perp y$ and $y\perp z$, the vector $x\times z$ is parallel to $y$. Parallel outer directions give $R=0$, and linearly independent outer directions give rank one, with
+
+$$
+\|R\|_{\mathrm{op}}=\frac{\|x\|\|y\|\|z\|}{8}|\sin\theta|,\qquad
+\theta=\angle(x,z).
+$$
+
+Choose $0<\lambda\le\min_{p\in L}|\ell_p|$ and let $e_1,e_2,e_3$ be the standard basis in the registered frame. The coordinatewise phase formula realizes the two equal-strength settings
+
+$$
+(x,y,z)_0=(\lambda e_1,\lambda e_2,\lambda e_1),\qquad
+(x,y,z)_1=(\lambda e_1,\lambda e_2,\lambda e_3),\qquad
+R_0=0,\quad R_1=r e_2e_2^{\mathsf T},\quad r=\lambda^3/8.
+$$
+
+**The optimal leading term with one ordinary call.** In this section's ideal ququart access model, let $\Phi_{T,0},\Phi_{T,1}$ be the averaged composite channels constructed from these settings. Under the existing two-qubit identification, left conjugation acts as $1\oplus\rho$ on Pauli operator space. Writing $\sigma_2$ for the Pauli operator along $e_2$, the block $R_1$ corresponds to $\mathscr L(A)=r\sigma_2\operatorname{Tr}(\sigma_2A)/2$. Averaging the quaternion rotation formula directly gives $\sum_gU(g)\rho(g)=0$, so the right-side $U^{*3}$ averages to the channel $\mathcal D(A)=\operatorname{Tr}(A)I_2/2$. Consequently
+
+$$
+\Phi_{T,1}-\Phi_{T,0}=a_T^3(\mathscr L\otimes\mathcal D)+\mathcal E_T.
+$$
+
+The input and output law remainders express $\mathcal E_T$ as a signed sum of unitary channels with total absolute weight $O(e_T)$. Unitary conjugation preserves trace norm after adjoining any ancilla, so the output remainder is $O(e_T)$ uniformly over input states and ancillary dimensions.
+
+To prove the optimal constant, take any state $\omega_{LRA}$ with a finite-dimensional ancilla $A$, put $P_\pm=(I_2\pm\sigma_2)/2$, and define the positive subnormalized ancillary states
+
+$$
+A_\pm=\operatorname{Tr}_{LR}\bigl[(P_\pm\otimes I_{RA})\omega_{LRA}(P_\pm\otimes I_{RA})\bigr],\qquad
+\operatorname{Tr}A_++\operatorname{Tr}A_-=1.
+$$
+
+The leading output and its trace norm satisfy
+
+$$
+((\mathscr L\otimes\mathcal D)\otimes\operatorname{id}_A)(\omega)
+=r\frac{\sigma_2}{2}\otimes\frac{I_2}{2}\otimes(A_+-A_-),\qquad
+\|\cdot\|_1=|r|\|A_+-A_-\|_1\le|r|.
+$$
+
+A left $\sigma_2$ eigenstate of eigenvalue $+1$ tensored with any right state, followed by a left $\sigma_2$ measurement, attains this bound without an ancilla. For a traceless output difference $D$, its positive spectral projection maximizes $\operatorname{Tr}(ED)$ over $0\le E\le I$, giving $\|D\|_1/2$. The optimal equal-prior binary success is therefore $1/2+\|D\|_1/4$. The uniform remainder yields the optimum over all preparations, ancillas and measurements with one ordinary call,
+
+$$
+p_{\mathrm{succ}}^{(1)}(T)=\frac12+\frac{\lambda^3}{32}a_T^3+O(e_T).
+$$
+
+This determines the optimal asymptotic leading coefficient, with finite-$T$ deviation controlled by $O(e_T)$. The call queries an already constructed $H$, whose construction still uses three independently sampled slots and the label synthesis or inverse access specified above. The calibrated vectors describe probability bias in a registered frame. Relating them to actual arc tangents and physical clocks requires a path and elapsed-time model.
 
 **An observable obstruction from a shared ordinate.** Now all three slots use one $\Gamma$, with all $18$ offsets still independent. Choose the quotient generator so that $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$. Reversing both class names leaves the result unchanged. For one side $J$, put
 
