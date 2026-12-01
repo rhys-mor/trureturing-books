@@ -230,7 +230,7 @@ $$
 
 ### 10.2.1 守恒源极点、两螺旋度与十种时间切片的反射正性 {#sec-ch10-propagator-slices}
 
-精确展开中点傅里叶（Fourier）符号并作舒尔消元后，重非度量块仅从 $O(|k|^4)$ 起修正度量动能。施加四维规范固定函数 $F(h) = h k^\sharp - \tfrac{1}{2}k\operatorname{tr}_g(h)$ 并加入 $2\|F(h)\|_g^2/20$，二次型化为标准菲尔茨—泡利（Fierz–Pauli）张量 $k^2\bigl(h:h - \tfrac{1}{2}(\operatorname{tr}_g h)^2\bigr)/20$。由此得到任意有界守恒源 $(T, S)$ 的长波传播子首项（[守恒源长波核证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conserved-source.py)）：
+下文的带符号极点和静态势核均沿用上述线性源耦合，采用平方边长的 Hessian $K=-D^2(S_R/\sqrt5)$。精确展开其中点傅里叶（Fourier）符号并作舒尔消元后，重非度量块仅从 $O(|k|^4)$ 起修正度量动能。施加四维规范固定函数 $F(h) = h k^\sharp - \tfrac{1}{2}k\operatorname{tr}_g(h)$ 并加入 $2\|F(h)\|_g^2/20$，二次型化为标准菲尔茨—泡利（Fierz–Pauli）张量 $k^2\bigl(h:h - \tfrac{1}{2}(\operatorname{tr}_g h)^2\bigr)/20$。由此得到任意有界守恒源 $(T, S)$ 的长波传播子首项（[守恒源长波核证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conserved-source.py)）：
 
 $$
 \frac{20}{k^2}\!\left(T:S - \frac{1}{2}\operatorname{tr}_g T\,\operatorname{tr}_g S\right) + O(1), \qquad k^2 = k^{\mathsf T} g^{-1} k.
@@ -244,9 +244,13 @@ $$
 
 它在物理源空间上严格半正定且秩恰为 $2$；绕传播轴转动角度 $\theta$ 时，双分量 $(T^{11} - T^{22}, 2T^{12})$ 以二倍角 $2\theta$ 旋转，正好给出两个正留数的**无质量自旋二洛伦兹螺旋度 $\pm 2$**。在静态单位质量密度源下，分子取 $1/2$，于该归一化下给出静态势核 $10/|p|^2$（实空间 $10/(4\pi r)$）。这一计算确认了：只要给定欧氏雷吉作用，长波线性极限确实承载两个自旋二自由度。
 
-对上述带符号传播子作欧氏谱旋转时，边长扰动的内积会改变极点留数。固定同一非零欧氏动量方向，对两种守恒横向无迹应力分别按其度量范数平方归一化，原来的 Einstein 系数相同。十五个平方边长取等权时，谱旋转后的留数与原留数之比分别为 $35\sqrt{69}/276$ 和 $1$。在保持剖分全部 $240$ 个点对称的正对角内积中，只有短边与长边的权重比取 $3:1$，才能让每一种欧氏守恒无迹应力保有原留数。这里检验的是固定欧氏动量的五维无迹横向空间。上文的两个洛伦兹螺旋度来自零锥上的极点。取三比一边权后，二十五个局部截面曲率读数的高斯缩放极限满足普通欧氏时间镜反射正性。其 Weyl 张量读出两个无质量螺旋度，Ricci 张量还能读出一个无质量标量，其权重为张量权重的三分之一。[应力留数与曲率缩放极限](appendix-a-regge-stability.md#ou-regge-tt-edge-norm)
+`MODEL` 对带符号的欧氏 Hessian 作谱旋转来定义裸高斯场。该场的极点留数取决于边长扰动的内积。
 
-固定格距时，交换第一、第二坐标逐点固定整个空间超平面 $n=x_1-x_2=0$。在裸 Regge 作用经谱旋转后得到的无限体积高斯场中，可以选出有限条边的平方边长扰动，组成实的守恒线性组合，使其与镜像的协方差严格为负。每条边的两个端点都落在正时间侧的三层 $1\le n\le3$。等边权和短长边权重比 $3:1$ 都有这个反例。这个源检验的切向动量与格距成反比。上面的曲率正性结论考察格距趋零时固定的物理动量。[三层边源的构造与镜像配对的界](appendix-a-regge-stability.md#ou-regge-geometric-three-layer)
+`CERT` 固定同一非零欧氏动量方向，对两种守恒横向无迹应力分别按其度量范数平方归一化，原来的 Einstein 系数相同。十五个平方边长取等权时，谱旋转后的留数与原留数之比分别为 $35\sqrt{69}/276$ 和 $1$。
+
+`ARGUED` 在保持剖分全部 $240$ 个点对称的正对角内积中，只有短边与长边的权重比取 $3:1$，才能让每一种欧氏守恒无迹应力保有原留数。这里检验的是固定欧氏动量的五维无迹横向空间。上文的两个洛伦兹螺旋度来自零锥上的极点。取三比一边权后，二十五个局部截面曲率读数的高斯缩放极限满足普通欧氏时间镜反射正性。其 Weyl 张量读出两个无质量螺旋度，Ricci 张量还能读出一个无质量标量。新增的迹—迹极点系数是带符号 Einstein 极点的公共前因子的三分之一。[应力留数与曲率缩放极限](appendix-a-regge-stability.md#ou-regge-tt-edge-norm)
+
+`ARGUED` 固定格距时，交换第一、第二坐标逐点固定整个空间超平面 $n=x_1-x_2=0$。在裸 Regge 作用经谱旋转后得到的无限体积高斯场中，可以选出有限条边的平方边长扰动，组成实的守恒线性组合，使其与镜像的协方差严格为负。每条边的两个端点都落在正时间侧的三层 $1\le n\le3$。等边权和短长边权重比 $3:1$ 都有这个反例。这个源检验的切向动量与格距成反比。上面的曲率正性结论考察格距趋零时固定的物理动量。[三层边源的构造与镜像配对的界](appendix-a-regge-stability.md#ou-regge-geometric-three-layer)
 
 要检验两个横向无迹（TT）偏振的极点留数是否相等，固定镜面与横向方向。设各尺度的守恒源交换 $G(w)=\gamma E(-1+\gamma w)$ 由反射偶接触项与谱项 $\int_{[0,\infty)}\gamma\,d\nu(u)/(1-u+\gamma uw)$ 组成，其中 $\gamma\downarrow0$，$\nu$ 是有限半正定矩阵测度，接触项在平方频率中至多为仿射，因而在 $w$ 中也是如此。对 $u>0$ 令 $x=(1-u)/(\gamma u)$。记 $L$ 为 $G$ 在 $\pm3i$ 的仿射插值。对 $f_x(w)=1/(x+w)$，按有向差 $(\delta_0 f)(a,b)=f(b)-f(a)$ 取 $3i$ 与 $-3i$ 处的值之差，再除以 $6i$，得斜率 $-1/(x^2+9)$，故插值式为 $(x-w)/(x^2+9)$。[《OMEGA 数学》§9.2 的零阶上边缘](https://github.com/the-omega-institute/trureturing-books/blob/af3f5e04e7c13c6cad271f0374e5ada7c871e6f4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
 
@@ -331,6 +335,8 @@ $$
 从该极点重建的一粒子内积，是屏面张量内积对 $d\mu=f\,d^3\xi/(4\sqrt F)$ 的积分。空间平移在动量中乘以傅里叶相位。若某向量与 $S,T$ 的所有平移正交，则它与 $S,T$ 的逐点配对乘上 $d\mu$ 给出两个有限测度，有限性由柯西–施瓦茨不等式保证。两测度的傅里叶变换都为零，故两种配对几乎处处为零。逐点张成性迫使该向量为零，因此无质量壳 $E=p\sqrt F$ 上的动量重数几乎处处为二。仍须从完整手征–雷吉积分导出这个联合极点，验证完整曲率协方差的 Bianchi 恒等式与分离点外尔协方差的时间反射正性，并计算含物源插入的混合关联以确定普适耦合。
 
 然而，在欧氏格点上构造正定希尔伯特空间还需要**时间反射正性**。在 $g = I - J/5$ 的四维单纯形格上，若要求每个四单纯形只跨越相邻两层时间片，忽略正负号后恰有 **$10$ 种**无向原始时间切片 $h(x) = g(v_i - v_j, x)$（$1 \le i < j \le 5$，其中 $v_1,\dots,v_4$ 为坐标基，$v_5 = -\sum_{m=1}^4 v_m$）。对任何保持该层反射对称的非负玻色局域权重，两层法向平移的转移算子精确分解为 $T = AA^\dagger \ge 0$，包含紧支撑及分数次零点面权（[十种时间切片与反射正性](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-reflection-slices.py)）。反观交叉引力偏振在一维投影动量 $(t+s, t+s, t-s, t-s)$ 下的精确动能 $K = (12 - 2T^2 - TV)/20$（$T = 2\cos t,\; V = 2\cos s$）：它给出正负两支传递根 $a = (-V + \sqrt{V^2+96})/4 > 2$ 与 $b = (-V - \sqrt{V^2+96})/4 < -2$，两点函数 $C_n = c x^{|n|} + d y^{|n|}$（$x > 0,\; y < 0$）在双步偶数片上传递为正且恢复无质量连续传播 $\ell C_n \to (\sqrt{5}/|p|)\exp(-|p|\tau/\sqrt{5})$，但单步半片反射在 $s = \pi/2$ 的八片周期格上显式给出有理负二次型 **$-5/3$**（[交叉偏振传递证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py)）。同时，未放大的单份零点规范面权在反射时间切片上具有巨大转移能隙 $a\Delta E > 20.39$，缺乏趋近零能量的传播态。
+
+原始切片 $n=x_1-x_2=0$ 上的三层边源检验的是经谱旋转的完整裸高斯场。上面的转移算子分解适用于所述的非负局域权重。[三层边源的反射见证](appendix-a-regge-stability.md#ou-regge-geometric-three-layer)
 
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)
 
