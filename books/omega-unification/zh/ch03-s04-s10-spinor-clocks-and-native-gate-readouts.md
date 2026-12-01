@@ -671,11 +671,11 @@ $$
 
 ### 有限素数幂和能分辨小弧上的次序差吗？ {#ou-prime-power-small-arc}
 
-`ARGUED / CERT` [正交双段与直达单弧](#ou-single-arc-orthogonal-order)的二次系数也能从素数端给出区间。取临界线输入 [@thm-ou-ch03-imported-rh]，设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
+`ARGUED / CERT` [正交双段与直达单弧](#ou-single-arc-orthogonal-order)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
 
-展开 $H(16-y)=\sum_{j\ge0}B_j y^j$，其中 $B_j=\sum_{\gamma>0}(\gamma^2+16)^{-j-1}$。在 $s=1/2+\sqrt{16-y}$ 处计入 $\xi$ 的伽马因子和初等因子，并用素数幂和 $-\sum_{p^m\le X}(\log p)p^{-ms}$ 计算 $\zeta$ 的对数导数。在 $|y|\le8$ 内有 $\Re s\ge\sigma=1/2+\sqrt8$。截去的级数对 $H$ 的贡献绝对值至多为 $E=(2\sqrt8)^{-1}\int_X^\infty(\log v)v^{-\sigma}\,dv$。由柯西估计，$B_j$ 的误差至多为 $E/8^j$。
+展开 $H(16-y)=\sum_{j\ge0}B_j y^j$，其中 $B_j=\sum_{\gamma>0}(\gamma^2+16)^{-j-1}$。取整数截断点 $X\ge2$，在 $s=1/2+\sqrt{16-y}$ 处计入 $\xi$ 的伽马因子和初等因子，并用素数幂和 $-\sum_{p^m\le X}(\log p)p^{-ms}$ 计算 $\zeta$ 的对数导数。在 $|y|\le8$ 内有 $\Re s\ge\sigma=1/2+\sqrt8$。截去的级数对 $H$ 的贡献绝对值至多为 $E=(2\sqrt8)^{-1}\int_X^\infty(\log v)v^{-\sigma}\,dv$。由柯西估计，$B_j$ 的误差至多为 $E/8^j$。
 
-从素数端还能算出 $q=16\sqrt{B_1}<0.092$。每项 $(\gamma^2+16)^{-1}$ 均不超过 $\sqrt{B_1}$，故在整个 $0\le y\le16$ 上，$J$ 次截断的余项介于零与 $B_0q^{J+1}/(1-q)$ 之间。取 $y=16$ 可夹住 $H(0)$，并核实 $A^2/4<16$。将 $(16-A^2/(4n^2))^j/n^2$ 对所有 $n$ 求和，只需用伯努利数算出至 $\zeta(2j+2)$ 的各偶数点值。取 $X=2^{20}$、$J=10$，所得区间给出 $0.08241472216<C<0.08241472235$。这一包围使用 82,267 个素数幂以及无穷处因子。[区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/27c94ba2c4250c72413de3a1e63bd78b3324b6bc/experiments/ch39-omega-research/replay/native-axis-order/prime-power-small-arc.py)
+从素数端还能算出 $q=16\sqrt{B_1}<0.092$。每项 $(\gamma^2+16)^{-1}$ 均不超过 $\sqrt{B_1}$，故在整个 $0\le y\le16$ 上，$J$ 次截断的余项介于零与 $B_0q^{J+1}/(1-q)$ 之间。取 $y=16$ 可夹住 $H(0)$，并核实 $A^2/4<16$。将 $(16-A^2/(4n^2))^j/n^2$ 对所有 $n$ 求和，只需用伯努利数算出至 $\zeta(2j+2)$ 的各偶数点值。权重 $1/(2\pi^2 n^2)$ 的总和为 $1/12$，故除以 $H(0)$ 之前，分子的误差至多为上述一致余项界的十二分之一。取 $X=2^{20}$、$J=10$，所得区间给出 $0.08241472216<C<0.08241472235$。这一包围使用 82,267 个素数幂以及无穷处因子。[区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/27c94ba2c4250c72413de3a1e63bd78b3324b6bc/experiments/ch39-omega-research/replay/native-axis-order/prime-power-small-arc.py)
 
 ### 单弧与两段正交路线的哪些读数相同？ {#ou-single-arc-orthogonal-order}
 
