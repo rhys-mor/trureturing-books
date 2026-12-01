@@ -22,6 +22,20 @@ Now let the color distribution depend on height. Keep the first fourteen zeros e
 
 `ARGUED` Allow products of real powers of these determinants at individual fixed masses, with total absolute exponents at most six for charge one and two for charge minus three, as in the component counts of a single chiral family. Include any nonnegative weight invariant under the half-turn, and normalize to positive finite total mass. The paired weight ratio is bounded by $R=1.624^6\,1.570^2$ wherever the common factor is positive. Integrating the paired difference yields $|\mathbb E\cos\phi|\leq(R-1)/(R+1)<0.956728$. Using the calibrated up-row coefficients with the next two cosine means bounded by one gives $\sqrt{\mathbb E|V_{ub}|^2}>0.00657098$, above the benchmark upper endpoint $0.003733$. The torus estimate also tests the limiting law on positive Riemann ordinates when the deficit tends to zero and all other factors are fixed continuous functions with positive limiting total weight. A height cut changes the measure and must be checked separately. [Calibrated probability and uniform error](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
 
+#### The five-determinant prediction on the positive-zero clock {#ou-five-determinant-physical-flavor}
+
+`MODEL` At each positive Riemann ordinate take its two shell clock angles and the reference six-face Yukawa matrix. Use the normalized trial weight $W_{g,m}=[D_1(m)^6D_2(m)^3D_{-3}(m)^2D_{-4}(m)^3D_6(m)]^g$, with $g$ chiral families and common nonnegative mass shift $m$. In the height limit the physical spoke deficit tends to zero. Equidistribution on the same clock torus and uniform continuity therefore give the zero-deficit weighted means below. The CP column uses the positive reference branch.
+
+| Families | Mass shift | RMS up modulus | RMS charm modulus | Mean signed CP |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 0.031140896584 | 0.030499324727 | 0.000108758419290 |
+| 2 | 0 | 0.031370267018 | 0.030297092885 | 0.000116039097705 |
+| 3 | 0 | 0.031414111831 | 0.030258088317 | 0.000122981823767 |
+| 3 | 1 | 0.030961473092 | 0.030655526113 | 0.000112437216523 |
+| 3 | 10 | 0.030391502008 | 0.031140738035 | 0.000101504294383 |
+
+`CERT` The table gives rounded interval results. With three massless families the first flavor cosine mean is $-0.07854726183006$ to the displayed precision, while the up-quark benchmark window requires a mean greater than $0.9888112874$. Each charge determinant has degree at most $3|q|$ in each physical angle. The resulting flavor marginal has degree at most $108g$. A $649\times649$ grid exactly resolves its moments through degree $324$ for up to three families. The RMS columns use the certified cubic cosine rows. For signed CP, enclose the Fourier coefficients of the calibrated observable with a $4096$-point sum and its analytic strip error at width $0.01$. Integrate each coefficient against the same marginal. [Physical weights and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305317108) · [Reference CP observable](https://github.com/the-omega-institute/trureturing-experiments/blob/b3c89c59e6df582a7b2ab315d78eda88dca66c8e/experiments/ch39-omega-research/replay/ch39-six-face-flavor-degree.py)
+
 ## 7.2.2 5-Step Simplex Overlap Kernel, 19-Point Shell Lift, and Finite-Range Taste Matching
 
 Turning to four-dimensional Euclidean lattices, constant fluxes share the rational Euclidean metric $g = I - J/5$ (the exact metric that returns in [Chapter 10](ch10-regge-gravity-and-spin2.md) for four-dimensional simplicial Regge gravity). Building a **5-step simplex Wilson-overlap kernel** on this metric ([`ch39-simplex-overlap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-overlap.py)) produces three key properties:
