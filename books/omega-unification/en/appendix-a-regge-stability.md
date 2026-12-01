@@ -213,6 +213,24 @@ $$
 $$
 Since $K_1(x)\sim\sqrt{\pi/(2x)}e^{-x}$, the ratio diverges as $m\to\infty$ at fixed $r_0>d$. For example, $md=5$ gives a ratio between $0.3751$ and $0.3752$ at $r_0=d$, and between $30.37$ and $30.38$ at $r_0=2d$. A required positive massless pole can be added with $b=a/6$ and $a$ sufficiently small at each fixed mass, by continuity of the ratio. The source strength can be reduced in each example to stay in the linear regime. [Spectral contractions and calibration examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297076849)
 
+### Recovering both spin spectra from acceleration and bending {#ou-regge-exterior-spectral-inversion}
+
+`ARGUED` In the same static point-source model, suppose one knows the inward acceleration $g(r)$ and the first-order deflection angle $A(d)$ at all nonzero radii and impact parameters. Fix the common source normalization $C>0$. Assume smooth exterior profiles with the convergence needed for the integrals below, for instance inverse-square acceleration and inverse-impact bending falloff with the corresponding derivative falloff at infinity. Form two functions directly from the observations,
+$$
+V(r)=\frac r{\pi C}\int_r^\infty\frac{A(d)}{\sqrt{d^2-r^2}}\,dd,\qquad
+X(r)=\frac rC\int_r^\infty g(s)\,ds-\frac23 V(r).
+$$
+The curves have the positive spin spectrum and massless bound $b\ge a/6$ of this model exactly when both functions are completely monotone, meaning $(-1)^k f^{(k)}(r)\ge0$ for every integer $k\ge0$. The data then determine the tensor and scalar mass distributions separately. For tempered exchange with polynomially bounded spectral measures, also require polynomial growth of both functions as $r\downarrow0$.
+
+Indeed the straight-line bending integral is $A(d)=2d\int_d^\infty h(s)/\sqrt{s^2-d^2}\,ds$ for $h=\Phi'+\Psi'$. Integrating first in $d$ gives $V(r)=(r/C)\int_r^\infty h(s)\,ds$, since the inner kernel integral equals $\pi$. Integration of $W(mr)/r^2=-\partial_r(e^{-mr}/r)$ gives
+$$
+V(r)=a+\int_{(0,\infty)} e^{-mr}\,d\rho_2(m),\qquad
+X(r)=b-a/6+\int_{(0,\infty)} e^{-mr}\,d\rho_0(m).
+$$
+Bernstein's theorem characterizes these Laplace transforms and gives their unique measures. Their zero-mass atoms yield $a=V(\infty)$ and $b=X(\infty)+a/6$. Differentiation recovers the acceleration. For the bending integral substitute $x=1/r^2$ and $y=1/d^2$. After division by $\sqrt x$ the transform integrates $A(1/\sqrt y)/y$ against $1/(2\sqrt{x-y})$ from zero to $x$. Applying a second half-integral gives an ordinary primitive, which establishes injectivity. Exterior experiments leave contact contributions at the origin undetermined. [Bernstein's representation theorem](https://doi.org/10.1515/9783110269338)
+
+At any three equally spaced positive radii, each of $f=V,X$ must satisfy $f(r)f(r+2s)\ge f(r+s)^2$ for $s>0$, by Cauchy–Schwarz on its spectral measure. For a nonzero curve equality holds precisely when that measure is supported at one mass. In dimensionless units take $V(r)=1/1000+(1+r/4)e^{-r}$ and $X(r)=0$. Set $h=C(V-rV')/r^2$, $g=2h/3$, and take the straight-line bending of $h$. The curves have a nonzero long-range tail and saturate the matched-acceleration bending ratio $3/4$ at every impact radius, with $(r^2h/C)'=-(r/2+r^2/4)e^{-r}<0$. At radii $1,2,3$ their tensor determinant is $-0.00100375660914765954\ldots$, which excludes a positive tensor spectrum. [Three-radius interval replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297791906)
+
 ## The critical scale near trivial flat holonomy {#ou-regge-flat-holonomy-critical-scale}
 
 `MODEL` Keep the same fundamental doublet and affine action, and allow an arbitrary fixed flat $SU(2)$ connection on the eight-layer lattice. Its four period matrices commute. Let $r$ be their largest principal eigenangle in $[0,\pi]$ and let $\epsilon=\Gamma-\Gamma_c\ge0$. Keep $\beta=\xi v_*^2$. For the unnormalized $k$-th volume integral $Z_k$, with $k\ge0$ fixed, the uniform two-sided order as $\epsilon+r^4\downarrow0$ is
