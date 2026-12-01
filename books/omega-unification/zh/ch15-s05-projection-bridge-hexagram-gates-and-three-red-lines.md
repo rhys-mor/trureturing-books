@@ -116,6 +116,8 @@
   $$
   终态 $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ 在四维齐次内积下与过去锚严格正交（$\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$，对应一维射影闭环的对径极点 $[1:0]$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），在三维空间伴随旋转下完成 $180^\circ$ 相位翻转并闭合成 **`1` 阶未来极点**，触发 `1 ↦ 0'` 写入新记忆帧——在 `MODEL` 物理诠释中，**连续两次空间正交半旋（$\perp^2$）恒等于向前走完一拍结构时间闭合（$\Delta\tau$）**，揭示了相对论量子力学中“一阶空间旋量狄拉克算符平方等于二阶因果演化拉普拉斯算符（$\mathcal{D}^2 = \Delta$）”的零公理几何根源。
 
+给相邻点对作同一个三元搬运，保真度随之保持。若仪器只记录一条路线的某些时刻，判断两路同读还要指定它保留哪些量。`MODEL` 取单位球面直角等腰原胞，每条墙边长 $e$，在直达大圆和经直角的两段大圆上使用标准 Hopf 联络。起点与本路半程各读一次有序双轴。即使每次试验都有未知而固定的实验室方向、双侧卦门与初始纤维相位，两次姿态间的转角仍能读出。它在直路上是 $\arcsin(\sin e/\sqrt2)$，在墙路上是 $e$。用零点的 Cayley 角选定 $e$ 后，若观察者也知道零点编号，两角之差给出仪器的精度尺度。隐藏编号时，同一读数还须同另一条路线在其他谱高的读数作比较。[球面两路的读钟约定与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296401941) · [有限目录中的最小分辨角](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-affine-references)
+
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="heap-equivalence-double-orthogonality" height="540"}
 **极小圆弧体无源流群等价（$\sim_\Omega$）与“一次正交即空间、两次正交即时间”实验卡（`heap-equivalence-double-orthogonality`）。** 在外边界对径点粘合（紫色外球壳 `κ = 0 · 对径点粘合`）的射影四元数转动向量球内，中心 $\mathbf{q}_0 = [1:0:0:0]$ 出发沿青色首段弧抵达青色同心内壳 $\kappa = 1/2$ 上的琥珀色当前站 $\mathbf{q}_1 = [1:r\mathbf{u}]$（$r = 1$ 时对应 $\perp^1$ 空间切面），再沿品红色第二步倍弧 $\mathbf{q}_1 \to \mathbf{q}_2 = [\mathbf{q}_1, \mathbf{q}_0, \mathbf{q}_1]$ 闭合至 $\kappa = 0$ 外边界 $\mathbf{q}_2 = [0:\mathbf{u}]$（$\perp^2$ 完整时间拍）；紫色虚线圆弧与圆珠同步画出平移对搬运后的等保真三点 `[q₀, g, h]`（锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]）。
 :::
