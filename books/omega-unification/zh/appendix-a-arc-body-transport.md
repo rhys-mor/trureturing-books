@@ -267,17 +267,21 @@ $$
 1-\kappa_{\rm proj}=\frac{(1-u)(1-v)}{2(1+uv)}>0.
 $$
 
-在精确整数载体上，取 $X,Y,Z$ 具有共同的模平方 $N>0$，置 $U=X\cdot Y$、$V=Y\cdot Z$、$W=X\cdot Z$，且 $N+U,N+V,N+W>0$。上式的分子及分母分别清分母为 $N^3+2UVW-N(U^2+V^2+W^2)$ 和 $2(N+U)(N+V)(N+W)$。未归一化整数转子为 $\overline{(N+\bar X Y)(N+\bar Y Z)}$ 与 $\overline{N+\bar XZ}$。例如 $X=(65,0,0,0)$、$Y=(39,52,0,0)$、$Z=(15,20,36,48)$ 给出 $u=3/5$、$v=5/13$、$w=3/13$ 及损失 $1/10$。加性钟读数相等时，投影旋子仍可区分两路输运。此比较采用上述圆球联络及共用端点标架。
-
-相关实 Bloch 三角形旋子恒等式见钉版形式化 [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean) 中的 `triangle_gram` 与 `shortest_gate_triangle_holonomy`。
-
 ### 小球帽上的三边比较能读出什么？ {#ou-three-edge-small-cap}
 
-`ARGUED` 在单位四元数的圆球面 $S^3$ 上固定帽心，取充分小的正半径 $r$，以帽体积中的三个独立样本作参考分布。令 $P_i=q_iq_i^\top$、$A_i=P_i-EP_i$、$F=\operatorname{tr}(A_1A_2A_3)$，用密度 $1\pm cF/\|F\|_\infty$ 定义两种严格正的制备，其中 $0<c<1$。积分掉任何一个自旋子，另两个的整张联合表完全相同。一次试验同时记录三个实比较值，便能计算实 Bargmann 乘积 $B=(q_1\cdot q_2)(q_2\cdot q_3)(q_3\cdot q_1)$。两种均值相差 $(48c/875)r^4+O(cr^6)$。共同 Haar 旋转后，单个自旋子即为 Haar 分布，这个乘积仍可直接计算。三阶 Gram 行列式 $G=1+2B-\sum_{i<j}(q_i\cdot q_j)^2$ 的均值差是上述数值的两倍。理想读数 $G/r^4$ 有界，均值差趋于 $96c/875$。
+`ARGUED` 在单位四元数的圆球面 $S^3$ 上固定帽心，取充分小的正半径 $r$，以帽体积中的三个独立样本作参考分布。令 $P_i=q_iq_i^\top$、$A_i=P_i-EP_i$、$F=\operatorname{tr}(A_1A_2A_3)$，用密度 $1\pm cF/\|F\|_\infty$ 定义两种严格正的制备，其中 $0<c<1$。积分掉任何一个自旋子，另两个的联合分布都等于参考分布下的对应边缘分布。一次试验同时记录三个精确的实内积，便能计算实 Bargmann 乘积 $B=(q_1\cdot q_2)(q_2\cdot q_3)(q_3\cdot q_1)$。若读出的是精确比较份额 $\kappa_{ij}$，先用 $2\kappa_{ij}-1$ 换回内积。两种制备的 $B$ 均值相差 $(48c/875)r^4+O(cr^6)$。取独立于三元组的 Haar 左乘元，同时旋转三个自旋子，单个自旋子的边缘分布成为 Haar 分布，三个内积保持不变。三阶 Gram 行列式 $G=1+2B-\sum_{i<j}(q_i\cdot q_j)^2$ 的均值差是上述数值的两倍。理想读数 $G/r^4$ 有界，均值差趋于 $96c/875$。即使帽心不可见，两种制备的三边联合读数分布仍不同。两者相对于同一参考分布的密度都严格为正，因此一次试验无法确定是哪种制备。
 
-若一个共同的 ξ 零点高度指定了**精确弧长** $r$，从同一中心独立选取各向同性切向，得到的是球帽边界上的三个端点。此时同一归一化下，$B$ 的均值差为 $(2c/9)r^4+O(cr^6)$，也可对每个高度代入精确响应后求平均。若三个端点都限制在同一条固定大圆，中心化投影矩阵均为同一二维实平面上的对称无迹矩阵，三个的乘积取迹恒为零，这个制备无法分开。同场的三个边读数、弧长的取法和切向的自由度共同决定可见的三体差。[球帽体积、定长端点与精确响应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312898737)
+若一个共同的 ξ 零点高度指定了**精确弧长** $r$，从帽心沿三个独立、各向同性的切向走到球帽边界，以所得端点为定长参考分布。每个球壳内按该参考分布重新中心化投影矩阵，并用该球壳上的 $\|F\|_\infty$ 归一化倾斜项。两种制备都保留对应的两体参考边缘分布。此时 $B$ 的均值差为 $(2c/9)r^4+O(cr^6)$。两种制备共用同一高度分布，可按该分布对精确的条件响应求平均。若三个端点都限制在同一条固定大圆，中心化投影矩阵均为同一二维实平面上的对称无迹矩阵，三个的乘积取迹恒为零。此时 $F$ 恒为零，$\|F\|_\infty=0$，所以该归一化倾斜构造在大圆上没有非平凡的版本。
 
-在整个球面上，取三个独立的 Haar 自旋子作为参考分布，令 $A_i=P_i-I/4$，用 $1+tF$ 对三点加权，其中 $F=\operatorname{tr}(A_1A_2A_3)$。在非负区间的两个端点 $t=-8/3$ 和 $t=16/3$，任意两只自旋子的联合分布都是独立 Haar 对。对同一次制备的三个自旋子，令三条边各自给出条件独立的符号 $S_{ij}$，其中 $\Pr(S_{ij}=+1\mid q_1,q_2,q_3)=(1+q_i\cdot q_j)/2$。三个符号乘积的条件均值为 $B$。由精确 Haar 矩 $E_0 B=1/16$ 与 $E_0(BF)=1/192$，两端的 $\Pr(S_{12}S_{23}S_{31}=+1)$ 分别为 $151/288$ 和 $157/288$，相差 $1/48$。施加同一个双侧门保持所有边内积，用独立的逆平方零点序号选择该门也成立。 [整球的奇偶率与精确 Haar 矩](https://github.com/the-omega-institute/trureturing-experiments/blob/b1937ac978ea3ff3f7eb1f9e6ace809011937d4b/experiments/ch39-omega-research/replay/ch39-spinor-triangle-law.md)
+推导锐归一化常数时，令 $x_i$ 为按 $1/r$ 缩放的切向坐标，$\bar x=(x_1+x_2+x_3)/3$、$y_i=x_i-\bar x$、$D=\sum_i|y_i|^2$、$V=(x_2-x_1)\times(x_3-x_1)$。三个循环叉积 $y_1\times y_2$、$y_2\times y_3$、$y_3\times y_1$ 都等于 $V/3$。由 Cauchy–Binet 公式，中心化三角形所在平面上的散布矩阵行列式等于三个子式的平方和，即 $3|V|^2/9=|V|^2/3$。其迹为 $D$，故行列式至多为 $D^2/4$，从而 $|V|^2\le 3D^2/4$。[球帽体积、定长端点与精确响应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312898737)
+
+在整个球面上，取三个独立的 Haar 自旋子作为参考分布，令 $A_i=P_i-I/4$，用 $1+tF$ 对三点加权，其中 $F=\operatorname{tr}(A_1A_2A_3)$。在非负区间的两个端点 $t=-8/3$ 和 $t=16/3$，任意两只自旋子的联合分布都是独立 Haar 对。对同一次制备的三个自旋子，令三条边各自给出条件独立的符号 $S_{ij}$，其中 $\Pr(S_{ij}=+1\mid q_1,q_2,q_3)=(1+q_i\cdot q_j)/2$。三个符号乘积的条件均值为 $B$。由精确 Haar 矩 $E_0 B=1/16$ 与 $E_0(BF)=1/192$，两端的 $\Pr(S_{12}S_{23}S_{31}=+1)$ 分别为 $151/288$ 和 $157/288$，相差 $1/48$。施加同一个双侧门逐点保持每条边的内积。可用独立于三元组的序号 $n$ 选择该门，抽样概率正比于 $\gamma_n^{-2}$，其中 $\gamma_n$ 是按重数枚举的第 $n$ 个正零点高度。[整球的奇偶率与精确 Haar 矩](https://github.com/the-omega-institute/trureturing-experiments/blob/b1937ac978ea3ff3f7eb1f9e6ace809011937d4b/experiments/ch39-omega-research/replay/ch39-spinor-triangle-law.md)
+
+### 整数载体与相关旋子恒等式 {#ou-s3-transport-gram-integer-carriers}
+
+在精确整数载体上，取 $X,Y,Z$ 具有共同的模平方 $N>0$，置 $U=X\cdot Y$、$V=Y\cdot Z$、$W=X\cdot Z$，且 $N+U,N+V,N+W>0$。将 Gram 损失公式的分子和分母清分母后分别得到 $N^3+2UVW-N(U^2+V^2+W^2)$ 和 $2(N+U)(N+V)(N+W)$。未归一化整数转子为 $\overline{(N+\bar X Y)(N+\bar Y Z)}$ 与 $\overline{N+\bar XZ}$。例如 $X=(65,0,0,0)$、$Y=(39,52,0,0)$、$Z=(15,20,36,48)$ 给出 $u=3/5$、$v=5/13$、$w=3/13$ 及损失 $1/10$。加性钟读数相等时，投影旋子仍可区分两路输运。此比较采用上述圆球联络及共用端点标架。
+
+相关实 Bloch 三角形旋子恒等式见钉版形式化 [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean) 中的 `triangle_gram` 与 `shortest_gate_triangle_holonomy`。
 
 ## 固定法向钟读数时最大的输运差 {#ou-body-fixed-normal-clock-transport}
 
