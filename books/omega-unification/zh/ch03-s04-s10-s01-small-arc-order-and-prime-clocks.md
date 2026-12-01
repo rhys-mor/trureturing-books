@@ -152,9 +152,9 @@ $$
 D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M_k},\qquad M_k=\max_{1\le r\le k}2^r\binom{k}{r}.
 $$
 
-六个可选素数时，在支撑不交的分布中最小值为 $1/120$。取达到 $M_k$ 中最大值的秩 $r$，均匀抽一个 $r$ 元集 $R$，再按所属总体均匀抽取 $R$ 的偶数元或奇数元子集，即可取等。对 $R$ 平均后，条件 $T\subseteq S$ 的通过概率仅在 $|T|=r$ 时有差，差的绝对值为 $2^{1-r}/\binom{k}{r}$。固定 $R$ 时，含有 $R$ 以外元素的要求在两个总体中都失败；对 $R$ 的每个真子集，都可用一个自由位将两种奇偶性配对。[trureturing-experiments 有限复算程序 `stopped-height-chain.py` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/66e13887ce0092b4b5dc2789313dcd532a8577dd/experiments/ch39-omega-research/replay/native-axis-order/stopped-height-chain.py)
+六个可选素数时，在支撑不交的分布中最小值为 $1/120$。取达到 $M_k$ 中最大值的秩 $r$，均匀抽一个 $r$ 元集 $R$，再按所属总体均匀抽取 $R$ 的偶数元或奇数元子集，即可取等。对 $R$ 平均后，条件 $T\subseteq S$ 的通过概率仅在 $|T|=r$ 时有差，差的绝对值为 $2^{1-r}/\binom{k}{r}$。固定 $R$ 时，含有 $R$ 以外元素的要求在两个总体中都失败；对 $R$ 的每个真子集，都可用一个自由位将两种奇偶性配对。[Loning，trureturing-experiments 有限复算程序 `stopped-height-chain.py` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/66e13887ce0092b4b5dc2789313dcd532a8577dd/experiments/ch39-omega-research/replay/native-axis-order/stopped-height-chain.py)
 
-令 $m=P-Q$、$z(T)=\sum_{S\supseteq T}m(S)$。给定单位和观测者的随机种子，每个可行前缀的成功要求一组素数在场，要求集逐步扩大。遇到对全部剩余输入都不可能的指令时，记录终止。相邻 $z$ 值之差给出首次失败的概率差，末尾还须计入全程成功。把要求集加密成极大链只能增加或保持总变差。依次用链上新加入的素数做标量除法，对每个单位都能实现这条链。因此 $2D$ 恰为极大链 $C_0=\varnothing\subset C_1\subset\cdots\subset C_k=[k]$ 上序列 $0,z(C_1),\ldots,z(C_k),0$ 的最大总变差。在上面的取等构造中，每条极大链恰经过一次非零层。
+令 $m=P-Q$、$z(T)=\sum_{S\supseteq T}m(S)$。给定单位和观测者的随机种子，每个可行前缀的成功要求一组素数在场，要求集逐步扩大。遇到对全部剩余输入都不可能的指令时，记录终止。记 $T_0=\varnothing$。在可行的第 $j$ 步首次失败，其概率在两个总体间的有符号差为 $z(T_{j-1})-z(T_j)$。若最后一个可行前缀为 $h$，随后主动停止或下一步必定失败，则末尾记录的概率差为 $z(T_h)$。加密这条链只会增加或保持变差。单位和观测者的独立随机种子在两个总体中的联合先验相同。由总变差的凸性，对这个先验取平均后仍有同一上界。依次用链上新加入的素数做标量除法，对每个单位都能实现这条链。因此 $2D$ 恰为极大链 $C_0=\varnothing\subset C_1\subset\cdots\subset C_k=[k]$ 上序列 $0,z(C_1),\ldots,z(C_k),0$ 的最大总变差。在上面的取等构造中，每条极大链恰经过一次非零层。
 
 为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。记 $B_s(y)=\sum_{t=s}^k(-1)^{t-s}\binom{k-s}{t-s}y_t$、$L(y)=\sum_{s=0}^k\binom{k}{s}|B_s(y)|$。布尔格 Möbius 反演给出 $m(S)=\mathbb E[B_s(y)\mid C_s=S]$。先取绝对值再按秩求和，得 $\|m\|_1\le\mathbb E L(y)$。在每条固定链上，分别对 $y$ 的正部和负部取超过给定阈值的集合。每个集合是若干连续区间之并，每个区间各有一次进入和离开。按相邻阈值的增量加权后，区间系数绝对值之和恰为链上变差的一半，至多为 $D$。[Richard P. Stanley，《Enumerative Combinatorics》第一卷第二版，例 3.8.3，第 306 页](https://math.mit.edu/~rstan/ec/ec1.pdf)
 
