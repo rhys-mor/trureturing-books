@@ -221,7 +221,7 @@ Independence across preparations includes the unit. Take $k=2$, $b=5$, $p_1=13$,
 
 ## How close can disjoint populations look under a cap on height? {#ou-hurwitz-height-cap}
 
-`MODEL / ARGUED` In the preceding one-run experiment, a freely chosen cube of primes can include a height equal to their entire product times the baseline. Suppose instead that a preparation has a height limit $H$. Fix a prime $b\equiv1\pmod4$ and take heights $bn\le H$, where $n$ is squarefree and all its prime factors are $1$ modulo $4$ and different from $b$. Include $n=1$. At total half-angle $\pi/4$ use the shortest common-shell vector $2(bn)^2u$ with a fixed Hurwitz unit, or a common unit law independent of $n$. A common adaptive strategy chooses labelled nonzero rational right multipliers, observes their integer guards and normalized Hopf readings, and stops at the first failure or earlier. Its private seed is independent of the preparation. For each pair of disjoint height laws, maximize the transcript total variation over such strategies. Let $d_b(X)$ be the minimum of this distance over those pairs, with $X=H/b$. [The one-run chain formula](#ou-hurwitz-stopped-height-chain)
+`MODEL / ARGUED` In the preceding one-run experiment, a freely chosen cube of primes can include a height equal to their entire product times the baseline. Suppose instead that a preparation has a height limit $H$. Fix a prime $b\equiv1\pmod4$ and take heights $bn\le H$, where $n$ is squarefree and all its prime factors are $1$ modulo $4$ and different from $b$. Include $n=1$. At total half-angle $\pi/4$ use the shortest common-shell vector $2(bn)^2u$ with a fixed Hurwitz unit, or a common unit law independent of $n$. A common adaptive strategy chooses labelled nonzero rational right multipliers, observes their integer guards and normalized Hopf readings, and stops at the first failure or earlier. Its private seed is independent of the preparation. For each pair of disjoint height laws, maximize the transcript total variation over such strategies. Let $d_b(X)$ be the minimum of this distance over those pairs, with $X=H/b$, whenever at least one variable prime is feasible. [The one-run chain formula](#ou-hurwitz-stopped-height-chain)
 
 Let $p_*$ be the smallest allowed variable prime, and write $A_b(X)=\sum_{n\le X}2^{\omega(n)}$ over allowed products, where $\omega(n)$ counts their prime factors. For $X\ge p_*$ and a nonempty set of allowed products in $(X/p_*,X]$,
 
@@ -231,7 +231,7 @@ $$
 
 A scalar division tests whether a given product divides the hidden one. The lower bound combines all these tests by divisor inversion. For the upper bound choose a product from the top interval with weight $2^{\omega(n)}$ and sample a uniform even or odd subset of its primes according to the population. These products form an antichain under divisibility, so a run can meet at most one requirement that distinguishes the two populations. Since $A_b(X)\sim C_bX$ with $C_b>0$, the worst distance has order $b/H$ for fixed $b$. A cap $L$ on the initial vector length gives $2(bn)^2\le L$ and distance of order $b/\sqrt L$. [Height count and finite examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329437538)
 
-For $b=5$ and $X=1000$, draw an edge for each allowed product of two primes and a vertex for each prime. There are 11 edges and 71 isolated vertices. The exact minimum is $1/(2\cdot11+71)=1/93$. This graph formula applies while no triple fits under the cap. At very large heights, separating the five primes $13,17,29,37,41$ gives
+For $b=5$ and $X=1000$, draw an edge for each allowed product of two primes and a vertex for each prime. There are 11 edges and 71 isolated vertices. The exact minimum is $1/(2\cdot11+71)=1/93$. More generally, with $e$ edges and $v_0$ isolated vertices the minimum is $1/(2e+v_0)$ whenever at least one variable prime and no triple fit under the cap. At very large heights, separating the five primes $13,17,29,37,41$ gives
 
 $$
 \frac{2}{C_5(1524604/1646255)}
@@ -240,4 +240,4 @@ $$
 \ \le\ \frac{2}{C_5(13988/15105)}.
 $$
 
-The ratio of the two outer endpoints is $60603009/60599513$. The existence and value of a common limit remain open. [Divisor inversion, the height count and the prime blocks](appendix-a-rational-orthogonal-gates.md#ou-hurwitz-height-cap-proof)
+The ratio of the two outer endpoints is $60603009/60599513$. The existence and value of a common limit remain open. [Divisor inversion, the height count and the prime blocks](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
