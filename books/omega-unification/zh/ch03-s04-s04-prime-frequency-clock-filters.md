@@ -134,6 +134,26 @@ $$
 
 AXIOM-Ω 给出三元迁移与有理保真度的模型结构。原生指令实现还须落实可达门字、共同总钟、抽样制备和读出标定。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [零点读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) · [原生门的方向](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
 
+**有限个余弦读数能把短时方差定到多准？** `MODEL` 沿用右手标架、先绕 $x$ 后绕 $y$ 的顺序和两种同边缘制备。两臂都用转角增益 $t$，以 $e_y$ 入射，沿有向轴 $e_x$ 分析。分析轴换号也会使单次投影换号，因此探针保留轴的方向标记。选中的矩阵元为 $\sin(tG_2)\sin(tG_1)$。于是，共用减独立的平均投影差为 $\operatorname{Var}(\sin(tG))$（`ARGUED`）。若 $\mathbb E G^2<\infty$，除以 $t^2$ 后趋于 $\operatorname{Var}(G)$。若另有 $\mathbb E G^4\le M_4$，这个商与方差相差至多 $2M_4t^2/3$。
+
+预先选定步长 $h>0$，只读 $A_j=\mathbb E\cos(jhG)$，$1\le j\le N$。在 $v=1/64$ 的固定高斯窗中，这些量由 $R_v(jh)/R_v(0)$ 给出，$R_v$ 是扣除极点与伽马项的素数读数。固定窗的方差是一个确定的数。反演问题允许改变制备权重，只给两条原始矩上界 $\mathbb E G^2\le247$、$\mathbb E G^4\le73653$。固定高斯窗满足这两条上界。[显式公式与矩上界复算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments)
+
+::: {.example #ex-ou-cosine-variance-alias title="相同的等距实读数与偶矩可以给出不同的方差"}
+`ARGUED` 取 $h=\pi/2$。一律在高度 $1,5$ 上各放一半质量，另一律在 $3,7$ 上放 $9/10,1/10$。四个高度的余弦读数都按 $j\bmod4$ 循环为 $1,0,-1,0$。两律的二阶、四阶矩同为 $13,313$，均值分别为 $3,17/5$，所以方差为 $4,36/25$。即使把两个精确偶矩也交给估计者，这组步长的最坏绝对误差仍至少为 $32/25$。
+:::
+
+`ARGUED` 在任意正高度概率律的候选类上，令 $E_N$ 为先选 $h$ 和估计方法，再对候选律取最坏绝对方差误差所得的最优值。对每个 $N\ge1$，精确读数给出
+
+$$
+0.00055\,N^{-2/3}\le E_N\le 900\,N^{-2/3}.
+$$
+
+步长过大时，整周期相隔的高度可以同读。步长很小时，首读数能精确到二阶矩的低阶近似，但只采到频率 $Nh$，还难以还原求均值所需的折返尖角。已知高度至少为 $a>0$ 时，可以在零点附近磨平尖角，均值估计在支撑的低端仍准确。这使统一方差上界降至 $O((\log N)^2/N^2)$，其中常数可依赖 $a$。实际 $\zeta$ 正纵标具有这样的间隙，因此可在该支撑上自由重配权重而使用同一上界。[误差界与同读构造](appendix-a-window-cutoffs-and-path-memory.md#ou-app-finite-cosine-variance)
+
+在实际正纵标上，每个固定 $h$ 和有限 $N$ 仍容许同读异方差的配重。允许 $h$ 任意大且读数精确时，量词改变了。如果每个有限整数关系 $\sum_i k_i\gamma_i=0$ 都满足 $\sum_i k_i\in4\mathbb Z$，只用前两项读数就能让最坏误差对 $h$ 取下确界为零。实际纵标是否满足这个条件仍是开放问题。有限步长预算和读数误差要进入保证式时，最优误差还取决于预算与精度。[固定网格的方差半径与四分之一圈相位](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-quarter-phase)
+
+第一 Li 权的全谱二阶矩发散，短时读数因而需要另一种归一化。
+
 **短时读数需要多高的零点？** 让两臂同刻度 $s=t$，取全体正高度的第一 Li 权。由 [@thm-ou-ch03-imported-rh]，非平凡零点在临界线上。记 $W=\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)$，每个不同高度的概率为 $n_\gamma/[W(\gamma^2+1/4)]$，其中 $n_\gamma$ 为解析重数。这一边缘律和前述共用、独立两种抽样规则共同规定了此处的连续时钟（`MODEL`）。令 $C(t)$ 为 $D_{t,t}$ 在输出 $(x,z)$、输入 $(y,z)$ 上的子块，两侧均按正弦、余弦排序。
 
 `ARGUED` 缩短刻度时，任意固定非空高度窗给出 $O(t^2)$ 的矩阵差。全谱中，高度约为 $1/t$ 的零点仍能转过有限的角，其质量决定了较大的读数尺度。令 $L=\log(1/t)$，则逐项有
