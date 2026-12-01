@@ -231,6 +231,8 @@ $$
 
 若两台仪器的正增益也可在 $[g_-,g_+]$ 中独立变化，四对相反地址的差还能检验刻度。保留每一对差的一半，共同偏置消去。对符号三元组 $s$，理想半差为 $-ug\,s\cdot m$，其中 $u=\sin A/3$，$m$ 为有向单位旋转轴。因而两路在四对地址上的最大半差之差为 $u\|g_2m_2-g_1m_1\|_1$。置 $g_*=\min(g_+,g_-\cos a/\cos b)$。各个原始读数独立容许闭误差时，四个半差都能共报的临界原误差是 $u[g_-(\cos a-\sin a)+g_*(\sin b-\cos b)]/2$。取两轴纬角 $a,b$，让水平投影同向沿一根横坐标轴，再选增益 $g_-,g_*$ 即可取等。第二台的增益足以配平两条水平投影后，半径只取决于轴向差。准确配准时，四个半差在增益比约 $1.00675323$ 处达到这一下限。若保留全部八个地址，只翻转第三个符号也能检出两路之差。令 $\kappa=2w/u$。将上式中的 $\cos a/\cos b$ 换成 $\cos a(1+\kappa\sin a)/[\cos b(1+\kappa\sin b)]$，便得每个亚临界偏角下八个原始读数的临界误差。准确配准时，增益转折提前到 $1.00350683$。例如增益在 $[1,1.01]$ 内时，八个原始读数与四个半差可承受的临界误差分别约为 $0.00111134$ 与 $0.00108479$。[两道全域下界与取等的刻度设置](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310901904) · [八个地址改变增益转折的原因](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311011495)
 
+如果两腿读头的第三轴固定在端点方向，只让三腿读头偏装，两个读头何时会把同一钟读数下的不同输运报成一样？设 $q=(1-\cos A)/3$。若偏装至多 $\eta<\lambda$，三腿旋轴在读头内的纬度至少为 $\lambda-\eta$。保留前两个爻，翻转第三爻，再作半差。两台的常偏置和固定读头的贡献都抵消。取前两个爻与三腿旋轴的横向分量反号，得到两份无测量误差报告的最大范数半距下界 $\sin(\lambda-\eta)[u+q\cos(\lambda-\eta)]/2$，其中两台的增益都至少为一。到 $\eta=\lambda$ 时，绕一根横轴便可把两个旋轴移到各自读头内相同的有向坐标，单位增益和零偏置使八项严格同读。因此单侧偏装使分辨半距首次降到零的角度恰为 $\lambda$，约 $6.640106^\circ$。当 $\tan(\eta/2)=1/32$ 时，`CERT` 半距大于 $0.000511375987162$ 个归一化门迹单位，所以每台逐读数误差至多 $0.0005$ 仍能分开。这个界使用同一路线的八个地址共用一次装夹。 [单侧装夹的严格界和复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313121125)
+
 [首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
 
 ### 用切向探头区分闭路旋转 {#ou-native-tangent-probe-calibration}
