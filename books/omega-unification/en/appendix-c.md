@@ -32,6 +32,24 @@ Expanding $\Re(\zeta'/\zeta)$ gives, for each integer $n\ge2$, the two terms $J_
 
 Retain the nearest prime power $q$ in $[x/2,2x]$. The $j$th closest remaining prime power lies at least $j/2$ from $x$. Here $|\log(x/n)|\ge|x-n|/(2x)$ and $(x/n)^\sigma\le4$, for a total of at most $32x\log(2x)(1+\log(2x+1))$. Since $|(x/q)^\sigma-1|\le8|\log(x/q)|$, replacing the retained coefficient by $-\Lambda(q)/(2\pi)$ adds at most $16\log(2x)$ to the error. Combining the estimates with $x^\sigma\le ex$ gives the sharp-cutoff bound. The uniform formula with a big-O remainder appears in (1.6) of the cited paper. The numerical constant above comes from the estimates in this section. [Ford, Soundararajan and Zaharescu, p. 4, (1.6)](https://arxiv.org/pdf/0805.2745#page=4)
 
+**A prime-power reading from two clicks at a shared phase.** Fix a window width $h>0$. Choose whether a record is active, with probability $\eta_h(t)>0$ that may vary with the width and clock reading. Conditional on activity, draw a nontrivial zero ordinate from both signs with probability proportional to its analytic multiplicity times $G_h(\gamma)=2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. An active record shares $V_t=(1-\cos(t\gamma))/2$ between its trials. Other records use $V=0$. The active fraction may be unknown. Expectations of $V_t$ below use this conditional distribution. Use the same route throughout each experiment. Conditional on the shared state, draw the co-mounted gate independently for each trial and draw a fresh Bernoulli outcome using its click probability. The direct and broken routes have conditional probabilities $a\pm bV$, with $a=5/9,b=2/9$. For the count $K$ in two trials, put $q_1=\mathbb E[K]/2$ and $q_2=\Pr(K=2)$. When $q_1\ne a$, either route gives
+
+$$
+S_h(t)=\frac{q_2-2a q_1+a^2}{b|q_1-a|}=\frac{\mathbb E V_t^2}{\mathbb E V_t}.
+$$
+
+The numerator is $b^2\eta_h(t)\mathbb E V_t^2$ and the denominator is $b^2\eta_h(t)\mathbb E V_t$. For example, equal active weights on $1/4,3/4$ give $(5/16)/(1/2)=5/8$ at every positive active fraction. [Conditional click probabilities on the two routes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
+
+`ARGUED` Write $\Delta_h(t)=\sum_\gamma G_h(\gamma)(1-\cos(t\gamma))$. The double-angle identity gives $S_h=1-\Delta_h(2t)/(4\Delta_h(t))$. The [classical RH theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) gives $\rho=1/2+i\gamma$ for every nontrivial zero. At $x=e^h$ each term in the Landau sum has the form $x^\rho=\sqrt x\,e^{ih\gamma}$. Taking real parts and applying partial summation to the Landau sum above and the zero count gives, for fixed $h$ and $C_0=1-\gamma_{\rm E}-\log(2\pi)$,
+
+$$
+\Delta_h(t)=t\cosh h\,(\log(1/t)+C_0)+t e^{-h/2}\Lambda(e^h)+O_h(t^2\log^3(2/t)).
+$$
+
+To bound the remainder, put $g_t(y)=(1-\cos(ty))/(1+y^2)$. After subtracting the continuous main terms, the positive zero count and the cosine-weighted count at fixed $e^h$ have cumulative errors $O(\log(2+y))$ and $O_h(\log^2(2+y))$, respectively. On $1\le y\le1/t$ one has $|g_t^\prime(y)|\ll t^2/y$, and above $1/t$ one has $|g_t^\prime(y)|\ll t/y^2+1/y^3$. Integrating these bounds against the cumulative errors gives $O_h(t^2\log^3(2/t))$ in total. Replacing the denominator by $y^2$ in the smooth integrals and extending them to zero costs $O_h(t^2)$. With $u=ty$, the integral of $(1-\cos u)/u^2$ is $\pi/2$ and its integral weighted by $\log u$ is $(1-\gamma_{\rm E})\pi/2$. [Fixed-frequency Landau formula](https://doi.org/10.1007/BF02418819)
+
+Set $W_h(t)=\log2/(2S_h(t)-1)$. Substitution gives $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$. Read two fixed widths $h,k$ at the same clock scale tending to zero. The limit of $W_h-W_k$ is the difference between their prime-power coefficients, even when their active fractions vary independently. A reference at $e^k=6$ has $\Lambda(6)=0$. With separate clocks satisfying $t_h/t_k\to c>0$, the limit acquires an additive $-\log c$. Here $q_1,q_2$ are population probabilities. An experiment must resolve the nonzero offset $|q_1-a|$. The local gain from an error in $S_h$ to an error in $W_h$ is $2\log2/(2S_h-1)^2$, asymptotic to $2\log^2(1/t)/\log2$ as $t\downarrow0$. [Landau asymptotics, a prime-side numerical check, and the error gain](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)
+
 <a id="ou-overlapping-prime-power-windows"></a>
 
 **Error in two readings with overlapping frequency windows (manual derivation).** The two settings in [local prime-power recovery](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery) use half-width $B=\log(9/8)$. Let $p_m(v)$ be the density of the mean of $m$ independent uniform variables on $[-1,1]$, for $m=4,6$. In the angular-frequency convention $\widehat h(u)=\int h(t)e^{-iut}\,dt$, convolution and Fourier inversion give
@@ -67,6 +85,111 @@ An instrument reporting ordinary smoothed values can instead measure the signed 
 If the total duration is known only to be at most $1/32$, there is one more unknown. Move one window width to the right again. The three ordinary readings now suffice. Set $y=(a-b)^2/v$ and $Y=(a+b)^2/v$. On the squared-displacement axis the preparation is represented by $\beta(\delta_Y-\delta_y)$. The difference of two preparations agreeing at the three centers has at most four support points, zero total mass and three zero readings. For the isolated peak at the prime 2, the four columns of values reduce to $1,x,x^2,\exp[(\operatorname{arcosh}x)^2/2]$ using $x=\cosh\sqrt z$ for a generic squared displacement $z$. The last function has strictly positive third derivative. With all the other prime powers included, the Wronskians of the successive initial sets of columns stay positive on the whole interval. The evaluation matrix at four distinct positions is therefore invertible. The difference measure vanishes, so the three centers determine the unordered legs and the probability of opposite signs for $\beta>0$. For $(y,Y,\beta)=(1,9,1/2)$ one can find another preparation with $Y=16$ which agrees exactly at the first two centers, while the normalized third readings differ by more than $0.0848$. [Four-point invertibility, the minimum number of centers and a two-center ambiguity](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7284729743)
 
 Two fixed scalar window readings depend continuously on the three parameters $(y,Y,\beta)$ on an open set. If the pair were injective, adjoining a constant zero would give a continuous injection from that open set into $\mathbb R^3$ with image in a plane, contradicting invariance of domain. Three exact ordinary readings therefore attain the lower bound. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) lets the Guinand–Weil explicit formula express the same smoothed readings through real-ordinate phases and the pole and gamma terms. The inversion uses the stated preparation law.
+
+
+<a id="ou-prime-reversed-clock-scans"></a>
+
+**Canceling first-order clock drift by reversing a scan (`MODEL / ARGUED / CERT`).** If the window centers drift with time, the order of the same six readings can change which preparations the observer can distinguish. Set $h=1/1024$ and assign masses $1/6$ and $1/6\pm d_j$ at $\pm jh$ ($j=1,2,3$) in the two preparations, where $d=(5,-4,1)/60$. They have the same absolute displacement law and signed mean. Convolve the difference from the fair preparation with $\sum_{m\ge2}\Lambda(m)m^{-1/2}\delta_{\log m}$ and the unit-height kernel $(1-u^2/w^2)_+^6$ of half-width $w=1/16$. For bin $i$, subtract the window at $\log(5/2)+ih+\delta_t$ from the one at $\log2+ih+\delta_t$ and divide by $(\log2)/\sqrt2$. The fair reference and both windows share the offset $\delta_t=\delta+\beta t$ for each reading, with $|\beta|\le h/2$ and six ticks $t=-5,-3,-1,1,3,5$. Each scan subtracts the first bin from the third, and the instrument reports the average of the two scans.
+
+If both scans use order $(1,2,3)$, the slope $\beta=-h/2$ makes the three effective centers coincide within each scan, so the preparations can give the same exact report. Reversing the second scan to $(3,2,1)$ places the two ticks of each bin symmetrically about the midpoint, making their average even in $\beta$. Within the radius below, the bright window contains only the prime power $2$ and the dark window contains no integer address. Write $x=\delta/h$, $b=\beta/h$, and $f(u)=\sum_j d_j[(1-(u-j)^2/64^2)^6-(1-(u+j)^2/64^2)^6]$. The signal is $[f(x+3+b)+f(x+3-b)-f(x+1+5b)-f(x+1-5b)]/2$. Moments zero through four of the preparation difference vanish, leaving a polynomial of degree seven and a strictly positive signal at zero misalignment. The construction uses Stepanov's step of arranging low-order vanishing and checking nondegeneracy. [Fixed guide, §3.1](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov)
+
+After reference subtraction, the normalized error $e$ of each scan satisfies $e^\top\operatorname{diag}(9,15/4,2/3)e\le10^{-28}$, and errors may be correlated across scans. The dual norm gives a maximum absolute error of $10^{-14}\sqrt{29/18}$ for the averaged report. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) makes the zero terms of the positive-delay explicit formula real-frequency phases. Including every ordinate $|\gamma|\le2^{18}$ leaves a combined report error below $1.1\times10^{-19}$ from the spectral tail and the analytic background approximation. Rational polynomial bounds give strictly disjoint report sets for $|\delta|\le0.012956711486$. Increasing the radius by $10^{-12}$ lets the two reports share a midpoint at zero slope. This grid bound uses the stated preparations and error model. Mapping geometric routes to these delay laws and verifying the actual catalogue and instrument errors require independent calibration. [Rational certificate and tail estimate](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7296617550)
+<a id="ou-prime-sarc-weak-ruler"></a>
+
+**Weak ruler readings through a prime window (manual derivation).** On the radius-$1/4$ Taiji S arc, let $s\in[-\pi/4,\pi/4]$ be signed arclength from the join $J$. In a common tangent frame, take an oriented ruler $v_\theta=(\cos\theta,-\sin\theta)$ from a nonempty closed interval $I\subset(0,\pi/2)$. Write $p_\theta(s)=v_\theta\cdot(\gamma(s)-J)$. Feed $bp_\theta(s)$ to the main text's smoothed prime score $R_Q$. The input lies in $[-2,2]$ for $0<b\le4$. Take $Q\ge4096$, including $Q=\infty$. The report is $(T(s)/4,\lambda R_Q(bp_\theta(s)))$ for $\lambda>0$. Take the larger of the Euclidean tangent difference and the absolute score difference. Let $G_Q(\lambda)$ be the infimum of this distance divided by $|s-t|$ for distinct signed arclengths, with an independently admissible angle for each candidate. [Angular bounds for the Taiji S-arc ruler](https://github.com/the-omega-institute/trureturing-books/blob/fb133afb1b4be34db2375829d30cd41afaf5649b/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+For $u\ge0$, put $m(u)=\min_{\theta\in I}p_\theta(u)$. This minimum exists, is $1$-Lipschitz, is at most $u$, and has a positive linear lower bound from the angular calibration. Reflection preserves the tangent and reverses position. At each reflected pair use the same angle to attain $m(u)$, and set
+$$
+M_Q=\inf_{0<u\le\pi/4}\frac{R_Q(bm(u))-R_Q(-bm(u))}{2u}.
+$$
+The main text bounds the secant slopes by $[c,3c]$. Put $K=3cb$ and $k=2/\pi$. Then
+$$
+\frac{\lambda M_Q}{1+\lambda K/k}\le G_Q(\lambda)\le\lambda M_Q.
+$$
+The reflected pairs give the upper bound. For an opposite-arm pair with magnitudes $u,v$, set $w=(u+v)/2$ and $d=|u-v|/(u+v)$. By monotonicity the ruler gap is smallest when the candidates use $m(u)$ and $-m(v)$. Each anchored score increment is $K$-Lipschitz. Moving both arguments to $w$ changes their sum by at most $K|u-v|$. After division by arclength separation, the ruler term is at least $\lambda(M_Q-Kd)$ and the tangent chord at least $kd$. Their maximum gives the lower bound. On the same arm, the tangent alone guarantees at least $k$. Since $M_Q\le K$, this also gives the required lower bound. Thus $G_Q(\lambda)/\lambda$ tends to $M_Q$ as $\lambda$ decreases to zero.
+
+Write $\beta_Q=\sup_{[-2,2]}|R_Q'-R_\infty'|$. The spectral tail estimate in the main text gives $\beta_Q=O(Q^{-2}\log Q)$. It changes the reflected secant infimum by at most $b\beta_Q$. When $\lambda K\le k$, opposite-arm pairs already give an infimum at most $k$, and the same-arm tangent bound suffices. Every opposite-arm pair differs in its inputs by at most $b|s-t|$, giving $|G_Q(\lambda)-G_\infty(\lambda)|\le\lambda b\beta_Q$. For example, the monotone control $R(x)=x+x^3/6$ has whole-window mean slope $5/3$. With $b=1$ and an exactly balanced ruler, secants approaching the join have limiting slope $1$ and determine $M=2/\sqrt{\pi^2+4}$. Classical RH supplies the actual critical-line zeros in the arithmetic expression for $R_Q$. The instrument model specifies the conversion from position to lag. [Full derivation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297273860)
+
+<a id="ou-unequal-fold-clock-minimax"></a>
+
+**Unequal legs and inverse error (manual derivation).** Let $a,b$ be the short leg angles of the [equal-clock right fold](ch03-s04-s09-zero-readouts-and-prime-smoothing.md). Fix $w=\cos a\cos b\in(0,1)$ and dimensionless total clock time $\tau=-\log w$. The absolute difference between the leg times is $\delta=|\log\cos a-\log\cos b|\in[0,\tau]$. The endpoint $\tau$ represents a collapsed leg. Write $p,r=\cos(a/2),\sin(a/2)$ and $q,s=\cos(b/2),\sin(b/2)$. Take the pivot $i$, with endpoint lifts $z=p-rj$, $e=q+sk$ and base endpoints $A=H_i(z)$, $C=H_i(e)$. The direct route ends at $(1-CA)z/\sqrt{2(1+w)}$ and the fold ends at $e$. Using $Az=zi$ and $\bar e C=i\bar e$ gives $\bar e(1-CA)z=2(pq-rs i)$. The magnitude of the relative phase therefore has tangent $rs/(pq)$ and changes sign for the reflected fold. Both routes use the same initial lift.
+
+Write $C_0=\operatorname{sech}(\tau/2)$. In the registered frame, the two fold orientations give contrasts
+$$
+X(\delta)=\frac{\cos a+\cos b}{1+w}=C_0\cosh(\delta/2),
+\qquad Y_\pm(\delta)=\pm\sqrt{1-X(\delta)^2}.
+$$
+Inverting $X$ gives $\delta$ and the unordered leg times $(\tau\pm\delta)/2$. The sign of the sine identifies the orientation of a nondegenerate fold. A fold agrees with the direct reference $(1,0)$ only at $\delta=\tau$.
+
+Use the main text's smoothed prime score $F_Q(\delta)=R_Q(X(\delta))$ with full-spectrum normalization and common secant bounds $[c,3c]$ for $Q\ge4096$, including $Q=\infty$. Given absolute reporting error at most $\epsilon$, the minimax error $E_Q(\epsilon)$ for estimating $\delta$ is half the largest separation of two candidates that can give the same report. Equivalently, take the largest $h$ for which some pair with $0\le t\le t+h\le\tau$ satisfies $F_Q(t+h)-F_Q(t)\le2\epsilon$, and divide it by two. The midpoint of the compatible parameter interval gives the upper bound. The midpoint of the two scores gives the lower witness.
+
+For fixed $\tau>0$ and sufficiently small $\epsilon$, a farthest compatible pair starts at the equal split $\delta=0$. The two squared sinc windows bound $R_Q''$ uniformly in $Q$, because the second derivative series has a tail controlled by $|\gamma|^{-2}$. Thus $F_Q''(0)=C_0 R_Q'(C_0)/4>0$, and $F_Q$ is strictly convex on a common neighborhood of zero. For a short interval starting in the first half of that neighborhood, convexity places the smallest gap at the equal split. For intervals starting farther away, $F_Q'\ge c X'$ has a common positive lower bound. An interval of small length there gives a first-order score gap, whereas the interval starting at the equal split gives a second-order gap. Using $F_Q(h)-F_Q(0)=C_0 R_Q'(C_0)h^2/8+O_\tau(h^4)$ yields
+$$
+E_Q(\epsilon)=2\sqrt{\frac{\epsilon}{C_0 R_Q'(C_0)}}+O_\tau(\epsilon^{3/2}).
+$$
+This holds uniformly for $Q\ge4096$. The square-root amplification occurs in inversion. The forward reading has vanishing first derivative at the equal split.
+
+For $Q\ge2^{20}$ the whole function $F_Q$ is strictly convex. Write $d_{\rm win}=6g$ for the inner tent width and $\rho_Q=1-Y/Q$. On $0\le x\le1$ the prime term is affine. The second derivative of the background is bounded using the inner tent's second derivative measure, whose total variation is $4/d_{\rm win}^2$, and the main text's $|B|\le2$. For the spectral tail, differentiate twice and sum by parts using the count of positive and negative zeros. This gives
+$$
+\frac{\sup_{[0,1]}|R_Q''|}{c}
+\le \frac{16g}{A_2}+\frac{128(\log Q+1)}{g A_2\,\rho_Q^2 Q}<1.
+$$
+Using $0.0253<g<0.02535$, $A_2>0.49$, $Y<73$, and $\log(2^{20})+1<14.87$ gives a bound below $0.975$ at $Q=2^{20}$. The second term decreases with $Q$. Since $(X')^2/X''=(X^2-C_0^2)/X<1$, the bound together with $R_Q'\ge c$ yields strict convexity. A farthest compatible pair starts at the equal split for every $\epsilon\ge0$, so
+$$
+E_Q(\epsilon)=\operatorname{arcosh}\left(
+\frac{R_Q^{-1}(\min\{R_Q(1),R_Q(C_0)+2\epsilon\})}{C_0}
+\right).
+$$
+Take the inverse on the scores corresponding to $[C_0,1]$. The frozen classical RH theorem supplies actual critical-line zeros for the prime window. The sphere, horizontal lifts and conversion from the position contrast to lag are specified by the instrument model. [Convexity bound and full derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297799161)
+
+<a id="ou-unequal-fold-clock-uncertainty"></a>
+
+**Uncertainty in both clock and prime score (manual derivation).** Keep the unequal-leg model and let the total time $t$ range over $[a,b]$, with $0\le a\le b<\infty$. The total-clock report and the prime score $R_Q(x)$ have absolute errors bounded by $\eta,\epsilon$, respectively. For a feasible report, clip the clock interval to $[a,b]$ to get $[l,u]$. Clip the score interval to $[R_Q(\operatorname{sech}(b/2)),R_Q(1)]$ and invert it to get $[x_-,x_+]$. Since $\cosh(\delta/2)=x\cosh(t/2)$, the compatible interval for $\delta$ is
+$$
+\left[2\operatorname{arcosh}\max\{1,x_-\cosh(l/2)\},\
+2\operatorname{arcosh}\bigl(x_+\cosh(u/2)\bigr)\right].
+$$
+The continuous product fills the interval between the corner values of the rectangle. Restricting it to $[1,\infty)$ gives real $\delta$, and $x\le1$ ensures $\delta\le t$. The interval midpoint minimizes the worst error for that report.
+
+For $Q\ge2^{20}$, set $A_\epsilon(x)=R_Q^{-1}(\min\{R_Q(1),R_Q(x)+2\epsilon\})$ and $t_*=\max\{a,b-2\eta\}$. The global minimax inverse error is
+$$
+E_Q(\eta,\epsilon)
+=\operatorname{arcosh}\!\left(\cosh(b/2)A_\epsilon(\operatorname{sech}(t_*/2))\right).
+$$
+A farthest compatible pair starts at the equal split with total time $t_*$. The other candidate has total time $b$. Two candidates can give a common report precisely when their total times differ by at most $2\eta$ and their scores by at most $2\epsilon$. Fix the candidate with the smaller imbalance. Increasing the other candidate's total time also increases its imbalance at any fixed $x_2$, so take $t_2=\min(b,t_1+2\eta)\ge t_1$ and $x_2=A_\epsilon(x_1)$. Before clipping, the derivative bounds above give $|(\log R_Q')'|<1$, hence $xA_\epsilon'(x)\le A_\epsilon(x)$. Substituting $x_1=\cosh(\delta_1/2)/\cosh(t_1/2)$ into the formula for $\delta_2$ and differentiating gives $d\delta_2/d\delta_1\le1$. The separation is therefore largest at $\delta_1=0$.
+
+At that split $x_1=\operatorname{sech}(t_1/2)$. On the range $t_2=t_1+2\eta$, the product $A_\epsilon(x_1)\cosh(t_2/2)$ is nondecreasing in $t_1$, since $x_1A_\epsilon'(x_1)/A_\epsilon(x_1)\le1$ and $\tanh(t_2/2)\ge\tanh(t_1/2)$. When $t_2=b$ it is nonincreasing in $t_1$, so the maximum occurs at $t_*=t_1$. The coordinatewise midpoint of the two reports gives the matching lower witness. For $a<b$ and errors tending to zero, the leading terms of the squared risk are $2\eta\tanh(b/2)+4\epsilon/[C_b R_Q'(C_b)]$, where $C_b=\operatorname{sech}(b/2)$. Total-clock error and score error both enter the square-root inverse. [Full derivation for the two errors](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298051663)
+
+<a id="ou-fold-phase-reference-margin"></a>
+
+**Distinguishing direct routes and folds with an uncertain phase reference (manual derivation).** In the same spherical model, take total clock time $t\in[a,b]$ and imbalance $0\le\delta\le\kappa t$, with $0<a\le b<\infty$ and $0\le\kappa<1$. The previous cosine contrast gives the full interval $[m,M]$ of positive fold angles, where
+$$
+m=\arccos\frac{\cosh(\kappa a/2)}{\cosh(a/2)},\qquad
+M=\arccos\operatorname{sech}(b/2)<\pi/2.
+$$
+The ratio $\cosh(\kappa t/2)/\cosh(t/2)$ decreases in $t$, and continuity on the parameter domain fills the angles between the two extrema. The direct angle is zero and the reflected fold reverses the angle. Allow a reference offset in $[-\eta,\eta]$ for each candidate, with $\eta\ge0$. For $\eta\ge m/2$, direct and folded routes can produce the same registered angle $m/2$ at the same total clock time $a$. For $\eta<m/2$, the sine separates all three labels. The magnitude of the direct sine is at most $\sin\eta$ and the positive fold sine is at least $\sin(m-\eta)$, with opposite signs for the negative fold. Comparing the endpoints gives the positive lower bound since $m+M<\pi$.
+
+Put $G=m-2\eta>0$ and $D=M+\eta$. A unit projection direction $\phi$ gives the prime-window score $F_{\phi,Q}(\psi)=R_Q(\cos(\psi-\phi))$ for registered angle $\psi$. Let $\Delta_Q$ be the largest minimum score gap between labels over all projection directions, and put
+$$
+K_Q=\max_{-1\le x\le1}\sqrt{1-x^2}\,R_Q'(x).
+$$
+The absolute angular derivative for any direction is at most $K_Q$. The admissible pair $\eta,m-\eta$ for the direct and positive folded routes therefore gives $\Delta_Q\le K_QG$. At an $x$ attaining the maximum, choose $\phi=\arccos x$. Then $F_{\phi,Q}'(0)=K_Q$ and $F_{\phi,Q}''(0)=0$. With sufficiently small $D$, this direction gives a strictly increasing score throughout the registered angle interval.
+
+The two squared sinc windows bound the difference of $R_Q''$ at inputs a distance $h$ apart by $O(h\log^2(e/h))$. For high ordinates with $|\gamma|\le1/h$, bound the cosine difference by $gh|\gamma-Y|$, where $g$ is the fixed lag gain of the prime window. The remaining sum decays as $|\gamma|^{-1}$ per term and costs two logarithms by zero counting. For $|\gamma|>1/h$, the cosine difference is at most $2$ and the $|\gamma|^{-2}$ tail is $O(h\log(e/h))$. By the chain rule and $F_{\phi,Q}''(0)=0$, integration shows that the angular derivative on $[-D,D]$ falls short of $K_Q$ by at most $O(D^2\log^2(e/D))$. Integrating again across a gap between labels gives
+$$
+0\le K_Q-\frac{\Delta_Q}{G}
+=O\bigl(D^2\log^2(e/D)\bigr)
+$$
+as $D\downarrow0$, uniformly for $Q\ge4096$. The smallest angular gap in this comparison is always $G$, so the normalized remainder applies even as the offset bound approaches $m/2$. The absolute reporting error must be less than $\Delta_Q/2$ to guarantee classification. At equality the midpoint score makes the closest labels ambiguous. The earlier derivative tail gives $|K_Q-K_\infty|=O(Q^{-2}\log Q)$. The prime window uses the frozen classical RH theorem. The spherical lift, oriented reference, and projection-to-lag conversion are model data. [Full derivation and cutoff estimate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481)
+
+<a id="ou-prime-window-sine-axis-tilt"></a>
+
+**The prime window shifts the best direction away from the sine axis (manual derivation with interval checks).** Use the unit-area tent $T_d(u)=(d-|u|)_+/d^2$, full-spectrum normalization, and $c=gA_2/(2d^2MS)>0$ from the main text. In a neighborhood of $x=0$, the inner centers are between $L$ and $L+d$, so the sole prime term is affine. Put $J(k)=\int_{-1}^1(1-|v|)B(L+g(k+v))\cos(Yg(k+v))\,dv$. The second derivative of the tent places weights $1,-2,1$ divided by $d^2$ at $-d,0,d$. Since $s(0)=L+3g$ and $d=6g$, differentiating twice in $x$ contributes $g^2$ and gives
+$$
+\frac{R_\infty''(0)}{c}
+=\frac{2g}{A_2}\bigl[J(-3)-2J(3)+J(9)\bigr].
+$$
+Freezing the background $B$ at each center reduces the integral to $B(L+gk)\cos(Ygk)\operatorname{sinc}^2(Yg/2)$, where $\operatorname{sinc}(u)=\sin(u)/u$. The tent has first absolute moment $1/3$ and $|B'|<11/5$ on the three supports, so freezing changes each integral by at most $11g/15$. The three centered approximations lie in $[0.568,0.571]$, $[0.688,0.691]$, and $[-0.741,-0.737]$, respectively. Including the freezing errors still bounds the bracket above by $-1.46$. The earlier second-derivative tail bound, divided by $c$, is below $0.147$ at $Q=2^{20}$ and decreases thereafter. Using its explicit upper bound and a rational lower bound on $2g/A_2$ gives $R_Q''(0)<-0.003c$ for $Q\ge2^{20}$. Hence $\sqrt{1-x^2}R_Q'(x)$ has negative derivative at $x=0$. Increasing the projection angle $\phi$ slightly above $\pi/2$ gives $x=\cos\phi<0$ and improves the leading normalized minimum score gap in a narrow angle band. [Interval checks and spectral tail derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298673477)
 
 **Box and tent weights on one height band (manual derivation).** In a fixed Hopf frame, compare the quarter great circle from the pole $e_3$ to the equatorial point $e_1$ with the path that continues through a perpendicular quarter turn to $e_2$. The projection weights onto the polar axis and its orthogonal complement are $(0,1)$ at both endpoints. If the instrument independently calibrates equatorial azimuth $\phi$ to nominal detuning $z_0=2\pi+4\phi$, the two routes correspond to $2\pi$ and $4\pi$, respectively. [Frozen declaration in Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
@@ -173,6 +296,252 @@ $$
 $$
 
 The two orders and the three harmonic amplitudes give $-4t^3x^5\cos(\tau t)$. Evaluating the correction with finitely many auxiliary zeros also requires a bound on the tail of the zero sum. For $g(s)=e^{s/2}\sum_j\mu(j)f(js)$, substituting $t=js$ in its cosine transform gives frequency $\gamma/j$ in the $j$th term. For example, in the low variance profile of this smoothing window, take the 642nd positive zero $\gamma\approx991.374294$ and $j=2$, and put $u=(1-1/(2j)+i\gamma/j)/198$. The single uniform-density factor $\lvert(1-e^{-u})/u\rvert$ is approximately $0.75714$, above $1/3$. A uniform precision guarantee at this cutoff therefore requires a tail bound covering all of these dilated frequencies. [Frequency calculation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268343021)
+
+### Complete prime tails and predetermined rational Robin certificates {#sec-ou-appc-robin-explicit-precision}
+
+**Manual deduction (`ARGUED`).** Fixed-window estimates control selected spectral readings. Using the complete prime tail answers a different precision question: for each $n>5040$, can one prescribe a finite index at which the existing rational judge succeeds? We give such an index, without restricting prime rank or exponents. Write $\sigma(n)=\sum_{d\mid n}d$, let $\omega(n)$ count distinct prime factors, let $\gamma$ be Euler's constant, and define
+
+$$
+\mu(n)=\gamma+\log\log\log n-\log(\sigma(n)/n),\qquad
+\Delta(n)=e^\gamma n\log\log n-\sigma(n).
+$$
+
+We prove $\mu(n)>1/(4000n)$ and $\Delta(n)>1/4000$, then construct a successful certificate with index at most $400000(n+1)^2$. We also give an index depending only on a bound for $\omega(n)$. These are finite index bounds, without a practical running-time claim.
+
+**Sources and dependencies.** [Levent Alpöge's frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis), through [`RHSharpActualEnvelope.on_line`][ou-rh-line], places every actual zero on real part $1/2$. We use it in three places: the existing all-integer positivity theorem `effective_robin_margin` ensures attainment of a perturbed minimum; the Abel and root estimates for the large prime band provide a uniform arithmetic reserve; and `actual_weighted_tail_lower` bounds the complete weighted tail. [Chapter 22's full-rank interface](https://github.com/the-omega-institute/trureturing-books/blob/cc677c03d6ede9b1c446fd12213a074834accbc6/books/quantum-geometry/en/ch22-s04-critical-line-and-rh.md#thm-robin-of-rh) already gives the original Robin inequality. The addition here is a predetermined successful precision. The frozen RH and effective Robin declarations record `{Classical.choice, Quot.sound, propext}`. The perturbation and index construction below are additional written mathematics, not new frozen declarations or an `axioms=[]` proof.
+
+**1. Two uniform reserves extracted from the actual proof.** For $z\ge100$, put
+
+$$
+\begin{aligned}
+D(z)&=\sqrt z\log z,&P_z&=\{p\text{ prime}:p\le z,\ p^2>2z\},\\
+w_p&=\frac{p-2}{2(p-1)p^2},&B(z)&=D(z)\sum_{p\in P_z}w_p,\\
+A(z)&=\frac1{20}\left(1+\frac1{\log z}\right)+\frac2{\sqrt z},&
+C(z)&=\frac{1+1/\log z}{8z\sqrt z}.
+\end{aligned}
+$$
+
+The five closed intervals in [`EffectivePrimeBandCertificates.interval_certificate`][ou-band] use the following $(L,U,r,\ell;P)$. On each interval, $P\subseteq P_z$, $r\le\sqrt z$, $\ell\le\log z$, and every omitted prime weight is nonnegative:
+
+- $(100,144,10,115129/25000;\ \{17,19,23,29,31,37,41,43\})$;
+- $(144,264,12,24849/5000;\ \{23,29,31,37,41,43,47,53,59,61,67,71,73\})$;
+- $(264,800,16,557593/100000;\ \{41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137\})$;
+- $(800,2000,28,33423/5000;\ \{67,71,73,79,83,89,97,101,103,107\})$;
+- $(2000,10000,44,760089/100000;\ \{149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277\})$.
+
+Each row has $r^2\le L$, and every listed prime satisfies $p\le L$ and $2U<p^2$. The source's eight-term atanh certificates supply the logarithm bounds. Exact rational subtraction gives, in each row,
+
+$$
+r\ell\sum_{p\in P}w_p-\left[\frac1{20}(1+1/\ell)+\frac2r+
+\frac{1+1/\ell}{8Lr}\right]>\frac1{1000}.
+$$
+
+Retaining this difference in the proof of `interval_certificate` covers $100\le z\le10000$. For $z\ge10000$, `normalized_square_band` in [`RobinEffectiveLargeBand`][ou-large], together with $w_p\ge(49/100)p^{-2}$, gives $B(z)\ge17692481023/192060000000$. Its `cutoff_geometry` gives $\log z\ge9$ and $\sqrt z\ge100$, so
+
+$$
+B(z)-A(z)-C(z)\ge\frac{17692481023}{192060000000}
+-\left[\frac1{20}\frac{10}{9}+\frac2{100}+\frac{10/9}{8\cdot10000\cdot100}\right]
+=\frac{265104529}{16005000000}>\frac1{1000}.
+$$
+
+This uses the actual cutoff $10000$ and the $j=2,4,6,10$ weighted corrections in `RobinEffectiveAbel`. It retains inequalities inside the proof rather than reading a quantitative claim into its positivity statement.
+
+The second reserve is
+
+$$
+n>5040,\quad \log n\le101\quad\Longrightarrow\quad\mu(n)>1/4000.
+$$
+
+First retain $\sigma(n)/n<(89/50)\log\log n$ in the existing proof for at most eight prime factors. The normal-form table in [`FewDistinctPrimes`][ou-few] gives $\sigma(m)/m\le K/100$ on twelve intervals, with a lower bound $\ell$ for the logarithm of the logarithm at each left endpoint and $K/100\le(89/50)\ell$. Its twelve pairs $(K,\ell)$ are
+
+$$
+\begin{gathered}
+(381,1071/500),(395,111/50),(411,1157/500),(425,2389/1000),\\
+(436,2451/1000),(452,2541/1000),(471,53/20),(490,1379/500),\\
+(513,577/200),(530,149/50),(549,386/125),(568,639/200).
+\end{gathered}
+$$
+
+They cover the original normal-form intervals with successive left endpoints $5040,10080,25200,55440,110880,332640,1441440,7207200,61261200,367567200,3491888400,41902660800$, up to $10^{12}$. The saturation branch $m\ge10^{12}$ uses $(K,\ell)=(585,3317/1000)$. The normal form has $m\le n$ and no smaller divisor ratio, so the bound transfers to the original integer. If $m\le5040$ and $n\ge6000$, use $403/105<(89/50)(54/25)$. If $5040<n<6000$ has a prime factor $p\ge13$, the existing coprime split into $p^a$ and a cofactor below $462$ gives $\sigma(n)/n\le169/48<(89/50)(1071/500)$.
+
+The remaining $11$-smooth branch uses the seven rows of [`ElevenSmooth.finish`][ou-eleven]: $(K,\ell)=(375,1071/500),(387,111/50),(406,229/100),(419,1179/500),(426,121/50),(440,62/25),(455,259/100)$, with left endpoints $5040,10000,20000,40000,80000,160000,640000$; from $4194304$ onward use $77/16<(89/50)(271/100)$. When $v_{11}=0$, the three rows of [`SevenSmooth`][ou-seven] on $[5040,10000)$, $[10000,20000)$, and $[20000,131072)$ have divisor-ratio ceilings $381/100,197/50,407/100$, paired with strict logarithm lower bounds $1071/500,111/50,229/100$, respectively; the saturation branch from $131072$ uses $35/8<(89/50)(123/50)$. Here the second coordinate denotes the existing strict logarithm bound. Every row holds before replacing the coefficient by $e^\gamma$.
+
+The source bound $\gamma>5772155/10000000$ and the first six exponential terms give $e^\gamma>1781/1000$. Therefore the entire at-most-eight-prime domain satisfies
+
+$$
+\mu(n)>\log(1781/1780)\ge1/1781>1/4000,
+$$
+
+using $\log(1+t)\ge t/(1+t)$. The coefficient $89/50$ is used here for the finite base. The full-rank target retains $e^\gamma$. The [Gronwall lower envelope in Chapter 22](https://github.com/the-omega-institute/trureturing-books/blob/cc677c03d6ede9b1c446fd12213a074834accbc6/books/quantum-geometry/en/ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature) supplies arbitrarily large violations of any fixed smaller coefficient: choose $\varepsilon>0$ with $(1-\varepsilon)e^\gamma>89/50$.
+
+The rest of the finite-height argument uses [`RobinRow01`][ou-row01] and [`EffectiveRobinTangentRows`][ou-rows]. Write $J_q(m)=W(m)-q\log m$, where $W(m)=\log(\sigma(m)/m)$, and $\theta(H)=\gamma+\log\log H$. Row 01 has optimizer $R=321253732800$ and price $q_0=2565510579241/250000000000000$, with $\theta(H)-q_0H-J_{q_0}(R)>1/80$ on $22\le H\le36$. For $q\ge q_0$, every strict or maximal optimizer endpoint $E>5040$ divides $R$. If it has at least nine prime factors, it has exactly the nine primes of $R$, so $223092870\mid E$; otherwise the preceding bound applies. In the nine-prime case, $q\ge q_b$ would force $E\mid55440$, a contradiction, where $q_b$ is the original boundary price. Thus $q<q_b$, giving $5040\mid E$ and then $5354228880=\operatorname{lcm}(5040,223092870)\mid E$. Hence $22<\log E<36$, and the Row 01 support gives $\mu(E)>1/80$.
+
+The concavity inequality in [`ActualRobinInterval.optimizer_interval_transfer`][ou-interval] preserves the minimum of the two endpoint reserves, including coincident endpoints and simultaneous prime-layer ties. Its `coverage_above_5040` first covers $n\le55440$, where there are at most eight prime factors. For $55440<n\le R$, let $B\le n\le U$ be the same-price endpoints. If $q\ge q_0$, apply the endpoint bound just obtained. If $q<q_0$, cross-price divisibility gives $R\mid B$; since $B\le n\le R$, this forces $n=R$. The common reserve $1/4000$ therefore holds for all $5040<n\le R$; this argument retains quantitative endpoint reserves rather than transferring positivity alone.
+
+The remaining heights are covered by three support lines: Row 01 covers $[22,36]$, Row 02 covers $[36,70]$, and Row 03 covers $[70,101]$. The latter two prices are $9793/2000000$ and $54619/25000000$, with objective upper bounds $2093793/1250000$ and $233587/125000$. Retaining their rational logarithm bounds gives the four endpoint differences
+
+$$
+22517/10000000,\quad11981/2000000,\quad21507/10000000,\quad214953/12500000,
+$$
+
+all greater than $1/4000$. Concavity of $\theta$ and full-integer objective support preserve the endpoint minimum throughout each closed interval. Since $\log R>22$, no lower-height gap remains when $n>R$. This completes every boundary case of the second reserve.
+
+**2. Attainment of the perturbed minimum.** Put $c=1/4000$ and $F(n)=\mu(n)-c/n$, always on integers $n>5040$. Suppose $F\le0$ somewhere. If there are no negative values, an equality witness is already a global minimum. If $F(n_0)=a<0$, the existing effective Robin theorem gives $\mu(m)>0$ for every $m>5040$, so $F(m)>-c/m>a/2$ whenever $m>2c/(-a)$. A finite integer segment containing $n_0$ and extending beyond this bound therefore has a minimum $N$ that is also global, with $F(N)\le0$. The finite-height reserve forces $H=\log N>101$. This hypothetical minimum never enters the certificate formula.
+
+**3. Support over every positive integer at the new price.** Put
+
+$$
+\phi(h)=\gamma+\log\log h-ce^{-h},\qquad
+q=\phi'(H)=\frac1{H\log H}+ce^{-H}>0.
+$$
+
+For $h>1$, $\phi''(h)=-(\log h+1)/(h^2(\log h)^2)-ce^{-h}<0$. Combining $F(N)\le F(m)$ with strict tangency gives $J_q(m)<J_q(N)$ for every $m>5040$ distinct from $N$. This includes distinct integers with equal $F$ values.
+
+Let $B_0=55440$ and $q_b$ be the original boundary optimizer and price whose full-positive-integer support is used in [`ActualBalancedExtremizer`][ou-minimum]. Since $e^{101}>101^3/6>55440$, we have $B_0<N$. Combining $J_q(B_0)<J_q(N)$ with $J_{q_b}(N)\le J_{q_b}(B_0)$ gives
+
+$$
+0<J_q(N)-J_q(B_0)\le(q_b-q)(\log N-\log B_0),
+$$
+
+so $q<q_b$. For every $1\le m\le5040$,
+
+$$
+J_q(m)-J_q(B_0)=J_{q_b}(m)-J_{q_b}(B_0)
+ +(q_b-q)(\log m-\log B_0)<0.
+$$
+
+Thus $N$ is the unique optimizer over **all positive integers**, including $m=1$. Optimality of the existing strict and maximal layer inventories identifies both with $N$. If a prime-layer marginal equalled $q$, the strict inventory would exclude that layer and the maximal inventory would include it, contradicting equality of their integers. All layer ties are therefore excluded. We have not applied the old failure selector, whose premise is the original $\mu\le0$.
+
+Explicitly, for a prime $p$ and $k\ge1$, define the layer marginal
+
+$$
+m_{p,k}=\frac{\log[(1-p^{-(k+1)})/(1-p^{-k})]}{\log p}.
+$$
+
+The objective $J_q(m)$ is the sum of $(m_{p,k}-q)\log p$ over its occupied layers. For fixed $p$, the marginals strictly decrease with $k$, and $0<m_{p,k}\le1/(p^k\log p)$: the added term $p^{-k}$ divided by the preceding geometric sum is at most $p^{-k}$, so apply $\log(1+x)\le x$. For $q>0$ only finitely many layers are nonnegative. First $p\log p\le1/q$ bounds the primes, then each $k$ is bounded. The strict inventory includes every layer with $m_{p,k}>q$, and the maximal inventory includes every layer with $m_{p,k}\ge q$; both select a prefix on each prime axis. Maximizing each of these finitely many positive contributions and excluding every negative contribution proves that both integers optimize $J_q$ over all positive integers. Thus using the existing inventories introduces no additional optimizer-existence or reachability premise.
+
+**4. Cutoff, support, and the wider curvature allowance.** Set $f(t)=\log(1+1/t)/\log t$. It is continuous and strictly decreasing for $t>1$ ([`ActualBalancedCutoff.firstLayerPrice_strictAnti`][ou-cutoff]). Clearly $f(H)<1/(H\log H)<q$. Using $\log(1+x)>2x/(2+x)$ gives
+
+$$
+f(H-1)>\frac1{(H-1/2)\log H}>
+\frac1{H\log H}+\frac1{2H^2\log H}>q.
+$$
+
+The last step follows from $e^H>H^3/6$ and $12c\log H<H$, the latter following from $12c<1$ and $\log H<H$. Continuity and strict monotonicity give a unique $z\in(H-1,H)$ with $f(z)=q$. The first-layer marginal is $f(p)$, so the maximal inventory includes that layer exactly when $q\le f(p)$, equivalently $p\le z$. Thus $N$ has exactly the prime support $P(N)=\{p\text{ prime}:p\le\lfloor z\rfloor\}$. A prime $z$ would give a tie already excluded above.
+
+Put $a=H-z\in(0,1)$, so $z>100$, and set
+
+$$
+\mathcal K=\log\log z+\frac a{z\log z}-\log\log(z+a).
+$$
+
+The original half-unit shift must now be widened to a unit shift. Put $u=a/z$ and $v=\log(1+u)/\log z$, so $0\le v\le u/\log z$. Applying $\log(1+x)\ge x-x^2/2$ twice gives
+
+$$
+\begin{aligned}
+0<\mathcal K&\le\frac u{\log z}-\frac{u-u^2/2}{\log z}+\frac{u^2}{2(\log z)^2}\\
+&=\frac{a^2(\log z+1)}{2z^2(\log z)^2},\\
+D(z)\mathcal K&<4C(z).
+\end{aligned}
+$$
+
+Strict tangency gives positivity. The quadratic upper bound is the intermediate inequality `hquad` in [`CurvatureCorrectedArithmeticSurplus`][ou-curvature]: its derivation does not use $a<1/2$, which enters only the subsequent old constant. Here $a^2<1$ pays for four times the curvature allowance.
+
+**5. The original margin at the same integer.** Under $z\ge4$, $N>0$, and the exact prime support above, [`CompleteSignedLedger.robin_margin_eq_complete_signed_ledger`][ou-ledger] gives
+
+$$
+\mu(N)=T(z)+S(z,N)-\mathcal K.
+$$
+
+Here $T(z)=\int_z^\infty(\psi(t)-t)(\log t+1)/(t^2(\log t)^2)\,dt$ is the complete weighted tail. The full arithmetic surplus $S(z,N)$ is [`EffectivePrimeSquareSurplus.arithmeticSurplus`][ou-surplus]: the Euler-layer tail plus $(\log N-\psi(z))/(z\log z)$ minus the complete prime-power residual. Here $\psi(t)=\sum_{p^k\le t}\log p$. More explicitly, writing $v_p(N)$ for the prime valuation,
+
+$$
+\begin{aligned}
+\tau(N)&=-\sum_{p\mid N}\log(1-p^{-v_p(N)-1}),\\
+R(z)&=\sum_{p\le z}\ \sum_{\substack{k\ge2\\p^k>z}}\frac1{kp^k},\\
+S(z,N)&=\tau(N)+\frac{\log N-\psi(z)}{z\log z}-R(z).
+\end{aligned}
+$$
+
+The outer sums run over primes, and each inner sum converges absolutely since $p\ge2$. The identity retains every prime-power layer. The source's `prime_band_le_full_surplus` gives $D(z)S(z,N)\ge B(z)$, while the actual weighted zero estimate [`actual_weighted_tail_lower`][ou-weighted] gives $D(z)T(z)\ge-A(z)$. Consequently
+
+$$
+D(z)\mu(N)>B(z)-A(z)-4C(z)>\frac1{1000}-3C(z)>
+\frac{17}{32000}.
+$$
+
+Indeed $z>100$, $\log z>4$, and $\sqrt z>10$, so $C(z)<1/6400$. But $F(N)\le0$ gives $\mu(N)\le c/N$, and $D(z)<z^2<H^2<e^H=N$, giving $D(z)\mu(N)<c=8/32000$, a contradiction. Hence $\mu(n)>1/(4000n)$ for every $n>5040$, with equality failures included. The original additive normalization is
+
+$$
+\Delta(n)=\sigma(n)(e^{\mu(n)}-1)\ge\sigma(n)\mu(n)>1/4000,
+$$
+
+since $\sigma(n)\ge n$. The quantities $\mu$ and $\Delta$ are different margins.
+
+**6. Explicit rational inputs for the existing judge.** Take $s=100000(n+1)^2$ and $K=4s$. For rational $1\le x\le s$, let $k$ be the greatest $0\le i\le s$ with $2^i\le x$, and put $y=x/2^k$. Since $2^s>s$, we have $k<s$ and $1\le y<2$. Define
+
+$$
+\begin{aligned}
+T_K(y)&=2\sum_{j=0}^{K-1}\frac{((y-1)/(y+1))^{2j+1}}{2j+1},\\
+L_s(x)&=k[T_K(3/2)+T_K(4/3)]+T_K(y),\\
+U_s(x)&=L_s(x)+(2k+1)9^{-K}.
+\end{aligned}
+$$
+
+[`RobinRationalBasis.log_expansion_remainder_bound`][ou-rational] gives $0\le\log y-T_K(y)\le9^{-K}$ by substituting $0\le t<1/3$ in its remainder $2t^{2K+1}/((2K+1)(1-t^2))$. The identity $\log2=\log(3/2)+\log(4/3)$ removes the error floor of a fixed decimal bracket. Thus $L_s(x)\le\log x\le U_s(x)$. Since $9^K\ge K^2$ and $k\le s$, the width is at most $3/(16s)$. The integer-power inequality follows by induction from $K=1$; no large power needs evaluation.
+
+With $H_s=\sum_{j=1}^s1/j$, construct
+
+$$
+\begin{aligned}
+\Gamma&=[H_s-U_s(s)-1/(2s),\ H_s-L_s(s)-1/(2(s+1))],\\
+a_n&=L_s(n),\quad b_n=U_s(n),\\
+\Lambda&=[L_s(a_n),\ U_s(b_n)].
+\end{aligned}
+$$
+
+The same source's `eulerMascheroni_remainder_bounds` gives $1/(2(s+1))<H_s-\log s-\gamma<1/(2s)$. Thus $\Gamma$ contains $\gamma$ and $0\le\gamma-\Gamma.lower<1/s$. Since $n>5040$, we have $1<a_n\le b_n<n\le s$: use $\log n>\log5040>2$, width less than $1$, and $\log n<n-1$. Every nested call is therefore in the stated domain. The derivative of $\log$ on $[a_n,b_n]$ is at most $1$, so $\Lambda$ contains $\log\log n$, with downward error at most the sum of two logarithm widths, $3/(8s)<1/s$. The bounds $\gamma>5772155/10000000$ and $\log\log n>1071/500$ make both lower endpoints nonnegative, with $g=\Gamma.lower\in[0,1]$.
+
+Put $E=\sum_{j<K}g^j/j!$, $\ell=\Lambda.lower$, and $L=\log\log n$. Successive exponential tail terms have ratio at most $1/(K+1)$, so $0\le e^g-E\le2/K!\le1/(2s)$, using $K!\ge K=4s$. Together with $e^\gamma<3$ and the mean value theorem, this yields $0\le e^\gamma-E<4/s$. Therefore
+
+$$
+0\le e^\gamma nL-En\ell<\frac{n(4n+3)}s\le\frac7{100000},\qquad
+En\ell-\sigma(n)>\frac1{4000}-\frac7{100000}=\frac9{50000}>0.
+$$
+
+Here $0\le E<3$ and $0<L<n$. The existing `RobinPositiveJudge n K Γ Λ` checks exactly the two endpoint orderings, nonnegativity of the two lower endpoints, and $\sigma(n)<\operatorname{expPartial}(g,K)n\ell$; its `expPartial` is precisely $E$. All conjuncts hold, with index $K=400000(n+1)^2$. The harmonic term count and each series term count are bounded by this index. The construction is a total finite formula, not a search until success.
+
+**7. A finite head and saturation tail depending only on rank.** For any $r\in\mathbb N$, put
+
+$$
+B_r=2^{\,2^{\,4(2^r+1)}},\qquad K_r=400000(B_r+1)^2.
+$$
+
+For an input $n>5040$ with $\omega(n)\le r$, if $n<B_r$, use Step 6 with the common values $s=100000(B_r+1)^2$ and $K=K_r$. The same error bound remains below $7/100000$. If $n\ge B_r$, take $\Gamma=[0,1]$, $\Lambda=[2^r+1,n]$, and `terms` $=1$. The finite Euler product gives
+
+$$
+\frac{\sigma(n)}n=\prod_{p\mid n}\sum_{j=0}^{v_p(n)}p^{-j}
+\le\prod_{p\mid n}\frac p{p-1}\le2^{\omega(n)}\le2^r.
+$$
+
+This is the existing `factor_repr`/`geomProd_le` saturation argument applied to an arbitrary finite prime support, with no exponent cap. Also $\log2>2/3$ and $\log\log2>-1$, so $\log\log B_r=4(2^r+1)\log2+\log\log2>2^r+1$. The brackets are valid, $\operatorname{expPartial}(0,1)=1$, and $\sigma(n)\le2^rn<n(2^r+1)$ makes the judge succeed. There are no inputs with $r=0$ and $n>5040$; equality $n=B_r$ uses the tail branch. The construction handles the supplied integer directly, without enumerating the integers below $B_r$. Every finite rank is covered. Strict zero-axiom formalization remains `OPEN`, and the four physical zero-fit obligations remain at `0/4`.
+
+[ou-rh-line]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/RHSharpActualEnvelope.lean
+[ou-band]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/EffectivePrimeBandCertificates.lean
+[ou-large]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/RobinEffectiveLargeBand.lean
+[ou-few]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/FewDistinctPrimes.lean
+[ou-eleven]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/ElevenSmooth.lean
+[ou-seven]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/SevenSmooth.lean
+[ou-row01]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/Finite/RobinRow01.lean
+[ou-rows]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/Finite/EffectiveRobinTangentRows.lean
+[ou-interval]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/ActualRobinInterval.lean
+[ou-minimum]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/ActualBalancedExtremizer.lean
+[ou-cutoff]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/ActualBalancedCutoff.lean
+[ou-curvature]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/CurvatureCorrectedArithmeticSurplus.lean
+[ou-ledger]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/CompleteSignedLedger.lean
+[ou-surplus]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/EffectivePrimeSquareSurplus.lean
+[ou-weighted]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean
+[ou-rational]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/GoldenResource/RobinRationalBasis.lean
 
 ## C.2 Bounds for the Brackets and Fourier Sums {#bounds-for-the-brackets-and-fourier-sums}
 
@@ -391,6 +760,40 @@ $$
 $$
 
 First-order terms cancel between symmetric zeros at each height. The inner strip contributes at most a quarter of the real-axis sum of $B$. Integrating $u^2e^{Cnu}$ against the outer tail and multiplying by $n^2$ gives $O(TLw_0)$. Apply this comparison to $B$ first to absorb the inner-strip error, then to the brackets $P^\pm$. The $O(N(T)r/n)$ error in their means and the error from the return to the real axis give the stated bound. [Weighted second moment and Green's identity](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234629760) · [Dyadic height cutoff](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234728563)
+
+**Transverse calibration for linked clocks (hand derivation).** Fix a three-erasure layout and a closed angle box. For every common deficit $0\le\delta\le10^{-8}$, suppose the box has a unique ordinary-station blind point $\theta_0(\delta)$ in its interior, with rank fourteen and an invertible real Jacobian of the readout determinant. The two boxes for the fixed layout in Chapter 7 meet these conditions. Use physical clock angles $h$ measured from the blind point at the current deficit. Let $B(h,\delta)$ be the ordinary-station readout and $p(h,\delta)$ the pole row. Write $t=\eta^2$ and let $\lambda(h,t,\delta)$ be the lowest eigenvalue of $B^*B+t p^*p$. The free minimum in the box lets the clocks vary independently. The linked scan uses a short segment of fixed length along the common-height direction within the same box. Its center moves with the transverse offset $z$, and the blind point lies in the interior of the segment at zero offset. Each scan holds $\delta$ fixed. [Two-box certificate](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7238582634) · [Common-height direction](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
+
+The common spectral gap makes the light-band projections analytic in the clock angles and deficit. Project a fixed local frame onto the light band and multiply it on the right by the inverse square root of its positive Gram matrix to obtain an analytic orthonormal frame. The implicit function theorem gives an analytic blind point as a function of the deficit, with a local extension past each endpoint of the deficit interval. The lowest eigenvalue is simple at the blind point, giving a local analytic branch in $(h,t,\delta)$. Let $u,v$ be unit left and right null vectors at the blind point and set $c_\delta=|pv|>0$. Define $h^{\mathsf T}M_\delta h=|u^*DB[h]v|^2$, with $DB$ evaluated at the blind point. The invertible determinant Jacobian makes $M_\delta$ positive definite because $\operatorname{adj}B$ is a nonzero multiple of $vu^*$. At zero gain the lowest unit eigenvector $v(h)$ can be differentiated with $Dv[h]=-B^+DB[h]v$, where $B^+$ is the Moore–Penrose inverse. Thus $B(h)v(h)=u u^*DB[h]v+O(\|h\|^2)$ and $\lambda(h,0,\delta)=h^{\mathsf T}M_\delta h+O(\|h\|^3)$.
+
+Write the clock angle as $h=zn+yw$, with $w$ the normalized direction of $(\theta_{724}-\theta_{244},\theta_{804}-\theta_{244})$ and $n$ its unit normal. The free stationary point solves $\nabla_h\lambda=0$, and the stationary point at fixed $z$ solves $\partial_y\lambda=0$. At $t=z=0$, their derivatives are $2M_\delta$ and $2w^{\mathsf T}M_\delta w$, respectively. This gives an analytic free angle $h_f(t,\delta)=O(t)$ and analytic scan coordinate $y_s(z,t,\delta)=O(|z|+|t|)$. Outside a neighborhood of the blind point, the zero-gain squared reading in the box has a positive lower bound. Test readings at the blind point and at nearby points on the scan then force both minima into the interior of their respective domains for sufficiently small $z,t$, where they are given by these stationary points. The distance to the box boundary, separation of the lowest root, and smallest eigenvalue of $M_\delta$ all have positive lower bounds on the compact deficit interval. The neighborhoods and remainder bounds can therefore be chosen uniformly.
+
+Set $F(z,t,\delta)=\lambda(zn+y_s w,t,\delta)$ and $z_f=n^{\mathsf T}h_f$. At $z_f$ we have $F_z=0$. Implicit differentiation of the tangential stationarity equation gives $F_{zz}=\lambda_{zz}-\lambda_{zy}^2/\lambda_{yy}$, the Schur complement of the angle Hessian after eliminating the tangential variable. Write $D_\delta=n^{\mathsf T}M_\delta^{-1}n$, so $F_{zz}(0,0,\delta)=2/D_\delta$. Integrating twice in $z$ gives the exact excess in the squared reading
+
+$$
+F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta),
+\qquad
+J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
+$$
+
+The factor $J$ is positive and analytic, with $J(0,0,\delta)=1/D_\delta$. The scan minimum equals the free minimum precisely when the scan segment contains the free minimizing angle. [Positive-block minimization in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b13e90384cc1836301cae0544c606526c03b194d/books/omega-math/en/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
+
+To compute the calibration, write $\lambda=f_0+t f_1+t^2 f_2+O(t^3)$, with $f_0=\lambda(h,0,\delta)$ and $f_1=|p v(h)|^2$. In the shifted matrix $B^*B+t p^*p-\lambda I$, use $v(h)$ as the exterior coordinate and its orthogonal complement as the positive interior block. Schur elimination gives $f_2=-f_1 p_Q K^{-1}p_Q^*$, where $Q=v(h)^\perp$, $p_Q=p|_Q$, and $K=(B^*B-f_0 I)|_Q$. For $h_f=ta+t^2b+O(t^3)$, expansion of the free stationarity equation gives $2M_\delta a=-\nabla f_1$ and $2M_\delta b=-D^3 f_0[a,a,\cdot]/2-D^2 f_1 a-\nabla f_2$, with all derivatives evaluated at the blind point. Let $\alpha(\delta)=n^{\mathsf T}a$ and $\beta(\delta)=n^{\mathsf T}b$. When $z=O(t)$, each minimum squared reading divided by $t$ tends to $c_\delta^2$. Dividing the excess in the squared reading by the sum of the amplitude readings gives the effect of reusing the zero-deficit calibration $z=t\alpha(0)$
+
+$$
+m_s-m_f=\frac{\eta^3}{2c_\delta D_\delta}\bigl(1+O(\eta^2)\bigr)
+\bigl[\alpha(0)-\alpha(\delta)-\eta^2\beta(\delta)+O(\eta^4)\bigr]^2 .
+$$
+
+A fixed deficit that changes $\alpha$ gives a cubic leading term. If $\delta/\eta^2\to\kappa$, the limit after division by $\eta^7$ is $(\kappa\alpha'(0)+\beta(0))^2/(2c_0D_0)$. When $\alpha'(0)\ne0$, the equation $\alpha(0)=z_f(t,\delta)/t$ has a unique analytic branch $\delta_*(t)=-t\beta(0)/\alpha'(0)+O(t^2)$ near the origin. If $-\beta(0)/\alpha'(0)>0$, this branch lies in the allowed deficit interval for sufficiently small positive gain. Integrating the deficit derivative of $\alpha(0)-z_f(t,\delta)/t$ from $\delta_*(t)$ to $\delta$ factors out $\delta-\delta_*(t)$ and leaves an analytic factor equal to $-\alpha'(0)$ at the origin. Along $z=t\alpha(0)$, each minimum squared reading is $t$ times a positive analytic function tending to $c_\delta^2$, so $(m_s+m_f)/\eta$ is also positive and analytic. The amplitude excess is therefore exactly $\eta^3(\delta-\delta_*(\eta^2))^2$ times a positive analytic factor whose value at $(t,\delta)=(0,0)$ is $\alpha'(0)^2/(2c_0D_0)$. Locally, at small positive gain, equality holds only on this branch. At zero gain the reused setting has $z=0$ and both readings vanish at every allowed deficit. The coefficient signs in the two boxes still require interval bounds. The continuous scan requires anchoring the segment at the current blind point and shifting it transversely. Whether discrete zero heights can supply both operations remains open.
+
+Suppose each scan is still anchored at its own blind point, but its offset $z=tX$ must be shared across all allowed deficits. Write $k_\delta=(2c_\delta D_\delta)^{-1/2}$. On any bounded interval of $X$, division of the amplitude excess by $\eta^3$ gives $k_\delta^2(X-\alpha(\delta))^2+O(t)$ uniformly. It suffices to compare $X$ between the extreme values of $z_f(t,\delta)/t$, since each scan excess decreases to its own minimum and then increases. Bounding the square root of the leading term by $R$ requires a common point in the closed intervals $[\alpha(\delta)-R/k_\delta,\alpha(\delta)+R/k_\delta]$. Comparing each left endpoint with every right endpoint gives the smallest radius
+
+$$
+R_*=\max_{\delta,\delta'}
+\frac{|\alpha(\delta)-\alpha(\delta')|}{1/k_\delta+1/k_{\delta'}} .
+$$
+
+If $R_*>0$, a maximizing pair touches at exactly one point, which gives the unique leading-order choice of $X$. If $R_*=0$, the common center gives that choice. The optimal worst-case amplitude excess for a shared offset is therefore $\eta^3 R_*^2+O(\eta^5)$. Reusing the zero-deficit setting $X=\alpha(0)$ gives the leading coefficient $\max_\delta k_\delta^2|\alpha(\delta)-\alpha(0)|^2$. For shrinking deficit intervals $[0,d]$, if $\alpha'(0)\ne0$, the ratio of the two leading coefficients tends to $1/4$. The gain limit is taken first in this comparison. A numerical optimal offset for either box still requires interval bounds.
 
 **Near-minimum windows for the pole-assisted reading (hand derivation).** Return to the [three-erasure layouts in Chapter 7](ch07-chiral-three-generations.md#sec-ch07-spectral-gap). Write $\lambda_\eta(\theta,\delta,M)$ for the minimum squared reading with the pole retained and one ordinary station removed from each of three different cyclic orbits in layout $M$. The inputs are unit vectors in the direct sum of the five light spaces, with a common station and phase reference. The two clock angles are in physical radians. The gain $\eta\in(0,\infty)$ multiplies the pole amplitude, and $\eta=\infty$ restricts the minimization to pole-silent inputs. Let $\Lambda_\eta=\min_{\theta,M}\lambda_\eta(\theta,0,M)$ and choose a minimizing layout $M_*$ and angle pair $\theta_*$. The angular radius and error bounds below are uniform in the gain.
 
