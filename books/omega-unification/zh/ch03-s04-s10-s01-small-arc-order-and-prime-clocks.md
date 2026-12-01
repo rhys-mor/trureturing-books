@@ -133,6 +133,20 @@ $$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qqua
 
 识别隐藏指令词也有可计算的代价。将可选输入的平方范数限制为至多 $2d^2$，则固定高度的最坏识别查询数为 $Q(d)=2^{\omega(d)+1}-1$。对不超过 $H$ 的不同高度等权抽样时，其均值渐近于 $2\sqrt{\log H}/\sqrt{G(2)}$，而 $\log(Q+1)/\log\log H$ 依概率收敛到 $(\log 2)/2$。对原始首段斜率等权抽样时，高度按 $2^{\omega(d)}$ 加权，均值达到 $\log H$ 量级，依概率极限为 $\log 2$。在 $H=10^6$ 时，两种抽样的精确均值分别为 $548675/87881$ 和 $1368649/159139$。[高度分布与识别代价](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327053166) · [整矩阵 Smith 标准形核验](https://github.com/the-omega-institute/trureturing-experiments/blob/b095973581e6dbfee54da7cc80223336884a4eed/experiments/ch39-omega-research/replay/native-axis-order/native-word-family-index.py)
 
+## 哪一条 Hopf 相机轴能从共同最短壳上判定全部后续指令？ {#ou-native-hopf-common-shell}
+
+`MODEL / ARGUED` 取总半角 $\pi/4$，固定已知原始高度 $d$。在 24 个最短共同输入 $x=2d^2u$ 上，按所有整数右指令词的成功与首次失败记录区分，恰有三个执行等价类，对应于 Hurwitz 单位 $u$ 的三个左 $Q_8$ 轨道。固定非零虚轴 $v$，有向图像 $H_v(x)=xv\bar x/N(x)$ 或其无向直线能决定等价类，当且仅当相机轴避开四条体对角线。$Q_8$ 外的单位绕某条体对角线旋转 $120^\circ$ 或 $240^\circ$。在 $d=5$，输入 $50$ 和 $25(1+i+j+k)$ 对 $v=i+j+k$ 给出相同有向图像。对 $A=2+i$ 和 $B=3+j$，它们都能以任一次序走完两次撤销。随后追加同一条 $(1-j)/2$，只有第一个输入能继续。`FORM` 严格 Omega 核检查了两个相机分子、范数以及两种实际执行记录，三个根共涉及 191 个传递声明，公理数为零。`ARGUED` 在标准相机 $v=i$ 下，三条无向坐标轴恰好标出三个执行类。在单位相机轴中，达到最佳值的恰为三个坐标轴及其反向。它们使最小跨类距离达到最大值 $\sqrt2$，其中无向读数取两种符号下较小的距离。因此单位代表元上范数小于 $1/\sqrt2$ 的加性欧氏误差仍容许唯一辨别。[相机分类与严格反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327395759) · [相机分离的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853) · [严格整数步](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/OmegaHurwitzCamera.lean) · [三个重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/ReplayHurwitzCamera.lean)
+
+若高度隐藏，且 $u$ 独立于高度均匀抽取，则对不同高度等权抽样与对原始斜率等权抽样，任意多台归一化相机的联合读数都同分布。整数门 $1/5$ 恰在 $5\mid d$ 时通过，两种制备的极限通过率分别为 $1/5$ 和 $1/3$。 这是因为 $H_v(2d^2u)=uv\bar u$，而标量整数门读出坐标的整除性。[高度与相机观测律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853)
+
+## 一条 Hopf 像的无向直线能恢复未知的有序分割吗？ {#ou-native-hopf-word-shell}
+
+`MODEL / ARGUED` 若输入来自**单条指令词自己的最短壳**，则即使高度未知，标准 Hopf 图像的无向直线也能恢复原始分割和执行次序。令 $t=\cos(2\beta)$、$w=\sin(2\beta)$，其中 $\beta$ 为第二段半角。正序的三个坐标绝对值为 $(t,tw,w^2)$，反序则为 $(t,0,w)$。第一个坐标的绝对值确定 $\beta$，随后便得到 $n/m$。中间坐标恰在反序时为零。在 $A=2+i$、$B=3+j$ 的例子中，两组绝对值分别为 $(4/5,12/25,9/25)$ 与 $(4/5,0,3/5)$。若仅知 $d\le H$，两种次序的投影读数之间最小弦距渐近于 $\sqrt{2/H}$。[隐藏高度、固定整数门与单词重建](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853)
+
+## 在固定有理弧上，哪些整数高度可以达到？ {#ou-native-rational-arc-height-set}
+
+`MODEL / ARGUED` 将总斜率固定为任意既约正有理数 $b/a$，令总半角为 $\arctan(b/a)$，记 $K=a^2+b^2$，取原始首段斜率 $0<n/m<b/a$。其互补段的坐标为 $(am+bn,bm-an)/g$，其中 $g$ 是两个分子的最大公因数。两种乘法次序的平方范数均为 $Kd^2$，整数径向高度为 $d=(m^2+n^2)/g$。记 $\mathcal S$ 为仅含 $1\bmod4$ 素因子的正整数集合。$K$ 为偶数时高度属于 $\mathcal S$，$K$ 为奇数时属于 $\mathcal S\cup2\mathcal S$。截至 $X$，对应集合中至多漏掉 $O_{a,b}(X/(\log X)^{3/4})$ 项。因此 $K$ 为偶数时，不同高度的首项常数与总斜率一相同，$K$ 为奇数时则是其一点五倍。证明选取满足 $g=1$ 的原始高斯整数首段，固定 $K$ 的素因子对应的方向，利用其余素因子的共轭选择进入规定角区。角傅里叶系数的模平方化为 $\cos^2(4\ell e_p\theta_p)$ 的乘积。`CERT` 在总斜率 $1/2$ 处，高度 13 无法达到。截至 $10^4$，大于一的 1630 个允许高度中恰有 1018 个能够达到。误差常数依赖所固定的圆弧。[角区证明与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327331940) · [径向高度精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/rational-arc-height-support.py)
+
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
 `ARGUED / CERT` [正交双段与直达单弧](#ou-small-arc-order-comparison)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
