@@ -69,15 +69,19 @@ $$
 $$F(s)=\prod_{p\equiv1\ (4)}\frac{1+p^{-s}}{1-p^{-s}}
 =\frac{\zeta(s)L(s,\chi_{-4})}{(1+2^{-s})\zeta(2s)}.$$
 
-其在一处的留数为 $1/\pi$。本书钉住了 Lean 定理 `riemannHypothesis` 和 `LFunction_eq_zero_re`。由这两条定理，每个非平凡 ζ 零点 $\rho$ 对应的 $s=\rho/2$ 处分子的两个因子都非零。每个这样的点都是同重数的极点。限定到某个六素数观测等价类，相当于固定 $v_5(d)$ 和 $v_{13}(d)$，给含形式常数项的级数 $F$ 乘上两个在 $\operatorname{Re}s>0$ 无零点的局部因子。计算实际内点时，恰在 $(0,0)$ 类须从乘积减去形式项 $1$。由完整类内计数得到的延拓保留全部这些极点。有限直方图给出的是整的 Dirichlet 多项式。令 $A(H)$ 为 $d\le H$ 的内点首段斜率数，仅用第一个半零点就得到
+其在一处的留数为 $1/\pi$。本书钉住了 Lean 定理 `riemannHypothesis` 和 `LFunction_eq_zero_re`。由这两条定理，每个非平凡 ζ 零点 $\rho$ 对应的 $s=\rho/2$ 处分子的两个因子都非零。每个这样的点都是同重数的极点。限定到某个六素数观测等价类，相当于固定 $v_5(d)$ 和 $v_{13}(d)$，给含形式常数项的级数 $F$ 乘上两个在 $\operatorname{Re}s>0$ 无零点的局部因子。计算实际内点时，恰在 $(0,0)$ 类须从乘积减去形式项 $1$。由完整类内计数得到的延拓保留全部这些极点。有限直方图给出的是整的 Dirichlet 多项式。
+
+`CERT` 首个半零点的留数区间给出下式的数值界。令 $A(H)$ 为 $d\le H$ 的内点首段斜率数，仅用第一个半零点就得到
 
 $$\limsup_{H\to\infty}\frac{|A(H)-H/\pi|}{H^{1/4}}>0.12418987072.$$
 
 [极点重数、冻结输入及留数区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324414585) · [首个留数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/critical-height-zeta.py) · [Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L18) · [量词](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH/Statements.lean#L17) · [书仓锁定记录](https://github.com/the-omega-institute/trureturing-books/blob/c4f522f58fd9ae02cc5f09c52de82b923bfab24b/trureturing.lock.json)
 
-将前六对零点用于非负余弦乘积，能进一步控制不带角权的计数在两个方向上的偏差。令 $E(H)=A(H)-H/\pi$，则 $E(H)/H^{1/4}$ 的上极限至少为 $0.36611966299$，下极限至多为 $-0.36611966299$。区间计算逐一排除了相差一个符号视为同一频率的全部 358 个混合频率上的共振。 [六频率证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324414585) · [带符号频率核验](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/six-height-oscillations.py)
+`ARGUED` 取前六对零点组成非负余弦乘积，可对不带角权的计数分别给出正向与负向的偏差界。`CERT` 令 $E(H)=A(H)-H/\pi$，则 $E(H)/H^{1/4}$ 的上极限至少为 $0.36611966299$，下极限至多为 $-0.36611966299$。区间计算逐一排除了相差一个符号视为同一频率的全部 358 个混合频率上的共振。 [六频率证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324503263) · [带符号频率核验](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/six-height-oscillations.py)
 
-测量角度的 $\cos(8\theta)$ 时，分子变为高斯 Hecke 特征 $(z/|z|)^8$ 的 $L$ 函数。调和 theta 计算核准它在前六个 ζ 半零点处非零。令 $W(H)$ 为对所有高度至多 $H$ 的原始内点斜率求和所得的 $\cos(8\arctan(n/m))$ 总量。则 $\limsup_{H\to\infty} W(H)/H^{1/4}\ge 0.26244541460$，且 $\liminf_{H\to\infty} W(H)/H^{1/4}\le-0.26244541460$。对这一角度测量，其余半零点处是否发生抵消仍待判定。固定原始有理角 $v$、方向一侧及在 5、13 处任意给定的一对非负赋值。在该侧取具有这对赋值且满足 $d(w)\le H$ 的其他斜率 $w$。保持上述选择固定并令 $H\to\infty$，最小角距 $\Delta_H$ 满足 $\sin\Delta_H\sim1/\sqrt{2d(v)H}$。因此局部间距可恢复原角所对应的反序执行阈值。[高斯 theta、六个核验频率与极小弧间距](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324429311) · [高斯角谐波](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/height-angle-theta.py)
+测量角度的 $\cos(8\theta)$ 时，分子变为高斯 Hecke 特征 $(z/|z|)^8$ 的 $L$ 函数。`CERT` 调和 theta 计算核准它在前六个 ζ 半零点处非零。令 $W(H)$ 为对所有高度至多 $H$ 的原始内点斜率求和所得的 $\cos(8\arctan(n/m))$ 总量。则 $\limsup_{H\to\infty} W(H)/H^{1/4}\ge 0.26244541460$，且 $\liminf_{H\to\infty} W(H)/H^{1/4}\le-0.26244541460$。`OPEN` 对这一角度测量，其余半零点处是否发生抵消仍待判定。
+
+`ARGUED` 固定原始有理角 $v$、方向一侧及在 5、13 处任意给定的一对非负赋值。在该侧取具有这对赋值且满足 $d(w)\le H$ 的其他斜率 $w$。保持上述选择固定并令 $H\to\infty$，最小角距 $\Delta_H$ 满足 $\sin\Delta_H\sim1/\sqrt{2d(v)H}$。因此局部间距可恢复原角所对应的反序执行阈值。[高斯 theta、六个核验频率与极小弧间距](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324429311) · [高斯角谐波](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/height-angle-theta.py)
 
 ## 计入射线的每个正向整数代表后会怎样？ {#ou-native-ray-dilation-spectrum}
 
@@ -88,6 +92,7 @@ $$\limsup_{H\to\infty}\frac{|A(H)-H/\pi|}{H^{1/4}}>0.12418987072.$$
 $$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qquad L=\prod_{p\mid30030}p^{k_p}.$$
 
 此处取由 $\operatorname{Re}s>1$ 延拓所得的亚纯函数商，零点出现在 $\rho$ 本身。其延拓在 $0<\operatorname{Re}s<1$ 内的零点恰为全部非平凡 ζ 零点，且重数相同。这个枚举恒等式独立于对零点位置的判定。若最小原始高度为 $d_0$，截至 $H$ 的两份精确重数直方图所能恢复的共同放大系数范围恰到 $\lfloor H/d_0\rfloor$。[两个计数之商、个体反例与有限反演边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324933632)
+
 
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
