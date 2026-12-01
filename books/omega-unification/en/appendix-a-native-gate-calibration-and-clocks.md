@@ -201,6 +201,23 @@ Equal weights on any $k$ distinct registrations attain this coefficient. With fo
 
 Square the fidelity after one random registration and then take its expectation. With four equally weighted registrations this second moment still differs from $5/32$ by $(3/32)\mathbb E[\chi_4(r)]$. To give both uniform-registration moments for every address law, all seven nonprincipal character expectations of the registration law must vanish, since the two moments together contain all seven modes. Character inversion then requires equal weights on all eight units modulo $16$. Multiplication here changes the gate address selected by an arithmetic sample. Both moments refer to the address statistics on the identity seed. [Sharp bounds for registration averaging and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
 
+### Joint registration for signed scalar and squared fidelity {#ou-native-joint-registration-averaging}
+
+On the identity seed the signed scalar part $\sigma=1-d_H/2$ is $1/2$ on the one-line-change shell and $-1/2$ on the three-line-change shell. Squared fidelity $\kappa=\sigma^2$ agrees on these two shells. Use the same independent registration $r\mapsto5^jr$ and put $e_j=\nu_j-1/4$. After averaging over the registration and subtracting the uniform baseline $(1/4,1/4)$, the two readouts $(\sigma,\kappa)$ give $(e_j,e_j)$ at $5^{-j}$ and $(-e_j,0)$ at $3\cdot5^{-j}$.
+
+Both columns are orthogonal to the principal character and $\chi_4$. Write $D^2=(\sum_j\nu_j^2-1/4)/8$. The Gram matrix in the uniform inner product and its largest eigenvalue are
+
+$$
+D^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+\lambda_{\max}=D^2\frac{3+\sqrt5}{2}.
+$$
+
+The Euclidean norm of the joint mean error is at most $\tfrac{1+\sqrt5}{2}D\mathcal E$, with $\mathcal E$ the same norm of the six character expectations. The address law with probabilities $(1+\varepsilon f(r))/8$ attains equality. Here $f$ is the real linear readout in the top eigenvalue direction and $\varepsilon$ is nonzero and small enough to keep the probabilities nonnegative. With at most $k$ registrations for $1\le k\le4$, equal weights on any $k$ distinct registrations give the minimum $D=\sqrt{(4-k)/(32k)}$.
+
+For $X>3$, weight odd prime powers $m\le X$ by $\Lambda(m)(1-m/X)$ and normalize. The six modes lie in the nonprincipal spectrum modulo $128$, so $\mathcal E\le E_X=O(X^{-1/2})$. The earlier estimate uses Ethan S. Lee’s integrated explicit formula in §4 before equation (22). Frozen classical RH controls the principal zeta term and frozen Dirichlet GRH controls the nonprincipal terms. [Smoothed weights and their remainder bounds](https://github.com/the-omega-institute/trureturing-books/blob/c52de86154cad97450819d0bf852782fa3c80bbf/books/omega-unification/en/appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
+
+When the address law is known, write $M=\mu(K)$, $x_j=\mu(5^{-j})-M/4$ and $y_j=\mu(3\cdot5^{-j})-(1-M)/4$. The four pure-registration deviations $(x_j-y_j,x_j)$ average to zero with equal weights. By planar convexity, at most three registrations balance both readouts. For $M=1/2$, take $64x=(3,-1,-1,-1)$ and $64y=(1,2,-2,-1)$. All eight probabilities are positive and no two deviation vectors are collinear. This law needs at least three registrations, and weights $(4,5,7,0)/16$ give exact balance. [Sharp joint mean bound and three-registration witness](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
+
 ## Accumulated error and path time
 
 ### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
@@ -635,6 +652,31 @@ If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $
 Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
 
 To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+
+## Sampling proper time with bounded acceleration {#ou-two-axis-proper-time-acceleration}
+
+`ARGUED` Use exact samples of two nonparallel oriented Hopf axes, a known signed starting spinor, a fixed laboratory duration $L$ and a speed cap $0<v<1$. In the unit spherical spatial factor, let the ambient velocity be absolutely continuous with acceleration of norm at most $A$. If the maximum sample interval $\Delta$ obeys $v\Delta<\pi/2$, the nearer lift gives the signed spinor at each sample. Write $d_j$ for the spherical distance over a sample interval of duration $\Delta_j$. The geodesic estimate satisfies
+
+$$
+0\le \sum_j\sqrt{\Delta_j^2-d_j^2}-\tau(q)
+\le \frac{A^2 L\Delta^2}{24(1-v^2)^{3/2}} .
+$$
+
+In a gap of duration $h$, the spherical endpoint distance is at least the Euclidean chord $h|\bar u|$, where $\bar u$ is the mean ambient velocity. The Hessian bound for $\sqrt{1-|u|^2}$ then controls the error by $\int|u-\bar u|^2/[2(1-v^2)^{3/2}]$. The velocity variance is at most $A^2h^3/12$ because $|u(s)-u(t)|\le A|s-t|$. Cumulative errors give the bound. The estimator uses separate shortest arcs between the samples. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302849227)
+
+When all signed samples coincide on a uniform mesh of spacing $h$ and endpoint velocities are free, the largest proper-time deficit from rest is $A^2Lh^2/24+O(h^4)$. In each gap the mean velocity is zero, so the variance bound and $|u|\le Ah/2$ give the upper coefficient. For attainment at leading order, move on a fixed great circle with angular velocity $(-1)^jA_h(t-T_{j-1}-h/2)$ in gap $j$, where $A_h=A/\sqrt{1+A^2h^4/16}$. This ramp integrates to zero and matches endpoint velocities across the joins. The ambient acceleration squared is at most $A_h^2+A_h^4h^4/16\le A^2$. Integrating the squared speed gives $A_h^2Lh^2/12$, yielding the sharp proper-time coefficient. [Sharp coefficient and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302901744)
+
+### Moving geodesic samples {#ou-two-axis-proper-time-moving-samples}
+
+`ARGUED` For a gap of duration $h$, put $s=d/h$, with $d$ the signed endpoint distance. The loss from the geodesic estimate is bounded by
+
+$$
+\frac{A^2-s^4}{24(1-s^2)^{3/2}}h^3+O_{A,v}(h^4).
+$$
+
+In normal coordinates based at the first spinor, the deviation of the velocity from the radial direction is $O_{A,v}(h)$ and the transverse metric differs from the identity by $O_v(h^2)$. Hence the squared-speed correction is $O_{A,v}(h^4)$. The ambient normal acceleration already has squared norm $|\dot q|^4=s^4+O_{A,v}(h)$. The remaining acceleration bound gives the variance coefficient $A^2-s^4$. The Hessian norm at the mean speed is $(1-s^2)^{-3/2}$.
+
+For samples a uniform time $h$ apart on a fixed constant-speed great circle, the resulting leading cumulative coefficient is sharp when $0<s<v$ and $s^2<A$. Add the alternating ramps to the angular speed $s$ with slope magnitude $B_h=\sqrt{A^2-(s+Bh/2)^4}$, where $B=\sqrt{A^2-s^4}$. They preserve every signed sample and match velocities across joins. The radial and tangential acceleration squares satisfy the budget, and their proper-time loss is $(A^2-s^4)Lh^2/[24(1-s^2)^{3/2}]+O(h^3)$. At $s=\sqrt A$ feasibility forces uniform shortest motion. [Moving samples and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7303135222)
 
 ## Spatial curvature from frame comparisons
 
