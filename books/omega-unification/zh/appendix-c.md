@@ -48,7 +48,7 @@ $$
 
 余项可从分部求和直接估计。置 $g_t(y)=(1-\cos(ty))/(1+y^2)$。正零点计数与固定 $e^h$ 的余弦扭曲计数，在减去各自连续主项后，累积误差分别为 $O(\log(2+y))$、$O_h(\log^2(2+y))$。在 $1\le y\le1/t$ 上有 $|g_t^\prime(y)|\ll t^2/y$，再往上有 $|g_t^\prime(y)|\ll t/y^2+1/y^3$。将两段各与累积误差相乘求积，总误差为 $O_h(t^2\log^3(2/t))$。平滑主项中把分母换为 $y^2$ 并向零延拓只增添 $O_h(t^2)$；令 $u=ty$ 后，$(1-\cos u)/u^2$ 的积分为 $\pi/2$，乘 $\log u$ 后积分为 $(1-\gamma_{\rm E})\pi/2$。[固定频率的陆道公式](https://doi.org/10.1007/BF02418819)
 
-取 $W_h(t)=\log2/(2S_h(t)-1)$，代入便有 $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$。同时用两个固定窗宽 $h,k$ 读同一只趋零的钟，$W_h-W_k$ 的极限正是两个素数幂系数之差，两窗的活跃比例可分别变化。以 $e^k=6$ 为参考时 $\Lambda(6)=0$。若分别用钟，$t_h/t_k\to c>0$ 会给极限加上 $-\log c$。这里的 $q_1,q_2$ 是总体概率，实验还要分辨非零的 $|q_1-a|$。由 $S_h$ 到 $W_h$ 的局部误差放大因子为 $2\log2/(2S_h-1)^2$，随 $t\downarrow0$ 渐近于 $2\log^2(1/t)/\log2$。[陆道渐近、素数侧数值核对与误差放大](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)
+取 $W_h(t)=\log2/(2S_h(t)-1)$，代入便有 $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$。同时用两个固定窗宽 $h,k$ 读同一只趋零的钟，$W_h-W_k$ 的极限正是两个素数幂系数之差，两窗的活跃比例可分别变化。以 $e^k=6$ 为参考时 $\Lambda(6)=0$。若分别用钟，$t_h/t_k\to c>0$ 会给极限加上 $-\log c$。这里的 $q_1,q_2$ 是总体概率，实验还要分辨非零的 $|q_1-a|$。由 $S_h$ 到 $W_h$ 的局部误差放大因子为 $2\log2/(2S_h-1)^2$，随 $t\downarrow0$ 渐近于 $2\log^2(1/t)/\log2$。[陆道渐近、素数侧数值核对与误差放大](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)若按素数相位筛选高度，普通与平方费耶尔快门给出相同的时钟主项，普通快门还留下一个与 $\log\log T/\log T$ 成正比的修正。[分倍频程的快门计算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters)
 
 <a id="ou-overlapping-prime-power-windows"></a>
 
@@ -206,6 +206,34 @@ $$
 \Delta_{\rm pair}=\max\{R_Q(-s_d)-R_Q(-s_f),\,R_Q(s_f)-R_Q(s_d)\}.
 $$
 两项得分的误差均严格小于 $\Delta_{\rm pair}/2$ 时可保证判别，达到一半时最近读数对的中点可共报。由 $s_f-s_d=2\cos(m/2)\sin(G/2)$，这一距离为 $cG$ 量级。取两项的较大值也能得到同阶的反射不变标量读数，该标量在零角处有尖点。 [端点与误差阈值的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299285412)
+
+<a id="ou-fold-hopf-line-phase"></a>
+
+**用单个霍普夫探针区分三类折线登记角（手工推导）。** 在实单位四元数模型中，相对于共同的直达参照 $q_D$，登记角 $\psi$ 对应旋子 $q_D e^{i\psi/2}$。保留前述三个连续角度带。对探针轴 $n$ 记 $z=(i\cdot n)^2$，两霍普夫向量的内积为 $z+(1-z)\cos(\psi-\psi')$。异类登记角之差的绝对值遍历 $[G,D+\eta]\cup[2u,2D]$，其余弦最大、最小值分别为 $A=\cos G$、$B=\cos(\min\{2D,\pi\})$。这里 $2u<\pi$，而 $2D+G<2\pi$ 保证余弦在越过 $\pi$ 后回升也至多到达 $\cos G$。
+
+对有向向量，最小球面角为 $\arccos(z+(1-z)A)$，其最大值在 $z=0$ 处等于 $G$。对无向直线，最小锐角距离为 $\arccos\max\{|z+(1-z)A|,|z+(1-z)B|\}$。若 $-B\le A$，垂直设置 $z=0$ 也达到 $G$。若 $-B>A$，两个绝对值在下式所给的设置处配平，得到最大间距
+$$
+z_*=\frac{-A-B}{2-A-B},\qquad d_*=\arccos\frac{A-B}{2-A-B}.
+$$
+这些最小间距都能在实角度带内达到。独立角度误差严格小于对应最小间距的一半即可保证判别，达到一半时，实报告空间中的测地中点可由两类共报。
+
+先施加原生双侧门再读坐标轴 $i$，等于在施门前读轴 $\bar R iR$，再由左因子统一旋转。右因子带符号地置换坐标轴，所以门字也只给出 $z=0$ 或 $z=1$。垂直设置达到有向读数的最大间距。当 $D\ge\pi/2$ 时，垂直探针在 $\psi=\pm\pi/2$ 读到同一条直线，平行探针的读数恒定。此时实模型中可自由标定的斜轴达到 $d_*=2\arctan(\sin(G/2))$。 [原生双侧门与霍普夫模型](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
+对 $0<z<1$，选取满足 $i\cdot n>0$ 的轴代表。在由登记纤维轴、探针横向分量及其四分之一转向构成的标架中，有向量坐标为 $(\sqrt z,\sqrt{1-z}\cos\psi,\sqrt{1-z}\sin\psi)$。对应的直线投影矩阵 $P$ 满足 $P_{31}=\sqrt{z(1-z)}\sin\psi$。若直线角度误差至多为 $\epsilon\in[0,\pi/2]$，则 $P$ 的算子范数误差至多为 $\sin\epsilon$。将该矩阵元除以 $\sqrt{z(1-z)}$、裁到 $[-1,1]$ 再应用 $R_Q$，得分误差至多为 $3c\sin\epsilon/\sqrt{z(1-z)}$。当 $D\ge\pi/2$ 时，$\psi=\pm\pi/2$ 的两条直线表明，精确恢复该得分的任何映射在投影矩阵范数下的利普希茨常数至少为 $c/\sqrt{z(1-z)}$。在最佳斜轴上，归一化得分的误差增益为 $1/G$ 量级，而直线报告的原始间距为 $G$ 量级。素数得分使用经典 RH 的冻结定理。探针标定与共同的旋子提升由几何模型给定。 [完整推导、有理相位适用域与出处](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299647236)
+
+<a id="ou-fold-hopf-sine-budget"></a>
+
+**给定正弦恢复误差增益时的探针设置（手工推导）。** 在 $D\ge\pi/2$ 的实模型中，恢复 $\sin\psi$ 的最小利普希茨常数恰为 $1/\sqrt{z(1-z)}$。上界来自投影矩阵元及裁剪，下界来自相同的两条折线，其正弦值之差为 $2$。若要求该常数至多为 $K$，须有 $K\ge2$，且 $z$ 位于 $[z_-,1-z_-]$，其中 $z_-=(1-\sqrt{1-4/K^2})/2$。直线间距随 $z$ 增长至 $z_*$ 后下降。由于 $z_*<1/3$，约束下的最优设置和间距为
+$$
+z_K=\max\{z_*,z_-\},\qquad d_K=\arccos\bigl(\cos G+z_K(1-\cos G)\bigr).
+$$
+当 $K=2$ 时取 $z=1/2$，得到直线间距 $2\arcsin(\sin(G/2)/\sqrt2)$，仍与 $G$ 同阶。若采用有理单位轴 $(3i+4j)/5$，则 $z=9/25$，正弦恢复常数为 $25/12$，直线间距为 $2\arcsin((4/5)\sin(G/2))$。该设置下素数得分的利普希茨常数至多为 $25c/4$。这两个设置的得分误差增益都有与角度带间隙 $G$ 无关的界。 [约束最优性及有理探针的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299843480)
+
+<a id="ou-fold-native-line-signed-score"></a>
+
+**原生线报告与补充取向得分（手工推导）。** 两根不同坐标轴的无向霍普夫读数决定第三根。相同读数的相对旋子带符号地保持三根坐标轴，故所有坐标读数的纤维是 $qQ_8$，其中 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。原生门字只置换这些轴并统一旋转输出，两条在该纤维内的输入即使按既有读数自适应选门也会逐步共报。在登记纤维上，这恰好识别模 $\pi$ 同余的角。当 $D\ge\pi/2$，两条折线在 $\psi=\pm\pi/2$ 共报。
+
+在实模型中，先测横向霍普夫向量 $v$ 的直线，设角度误差上界为 $\epsilon\in[0,\pi/2]$。取报告直线的单位代表 $w$，以共用标架中的有符号内积 $v\cdot w$ 标定第二次素数得分，设其绝对误差至多为 $\delta$。两类符号的最近得分为 $R_Q(\pm\cos\epsilon)$，用两者的中点作阈值即可给直线定向。两次报告能保证判别的充要条件是 $\epsilon<G/2$ 且 $\delta<[R_Q(\cos\epsilon)-R_Q(-\cos\epsilon)]/2$。达到角度界时，$\eta,u$ 对应的向量中点给出同一条线和相同得分。达到得分界时，$\pm\pi/2$ 两向量共报一条偏转 $\epsilon$ 的线，并共报两得分的中点。第二次测量要求能对所选的实内积标定时延。 [纤维、误差阈值与等号见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300193677)
 
 **同一高度带上的矩形窗与三角窗（手工推导）。** 在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
