@@ -61,6 +61,16 @@ $$
 $$
 由有限程与谱隙界，积分围道上的预解式核具有共同的指数衰减界。将 $\partial_tH$ 分成局部项并对围道投影求导。对流有贡献的迹经过 $e$ 邻域的支集；再对 $f$ 求导后还必须经过 $f$ 邻域的支集。保留一部分指数衰减后，对所有中间站点求和只引入体积无关常数，因为在周期四维网格上，对 $\eta>0$ 有 $\sup_x\sum_y e^{-\eta d(x,y)}$ 一致有界。局部混合插入仅在两站点距离有界时同时标记两者。由此得到的值界与分离导数界可通过固定有限步传递。每条细链只使用原始边的有界邻域，每条原始边影响的后代链数也有界，故链式法则保持拉回目标流的相应估计。因此 $S<\epsilon$ 上的一致局域测度可推广至 $S<s$，常数依赖于两个阈值。[固定正阈值之间的局域传递](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886961)
 
+普通相位还有一个只涉及曲率和环路和乐的充分判据。记 $i:X\hookrightarrow M=G^{\mathcal E}$ 为弱场真空域到全链乘积的包含映射。设实 Kato 曲率可延拓为 $M$ 上光滑闭形式 $\widetilde F$，在所有二维循环上的周期均为零，并有一致估计 $|\widetilde F_{ef}|\le Ce^{-\lambda d(e,f)}$、$|D_h\widetilde F_{ef}|\le Ce^{-\lambda\tau(e,f,h)}$，其中 $\tau$ 为连接相应支集的最短树长。还要求每个在 $M$ 中为二链 $\Sigma$ 之边界的 $X$ 中循环 $c$，满足 $\mathrm{Hol}_\nabla(c)=\exp(-i\int_\Sigma\widetilde F)$。
+
+在 $M$ 的独立**链**左平移上作 Haar 平均。取 $g_e$ 的有界可测对数 $Z_e$，令 $g_t=(e^{tZ_e})_e$、$V_Z(U)_e=Z_eU_e$。由 Cartan 公式，
+$$
+ B=\int_M\int_0^1 L_{g_t}^*\iota_{V_Z}\widetilde F\,dt\,dg,\qquad dB=\overline F-\widetilde F,\qquad \overline F=\int_M L_g^*\widetilde F\,dg .
+$$
+对缩并的链求和后，二点指数界给出 $B_e$ 的值界。分离导数对树长指数求和后仍有指数为 $\lambda/2$ 的二点界。由周期假设，$\widetilde F$ 恰当；平均其任意原始形式可知 $\overline F$ 有左不变原始形式。在不变一形式上，李代数微分由括号给出。不同边的因子对易，故只余单边项。在每个固定李代数副本上，对核的补空间取此微分的逆，得到 $\overline F$ 的有界单边原始形式 $\beta$。于是 $a_0=\beta-B$ 是 $\widetilde F$ 的一致局域原始形式。
+
+由填充假设，$X$ 上的平坦差特征标 $\mathrm{Hol}_\nabla(c)\exp(i\int_c a_0)$ 经过 $i_*H_1(X;\mathbb Z)\subset H_1(M;\mathbb Z)=\mathbb Z^{\mathcal E}$ 分解。在 Smith 坐标下取圆群的根即可将它延拓至整个自由格。其逆特征标可由 $\sum_e b_e\,d\arg\det C(U_e)$ 的积分表示，其中在原边基中选取相位可令各 $|b_e|\le1/2$。把此有界单边形式加到 $a_0$ 后即有全部所需周期；对所得平坦联络作平行传输给出普通截面，再用上文各**站点**独立的平均即得规范等变截面。整个弱场分支上具有上述一致估计与填充和乐的闭延拓仍待构造。[曲率延拓与和乐判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303243238)
+
 用三条链绕过一条边，可以从规范场本身构造参考测度。取第一轴长度为偶数的矩形周期格，沿用质量 $-1$ 的整代 Wilson 核和共同实自旋边界。保留第一方向的所有链及偶层出发的横向链。对奇层出发的横向链 $(x,j)$，令 $a=x-\hat 1$，取
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
