@@ -141,6 +141,8 @@ If the height is hidden and $u$ is uniform independently of it, every collection
 
 ## Can one Hopf line recover an unknown ordered split? {#ou-native-hopf-word-shell}
 
+Fix total half-angle $\pi/4$. Let $0<\alpha<\pi/4$ be the angle of the primitive first leg and $\beta=\pi/4-\alpha$ that of the second leg.
+
 `MODEL / ARGUED` Draw an input from the shortest shell of **one individual word**. Even at unknown height, the standard projective Hopf direction recovers the primitive split and its order. Write $t=\cos(2\beta)$ and $w=\sin(2\beta)$ for the second-leg half-angle $\beta$. The absolute coordinate triples are $(t,tw,w^2)$ for the forward word and $(t,0,w)$ for the reverse. The absolute first coordinate fixes $\beta$ and then $n/m$. The middle coordinate vanishes exactly in reverse order. For $A=2+i$, $B=3+j$, the triples are $(4/5,12/25,9/25)$ and $(4/5,0,3/5)$. With only $d\le H$ specified, the least cross-order chord distance between the projective readings is asymptotic to $\sqrt{2/H}$. [Height blindness, fixed integer guard and individual-word reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853)
 
 ## Which integer heights occur on a fixed rational arc? {#ou-native-rational-arc-height-set}

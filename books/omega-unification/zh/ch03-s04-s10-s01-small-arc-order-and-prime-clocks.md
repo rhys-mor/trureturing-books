@@ -141,6 +141,8 @@ $$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qqua
 
 ## 一条 Hopf 像的无向直线能恢复未知的有序分割吗？ {#ou-native-hopf-word-shell}
 
+固定总半角 $\pi/4$。取原始首段角 $0<\alpha<\pi/4$，互补的第二段角为 $\beta=\pi/4-\alpha$。
+
 `MODEL / ARGUED` 若输入来自**单条指令词自己的最短壳**，则即使高度未知，标准 Hopf 图像的无向直线也能恢复原始分割和执行次序。令 $t=\cos(2\beta)$、$w=\sin(2\beta)$，其中 $\beta$ 为第二段半角。正序的三个坐标绝对值为 $(t,tw,w^2)$，反序则为 $(t,0,w)$。第一个坐标的绝对值确定 $\beta$，随后便得到 $n/m$。中间坐标恰在反序时为零。在 $A=2+i$、$B=3+j$ 的例子中，两组绝对值分别为 $(4/5,12/25,9/25)$ 与 $(4/5,0,3/5)$。若仅知 $d\le H$，两种次序的投影读数之间最小弦距渐近于 $\sqrt{2/H}$。[隐藏高度、固定整数门与单词重建](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853)
 
 ## 在固定有理弧上，哪些整数高度可以达到？ {#ou-native-rational-arc-height-set}
