@@ -53,6 +53,14 @@ $$
 
 这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
 
+回到完整路线，可以直接用途中钟读数比较两条弧。把每条路线的圆球恒速钟除以自身总时长，在同一归一平面弧长进度 $x$ 处取站。外半圆读 $x$，完整 S 弧读 $G(x)$。记 $u=3-2\sqrt2$。单内臂归一钟的导数 $2\sqrt2/(3-\cos\pi x)$ 是参数 $u$ 的 Poisson 核。将它的余弦级数逐项积分，按中心反演拼接两内臂，得到
+
+$$
+f(x)=G(x)-x=\frac1\pi\sum_{n\ge1}\frac{(-u)^n}{n}\sin(2\pi nx).
+$$
+
+因 $f(1-x)=-f(x)$，沿平面弧长均匀取站，两路的平均钟读数完全相同。换一个可由素数实现的取站规则。对同一枚正零点取 $U_p=\{\gamma\log p/(2\pi)\}$，其中花括号取小数部分，用 $U_2,U_3$ 的较大值作站点。由 [@thm-ou-ch03-imported-rh] 和固定频率 Landau 公式，两相位在总体极限上均匀覆盖单位正方形，所选站点的密度为 $2x$。两路平均钟差随之变为 $\Delta=-\operatorname{Li}_2(-u)/\pi^2\approx0.01669022$。若每路平均读数容许闭误差半宽 $\epsilon$，则 $\epsilon<\Delta/2$ 时两路可分，在边界可共报中点。前 $2048$ 个正零点在这套接线上给出平均钟差 $0.01896475$。两钟都已按各路总时长归一，比较有单位的飞行时间还需恢复速度与长度。[镜像抵消、正权积分与逐零点读数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7328852139)
+
 ### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
