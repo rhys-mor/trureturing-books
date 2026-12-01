@@ -551,6 +551,37 @@ $$
 
 This bound uses the exchange after subtracting the contact term and holds on the entire two-phase torus. Both readings vanish exactly when both phases return to their calibrated values. Along the original one-parameter family of arc heights, the phase slopes have an irrational ratio, so the simultaneous return occurs only at the calibrated height. At any single finite $x\ge0$, the calibrated zero of the complex exchange has positive real Jacobian determinant and local winding number $+1$. If this were the only zero, removing a small disk around it would leave $T/|T|$ defined on the entire punctured torus. Stokes’ theorem would give zero winding along its boundary, while the local winding at the calibration gives $-1$ in the boundary orientation. A single frequency therefore has another zero-response background when the two phases vary independently. The derivation and interval certificates concern the specified auxiliary source. The physical baryon current and its contact term still require the master partition function. [Original arc connection](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261266019) · [Two-frequency separation and single-frequency blind points](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261365942)
 
+## One unitary for five distinct targets {#ou-five-target-common-unitary}
+
+Fix the positive ordinate $g=\gamma_{8359}$, use the fixed pole-gauge phases on the nineteen-site shell, and soften the three specified spokes by $\delta=(23/25)2^{-20}/(g^2+1/4+30+2/15)$. For each charge $j\in\{1,2,-4,-3,6\}$ the one-step projector $P_j$ selects the three smallest magnetic-Laplacian eigenvalues $\lambda$. The two-step target projector $Q_j$ selects the three modes with smallest $\lambda|\lambda-(15-\delta/3)|$. Each of the five $Q_j$ is determined by the matrix of its own charge. The optimal worst-case leakage for a common unitary is
+
+$$
+L_5=\min_{U\in U(19)}\max_j\|(I-Q_j)UP_j\|_{\rm op}^2 .
+$$
+
+**Why does the fourth charge already increase the leakage?** Measure the distance between equal-dimensional spaces by their largest principal angle. Write $\theta,\phi$ for the distances between the two source spaces and the two target spaces of charges $1,2$, respectively, and put $\rho=(\phi-\theta)/2$. The sharp value for charges $1,2,-4$ is $L_3=\sin^2\rho$. For each pair the largest principal angle occurs only in the trivial cyclic character, on unique principal lines. For the sources and targets separately, choose matched principal vectors with positive inner product and normalize their sum and difference to obtain orthonormal two-frames $F,B$. [Sharp three-charge value and shell calibration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+
+Suppose the three-charge optimum is attained. Start from the extreme principal vector in $Q_1$, project successively onto $UP_1,UP_2,Q_2$ and normalize. The sum of the line angles is at most $\rho+\theta+\rho=\phi$ and at least $\phi$. With adjacent inner products phased positive, all three segments follow the shortest arc between the matched target vectors. The middle projection attains the simple largest principal angle, forcing $UF$ to equal $B$ up to a common phase. This argument applies to every common unitary.
+
+Let $u,v$ be the unit source and target vectors of charge $-3$ in the trivial cyclic character. Set $a=F^*u,\ b=B^*v,\ r=\sqrt{1-\|a\|^2},\ s=\sqrt{1-\|b\|^2},\ h=|b^*a|$. For any unit vector in $Q_{-3}$, let $x$ be the magnitude of its component on $v$. The other two character components are orthogonal to $B$. With the two frames aligned, the success amplitude from $u$ into the entire three-dimensional target is bounded above by
+
+$$
+\max_{0\le x\le1}\bigl[hx+r\sqrt{1-(1-s^2)x^2}\bigr]
+=h+rs<0.724951 .
+$$
+
+The function in brackets is concave and has positive derivative at the right endpoint. The required amplitude is $\cos\rho>0.73556$, already out of reach for charge $-3$.
+
+**A numerical lower bound on the separation.** Suppose the largest angle for each charge is at most $\rho+d$, where $d=3\times10^{-12}$. Compare the same chain of projections to the shortest arc. Let $g_c$ be the absolute gap between the smallest and next smallest squared principal cosine of the source pair. The endpoint is within $2\sqrt{d/\cos\phi}$ of its ideal position. For the two interior points, sine interpolation and the Lipschitz bound on cosine give error $e_y=\sqrt{4d/\sin\phi}+2\sqrt{d/\cos\phi}/\sin\phi$. The principal cosine gap places the first intermediate vector pulled back to the source within $e_p=\sqrt{4d/g_c}$ of a phase-aligned extreme principal vector. The error after projection and normalization in the second source space is at most $2e_p/\cos\theta$, with the same phase for both columns. The two source columns have smallest singular value $\sqrt{1-\cos\theta}$, so after phase alignment the operator norm of the frame error is bounded by
+
+$$
+E=\sqrt{2/(1-\cos\theta)}\,(2e_p/\cos\theta+e_y)<0.008931 .
+$$
+
+The error in the corresponding projector is at most $2E$. The success amplitude is then at most $h+rs+(1+2r)E<0.734493<\cos(\rho+d)$, giving $L_5>\sin^2(\rho+d)>0.4589387041381688$.
+
+For the upper bound, average the specified nineteen-dimensional matrix over the three cyclic rotations to obtain $W$ and take its unitary polar factor. If $b_0=\|W^*W-I\|_F<10^{-11}$, the operator distance from $W$ to the factor is at most $b_0/(1+\sqrt{1-b_0})$. This candidate commutes with the cycle. Evaluating all fifteen source-to-target line amplitudes across the five charges gives $L_5<0.4597433293944582$. The upper and universal lower bounds differ by about $8.05\times10^{-4}$. [Near-equality bounds, candidate matrix and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296072658)
+
 ## Finite angular readings for static exchange {#sec-ou-appa-finite-angular-exchange}
 
 `ARGUED` Use the single-channel angular control of [Chapter 9](ch09-proton-stability-and-baryon-triality.md#sec-ou-ch09-nonliftable-b3-and-character-fork) at a fixed momentum. Put $d=p+1$ and $m=2d$. For the angular coordinate $\kappa\in[0,1]$, the intensity is $I(\kappa)=|C(\kappa)+R E_d(\kappa)|^2$, where the unrestricted complex contact $C$ has degree at most $p$. The integer-spin character $E_d$ has leading coefficient $4^d$, so the Haar coefficient $J=|R|^2$ equals $4^{-m}[\kappa^m]I$. At zero momentum this is the static exchange intensity in the specified model. [Angular Haar moment](https://github.com/the-omega-institute/trureturing-books/pull/4524)
