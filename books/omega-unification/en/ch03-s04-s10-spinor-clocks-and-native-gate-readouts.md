@@ -1,4 +1,4 @@
-# 3.4.1.1.10 Spinor Clocks and Native Gate Readouts {#spinor-ou-order-erased-spinor-gap}
+# D.7 Spinor Clocks and Native Gate Readouts {#spinor-ou-order-erased-spinor-gap}
 
 Can one clock-only spinor fit both orders of the legs?
 
@@ -12,6 +12,10 @@ $$
 The endpoints are $Q_\pm=C+P\pm rk$, with $P=i\sin a\cos b+j\cos a\sin b$ and $\|P\|=\rho$. Write the prediction as $C+Su$ for a unit imaginary vector $u$. The smaller of the two inner products is bounded above by their mean $C^2+S\,u\cdot P\le C^2+S\rho$. Choosing $u=P/\rho$ attains both bounds. The squared chord on the unit sphere is $2$ times one minus the inner product, which gives the formula.
 
 Fix the fractions of time on the two legs at $p,1-p$, with $0<p<1$, so $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$. As $h\downarrow0$, the ratio $d_*/h$ tends to $2\sqrt{p(1-p)}$, with limit $1$ at an equal split. Reading only the shared clock and erasing the order thus leaves an unavoidable linear-order error on signed endpoints. Keeping the order allows separate direct endpoints $Q_+$ and $Q_-$. The real-displacement composition and the spinor prediction can be tested separately in the same experiment.
+
+`CERT` The preceding direct reading uses a negative logarithm. Now sum the arc lengths of the individual legs. Can this clock distinguish two preparations that have the same initial Hopf reading and receive the same ordered gates? Write $G_N(q)=Lq\bar R$, where both scalar parts are $1/2$ and each imaginary component is $\pm1/2$. Order the three left signs before the three right signs. The label $N$ is the product of the primes among $2,3,5,7,11,13$ at positive sign positions. Set $p_0=(31,8,0,8)/33$ and start simultaneously from $m=G_{15015}p_0$ and $n=G_{165}p_0=mi$, using the rational linear actions of the 64 bilateral gates on the signed unit sphere. Each route traverses shortest great-circle arcs at the same constant speed $v>0$, taking $\arccos(t)/v$ on a leg with unit-endpoint overlap $t$, and starts its second leg as soon as its first ends. A leg at a fixed point takes zero time. Of the $64^2$ ordered pairs, 128 give the same total time. Among these 128 equal-time pairs, the terminal oriented $H_i(q)=qi\bar q$ readings agree for 64 pairs and are antipodal for 64. Requiring all four leg overlaps to lie in $(0,1)$ leaves 400 pairs. Of these, 40 give equal times, with 20 of each terminal type. On this acute domain, summing the negative logarithms of the overlaps selects the same 40 pairs. Changing the preparation to $p_0=1$ gives 1280 equal-time pairs, or 1152 if every leg must have positive duration. [Exact gate-pair enumeration](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7291066153)
+
+`ARGUED` At a single zero ordinate $\gamma$, read the sign of $\cos(k\gamma\log\ell)$ for each of the six primes $\ell$ above. The settings $k=1,2$ give the two successive gates, with a zero cosine assigned the positive sign. The classical critical-line theorem [@thm-ou-ch03-imported-rh] writes each nontrivial zero as $1/2+i\gamma$. Sample $0<\gamma\le T$ uniformly with analytic multiplicity. The [individual word frequency](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) gives each ordered pair the same leading mass $1/4096$ and a uniform relative error $O(1/\log T)$. Taking the original $p_0=(31,8,0,8)/33$ and summing over each class of 64 words gives a limiting equal-time probability of $1/32$. Conditional on equal times, agreement and antipodality each have limiting probability $1/2$. Classifying the printed ordinates and allowing a perturbation of $\pm10^{-6}$ at each row gives the same counts for both classes. In Odlyzko’s [table 4](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros4) and [table 5](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros5), 323 entries with indices $10^{21}+1$ through $10^{21}+10^4$ give equal times, as do 316 entries with indices $10^{22}+1$ through $10^{22}+10^4$. [Sampling law, table precision and independent interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7291479149)
 
 <a id="spinor-ou-native-ternary-descent"></a>
 
@@ -183,7 +187,7 @@ $$
 
 The axis varies with scale while $U$ stays continuous at zero. Since $n(2u)=n(u)$, the equal split holds exactly for the spinors. The product in the $1:2$ split has the same real part $\cos(3u)$ as the direct reading. Both tests thus agree in their real parts and squared real parts at every duration. Yet $U(T)$ and $U(2^{-1/4}T)$ rotate about $i,-j$ respectively, giving chord distance $2\sin T\sin(2^{-1/4}T)>0$ between their two product orders. A continuous record of the entire rotation action can be lifted with its signs along the interval once the lift at the identity has been chosen. This recovery uses the full rotation reading.
 
-## 3.4.1.1.10.1 How do shared-endpoint readings recover the endpoint law and its coupling to displacement? {#spinor-ou-native-random-clock-moments}
+## D.7.1 How do shared-endpoint readings recover the endpoint law and its coupling to displacement? {#spinor-ou-native-random-clock-moments}
 
 `ARGUED` Allow a run to produce a random spinor. Use gate words from §38.18 to implement left multiplications $z\mapsto qz$, start at the identity, and take independent jumps at Poisson times of rate $\lambda>0$. Each word is a prepared operation and the rate is measured in geometric clock time. The first clock samples its jump uniformly from $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. The second samples uniformly from the other $16$ Hurwitz units $(\pm1\pm i\pm j\pm k)/2$. Both clocks obey exact independent convolution at every split. The [native gate generators and their quotient group](ch03-s04-poisson-preparations-and-clock-readouts.md) give the finite group used by these operations.
 
@@ -286,7 +290,7 @@ $$
 
 The bounds give the same error exponent $\lim_{N\to\infty}-N^{-1}\log P_{\rm err}^*(N)=-\log p$. [Derivation of the two-copy states and the symmetry test for a reused gate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290445116)
 
-## 3.4.1.1.10.2 Which native or rational inputs identify a random bilateral gate? {#spinor-ou-bilateral-gate-shared-inputs}
+## D.7.2 Which native or rational inputs identify a random bilateral gate? {#spinor-ou-bilateral-gate-shared-inputs}
 
 `ARGUED` To test the bilateral action of §38.18, draw a gate $g:z\mapsto Lz\bar R$ and reuse it on two known inputs. Write $H$ for the $24$ Hurwitz units. The group $\mathcal G=(H\times H)/\{\pm(1,1)\}$ has $288$ distinct actions. Read signed endpoints. Simultaneously reversing $L,R$ gives the same action. In each record use an input pair $(1,a)$ with $a=i,j,k$ and redraw the gate between records. Write $C_a:z\mapsto az\bar a$. An action fixing $1$ must be a conjugation. Fixing $a$ as well forces the conjugating factor into $\{\pm1,\pm a\}$. Thus a specified output pair in the orbit has precisely two possible gates. If $p(g)$ is a gate mass, the probability of observing the output pair predicted by $g$ is $S_a(g)=p(g)+p(gC_a)$.
 
@@ -363,3 +367,138 @@ $$
 Classify the endpoint as the target when the difference is strictly below $\gamma/2$. Applying Hoeffding's bound to the $2n$ independent Bernoulli variables, each with range length $1/n$ in the frequency difference, bounds each endpoint's misclassification probability by $e^{-n\gamma^2/4}$. This holds uniformly in $\eta$. The calibration may change between records if each paired measurement shares a calibration within the stated bound. The mean decision estimates the target mass of any endpoint law with the same bias bound.
 
 The quadratic depth cost is necessary near random flipping. Fix $\eta=\eta_0$ and compare a pure target with a nearest nontarget. The unknown readings have success probabilities $c=1-\eta_0$ and $c-\gamma$, respectively. The known-endpoint records have the same law in both experiments. Let $D=\sqrt{c(c-\gamma)}+\sqrt{(1-c)(1-c+\gamma)}$. For $n$ independent unknown readings the square-root overlap between the two record laws is $D^n$. Cauchy–Schwarz applied to the sum and difference of their square roots bounds total variation by $\sqrt{1-D^{2n}}$. The worst absolute bias of any $[0,1]$-valued estimate at these two endpoints is therefore at least $D^{2n}/4$. As $\eta_0\uparrow1/2$, Taylor expansion of the square roots gives $-2\log D\sim\gamma^2$. For $0<\epsilon<1/4$, the necessary depth is at least $\log(1/(4\epsilon))/(-2\log D)$, giving the same order $\gamma^{-2}$ as the upper bound.
+
+### A radial response from the logarithmic Hopf clock {#spinor-ou-haar-logarithmic-radial-clock}
+
+Which time scale does the direct spinor clock assign to a uniformly prepared sphere? Fix the reference Hopf fibre $C=\{\exp(i\theta)\}$ and write $q=z_1+z_2j$ on the real unit sphere $S^3$. Its polar Hopf reading is $U=\operatorname{rayKernel}(1,q)=|z_1|^2$. The closest point on $C$ has positive real overlap amplitude $\sqrt U$ wherever $U>0$. The [direct clock for positive amplitudes](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-clock-prime-rank) then assigns the time $h=-K\log\sqrt U$, with $K>0$.
+
+`ARGUED` Under normalized round Haar measure, $U$ is uniform. In the coordinates $(z_1,z_2)=(\sqrt u\,e^{i\phi},\sqrt{1-u}\,e^{i\chi})$, the round metric has diagonal entries $1/[4u(1-u)],u,1-u$, giving normalized volume $du\,d\phi\,d\chi/(2\pi)^2$. The survival law and the median on the Clifford torus are therefore
+
+$$
+\Pr(h>t)=e^{-At}\quad(t\ge0),\qquad A=\frac2K,\qquad h_{\rm med}=\frac K2\log 2.
+$$
+
+The normalized amplitude clock has $K=1$ and $A=2$. Taking the logarithm of the squared reading would give $A=1/K$. The geodesic length $a=\arccos\sqrt U$ has density $\sin(2a)$ on $[0,\pi/2]$. Its constant-speed traversal and the finite constant-speed Taiji S-arc both give bounded times. For bounded $D$, $c(z)=\mathbb E e^{izD}$ is entire. If $c(z)c(-z)$ agreed with $A^2/(A^2+z^2)$ on a real interval of positive length, analytic continuation of $(A^2+z^2)c(z)c(-z)=A^2$ to $z=iA$ would give $0=A^2$. [Taiji split, S-arc and bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
+
+`MODEL / ARGUED` Let the reading $h$ control a phase rotation on the same Hopf fibre, $F_s(q)=q\exp(ish(q))$. Set $h=0$ on the Haar-null fibre $U=0$. In the two angular coordinates this translates by $(s h,-s h)$ at fixed $u$, so $F_s$ gives a measure-preserving group and its pullback $V_s$ acts orthogonally on real $L^2(S^3,dq;\mathbb H)$. Use the unit state $\Psi(q)=q$ and project onto the fixed orthonormal pair $\Psi,\Psi i$ with projection $P$. Integrating the two quadratures before squaring gives
+
+$$
+\langle\Psi,V_\gamma\Psi\rangle+i\langle\Psi i,V_\gamma\Psi\rangle
+=\frac A{A-i\gamma},\qquad
+\|P V_\gamma\Psi\|^2=d_A(\gamma)=\frac{A^2}{A^2+\gamma^2}.
+$$
+
+Indeed, the left-hand amplitude integrates $e^{i\gamma h}$ against the clock law. The raw probability uses the same preparation and projection for all real $\gamma$. Measuring the two quadratures as a ray probability at each $q$ before averaging gives one on every fibre. The experiment therefore requires coherence across the spinors and a global projection. The finite Hurwitz gates preserve Haar, while the words acting on any fixed input have a finite orbit. The continuum preparation and the unbounded phase speed near the opposite fibre are additional controls.
+
+The preparation determines which rate the action displays. With any $\alpha>0$, the normalized state $\Psi_\alpha=\sqrt\alpha\,U^{(\alpha-1)/2}\Psi$ has squared-norm density $\alpha u^{\alpha-1}\,du$. Its two-quadrature return under the same flow is $d_{2\alpha/K}$. Alternatively, use $n$ independent Haar registers with constant pointwise norm and the first arrival $h_n=\min_j h(q_j)$. Its survival probability is $e^{-2nt/K}$. Rotating the first spinor by $\exp(is h_n)$ preserves product Haar and gives $d_{2n/K}$ with all preparations counted.
+
+If a system supplies a self-adjoint frequency generator $H$, apply $e^{ih(q)H}$ coherently and project a constant Haar ancilla back onto the constants. The spectral theorem gives the success operator $A(A-iH)^{-1}$ and the probability operator $A^2(A^2+H^2)^{-1}$. Obtaining the Riemann-zero frequencies from a physical $H$ remains a separate requirement. [Proof and source conventions](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308552002) · [Finite approximations and the delay required on zero ordinates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308728133)
+
+Earlier, the book obtained $(1-d_A(\gamma))/2$ as a bit mean under a classical exponential gain at $A=(\lambda|\Delta|)^{-1}$ for a nonzero clock defect $\Delta$ and $d_A$ as a centered Laplace phase average. The Hopf experiment obtains $d_A$ as the probability of one coherent projection. [Exponential gain](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/en/appendix-a-rational-orthogonal-gates.md#L183) · [Laplace phase mean](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/en/ch12-shared-arithmetic-clock.md#L60)
+
+**Finite delay registers.** For any $k$ prescribed positive frequencies, at most $2k+1$ planar registers suffice to match the complex amplitudes exactly. Take the exponential expectation of the curve $t\mapsto(\cos\gamma_jt,\sin\gamma_jt)_{j=1}^k$. A proper supporting affine functional cannot vanish at this expectation, since its nonnegative values on the curve would then have zero integral against a strictly positive density and thus vanish on the entire curve. The expectation belongs to the relative interior of the convex hull, so Carathéodory gives positive weights on actual finite delays. These delays may depend on the prescribed finite spectrum at design time. A spectrum-independent mesh yields absolute probability error at most $\eta$ throughout $|\gamma|\le T$, for $T>0$ and $0<\eta<1$, using at most $1+\lceil2T\log(8/\eta)/(A\eta)\rceil$ planes. Capping the exponential time at $L$ and rounding to a nearest mesh point of spacing at most $\delta$ bounds the error by $4e^{-AL}+T\delta$.
+
+For a circuit with fixed orthogonal controls and queries $\exp(\gamma K_j)$ with bounded skew-adjoint generators, put $\tau=\sum_j\|K_j\|$. Its probability extends to an entire $p(z)$ with $|p(z)|\le e^{2\tau|\operatorname{Im}z|}$ by complex bilinear extension. If it matches $k$ distinct positive ordinates up to $T$, Jensen's formula centered at $iA$ for $(A^2+z^2)p(z)-A^2$, at radius $2R$ with $R=\sqrt{T^2+A^2}$, gives
+
+$$
+\tau\ge\frac{k\log2-\log(2+(1+2R/A)^2)}{2(A+2R)}.
+$$
+
+The positive proportion of simple critical-line zeros and the Riemann–von Mangoldt count force $\tau$ to grow at least proportionally to $\log T$ for fixed $A$ when all ordinates through $T$ are matched. For the simpler coherent mixture of $m$ distinct fixed delay planes with weights $p_j$, the sharp-cutoff Landau estimate, using the book's critical-line input, bounds every nonzero fixed-frequency phase sum by $O_\lambda(T)$, including prime-power resonances. Dividing by the zero count of order $T\log T$ gives limiting mean signed excess $\sum_j p_j^2\ge1/m$ over positive ordinates with multiplicity. The phase vectors equidistribute on the closure of the one-parameter subgroup of the delay torus, since each nontrivial character averages to zero. Neighbourhoods of its identity have positive measure, so the limsup of the absolute error is one. [Earlier clock-subdivision argument](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/en/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [Simple-zero density, Theorem 1.1](https://arxiv.org/pdf/1002.4127) · [Fixed-frequency estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+### Optimal registration averages that preserve change-of-line parity {#ou-native-parity-registration-averaging-details}
+
+Use the [change-of-line registration and character decomposition modulo $16$](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-shell-residues).
+
+For an arithmetic sample with residue $r$ modulo $16$, draw $j=0,1,2,3$ independently and look up the address at $5^jr$. The registration probabilities are $\nu_j$, and each registration preserves change-of-line parity modulo $4$. The averaged fidelity is $\nu_j$ at $r=5^{-j}$ and $1/4$ on the odd shells. Subtract $1/4$ to obtain a function $g$ which takes values $\nu_j-1/4$ on the four residues with even change-of-line parity and zero elsewhere. Thus $g$ is orthogonal to the principal character and $\chi_4$.
+
+For an arbitrary address law, let $\mathcal E$ be the Euclidean norm of its six character expectations other than the principal and parity characters. For the smoothed prime-power law these are $W_\chi/W_0$. The deviation of the averaged fidelity from $1/4$ is at most $\mathcal E\,\sqrt{(\sum_j\nu_j^2-1/4)/8}$. This is the product of the norm of $g$ in the uniform inner product and the norm of the six modes of the address law. On the eight residues modulo $16$, probabilities $(1+\varepsilon g(r))/8$ attain equality for all sufficiently small nonzero real $\varepsilon$. With at most $k$ registrations, $\sum_j\nu_j^2\ge1/k$ gives the smallest universal coefficient
+
+$$
+\sqrt{\frac{4-k}{32k}},\qquad 1\le k\le4.
+$$
+
+Equal weights on any $k$ distinct registrations attain this coefficient. With four equal weights the mean is $1/4$ pointwise, for every finite $X$. For the other fixed registrations, the arithmetic error is $O(X^{-1/2})$ by the frozen classical RH and Dirichlet GRH used in the calibration appendix. When the address law is known in advance, the four pure-registration means average to $1/4$. Weighting the smallest and largest of those means also gives $1/4$ exactly.
+
+Square the fidelity after one random registration and then take its expectation. With four equally weighted registrations this second moment still differs from $5/32$ by $(3/32)\mathbb E[\chi_4(r)]$. To give both uniform-registration moments for every address law, all seven nonprincipal character expectations of the registration law must vanish, since the two moments together contain all seven modes. Character inversion then requires equal weights on all eight units modulo $16$. Multiplication here changes the gate address selected by an arithmetic sample. Both moments refer to the address statistics on the identity seed. [Sharp bounds for registration averaging and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
+
+### Joint registration for signed scalar and squared fidelity {#ou-native-joint-registration-averaging-details}
+
+On the identity seed the signed scalar part $\sigma=1-d_H/2$ is $1/2$ on the one-line-change shell and $-1/2$ on the three-line-change shell. Squared fidelity $\kappa=\sigma^2$ agrees on these two shells. Use the same independent registration $r\mapsto5^jr$ and put $e_j=\nu_j-1/4$. After averaging over the registration and subtracting the uniform baseline $(1/4,1/4)$, the two readouts $(\sigma,\kappa)$ give $(e_j,e_j)$ at $5^{-j}$ and $(-e_j,0)$ at $3\cdot5^{-j}$.
+
+Both columns are orthogonal to the principal character and $\chi_4$. Write $D^2=(\sum_j\nu_j^2-1/4)/8$. The Gram matrix in the uniform inner product and its largest eigenvalue are
+
+$$
+D^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+\lambda_{\max}=D^2\frac{3+\sqrt5}{2}.
+$$
+
+The Euclidean norm of the joint mean error is at most $\tfrac{1+\sqrt5}{2}D\mathcal E$, with $\mathcal E$ the same norm of the six character expectations. The address law with probabilities $(1+\varepsilon f(r))/8$ attains equality. Here $f$ is the real linear readout in the top eigenvalue direction and $\varepsilon$ is nonzero and small enough to keep the probabilities nonnegative. With at most $k$ registrations for $1\le k\le4$, equal weights on any $k$ distinct registrations give the minimum $D=\sqrt{(4-k)/(32k)}$.
+
+For $X>3$, weight odd prime powers $m\le X$ by $\Lambda(m)(1-m/X)$ and normalize. The six modes lie in the nonprincipal spectrum modulo $128$, so $\mathcal E\le E_X=O(X^{-1/2})$. The earlier estimate uses Ethan S. Lee’s integrated explicit formula in §4 before equation (22). Frozen classical RH controls the principal zeta term and frozen Dirichlet GRH controls the nonprincipal terms. [Smoothed weights and their remainder bounds](https://github.com/the-omega-institute/trureturing-books/blob/c52de86154cad97450819d0bf852782fa3c80bbf/books/omega-unification/en/appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
+
+When the address law is known, write $M=\mu(K)$, $x_j=\mu(5^{-j})-M/4$ and $y_j=\mu(3\cdot5^{-j})-(1-M)/4$. The four pure-registration deviations $(x_j-y_j,x_j)$ average to zero with equal weights. By planar convexity, at most three registrations balance both readouts. For $M=1/2$, take $64x=(3,-1,-1,-1)$ and $64y=(1,2,-2,-1)$. All eight probabilities are positive and no two deviation vectors are collinear. This law needs at least three registrations, and weights $(4,5,7,0)/16$ give exact balance. [Sharp joint mean bound and three-registration witness](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
+
+### How do three registrations recover the signed address law? {#spinor-ou-signed-residue-law}
+
+`ARGUED` At the identity seed, record the four categories of the signed scalar $\sigma=1-d_H/2$. Each batch samples the same address law $\mu$ modulo $16$ and keeps the index $j$ of the registration $r\mapsto5^jr$. Write $K=\langle5\rangle$, $M=\mu(K)$, $a_j=\mu(5^{-j})$, and $b_j=\mu(3\cdot5^{-j})$. In the order $1,0,-1/2,1/2$, the probabilities are
+
+$$
+P_j(\mu)=(a_j,M-a_j,b_j,1-M-b_j).
+$$
+
+The first two categories sum to the even change-of-line mass $M$. Any three distinct registrations read six address masses directly and recover the two unmeasured masses from their parity totals. With two registrations, a transfer between two unmeasured addresses of the same parity leaves the signed reports identical. [Change-of-line registration modulo sixteen and the signed scalar](#ou-native-joint-registration-averaging-details)
+
+For two candidate laws, write $T=M-M'$, $A_j=a_j-a'_j$, and $B_j=b_j-b'_j$. Let $\delta$ be the maximum total variation between corresponding reports at the three registrations. Parity is an event in each report, so $|T|\le\delta$. The unmeasured differences are $\sum_j(T-A_j)-2T$ and $\sum_j(-T-B_j)+2T$, summing only the three measured indices. Thus
+
+$$
+\operatorname{TV}(\mu,\mu')\le
+\sum_j\operatorname{TV}(P_j(\mu),P_j(\mu'))+2|T|\le5\delta.
+$$
+
+The factor $5$ is attained. For sufficiently small $t>0$, take $A_j=t,B_j=-t$ at the three measured positions and $T=t$. The unmeasured differences are $(-2t,2t)$, giving address total variation $5t$ and report total variation $t$ at each registration. When both laws share a known parity mass, $T=0$ gives the sharp factor $3$. Take $A_j=t$ at the measured positions, $A_*=-3t$ at the remaining position and all $B_j=0$. Both witnesses are small perturbations of the uniform address law.
+
+Keeping all four registrations lowers the sharp factor to $2$, including when the two parity masses differ. Exchange the laws so $T\ge0$. Each report TV equals $T$ plus the distances of $A_j$ and $-B_j$ from $[0,T]$. Group the eight entries by sign and use the distance budget $\delta-T$ in each row to obtain $\operatorname{TV}(\mu,\mu')\le2\delta$. With $T=0$, $A=(t,t,-t,-t)$, and $B=0$, every report has TV $t$ and the address TV is $2t$. [Sign decomposition and the sharp four-registration bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310843240)
+
+Squaring gives the probabilities $(a_j,M-a_j,1-M)$ for $1,0,1/4$. Even with all four registrations, the odd classes containing the one-line and three-line changes contribute a single total. Redistributing mass within those classes leaves every squared readout unchanged. The recovery concerns the law modulo $16$. With the smoothed prime-power preparation, reducing addresses modulo $128$ to these eight classes gives that law. [Inversion, sharp factors, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310764063)
+
+### How can three settings use four registrations? {#spinor-ou-mixed-residue-settings}
+
+For setting $i=1,2,3$, use the common baseline registration $0$ with probability $a$, and registration $i$ with probability $1-a$. The choice is independent of the address. Each record consists of setting $i$ and the signed scalar. The internal registration choice is unrecorded. Exchange the candidate laws so $T\ge0$. Put $e_j=A_j$ and $f_j=-B_j$, so both columns sum to $T$. The two report entries are $y_i=ae_0+(1-a)e_i$ and $z_i=af_0+(1-a)f_i$. Each report TV is $T$ plus the distances of $y_i,z_i$ from $[0,T]$. Invert the first column from its three $y_i$
+
+$$
+e_0=\frac{\sum_i y_i-(1-a)T}{4a-1},
+\qquad e_i=\frac{y_i-ae_0}{1-a}.
+$$
+
+The second column has the same inverse. The choices $a=1/4$ and $a=1$ allow nonzero invisible redistributions. With $a=1/2$, clip $y_i,z_i$ to $[0,T]$. Invert the clipped part with parity difference $T$ and the residual part with parity difference $0$. The worst clipped part occurs at vertices of the two $[0,T]^3$ cubes and has TV at most $4T$. The two residuals in each row have absolute values summing to at most $\delta-T$. Checking the vertices of the three diamonds bounds the residual TV by $4(\delta-T)$, so the address TV is at most $4\delta$. Taking $T=t$ and all three $y_i=z_i=t$ gives the same inverse column $(5t,-t,-t,-t)/2$ twice and attains factor $4$.
+
+The weight $a=1/2$ is uniquely optimal within this family of mixtures with a common baseline. Normalize the maximum report TV to $1$ and take $T=1$. For invertible $a<1/2$, set all $y_i=z_i=1$. The inverse gives address TV greater than $4$. For $1/2<a<1$, take both columns to be $(1,1,0)$ to get the same strict lower bound. With arbitrary parity masses, equal mixing lowers the sharp factor from $5$ for three pure registrations to $4$ for three mixed settings. For laws of equal parity mass, the respective sharp factors are $3$ and $4$. [Mixture inversion, optimal weight, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311075311)
+
+### How can we test any three mixtures of registrations? {#spinor-ou-general-mixed-residue-settings}
+
+`ARGUED / CERT` For each setting, draw the internal registration independently of the address. Let the three rows of $P$ give the probabilities on the four registrations. Retain the difference columns $e,f$, each summing to $T\ge0$. The three reports yield $Pe,Pf$ and $T$. Form $H$ with an all-ones first row followed by the rows of $P$. If $H$ is singular, use a nonzero kernel vector for the first difference column and zero for the second to obtain identical reports. If $H$ is invertible, write $L(t,w)=H^{-1}(t,w)^{\mathsf T}$.
+
+Normalize the maximum report total variation to $1$. Clip each entry of $Pe,Pf$ to $[0,T]$. The clipped columns lie in a cube scaled by $T$, and the two residuals in each row have absolute values summing to at most $1-T$. Thus only the vertices for $T=1$ and $T=0$ need to be compared. Let $\mathcal D=\{(1,0),(-1,0),(0,1),(0,-1)\}$. The two maxima are
+
+$$
+\begin{aligned}
+C_1&=\max_{w\in\{0,1\}^3}\|L(1,w)\|_1,\\
+C_0&=\frac12\max_{(y_i,z_i)_{i=1}^3\in\mathcal D^3}
+       \bigl(\|L(0,y)\|_1+\|L(0,z)\|_1\bigr).
+\end{aligned}
+$$
+
+Both endpoint maximizers can be scaled to differences of strictly positive probability laws. The sharp factor is $C(P)=\max(C_1,C_0)$ for arbitrary parity masses and $C_0$ for equal parity masses.
+
+Suppose each setting draws uniformly from its own nonempty registration support. Repeated supports make $H$ singular. Choosing three distinct supports from the 15 possible supports gives 455 unordered designs, of which 232 are invertible. Exact rational evaluation of the 8 cube vertices and 64 diamond-product vertices gives minimum factor $4$, attained by four designs. In each, a common registration is paired at equal weights with each of the other three. For arbitrary probabilities, at most one entry per row exceeds $1/2$, so some column $j$ has all entries at most $1/2$. Take both difference columns to be $-2$ at that coordinate and $1$ elsewhere. The address total variation is $5$ and the maximum report total variation is at most $2$. Thus the optimum for arbitrary probability rows lies between $5/2$ and $4$. [Vertex proof and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312498727)
+
+Let $D_P$ be the maximum report total variation, $\mu_X$ the address law of the smoothed prime powers modulo $16$, and $U$ the uniform law. Stochastic contraction and finite inversion give $D_P(\mu_X,U)\le\operatorname{TV}(\mu_X,U)\le C(P)D_P(\mu_X,U)$. The seven nontrivial characters modulo $16$ lift to distinct nonprincipal characters modulo $128$. Character orthogonality and Cauchy–Schwarz yield $\operatorname{TV}(\mu_X,U)\le E_X/2$. The explicit formula in the appendix applies the frozen classical RH and Dirichlet GRH theorems to obtain $E_X=O(X^{-1/2})$. The matrix inversion uses the calibrated finite signed readout. [Smoothed prime powers and their remainder](appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
+
+**At most two registrations per setting.** With arbitrary weights in each setting, the minimum factor remains $4$. The attaining designs use three pairs with a common registration and equal weights within each pair. Write $a_i,1-a_i$ for the common and private weights in row $i$. When every $a_i<1$, put $r_i=a_i/(1-a_i)$ and $R=\sum_i r_i$. On the cube with $T=1$, the common coordinate is $e_0=(\sum_i(1+r_i)y_i-1)/(R-1)$. The matrix is singular at $R=1$. Compare the cube vertex with all three readings equal to $1$ and the vertex with a $0$ in the row with largest $r_i$. These bounds give $C_1\ge4$, with equality requiring $r_i=1$ for all three rows. The other invertible designs have $C_1\ge5$. An unseen registration can be given coordinate $-2$. On a four-vertex path, fixing both end readings to $1$ and requiring $C_1<5$ forces the middle reading to vary by strictly less than $1$, so its cube endpoints cannot both be inverted. Disconnected support patterns also give $C_1\ge5$. Three pure registrations attain $5$. [Proof for arbitrary weights on pairs](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313461864)
+
+**A local bound with more registrations.** Let $P_*$ be the equal-weight common-registration matrix and use the maximum absolute row sum $h=\|P-P_*\|_\infty$. Four cube vertices attain $C_1=4$ at $P_*$. In any feasible direction, at least one of their linear increments is at least $6h/19$. The inverse-matrix expansion has a remainder bounded by $45h^2/(1-3h)$. Thus $C(P)\ge4+3h/19$ for $0<h\le1/300$. The equal-weight design is a strict local minimizer in the full family of stochastic matrices. [Four vertex increments and their remainder](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313461864)
+
+The global search can be restricted to at most three nonzero weights in each row and to supports with no containment between rows. For a row with all weights positive, subtract its smallest weight from every entry and renormalize. Its old readings follow from the new readings and the known parity total, with contraction of the maximum report total variation. If one row's support contains another's, subtract the largest feasible multiple of the second row from the first and renormalize. The old report is a convex mixture of the two new reports. Each operation preserves rank, reduces the number of nonzero weights and can only improve the inverse factor. [Support reduction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313461864)
+
+Up to relabeling, three incomparable supports including a triple have sizes $(2,2,3)$, $(2,3,3)$, or $(3,3,3)$. In the $(2,2,3)$ case, the two pairs share the registration omitted by the triple. Write the supports as $\{0,3\},\{1,3\},\{0,1,2\}$, and let $w$ be the third row's weight at registration $2$. For $w\le1/3$, the column $(1,1,-2,1)$ has all three readings in the unit cube and gives $C_1\ge5$. For $w>1/3$, eliminate the two pair readings and the total to leave one scalar equation. Comparing the all-ones vertex with vertices having one zero gives the same lower bound. As the private weights in the first two rows approach $1$ with equal weights in the third row, both $C_1$ and $C_0$ approach $5$. Thus the infimum of the full inverse factor for these supports is $5$. The other two patterns still require comparison. [Three support patterns and the infimum proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313986608)

@@ -147,7 +147,7 @@ contradicting the uniform bound at $s=0$, $m=m_n$. This contradiction covers eve
 
 The counterexample family shows how charge can accumulate across levels in certain actual prefixes. Controlling intervals of every length at every start also requires control of all prefixes inside each level's blocks. A reusable estimate, independent of the Tribonacci alphabet, supplies this step: at each level, at most one child block remains unfinished, while the charges of the complete children contribute a sum over levels.
 
-The prefix envelope controls every truncated prefix of a general substitution word, and the uniform squared-logarithmic bound controls every interval of the actual Tribonacci word. The later open-chain convergence theorem gives convergence to zero of the minimum absolute eigenvalue along the full sequence of specified even open prefixes for each fixed $0<\rho<1$. The quantitative bound and parameter-uniform convergence in [@ex-ch39-p2e-tribonacci-prefix-rate] remain a paper application and are not supplied by this convergence theorem.
+The prefix envelope controls every truncated prefix of a general substitution word, and the uniform squared-logarithmic bound controls every interval of the actual Tribonacci word. The later convergence theorem [@thm-ch39-p2e-tribonacci-open-chain-zero-gap] gives convergence to zero of the minimum absolute eigenvalue along the full sequence of specified even open prefixes for each fixed $0<\rho<1$. Appendix O.2.6 gives two quantitative spectral estimates by hand. The bound for the specified even open prefixes is uniform in the hopping parameter, and the sharp asymptotic at fixed coupling is uniform over starts. See [@ex-ch39-p2e-tribonacci-prefix-rate] and [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic].
 
 ::: {.lemma #lem-ch39-p2e-substitution-prefix-envelope title="A Level Prefix Envelope for Substitution Words" lean="D5/S1/Words/SubstitutionPrefixEnvelope.prefix_envelope"}
 Let $\mathcal A$ be any alphabet, let $w:\mathcal A\to\mathbb Z$ be an integer weight, and let $f$ send each letter to a finite word, extended to finite words by concatenation. Take $f^0(a)$ to be the one-letter word $a$, and set
@@ -322,7 +322,7 @@ $$
 \end{aligned}
 $$
 
-Squaring and dividing by the positive number $4(\log39)^2$ proves the required lower bound. For $1\le M\le12$, use the actual one-letter prefix $W_{[0,1)}=A$, whose charge is $Q(0,1)=2$, so $P(M)\ge2$. Meanwhile, $\log(M+2)\le\log14<\log39$, so the required lower bound's left side is less than $1/4$. For the upper bound, for every $m\le M$ and arbitrary $s\in\mathbb N$, apply the uniform estimate and $0<\log(m+2)\le\log(M+2)$, then take the maximum or supremum. Taking $s=0$ gives $P(M)\le R(M)$. Thus the prefix running maximum and the running supremum over all starts both have squared-logarithmic order: the uniform upper bound has sharp worst-case order. No constant is optimized here. At $M=0$, we have $P(0)=R(0)=0$, so the displayed positive lower bound fails.
+Squaring and dividing by the positive number $4(\log39)^2$ proves the required lower bound. For $1\le M\le12$, use the actual one-letter prefix $W_{[0,1)}=A$, whose charge is $Q(0,1)=2$, so $P(M)\ge2$. Meanwhile, $\log(M+2)\le\log14<\log39$, so the required lower bound's left side is less than $1/4$. For the upper bound, for every $m\le M$ and arbitrary $s\in\mathbb N$, apply the uniform estimate and $0<\log(m+2)\le\log(M+2)$, then take the maximum or supremum. Taking $s=0$ gives $P(M)\le R(M)$. Thus the prefix running maximum and the running supremum over all starts both have squared-logarithmic order: the uniform upper bound has sharp worst-case order. The displayed two-sided bounds use coarse constants. At $M=0$, we have $P(0)=R(0)=0$, so the displayed positive lower bound fails.
 
 Statements at every exact length require a separate distinction. Complete $A$ images supply another family of actual prefixes: put $\ell_n=|\sigma^{4n}(A)|$. The preceding identity $a_n=2$ and actual prefix containment give
 
@@ -330,7 +330,251 @@ $$
 Q(0,\ell_n)=2,\qquad \ell_n\ge4n+1\qquad(n\in\mathbb N).
 $$
 
-The length bound follows from $\sigma^{k+1}(A)=\sigma^k(A)\sigma^k(B)$ for $k\ge0$: every $B$ image is nonempty, so the length starts at one and increases by at least one per step. Hence $\ell_n\to\infty$, while $|Q(0,\ell_n)|/(\log(\ell_n+2))^2\to0$. There are no $c>0$ and $m_0\in\mathbb N$ such that every $m\ge m_0$ satisfies $|Q(0,m)|\ge c(\log(m+2))^2$. Requiring this lower bound simultaneously at all starts also fails, since it includes start zero. If instead the exact length is fixed before taking the supremum over starts, write $E(m)=\sup_{s\in\mathbb N}|Q(s,m)|$. Whether there exist $c>0$ and $m_0\in\mathbb N$ such that every $m\ge m_0$ satisfies $E(m)\ge c(\log(m+2))^2$ is not determined by this argument: constant charge at one start does not control other starts, and a running maximum may select a shorter length. Optimal constants are likewise undetermined here. The bond-word prefix length $m_n$ cannot be identified directly with the specified even site count $N_j$.
+The length bound follows from $\sigma^{k+1}(A)=\sigma^k(A)\sigma^k(B)$ for $k\ge0$: every $B$ image is nonempty, so the length starts at one and increases by at least one per step. Hence $\ell_n\to\infty$, while $|Q(0,\ell_n)|/(\log(\ell_n+2))^2\to0$. There are no $c>0$ and $m_0\in\mathbb N$ such that every $m\ge m_0$ satisfies $|Q(0,m)|\ge c(\log(m+2))^2$. Requiring this lower bound simultaneously at all starts also fails, since it includes start zero.
+
+**Manual derivation.** Fix the exact length before taking the supremum over starts, and write $E(m)=\sup_{s\in\mathbb N}|Q(s,m)|$. The proof of the frozen prefix refutation supplies the words $U_n$ and their charges $q_n$. The frozen uniform squared-logarithmic bound makes each $E(m)$ finite, so $R(M)=\max_{0\le m\le M}E(m)$. Put $D_n=n^2+3n+1$. Then for every $n\in\mathbb N$,
+
+$$
+E(\ell_n)=\max_{0\le m\le\ell_n}E(m)=2D_n.
+$$
+
+The proof uses the charges of complete blocks and the prefix charges at the two endpoints. At $n=0$, we have $\ell_0=1$. The empty interval has zero charge and the largest single-letter charge is $2$, attained by the initial $A$.
+
+Write $h_n(X)=|\tau^n(X)|$ and $\epsilon_n=(-1)^n$. The literal images show that $\tau(C)$ is a proper prefix of $\tau(B)$, which is a proper prefix of $\tau(A)$. Applying $\tau^{n-1}$ preserves these proper inclusions because every letter image under $\tau$ is nonempty. Thus $h_n(C)<h_n(B)<h_n(A)=\ell_n$ for $n\ge1$. For each block $\tau^n(X)$, its prefix charge at an offset $0\le t<h_n(X)$ is $S(t)=Q(0,t)$. At level zero the only offset in each block is zero, giving the empty prefix. For every $n\ge0$, the complete-block formulas above give $F(\tau^n(X))=2-\epsilon_n d_n(X)$, where $(d_n(A),d_n(B),d_n(C))=(0,1,2n+2)$.
+
+Put $Z_n(t)=\epsilon_n(S(t)-1)$ and $D_{-1}=-1$. We prove the bound for $0\le t<\ell_n$ in the $A$ block, which covers the offset range of each of the three blocks.
+
+$$
+-D_n\le Z_n(t)\le D_{n-1}.
+$$
+
+At level zero the only offset is $t=0$, with $Z_0(0)=-1$. For $n\ge1$, write $\tau(A)=Y_0\cdots Y_{12}=ABACABAABACAB$. If $t$ falls at offset $u$ in child block $\tau^{n-1}(Y_i)$, then
+
+$$
+\begin{aligned}
+Z_n(t)&=K_i-(-1)^i Z_{n-1}(u),\\
+K_i&=\sum_{h=0}^{i-1}(-1)^h d_{n-1}(Y_h).
+\end{aligned}
+$$
+
+In a level-zero child, the only proper offset gives the empty prefix. Each of the $i$ preceding odd-length children reverses the sign. Their constant charge terms contribute $2\sum_{h<i}(-1)^h$, and the child prefix contributes a constant term $(-1)^i$. These sum to $1$, which cancels in $S(t)-1$. Reading off the alternating partial sums of the weights $(0,1,2n)$ in the literal image gives
+
+$$
+\begin{aligned}
+(K_i)_{i=0}^{12}&=\bigl(0,0,-1,-1,-2n-1,-2n-1,-2n-2,\\
+&\qquad -2n-2,-2n-2,-2n-1,-2n-1,-1,-1\bigr).
+\end{aligned}
+$$
+
+By induction, $\lvert Z_{n-1}(u)\rvert\le D_{n-1}$. For either parity of $i$, the recurrence gives the upper bound $D_{n-1}$ and the lower bound $-(2n+2)-D_{n-1}=-D_n$.
+
+For $n\ge1$, decompose the actual word into level-$n$ blocks using $W=\tau^n(W)$. The letter counts of $\tau(A)$ and $\tau(C)$ are $(7,4,2)$ and $(4,2,1)$, so $2h_n(C)=\ell_n+\ell_{n-1}>\ell_n$. Since the $C$ block is shortest, any two blocks have combined length at least $2h_n(C)$. An interval of length $m\le\ell_n$ crosses at most two block boundaries, because three crossings would contain at least two complete intervening blocks.
+
+Assign an endpoint at a boundary to offset zero in the block that follows it. Suppose the interval starts at offset $t$ in block $X_0$, crosses $j$ boundaries, and ends at offset $r$ in block $X_j$, where the $X_i$ are the letters that label the blocks. Each block has odd length, and the factor $(-1)^t$ restores the local sign at the start. The concatenation formula subtracts the starting prefix and adds the ending prefix, giving
+
+$$
+\begin{aligned}
+\epsilon_n(-1)^t Q(s,m)
+&=-\sum_{i=0}^{j-1}(-1)^i d_n(X_i)+(-1)^j Z_n(r)-Z_n(t).
+\end{aligned}
+$$
+
+The constant terms of the alternating complete blocks cancel those of the two endpoint prefixes. The prefix bounds give the following estimates for the right-hand side.
+
+$$
+\begin{aligned}
+j=0:\quad &|Z_n(r)-Z_n(t)|\le D_n+D_{n-1}\le2D_n,\\
+j=1:\quad &-(2n+2)-2D_{n-1}\le -d_n(X_0)-Z_n(r)-Z_n(t)\le2D_n,\\
+j=2:\quad
+&|d_n(X_1)-d_n(X_0)+Z_n(r)-Z_n(t)|\\
+&\hspace{2em}\le 2n+2+D_n+D_{n-1}=2D_n.
+\end{aligned}
+$$
+
+Since $2n+2=D_n-D_{n-1}$, the lower bound for $j=1$ is also at least $-2D_n$. This bounds the absolute charge for every start and every $m\le\ell_n$.
+
+For equality, take the adjacent $AA$ at zero-based positions $6$ and $7$ in $\tau(A)$. Applying $\tau^n$ gives adjacent copies of $\tau^n(A)$ in the actual word. Use offset $m_n=|U_n|$ in both copies, so that the interval has length exactly $\ell_n$. The offset is strictly less than the block length. In the prefix construction, $\tau^0(A)=U_0 A$, and if $\tau^n(A)=U_n R_n$, the next remainder is $R_{n+1}=R_n\tau^n(BACAB)$, which stays nonempty. Since $U_n$ is a concatenation of $n$ odd-length blocks, $(-1)^{m_n}=\epsilon_n$. The proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation] gives $q_n=1-\epsilon_n D_n$. With the sign reset at the start, the interval has charge
+
+$$
+Q\bigl(|\tau^n(ABACAB)|+m_n,\ell_n\bigr)
+=(-1)^{m_n}(2-2q_n)=2D_n.
+$$
+
+The same $m_n$ gives $Z_n(m_n)=-D_n$, and for $n\ge1$ the offset $u=m_{n-1}$ in the first child gives $D_{n-1}$. The first three positive levels give $E(13)=10$, $E(149)=22$, and $E(1705)=38$, in agreement with the independent finite calculation. [Upstream finite certificate](https://github.com/the-omega-institute/trureturing/issues/30692#issuecomment-6889220282)
+
+Let $\beta>1$ satisfy $\beta^3=\beta^2+\beta+1$, and put $\Lambda=\beta^4$. The literal identity $\sigma^3(A)=\sigma^2(A)\sigma(A)A$ gives $L_{k+3}=L_{k+2}+L_{k+1}+L_k$ for $L_k=|\sigma^k(A)|$. The minimum and maximum of $L_k/\beta^k$ for $k=0,1,2$ give positive bounds, which the recurrence propagates to every $k$. Since $\ell_n=L_{4n}$, we have $\log(\ell_n+2)=n\log\Lambda+O(1)$ and the ratio of the logarithms at adjacent cutoffs tends to $1$. For $\ell_n\le M<\ell_{n+1}$, we have $2D_n\le R(M)\le2D_{n+1}$. It follows that
+
+$$
+\lim_{M\to\infty}\frac{R(M)}{(\log(M+2))^2}
+=\limsup_{m\to\infty}\frac{E(m)}{(\log(m+2))^2}
+=\frac{2}{(\log(\beta^4))^2}.
+$$
+
+The upper bound on the exact-length limsup follows from $E(m)\le R(m)$, with equality in the limit along $m=\ell_n$.
+
+**How many lengths approach the peak?** Write $\log_\Lambda x=\log x/\log\Lambda$. For $0\le\gamma<1$ put
+
+$$
+A_\gamma(M)=\#\{1\le m\le M:E(m)\ge(2-\gamma)(\log_\Lambda(m+2))^2\}.
+$$
+
+With $d=\log_\Lambda5$, uniformly for $0\le\gamma<1$ and all sufficiently large $M$,
+
+$$
+\log A_\gamma(M)=d\log M+
+  \Theta\!\left(\sqrt{\log M+\gamma(\log M)^2}\right).
+$$
+
+Here the second term lies between two positive absolute constants times the displayed square root. In particular the count at the peak coefficient is $M^d\exp(\Theta(\sqrt{\log M}))$. The exponent tends to $d$ along every sequence $\gamma(M)\to0$.
+
+First fix $\ell_{n-1}<m\le\ell_n$, so $\log_\Lambda(m+2)=n+O(1)$. The formula above for crossing at most two block boundaries gives $|Q(s,m)|\le |Z_n(t)|+|Z_n(u)|+O(n)$ at the two endpoint offsets $t,u$. For a length counted by $A_\gamma$ choose a factor attaining $E(m)$. Since each endpoint has $|Z_n|\le n^2+O(n)$, both must have $|Z_n|\ge(1-\gamma)n^2-O(n)$.
+
+Expand $Z_r=K_i-(-1)^i Z_{r-1}$ along each endpoint address, choosing the initial sign to expand $|Z_n|$. With $r$ levels remaining, the table gives $K_i=-2r\,\mathbf1_{\{4\le i\le10\}}+O(1)$. Write the leading contribution as $2r c_r$, where $c_r\in\{-1,0,1\}$. A level with $c_r=1$ enters with a negative sign and has index between $4$ and $10$. The two endpoint expansions together can lose at most $\gamma n^2+O(n)$ from $2\sum_{r=1}^n2r$, by the bound on $|Q|$ and the uniform $O(n)$ total error. At a level with $c_r<1$ the loss is at least $2r$. Let $B$ be the union for both endpoints of these deficient levels and their immediately coarser neighbors when present, together with level $1$. Each deficient level and its neighbor contribute at most $2r+1$, giving $\sum_{r\in B}r\le\gamma n^2+Cn$. At every level outside $B$, the coefficients here and at the next finer level are both one on both addresses. The sign must stay negative, forcing each index to be odd. Both indices belong to $\{5,7,9\}$.
+
+Write $a_r=|\tau^r(A)|,\ b_r=|\tau^r(B)|,\ c'_r=|\tau^r(C)|$. In each parent admitting the index, the lengths skipped before children $5,7,9$ are respectively $g_r,g_r+u_r,g_r+2u_r$, where
+
+$$
+g_r=3a_{r-1}+b_{r-1}+c'_{r-1},\qquad u_r=a_{r-1}+b_{r-1}.
+$$
+
+All parent images are prefixes of $\tau(A)$, and between indices $5$ and $7$ and again between $7$ and $9$ one skips one $A$ and one $B$. The difference of the two endpoint contributions at this level has just five possible values $d_ru_r$, $-2\le d_r\le2$. At a level in $B$ each index still determines the skipped prefix, so there are at most $13^2$ differences. The length $m$ is the terminal offset minus the initial offset plus the lengths of zero, one or two crossed blocks. The latter sum has boundedly many choices. For $W_n=\gamma n^2+Cn$ and $y=13^2/5$, the count in this range is therefore at most $O(5^n)$ times
+
+$$
+\sum_{\sum_{r\in B}r\le W_n}y^{|B|}
+ \le e^{\lambda W_n}\prod_{r=1}^n(1+y e^{-\lambda r})
+ \le \exp(\lambda W_n+y/\lambda)\qquad(\lambda>0).
+$$
+
+The last inequality uses $\sum_{r\ge1}e^{-\lambda r}=1/(e^\lambda-1)\le1/\lambda$. Taking $\lambda=\sqrt{y/W_n}$ and summing the shells up to $M$ gives $A_\gamma(M)\le C M^{\log_\Lambda5}\exp(C[\sqrt\gamma\log M+\sqrt{\log M}])$ for $M\ge2$, uniformly in $0\le\gamma<1$. Here $\log\ell_n=n\log\Lambda+O(1)$ and the factor $5^n$ grows geometrically.
+
+For the lower bound, choose one offset in each of the actual adjacent blocks $\tau^n(AA)$, using $5,7,9$ independently at each level on each side. Starting in $A$, these choices always lead to $B,A,A$, so all are admissible. For these odd indices $K_i=-2r-1-\mathbf1_{\{i=7\}}$. Starting from $Z_0=-1$, each endpoint has $Z_n=-(n+1)^2-v_7$, where $v_7$ counts its choices of index $7$. The one-boundary formula across the first $A$ block gives $|Q|\ge2(n+1)^2$. The resulting lengths are $\ell_n+\sum_{r=1}^n d_ru_r$ with five independent difference digits at each level. Every $\tau$ image has length at least seven, so $u_{r+1}\ge7u_r$ and hence $u_r>4\sum_{i<r}u_i$. The largest differing digit distinguishes any two sums. Thus these are $5^n$ distinct lengths between $1$ and $2\ell_n$. The length recurrence gives $|\sigma^k(A)|\le2\beta^k$ by induction from $k=0,1,2$. Since $\beta>\sqrt3$, we have $2\ell_n+2\le6\Lambda^n<\Lambda^{n+1}$. Every one of these lengths therefore lies strictly above the threshold even at $\gamma=0$.
+
+To get more distinct lengths, fix $0\le k<n$. At levels $n$ down to $k+1$ choose the same three odd indices on both sides, independently. In the remaining two level-$k$ blocks choose index $7$ at every remaining left step and any offset $0\le v<h_k(C)$ on the right. The left offset is the same for either possible parent $A,B$ and has $Z_k=-D_k$ by the exact formula above. With $Z_k(v)\le D_{k-1}$, the one-boundary formula gives
+
+$$
+|Q|\ge 2[(n+1)^2-(k+1)^2]+D_k-D_{k-1}
+      =2(n+1)^2-2k(k+1) .
+$$
+
+Distinct high-level sums are separated by at least $u_{k+1}$, since $u_r-4\sum_{k<i<r}u_i\ge u_{k+1}$ by the same growth bound. The added offsets range over at most $u_{k+1}$ consecutive integers. Therefore there are $5^{n-k}h_k(C)$ distinct lengths. Here $h_k(C)\asymp\Lambda^k$ by the block-length identity above.
+
+For a lower estimate uniform down to $\gamma=0$, keep $c=\log_\Lambda6<1$. All constructed lengths satisfy $\log_\Lambda(m+2)\le n+c$ by the same length bound. The excess of $2(n+1)^2$ over $(2-\gamma)(n+c)^2$ is at least $4(1-c)n+\gamma n^2$. Thus $k=\lfloor\delta\sqrt{n+\gamma n^2}\rfloor$ for a sufficiently small absolute $\delta>0$ satisfies $2k(k+1)<4(1-c)n+\gamma n^2$ and $k<n$ for all sufficiently large $n$. Taking the largest $n$ with $2\ell_n\le M$ gives $\log M=n\log\Lambda+O(1)$. The $5^{n-k}h_k(C)$ distinct witnesses give a log count of at least $n\log5+k\log(\Lambda/5)-O(1)$. This proves the lower estimate, including its positive correction at $\gamma=0$. For fixed $\gamma>0$ one may take $k/n\to\alpha$ for any $0<\alpha<\sqrt{\gamma/2}$, giving lower counting exponent at least $d+(1-d)\sqrt{\gamma/2}$.
+
+**An explicit sequence below the peak.** Let $m_n=h_n(A)+h_n(C)$ with $h_n(X)=|\tau^n(X)|$. For the actual fixed word,
+
+$$
+E(m_n)=\tfrac23n^2+O(n),\qquad
+\lim_{n\to\infty}\frac{E(m_n)}{(\log(m_n+2))^2}
+=\frac1{24(\log\beta)^2}.
+$$
+
+These lengths have one third of the leading coefficient at the peaks $\ell_n$. To bound all starts we follow the two endpoint offsets together.
+
+Write $h_k$ as a column in the order $A,B,C$, and let $P_i$ be the row of letter counts in the first $i$ letters of $\tau(A)=\mathtt{ABACABAABACAB}$. The same prefix occurs in every parent admitting child $i$. The matrix $M$ taking $h_k$ to $h_{k+1}$ has rows $(7,4,2),(6,3,2),(4,2,1)$. Every adjacent pair of letters in $W$ contains an $A$ because a non-$A$ ends a $\sigma$ image and the next image starts with $A$. Thus two consecutive level-$n$ blocks have combined length at least $m_n$. A length-$m_n$ interval crosses one or two boundaries. It exceeds the longest block, and three crossings would also include a positive suffix before two full blocks. At the top level let $d=(1,0,1)$ minus the count row of the blocks whose right boundaries were crossed. With endpoints on boundaries assigned to the following block, their proper offsets $t,v$ satisfy $v-t=d h_n$.
+
+For left and right child indices $i,j$ the row at the next level and the left endpoint sign are
+
+$$
+d'=dM+P_i-P_j,\qquad p'=p(-1)^{i+1}.
+$$
+
+Indeed the skipped prefix lengths are subtracted from the respective offsets. Write $T_k=-Z_k$ and $\chi_i=\mathbf1_{\{4\le i\le10\}}$. The recursion above gives $T_k=2k\chi_i+(-1)^{i+1}T_{k-1}+O(1)$. Up to an overall sign and the whole-block terms of size $O(n)$, the interval charge is $pT_n(t)+qT_n(v)$, where $p=\pm1$ and $q=-p(-1)^{\sum d}$. Here $\sum d$ denotes the sum of the three coordinates. Its parity is that of the number of crossed blocks, since the initial row sums to two before subtracting those blocks. The odd row sums of $M$ and $\sum P_i=i$ preserve this relation after descent. The leading contribution at level $k$ is therefore $2k w$, with $w=p\chi_i-p(-1)^{\sum d}\chi_j$.
+
+The following finite table bounds the sum along every possible address. For $k\ge1$, $h_k(B)/h_k(A)\in[3/4,1]$ and $h_k(C)/h_k(A)\in[1/2,2/3]$. In fact $4M_B-3M_A=(3,0,2)$, $2M_C-M_A=(1,0,0)$ and $2M_A-3M_C=(2,2,1)$ for the named rows. Put $\mathcal V=\{(12,b,c)^{\mathsf T}: b\in\{9,12\},\ c\in\{6,8\}\}$. At level $k\ge1$ a necessary condition for a row $z$ is
+
+$$
+\min_{V\in\mathcal V}zV\le12,\qquad \max_{V\in\mathcal V}zV\ge-12 .
+$$
+
+Indeed the difference of two proper offsets has absolute value less than $h_k(A)$, and a linear function attains its extremes at corners of the ratio rectangle. Use the same table row for $d$ and $-d$.
+
+| $d$ up to sign | $H(d,+1)$ | $H(d,-1)$ |
+|---|---:|---:|
+| $(0,0,0)$ | 1 | 1 |
+| $(1,0,0)$ | 0 | 0 |
+| $(0,1,0)$ | 1 | 0 |
+| $(0,0,1)$ | 4 | 0 |
+| $(1,-1,0)$ | 3 | 3 |
+| $(1,0,-1)$ | 4 | 4 |
+| $(0,1,-1)$ | 2 | 2 |
+| $(1,-1,1)$ | 2 | 0 |
+
+Here are finite checks for the table. For the initial row subtract the counts of one of $A,B,C,AA,AB,AC,BA,CA$ and apply the corner test. This leaves $(1,0,0),(0,0,1),(1,-1,1),(-1,0,1),(0,-1,1),(0,0,0)$. For each signed representative and each $p$, form $d',p',w$ above for $0\le i,j\le12$, keeping $d'$ when it passes the two corner inequalities. All retained rows appear in the table. Taking the maximum of zero and all $3w-2+H(d',p')$ for each $(d,p)$ reproduces its displayed entry. For example from $(d,p)=((0,-1,1),-1)$ the pair $(8,4)$ gives $d'=(1,0,-1)$, $p'=+1$ and $w=0$, hence $3w-2+H(d',p')=2$. The 30 signed states have 284 distinct directed pairs of states in this check; when a pair repeats, its largest gain suffices. This includes every actual descent from $k$ to $k-1\ge1$. The last step contributes $O(1)$. Multiplying $3w-2\le H(d,p)-H(d',p')$ by $2k/3$ and summing leaves an $O(n)$ boundary and telescoping term because $0\le H\le4$. The bounded single-level errors also sum to $O(n)$. This gives $E(m_n)\le(2/3)n^2+O(n)$.
+
+For a matching factor start from the actual top triple $ABA$, with its endpoints in the two $A$ blocks. The row is $d=(0,-1,1)$ and take $p=-1$. Repeat the successive index pairs $(8,4),(6,12),(11,9)$. Before these three steps the endpoint types, row and left sign are respectively $(AA,(0,-1,1),-1)$, $(BA,(1,0,-1),+1)$ and $(AB,(-1,1,0),-1)$. All indices exist in their parents. The third step returns to the first state, and the gains repeat $0,1,1$. Stop after exactly $n$ steps. Every one of the three rows has coordinate sum zero, so the two zero offsets at level zero have exactly the required displacement. Lifting through the chosen children gives proper offsets with $v-t=d h_n$ at the two top endpoints. The interval crosses the first $A,B$ blocks and has length exactly $m_n$. The sum of $2k w$ differs by $O(n)$ from $(2/3)\sum_{k=1}^n2k$ by grouping complete triples. This proves the lower bound for every residue of $n$ modulo three. Finally $\log(m_n+2)=n\log\Lambda+O(1)$.
+
+**Manual derivation.** A lower bound between the peaks also holds at almost every length. For each fixed $0<c<4/(8\log\beta)^2$, there is some $\delta>0$ such that, as the integer $M\to\infty$,
+
+$$
+\#\{m\in\mathbb N:m\le M,\ E(m)<c(\log(m+2))^2\}
+=O_c(M^{1-\delta}).
+$$
+
+Put $\eta=\sigma^8=\tau^2$ and $H_j=|\eta^j(A)|=\ell_{2j}$. Expanding eight substitution steps gives image lengths $149,125,81$, with the same first eight letters $ABACABAA$ in $\eta(A),\eta(B),\eta(C)$. The complete-block formulas above give charges $2,1,-4j$ at level $j$, and every block has odd length. For a fixed block $\eta^j(X)$, sample an integer offset uniformly from $0\le t<|\eta^j(X)|$. Let $\mu_j(X)$ be the mean of the local prefix charge $S(t)$ and put $B_j=\max_X|\mu_j(X)|$.
+
+Write $\eta(X)=Y_0Y_1\cdots$. With $j\ge1$ levels remaining, the sampled offset lies in child $i$ with probability $p_i=|\eta^{j-1}(Y_i)|/|\eta^j(X)|$. Conditional on that child, the residual offset is again uniform. Let $g_i$ be the alternating charge of the first $i$ complete children, so that $|g_i|\le596j$. The children all have odd length, so the local prefix charge is $g_i+(-1)^iS(t')$, where $t'$ is the offset within the child. Children $0$ and $7$ are both of type $A$, with equal probabilities at least $1/149$ because $|\eta^j(X)|\le149H_{j-1}$. Their mean terms cancel with opposite signs. Hence
+
+$$
+\begin{aligned}
+\mu_j(X)&=\sum_i p_i\bigl(g_i+(-1)^i\mu_{j-1}(Y_i)\bigr),\\
+B_j&\le596j+(1-2/149)B_{j-1}.
+\end{aligned}
+$$
+
+Starting with $B_0=0$, induction gives $B_j=O(j)$. Reveal the child indices one at a time, starting at level $k$. The conditional expectations of the prefix charge form a Doob martingale. When the first index of the remaining $j$ levels is revealed, the change in conditional expectation is $g_i+(-1)^i\mu_{j-1}(Y_i)-\mu_j(X)$ multiplied by the sign inherited from previous levels. Its absolute value is therefore at most $C_0j$ for an absolute constant $C_0$. At level zero the only offset is zero, and the terminal martingale value is the sampled prefix charge itself. For this finite martingale, the Azuma–Hoeffding inequality bounds the two-sided probability of a deviation of at least $a>0$ from the initial value by $2\exp(-a^2/(2\sum_{j=1}^k(C_0j)^2))$. [Azuma, *Weighted sums of certain dependent random variables* (1967)](https://doi.org/10.2748/tmj/1178243286)
+
+For any fixed $\varepsilon>0$, sufficiently large $k$ satisfies $B_k\le\varepsilon k^2/2$. Setting $a=\varepsilon k^2/2$, using $\sum_{j=1}^k j^2\le k^3$, and multiplying the probability bound by the block length (at most $H_k$) shows that each type of level-$k$ block has at most $O_\varepsilon(H_ke^{-\gamma_\varepsilon k})$ offsets with $|S(t)|>\varepsilon k^2$, where $\gamma_\varepsilon=\varepsilon^2/(8C_0^2)>0$. Uniform sampling thus counts a finite set of actual offsets.
+
+Use the constructed pair of prefixes to fix two starts $u=|U_{2k-1}|$ and $v=|U_{2k}|$ for $k\ge1$. The formula for $q_n$ and the recursion for $U_n$ give
+
+$$
+S(u)-S(v)=8k(k+1),\qquad v-u=|\eta^k(C)|.
+$$
+
+For every $m\ge0$, the two actual intervals of length $m$ have absolute charges $|S(u+m)-S(u)|$ and $|S(v+m)-S(v)|$. Subtracting the increments and applying the triangle inequality gives
+
+$$
+2E(m)\ge8k(k+1)-|S(v+m)-S(u+m)|.
+$$
+
+Decompose $W$ using $W=\eta^k(W)$. We showed above that the $C$ block is shortest and $2|\eta^k(C)|>H_k$. Assigning boundary points to the following block, the translated endpoints $u+m$ and $v+m$ are separated by the shortest block length, so they lie in the same block or in adjacent blocks. The global prefix charges at their block origins differ by at most $4k$ in absolute value. Moreover, as $0\le m\le M\le H_k$, each translated endpoint visits at most three blocks (two complete intervening blocks would already exceed $H_k$ in length), with distinct offsets within each block. Consequently, except for $O_\varepsilon(H_ke^{-\gamma_\varepsilon k})$ lengths, both local endpoint prefix charges have absolute value at most $\varepsilon k^2$. Restoring the global parity signs and accounting for the difference between the block origins gives
+
+$$
+2E(m)\ge8k(k+1)-2\varepsilon k^2-O(k).
+$$
+
+For $M\ge2$, choose the least $k$ with $H_k\ge M$. Then $M\le H_k<149M$, and the length recurrence above gives $\log H_k=8k\log\beta+O(1)$. Choose $\varepsilon>0$ so that $c(8\log\beta)^2<4-\varepsilon$. For sufficiently large $M$, every remaining $m\le M$ satisfies $E(m)\ge(4-\varepsilon)k^2-O(k)\ge c(\log(m+2))^2$. Taking $\delta=\min\{1/2,\gamma_\varepsilon/(8\log\beta)\}>0$ bounds the exceptional count by $O_c(M^{1-\delta})$. Randomness serves only to count offsets within blocks, and the resulting exceptional set of lengths is deterministic for the fixed actual word.
+
+**Manual derivation.** At every sufficiently large exact length, $E(m)$ has squared-logarithmic order. In fact,
+
+$$
+\liminf_{m\to\infty}\frac{E(m)}{(\log(m+2))^2}
+ \ \ge\ \frac{1}{48(\log\beta)^2}.
+$$
+
+To keep a charge difference when extending two intervals to a prescribed length, we use two suffixes of equal length followed by the same word. Set $\theta=\sigma^{12}$. The last fourteen letters of $\theta(A)$ and $\theta(C)$ are respectively $A P_A$ and $C P_C$, where
+
+$$
+P_A=\mathtt{ABACABABACABA},\qquad P_C=\mathtt{ABABACABAABAC}.
+$$
+
+These endings follow by applying $\sigma(A)=AB,\ \sigma(B)=AC,\ \sigma(C)=A$ twelve times, keeping the last fourteen letters after each substitution. Both $P_X$ have letter counts $(7,4,2)$ in the order $A,B,C$. Counting with signs $+,-,+,\ldots$ instead gives $(7,-4,-2)$ for $P_A$ and $(3,-2,0)$ for $P_C$.
+
+For $X=A,C$, start with the empty suffix $V_0^X$ and put $V_{j+1}^X=V_j^X\theta^j(P_X)$. Since $\theta(X)$ ends in $X P_X$, induction makes $V_j^X$ a suffix of $\theta^j(X)$. The ordinary letter counts of the two $P_X$ agree, so $t_j=|V_j^A|=|V_j^C|$. All three $\theta^j$ letter images have odd length. Thus each appended word consists of thirteen odd-length blocks and $t_j\equiv j\pmod2$.
+
+The complete-block charge formula above at level $n=3j$ gives $F(\theta^j(Y))=2-(-1)^j d_{3j}(Y)$, with $d_{3j}=(0,1,6j+2)$. The difference of the signed count vectors is $(4,-2,-2)$. It has sum zero and dot product $-12j-6$ with $d_{3j}$. Concatenating the odd-length blocks therefore gives
+
+$$
+F(\theta^j(P_A))-F(\theta^j(P_C))=(-1)^j(12j+6).
+$$
+
+In the suffixes this difference is multiplied by $(-1)^{t_j}=(-1)^j$. Starting from zero and summing the increments $12j+6$ gives $F(V_j^A)-F(V_j^C)=6j^2$.
+
+Fix $m\ge t_j$. Choose $L\ge j$ so large that $|\theta^L(A)|\ge m-t_j$. The letters at the ends of $\theta(A),\theta(C)$ are $A,C$, respectively, so $\theta^L(X)$ ends in $\theta^j(X)$ for $X=A,C$. Both $AA$ and $CA$ occur in the prefix $\sigma^4(A)=\mathtt{ABACABAABACAB}$. Since $W=\theta^L(W)$, each of the two suffixes $V_j^X$ occurs immediately before a copy of $\theta^L(A)$ in $W$. Append the first $m-t_j$ letters of that copy to each suffix. The appended charge has the same initial sign in both intervals. Their length-$m$ charges still differ by $6j^2$, so at least one has absolute value at least $3j^2$.
+
+Indeed the witnesses can be placed in every interval of $O(m)$ letters in the following precise sense. Choose $j$ maximal with $|\theta^j(A)|\le m$ and take $L=j+1$ in the construction. Every $\sigma^5(Y)$ starts with $\sigma^4(A)$. Each block in $W=\theta^{j+1}\sigma^5(W)$ therefore contains both witnesses and has length at most $|\sigma^{12j+17}(A)|\le C_1m$ for an absolute $C_1$, by the length recurrence and the fact that $A$ has a longest image at every level. Every interval of $\lceil 2C_1m\rceil$ letters contains a complete block. From $|\theta^j(A)|\le m<|\theta^{j+1}(A)|$ we have $j=\log m/(12\log\beta)+O(1)$, proving the bound. The preceding almost-everywhere estimate gives a larger coefficient outside its exceptional set. [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
+
+The bond-word prefix length $m_n$ cannot be identified directly with the specified even site count $N_j$.
 
 Adamczewski, *Symbolic discrepancy and self-similar dynamics* ([10.5802/aif.2079](https://doi.org/10.5802/aif.2079), Theorem 1 and Propositions 10–11), provides a general framework for substitution discrepancy and cancellation in the critical spectrum. The existence of a suitable zero-mean letter weight in its weighted lower bounds does not automatically select the position-alternating weight here. Encoding position parity in an enlarged alphabet would require separate checks of primitivity, frequencies, weights, and cancellation conditions. The proof above computes directly on the original word; it neither uses that existence statement to select its weights nor claims literature novelty for the mechanism or explicit formula.
 
@@ -338,5 +582,9 @@ For physical spectral quantities, Juhász derives an auxiliary-matrix method fro
 
 Hermisson's discussion of multi-letter substitutions with marginal renormalization eigenvalues and infinite dynamical exponent ([10.1088/0305-4470/33/1/304](https://doi.org/10.1088/0305-4470/33/1/304), [arXiv:cond-mat/9808238](https://arxiv.org/abs/cond-mat/9808238), p. 11) gives no specific scaling for this word in that passage. In Hida's Fibonacci XXZ analysis ([10.1143/JPSJ.73.2296](https://doi.org/10.1143/JPSJ.73.2296), [arXiv:cond-mat/0404606v2](https://arxiv.org/abs/cond-mat/0404606v2)), the scale $\Delta E\sim\exp[-\kappa(\log N)^2]$ in Eq. (38) comes from perturbative renormalization of the interacting isotropic model with separated strong and weak couplings. The free XY case in Eq. (28) instead gives a finite power-law exponent, $\Delta E\sim N^{-z}$. These conclusions do not replace checks of this chain's actual finite matrices, endpoints, parity truncations, and spectral quantity.
 
-[@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. It gives no full-inverse norm or mass estimate by itself and does not refute a polynomial spectral-gap bound. [@thm-ch39-p2e-tribonacci-open-chain-zero-gap] instead uses explicit positive-charge prefixes and one full-inverse entry to prove $\delta_{\rho,j}\to0$; below, [@ex-ch39-p2e-tribonacci-prefix-rate] already assembles the same actual hoppings, odd repeated windows, and full-inverse mass estimate into the stronger paper application $73728/N_j$, with convergence uniform in the parameter. This does not follow from the alternating-charge bound alone. For the Slater-state route described above, spatial entanglement additionally requires construction of the actual occupied projector and analysis of its spatial compression. The relation between the spatial cut of the chain and its internal window remains to be established. Spatial entanglement scaling of the chain's Slater state is posed in [@prob-ch39-p2e-fractal-horizon].
+[@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. Estimating the full-inverse mass on actual odd repeated windows gives the parameter-uniform bound $73728/N_j$ for the specified prefixes. See [@ex-ch39-p2e-tribonacci-prefix-rate]. At an arbitrary start, the bidiagonal inverse relates the spectral distance to the maximum signed charge among odd-length intervals starting at locally even bonds. For fixed $0<\rho<1$, the sharp asymptotic shows that the zero-energy spectral distance decays faster than any inverse power. The length of the internal interval is free to vary, while $E(m)$ above prescribes an exact length $m$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. At half filling, the alternating-charge bound controls the local inverse on an even interval. This in turn controls the spatial compression of the full negative-energy projection and gives a squared-logarithmic interval entropy bound. [@rem-ch39-p2e-tribonacci-half-filled-interval] The relation between the spatial cut of the chain and its internal window remains to be established. At half filling, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one, uniformly over starts. At every start a subsequence has bounded midpoint entropy. [@rem-ch39-p2e-tribonacci-bounded-midpoints] At typical half-lengths the midpoint entropy has logarithmic order. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] Stationary moments determine the typical coefficient. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
+:::
+
+::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
+What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $m_n=h_n(A)+h_n(C)$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[24(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
 :::
