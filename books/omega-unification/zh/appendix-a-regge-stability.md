@@ -291,7 +291,7 @@ $$
 C_w(u)=F(0,u)+\frac{2P(\lambda_-,u)}{\lambda_-\,\partial_\lambda Q(\lambda_-,u)} .
 $$
 
-对 $D_w^{-1}K$ 的特征多项式以及删去第三坐标边行列所得主子矩阵的特征多项式，交换坐标给出 $X\mapsto X^{-1}$ 不变性。在单位圆上结合实性与该交换，又有 $X\mapsto-X$ 不变性。任一单纯形链上的法向坐标只取零和一，或只取零和负一，因此每个矩阵元的 Laurent 幂介于负一与一之间。行列式中幂次的绝对值至多为十五。两种对称性使各系数成为 $u=(X+X^{-1})^2/4$ 的至多七次多项式。八个互异的精确 $u$ 值即可确定这两个多项式。
+交换坐标一和二会置换边指标，保持第三坐标边和 $D_w$ 不变，因此 $D_w^{-1}K$ 的特征多项式及删去第三坐标边行列所得主子矩阵的特征多项式在 $X\mapsto X^{-1}$ 下均不变。在单位圆上，特征标满足 $z(-X)=\overline{z(X^{-1})}$，而实空间 Hessian 系数为实数，故 $K(-X)=\overline{K(X^{-1})}$。由于 $D_w^{-1}K$ 及其主子矩阵都与厄米矩阵相似，两者的特征多项式在单位圆上均有实系数。结合共轭关系和反演对称性，两者在 $X\mapsto-X$ 下也不变。任一单纯形链上的法向坐标只取零和一，或只取零和负一，因此每个矩阵元的 Laurent 幂介于负一与一之间。行列式中幂次的绝对值至多为十五。两种对称性使各系数成为 $u=(X+X^{-1})^2/4$ 的至多七次多项式。八个互异的精确 $u$ 值即可确定这两个多项式。
 
 `CERT` 对 $w=1$ 和 $w=3$，区间计算分别在整圆上将 $\lambda_-$ 夹在 $(-1/2,-1/8)$ 内，并验证约分后的分母满足 $\partial_\lambda Q(\lambda_-,u)\ne0$。以 4,096 个向外舍入区间求 $16u\cos(4t)C_w(u)$ 在 $0\le t\le\pi/2$ 上的平均，中央圆上的配对在 $w=1$ 时落入 $(-0.125,-0.105)$，在 $w=3$ 时落入 $(-0.064,-0.047)$。若采用 $-D^2 S_R$，两项配对都除以 $\sqrt5$。[单个单纯形的 Hessian](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py) · [精确预解式与区间积分](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296920356)
 
