@@ -221,6 +221,10 @@ $$
 
 此和在开右半平面给出解析函数，由可和概率权重延至连续边界值。在时间 $it$ 处的实部即为 $C(t)$。等价地，在平方可和谱空间上取正乘法 Hamiltonian $H_\Gamma(\lambda)=\lambda$ 及坐标 $\sqrt{p_\lambda}$ 的向量，其实时酉关联的实部为 $C(t)$。正能量处方给出了这一指定谱观测的精确时间延拓。
 
+把同一只钟向实时方向倾一点，会怎样改变反射读数？取斜率 $r>0$，把实部钟速归一为一，令 $G_r(t)=\Re L((1+ir)t)$。记 $h_1<h_2$ 为最低两个不同的绝对零点高度，$p_1$ 为最低层的全部概率。若在反射的两端使用相同斜率，则在单个时刻 $t/2$ 就可能读到负的对角元。取 $t=(2k+1)\pi/(rh_1)$，最低层贡献 $-p_1e^{-h_1t}$，其余各层的总绝对值至多为 $(1-p_1)e^{-h_2t}$。当 $(h_2-h_1)t>\log((1-p_1)/p_1)$ 时，最低层决定负号。对同样的复时间 $z_j=(1+ir)t_j$，一端取共轭得到的 $L(\bar z_i+z_j)$ 却是向量 $(\sqrt{p_\lambda}e^{-\lambda z_j})_\lambda$ 的 Gram 矩阵。两种配对可以用同一份真实零点谱实现。
+
+小倾角时，单点的反射负值极难测出。定义 $N(r)=\sup_{t\ge0}[-G_r(t)]_+$。令 $x=r h_1t$，最低层的最深负值在 $x_r=\pi/2+\arctan r$，其深度为 $p_1r e^{-x_r/r}/\sqrt{1+r^2}$。取 $\pi h_1/(2h_2)<\beta<\pi/2$。在 $x\ge\beta$，其余谱层的贡献至多为 $(1-p_1)\exp[-h_2\beta/(h_1r)]$，比上述深度低阶。在 $x\le\beta$，最低层的余弦至少为 $\cos\beta>0$，故在充分大的固定时刻以后支配余项。在剩余的有界时间区间，$|G_r(t)-L(t)|\le r/e$ 来自 $ye^{-y}\le1/e$，而 $L(t)$ 有严格正的下界。于是 $N(r)\sim(p_1/e)r\exp[-\pi/(2r)]$。用[局部素数幂读数的零点权重](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)，$p_1\approx0.21644665$。在 $x_r$ 处，$r=1/8$ 的读数约为 $-3.47619\times10^{-8}$，$r=1/16$ 时约为 $-6.04854\times10^{-14}$。两处数字都计入了未列出零点的误差。[全时段推导与谱尾区间界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297727536)
+
 一种联合原生模型取固定增益 $\kappa>0$ 及分块转移 $T=P^2$。在乘积 Hilbert 空间上，$T\otimes e^{-a\kappa H_\Gamma}$ 为正，且在谱支撑上的能量为 $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$。另一种联合模型在整条路径上保留同一零点虚部，以实际对数内积钟 $\tau(X,Y)=-\log((X\cdot Y)/N)$ 重加权每条锐角边。对于绝对虚部 $\lambda$，将 $w(u)$ 替换为 $w(u)e^{-\kappa\lambda\tau(X,Y)}$。由于此权重仅依赖内积，条件原生转移 $P_\lambda$ 仍在各轨道对称且已归一化。沿用完整谱概率及轨道测度，扩大后的持久谱标签载体具有自伴压缩 $\bigoplus_\lambda P_\lambda$。两指令的正转移为 $\bigoplus_\lambda P_\lambda^2$，反射配对为各标签上的和 $\sum_\lambda p_\lambda\|P_\lambda g_\lambda\|^2$。隐藏标签的观测也保持非负。Pell 轨道上各条件类反差在分块前仍有特征值 $-1/2$，分块后为 $1/4$。两种构造明确指定了谱与路径的耦合。将重构分块时间物理认同为可变边时长之和，还需进一步构造其时间演化。
 
 **实际总弧钟的哪些筛选保持正性？** 在有限状态空间上取对称非负边核 $A$ 及对称正边时长 $\tau_{xy}$。对正总时长上的实函数 $f$，构造未归一化两指令核
