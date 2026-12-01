@@ -69,7 +69,7 @@ $$
 $$F(s)=\prod_{p\equiv1\ (4)}\frac{1+p^{-s}}{1-p^{-s}}
 =\frac{\zeta(s)L(s,\chi_{-4})}{(1+2^{-s})\zeta(2s)}.$$
 
-其在一处的留数为 $1/\pi$。本书钉住了 Lean 定理 `riemannHypothesis` 和 `LFunction_eq_zero_re`。由这两条定理，每个非平凡 ζ 零点 $\rho$ 对应的 $s=\rho/2$ 处分子的两个因子都非零。每个这样的点都是同重数的极点。限定到某个六素数观测等价类，相当于固定 $v_5(d)$ 和 $v_{13}(d)$，给级数乘上在 $\operatorname{Re}s>0$ 无零点的因子。由完整类内计数得到的延拓保留全部这些极点。有限直方图给出的是整的 Dirichlet 多项式。令 $A(H)$ 为 $d\le H$ 的内点首段斜率数，仅用第一个半零点就得到
+其在一处的留数为 $1/\pi$。本书钉住了 Lean 定理 `riemannHypothesis` 和 `LFunction_eq_zero_re`。由这两条定理，每个非平凡 ζ 零点 $\rho$ 对应的 $s=\rho/2$ 处分子的两个因子都非零。每个这样的点都是同重数的极点。限定到某个六素数观测等价类，相当于固定 $v_5(d)$ 和 $v_{13}(d)$，给含形式常数项的级数 $F$ 乘上两个在 $\operatorname{Re}s>0$ 无零点的局部因子。计算实际内点时，恰在 $(0,0)$ 类须从乘积减去形式项 $1$。由完整类内计数得到的延拓保留全部这些极点。有限直方图给出的是整的 Dirichlet 多项式。令 $A(H)$ 为 $d\le H$ 的内点首段斜率数，仅用第一个半零点就得到
 
 $$\limsup_{H\to\infty}\frac{|A(H)-H/\pi|}{H^{1/4}}>0.12418987072.$$
 
@@ -77,13 +77,13 @@ $$\limsup_{H\to\infty}\frac{|A(H)-H/\pi|}{H^{1/4}}>0.12418987072.$$
 
 将前六对零点用于非负余弦乘积，能进一步控制不带角权的计数在两个方向上的偏差。令 $E(H)=A(H)-H/\pi$，则 $E(H)/H^{1/4}$ 的上极限至少为 $0.36611966299$，下极限至多为 $-0.36611966299$。区间计算逐一排除了相差一个符号视为同一频率的全部 358 个混合频率上的共振。 [六频率证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324414585) · [带符号频率核验](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/six-height-oscillations.py)
 
-测量角度的 $\cos(8\theta)$ 时，分子变为高斯 Hecke 特征 $(z/|z|)^8$ 的 $L$ 函数。调和 theta 计算核准它在前六个 ζ 半零点处非零。累积角读数除以 $H^{1/4}$ 后，上极限至少为 $0.26244541460$，下极限至多为 $-0.26244541460$。对这一角度测量，其余半零点处是否发生抵消仍待判定。固定原始有理角 $v$，在任意指定一侧寻找高度至多 $H$ 的最近其他斜率，角距满足 $\sin\Delta_H\sim1/\sqrt{2d(v)H}$。即使预先分别指定其他斜率高度在 5、13 处的赋值，该常数仍适用。因此局部间距可恢复原角所对应的反序执行阈值。[高斯 theta、六个核验频率与极小弧间距](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324429311) · [高斯角谐波](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/height-angle-theta.py)
+测量角度的 $\cos(8\theta)$ 时，分子变为高斯 Hecke 特征 $(z/|z|)^8$ 的 $L$ 函数。调和 theta 计算核准它在前六个 ζ 半零点处非零。令 $W(H)$ 为对所有高度至多 $H$ 的原始内点斜率求和所得的 $\cos(8\arctan(n/m))$ 总量。则 $\limsup_{H\to\infty} W(H)/H^{1/4}\ge 0.26244541460$，且 $\liminf_{H\to\infty} W(H)/H^{1/4}\le-0.26244541460$。对这一角度测量，其余半零点处是否发生抵消仍待判定。固定原始有理角 $v$、方向一侧及在 5、13 处任意给定的一对非负赋值。在该侧取具有这对赋值且满足 $d(w)\le H$ 的其他斜率 $w$。保持上述选择固定并令 $H\to\infty$，最小角距 $\Delta_H$ 满足 $\sin\Delta_H\sim1/\sqrt{2d(v)H}$。因此局部间距可恢复原角所对应的反序执行阈值。[高斯 theta、六个核验频率与极小弧间距](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324429311) · [高斯角谐波](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/height-angle-theta.py)
 
 ## 计入射线的每个正向整数代表后会怎样？ {#ou-native-ray-dilation-spectrum}
 
 `MODEL / ARGUED` 固定正序时，原始端点 $P$ 的坐标最大公因数为一，其正向整数代表恰为 $X=\ell P$，$\ell=1,2,\ldots$。它们的径向高度 $h(X)=\sqrt{N(X)/2}$ 等于 $\ell d(P)$。固定撤销指令在反序状态 $\ell Q$ 上还需放大 $d(P)/\gcd(d(P),\ell)$ 倍才首次可行，在 $\ell P$ 上已经可行。同一个径向高度 493 既可由原始阈值 17 放大 29 倍产生，也可由原始阈值 29 放大 17 倍产生。两态还具有同一六素数停止指令观测律。
 
-固定 $v_5(d),v_{13}(d)$，用 $A(s)$ 计数原始高度，再按径向高度计数这些射线的全体正整数代表。直接枚举即得后一个级数在 $\operatorname{Re}s>1$ 等于 $\zeta(s)A(s)$。若在六个门址素数处进一步指定 $k_p=v_p(\ell)$，所得状态类的级数与原始级数之比为
+固定 $v_5(d),v_{13}(d)$，用 $A(s)$ 计数实际原始内点的高度，排除高度一处的形式项，再按径向高度计数这些射线的全体正整数代表。直接枚举即得后一个级数在 $\operatorname{Re}s>1$ 等于 $\zeta(s)A(s)$。若在六个门址素数处进一步指定 $k_p=v_p(\ell)$，所得状态类的级数与原始级数之比为
 
 $$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qquad L=\prod_{p\mid30030}p^{k_p}.$$
 

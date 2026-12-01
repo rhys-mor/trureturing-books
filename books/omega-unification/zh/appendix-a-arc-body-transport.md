@@ -134,50 +134,7 @@ $$
 
 在超静态度规 $-dt^2+g_B$ 中，若两路都以各自的恒速在共同坐标时刻 $\mathcal T$ 到达，物理固有时为 $\sqrt{\mathcal T^2-L^2}$，其中 $L$ 为实际路径长度，且 $L<\mathcal T$。上述折路在腰部较长，故其固有时较短。两路线仍共享端点法线钟。[线积分、重置缺差与同端点算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320855893)
 
-`ARGUED` 一个固定起点的法线钟给出末态在一个方向上的投影。要恢复完整法线，在反射腰取参考法线 $e_0=i$，用 $e_1=1,e_2=j,e_3=k$ 排列切向标架。取四个满足 $\epsilon_1\epsilon_2\epsilon_3=1$ 的符号三元组，定向原生赫维茨锚点 $a_\epsilon=(e_0+\sum_{j=1}^3\epsilon_j e_j)/2$。每个锚在正则带内。任两组三爻恰差两位，所以四锚成正交单位基。在共同正域 $q_i=a_i\cdot N>0$ 上，四个端点法线钟 $\tau_i=-\log q_i$ 恢复 $N=\sum_i e^{-\tau_i}a_i$。给两末态分别做这一读出，便得到法线内积 $\sum_i e^{-\tau_i-\tau_i'}$。对锚点和末态施加同一个原生双侧旋转，内积读数保持。省掉一锚后，翻转其坐标符号保留其余三个读数，且能选取正则带内的一对不同末态 $e_0$ 与 $e_0-a_k$，其中 $a_k$ 是省掉的锚。若预先知道缺项的符号，三个读数与单位范数已可确定该缺项。
-
-将带误差的钟值 $s_i$ 解码为 $\widehat N(s)=\sum_i a_i e^{-s_i}/\sqrt{\sum_i e^{-2s_i}}$，即可消去共同的加性钟差。记 $p_i=e^{-2s_i}/\sum_j e^{-2s_j}$，则扰动 $w$ 所致的弦距变化率平方等于 $w_i$ 在权重 $p_i$ 下的方差。方差至多是极差平方的四分之一，而极差至多是 $\sqrt2\|w\|_2$，故
-$$
-\|\widehat N(s)-\widehat N(s')\|_2\le \|s-s'\|_2/\sqrt2 .
-$$
-当两锚的权重趋于 $1/2,1/2$、其余趋于零，并取扰动方向 $(1,-1,0,0)/\sqrt2$，导数达到该常数的极限。参考腰点四钟平衡时，零和扰动的弦距变化率恰为 $\|w\|_2/2$。对于锚内积均至少为 $\eta>0$ 的两末态，反向误差界为 $\|\tau-\tau'\|_2\le\|N-N'\|_2/\eta$。单钟的斜率绝对值为 $1/q_i$，所以读出方向在正域边界处发散。
-
-`MODEL` 用[已冻结的经典黎曼猜想](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)把非平凡零点写作 $1/2+i\gamma$，取已标定的 $\gamma>0$ 并读 $z_i=e^{i\gamma\tau_i}$。若每对候选钟值均有已知的共同区间，长度至多 $\pi/\gamma$，则 $\|N-N'\|_2\le\pi\|z-z'\|_2/(2\sqrt2\,\gamma)$。若只读 $y_i=\cos(\gamma\tau_i)$，在各区间满足 $|\sin(\gamma\tau)|\ge\sigma>0$ 时，误差界为 $\|N-N'\|_2\le\|y-y'\|_2/(\sqrt2\,\gamma\sigma)$。若 $\gamma\log2\in\pi\mathbb Z$，交换 $q_1=e^t/2$ 与 $q_2=e^{-t}/2$，其余两坐标共同补足单位范数，可得到参考点附近任意接近而四项余弦完全相同的一对末态。[四锚重建、精确误差界与相位推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322001732)
-
-`MODEL` 若单锚读出用到整个正零点谱，可先减去参考钟 $\log2$，取 $u=\tau-\log2$。沿用第一 Li 权重 $w_\gamma=m_\gamma/[W(\gamma^2+1/4)]$，其中 $m_\gamma$ 为重数，$W=1+\gamma_{\rm E}/2-\log(4\pi)/2$ 为归一化常数。仪器读有符号正弦 $S(u)=\sum_{\gamma>0}w_\gamma\sin(\gamma u)$。当四项 $|u_i|\le1/H$ 时，有限标定保留 $\gamma\le H$ 的原权重。设 $S_H$ 为保留项的和，在标定曲线上补入光滑零点计数密度给出的尾积分
-$$
-F_H(u)=S_H(u)+\frac1{2\pi W}\int_H^\infty\frac{\sin(tu)}{t^2}\log\frac{t}{2\pi}\,dt .
-$$
-
-`ARGUED` 对黎曼–冯·曼戈尔特计数的 $O(\log t)$ 余项分部积分，得全窗的标定误差 $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$。有限和的斜率至少为 $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$，量级为 $\log^2H$。将尾积分的导数在无量纲相位 $1$ 处分段。低相位段给非负贡献，高相位段由分部积分控制，得到整个窗的增量斜率下界 $m_H\ge c\log^2H$，其中常数 $c>0$，且 $H$ 充分大。把读数投影到标定曲线的值域，再逐项反求钟值。四锚法线弦距误差至多为 $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$，其中 $e$ 为四项测量误差。无测量噪声时，补尾后的系统误差上界为 $O(1/(H^2\log H))$。 例如取 $H=65536$，可仅凭显式计数界证得 $Wm_H>0.18$ 和 $WR_H<9.5\cdot10^{-9}$，所以此模型的无噪声弦距误差小于 $8\cdot10^{-8}$。 [高度 65536 的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322859624)
-
-`ARGUED` 若四项非线性读数共享未知的加性零偏，可在反求每个钟之前一并求出这个偏移。设连续标定 $F$ 在钟窗内的增量斜率至少为 $m>0$，并在两端以斜率 $m$ 线性延拓。对读数 $y$，求 $\sum_i\exp[-2F^{-1}(y_i-\beta)]=4$ 的唯一实根 $\beta$，再取 $q_i=\exp[-F^{-1}(y_i-\beta)]/2$。方程左侧随 $\beta$ 从零严格递增到无穷。四项同加一个偏移时，根平移同一数值，重建的法线保持。
-
-比较两组读数，令 $d_i=y'_i-y_i$、$r=(\max_i d_i-\min_i d_i)/m$。单位范数保证各钟差的最大值非负、最小值非正。把标定斜率下界用于这两个分量，得到钟差的极差至多为 $r$。若两组锚坐标之比介于 $A$ 与 $B$，则 $B/A\le e^r$，单位范数与 $(q'_i/q_i-A)(q'_i/q_i-B)\le0$ 给出
-$$
-N\cdot N'\ge\operatorname{sech}(r/2),\qquad
-\|N-N'\|_2\le\sqrt{2(1-\operatorname{sech}(r/2))}\le r/2 .
-$$
-在线性标定下，反射腰上的两组四锚坐标分别与 $(v,v,1,1)$ 和 $(1,1,v,v)$ 成比例，其中 $v=e^{r/2}$，每组相等坐标所对应的两个锚取相反的子午首坐标。此时第一个弦距上界取等。对补尾标定，$r$ 至多为四项测量误差的极差加 $2R_H$，再除以 $m_H$。在 $H=65536$ 时，若四项测量误差为同一个常数，则弦距误差小于 $5.3\cdot10^{-8}$。[共同偏移反演与锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323787381)
-
-`MODEL / ARGUED` 若已知末态在反射腰，可以在有效线性标定 $y_i=a u_i+b$ 下同时检查共同正增益 $a$ 与零偏 $b$。前文四枚锚的首个子午法线坐标均为 $\pm1/2$，两正两负。将四项依此分为两组，腰部条件 $N\cdot1=0$ 就是两组的锚坐标和相等。令 $\lambda=1/a$，单位范数使 $q_i=e^{-\lambda y_i}/Z$，其中 $Z=(\sum_j e^{-2\lambda y_j})^{1/2}$。把原读数写为 $p\pm r$ 和 $s\pm t$，其中 $r,t\ge0$。腰部条件化成一维方程
-$$
-p-s=\frac{\log\cosh(\lambda r)-\log\cosh(\lambda t)}{\lambda}
-=\int_t^r\tanh(\lambda v)\,dv .
-$$
-若 $r\ne t$，右侧严格在零与 $r-t$ 之间单调变化，故恰在 $p-s$ 严格介于这两个极限时有唯一正增益。若 $r=t$ 且 $p=s$，每个正增益都相容，四项全相同则法线仍固定在平衡点。其余情形无相容解。给定增益后 $b=a\log(2/Z)$。例如两组读数为 $(0,-\log4)$ 与 $(-\log2,-\log3)$，唯一增益为一，对应齐次锚坐标 $(1,4,2,3)$。
-
-给定 $r\ne t$ 的参照数据，比较另一组相容读数。若两个反增益都至多为 $\Lambda$，则其差的绝对值至多为四项读数误差的极差除以 $\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))$。分母来自对上式积分求导。两组的对数指数和各自的变化都夹在组内误差的最小值与最大值之间，因此共同偏移不进入此界。[增益可辨识性、退化情形与法线误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324357184)
-
-`ARGUED` 若真法线稍离反射腰，令 $P_\pm$ 为两组锚坐标和、$P=P_++P_-$、$h=(P_+-P_-)/2=N\cdot1$。对真反增益 $\lambda$，记前式的积分为 $\Psi_y(\lambda)$、左侧为 $D=p-s$。指数和的比值给出精确失配
-$$
-D-\Psi_y(\lambda)=-\frac{2}{\lambda}\operatorname{artanh}(2h/P).
-$$
-无测量噪声、$r\ne t$ 且腰部估计存在时，反增益偏差的符号是 $-\operatorname{sgn}(h)\operatorname{sgn}(r-t)$。单位范数给 $P\ge\sqrt{2-4h^2}$，故当 $|h|<1/2$ 时可用这一下界代替 $P$ 来估计失配的绝对值。只用 $h$ 的界在正锚域的闭包上可取等。
-
-若测量还含四项误差 $e$，令 $E=\operatorname{osc}e+(2/\lambda)\operatorname{artanh}(2|h|/P)$，其中 $\operatorname{osc}e=\max_i e_i-\min_i e_i$。在 $0<\ell<\lambda<\Lambda$ 的标定区间，以上一段的斜率下界 $\kappa=\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))>0$ 计，若 $E<\kappa\min(\lambda-\ell,\Lambda-\lambda)$，则按腰部估计有唯一根，且 $|\widehat\lambda-\lambda|\le E/\kappa$。退化附近可以有 $h\to0$ 而估计误差固定。令 $r\downarrow t$，用两个不同的固定反增益分别生成真归一化法线和腰部方程。两组和之比趋于一，两个反增益仍相差固定值。[离腰失配、噪声界与退化算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324748842)
-
-用直接截断的 $S_H$ 反求时，钟值 $x/H$ 的主偏差是 $2J(x)/(H\log H)$，其中 $J(x)=\int_1^\infty\sin(xv)v^{-2}\,dv$，$|x|<1$。取四锚坐标与 $(e^{s/H},e^{-s/H},1,1)$ 成比例，$s>0$ 固定且充分小。两项相反的钟差使法线弦距误差达到 $1/(H\log H)$ 阶。这里使用冻结的经典黎曼猜想识别第一 Li 分母 $\rho(1-\rho)=\gamma^2+1/4$，尾积分使用正零点计数的显式界。[计数余量、统一逆界与达到截断误差阶的算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322504963)
+四锚读数可恢复末态法线，也可用来检验谱读数能否标定到该法线。 [四锚法线钟的反演与标定](appendix-a-actual-normal-frame-dynamics.md#ou-four-anchor-normal-clock-calibration)
 
 `ARGUED` 当每个连续子段都满足法线余弦乘积律，且起点和终点都在反射腰上时，路径能在体面上连续转两个直角吗？在四维旋转体的正则边界上，取三条位于正则带的 Gauss 法线球最短大圆弧。记第 $i$ 段的法线球角长为 $a_i$，并设 $0<a_i<\pi/2$。假定每个连续子段的端点内积等于各腿余弦之积。对相邻三个顶点，该规则给出 $q_{i-1}\cdot q_{i+1}=c_i c_{i+1}$。在 $q_i$ 的切面内，入射切向与出射切向的点积正比于 $c_i c_{i+1}-q_{i-1}\cdot q_{i+1}=0$。该内积规则唯一确定法线顶点的 Gram 矩阵，以起点法线 $q_0$ 和依次加入的三个单位残差方向 $e_1,e_2,e_3$ 为正交标架，可写 $q_i=c_iq_{i-1}+s_i e_i$，$c_i=\cos a_i$、$s_i=\sin a_i$。起点在腰时，首坐标轴为 $k_1 e_1+k_2 e_2+k_3 e_3$，其中 $|k|=1$。终点在腰等价于 $c_3c_2s_1k_1+c_3s_2k_2+s_3k_3=0$。法线球上两个正交切向经逆 Gauss 映射后，其内积正比于两个首坐标导数的乘积，因为子午与角向的逆尺度不同。第一折处的导数是 $c_1k_1,k_2$，第二折处是 $-s_2s_1k_1+c_2k_2,k_3$。若两乘积都为零，终点方程便迫使三个 $k_i$ 全为零。因而两条腰内法线腿可以实现一个真实直角，这样的三腿路径至少一处偏离直角。
 
@@ -907,10 +864,96 @@ $\xi$ 足够小时，下端控制损失，给出 $\sqrt{8\xi}+O(\xi^{3/2})$。�
 
 在预先指定端点的实验中，制备时让首两点对称，并给第三点一个固定角色。参考角独立均匀分布于 $[-r,r]$，其中 $0<r\le\pi/8$。令 $m=\sin(4r)/(4r)$、$U(t)=\sin(2t)/\sin(2r)$、$V(t)=(m-\cos(4t))/(1-\cos(4r))$。由于 $U,V$ 均值均为零，密度 $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ 保持每一组两点边缘。令 $d_{ij}=2\kappa_{ij}-1$，用同组三点的三个平方重叠可读得 $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$。两种制备的 $H$ 均值相差 $(256c/405)r^4+O(cr^6)$。共同转动整段圆弧保持 $H$。 [指定端点的制备与有限半径计算](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
 
-<a id="ou-taiji-subarc-holonomy-excess"></a>[太极子弧的霍普夫相位与超长](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess)
+## 太极子弧的霍普夫相位与超长 {#ou-taiji-subarc-holonomy-excess}
 
-<a id="ou-taiji-planar-round-clock"></a>[平面钟与圆球钟的同到达比较](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-planar-round-clock)
+`ARGUED` 采用单位 $S^3$ 的定轴霍普夫联络与[太极 S 分界弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。在图册 $z=2u-1+2iw$ 中，上半弧满足 $|z|^2+\operatorname{Re}z=0$。逆立体投影把它送到余纬 $b=\pi/4$ 的小圆。若用 Cayley 标定，经典 RH [@thm-ou-ch03-imported-rh] 通过 $|(\rho-1)/\rho|=1$ 给出单位图册尺度。
 
-<a id="ou-taiji-gate-planar-clock"></a>[原生门词与平面钟](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-planar-clock)
+一般取余纬 $0<b<\pi/2$、半经度跨度 $0<d<\pi/2$ 的小圆子弧。记 $c=\cos b$、$s=\sin b$。沿较短大圆弧返回并闭合，返回弧所在过球心的平面给出经度 $\varphi$ 处的余纬 $\tan b_g(\varphi)=\tan b\cos d/\cos\varphi$。按图册定向，霍普夫曲率为单位立体角形式的一半。顺时针绕行时，水平提升给出正相位 $\Phi$。以半径 $r$ 的圆球底空间度量路径长度，单位 $S^3$ 的黎曼浸没有 $r=1/2$。于是
 
-<a id="ou-taiji-gate-action-direction-inverse"></a>[用一次太极方向读数恢复下降后的门作用](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-action-direction-inverse)
+$$
+\Phi=\arctan(c\tan d)-cd,\qquad
+\Delta=2r\bigl(sd-\arcsin(s\sin d)\bigr),
+$$
+
+其中 $\Delta$ 为小圆弧比返回弧多出的长度。两弧之间积分曲率得 $\Phi=\tfrac12\int_{-d}^d(\cos b_g-c)\,d\varphi$。以 $\sin\varphi$ 换元，第一项为 $\arcsin(\sin d/\sqrt{1+\tan^2 b\cos^2d})=\arctan(c\tan d)$。端点单位方向的点积为 $1-2s^2\sin^2 d$，故较短返回弧长为 $2r\arcsin(s\sin d)$。
+
+记 $A=\sqrt{1-s^2\sin^2 d}$，导数比为 $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$。其中 $\cos d/A$ 的导数为 $-c^2\sin d/A^3<0$。两读数在 $d=0$ 都为零，且 $\Delta'>0$，故 $\Phi/\Delta$ 是递减导数比关于 $\Delta'$ 的加权平均。从 $\tan b/r$ 到 $(\pi/2)(1-c)/(2r((\pi/2)s-b))$，该比值严格递减。$d$ 趋零时，两项均按三次消失，$\Phi=cs^2d^3/3+O(d^5)$、$\Delta=rsc^2d^3/3+O(d^5)$。
+
+取 S 分界弧端点 $(u,w)=(1/8,\sqrt3/8)$ 与 $(3/8,\sqrt3/8)$。其底空间单位方向点积为 $27/35$，故 $\tan d=2\sqrt6/9$。相位为 $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$，区间积分将其夹在 $0.0149430072310882017639$ 与 $0.0149430072310882017641$ 弧度之间。反向绕行使相位变号。在以圆球底空间为空间的静态积度量下，若两路共同速度为 $0<v<1$，则坐标时与固有时之差的大小分别为 $\Delta/v$ 与 $\sqrt{1-v^2}\Delta/v$。这些弧长采用底空间的圆度量。此处若使用平面零 $\pi$ 弧长钟，需要换算度量。
+
+### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock}
+
+`ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
+
+$$
+\frac{d\ell_B}{d\ell_P}=\frac{8r}{3-\cos\theta},
+\qquad \varphi(\theta)=2\arctan\!\left(\sqrt2\tan\frac{\theta}{2}\right),
+$$
+
+且由连续性取 $\varphi(\pi)=\pi$。倍率从 $4r$ 降至 $2r$。单位 $S^3$ 黎曼浸没取 $r=1/2$。圆球恒速使 $\varphi$ 随钟时线性变化。若平面速度恒为 $v_P>0$，则圆球速度为 $V(\theta)=8rv_P/(3-\cos\theta)$。
+
+取静态积度量 $-dt^2+g_B$ 下的固有时泛函，其中 $g_B$ 为圆球空间度量，光速为 $1$。小圆路线保持平面恒速，且圆球速度始终小于 $1$。另一旅者走同端点的较短大圆弧，以恒定圆球速度在同一坐标时刻 $T$ 到达。记两路圆球弧长为 $L_a,L_g$。小圆路的平均速度为 $L_a/T$，且 $L_g<L_a$。由 $g(v)=\sqrt{1-v^2}$ 的凹性与严格递减性，
+
+$$
+\tau_a/T=\mathbb E g(V)\le g(L_a/T)<g(L_g/T)=\tau_g/T.
+$$
+
+对上半弧内部的平面对称区间 $[\theta_0-\eta,\theta_0+\eta]$，记 $\omega=4v_P$、$V_0=V(\theta_0)<1$、$C=r\varphi'(\theta_0)^3/(6\sqrt2)$。于是 $T=2\eta/\omega$，子弧公式给出 $L_a-L_g=C\eta^3+O(\eta^5)$。按 $\theta$ 均匀平均，有 $\operatorname{Var}V=V'(\theta_0)^2\eta^2/3+O(\eta^4)$。在平均速度处展开 $g$，用到 $g'=-v/\sqrt{1-v^2}$、$g''=-(1-v^2)^{-3/2}$。对称区间的平均展开只有偶次项，故固定 $V_0<1$ 时，
+
+$$
+\tau_g-\tau_a
+=\left(\frac{V_0C}{\sqrt{1-V_0^2}}
++\frac{V'(\theta_0)^2}{3\omega(1-V_0^2)^{3/2}}\right)\eta^3+O(\eta^5).
+$$
+
+首项来自大圆路缩短的弧长。第二项来自平面恒速制备所引起的圆球速度变化。
+
+有限子弧也可分开计算两项。令 $\mu=L_a/T$、$v_g=L_g/T$、$\Delta=L_a-L_g$、$\sigma^2=\operatorname{Var}V$、$m=\min V$、$M=\max V$。于是
+
+$$
+\tau_g-\tau_a=\Delta\,\frac{\mu+v_g}{g(\mu)+g(v_g)}+D,\qquad
+\frac{T\sigma^2}{2(1-m^2)^{3/2}}\le D\le\frac{T\sigma^2}{2(1-M^2)^{3/2}} .
+$$
+
+这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
+
+### 原生门词与平面钟 {#ou-taiji-gate-planar-clock}
+
+`ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+八个卦旋子的共轭作用是 $A_4$ 中对角子群 $V_4$ 的两个非平凡陪集。右侧两因子的乘积落入 $V_4$，当且仅当两个陪集不同。四个对角作用各有八种有序实现。单个原生门都无法下降到定轴商。4096 个有序两步门词中有 2048 个下降，$\epsilon=+1$ 与 $\epsilon=-1$ 各占一半。 [同纤维门深实验](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292753389)
+
+单位平面图册的无穷远极点为 $P=-i$，其中 $z=0$ 提升为 $q=1$。立体投影度量给出 $d\ell_B=2r(1-P\cdot N)d\ell_P$。对已下降门词，避开图册极点后，路径对应点的平面速率乘以 $(1-P\cdot N)/(1-(G^{-1}P)\cdot N)$。太极小圆任一开弧上的向量张成 $\mathbb R^3$。向量之差张成圆平面，且该平面偏离球心。故开弧上保持平面速率的充要条件为 $GP=P$。对每个可下降的右侧有序乘积，$V_4$ 中恰有两个元素给出所需的 $\operatorname{Ad}_a i$ 符号，各有八种有序实现。两个条件同时成立的有序门词共 $512$ 个。
+
+传输极点 $Q=G^{-1}P$ 取六个有向坐标轴之一。选截面 $q=(1+jz)/\sqrt{1+|z|^2}$ 与坐标轴 $(i,-j,k)$。取 $\tan(\theta_A/2)=2/3$、$\tan(\theta_B/2)=1/2$，两处的底空间方向分别是 $(9,12,8)/17$ 与 $(2,2,1)/3$。按极点顺序 $(+i,-i,-j,+j,+k,-k)$，速率倍率为
+
+$$
+u_A=(26/8,1,26/5,26/29,26/9,26/25),\qquad
+u_B=(5,1,5,1,5/2,5/4).
+$$
+
+$\theta_A$ 处的一次已校准速率读数以至少 $1/25$ 的间隔分开六个极点。两处倍率之比具有同样的最小间隔，并消去共同正增益。若未知增益有下界 $g_0>0$，读数对的两个倍率向量 $u,v$ 各生成一条半射线。它们的最大范数距离为 $g_0|u_1v_2-u_2v_1|/\min(u_1+u_2,v_1+v_2)$。同时缩小两增益直至其中一个达到 $g_0$。把坐标和更大的向量固定在 $g_0$，另一个增益调至两坐标误差等大反号。若固定坐标和较小的一侧，则两个增益都取 $g_0$ 时最佳。六种极点中最近的是 $+j,-k$，距离为 $117g_0/2750$，故逐项速度的锐加性误差半径为 $117g_0/5500$。达到等号时，共同中点产生歧义。
+
+对固定门，跟踪目标轴 $i'=bi\bar b$ 得 $\pi_{i'}(H(q))=\operatorname{Ad}_a\pi_i(q)$，并保持相应水平空间。若因子随时间变化，对 $aqb^{-1}$ 求导会给联络读数添上 $\langle\pi_i(q),a^{-1}\dot a\rangle-\langle i,b^{-1}\dot b\rangle$。比较动态输运时，门词还需配合插值路径。
+
+### 用一次太极方向读数恢复下降后的门作用 {#ou-taiji-gate-action-direction-inverse}
+
+`ARGUED` 经固定霍普夫轴下降的两步门词诱导 24 个映射 $G=\epsilon A$，其中 $\epsilon=\pm1$，$A$ 属于四面体旋转群 $A_4$。它们由三种循环坐标置换与任意坐标换号组成。八个对角映射各有 128 种有序实现，其余十六个各有 64 种。
+
+读取相位符号和传输极点之前，先在太极上半弧固定所有候选极点共用的方向探针 $N$。对已校准的闭合子弧，读相位符号可得 $\epsilon$。平面速率曲线给出 $Q=G^{-1}P$，其中 $P=-i$ 为图册极点。每个 $(\epsilon,Q)$ 留下两个映射。其输出相对变换为绕 $P$ 半转，因为四面体旋转群中固定有向坐标轴的稳定子有两个元素。在所选 $N$ 处读有向像，两候选的距离为 $2\sqrt{1-(Q\cdot N)^2}$。以 $(i,-j,k)$ 为坐标轴，单位太极上半弧满足 $N=(x,y,z)$、$x+z=1$、$y=\sqrt{2xz}$。三坐标最大绝对值的最小值为 $2/3$，例如已用作第二次速率读数的 $N=(2,2,1)/3$。相应方向报告的锐欧氏误差半径为 $\sqrt5/3$。
+
+只给定 $Q$ 时，四候选可独立翻转两个横向输出坐标。对 $N$，遍历所有极点的最小分离为 $2\min(x,y,z)$。最优半径为 $1/2$，在 $(1/2,1/\sqrt2,1/2)$ 达到。只用一次有向读数且没有已知钟读数时，24 个作用的最小分离为
+
+$$
+\min\!\left(2\min(x,y,z),\sqrt{(x-y)^2+(y-z)^2+(z-x)^2}\right).
+$$
+
+第一项来自同一置换内换号。不同循环置换之间，令符号对齐可使内积最大，得到第二项。令 $a=\min(x,z)$。第一项按 $2a$ 增大，第二项 $\sqrt{3-(1+\sqrt{2a(1-a)})^2}$ 递减。两者唯一的交点给出最优半径 $a_*\approx0.282942$，其中 $a_*\in(0,1/2)$ 满足
+
+$$
+a_*^4+2a_*^3+a_*^2-4a_*+1=0.
+$$
+
+误差严格小于各半径时可正确恢复。达到等号时，最近候选的中点产生歧义。这里恢复的是诱导底空间映射，同一映射可由多个有序门词实现。
+
+商去像的整体符号会识别 $G$ 与 $-G$。十二个商作用在原始欧氏符号商上具有相同的锐单探针半径。同一置换内，单坐标换号的符号商距离是该坐标绝对值与另两个分量范数的较小者乘二。不同置换间的最大绝对内积仍由对齐符号取得。非零有向相位可区分最后的反足选择。若未知图像正增益的下界为 $g_0$，上述原始误差半径乘以 $g_0$，因为两个单位中心满足 $\|gu-hv\|^2=(g-h)^2+2gh(1-u\cdot v)\ge g_0^2\|u-v\|^2$，等号由 $g=h=g_0$ 取得。
