@@ -349,7 +349,7 @@ $$
 
 若首帧能触发一个细阈值开关，六帧就能保证分辨。取 $c=4/3141$，以起点为零、终点为一，备好两张表。第一张将全程五等分，第二张取 $0,1/6,1/3,2/3,5/6,1$。六帧同读要求首尾坐标相等，基准侧的首值因而恰是受可实现纬度约束的常数项。两张表各只允许一个首帧幅值。首帧幅值超过 $0.815757654$ 就选第二张，否则选第一张，恰好避开各表能够同读的值。阈值本身可向任一侧偏移 $9\times10^{-9}$。[首帧幅值与两张曝光表](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301829181)
 
-若控制器使用记录中的同一首帧选表，阈值设定误差至多 $5\times10^{-9}$，把每一帧搬回标称时刻后的坐标误差控制在 $10^{-17}$ 以内，仍能保证分辨。在同一试次用 $Q=4096$ 的素数二窗触发曝光时，光学误差取 $10^{-18}$、独立进度误差取 $10^{-19}$，则预先校准窗心后，原始窗读数误差可容许到 $1.17\times10^{-20}$。该预算来自实际零点谱的两个窗端读数以及弧上坐标对进度的速率界。[六帧误差传递](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301928244) · [素数窗校时与精度](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302072893)
+若控制器使用记录中的同一首帧选表，阈值设定误差至多 $5\times10^{-9}$，把每一帧搬回标称时刻后的坐标误差控制在 $2\times10^{-14}$ 以内，仍能保证分辨。在同一试次用 $Q=4096$ 的素数二窗触发曝光时，光学误差取 $10^{-18}$、独立进度误差取 $10^{-19}$，则预先校准窗心后，原始窗读数误差可容许到 $2.71\times10^{-17}$。该预算来自实际零点谱的两个窗端读数以及弧上坐标对进度的速率界。[六帧误差传递](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302141466) · [素数窗校时与精度](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302072893)
 
 ### 哪些种子让双侧门沿同一大圆同向续行？ {#ou-bilateral-gate-continuation-fibers}
 
