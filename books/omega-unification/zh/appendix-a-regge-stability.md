@@ -72,11 +72,11 @@ $$
 \tfrac{29-\sqrt{241}}{50}\ (5),\quad\tfrac{29+\sqrt{241}}{50}\ (5).
 $$
 
-因此 $M$ 在二十维曲率空间上单射，单独任何一轨都不够。以 $G^+$ 记 Moore–Penrose 逆，由读数 $r$ 得到最小二乘重建 $M^*G^+r$。读数扰动 $\delta r$ 引起的误差至多为 $\sqrt{50/(29-\sqrt{241})}\,\|\delta r\|_2$。
+因此 $M$ 在二十维曲率空间上单射，单独任何一轨都不够。以 $G^+$ 记 Moore–Penrose 逆，由读数 $r$ 得到最小二乘重建 $M^*G^+r$。读数扰动 $\delta r$ 引起的误差至多为 $\sqrt{50/(29-\sqrt{241})}\,\|\delta r\|_2$。[秩与 Gram 谱的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770)
 
-**怎样用四维角亏实现这些行？** `CERT` 对顶点 $p$ 处的铰链 $h$，令 $\varepsilon_h$ 为 $2\pi$ 减去入射四维单纯形在此处的内二面角之和。其线性化可由星域内 $180$ 个平方边长求得。对于第一轨，取横截于生成平面的铰链 $h=(p,p+r,p+s)$，即 $\det[a,b,r,s]\ne0$。把 $36$ 个四价铰链的角亏各乘 $1/6$，把 $18$ 个六价铰链的角亏各乘 $\sqrt3/9$，再求和。在平直度量处，该和在顶点 $p$ 的导数等于以 $p-a-b$ 为基点的 $L_{ab}h$。[第一轨的局部角亏导数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
+**怎样用四维角亏实现这些行？** `CERT` 对顶点 $p$ 处的铰链 $h$，令 $\varepsilon_h$ 为 $2\pi$ 减去入射四维单纯形在此处的内二面角之和。对每个由一对生成方向张成的平面，取顶点 $p$ 处横截铰链角亏的加权和，其在平直度量处的导数为 $(L_{ab}h)(p-a-b)$。[第一轨的构造与导数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 
-对于第二轨的代表平面 $a=v_1,b=v_2+v_3$，保持该平面的 $16$ 个点群元素将满足同一行列式条件的横截铰链分成五组。下表中 $r,s$ 是代表铰链相对中心的另两个顶点。每组的各铰链贡献 $c\sin(\theta_h^0)\varepsilon_h$，四价与六价的背景二面角 $\theta_h^0$ 分别为 $\pi/2,\pi/3$。`CERT` 在全部 $180$ 个边坐标上与以 $p-a-b$ 为基点的 $L_{ab}h$ 逐项相等，唯一确定了表中五个系数。对称作用给出同轨其余平面的正权构造。[精确 Gram 谱与五组角亏系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770)
+对于第二轨的代表平面 $a=v_1,b=v_2+v_3$，取满足 $\det[a,b,r,s]\ne0$ 的横截铰链 $h=(p,p+r,p+s)$。保持该平面的 $16$ 个点群元素将这些铰链分成五组。下表给出每组代表铰链相对中心的位移 $r,s$。每组的各铰链贡献 $c\sin(\theta_h^0)\varepsilon_h$，四价与六价的背景二面角 $\theta_h^0$ 分别为 $\pi/2,\pi/3$。`CERT` 在全部 $180$ 个边坐标上与以 $p-a-b$ 为基点的 $L_{ab}h$ 逐项相等，唯一确定了表中五个系数。对称作用给出同轨其余平面的正权构造。[第二轨五组系数的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770)
 
 | $r$ | $s$ | 组内铰链数 | 价数 | $c$ |
 |---|---|---:|---:|---:|
