@@ -202,6 +202,35 @@ $$
 
 长波极限下，尘埃与压力的交叉交换同尘埃自交换之比，裸核为 $-1$，固定迹翻转后为 $-1/5$。要把这个欧氏比值与物理引力测量相联系，还需建立相应的洛伦兹动力学与物质耦合。
 
+## 给出修正交叉核的四维铰链作用 {#ou-regge-ten-sheet-action}
+
+`ARGUED` 手工推导。`NUM` 第一轨的铰链星导数恒等式逐项核对了全部 1,800 个有理系数，有限盒矩阵也用精确算术核对。
+
+在平坦度规 $I-\mathbf1\mathbf1^\mathsf T/5$ 的四维链式剖分上，取各边的平方长度为变量。五个生成元为四个坐标步长 $e_1,\ldots,e_4$ 及 $-\sum_{i=1}^4 e_i$。对格点 $p$ 和任意一对不同的生成元 $a,b$，只保留横向三角铰链 $(p,p+r,p+s)$，即满足 $\det[a,b,r,s]\ne0$ 的铰链。角亏 $\varepsilon_h$ 是 $2\pi$ 减去与铰链 $h$ 相邻的四单纯形在该处的内二面角之和。第一轨的加权和 $Z_{ab}(p)$ 给其中 36 个四价铰链各赋权 $1/6$，给 18 个六价铰链各赋权 $\sqrt3/9$。[Loning 的第一轨铰链星与导数精确复算 `verify_hinge_rows`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L248-L265)
+
+$$
+S_{\rm hinge}=\frac1{20}\sum_{p,a<b}Z_{ab}(p)^2.
+$$
+
+所有量都由非退化欧氏单纯形的边长和固定的邻接关系定义。五个单纯形方向的排列与整体变号保持横向性及邻接数，因此作用具有 $S_5\times C_2$ 的全部 240 个对称。局部平坦的四维实现上，各铰链角亏都为零。
+
+以边的起点 $p$ 为基点，记 $h_e(p)=\delta\ell^2_{p,p+e}$，故 $h_{-e}(p)=h_e(p-e)$。令 $T_e f(p)=f(p+e)$、$D_e=T_e-I$。在平坦背景上，$\delta Z_{ab}(p)=(L_{ab}h)(p-a-b)$，其中 $L_{ab}h=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$。由于 $Z_{ab}$ 在背景上为零，且平移不改变平方和，$S_{\rm hinge}$ 的 Hessian 为 $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$。每行都消去顶点位移。代入 $h_e=2D_e\langle e,\xi\rangle$ 后，只余 $2D_aD_bD_{a+b}$ 作用于 $(a+b)-a-b$ 与 $\xi$ 的内积。
+
+另一个非线性实现使用三角片的内禀角。生成元片内的六点邻环为 $a,a+b,b,-a,-a-b,-b$，记 $\kappa_{ab}$ 为 $2\pi$ 减去环中央顶点的六个三角形内角之和。三角形在平坦背景的面积为 $A=\sqrt{15}/10$。相差一个平移后有 $4A\,\delta\kappa_{ab}=L_{ab}h$，因此 $(3/25)\sum_{p,a<b}\kappa_{ab}(p)^2$ 给出与 $S_{\rm hinge}$ 相同的平坦背景 Hessian。三角片在平坦环境中弯折时，其内角可以改变，而铰链构造在这一变形过程中始终为零。[内禀角导数 `verify_intrinsic_row`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L164-L182) · [十行的对称性及投影符号 `verify_symmetries_and_symbol`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L51-L105)
+
+在动量 $(t+s,t+s,t-s,t-s)$ 的交叉偏振上，置 $x=e^{i(t+s)}$、$y=e^{i(t-s)}$、$T=2\cos t$、$V=2\cos s$。只有分别从两对坐标中各取一个生成元所对应的四行可能非零。以 $p$ 为中心的 $\delta Z$ 各行振幅为 $\pm(x-1)(y-1)/(xy)$，当 $x=1$ 或 $y=1$ 时四行同时为零。交叉偏振的平方范数为四，因此 Hessian 增量为 $|x-1|^2|y-1|^2/10=(T-V)^2/10$。按第 10 章的平方边长归一化，完整作用为 $-S_R/\sqrt5+S_{\rm hinge}$，其中 $S_R=\sum_h A_h\varepsilon_h$。内禀构造在同一作用中替换 $S_{\rm hinge}$。裸交叉核的符号为 $K=(12-2T^2-TV)/20$，修正后为 $K'=(6+V^2)/10-VT/4$。在 $(t,s)=(0,\pi/2)$，裸项为 $1/5$，增量为 $2/5$。当 $0<|V|<2$ 时，时间特征方程在 $T$ 中恰有一根 $T=2(6+V^2)/(5V)$。当 $V=0$ 时，所有时间动量上都为 $K'=3/5$，协方差仅有时间接触项，没有有限的时间特征根。当 $|V|=2$ 时，根到达无质量端点 $T=V$。
+
+有限盒证书取对角时间 $n=\sum_i x_i$ 和横向坐标 $m=x_1+x_2-x_3-x_4$。投影后的 $8\times4$ 棋盘子格包含满足 $n\equiv m\pmod 2$ 的 16 个格点，每点有 15 个平方边长变量。时间方向周期，横向反周期。每个约化格点取一份平直 Hessian 的局域模板，再按上述边界条件约化。对互换 $(12)$、$(34)$ 的 $(+,-)$ 和 $(-,+)$ 扇区，在顶点位移的规范商空间上取修正动能二次型的逆。记 $q_{n,m,S}$ 为基点在 $(n,m)$、边掩码为 $S$ 的平方边长变分（位 $1,2,4,8$ 表示沿四个坐标方向的步长）。下标 $n$ 按周期约化，$m$ 每跨一个周期 $4$ 变号。将下列第一个未经归一化的环源正交投影到 $(+,-)$ 扇区，得到 $F_A$，将第二个投影到 $(-,+)$ 扇区，得到 $F_B$。
+
+$$
+\begin{aligned}
+&q_{0,0,4}+q_{1,-1,7}-q_{2,0,5}-q_{0,0,5},\\
+&q_{0,0,1}+q_{1,1,13}-q_{2,0,5}-q_{0,0,5}.
+\end{aligned}
+$$
+
+两个投影源都规范不变。源所用的边的端点均在 $0\le n\le4$，包括接到固定切片 $n=0$ 和 $n=4$ 的边，每条边的中点都满足 $0<n<4$。若要求每条边的两个端点都严格位于固定切片之间，则该盒上两个混合扇区的规范不变线性源空间维数都为零。站点反射 $\Theta_\pi\colon x\mapsto-\pi x$ 交换两个扇区，其中 $\pi$ 分别取 $(13)(24)$ 和 $(14)(23)$。每个单扇区的反射自配对都为零。第一个反射的两个非对角元均为 $-18669775/72300592$，第二个反射的两个非对角元均为 $+18669775/72300592$。因此相应的 $F_A+F_B$ 和 $F_A-F_B$ 的反射配对均为 $-18669775/36150296$。凡在该盒上保留这一混合扇区协方差的全高斯处方，在这两种反射下都不满足反射正性。双偶扇区的正、负、零惯性为 $(94,2,32)$。这两个负模使未作围道旋转的完整投影高斯权在位移商空间上也无法归一化。固定版本的 `box_check` 在裸矩阵上加入铰链项，并精确核对修正后的扇区惯性及组合见证 $-2|r|$，其中 $r$ 为一个非对角配对。[修正混合扇区复算 `box_check`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L108-L156) · [裸模板与位移商空间 `Box`、`Sector`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py#L277-L414)
+
 ## 带符号的周期输运与临界雷吉–希格斯体积 {#ou-regge-central-period-signs}
 
 `ARGUED` 固定[第十一章](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors)的八层格和仿射希格斯作用，取链矩阵落在 $SU(2)$ 中心 $\{\pm I_2\}$ 的平坦联络。在 $\Gamma=\Gamma_c$、$\beta=\xi v_*^2$ 时，配分函数及所有非负阶体积矩有限，当且仅当四条基本闭路至少有一条符号为负。四次同端点路径的带符号输运比较足以判定这一点。即使允许自适应选择路径，最坏情况下也需要四次。
