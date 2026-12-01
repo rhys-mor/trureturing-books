@@ -1,4 +1,4 @@
-# 3.4.1.1.1 各向同性弧对的终点与霍普夫观测
+# G.1 各向同性弧对的终点与霍普夫观测
 
 在单位三维球面上走过一对弧后，可以记录终点旋子，也可以只记录固定轴的霍普夫投影。本节比较从这两种数据恢复转角分布所需的弧长和配对数。时钟实验中的函数 $F$、尖点系数 $A$ 和四中心概率分布见[泊松制备及其短延迟展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)。
 
@@ -980,9 +980,9 @@ $$
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence}
 
-从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
+从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复四个带标号的读数设置，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
 
-[双门时钟等价与霍普夫输运的推导](appendix-a-hopf-fiber-clocks.md#ou-hopf-clock-equivalence-details)
+[双门时钟等价与霍普夫输运的推导](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 
 ## 相关转角的计时 {#ou-isotropic-correlated-turns}
 

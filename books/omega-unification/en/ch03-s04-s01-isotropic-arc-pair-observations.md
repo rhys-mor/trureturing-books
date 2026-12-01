@@ -1,4 +1,4 @@
-# 3.4.1.1.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
+# G.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
 
 After traversing a pair of arcs on the unit three-sphere, an observer can record the endpoint spinor or its projection onto the Hopf sphere for a fixed axis. This section studies how leg length and pair count affect recovery of the turn distribution from each record. The clock experiments use the characteristic function $F$, cusp coefficient $A$ and four-center law of the [Poisson preparation and its short-delay expansion](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
 
@@ -980,9 +980,9 @@ A third labeled unoriented axis can remove all these ambiguities. For example, t
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 
-With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. For a known seed whose three coordinates of $R_{q_*}i$ have nonzero, pairwise distinct absolute values, repeat all four labelled settings on the same unknown bilateral gate at $t_k=\phi+2\pi k/3$, $k=0,1,2$, with one common unknown offset $\phi$. The twelve readings recover the constant and the two first-harmonic coefficients relative to that offset. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
 
-[Double-gate clock equivalence and Hopf transport derivations](appendix-a-hopf-fiber-clocks.md#ou-hopf-clock-equivalence-details)
+[Double-gate clock equivalence and Hopf transport derivations](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns}
 
