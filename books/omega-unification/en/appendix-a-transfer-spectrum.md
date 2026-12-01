@@ -204,6 +204,16 @@ The one-instruction obstruction persists on this carrier. The full $G$ orbit of 
 
 For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
 
+<a id="ou-native-endpoint-continuous-limit"></a>
+
+**Continuous limits of finite endpoint ranges.** `ARGUED` A static observation of a native endpoint path
+has at most 288 values, or 144 if it identifies antipodes; this also holds on the real unit carrier.
+In one common metric target, any joint finite-dimensional limit with almost surely continuous paths
+is therefore a random constant. Random preparations and persistent marks, endpoint time changes,
+blocking and stopping preserve this pathwise bound when the observation is fixed along each path.
+The [complete finite-range proof and native instantiation](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
+give the exact sampling hypotheses, signed acute guard, and scope for body registration and interpolation.
+
 **The quotient transition of the boundary observation.** The [complete registration-fiber proof](appendix-a-actual-body-transport.md#ou-boundary-native-observation) shows that for every strictly positive acute weight and finite $n\ge1$, this full rational kernel $P^n$ fails strong lumpability and the boundary observation of the specified full-support stationary law is non-Markov. The same proof retains the lumpable twelve-Hurwitz-ray exception and the almost-everywhere Markov factor for the real Haar preparation. With addresses and the actual acute raw clocks retained, the coarsest refinement is projective equality, by the complete [guarded return tomography argument](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state).
 
 <a id="ou-raw-duration-coarsening"></a>

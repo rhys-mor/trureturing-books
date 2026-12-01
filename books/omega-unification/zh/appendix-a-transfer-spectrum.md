@@ -204,6 +204,15 @@ $$
 
 对两指令模型，重构空间为加权直和中 $P$ 的像之闭包。在各有限轨道上对角化，保留 $P^2$ 中特征值 $\lambda>0$ 的特征向量。对指定分块时长 $a$，各模式能量定义为 $-a^{-1}\log\lambda$。其定义域由能量加权系数平方可和的向量组成。这个稠密定义的对角 Hamiltonian 自伴且非负，各分量乘单位相位 $e^{it\log\lambda/a}$ 给出实时酉群，即使非零特征值积聚于零。构造也可按同一高度处方归一化限制在任一非空完整原生轨道并集。若要将原定义 $\mathcal B_\Omega$ 选定的子午线认同为这些路径，还须给出保持定义域及联络的映射，并推导物理时长及权重。高度指数六是此存在性构造中指定的测度选择。
 
+<a id="ou-native-endpoint-continuous-limit"></a>
+
+**有限端点值域的连续极限。** `ARGUED` 原生端点路径的静态观测至多取 288 个值；
+反极不变时至多取 144 个值，这也适用于实单位载体。在同一个度量目标中，
+这些观测的任何联合有限维极限，只要几乎必然路径连续，就必为随机常量。
+观测沿各条路径固定时，随机准备与持久标记、端点时间变换、分块及停止均保持此路径值域界。
+[完整的有限值域证明与原生实例](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
+给出精确采样假设、带符号锐角守卫，以及体注册与插值的适用边界。
+
 **边界观测的商转移。** [注册纤维上的完整证明](appendix-a-actual-body-transport.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。保留地址与实际锐角原始钟时，最粗细化是射影相等，完整论证见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。
 
 <a id="ou-raw-duration-coarsening"></a>
