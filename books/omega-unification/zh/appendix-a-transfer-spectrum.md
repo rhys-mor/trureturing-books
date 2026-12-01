@@ -390,7 +390,7 @@ $$
 
 ## 三个电荷的一步与两步轻模空间共用一个酉变换 {#sec-ou-appa-three-charge-transport}
 
-在正零点高度 $g=\gamma_{8359}$，三个磁拉普拉斯矩阵使用同一站点基底和固定的带符号极点规范相位。平方弦长为 $d=724,804$ 的边，从离极点较远的一端指向较近的一端时，乘入钟相位因子 $\exp(ig(\theta_d-\theta_{244}))$，其中 $\theta_d=\arccos(1-d/1734)$。反向边使用共轭因子。标定的辐边亏额为 $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$。连接 $(17,17,17)$ 与 $(1,5,29),(5,29,1),(29,1,5)$ 的三条边权重为 $1-\delta$，其余 132 条边权重均为一。因此 $\operatorname{tr}(L_0)=270-6\delta$。对 $q=1,2,-4$，令 $P_q$ 投影到 $L_q$ 最低的三个本征矢量，$Q_q$ 投影到按 $|\lambda(\lambda-c)|$ 排出的最轻三个模，其中 $c=\operatorname{tr}(L_0)/18$。把 $U$ 作用在 $P_q$ 像空间的归一化输入上，落到目标空间外的最大概率为 $\|(I-Q_q)UP_q\|_{\rm op}^2$。在三个电荷中取最大值，再对所有 $U\in U(19)$ 求最小。[电荷空间、软化辐条与质量截断](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [极点规范定向相位](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [原生辐边亏额](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [固定版本的壳几何与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+在正零点高度 $g=\gamma_{8359}$，三个磁拉普拉斯矩阵使用同一站点基底和固定的带符号极点规范相位（`MODEL`）。平方弦长为 $d=724,804$ 的边，从离极点较远的一端指向较近的一端时，乘入钟相位因子 $\exp(ig(\theta_d-\theta_{244}))$，其中 $\theta_d=\arccos(1-d/1734)$。反向边使用共轭因子。标定的辐边亏额为 $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$。连接 $(17,17,17)$ 与 $(1,5,29),(5,29,1),(29,1,5)$ 的三条边权重为 $1-\delta$，其余 132 条边权重均为一。因此 $\operatorname{tr}(L_0)=270-6\delta$。对 $q=1,2,-4$，令 $P_q$ 投影到 $L_q$ 最低的三个本征矢量，$Q_q$ 投影到按 $|\lambda(\lambda-c)|$ 排出的最轻三个模，其中 $c=\operatorname{tr}(L_0)/18$。把 $U$ 作用在 $P_q$ 像空间的归一化输入上，落到目标空间外的最大概率为 $\|(I-Q_q)UP_q\|_{\rm op}^2$。在三个电荷中取最大值，再对所有 $U\in U(19)$ 求最小。[电荷空间、软化辐条与质量截断](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [极点规范定向相位](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [原生辐边亏额](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [固定版本的壳几何与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
 
 以 $d$ 表示两个等维子空间的最大主角。其正弦等于前一空间的单位向量投影到后一空间正交补时所能达到的最大模长。这个角满足三角不等式。对第一空间的任一单位向量，在中间空间选与之最近的直线，再在最终空间选与这条线最近的直线，应用直线夹角的三角不等式即可。对输入取最大角后不等式依然成立。记 $\theta=d(P_1,P_2)$、$\psi=d(Q_1,Q_2)$，这里用投影表示其像空间。由酉不变性和两次三角不等式，$|\psi-\theta|\le d(Q_1,UP_1)+d(Q_2,UP_2)$。因此每个共同酉变换的最坏漏失振幅至少为 $e=\sin(|\psi-\theta|/2)$。这个解析下界（ARGUED）适用于整个十九站空间上的任意酉变换。
 
@@ -404,7 +404,7 @@ $$
 
 余下的自由度可以用来对准第三个电荷。令 $F,B$ 分别为源和目标的两列平分线基，$u,v$ 为同一特征标空间中电荷 $-4$ 的源和目标单位向量。记 $a_0=F^*u$、$b_0=B^*v$、$u_\perp=u-Fa_0$、$v_\perp=v-Bb_0$。在两个平面之间取映射 $F\mapsto B$，并保留一个共同相位。在正交补之间将 $u_\perp$ 的方向映到 $v_\perp$ 的方向，并延拓为酉变换。调节两处的相位，使平面与正交补对内积的贡献同相，可得重叠 $s=|b_0^*a_0|+\|u_\perp\|\|v_\perp\|$。
 
-在整个输入区间 $I$ 上，Arb 区间计算（`CERT`）给出以下严格界。按特征标 $0,1,2$ 的顺序，电荷 $-4$ 的漏失振幅 $\sqrt{1-s^2}$ 分别小于 $0.671680$、$0.246989$、$0.420772$。对电荷 $1,2$，特征标 $1,2$ 上的振幅分别小于 $0.218384$、$0.260207$。同一计算还给出 $e>0.671680$，故这五项均低于平凡特征标上电荷 $1,2$ 达到的 $e$。在这些条件下，三个变换的直和与 $S$ 对易，最坏漏失达到解析下界。对每个 $g\in I$，精确最优漏失概率为 $\sin^2((\psi-\theta)/2)$，其区间包围为 $0.4589387041351790002957666\pm4\times10^{-26}$。这里优化的是十九站内部纤维上的酉变换。要用 64 个原生门中的一个实现它，或将其延拓为完整的四维格点动力学，还需相应的构造。复算程序使用 $S^{-1}$ 标记特征标，因此其第 $1,2$ 行与本文的正向标记互换。
+在整个输入区间 $I$ 上，Arb 区间计算（`CERT`）给出以下严格界。按特征标 $0,1,2$ 的顺序，电荷 $-4$ 的漏失振幅 $\sqrt{1-s^2}$ 分别小于 $0.671680$、$0.246989$、$0.420772$。对电荷 $1,2$，特征标 $1,2$ 上的振幅分别小于 $0.218384$、$0.260207$。同一计算还给出 $e>0.671680$，故这五项均低于平凡特征标上电荷 $1,2$ 达到的 $e$。在这些条件下，三个变换的直和与 $S$ 对易，最坏漏失达到解析下界。对每个 $g\in I$，精确最优漏失概率为 $\sin^2((\psi-\theta)/2)$，其区间包围为 $0.4589387041351790002957666\pm4\times10^{-26}$。这里优化的是十九站内部纤维上的酉变换。用 64 个原生门中的一个实现该酉变换，以及将它延拓为完整的四维格点动力学，是两个尚待解决的问题（`OPEN`）。复算程序使用 $S^{-1}$ 标记特征标，因此其第 $1,2$ 行与本文的正向标记互换。
 
 要复算上述两项证书，在所引程序的 `run(prec)` 中将 `h = acb.zeta_zero(8359).imag` 一行替换为以下五行，并保持原缩进。
 
@@ -416,7 +416,23 @@ assert hi.zeta_nzeros() == 8359
 h = lo.union(hi)
 ```
 
-球 `h` 包含整个区间 $I$。将最后的概率断言替换为 `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")`，分别以 256 位和 320 位精度运行。[逐特征标推导与零点复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+球 `h` 包含整个区间 $I$。在 `for x,dst` 循环中，紧接严格排序的断言插入以下代码，与该断言同级缩进。输出按两步质量递增的顺序列出每个电荷的拉普拉斯能级编号，编号从一开始。
+
+```python
+if dst is P:
+    laplacian_ranks = {i: rank for rank, i in enumerate(perm, start=1)}
+else:
+    print("charge, two-step ranks", q,
+          tuple(laplacian_ranks[i] for i in perm[:3]))
+```
+
+在确认两个最大主角均出现在平凡特征标上的断言之后，插入以下代码，与该断言同级缩进。复算程序用 `phi` 表示 $\psi$。
+
+```python
+print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
+```
+
+将最后的概率断言替换为 `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")`，分别以 256 位和 320 位精度运行。[逐特征标推导与零点复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
 
 ## 局部质量下的静态及全频交换 {#sec-ou-appa-local-mass-exchange}
 
