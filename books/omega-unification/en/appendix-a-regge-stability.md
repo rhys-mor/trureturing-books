@@ -1,6 +1,6 @@
 # Regge Stability Regions and Four-Graviton Tests
 
-This appendix develops the confluent readings for the finite rate model of [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), then continues the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization) for local parameter rectangles, the full momentum zone, and the zero-shift band.
+The opening section establishes the rank of the bare four-dimensional Regge kinetic Hessian, constructs its spectrally rotated Gaussian covariance, and gives a finite-support vector witness against diagonal site-reflection positivity. The appendix then develops the confluent readings for the finite rate model of [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), then continues the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization) for local parameter rectangles, the full momentum zone, and the zero-shift band.
 
 ## The spectrally rotated Gaussian and site reflection on the bare four-dimensional lattice {#ou-regge-infinite-gaussian-reflection}
 
