@@ -343,6 +343,8 @@ $$
 
 `ARGUED / CERT` 半程两侧再各登记一次，仍有一根固定检测轴能让整段录像同读。把上例的水平读数与竖直读数作单位向量投影，选择倾角使四分之一程处的读数相等。曲线关于中点对称，四分之三程也就同时对齐。在同一个 $c=4/3141$ 下，这对时钟的全程相对速率介于 $0.99993437$ 和 $1.00001663$。两台相机在五个刻度间的时差低于总时长的 $2.201\times10^{-6}$。若仍用同一素数二窗，要排除这对解释，逐份窗值误差就须小到约 $4.7\times10^{-9}$。如果每张照片都精确对时，包含两端的等距单轴快门最少要七次。六张照片容许两个半径给出相同的六个数。七张照片可把关于中点的半和与半差分开，每一组都限制了同一根检测轴的倾角，而两组要求彼此不相容。在这个标定点，每份原始坐标读数的绝对误差低于 $1.1584\times10^{-10}$ 时，七张照片仍能区分两个半径。[六帧反例、七帧推导与误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300774264)[五次对时的倾角、连续时钟与窗值阈值](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300717136)
 
+`ARGUED / CERT` 靠近临界半径时，七帧读数还能分辨多小的偏移？对 $0<|c|\le1/256$，把两种半径的七帧读数全部解释为同一组报告，所需最小逐份误差 $\epsilon_7(c)$ 满足 $10^{-5}c^2\le\epsilon_7(c)<0.252c^2$。下界来自奇、偶两组残差对同一检测轴的约束。上界由竖直检测轴实现到这个精度，它只看到随偏移二次改变的高度。因此，将这类单坐标误差反推成最坏可隐藏的半径偏移，要取误差的平方根。[全邻域的二次误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300849056)
+
 ### 哪些种子让双侧门沿同一大圆同向续行？ {#ou-bilateral-gate-continuation-fibers}
 
 `ARGUED` 把八条有向体对角线写成单位虚四元数 $u_a=(\pm i\pm j\pm k)/\sqrt3$。令 $\alpha=\pi/3$，则归一化的八卦因子为 $r_a=e^{\alpha u_a}=(1+\sqrt3\,u_a)/2$。从任意单位种子 $X\in S^3$ 出发，把门的两个因子依次走成有向大圆弧。令 $P=r_aX$，$u=\bar X u_aX$，$v=-u_b$。第一段为 $Xe^{tu}$，第二段为 $Pe^{tv}$，两段各取 $0\le t\le\alpha$，终点为 $Q=r_aX\bar r_b$。这里的弧长来自乘积分解。将它用于编译后的门时钟或平面 S 弧，需要另行标定。[第 15.5.3 节的双侧门](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
