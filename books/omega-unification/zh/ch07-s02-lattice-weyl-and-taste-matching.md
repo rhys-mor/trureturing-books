@@ -86,6 +86,10 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 在同一有限静态格上的标量通道中，记 $m_{ab}$ 为穿过一个空间坐标二维环面的有向整数磁通。当每个小面的主辐角都满足 $|F_{ab}|<2\arcsin(1/30)$ 时，三个边界扭相分别沿正向转动一周，时间零模行列式的绕数恰为 $(m_{23},m_{31},m_{12})$。三个磁通分量可以同时非零，各小面的曲率也可以不同。对乘积为一的五个对角空间链场，把这个关系应用到完整一代的十五个权。若每个权都满足小面辐角界，则沿任何闭合扭相路径的行列式绕数都是四的倍数，每个这样的静态 Cartan 分支上都有周期时间的全局平行相位。[有限格上的磁通绕数与完整一代](appendix-a-periodic-wilson-holonomy.md#ou-finite-cartan-winding)
 
+色场和弱场也可以各自带有独立的曲率。在有限周期格上取质量 $-1$ 的 Wilson 参考核、周期自旋、恒等时间链和平凡超荷。空间链可以是 $K=SU(2)_c\times SU(2)_w$ 中的任意静态链，其中色因子固定第三个色向量。在每个有隙连通分支上，完整一代都有规范等变的 Kato 平行单位行列式截面。即使沿闭路变化的两组链都不交换，仍可用 Pfaffian 给出这一相位。[物质表示的实结构与 Pfaffian 相位](appendix-a-periodic-wilson-holonomy.md#ou-curved-colour-weak-pfaffian)
+
+连续色群同态 $SU(2)\to SU(3)$ 恰有两个非平凡共轭类。对于像为 $SO(3)$ 的自旋一表示，在 $2^3$ 空间环面上存在固定的色场，其和乐不可约，小面偏差可任意小而非零，并有一条有隙弱场闭路的行列式和乐为 $-1$。该闭路的弱场小面偏差较大。[自旋一色表示与弱场的奇绕数交叉](appendix-a-periodic-wilson-holonomy.md#ou-spin-one-colour-obstruction)
+
 在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
 $$
 H(0)=\gamma_5\bigl((3-4a)I+i\sqrt2\,b(X+Y)\bigr),\qquad X=\frac{\gamma_1+\gamma_2}{\sqrt2}\otimes\sigma_1,\quad Y=\frac{\gamma_3+\gamma_4}{\sqrt2}\otimes\sigma_2.
