@@ -30,11 +30,7 @@ $$
 
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
-`MODEL / ARGUED` 沿用上一节的两个端点和唯一观察标架 $G_L$，其中 $0<L\le\pi/2$、$a+b=L$。两端点的弦距为 $2\sin a\sin b=\cos(a-b)-\cos L$，在 $a=b$ 时达到最大值 $1-\cos L$。观察标架本身移动了多远？定义 $G_L$ 的两个反射超平面的单位法向量为 $k$ 和 $n$，满足 $\langle k,n\rangle=-\sin L/\sqrt2$。两次反射在法向量张成的平面内旋转，转角是法向量夹角的两倍，在正交补上固定每一点。因此 $G_L$ 到恒等变换的欧氏算子距离为 $\|G_L-I\|=2\sqrt{1-\sin^2 L/2}$。当弧长趋零，端点的最大弦距按二阶趋零，观察标架的算子距离趋于二。[一般尺度下的观察标架](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
-
-用 $G_L$ 共轭恰在 $L=\pi/4$ 和 $L=\pi/2$ 时置换全部 64 个双侧原生门址。要看门字典怎样约束角度，记 $s=\sin L$、$c=\cos L$。在四元数基底 $(1,i,j,k)$ 上，取 $P=(s,c,-c,-s)/\sqrt2$、$R=(s,c,-c,s)/\sqrt2$，则 $G_L(q)=Pq\bar R$。原生门因子形如 $(1,\alpha)/2$，其中 $\alpha\in\{\pm1\}^3$。左右两侧的共轭都须保持这八个符号顶点。$P$ 对纯虚四元数所诱导的旋转第一行为 $(0,-\cos 2L,-\sin 2L)$。在其余允许尺度上，总能选择符号使像的第一坐标绝对值为 $|\cos 2L|+\sin 2L>1$。在 $\pi/4$ 处，两个因子都是原生半单位，$G_L$ 本身就是单门 $182=2\cdot7\cdot13$。在 $\pi/2$ 处，两侧的伴随旋转都置换立方体顶点，门址置换由十六个四周期组成。此时因子 $(1\mp k)/\sqrt2$ 在原生因子所在的二元四面体群之外，因而仅在 $\pi/4$ 处可用门字实现 $G_L$。严格整数计算核对了未归一化的行恒等式和四元数分子的范数平方。[门址置换与严格整数恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
-
-也可以逐点选择不同的原生门字。在参数区间的两个端点，一条腿长为零，两种次序相同。在内点，存在将 $Q_+$ 送到 $Q_-$ 的原生门字，当且仅当 $a+b,a,b,|a-b|$ 至少有一项等于 $\pi/4$。因此在 $0<L<\pi/4$ 时，任何内点都没有这样的门字。为得到这一判据，对 $q=(w,x,y,z)$ 取 $D(q)=wxyz\prod_{e,f,g=\pm1}(w+ex+fy+gz)$。这是二十四胞体十二个短根线性形式的乘积，原生群保持其值，反射 $z\mapsto-z$ 使其变号。它的零集是相应反射超平面的并。位于其中任一超平面上的点被该面的反射固定，再与 $z$ 反射复合，所得变换属于原生群，故 $D=0$ 也充分。在内点用 $\cos a\cos b$ 除 $Q_+$，得到 $(1,\tan a,\tan b,\tan a\tan b)$，其余八个因子恰给出上述角度条件。原生群包含 $-I$，因此同一判据也适用于这些单位旋子的投影射线。[逐点分类与单门见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321951865)
+两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
 
 ## 隐藏原生标架后，还能分辨哪些换序效应？ {#ou-native-orbit-circle}
 
@@ -42,7 +38,7 @@ $$
 
 这两种制备在同一圆上有不同的概率密度。给定正频率 $\gamma$ 与指数钟速率 $A$，直达制备取正序端点，成对制备等概率取两种次序。判据 $D>0$ 在每个频率上都使两种轨道律的事件概率差达到最大。按逆平方加权的全体正零点取样，总变差为 $\frac12\mathbb E[1-\operatorname{sech}(\pi A/(4\gamma))]$，取值在 $(0.0102968735575984499630,0.0102968735575984499635)$。若重复对同一端点进行射线观测，并始终保留同一个均匀抽取的隐藏原生标架，可以逼近这个值。每个固定有限观测次数可达到的距离都更小。[折叠密度、射线重构与 xi 区间核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321234357)
 
-在两个有序端点上，$D(Q_\epsilon)=\epsilon\sin^4(2s)\cos(2s)/256$。令 $t=\arccos y$，$a=A/(2\gamma)$，则直达制备在 $t$ 处的密度为 $a\cosh(a(\pi-t))/\sinh(\pi a)$。逆序密度由它关于 $\pi/2$ 反射得到。对每个正频率，直达密度大于反射密度的区间都是 $0<t<\pi/2$。在该区间积分即得上述最优事件及总变差。
+在四元数坐标 $(w,x_1,x_2,x_3)$ 中，取[原生门标架分类](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)中的短根乘积 $D=w x_1x_2x_3\prod_{e,f,g=\pm1}(w+ex_1+fx_2+gx_3)$。在两个有序端点上，$D(Q_\epsilon)=\epsilon\sin^4(2s)\cos(2s)/256$。令 $t=\arccos y$，$a=A/(2\gamma)$，则直达制备在 $t$ 处的密度为 $a\cosh(a(\pi-t))/\sinh(\pi a)$。逆序密度由它关于 $\pi/2$ 反射得到。对每个正频率，直达密度大于反射密度的区间都是 $0<t<\pi/2$。在该区间积分即得上述最优事件及总变差。
 
 给定单位参考 $p$，一次射线测量命中的概率是 $\langle p,q\rangle^2$。重复测量使用同一单位端点 $q$ 的独立副本，始终保留同一个独立均匀抽取的原生标架。给定端点与标架，每次所选参考确定当前读数的命中概率，试验使用独立随机数。 第六次观测首次能够分辨两种制备。短根乘积的坐标次数为十二。次数低于十二的标量原生不变多项式，在二十四胞体的全部对称下均保持不变，其中有一个标架变换可在相同角度把正序端点送到反序。因此，前五次观测的所有二元序列在两种制备下均同分布。即使允许根据先前读数改变单位参考，最优六次试验仍可重复使用同一个校准种子，仅保留命中次数的奇偶位。对于同一零点律，其总变差在 $(0.00001850088309121661189897464,0.00001850088309121661189897465)$。取 $0$ 与 $z^3-12z^2+36z-24$ 的三个根，各自除以十二后取带符号平方根，再撤销把 $D$ 化为范德蒙德乘积的正交坐标变换，即得最优种子。[六次观测的阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320973759) · [最优校准与命中奇偶位](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321197177)
 
