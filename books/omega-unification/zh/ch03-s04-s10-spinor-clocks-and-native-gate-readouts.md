@@ -674,15 +674,23 @@ $$
 `MODEL / ARGUED` 从单位四元数的恒等元出发。固定一个正零点纵标 $\gamma$，用速率同为 $A>0$ 的三个独立指数时延构造角度 $\Theta=\gamma H$ 和 $\Theta'=\gamma(H_2-H_1)$，角度按 $2\pi$ 取模。两个时延之差的密度为 $Ae^{-A|h|}/2$，故 $\Theta'$ 与乘上独立均匀正负号的 $\Theta$ 同分布。把每个角折叠到它在圆上距零的角距离 $s\in[0,\pi]$，两种制备所得的距离同分布。在成对制备中，给定 $s$ 后主值角的正负号各占一半。[角时钟与频率归一化](#ou-angular-sector-frequency-source)
 
 指定总腿长 $0<L\le\pi/2$，记 $t=s/\pi$，令 $a=Lt$、$b=L(1-t)$。单次制备取通往 $Q_+=e^{ia}e^{jb}$ 的最短测地弧。成对制备沿两条正交轴依次移动，由折叠前的主值角符号选择 $Q_+$ 或反序乘积 $Q_-=e^{jb}e^{ia}$。长度采用单位三维球面上的角距离。按 $1,i,j,k$ 的坐标 $(w,x,y,z)$ 展开乘积，得到
-$$Q_\pm=(\cos a\cos b,\ \sin a\cos b,\ \cos a\sin b,\ \pm\sin a\sin b).$$
+
+$$
+Q_\pm=(\cos a\cos b,\ \sin a\cos b,\ \cos a\sin b,\ \pm\sin a\sin b).
+$$
+
 在 $w>0$ 处，两种次序给出相同的对数读数 $-\log w$。若 $L=\pi/2$ 且 $t\in\{0,1\}$，读数趋于 $+\infty$。这两个分段比的概率均为零。直达弧长为 $\arccos w$，两腿总长为 $L$。三条路径上的每一点到恒等元的角距离都至多为 $L$。当 $L=\pi/2$ 且 $0<s<\pi$ 时，对数读数为 $-\log((\sin s)/2)$。[四元数坐标与时钟制备核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7319312390)
 
 对每个固定的 $L$，有界可测端点读数 $F$ 在两种制备中**逐个正纵标**给出相同均值，当且仅当 $F(Q_+(s))=F(Q_-(s))$ 对几乎所有 $s$ 成立。此条件也使读数的整个分布相同。为证必要性，记两端读数之差为 $g$。由折叠密度，在每个 $\lambda=A/\gamma$ 处有 $\int_0^\pi g(s)\cosh(\lambda(\pi-s))\,ds=0$。积分关于 $\lambda$ 为整函数。正纵标无界，这些参数便在零处聚集，故零点处各偶阶导数都消失。$(\pi-s)^2$ 的多项式在 $[0,\pi]$ 上的连续函数中稠密，因此 $g$ 几乎处处为零。若仅对一个给定频率律取平均，所得测量条件较弱。
 
-**小弧上的读数差有多大？** 选原生 Hurwitz 参考 $U=(1+i+j+k)/2$，做一次成功概率为 $\langle U,Q\rangle^2$ 的伯努利读出。对整数代表，严格声明 `Omega.Ternion.kappa` 用点积的平方除以两范数平方的乘积。在 $L=\pi/2$、$\tan(s/2)=1/2$ 处，两种次序的整数代表为 $(2,1,4,\pm2)$，读数分别为 $81/100$、$25/100$。对应的严格整数证明已在所选声明的依赖闭包上做零公理空内核重放。[严格保真度定义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Ternion/Heap/Fidelity.lean#L27) · [严格重放](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/ch39-native-axis-order-frame.md#复算)
+**小弧上的读数差有多大？** 选原生 Hurwitz 参考 $U=(1+i+j+k)/2$，做一次成功概率为 $\langle U,Q\rangle^2$ 的伯努利读出。对整数代表，严格声明 `Omega.Ternion.kappa` 用点积的平方除以两范数平方的乘积。在 $L=\pi/2$、$\tan(s/2)=1/2$ 处，两种次序的整数代表为 $(2,1,4,\pm2)$，读数分别为 $81/100$、$25/100$。在 `trureturing@3c2b40898227` 的严格 Omega 后端，空内核重放了 `Omega.AxisRayReadout` 命名空间下的四个根声明（`forwardDot`、`backwardDot`、`forwardReference`、`backwardReference`）。其传递依赖闭包共 204 个声明，使用零条公理。[严格保真度定义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Ternion/Heap/Fidelity.lean#L27) · [严格重放](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/ch39-native-axis-order-frame.md#复算)
 
 对任意上述 $L$，直达路线的成功概率比公平选择两种次序时的平均成功概率高出
-$$\Delta_L(t)=\tfrac12(\cos a\cos b+\sin L)\sin a\sin b.$$
+
+$$
+\Delta_L(t)=\tfrac12(\cos a\cos b+\sin L)\sin a\sin b.
+$$
+
 这是因为 $x+y=\sin L$，两种次序的重叠平方相减，再除以二即得公平混合的差值。两条腿都有正长度时，差值严格为正，同一投影设置就能给出两个不同的伯努利分布。对所有分段比取最大值，等分 $a=b=L/2$ 达到锐界 $(1-\cos L)(1+\cos L+2\sin L)/8$。事实上，令 $d=\cos(a-b)$，差值的八倍为 $(d-\cos L)(d+\cos L+2\sin L)$，在 $[\cos L,1]$ 上严格递增。
 
 `ARGUED / CERT` 当 $L\downarrow0$ 时，$\Delta_L(t)/L^2$ 在 $0\le t\le1$ 上一致趋于 $t(1-t)/2$。沿用临界线输入 [@thm-ou-ch03-imported-rh]，设 $S_2=\sum_{\gamma>0}\gamma^{-2}$，按重数计，对每枚零点赋予 $\gamma^{-2}/S_2$ 的抽样权，并取 $A=S_2^{-1/2}$。平均差值除以 $L^2$ 的极限为 $0.0824147222546582034792\ldots$。设 $k=\pi A/\gamma$，则 $t$ 的条件密度为 $k\cosh(k(1-t))/\sinh k$。对 $t(1-t)/2$ 积分得到 $\coth(k/2)/(2k)-1/k^2$。将双曲余切展开为部分分式，平均系数便为 $\sum_{n\ge1}T(A/(2n))/(2\pi^2 n^2)$，其中 $T(u)=\mathbb E[\gamma^2/(\gamma^2+u^2)]$。各预解式的级数交替，比值绝对值至多为 $A^2/(4\gamma_1^2)<0.055$。复算程序从 $\log\xi$ 提取负次矩，用首个省略项控制余项。这一比较固定了时钟律和参考相位。把仪器的物理用时对应到路径角长，还需要速度标定。[区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/small-orthogonal-order.py)
