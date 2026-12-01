@@ -390,9 +390,9 @@ $$
 
 左侧振幅就是按时钟分布对 $e^{i\gamma h}$ 积分。对所有实频率 $\gamma$，原始概率共用同一制备和投影。若在每个 $q$ 上先将两分量合成射线概率，再作平均，则每条纤维的读数都是一。因此实验需要不同自旋子之间保持相干，并作整体投影。有限 Hurwitz 门保持 Haar 测度。从任一固定输入经门词可达的轨道有限。连续制备以及趋近对侧纤维时无界的相位速度，是此处增设的控制条件。
 
-制备决定这个作用显出哪个速率。对任意 $\alpha>0$，归一态 $\Psi_\alpha=\sqrt\alpha\,U^{(\alpha-1)/2}\Psi$ 的能量密度为 $\alpha u^{\alpha-1}\,du$。在同一流下读取它返回自身两个相位分量的概率，得到 $d_{2\alpha/K}$。也可取 $n$ 个独立等能量 Haar 寄存器，读出首个到时 $h_n=\min_j h(q_j)$，其尾概率为 $e^{-2nt/K}$。用 $\exp(is h_n)$ 旋转第一个自旋子保持乘积 Haar 测度，计入全部制备即得到 $d_{2n/K}$。
+制备决定这个作用显出哪个速率。对任意 $\alpha>0$，归一态 $\Psi_\alpha=\sqrt\alpha\,U^{(\alpha-1)/2}\Psi$ 的逐点平方范数给出的密度为 $\alpha u^{\alpha-1}\,du$。在同一流下读取它返回自身两个相位分量的概率，得到 $d_{2\alpha/K}$。也可取 $n$ 个独立且逐点范数恒定的 Haar 寄存器，读出首个到时 $h_n=\min_j h(q_j)$，其尾概率为 $e^{-2nt/K}$。用 $\exp(is h_n)$ 旋转第一个自旋子保持乘积 Haar 测度，计入全部制备即得到 $d_{2n/K}$。
 
-若系统提供自伴频率生成元 $H$，则可相干施加 $e^{ih(q)H}$，并把按 Haar 测度制备的常数辅助态投影回常数子空间。由谱定理，成功分支的算符为 $A(A-iH)^{-1}$，概率算符为 $A^2(A^2+H^2)^{-1}$。从物理 $H$ 得到黎曼零点频率仍需独立论证。[证明与源文约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308496309) · [有限逼近及在零点纵标上所需的时延](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308176499)
+若系统提供自伴频率生成元 $H$，则可相干施加 $e^{ih(q)H}$，并把按 Haar 测度制备的常数辅助态投影回常数子空间。由谱定理，成功分支的算符为 $A(A-iH)^{-1}$，概率算符为 $A^2(A^2+H^2)^{-1}$。从物理 $H$ 得到黎曼零点频率仍需独立论证。[证明与源文约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308552002) · [有限逼近及在零点纵标上所需的时延](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308176499)
 
 **有限时延寄存器。** 对任意 $k$ 个预先指定的正频率，至多 $2k+1$ 个平面寄存器便足以精确匹配全部复振幅。对曲线 $t\mapsto(\cos\gamma_jt,\sin\gamma_jt)_{j=1}^k$ 取指数分布下的期望。如果某个真支撑超平面通过这个期望，则相应仿射泛函在曲线上处处非负，对严格正密度的积分为零，故在整条曲线上为零，与真支撑相矛盾。该期望属于凸包的相对内部，因而由 Carathéodory 定理可以在实际有限时延上取正权重。设计时可针对给定的有限谱选择这些时延。对 $T>0$ 和 $0<\eta<1$，另有一种与谱无关的网格，只需至多 $1+\lceil2T\log(8/\eta)/(A\eta)\rceil$ 个平面，就能使整个 $|\gamma|\le T$ 上的概率绝对误差至多为 $\eta$。把指数时延截在 $L$，再取间距至多 $\delta$ 的最近网格点，可将误差界为 $4e^{-AL}+T\delta$。
 
