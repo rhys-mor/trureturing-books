@@ -53,6 +53,7 @@
   - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
   - [A.13 A Wall-Site Source on the Nineteen-Site Gaussian Shell](appendix-a-gaussian-wall-source.md)
   - [A.14 Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell](appendix-a-gaussian-shell-bond-currents.md)
+  - [Determinant holonomy of the periodic-time Wilson reference](appendix-a-periodic-wilson-holonomy.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [B.5 Panoramic Matching and Cross-Volume Synthesis with Known Physics](appendix-b-known-physics-atlas.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
