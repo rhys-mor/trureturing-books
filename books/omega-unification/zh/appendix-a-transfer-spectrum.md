@@ -667,6 +667,30 @@ $f$ 关于每个整数都是奇函数。正转移时，以 $p\mapsto 2-q-p$ 反�
 
 一次有标定的均值读数即可分开这对色散。取正转移 $q=1/2$，二次项的平均能差为 $1/2$，而 $\int_0^1 p^3(1-p)^3\,dp=1/140$。由反周期延拓和单位带的中点对称性，$\mathbb E[f(P+1/2)-f(P)]=-4\int_{1/2}^1 f(p)\,dp=-1/70$。两条色散的均值分别为 $17/35$ 和 $18/35$。绝对误差严格小于 $1/70$ 时，两种报告落在阈值 $1/2$ 的两侧。[占据带能差的原始推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
+### 径向支撑缺口导致的读数误差 {#ou-noisy-radial-clock-gaps}
+
+**`ARGUED`** 若参考原子附近存在缺口，还可给出**非零读数误差**的显式下界。令钟亏量为 $D_\lambda(n)=\int n^2/(n^2+u^2)\,d\lambda(u)$。设参考律 $\nu$ 在 $r>0$ 处有质量 $w>0$，候选律 $\mu$ 在开区间 $(r-\delta,r+\delta)$ 内质量为零。取 $\epsilon=\min(1,\delta\sqrt w/2)$、$z_0=\epsilon+ir$，并令
+$$
+ B_N(z)=\prod_{n=1}^N\frac{z-n}{z+n},\qquad
+ b_n=\frac{2(n!)^2(N-n)!}{(N+n)!},\qquad C_N=\sum_{n=1}^N\frac{2}{nb_n}.
+$$
+只要 $|B_N(z_0)|<w/16$，前 $N$ 个时刻的最大误差就满足
+$$
+ \max_{n\le N}|D_\mu(n)-D_\nu(n)|
+ \ \ge\ \frac{w/16-|B_N(z_0)|}{\epsilon C_N(1+|B_N(z_0)|)} .
+$$
+在右半平面取 $F_\lambda(z)=\tfrac12\int((z-iu)^{-1}+(z+iu)^{-1})\,d\lambda(u)$。其实部为正，且 $nF_\lambda(n)=D_\lambda(n)$。在 $z_0$ 处，参考实部至少为 $w/(2\epsilon)$，候选实部至多为 $\epsilon/\delta^2$；两者都满足 $|\epsilon F_\lambda(z_0)|\le1$。令 $S_\lambda=(\epsilon F_\lambda-1)/(\epsilon F_\lambda+1)$，则 $g=(S_\nu-S_\mu)/2$ 的范数至多为一，且 $|g(z_0)|\ge w/16$。在整数处有 $|g(n)|\le\epsilon E/n$，其中 $E$ 为最大钟亏量误差。从 $B_N$ 略去第 $n$ 个因子得到 $B^{(n)}$。使用函数 $2n B^{(n)}(z)/((z+n)B^{(n)}(n))$ 插值 $g(n)$，由 $|B^{(n)}(n)|=b_n$，所需上确界范数至多为 $\epsilon E C_N$。插值余项在全部 $N$ 个整数处为零，反复应用 Schwarz 引理，得其在 $z_0$ 处的模至多为 $(1+\epsilon E C_N)|B_N(z_0)|$，即得该界。对每个固定的正 $\delta$，由于 $|B_N(z_0)|=O_{z_0}(N^{-2\epsilon})$，检验终将在有限步内达到条件。[带误差的有限时刻分离](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+对第一个 $\xi$ 原子，下表给出更大的已核误差界。表中开区间指缩放后的半径 $u$。指定时刻中至少有一个的钟亏量绝对误差严格超过所列数值。
+
+| 排除的开区间 | 整数时刻 | 误差严格超过 |
+|---|---|---:|
+| $(12,18)$ | $3,6,\ldots,45$ | $3.5\times10^{-8}$ |
+| $(13,16)$ | $3,5,\ldots,31$ | $1.5\times10^{-10}$ |
+| $(14,15)$ | $3,4,\ldots,19$ | $1.5\times10^{-16}$ |
+
+所需输入是 $14.13<\gamma_1<14.14$、$\gamma_2>21$，以及第一个逆平方权重 $w_1>1/5$。参考律计入重数。将区间两端平方得 $a,b$，记该行的时刻集合为 $S$，取 $Q(x)=\prod_{n\in S}(x+n^2)$。有理分离函数 $R(x)=(x-a)(b-x)/Q(x)$ 在各候选点 $x=u^2$ 处均非正。其部分分式中 $n^2/(n^2+x)$ 的系数为 $c_n=(-n^2-a)(b+n^2)/(n^2\prod_{j\ne n}(j^2-n^2))$，此处 $j\in S$。取 $x_-=14.13^2$、$x_+=14.14^2$、$X=441$。在第一个原子处，$R\ge P=(x_--a)(b-x_+)/Q(x_+)$。在其他原子处有 $R\ge-T$，其中 $T=X^2/Q(X)$，因为 $\sum_{n\in S}X/(X+n^2)\ge2$ 使 $x^2/Q(x)$ 在 $X$ 以上递减。用精确有理数代入可知 $(P-4T)/(5\sum|c_n|)$ 大于表中各行向下取整的界。这些估计适用于支撑在相应区间外的任意候选概率律。例如在单位尺度下，若候选正零点律略去第一枚零点，则三个区间都满足相应的缺口条件。[有理数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
 ## 十九站高斯壳的键流与通量反演
 
 - <a id="sec-ou-appa-shell-flux-current"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)

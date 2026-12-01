@@ -667,6 +667,30 @@ The function $f$ is odd about each integer. For positive transfer, reflecting th
 
 One calibrated mean reading distinguishes this pair. At positive transfer $q=1/2$, the quadratic mean gap is $1/2$, and $\int_0^1 p^3(1-p)^3\,dp=1/140$. By the antiperiodic extension and symmetry about the band's midpoint, $\mathbb E[f(P+1/2)-f(P)]=-4\int_{1/2}^1 f(p)\,dp=-1/70$. The respective mean gaps are $17/35$ and $18/35$. With absolute error strictly below $1/70$, the two reports lie on opposite sides of the threshold $1/2$. [Original filled-band calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
+### Reading error from a gap in radial support {#ou-noisy-radial-clock-gaps}
+
+**`ARGUED`** A gap at a reference atom also gives an explicit lower bound on **nonzero reading error**. Write $D_\lambda(n)=\int n^2/(n^2+u^2)\,d\lambda(u)$ for the deficit. Suppose the reference law $\nu$ gives mass $w>0$ to $r>0$ and the candidate $\mu$ gives the open interval $(r-\delta,r+\delta)$ zero mass. Set $\epsilon=\min(1,\delta\sqrt w/2)$, $z_0=\epsilon+ir$, and
+$$
+ B_N(z)=\prod_{n=1}^N\frac{z-n}{z+n},\qquad
+ b_n=\frac{2(n!)^2(N-n)!}{(N+n)!},\qquad C_N=\sum_{n=1}^N\frac{2}{nb_n}.
+$$
+Whenever $|B_N(z_0)|<w/16$, the maximum error in the first $N$ clocks satisfies
+$$
+ \max_{n\le N}|D_\mu(n)-D_\nu(n)|
+ \ \ge\ \frac{w/16-|B_N(z_0)|}{\epsilon C_N(1+|B_N(z_0)|)} .
+$$
+To see this, take $F_\lambda(z)=\tfrac12\int((z-iu)^{-1}+(z+iu)^{-1})\,d\lambda(u)$ in the right half-plane. Its real part is positive and $nF_\lambda(n)=D_\lambda(n)$. At $z_0$ the reference real part is at least $w/(2\epsilon)$, while the candidate real part is at most $\epsilon/\delta^2$. Both $|\epsilon F_\lambda(z_0)|$ are at most one. For $S_\lambda=(\epsilon F_\lambda-1)/(\epsilon F_\lambda+1)$ the function $g=(S_\nu-S_\mu)/2$ thus has norm at most one and $|g(z_0)|\ge w/16$. At the integers $|g(n)|\le\epsilon E/n$ for maximum deficit error $E$. Let $B^{(n)}$ omit the $n$th factor of $B_N$. Interpolating $g(n)$ with the functions $2n B^{(n)}(z)/((z+n)B^{(n)}(n))$ costs supremum norm at most $\epsilon E C_N$, since $|B^{(n)}(n)|=b_n$. The interpolation remainder vanishes at all $N$ integers. Iterated Schwarz bounds its modulus at $z_0$ by $(1+\epsilon E C_N)|B_N(z_0)|$, giving the inequality. The test terminates at every fixed positive $\delta$ because $|B_N(z_0)|=O_{z_0}(N^{-2\epsilon})$. [Noisy finite-clock separation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+For the first $\xi$ atom the following schedules give larger certified floors. The excluded interval is in the scaled radius $u$. Each entry guarantees that at least one indicated tick has absolute deficit error strictly above the stated number.
+
+| Excluded open interval | Integer ticks | Error exceeds |
+|---|---|---:|
+| $(12,18)$ | $3,6,\ldots,45$ | $3.5\times10^{-8}$ |
+| $(13,16)$ | $3,5,\ldots,31$ | $1.5\times10^{-10}$ |
+| $(14,15)$ | $3,4,\ldots,19$ | $1.5\times10^{-16}$ |
+
+Use $14.13<\gamma_1<14.14$, $\gamma_2>21$ and first inverse-square weight $w_1>1/5$, with multiplicities included in the reference law. Square the two interval endpoints to get $a,b$, let $S$ be its listed schedule and put $Q(x)=\prod_{n\in S}(x+n^2)$. The rational separator $R(x)=(x-a)(b-x)/Q(x)$ is nonpositive for every candidate at $x=u^2$. The coefficient of $n^2/(n^2+x)$ in its partial fractions is $c_n=(-n^2-a)(b+n^2)/(n^2\prod_{j\ne n}(j^2-n^2))$, with $j\in S$. Put $x_-=14.13^2$, $x_+=14.14^2$ and $X=441$. At the first atom $R\ge P=(x_--a)(b-x_+)/Q(x_+)$. At the other atoms $R\ge-T$ with $T=X^2/Q(X)$, since $\sum_{n\in S}X/(X+n^2)\ge2$ makes $x^2/Q(x)$ decreasing above $X$. Exact rational substitution gives $(P-4T)/(5\sum|c_n|)$ greater than the three rounded floors in the table. These bounds apply to arbitrary candidate probabilities outside the intervals. For example at scale one a law on the positive ordinates that omits the first one satisfies all three gap hypotheses. [Rational certificates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
 ## Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell
 
 - <a id="sec-ou-appa-shell-flux-current"></a>[Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
