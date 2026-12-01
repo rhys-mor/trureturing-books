@@ -82,6 +82,8 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 当空间弱小面的偏差充分小时，色与超荷的环路输运可以随弱场一起变化。在有限矩形环面上取周期自旋、恒等时间链、静态空间链以及平坦且相互交换的色与超荷输运。用算子范数定义最大的弱小面偏差 $\epsilon=\max_{i<j,x}\|I-P_{ij}(V;x)\|$。若 $\epsilon<1/15$，则对每一组边界扭相，时间零模的谱隙至少为 $\sqrt{1-15\epsilon}$。完整一代的行列式线在这一联合参数族的每个连通分支上都有规范等变的 Kato 平行单位截面，包括色场本征特征标互换的闭路。[谱隙与全体扭相上的平方根](appendix-a-periodic-wilson-holonomy.md#ou-small-weak-parallel)
 
+这种静态构造也允许两个规范场因子同时有空间曲率。设 $\delta$ 是超荷小面主辐角绝对值的最大值，$\epsilon_C,\epsilon_V$ 分别是色场与弱场的最大小面偏差。若每个空间二维周期上的超荷磁通均为零，则弱链平坦且 $\max(\epsilon_C+4\delta,6\delta)<1/15$ 时存在全局平行相位。色场平坦且 $\max(\epsilon_V+3\delta,6\delta)<1/15$ 时也成立。对纯超荷场，每个满足 $6\delta<1/15$ 的磁通扇区都有平行相位。这里取静态空间链、恒等时间链、周期自旋，且各空间周期至少为二。[输运到均匀磁通场](appendix-a-periodic-wilson-holonomy.md#ou-static-flux-phase)
+
 在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
 $$
 H(0)=\gamma_5\bigl((3-4a)I+i\sqrt2\,b(X+Y)\bigr),\qquad X=\frac{\gamma_1+\gamma_2}{\sqrt2}\otimes\sigma_1,\quad Y=\frac{\gamma_3+\gamma_4}{\sqrt2}\otimes\sigma_2.
