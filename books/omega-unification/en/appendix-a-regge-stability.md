@@ -291,6 +291,16 @@ To justify integration, choose the small-$T$ chart so that $1/2\le R_v\le3/2$ an
 
 At $\nu=0$, $\alpha=1$ and $L_s(0)$ is independent of $t$. Substitution $x=t^2V(s)$ in the $k=0$ integral gives the density proportional to $x^{d-1}e^{-x}$, so the limit is exactly Gamma$(d,1)$ in the identity-sector scaling. For a nonidentity direction the integral $L_s(\sqrt t\,\nu)$ retains the tangent field cost. This is the conditional volume prediction of the fixed flat fundamental model with its actual period angles specified.
 
+### Averaging flat periods driven by the same zeta zero {#ou-regge-prime-phase-volume}
+
+Keep the shape measure, Higgs doublet and matching $\beta=\xi v_*^2$ above. Sample one positive zeta ordinate $\gamma\le T$ with analytic multiplicity. Choose $m$ distinct primes from $2,3,5,7$ and assign each of the four commuting periods either the identity or $\exp(J\gamma\log p)$ for one of the selected primes, using each selected prime at least once. Average unnormalized sector weights before normalizing. For $\epsilon=\Gamma-\Gamma_c\downarrow0$ and $\epsilon^{1/4}\log T\to\infty$, the critical-line input gives
+$$
+ \epsilon V\ \Longrightarrow\ \operatorname{Gamma}\big((12803-m)/4,1\big)
+$$
+in the shape and rate convention. Every fixed nonnegative power moment converges to that of this Gamma law. Driving all four periods with one prime gives shape $6401/2$. Four distinct primes of the same ordinate give $12799/4$. At fixed finite $T$ with at least two distinct primes, the joint period angles stay a positive distance from the identity, since the ratio of the logarithms of different primes is irrational. In that order of limits $\epsilon V$ tends to zero in probability.
+
+Indeed put $w=\epsilon^{1/4}$ and $d=12803/4$. The sharp-cutoff box bound for the arithmetic phases, its boundary-strip estimate and $w\log T\to\infty$ imply $w^{-m}\mu_T(wQ)\to |Q|/(2\pi)^m$ on each fixed rectangular angular box $Q$. Here $\mu_T$ is the distribution of the $m$ distinct signed angles in radians. At $\theta=wu$ the directional limit above gives a locally uniform positive limit for $\epsilon^d Z_0$, bounded by $C(1+\|u\|_\infty^4)^{-d}$. The box bound makes the contribution of a rescaled annulus $R<\|u\|_\infty\le2R$ at most $C'R^{m-4d}$ for $R\ge1$ near the identity. The complementary angles have uniformly bounded partition functions. Hence the averaged partition function is asymptotic to $C_E\epsilon^{-(d-m/4)}$ for a positive constant depending on the period assignment. At fixed $T$, shifting $\epsilon$ to $(1+t)\epsilon$ inserts $e^{-t\epsilon V}$. The ratio gives the Gamma Laplace transform; the ratio at $t=-1/2$ controls all the moments. This uses the specified identification of arithmetic phases with gauge periods. [Arithmetic box estimates and the averaged volume law](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
+
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 
 Use Chapter 10's pole benchmark at fixed broadening $\gamma=3/10$. The filtered spectrum has support in $x>-b$, where $b=10/3$. Allow the final readout error $|e^*I_2e+2/5|\le\varepsilon$ and write $W=e^*\rho(\{0\})e$. Define a positive measure and its moments
