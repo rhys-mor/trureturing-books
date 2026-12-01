@@ -796,6 +796,30 @@ $$
 
 对第一轮余下的每个频率组合，第二轮用 74 个固定竞争相位重新覆盖其混合参数与振幅的整个闭矩形。各子矩形上的严格区间不等式给出排除证明，也覆盖三频端点。[相位包围、两轮覆盖与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297435227)
 
+#### 系数域与精确钟高 {#ou-ch13-arithmetic-soft-heights}
+
+固定一个目标，要求同一有限因子 $H(\phi)=c_0+\sum_{k=1}^Dc_k\cos(k\phi)>0$ 在两个不同的辐条亏损值下都使目标驻定，其中 $c_k\ge0$ 且 $c_D>0$。上面的两个软化方程要求 $H'(\arg w_x)=H'(\arg w_y)=0$，其中 $w_x=U(30+i\sqrt3)e^{ix}$、$w_y=U(69-2i\sqrt3)e^{iy}$，且 $U(z)=z/|z|$。置 $q_k=c_k/c_D$，从而 $q_D=1$，令 $F=\mathbb Q(q_1,\ldots,q_{D-1})$。两个软面相位都是域 $F$ 上如下多项式的根
+
+$$
+P_D(T)=\sum_{k=1}^D kq_k(T^{D+k}-T^{D-k}).
+$$
+
+该多项式的次数为 $2D$，常数项为 $-D$。原生相位因子是代数数，故 $e^{ix},e^{iy}$ 在 $F$ 上代数。在参考角 $x_*=-523/50000$ 处，由 Hermite–Lindemann 定理，$e^{ix_*}$ 是超越数。因此使该目标达到共同局部或全局极小的任一有限因子，必有一对非恒定系数的比值是超越数。将这些系数归一化为和等于一后，至少两个归一化系数须为超越数。允许频率支撑有缺项时证明同样成立。[原生相位与参考输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-vacuum-numbered-zero.py#L9-L29) · [Hermite–Lindemann 定理](https://mathworld.wolfram.com/Hermite-LindemannTheorem.html)
+
+**两个软化方程的可解性。** 存在非恒定、处处为正且系数非负代数的有限因子解这两个方程，当且仅当两个软面相位均为代数数。证明充分性时，略去正弦行恒为零的相位 $\pm1$。对其余相位及共轭所成的每一对，将上半平面的相位写成 $e^{i\theta}$，其中 $0<\theta<\pi$，置 $n=\lfloor\pi/\theta\rfloor$。取多项式
+
+$$
+B_\theta(T)=\sin\theta-\sin((n+1)\theta)T^n+\sin(n\theta)T^{n+1}.
+$$
+
+其系数均为非负实代数数。正弦差角公式给出 $B_\theta(e^{\pm i\theta})=0$。对所需相位对取乘积 $B(T)=\sum b_kT^k$，再对 $k\ge1$ 置 $c_k=b_k/k$，则 $H'(\phi)=-\Im B(e^{i\phi})$。取 $c_0>\sum_{k\ge1}c_k$ 即得严格正性。若两条正弦行都恒为零，取 $H=2+\cos\phi$。得到极小值还须检验未软化梯度、Hessian 与全局竞争点。
+
+若要求系数有理，则两个相位均须为代数数，且都不含异于一的正实共轭。若有根 $r>0$ 且 $r\ne1$，则 $\sum kq_k(r^k-r^{-k})$ 中每个非零项都有相同的严格符号。反之，略去相位 $1$，将其余相位的互异最小多项式相乘得到 $m$。其常数项非零，且无正实根。负根 $-s$ 可由 $T+s$ 消去，各非实共轭根 $se^{\pm i\theta}$ 可由 $B_\theta(T/s)$ 消去。这些因子的乘积可被 $m$ 整除，系数非负、首项与常数项均严格为正。使 $L$ 至少等于乘积的次数，再乘以 $(1+T)^L$，所有系数都严格为正。将所得倍式写成 $mQ$，保持次数并用有理数充分逼近 $Q$ 的系数，所有系数仍保持正性。所得有理倍式提供前述 $b_k$。若两个相位都被略去，则用前面的显式余弦因子。
+
+**双钟高度。** 置 $\theta_j=\arccos(1-j/1734)$、$u=\theta_{724}-\theta_{244}$、$v=\theta_{804}-\theta_{244}$。允许代数系数软化方程有解的高度集为 $V=\{h\in\mathbb R:e^{ihu},e^{ihv}\in\overline{\mathbb Q}\}$。乘法、求逆和取有理幂都保持代数性，故这是包含 $1$ 的有理向量空间。三个原生转子为 $z_j=(a_j+i\sqrt{867^2-a_j^2})/867$，其中 $a_j=745,505,465$。三个判别式的平方类各含一个其余两个所无的素因子，依次为 $61,181,67$。因此在多重二次域中可以单独将每个转子取逆。在关系 $(z_{724}/z_{244})^m(z_{804}/z_{244})^n=1$ 中单独翻转相应转子，可得 $z_{724}^{2m}=1$ 或 $z_{804}^{2n}=1$。它们的迹 $1010/867$ 和 $930/867$ 为非整数有理数，排除单位根。故 $m=n=0$，而 $iu,iv$ 有理线性无关。
+
+若有三个有理线性无关的可行高度，将它们与 $iu,iv$ 代入六指数定理即得矛盾，故 $\dim_{\mathbb Q}V\le2$。对代数底数 $e^{iu}\ne1$ 及其对数 $iu$ 应用 Gelfond–Schneider 定理得 $V\cap\overline{\mathbb Q}=\mathbb Q$。在有理高度上，有理系数判据也成立。每个原生转子和软面固有相位的所有共轭均为模长一，其乘积及有理幂也保持这一性质。因此正实共轭只能为一。特定编号零点的高度 $\gamma_{2306888100085}$ 是否属于 $V$ 仍待解决。对任一固定的 $D$ 阶实系数有限因子，整条实轴上同时通过两个软化方程的精确高度至多有 $(2D)^2$ 个。每个软面相位只能从同一多项式的至多 $2D$ 个根中选取，而 $u/v$ 无理保证 $h\mapsto(e^{ihu},e^{ihv})$ 单射。正密度的窗口计数允许非零相位容差。[六指数定理](https://mathworld.wolfram.com/SixExponentialsTheorem.html) · [Gelfond–Schneider 定理](https://mathworld.wolfram.com/GelfondsTheorem.html) · [系数域与钟高分类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297499287)
+
 ::: {.film src="winding-ladder"}
 **从 529 个三角面的双钟作用出发，绕数阶梯一级级爬到 105 圈，旗舰零点在顶上留下见证与四道裂隙（2 分 48 秒）。** 片头一个示意三角面绕出品红回路角 $\varphi_\triangle$，青色基频曲线 $1-\cos\varphi$ 旁升起琥珀色的 $k=19$ 谐波，作用量 $S_w$ 是本章选定的模型（[@def-ou-ch13-wilson-winding-action]），标为论证。绿色 `LEAN ✓` 只贴在 [@thm-ou-ch13-noncommutative-witness] 上：屏幕算出 $(1+\mathbf{i})(1+\mathbf{j})=(1,1,1,1)$ 与 $(1+\mathbf{j})(1+\mathbf{i})=(1,1,1,-1)$，再由 $\kappa=\tfrac12,\tfrac14,\tfrac12$、$B=\tfrac14$ 得 $\det\mathbf{G}_3=\tfrac14$。七级台阶 $\le 18 \to 19 \to 21 \to 27 \to 31 \to 36 \to 105$ 逐级点亮（当前一级琥珀色），台阶上方的读数、[@rem-ou-ch13-monotone-cone-geometry] 的 $>1/4$ 能差与十位码 `1011`／九位码 `505`、[@ex-ou-ch13-flagship-zero] 中零点 `#2,306,888,100,085` 的 ppm 标尺，以及四重压力测试面板，都是本章复算证书的数字，标为 `NUM`；递减权柱与能级位置是示意。片中明说：这枚零点是模型内部的见证，不是对夸克混合的推导。
 :::
