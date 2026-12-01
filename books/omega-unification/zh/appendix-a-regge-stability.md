@@ -151,9 +151,9 @@ $$
 
 ## 给出修正交叉核的四维铰链作用 {#ou-regge-ten-sheet-action}
 
-§ARGUED§ 手工推导。§NUM§ 有限盒矩阵由精确算术计算。
+`ARGUED` 手工推导。`NUM` 第一轨的铰链星导数恒等式逐项核对了全部 1,800 个有理系数，有限盒矩阵也用精确算术核对。
 
-在平坦度规 $I-\mathbf1\mathbf1^\mathsf T/5$ 的四维链式剖分上，取各边的平方长度为变量。对格点 $p$ 和五个生成方向中的任意一对 $a,b$，记 $Z_{ab}(p)$ 为第一轨的横向铰链角亏加权和。截面曲率的构造给出了横向铰链的筛选、权重及 $Z_{ab}$ 在平坦背景上的导数行和基点。[第一轨的横向铰链与导数行](https://github.com/the-omega-institute/trureturing-books/blob/d9f82b99f52f01e59cea9c4d529e5171987e5bec/books/omega-unification/zh/appendix-a-regge-stability.md#L60-L77)
+在平坦度规 $I-\mathbf1\mathbf1^\mathsf T/5$ 的四维链式剖分上，取各边的平方长度为变量。五个生成元为四个坐标步长 $e_1,\ldots,e_4$ 及 $-\sum_{i=1}^4 e_i$。对格点 $p$ 和任意一对不同的生成元 $a,b$，只保留横向三角铰链 $(p,p+r,p+s)$，即满足 $\det[a,b,r,s]\ne0$ 的铰链。角亏 $\varepsilon_h$ 是 $2\pi$ 减去与铰链 $h$ 相邻的四单纯形在该处的内二面角之和。第一轨的加权和 $Z_{ab}(p)$ 给其中 36 个四价铰链各赋权 $1/6$，给 18 个六价铰链各赋权 $\sqrt3/9$。[第一轨的铰链星与导数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 
 $$
 S_{\rm hinge}=\frac1{20}\sum_{p,a<b}Z_{ab}(p)^2.
@@ -161,7 +161,7 @@ $$
 
 所有量都由非退化欧氏单纯形的边长和固定的邻接关系定义。五个单纯形方向的排列与整体变号保持横向性及邻接数，因此作用具有 $S_5\times C_2$ 的全部 240 个对称。局部平坦的四维实现上，各铰链角亏都为零。
 
-以边的起点 $p$ 为基点，记 $h_e(p)=\delta\ell^2_{p,p+e}$，故 $h_{-e}(p)=h_e(p-e)$。令 $T_e f(p)=f(p+e)$、$D_e=T_e-I$。由于 $Z_{ab}$ 在背景上为零，且平移不改变平方和，$S_{\rm hinge}$ 的 Hessian 为 $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$。每行都消去顶点位移。代入 $h_e=2D_e\langle e,\xi\rangle$ 后，只余 $2D_aD_bD_{a+b}$ 作用于 $(a+b)-a-b$ 与 $\xi$ 的内积。
+以边的起点 $p$ 为基点，记 $h_e(p)=\delta\ell^2_{p,p+e}$，故 $h_{-e}(p)=h_e(p-e)$。令 $T_e f(p)=f(p+e)$、$D_e=T_e-I$。在平坦背景上，$\delta Z_{ab}(p)=(L_{ab}h)(p-a-b)$，其中 $L_{ab}h=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$。由于 $Z_{ab}$ 在背景上为零，且平移不改变平方和，$S_{\rm hinge}$ 的 Hessian 为 $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$。每行都消去顶点位移。代入 $h_e=2D_e\langle e,\xi\rangle$ 后，只余 $2D_aD_bD_{a+b}$ 作用于 $(a+b)-a-b$ 与 $\xi$ 的内积。
 
 另一个非线性实现使用三角片的内禀角。生成元片内的六点邻环为 $a,a+b,b,-a,-a-b,-b$，记 $\kappa_{ab}$ 为 $2\pi$ 减去环中央顶点的六个三角形内角之和。三角形在平坦背景的面积为 $A=\sqrt{15}/10$。相差一个平移后有 $4A\,\delta\kappa_{ab}=L_{ab}h$，因此 $(3/25)\sum_{p,a<b}\kappa_{ab}(p)^2$ 给出与 $S_{\rm hinge}$ 相同的平坦背景 Hessian。三角片在平坦环境中弯折时，其内角可以改变，而铰链构造在这一变形过程中始终为零。[六个内禀角与十行的对称性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 

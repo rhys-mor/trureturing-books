@@ -151,9 +151,9 @@ In the long-wavelength limit, the ratio of dust–pressure exchange to dust self
 
 ## A four-dimensional hinge action for the modified cross kernel {#ou-regge-ten-sheet-action}
 
-§ARGUED§ Hand derivation. §NUM§ Exact arithmetic for the finite-box matrices.
+`ARGUED` Hand derivation. `NUM` The first-orbit hinge-star derivative identity was checked against all 1,800 rational coefficients. The finite-box matrices were also checked in exact arithmetic.
 
-Use the squared edge lengths of the four-dimensional chain triangulation with flat metric $I-\mathbf1\mathbf1^\mathsf T/5$. For each site $p$ and pair $a,b$ of the five generators, let $Z_{ab}(p)$ denote the weighted transverse hinge deficit sum for the first orbit. The sectional-curvature construction gives the hinge selection, weights and the basepoint of the derivative row $L_{ab}$ for $Z_{ab}$ at the flat background. [First-orbit transverse hinges and derivative row](https://github.com/the-omega-institute/trureturing-books/blob/d9f82b99f52f01e59cea9c4d529e5171987e5bec/books/omega-unification/en/appendix-a-regge-stability.md#L60-L77)
+Use squared edge lengths on the four-dimensional chain triangulation with flat metric $I-\mathbf1\mathbf1^\mathsf T/5$. The five generators are the four coordinate steps $e_1,\ldots,e_4$ and $-\sum_{i=1}^4 e_i$. At each site $p$ and for each pair of distinct generators $a,b$, retain the incident triangular hinges $(p,p+r,p+s)$ with $\det[a,b,r,s]\ne0$. The deficit $\varepsilon_h$ is $2\pi$ minus the sum of the interior dihedral angles at $h$ in the incident four-simplices. The first-orbit sum $Z_{ab}(p)$ weights each of the 36 retained valence-four hinges by $1/6$ and each of the 18 valence-six hinges by $\sqrt3/9$. [First-orbit hinge-star and derivative replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 
 $$
 S_{\rm hinge}=\frac1{20}\sum_{p,a<b}Z_{ab}(p)^2.
@@ -161,7 +161,7 @@ $$
 
 All ingredients are defined by the nondegenerate Euclidean simplex lengths and the fixed incidence relations. Permutations of the five simplex directions and their simultaneous sign reversal preserve transversality and incidence counts, giving the action the 240 symmetries of $S_5\times C_2$. All hinge deficits vanish for a locally flat four-dimensional realization.
 
-Base the squared-length variation at the initial vertex, $h_e(p)=\delta\ell^2_{p,p+e}$, so $h_{-e}(p)=h_e(p-e)$. Use $T_e f(p)=f(p+e)$ and $D_e=T_e-I$. Since $Z_{ab}$ vanishes at the background and translation preserves the sum of squares, the Hessian of $S_{\rm hinge}$ is $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$. Each row kills vertex displacements. Substitution of $h_e=2D_e\langle e,\xi\rangle$ leaves $2D_aD_bD_{a+b}$ applied to the pairing of $(a+b)-a-b$ with $\xi$.
+Base the squared-length variation at the initial vertex, $h_e(p)=\delta\ell^2_{p,p+e}$, so $h_{-e}(p)=h_e(p-e)$. Use $T_e f(p)=f(p+e)$ and $D_e=T_e-I$. At the flat background, $\delta Z_{ab}(p)=(L_{ab}h)(p-a-b)$, where $L_{ab}h=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$. Since $Z_{ab}$ vanishes at the background and translation preserves the sum of squares, the Hessian of $S_{\rm hinge}$ is $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$. Each row kills vertex displacements. Substitution of $h_e=2D_e\langle e,\xi\rangle$ leaves $2D_aD_bD_{a+b}$ applied to the pairing of $(a+b)-a-b$ with $\xi$.
 
 There is a second nonlinear completion using intrinsic angles. The six-neighbor ring of a generator sheet is $a,a+b,b,-a,-a-b,-b$. Let $\kappa_{ab}$ be $2\pi$ minus the sum of the six intrinsic triangle angles at its center. The triangles have flat area $A=\sqrt{15}/10$. Up to translation $4A\,\delta\kappa_{ab}=L_{ab}h$, so $(3/25)\sum_{p,a<b}\kappa_{ab}(p)^2$ gives the same flat Hessian as $S_{\rm hinge}$. The intrinsic angle can change when a sheet bends in flat ambient space. The hinge construction vanishes there throughout the deformation. [Six intrinsic angles and symmetry of the ten rows](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 
