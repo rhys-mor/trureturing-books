@@ -227,3 +227,62 @@ To compare on a single bundle, put $q=Q(E)=-\langle c_2(E),[X]\rangle$, and let 
 Pull this reference connection back along the isomorphism and interpolate the two connections affinely. The representation $W$ extends to $SU(5)$, so its Wilson block is defined throughout this interpolation. Let $M$ bound the operator norms of all three spatial curvature components of $E$ throughout the interpolation, and let $A=\max_{j<k}a_ja_k$ bound the area of a spatial plaquette. Sweeping out a plaquette using unitary transports bounds its defect by $AM$ on $E$. The induced curvature on the exterior square has norm at most twice that on $E$. If $30AM<1$, the squared gap of $B_W$ is at least $1-30AM$ throughout. The determinant at the two ends of each spatial loop agrees by gauge conjugation. Its winding is therefore constant in the interpolation.
 
 On a prescribed coarse grid there can be two smooth extensions with identical measured links. Choose a ball disjoint from the spatial edges and a smooth $g:T^3\to SU(2)$ supported there in the sense that $g=I$ off the ball, with $\int\operatorname{tr}(g^{-1}dg)^3/(24\pi^2)=1$. Embed the doublet in colour. For $a=g^{-1}dg$ take the connection $f(s)a$ with $f=0,1$ near the respective ends and glue by $g$. Its curvature is $f'ds\wedge a+(f^2-f)a^2$, giving $-\int\operatorname{tr}(F\wedge F)/(8\pi^2)=1$. Every sampled link and the site seam equal the identity, just as for the trivial connection with $Q=0$. The mesh threshold in the smooth theorem thus depends on the data. Winding parity on the entire bare-link domain with plaquette defects below $1/15$ and locality of the interacting chiral measure remain open. [Smooth comparison and coarse-grid example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299531670)
+
+## The index on the static small-plaquette domain {#ou-bare-static-wilson-index}
+
+The static parity questions raised by the spin-one colour example and the smooth comparison have an integer answer. On a finite periodic spatial rectangle take mass $-1$, periodic spin, identity temporal links and structure group $S(U(3)\times U(2))$. Write $E=E_3\oplus E_2$, $W=E\oplus(\Lambda^2E)^*$, and $\nu_R=\operatorname{wind}_s\det B_R(s)$ for the spatial Wilson block in representation $R$. The continuous parameter $s$ runs around a loop of static configurations, possibly closed by a fixed site gauge transformation. For the shifts in $W$ put
+$$
+ e_{ij}(s)=\|[T_i(s),T_j(s)]\|_{\rm op},\qquad S(s)=\sum_{i<j}e_{ij}(s).
+$$
+Each $e_{ij}$ is the largest defect $\|I-P_{ij}(x)\|_{\rm op}$ over the spatial sites in that plane. Then
+$$
+ \boxed{\quad \sup_s S(s)<1/5\quad\Longrightarrow\quad \nu_W=4\nu_E .\quad}
+$$
+In particular every loop in the domain of represented defects strictly below $1/15$ has periodic-time sign $+1$, including configurations with simultaneously curved colour, weak and hypercharge links. A defining-representation bound strictly below $1/30$ per plaquette suffices since $\|I-\Lambda^2 V\|\le2\|I-V\|$ for unitary $V$. The three-pair Wilson square estimate subtracts at most $5e_{ij}$ per pair, so $B_R^*B_R\ge(1-5S)I$ for $R=E,W$. [Wilson square estimate](#ou-small-weak-parallel)
+
+### Refining a loop without changing its winding {#ou-bare-static-refine}
+
+Double axis $i$. On the two sublayers use the axial shift $J=\left(\begin{smallmatrix}0&I\\T_i&0\end{smallmatrix}\right)$ and initially use $\operatorname{diag}(T_j,T_j)$ transversely. Factor $J=\operatorname{diag}(I,T_i)K$ with $K$ the layer exchange. A scalar unitary path on the layer factor joins $K$ to the identity and commutes with both transverse shifts. The defects stay within the old bounds. At the identity end one Wilson block is the old block. The other has $T_i=I$, so conjugation by $\sigma_i$ takes it to its adjoint. Its nonvanishing real determinant has winding zero. This comparison works in each representation and respects the site gauge seam.
+
+On the new sublayer, for $j\ne i$ put $A_j=T_j$, $D_j=T_iT_jT_i^*$ and replace $A_j$ by
+$$
+ U_j(t)=A_j\exp\!\big(t\log(A_j^*D_j)\big),\qquad 0\le t\le1/2.
+$$
+The relative matrix acts sitewise. In $E$ its five principal eigenangles have absolute value below $2\arcsin(1/10)<0.201$ and sum to zero, since the determinant is one. The dual exterior-square angles $-(\theta_r+\theta_l)$ also lie on the principal branch. The same block-diagonal link path thus realizes the interpolation in both representations.
+
+Fix $s$ and write $a=e_{ij}$, $b=e_{ik}$, $c=e_{jk}$ for the remaining axes $j,k$. Let $\alpha=2\arcsin(a/2)\le1.01a$ and $\beta=2\arcsin(b/2)\le1.01b$. The two off-diagonal entries in $[J,\operatorname{diag}(A_j,U_j)]$ give the distances from $U_j$ to $A_j,D_j$, up to unitary factors. Hence $e'_{ij}\le2\sin((1-t)\alpha/2)\le a-0.99ta$, using $\alpha\cos(\alpha/2)\ge0.99a$. The same bound holds with $b,\beta$ on the other mixed plane. For $M_j=(1-t)A_j+tD_j$, linear interpolation of the exponential gives $\|U_j-M_j\|\le t(1-t)\alpha^2/2$. Bilinearity gives
+$$
+ [M_j,M_k]=(1-t)[A_j,A_k]+t[D_j,D_k]-t(1-t)[D_j-A_j,D_k-A_k].
+$$
+The first two commutators have norm at most $c$. Using $\|M_j\|\le1$ to substitute $U_j,U_k$ gives $e'_{jk}\le c+t(1-t)(2ab+\alpha^2+\beta^2)\le c+1.021t(a+b)^2$. Thus $S'\le S-0.78t(a+b)$ throughout the deformation.
+
+Bisect two fixed distinct axes $i,k$ in that order, using $t=1/2$ each time. The plane transverse to the second axis contains the first axis. Its defect after the first step is at most $2\sin(\alpha/4)\le0.505a\le0.505S$, with $a$ the original defect on that plane. Applying the preceding decrease at the second step gives
+$$
+ S''\le0.61S'+0.39(0.505S)\le0.80695S .
+$$
+These estimates hold at each $s$ for the same sequence of axes. Repeating the pair drives $\sup_s S(s)$ below any positive target while the gap preserves both windings. Choose $\epsilon=10^{-12}$ as a uniform upper bound on the resulting defects. Duplicate layers by the initial split wherever necessary to give every period at least four sites. A continuous loop may first be smoothed within its strict gap margin by choosing periodic site frames, approximating its links smoothly and joining nearby links by short geodesics. Such frames exist because the site gauge group is connected.
+
+### A connection realizing the refined links {#ou-bare-static-projector}
+
+On a spatial cube with unit coordinates $\xi_i$ take real weights $f_u$ at its eight vertices, the products of the two interval weights $\cos(\pi h/2),\sin(\pi h/2)$ in each coordinate. Choose smooth $h$ increasing from zero to one and constant near the ends, with $0\le h'\le2$. Then $\sum f_u^2=1$ and $|\partial_i f_u|\le4$. For each unordered pair of vertices choose a shortest coordinate path, consistently on shared faces, and use its reverse for the opposite orientation. Denote its transport from $v$ to $u$ by $V_{uv}$. In the ambient sum of vertex fibres set $p_{uv}=f_uf_vV_{uv}$, with all other entries zero. The endpoint plateaux give a smooth Hermitian matrix across faces. For a cube vertex $w$ compare $p$ with $p_0=ZZ^*$, where $Z_u=f_uV_{uw}$. This frame has $Z^*Z=I$ and $Z^*d_xZ=0$.
+
+The triangle through $u,v,w$ contains at most nine edges. Sorting its signed steps by axis costs at most $36$ plaquette exchanges, after which oppositely oriented steps cancel. Thus $\|V_{uv}-V_{uw}V_{wv}\|\le100\epsilon$. Block row and column sums give $\|p-p_0\|\le800\epsilon$, $\|\partial_i(p-p_0)\|\le6400\epsilon$ and $\|\partial_ip_0\|\le64$. The spectral projection $P=\mathbf1_{(1/2,\infty)}(p)$ has rank five and respects the seam. On the circle of radius $1/2$ about $1$, the resolvent norms of $p_0,p$ are bounded by $2,2.5$ and their difference by $4000\epsilon$. Integrating the resolvents and their derivatives gives $\|P-p_0\|\le2000\epsilon$ and
+$$
+ \|\partial_i(P-p_0)\|
+ \le\tfrac12\big(2.5^2\cdot6400+4000\cdot64(2.5+2)\big)\epsilon<10^6\epsilon .
+$$
+Use the connection obtained by orthogonally projecting the ambient flat connection onto $\mathcal E=\operatorname{ran}P$. Since $\|\partial_iP\|\le65$ and the reference frame has zero spatial curvature, subtracting the reference expression from $P[\partial_iP,\partial_jP]P$ gives
+$$
+ a_ia_j\|F_{ij}^{\mathcal E}\|\le10^9\epsilon .
+$$
+Here the mesh widths are $a_i,a_j$. On each edge the two endpoint weights give $p=P=ZZ^*$ with $w$ at an endpoint. The frame is parallel in the edge direction, so every sampled transport is exactly the prescribed link.
+
+The determinant holonomy around each face is one. Its determinant flux $\int\operatorname{tr}F/(2\pi i)$ is therefore integral and has absolute value at most $5\cdot10^9\epsilon/(2\pi)<1$. All three spatial first Chern periods vanish. Along each spatial coordinate circle through a site, the determinant holonomy is one for every $s$. Trivialize the determinant line over the base site circle in $s$ and transport its frame along the spatial circle. It closes for every $s$, so all three mixed first Chern periods vanish as well. This gives $c_1(\mathcal E)=0$ on $S^1_s\times T^3$.
+
+### Comparing the mesh to the smooth index {#ou-bare-static-resample}
+
+Keep this connection fixed. To bisect a cell in direction $i$, slide the new layer from fraction $0$ to $1/2$ of each edge and sample the actual parallel transports. At zero one recovers the duplicated layer with identity collapsed edges. Axial transport identifies the moving fibres compatibly with the seam. Sweeping each new face by parallel transport bounds its defect by its area times the spatial curvature bound, hence by $10^9\epsilon$ in $\mathcal E$ and $2\cdot10^9\epsilon$ in $\mathcal W=\mathcal E\oplus(\Lambda^2\mathcal E)^*$. The squared gap stays at least $1-30\cdot10^9\epsilon=0.97$. Repeat in all three directions to compare the constructed mesh with arbitrarily fine samples of this same connection.
+
+Choose a unit determinant trivialization of $\mathcal E$. The projected connection can have trace. The representation extends to $U(5)$, so its affine interpolation to the determinant-preserving Cartan reference is defined and has bounded spatial curvature on the compact parameter space. The smooth comparison on sufficiently fine grids gives $\nu_E=Q(\mathcal E)$ and $\nu_W=4Q(\mathcal E)$ with the orientation fixed above. Refinement has preserved both original integers. The coarse-grid example with curvature supported inside a cell explains why the curvature estimate for the chosen extension enters this identification. [Smooth bundle comparison](#ou-smooth-spacetime-winding)
+
+In the graph frame the determinant connection is $i\,d\arg\det B_W/2$. All periods of the determinant phase are multiples of four, so it has a continuous square root on each component. Dividing the graph volume by that unit square root gives a parallel phase, up to one constant phase per component. Along a site gauge orbit the determinant is constant, and the connected site gauge group preserves the reference volume since $\det W(g)=1$. The phase is therefore gauge equivariant, including paths closed by a site transformation. The other temporal momenta occur in complementary determinant pairs, with a parallel phase from the accretive block’s principal logarithm at $\pi$ when present. The parameter $s$ labels static configurations. The construction leaves open the locality of an interacting four-dimensional Weyl measure for links varying in physical time. [Finite-link construction and estimates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299681255)
