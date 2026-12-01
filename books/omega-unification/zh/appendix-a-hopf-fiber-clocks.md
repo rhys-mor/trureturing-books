@@ -313,6 +313,8 @@ $$
 
 `ARGUED / CERT` 如果右卦连仪器所读的纤维轴也能改变，基球的轨迹本身会变。八个原生右卦把 $i$ 各两次送到 $\pm j,\pm k$ 四个方向。隐藏一枚门时，这四个探头在单位半径上都拍出共面的点。对 $0<|c|<1$，横向探头的竖直分量随 $\cos(\delta+c\phi)$ 改变，水平分量含有频率 $1+c,1-c$，其中 $\delta$ 是未知的固定初相。最高频只来自水平坐标，因此没有仿射平面能容纳整条曲线。七张等间隔照片足以检验，基准侧甚至可以自行选择拍点。在 $c=4/3141$ 处，区间证书把共面性检验所需的快门数降到五张；四张的有向体积在初相平移 $\pi$ 时反号，总有一个初相使它归零。若隐藏两枚连续原生门，测试侧可以把探头送回 $i$，基准侧可以把探头送到 $k$ 并用初相调到相同纬度。两条纬圈半弧同速运动，一次固定方位配准便能使它们全程同读。报告门字把仪器轴送到平行类还是横向类，即可消除这种歧义。[原生卦枚举、共面性判别与双字同读构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299986042)
 
+`ARGUED / CERT` 也可以直接改变探头的安装方向。《Omega 数学》第 14 章的赫维茨单位核保证原生卦旋子的归一化。对仪器的单位探头 $v=(v_1,v_2,v_3)$，任意原生右字的共轭只会对三轴作带符号置换。它能留下的最小横向长度是 $\sqrt{1-\max_j v_j^2}$。把探头装在体对角线上，可令该长度对每个字都等于 $\sqrt{2/3}$，达到所有安装方向的最优保证。非零横向分量会在标定曲线的水平坐标中留下频率 $1+|c|$。竖直分量仍随 $\delta+c\phi$ 改变，故加入轴向分量后仍无法共面。九次等距曝光足以应对任意长的固定原生门字。仪器必须能直接读取斜向探头，或能对其安装方向作额外标定。[赫维茨归一化的冻结声明](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) · [斜向探头的推导与九帧复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300152336)
+
 ### 哪些种子让双侧门沿同一大圆同向续行？ {#ou-bilateral-gate-continuation-fibers}
 
 `ARGUED` 把八条有向体对角线写成单位虚四元数 $u_a=(\pm i\pm j\pm k)/\sqrt3$。令 $\alpha=\pi/3$，则归一化的八卦因子为 $r_a=e^{\alpha u_a}=(1+\sqrt3\,u_a)/2$。从任意单位种子 $X\in S^3$ 出发，把门的两个因子依次走成有向大圆弧。令 $P=r_aX$，$u=\bar X u_aX$，$v=-u_b$。第一段为 $Xe^{tu}$，第二段为 $Pe^{tv}$，两段各取 $0\le t\le\alpha$，终点为 $Q=r_aX\bar r_b$。这里的弧长来自乘积分解。将它用于编译后的门时钟或平面 S 弧，需要另行标定。[第 15.5.3 节的双侧门](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
