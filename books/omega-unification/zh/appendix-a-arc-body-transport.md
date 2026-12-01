@@ -163,6 +163,12 @@ $$
 
 固定有序腿长，共同保向等距变换留下两个镜向类，由 $\chi$ 的符号区分。允许共同反射时两类合并，$|\chi|$ 仍可区分两种转弯数。固定首末参考方向时，$F\mapsto\chi$ 在算子范数下的增益恰为一，恢复行列式的增益为 $2\sin d$。两路的标量误差若各至多 $\eta$，恰在 $2\eta<|\chi|$ 时保证分离。等腿缩小为 $a$ 时，间距为 $a^2/(2\sqrt3)+o(a^2)$。例如令每腿余弦为 $3/5$，三个相继的正交余量取正取向，则 $\sin d\,\chi=32/125$，一次转弯时为零。
 
+取实际圆弧体上已配平实际长度与闭路主转角 $A$ 的两腿、三腿制备，各装一台八通道读头。若每台仪器各给八个读数加上自己的未知常数，还能读出哪些差异？参照端点方向，两条有向旋转轴的纬度分别为零与 $\lambda=\arcsin\sqrt{405317/30313442}$。每条路线的八个右卦共用一次固定装夹，允许各仪器独立偏装至多 $\eta<\lambda/2$，方位任意。左卦只重复同一读数。$s$ 与 $-s$ 两个右卦的归一化迹相减时，共同偏置抵消。若每个地址另有绝对闭误差 $e$，`ARGUED` 两组报告首次可能相同的误差半径为
+$$
+e_*=\frac{\sin A}{6}\big[\sin(\lambda-\eta)-\sin\eta+\cos\eta-\cos(\lambda-\eta)\big].
+$$
+固定装夹时，调节两台仪器的相对偏置，可把八个逐地址差值的最大绝对值降至其极差的一半。两份报告各可承担剩余差值的一半，所以逐读数的临界误差为该极差的四分之一，再对装夹取最小值。让两轴的水平投影同向、沿一根原生横轴安装，并让两份报告的偏置差把极值区间移到零的两侧，就能取等。准确配准与各偏装 $3^\circ$ 时，临界半径分别约为 $0.0011400160$ 与 $0.0001099585$。即使零点偏置完全未知，八个有标签的读数能容许的误差仍是仅用带符号均值时的 $1+\tan(\lambda/2)$ 倍。[等时路线及末端门](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308436117) · [全装夹下界、取等姿态及逐门复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309862199)
+
 [首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
 
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
