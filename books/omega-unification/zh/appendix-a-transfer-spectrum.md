@@ -824,9 +824,9 @@ $$
 - <a id="sec-ou-appa-shell-flux-current"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
 - <a id="sec-ou-appa-shell-site-cumulants"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)
 
-## 三个电荷的一步与两步轻模空间共用一个酉变换 {#sec-ou-appa-three-charge-transport}
+## 一步与两步轻模空间之间的共同酉输运 {#sec-ou-appa-three-charge-transport}
 
-在正零点高度 $g=\gamma_{8359}$，三个磁拉普拉斯矩阵使用同一站点基底和固定的带符号极点规范相位（`MODEL`）。平方弦长为 $d=724,804$ 的边，从离极点较远的一端指向较近的一端时，乘入钟相位因子 $\exp(ig(\theta_d-\theta_{244}))$，其中 $\theta_d=\arccos(1-d/1734)$。反向边使用共轭因子。标定的辐边亏额为 $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$。连接 $(17,17,17)$ 与 $(1,5,29),(5,29,1),(29,1,5)$ 的三条边权重为 $1-\delta$，其余 132 条边权重均为一。因此 $\operatorname{tr}(L_0)=270-6\delta$。对 $q=1,2,-4$，令 $P_q$ 投影到 $L_q$ 最低的三个本征矢量，$Q_q$ 投影到按 $|\lambda(\lambda-c)|$ 排出的最轻三个模，其中 $c=\operatorname{tr}(L_0)/18$。把 $U$ 作用在 $P_q$ 像空间的归一化输入上，落到目标空间外的最大概率为 $\|(I-Q_q)UP_q\|_{\rm op}^2$。在三个电荷中取最大值，再对所有 $U\in U(19)$ 求最小。[电荷空间、软化辐条与质量截断](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [极点规范定向相位](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [原生辐边亏额](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [固定版本的壳几何与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+在正零点高度 $g=\gamma_{8359}$，各荷的磁拉普拉斯矩阵使用同一站点基底和固定的带符号极点规范相位（`MODEL`）。平方弦长为 $d=724,804$ 的边，从离极点较远的一端指向较近的一端时，乘入钟相位因子 $\exp(ig(\theta_d-\theta_{244}))$，其中 $\theta_d=\arccos(1-d/1734)$。反向边使用共轭因子。标定的辐边亏额为 $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$。连接 $(17,17,17)$ 与 $(1,5,29),(5,29,1),(29,1,5)$ 的三条边权重为 $1-\delta$，其余 132 条边权重均为一。因此 $\operatorname{tr}(L_0)=270-6\delta$。对五个荷 $q\in\{1,2,-4,-3,6\}$，令 $P_q$ 投影到 $L_q$ 最低的三个本征矢量，$Q_q$ 投影到该荷按 $|\lambda(\lambda-c)|$ 排出的最轻三个模，其中 $c=\operatorname{tr}(L_0)/18=15-\delta/3$。把 $U$ 作用在 $P_q$ 像空间的单位输入上，落到 $Q_q$ 像空间外的最大概率为 $\|(I-Q_q)UP_q\|_{\rm op}^2$。给定一组荷，先在其中取最大值，再对所有 $U\in U(19)$ 求最小。记荷 $1,2,-4$ 的最小值为 $L_3$，五荷的最小值为 $L_5$。[电荷空间、软化辐条与质量截断](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [极点规范定向相位](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [原生辐边亏额](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [固定版本的壳几何与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
 
 以 $d$ 表示两个等维子空间的最大主角。其正弦等于前一空间的单位向量投影到后一空间正交补时所能达到的最大模长。这个角满足三角不等式。对第一空间的任一单位向量，在中间空间选与之最近的直线，再在最终空间选与这条线最近的直线，应用直线夹角的三角不等式即可。对输入取最大角后不等式依然成立。记 $\theta=d(P_1,P_2)$、$\psi=d(Q_1,Q_2)$，这里用投影表示其像空间。由酉不变性和两次三角不等式，$|\psi-\theta|\le d(Q_1,UP_1)+d(Q_2,UP_2)$。因此每个共同酉变换的最坏漏失振幅至少为 $e=\sin(|\psi-\theta|/2)$。这个解析下界（ARGUED）适用于整个十九站空间上的任意酉变换。
 
@@ -834,7 +834,7 @@ $$
 
 令 $g_0=8462.06988642754236983937499373539$，取输入区间 $I=[g_0-10^{-29},g_0+10^{-29}]$。零点高度由单独的计数验算给出（`CERT`）。Arb 在 $I$ 的下、上端点处给出的正零点计数分别为 $8358$ 和 $8359$，均按重数计，故 $I$ 包含第 $8359$ 个正零点，重数为一。
 
-对上述矩阵族，以整个 $I$ 为 $g$ 的输入，另一项 Arb 区间计算（`CERT`）确认所选拉普拉斯能级均为单本征值，各荷的 $P_q$ 与 $Q_q$ 在每个特征标空间中各含一条直线。按拉普拉斯本征值从小到大自一编号，电荷 $1,2,-4$ 按两步质量递增排列的三个能级编号依次为 $(9,10,8)$、$(1,8,9)$ 和 $(8,1,9)$。两个最大主角 $\theta\approx 0.08167616$、$\psi\approx 1.57025731$ 弧度都出现在平凡特征标上。
+对荷 $1,2,-4$，以整个 $I$ 为 $g$ 的输入，另一项 Arb 区间计算（`CERT`）确认所选拉普拉斯能级均为单本征值，各荷的 $P_q$ 与 $Q_q$ 在每个特征标空间中各含一条直线。按拉普拉斯本征值从小到大自一编号，电荷 $1,2,-4$ 按两步质量递增排列的三个能级编号依次为 $(9,10,8)$、$(1,8,9)$ 和 $(8,1,9)$。两个最大主角 $\theta\approx 0.08167616$、$\psi\approx 1.57025731$ 弧度都出现在平凡特征标上。
 
 在每个特征标空间中，取电荷一和二的源直线的单位向量 $v_1,v_2$，调相使内积为正实数。设两线夹角为 $a$，则两条归一化角平分线 $(v_1+v_2)/\sqrt{2+2\cos a}$、$(v_1-v_2)/\sqrt{2-2\cos a}$ 彼此正交。两个源向量在这组基上的坐标为 $(\cos(a/2),\pm\sin(a/2))$。在目标平面内，以目标夹角 $b$ 构造同样的基，将对应的平分线相互映射，两条像线与各自目标之间的角误差都恰为 $|b-a|/2$。
 
@@ -869,6 +869,29 @@ print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
 ```
 
 将最后的概率断言替换为 `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")`，分别以 256 位和 320 位精度运行。[逐特征标推导与零点复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+
+### 扩展到五个荷各自的目标 {#ou-five-target-common-unitary}
+
+沿用同一壳模型，先加入荷 $-3$，再加入荷 $6$。在 $g=\gamma_{8359}$ 处，五荷的 Arb 复算认证每个荷在两种排序中的第三模与第四模均严格分离，各投影在每个循环特征标空间内各选一条直线（`CERT`，属第四层 `NUM`）。
+
+**为何第四个荷已迫使漏失增加？** `ARGUED` 令 $\rho=(\psi-\theta)/2$，则 $L_3=\sin^2\rho$。谱证书表明，荷 $1,2$ 的源空间对与目标空间对的最大主角 $\theta,\psi$ 均为单重，且均在平凡循环特征标上取得。以下的 $F,B$ 就取该特征标空间内构造的源与目标角平分线标架。[三荷构造与零点高度区间](appendix-a-transfer-spectrum.md#sec-ou-appa-three-charge-transport)
+
+若达三荷锐值，从 $Q_1$ 的极端主向量开始，依次投影到 $UP_1,UP_2,Q_2$ 并归一化。各段线角之和至多为 $\rho+\theta+\rho=\psi$，也至少为 $\psi$。取相位使相邻内积为正，这三段只能沿两个匹配目标向量之间的最短圆弧前进。中间投影达到简单最大主角，因而 $UF$ 与 $B$ 只差一个共同相位。此结论对任意共同酉变换成立。
+
+设 $u,v$ 为荷 $-3$ 在平凡循环特征空间内的源、目标单位向量。记 $a=F^*u,\ b=B^*v,\ r=\sqrt{1-\|a\|^2},\ s=\sqrt{1-\|b\|^2},\ h=|b^*a|$。在 $Q_{-3}$ 的任意单位向量中，设 $v$ 分量的模为 $x$。其余两个特征分量与 $B$ 正交。标架对齐时，从 $u$ 搬运到整个三维目标的成功振幅由下式控制：
+
+$$
+\max_{0\le x\le1}\bigl[hx+r\sqrt{1-(1-s^2)x^2}\bigr]
+=h+rs<0.724951 .
+$$
+
+括号中的函数凹且在右端点导数为正。所需振幅为 $\cos\rho>0.73556$，故不能对荷 $-3$ 同时达标。由 $U(19)$ 的紧致性，四荷的最优漏失严格大于 $L_3$。
+
+**将严格分离变为数值下界。** `ARGUED` 假设每个荷的最大主角至多为 $\rho+d$，其中 $d=3\times10^{-12}$。用同一投影折线比较理论圆弧，设 $g_c$ 是源对的最小与次小主余弦平方之差的绝对值。端点到理想端点的距离至多为 $2\sqrt{d/\cos\psi}$。对中间两点，正弦插值与余弦的 Lipschitz 界给出误差 $e_y=\sqrt{4d/\sin\psi}+2\sqrt{d/\cos\psi}/\sin\psi$。由主余弦间隙，首个中间向量拉回源空间后，到极端主向量线的相位对齐误差至多 $e_p=\sqrt{4d/g_c}$。再投影到第二个源空间的误差至多 $2e_p/\cos\theta$，两列沿用同一相位。源对的最小奇异值为 $\sqrt{1-\cos\theta}$，故对齐共同相位后的标架算子误差至多为 $E=\sqrt{2/(1-\cos\theta)}\,(2e_p/\cos\theta+e_y)<0.008931$。
+
+相应投影的算子范数误差至多 $2E$，所以上述成功振幅至多为 $h+rs+(1+2r)E<0.734493<\cos(\rho+d)$，推出 $L_5>\sin^2(\rho+d)>0.4589387041381688$。
+
+对于上界（`CERT`），将给定十九阶矩阵在三次循环作用下取平均得 $W$，再取其酉极因子。若 $b_0=\|W^*W-I\|_F<10^{-11}$，则 $W$ 到此酉矩阵的算子距离至多为 $b_0/(1+\sqrt{1-b_0})$。该候选变换与循环作用交换，直接检查五个荷的十五条源线到对应目标线的振幅，得到 $L_5<0.4597433293944582$。这个上界与通用下界相距约 $8.05\times10^{-4}$。复算程序与候选矩阵收录在证书说明中，程序代码块的 SHA-256 为 `4cf90c33e25aca346a0c7938d5eb696950dc61ded3d8d32034449c735549411e`。[近等号估计与证书说明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296072658)
 
 ## 局部质量下的静态及全频交换 {#sec-ou-appa-local-mass-exchange}
 
