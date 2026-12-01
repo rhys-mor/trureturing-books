@@ -151,7 +151,7 @@ $$
 
 ## 给出修正交叉核的四维铰链作用 {#ou-regge-ten-sheet-action}
 
-**手工推导，附有限精确算术证书。**
+`ARGUED` 手工推导。`NUM` 有限精确算术证书覆盖 150 个铰链、180 个边变量的星形枚举、1800 个精确导数系数与有限盒矩阵。
 
 在平坦度规 $I-\mathbf1\mathbf1^\mathsf T/5$ 的四维链式剖分上，取各边的平方长度为变量。在格点 $p$，从五个方向中任选一对 $a,b$，其中 $v_1,\ldots,v_4$ 为坐标步长，$v_5=-\sum_{i=1}^4v_i$。对顶点为 $p,p+r,p+s$ 的三角铰链，若 $\det[a,b,r,s]\ne0$，便将其纳入该生成元平面的横向铰链集合。每个顶点的星形邻域中有 150 个铰链，筛选后有 36 个铰链各邻接四个四单纯形，另有 18 个各邻接六个。取每个铰链的 $\varepsilon_h$ 为 $2\pi$ 减去各相邻单纯形在其上的四维内二面角之和。用这些角亏的加权和定义修正项。
 
@@ -179,7 +179,7 @@ $$
 \end{aligned}
 $$
 
-两个投影源都规范不变。源所用的边的端点均在 $0\le n\le4$，包括接到固定切片 $n=0$ 和 $n=4$ 的边，每条边的中点都满足 $0<n<4$。若要求每条边的两个端点都严格位于固定切片之间，则该盒上两个混合扇区的规范不变线性源空间维数都为零。站点反射 $\Theta_\pi\colon x\mapsto-\pi x$ 交换两个扇区，其中 $\pi$ 分别取 $(13)(24)$ 和 $(14)(23)$。每个单扇区的反射自配对都为零。第一个反射的两个非对角元均为 $-18669775/72300592$，第二个反射的两个非对角元均为 $+18669775/72300592$。因此相应的 $F_A+F_B$ 和 $F_A-F_B$ 的反射配对均为 $-18669775/36150296$。凡在该盒上保留这一混合扇区协方差的全高斯处方，在这两种反射下都不满足反射正性。双偶扇区的正、负、零惯性为 $(94,2,32)$。这两个负模使未作围道旋转的完整投影高斯权在位移商空间上也无法归一化。[有限盒精确矩阵与反射见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
+两个投影源都规范不变。源所用的边的端点均在 $0\le n\le4$，包括接到固定切片 $n=0$ 和 $n=4$ 的边，每条边的中点都满足 $0<n<4$。若要求每条边的两个端点都严格位于固定切片之间，则该盒上两个混合扇区的规范不变线性源空间维数都为零。站点反射 $\Theta_\pi\colon x\mapsto-\pi x$ 交换两个扇区，其中 $\pi$ 分别取 $(13)(24)$ 和 $(14)(23)$。每个单扇区的反射自配对都为零。第一个反射的两个非对角元均为 $-18669775/72300592$，第二个反射的两个非对角元均为 $+18669775/72300592$。因此相应的 $F_A+F_B$ 和 $F_A-F_B$ 的反射配对均为 $-18669775/36150296$。凡在该盒上保留这一混合扇区协方差的全高斯处方，在这两种反射下都不满足反射正性。双偶扇区的正、负、零惯性为 $(94,2,32)$。这两个负模使未作围道旋转的完整投影高斯权在位移商空间上也无法归一化。[有限盒重放](https://github.com/the-omega-institute/trureturing-experiments/blob/0987c3cc83f40918fedaa72d271eab91cb526646/experiments/ch39-omega-research/replay/ch39-cross-branch-reflection-classification.py) · [固定版本的向量扇区依赖](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py) · [有限盒精确矩阵与反射见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 
 ## 带符号的周期输运与临界雷吉–希格斯体积 {#ou-regge-central-period-signs}
 
