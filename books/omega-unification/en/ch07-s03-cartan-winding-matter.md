@@ -88,3 +88,21 @@ The recovered residue counts already require $480N^2$ for the shortest lifts. Eq
 **Factoring the character.** `ARGUED` Write $a,b,c,d,(abcd)^{-1}$ for the diagonal phases and $f=\chi_W=e_1+e_3$ using elementary symmetric polynomials in those phases. Put $Q=abc$, $A=1+ab+bc+ca$ and $C=a+b+c+Q+(a+b+c)/Q$. Then $df=Ad^2+Cd+A/Q$. The primitive linear polynomial $A=(a+b)c+1+ab$ is irreducible since its two coefficients are coprime. At $a=b=1,c=-1$, $A=0$ and $C=-1$, so the quadratic is primitive over the Laurent ring in $a,b,c$. Its discriminant $C^2-4A^2/Q$ takes the value $-15$ at $a=b=c=1$. It stays negative on an open real neighbourhood and hence cannot be the square of a rational function. Gauss's lemma gives irreducibility of $f$ in the integer Laurent ring.
 
 Let the star invert all monomials. The centred weight lists of $f,f^*$ could be translates only by zero, and their directed hypercharge traces differ. Unique factorization of $\chi_V\chi_V^*=N^2ff^*$ therefore yields $\chi_V=Nx^\mu f$ or $Nx^\mu f^*$. The dimension fixes the sign, and the zero centroid forces $\mu=0$. If intensities are given on the full torus without a weight-length bound, Weyl symmetry permits $\mu=k(1,1,1,0,0)$ in $P$. This is a colour determinant twist, with total squared length $16N+18Nk^2$. [Fourth-order difference counts, character factorization and determinant twists](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298430107)
+
+## Counting gauge singlets together with charged families {#ou-cartan-sterile-count}
+
+Let $V$ be any unitary representation of $S(U(3)\times U(2))$ of dimension $15N+M$, with $N\ge1$, $M\ge0$ and total squared weight length at most $16N$. The same cubic clock can count both the charged families and the gauge singlets. With the five exponents of $\omega$ specified below, these three directed traces imply $V\simeq W^{\oplus N}\oplus\mathbf1^{\oplus M}$.
+
+| Setting | Exponents | Trace |
+|---|---|---|
+| $A$ | $(0,0,0,1,2)$ | $3N+M$ |
+| $B$ | $(0,1,1,2,2)$ | $M$ |
+| $C$ | $(1,1,2,1,1)$ | $M+N(-3+9i\sqrt3)/2$ |
+
+The second setting counts $M$ on the target. Subtract it from the first to obtain $3N$. To exclude other representations, use the same Weyl-averaged real and imaginary features and the scaled energy $E$ as above. Set
+$$
+L=-10/3+2R_A/3-2R_B+6I_B+3R_C+15I_C .
+$$
+Over the 20 Weyl orbits in the cubic residue lattice, the minimum slacks $E-L$ are $0,6,12,18,24,30$ with counts $6,3,4,4,1,2$. The six zero orbits are the five for $W$ and the trivial weight. The measured sum of $L$ equals $80N$ and the energy upper bound forces equality. In each surviving residue the target is the unique shortest lift. The six orbit rows of $(1,R_A,I_A,R_B,I_B,R_C,I_C)$ have rank six, which fixes every multiplicity. Three is also the minimum number of settings uniform in the multiplicities. Adding the same $M$ singlets to both members of each two-setting counterexample preserves equality of the readings, including when $M=N$. [Exact slack and rank computation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299043658) · [Counterexamples for all 55 pairs](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298282614)
+
+For three sixteen-state families the dimension is 48, the squared-weight budget is 48 and the three readings are $12,3,(-3+27i\sqrt3)/2$. This identifies three trivial gauge summands. In the chapter's mirror anomaly calculation, assigning them the specified sterile discrete charge gives the residue $M-N\pmod {16}$. Their discrete charges still require a measurement or a symmetry input. [Sixteen-state mirror charge convention](ch07-chiral-three-generations.md#sec-ou-ch07-smg-balanced-selection-and-leakage)
