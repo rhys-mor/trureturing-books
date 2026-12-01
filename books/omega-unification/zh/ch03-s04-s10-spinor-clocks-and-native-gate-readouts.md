@@ -697,7 +697,7 @@ $$
 
 **一个固定的观察标架能交换两种次序吗？** 设 $R(w,x,y,z)=(w,x,y,-z)$。固定 $L$ 后，对每个 $s$ 都把 $Q_+(s)$ 送到 $Q_-(s)$ 的正向正交变换唯一，等于 $G_L=R(I-2nn^\mathsf{T})$，其中 $n=(\sin L,-\cos L,-\cos L,-\sin L)/\sqrt2$。正序弧满足 $w-z=\cos L$、$x+y=\sin L$，故落在 $n^\perp$ 内。它的两个端点线性无关，中点又有非零 $k$ 分量，因此这条弧张成整个超平面。超平面上的限制与行列式共同确定四个坐标上的作用。特别地，$G_L$ 将共同起点移动角距离 $\arccos(\cos^2 L)$。在 $L=\pi/2$ 时，$G(w,x,y,z)=(z,x,y,-w)$，以它共轭会置换原生的 64 个门址。独立公平抽选恒等或 $G$ 作用于正序端点，得到成对制备的端点律。单一确定标架会保持支撑的拓扑，而这里两种支撑分别是一条闭弧和两条仅在两端相接的弧。[整数实现与原生门置换](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320657691)
 
-### 哪些弧长下交换次序仍能保持原生门字典？ {#ou-variable-scale-native-observer}
+### 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-variable-scale-native-observer}
 
 `MODEL / ARGUED` 沿用上一节的两个端点和唯一观察标架 $G_L$，其中 $0<L\le\pi/2$、$a+b=L$。两端点的弦距为 $2\sin a\sin b=\cos(a-b)-\cos L$，在 $a=b$ 时达到最大值 $1-\cos L$。观察标架本身移动了多远？定义 $G_L$ 的两个反射超平面的单位法向量为 $k$ 和 $n$，满足 $\langle k,n\rangle=-\sin L/\sqrt2$。两次反射在法向量张成的平面内旋转，转角是法向量夹角的两倍，在正交补上固定每一点。因此 $G_L$ 到恒等变换的欧氏算子距离为 $\|G_L-I\|=2\sqrt{1-\sin^2 L/2}$。当弧长趋零，端点的最大弦距按二阶趋零，观察标架的算子距离趋于二。[一般尺度下的观察标架](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
 
