@@ -1,4 +1,4 @@
-# Frequencies of Individual 64-Gate Words
+# D.8 Frequencies of Individual 64-Gate Words
 
 ## Sharp-cutoff zero-ordinate sampling {#ou-six-prime-individual-gate-words}
 
@@ -36,6 +36,28 @@ The four-gate construction also poses a counting question. Keep the signed-spher
 `CERT` Two bounds give the exact count. Each leg cosine is a quadratic form in the input quaternion divided by its squared norm. When the two lists of forms agree as multisets, the total arc angles agree for every input. At the single preparation $h/s=7/3$, $e^{i\alpha}=(4+i)/\sqrt{17}$, rational enclosures of the leg angles exclude zero from the total angle difference for $3{,}929{,}088$ candidates. All remaining candidates pass the multiset test. [Matching counts and replay code](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292149547)
 
 `ARGUED` Use classical RH [@thm-ou-ch03-imported-rh] and sample $0<\gamma\le T$ uniformly with analytic multiplicity. At fixed depth four and for the sufficiently large $T$ of this section, summing individual word frequencies gives these synchronous words of varying height readout mass $(3/16384)(1+O(1/\log T))$. Odlyzko’s zeros4 and zeros5 each contain 10,000 entries, starting at zero numbers $10^{21}+1$ and $10^{22}+1$. Add the integer base in each table header to its printed row offset to obtain $\gamma$. Take the signs of $\cos(k\gamma\log p)$ in prime order $p=2,3,5,7,11,13$ at harmonics $k=1,2,4,8$ for the four gates. Three rows qualify in zeros4 and one in zeros5. Using the author’s probable accuracy as a sensitivity range, the list persists when each tabulated value varies independently by at most $10^{-6}$. [Matching rows, source tables and rational interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292206279)
+
+### First Return to the Relative Integer Lattice {#ou-first-return-to-integral-coordinates}
+
+The synchronization construction above compares the final Hopf reading along the fixed laboratory $i$ axis and the total time for each route. Reading the states along a word also tells us when a route first returns to the integer lattice in its initial frame. `ARGUED` Start at the unit seed $q_0=1$ or the balanced Clifford divider seed $q_0=(1+j)/\sqrt2$, and set $z=q_0^{-1}q$. Allow half-integral intermediate states in these relative coordinates. Let $\tau$ be the first positive tick at which $z$ belongs to $\mathbb Z^4$, with $\tau=\infty$ if the route never returns. With the unit seed, a strict per-gate divisibility guard rejects the first step out of the lattice in absolute coordinates. [Gates, divisibility guard, and Clifford divider (§15.5.3)](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
+For the left and right trigrams $a,b\in\{\pm1\}^3$, put $u_a=(1+a_1i+a_2j+a_3k)/2$ and define $u_b$ in the same way. The relative gate is $z\mapsto(q_0^{-1}u_aq_0)z u_b^{-1}$. Both preparations start at $z=1$ and stay in the group $2T$ of 24 signed Hurwitz units. Take $i\to j\to k\to i$ as the positive cycle. Its exponent $r(z)\in\mathbb Z/3$ is read from the unoriented axis of $zi\bar z$. Expanding gives $u_ai\bar u_a=((a_1a_2+a_3)j+(a_1a_3-a_2)k)/2$, and cyclic relabelling gives the other two axes. Thus $r(u_a)=a_1a_2a_3\bmod 3$, and the kernel consists of the eight integral coordinate units $Q_8$. The first return is the first return of $r$ to zero. The unit-seed recurrence from §15.5.3 gives the increment $a_1a_2a_3-b_1b_2b_3\bmod 3$. At the divider, conjugating the left rotor sends $(a_1,a_2,a_3)$ to $(-a_3,a_2,a_1)$, reversing the left sign product.
+
+`CERT` Assign the left and then the right sign positions to $2,3,5,7,11,13$ in order. The gate address is the product of the primes in positive positions. From the divider seed, gate $6$ ends at doubled relative coordinates $(-1,1,1,1)$. The ordered word $(14,26)$ passes through $(1,-1,-1,1)$ and ends at $(1,1,-1,1)$. Keep the endpoint signs and use the principal angle $\arccos\langle z,z'\rangle$ as the length of each shortest great-circle leg on the signed unit $S^3$. The three inner products are $-1/2,1/2,1/2$, respectively. Both routes have total length $2\pi/3$ and total time $2\pi/(3v)$ at a common positive speed $v$. Both endpoints give the directed relative Hopf reading $+k$, and right multiplication by $-i$ maps the first endpoint to the second. A fiber phase reading and a one-tick-per-gate clock each distinguish the routes. The planar Taiji S-arc in *Quantum Geometry* §38.18.2 uses the same length-over-speed rule. Its two small semicircles each have half the radius of the outer semicircle, so their combined arc length equals the outer arc length, $\pi/2$. [The planar arc-length clock in *Quantum Geometry* §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/44bd009202399d58f9960ef2b430d28f4b5f49a1/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L75)
+
+`ARGUED` Under uniform gate words, the left and right sign products are independent and fair at every tick. In either preparation the probabilities of increments $0,+1,-1$ are $1/2,1/4,1/4$. The first tick leaves zero with probability $1/2$, and each subsequent tick from a nonzero class returns with probability $1/4$. Thus the survival function is $S(0)=1$ and $S(n)=\Pr(\tau>n)=\tfrac12(3/4)^{n-1}$ for $n\ge1$. The probability of a first return on tick two is $1/8$. The probability of being in the zero class on that tick is $3/8$.
+
+Use [@thm-ou-ch03-imported-rh] for the critical-line input and draw uniformly from $0<\gamma\le T$, counting analytic multiplicity. Keep one ordinate $\gamma$ throughout each word. For tick $j+1$ use the six signs of $\cos(2^j\gamma\log p)$, starting at $j=0$ and assigning zero to the positive sign. In the prime order above, the first three signs give the left trigram and the last three the right trigram. Write $S_T(n)=\Pr_T(\tau>n)$, let $L=\log T$, $\alpha=\log_2(4/3)$ and $h=\lfloor\log_2(L/C_0)\rfloor$, and fix $C_0$ large enough for the word estimate to hold for $1\le n\le h$. The unit-seed derivation for a growing cap sums over words with $\tau>n$, giving $|S_T(n)-S(n)|\ll 2^nS(n)/L$. The same estimate applies to both preparations. Summing over words with $\tau=n$ gives an error of $O(2^n\Pr(\tau=n)/L)$.
+
+Each error sum through tick $h$ is $O((3/2)^h/L)=O(L^{-\alpha})$. Under either law the mass of $\tau>h$ is also $O(L^{-\alpha})$. The full first-return law on $\mathbb N_{>0}\cup\{\infty\}$ therefore has total variation error $O(L^{-\alpha})$. For any positive integer $d$, use the tail sum for the capped mean and monotonicity of survival after tick $h$ to obtain
+
+$$
+\left|\mathbb E_T\min(\tau,d)-3\right|\ll(3/4)^{d-1}+[1+(d-1-h)_+]L^{-\alpha}.
+$$
+
+The capped mean tends to $3$ when $d\to\infty$ and $d=o(L^\alpha)$. Eventual return at an individual ordinate and a limit for the uncapped mean remain open. [Unit-seed survival law, word error, and growing cap](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295706600)
+
+`CERT` Use the Odlyzko table certificate for the unit seed at $d=12$. The 10,000 rows in each of zeros4 and zeros5 give capped means of $2.9139$ and $2.9082$, respectively, at the printed heights. Let the heights vary independently across rows in the closed $\pm10^{-6}$ bands about the printed values, with one height shared by all 12 ticks in each row. The endpoints of $[2.9132,2.9141]$ and $[2.9082,2.9089]$ are the attainable minima and maxima, respectively. Every mean on the $1/10000$ grid in each interval is attained. With categories $1,\ldots,12$ and $>12$ for the first return, the label can change in 7 and 9 rows, respectively. The capped tick count can change in 6 and 5 of those rows, respectively. [Source tables, conditional height bands, and row-by-row replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295247953)
 
 ## Finite zero prefixes change the gate-depth boundary {#ou-finite-zero-gate-depth}
 
@@ -124,6 +146,14 @@ $$
 If the fractional part of $ns$ is $\beta$, a uniform position in the source cell lands at adjacent integer offsets with probabilities $1-\beta$ and $\beta$. Thus $C_n$ is the periodic piecewise-linear interpolant of the grid values. For $|s|\le 1/n$, it is $C_n(s)=1-(n-2)|s|$.
 
 The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. The probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
+
+Whole-word agreement records whether an address changes. The two orthogonal transported tangents of the octant can also measure the size of the change. Register the ordered tangents as quaternion coordinate axes $e_0,e_1$. Prepare both with a common native gate word $F$, apply the six-sign gates $H_s,H_t$ separately, and read $D_F=\langle H_sFe_0,H_tFe_1\rangle$. Up to the sign of either tangent there are $36$ attainable ordered pairs of lines. With the same hidden $s,t$ held fixed across measurements, eight settings are necessary and sufficient to detect every unequal pair. Number the six-sign addresses from $0$ to $63$ in lexicographic order with $-1$ first. One such panel uses the empty word and $(0),(1),(2),(6),(9),(0,1),(1,9)$, with each word applied from left to right. Every reading is zero for equal addresses. For unequal addresses at least one has absolute value at least $1/2$. [Orbit and minimum panel calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293541279)
+
+With fewer than eight settings, private randomization can reduce the chance of missing a mismatch. Keep the unknown address pair fixed independently of the observer and require every equal pair to pass. With $k=1,\ldots,8$ queries, the minimum worst-case probabilities of missing an unequal pair are $7/9,5/9,1/3,2/9,3/25,2/41,1/41,0$, respectively. Before the first detection all exact products are zero, so even an adaptive policy on this transcript amounts to a random choice of a panel. Thresholding at $1/4$ preserves these guarantees under absolute reading error strictly below $1/4$. [Matching bounds on the miss probabilities](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293845771)
+
+Alternatively, sample one of the attainable line pairs uniformly and independently of the two addresses. Let $d,e$ count the sign differences in the first and last triples of $s,t$. Put $a=(1-d/2)^2$ and $b=(1-e/2)^2$. Averaging over the line pairs gives $\mathbb E_F D_F^2=(2+a+b-4ab)/9$. If a detector clicks with probability $(1+D_F)/2$, encode a click as $+1$ and a nonclick as $-1$. The product of two independent outcomes at the same $s,t,F$ has conditional mean $D_F^2$.
+
+For the fixed-offset experiment, obtain the addresses from the signs of $\cos(\gamma\log p)$ and $\cos((\gamma+h)\log p)$. Count positive zero ordinates with analytic multiplicity. With critical-line location from [@thm-ou-ch03-imported-rh], Landau's formula at the fixed prime phases and Weyl's criterion give the six-dimensional Haar limit. The bit flips are independent there, with probabilities $r_p=\operatorname{dist}(h\log p,2\pi\mathbb Z)/\pi$. For $L=(2,3,5)$ and $R=(7,11,13)$ put $A_J=1-\tfrac34\sum_{p\in J}r_p+\tfrac12\sum_{p<q\in J}r_pr_q$. The limiting square reading is $S(h)=(2+A_L+A_R-4A_LA_R)/9$. Near zero it is a polynomial of degree at most four in $|h|$, with leading term $|h|\log(30030)/(4\pi)$. A finite table whose phases avoid the sign boundaries gives zero throughout a neighborhood of the origin. At $h=0.1$, for example, the first $100000$ tabulated positive ordinates give $0.07647056$, compared with the population limit $0.07322467$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293541279) · [Odlyzko's table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
 ### Recovering the Direction of a Small Offset from Paired Words {#ou-poisson-word-offset-direction}
 
@@ -301,6 +331,261 @@ $$
 $$
 the bit cut is optimal. This condition holds in an open neighborhood of an odd-quarter displacement, where $\rho_*=1$ at the center and the other five probabilities remain generic by unique factorization. There the gap between the two-label accuracy and the coupling bound is $2|\delta|(1-L)$.
 
+### Optimal Two-Label Encoding of the Forward Word {#ou-poisson-word-forward-two-label-spectrum}
+
+`ARGUED` Keep equal sign priors and a reflection-invariant phase law. The decoder observes the source word $U$ and shifted word $v$. The encoder sees only $V_+$. Take a deterministic label $f(V_+)\in\{-1,1\}$. Given $U=u$, reflection gives $V_+$ and $V_-$ the same marginal law. A report with word $v$ and label $f(v)$ has the full marginal mass of $v$ under the positive sign and at most that mass under the negative sign. A mismatch rules out the positive sign. Deciding positive on a match and negative otherwise is therefore Bayes optimal, with success $(1+\Pr[f(V_+)\ne f(V_-)])/2$. Let $C_u(f)$ be the weight in $G_u$ cut by $f$, counting both orientations. One encoding serves every source word. Averaging edge weights over $U$ before maximizing gives $P_{\rm word}=(1+\max_f\mathbb E[C_U(f)])/2$. [Conditional cuts for a source-phase reference](#ou-poisson-word-height-reference-two-label-cut)
+
+At depth one under the six independent Haar phases, put $Z=V_+\oplus V_-$. A half-turn in any coordinate almost surely flips both endpoint bits and preserves $Z$, so conditional on $Z$ the forward word $V_+$ is uniform on all $64$ words. The symmetric difference of two semicircles displaced by $2\lambda_p s$ gives the mismatch probability. The bits $Z_p$ are independent, with
+
+$$
+\rho_p=\Pr[Z_p=1]=4\operatorname{dist}(\lambda_p s,\tfrac12\mathbb Z),
+\qquad \lambda_p=\frac{\log p}{2\pi}.
+$$
+
+Set $a_p=1-2\rho_p$, $\alpha_S=\prod_{p\in S}a_p$, $\alpha_\varnothing=1$ and $m=\min_S\alpha_S$. The Walsh character $\chi_S(v)=(-1)^{\sum_{p\in S}v_p}$ has $\mathbb E[\chi_S(Z)]=\alpha_S$. Take coefficients $\widehat f(S)=\mathbb E[f(V_+)\chi_S(V_+)]$ under the uniform word law. Since $V_-=V_+\oplus Z$, orthogonality gives
+
+$$
+\mathbb E[f(V_+)f(V_-)]=\sum_S\alpha_S\widehat f(S)^2,
+\qquad P_{\rm word}=\frac{3-m}{4}.
+$$
+
+By Parseval the squared coefficients sum to one, and each character attaining $m$ is optimal. The deterministic optimizers are exactly the $\pm1$-valued functions with Walsh support in $\{S:\alpha_S=m\}$. If all factors are positive, a minimizing set $S$ contains every coordinate with $a_p<1$ and any choice of those with $a_p=1$. If all factors are nonnegative and some vanish, the minimizers are the sets containing a zero factor. If any factor is negative, $m=\min_p a_p$ since every negative product contains a negative factor and all other factors have absolute value at most one. In particular, when $\rho_p=1$ that bit alone gives perfect discrimination.
+
+The encoder keeps its independent random seed private. Sampling a label independently at each word expresses the channel as a mixture of deterministic tables. Maximizing over decoders makes Bayes accuracy convex in the channel, so every positive-weight table of an optimal mixture is optimal. If any $\rho_p>0$, then $m<1$ and each optimal table has zero constant coefficient, so its two labels occur equally often. A row allowing both labels produces two positive-weight tables differing only there. They cannot both be balanced. Thus every optimal channel is deterministic on the whole alphabet. At $s>0$, having all $\lambda_p s\in\tfrac12\mathbb Z$ would give a rational ratio of logarithms of distinct primes, contrary to unique factorization. If all $\rho_p=0$, the words coincide and every channel has accuracy $1/2$.
+
+As $s\downarrow0$, each $\rho_p=4\lambda_p s$ and each $a_p\in(0,1)$. Full parity is the unique optimum up to label exchange. Let $K=\sum_p Z_p$. Full calibration distinguishes the endpoints when $K>0$, and parity distinguishes them when $K$ is odd. The loss of accuracy relative to full calibration is therefore
+
+$$
+\frac12\Pr[K\in\{2,4,6\}]
+=8s^2\sum_{p<q}\lambda_p\lambda_q+O(s^3),
+$$
+
+where the quadratic term comes from exactly two mismatches. The optimal source-phase center cut loses $4s^2\sum_{p<q}\lambda_p\lambda_q+O(s^3)$ relative to full calibration, so the forward-word restriction costs that much again relative to the center cut. These coefficients describe the folded Haar calibration. The earlier finite-window estimate uses classical RH to control zero sampling. [Full calibration and the finite-window estimate](#ou-poisson-word-height-sign-calibration)
+
+### The Folded-Bin Spectrum and Optimal Parity at Small Offsets {#ou-poisson-word-folded-bin-spectrum}
+
+`ARGUED` Take six independent Haar phases and equal sign priors. The encoder sees only $V_+$ and the decoder retains the source word $U$. At depth $d\ge1$, put $n=2^{d+1}$ and $N=n/2$. After averaging over $U$, each folded coordinate of $V_+$ is uniform on $0,\ldots,N-1$. For prime $p$, going from the forward phase to the backward phase means moving back $2n\lambda_p s=a_p+\beta_p$ cells, with $a_p$ integral and $0\le\beta_p<1$. Given forward bin $u$, the two original cells $u,n-1-u$ are equally likely, with uniform position inside each. Fractions $1-\beta_p,\beta_p$ land respectively $a_p,a_p+1$ cells back. Reduce $k$ modulo $n$ to $0,\ldots,n-1$ and write $b(k)=\min(k,n-1-k)$. Reflection interchanges the two original cells, giving the transition operator
+
+$$
+A_j h(u)=\tfrac12[h(b(u+j))+h(b(u-j))],\qquad
+K_p=(1-\beta_p)A_{a_p}+\beta_p A_{a_p+1}.
+$$
+
+At the endpoints $b(-1)=0$ and $b(N)=N-1$, so crossing a fold can preserve the bin. Extending $\phi_\ell(u)=\cos(2\pi\ell(u+1/2)/n)$ by reflection through $b$ gives the same periodic cosine. Cosine addition gives $A_j\phi_\ell=\cos(2\pi\ell j/n)\phi_\ell$. Fourier orthogonality on the circle gives an orthogonal basis of $N$ folded modes (DCT-II), indexed by $0\le\ell<N$. Independence gives the full-word operator $K=\bigotimes_p K_p$. Its least eigenvalue is the minimum over all products of coordinate eigenvalues,
+
+$$
+\begin{aligned}
+\eta_{p,\ell}&=(1-\beta_p)\cos(2\pi\ell a_p/n)+\beta_p\cos(2\pi\ell(a_p+1)/n),\\
+\mu_{\boldsymbol\ell}&=\prod_p\eta_{p,\ell_p},\qquad m=\min_{\boldsymbol\ell}\mu_{\boldsymbol\ell}.
+\end{aligned}
+$$
+
+In the uniform word inner product, $\langle f,Kf\rangle=\mathbb E[f(V_+)f(V_-)]$. By the preceding decision rule, a deterministic sign encoding $f$ has accuracy $(3-\langle f,Kf\rangle)/4$. Since $\|f\|=1$, we have $P_{\rm word}\le(3-m)/4$, with equality exactly when the least eigenspace contains a function taking values $\pm1$ at every word. A private channel is a mixture of deterministic tables, so convexity of Bayes accuracy gives the same optimum. For $d\ge2$, if every $a_p=0$ and $0<\beta_p<1/2$, each coordinate spectrum is positive and strictly decreasing in $\ell$. The unique least mode uses $\ell=N-1$ in every coordinate. Its factors have varying modulus $|\phi_{N-1}(u)|=|\sin(\pi(u+1/2)/N)|$, so no multiple of their product is sign-valued and the bound is strict. [Forward-word decision rule](#ou-poisson-word-forward-two-label-spectrum)
+
+Now suppose every $a_p=0$ and $0<\beta_p<1$. Each changed coordinate traverses one neighboring edge. Write $J$ for the number changed, $P(u)=(-1)^{\sum_p u_p}$ for bin parity and $g=fP$. The cut mass $C(f)=\Pr[f(V_+)\ne f(V_-)]$ satisfies
+
+$$
+C(f)-C(P)=\mathbb E\!\left[(-1)^J\mathbf 1_{\{g(V_+)\ne g(V_-)\}}\right].
+$$
+
+Starting at $V_+$, update coordinates to their $V_-$ values in a fixed order. If $J$ is even and the endpoint values of $g$ differ, the path crosses at least one edge on which $g$ changes. Fix such an oriented edge along coordinate $i$, with other coordinates $x_j$ at this step. The prescribed move in coordinate $i$ has mass $\beta_i/(2N)$. Let $\deg(x)$ count the neighbors of a bin, one at an endpoint and two in the interior. For coordinate $j$, the mass of a change with specified endpoint $x$ is $c_j(x)=\beta_j\deg(x)/(2N)$, and the mass of a hold there is $h_j(x)=1/N-c_j(x)$. Both orientations of each neighboring pair have equal mass, so these formulas apply whether the path uses the initial or final value.
+
+Changing only $i$ loses $w=\beta_i\prod_{j\ne i}h_j(x_j)/(2N)>0$ at this edge. An even-length path through it changes an odd subset of the other coordinates. By independence the total mass of these paths divided by $w$ is the sum over odd subsets of $\prod_{j\in S}c_j(x_j)/h_j(x_j)$. Put $t_j=\max_x c_j(x)/h_j(x)$. For $N\ge3$ this is $t_j=\beta_j/(1-\beta_j)$, and for $N=2$ it is $t_j=\beta_j/(2-\beta_j)$. A sufficient condition is therefore that for every $i$,
+
+$$
+\sum_{\substack{S\subseteq\{j:j\ne i\}\\ |S|\ {\rm odd}}}\prod_{j\in S}t_j<1.
+$$
+
+If $g$ is nonconstant, the connected grid has an edge on which it changes. Summing over all such oriented edges bounds the even-step gain strictly below the single-step loss. Thus the only optimal encodings are $\pm P$. A private channel with a randomized row puts positive weight on two tables differing only at that row, so at least one is suboptimal. For example, $0<s<1/(14n\max_p\lambda_p)$ suffices. Each of the five other coordinates has $t_j\le1/6$, so the odd-subset sum is at most $5/6+10/6^3+1/6^5<1$.
+
+The transition spectrum gives a larger sufficient interval in the same adjacent-bin model. Take $d\ge2$, put $h=1+\cos(\pi/N)$, and choose one coordinate $q$. If $0<\beta_i\le1/2$ for every $i\ne q$ and $0<\beta_q\le1/h$, the only optimal deterministic tables are $\pm P$, even when both upper bounds are attained.
+
+Neighboring bins have opposite parities. With $S=\operatorname{diag}((-1)^u)$, the matrix $B_i=SK_iS$ has entry $-\beta_i/2$ on each neighboring pair. Let $D_i$ be the diagonal matrix of its row sums, so $D_i(u,u)=1-\beta_i\deg(u)$. Then $B_i-D_i=(\beta_i/2)L$, where $L$ is the Laplacian of the bin path. Write $B=\bigotimes_i B_i$ and $D=\bigotimes_i D_i$. Conjugation takes $f$ to $g=fP$ and $P$ to the constant table $\mathbf1$. Since $B\mathbf1=D\mathbf1$ and $g(u)^2=1$, the cut masses under the uniform word law satisfy
+
+$$
+C(P)-C(f)=\frac{g^\top B g-\mathbf1^\top B\mathbf1}{2N^6}
+         =\frac{g^\top(B-D)g}{2N^6}.
+$$
+
+For $i\ne q$, we have $D_i\succeq0$, and $B_i$ has the same least eigenvalue $1-h\beta_i>0$ as $K_i$. Let $B_o,D_o$ be the respective tensor products over these coordinates. Replace each $B_i$ by $D_i$ in turn. Each step subtracts a tensor product of positive semidefinite matrices, so $B_o-D_o\succeq0$. Any $i$ can be replaced first, subtracting $(\beta_i/2)L\otimes\bigotimes_{j\ne i,q}B_j$ in that coordinate order. The other $B_j$ are positive definite, $\beta_i>0$, and the path is connected. Thus a vector in the kernel of the total difference must be constant along $i$. Applying this to every $i\ne q$ gives exactly the constant tables as $\ker(B_o-D_o)$.
+
+At coordinate $q$, the interior entries of $D_q$ can be negative, while $1-h\beta_q\ge0$ gives $B_q\succeq0$. Ordering $q$ last gives
+
+$$
+B-D=(B_o-D_o)\otimes B_q+D_o\otimes(\beta_q/2)L\succeq0 .
+$$
+
+Equality forces both quadratic forms on the right to vanish. Fix the other coordinates $x$ and write $g_x$ for the sign column along $q$. The first form vanishes only if all columns $B_q^{1/2}g_x$ agree, since the kernel of $B_o-D_o$ consists of constants. Hence $g_x-g_y\in\ker B_q$. For $\beta_q<1/h$ this kernel is zero. At $\beta_q=1/h$ only the least cosine mode has eigenvalue zero. After conjugation it spans the kernel with vector $v(u)=(-1)^u\phi_{N-1}(u)=\sin(\pi(u+1/2)/N)$. For $N\ge4$ its entries are positive and vary in magnitude. Every nonzero entry of a difference of sign columns has magnitude $2$, so the only multiple of $v$ that can occur is zero. All columns therefore agree. At a corner $x$ of the other coordinates, $D_o(x,x)=\prod_{i\ne q}(1-\beta_i)>0$. Vanishing of the second form there forces the common column to be constant along the path since $\beta_q>0$. Thus $g=\pm\mathbf1$.
+
+For the six primes take $q=13$. Since $\beta_p=2n\lambda_p s$ and $\lambda_{11}$ is largest among the other five rates, the certified height interval is
+
+$$
+0<s\le s_N=\min\!\left\{\frac{1}{4n\lambda_{11}},\frac{1}{2nh\lambda_{13}}\right\}.
+$$
+
+The first term gives the endpoint for $d=2$ and the second for $d\ge3$, since $1+\cos(\pi/4)<2\log 11/\log 13<1+\cos(\pi/8)$. Both terms strictly exceed $1/(4n\lambda_{13})$. At that smaller height $\beta_{13}=1/2$, so $t_{13}=1$. For every $i\ne13$ the singleton $\{13\}$ already contributes $1$ to the path test, while the tensor bound gives uniqueness beyond this height. [Tensor comparison for folded bins](https://github.com/the-omega-institute/trureturing-books/issues/4780#issuecomment-7296392176)
+
+Coordinates change independently with probabilities $\rho_p=\beta_p(1-1/N)=2(n-2)\lambda_p s$. Full calibration distinguishes the words when $J>0$, and parity distinguishes them when $J$ is odd. Wherever parity is optimal in this regime, the loss is exactly half the probability of a positive even count. At fixed depth as $s\downarrow0$, exactly two changes give the leading term
+
+$$
+P_{\rm full}-P_{\rm word}=\tfrac12\Pr[J\in\{2,4,6\}]
+=2(n-2)^2s^2\sum_{p<q}\lambda_p\lambda_q+O_d(s^3).
+$$
+
+For a source-phase reference the center cut is optimal at every source word for sufficiently small offsets. A source bin has $2-2/N$ neighbors on average, so the earlier $e_p$ has mean $\bar e_p=(n-2)\lambda_p s$. Independence of source bins gives the mean center-cut loss $P_{\rm full}-P_{\rm phase}=[1-2\prod_p(1-\bar e_p)+\prod_p(1-2\bar e_p)]/2$. Its quadratic coefficient is half that of the forward-word loss. [Source-phase center cut](#ou-poisson-word-height-reference-two-label-cut)
+
+At depths two and above the gap to the spectral bound is already linear. Put $r=2(1-1/N)$. On $0<s\le s_N$, parity has correlation $\prod_p(1-r\beta_p)$ and all coordinate spectra are nonnegative, so $m=\prod_p(1-h\beta_p)$. Together these give
+
+$$
+\begin{aligned}
+\frac{3-m}{4}-P_{\rm word}
+&=\tfrac14\left[\prod_p(1-r\beta_p)-\prod_p(1-h\beta_p)\right]\\
+&=\tfrac14(h-r)\sum_p\beta_p+O_d(s^2).
+\end{aligned}
+$$
+
+For $d\ge2$, strict concavity of cosine on $[0,\pi/2]$ gives $h>r$. [Gap to the spectral bound](https://github.com/the-omega-institute/trureturing-books/issues/4755#issuecomment-7295658025)
+
+These identities use product Haar measure. For a finite zero window, the earlier joint-law estimate for the three words uses classical RH. Under either phase law, conditioning a source-phase label on the three words reproduces its report law. Both optimizations can therefore use the same class of rules. Each fixed rule has a $[0,1]$-valued payoff on the three words, so total variation error $\epsilon$ changes each optimum by at most $\epsilon$. Resolving the quadratic term requires only $\epsilon=o((n-2)^2s^2)$. [Finite-window calibration](#ou-poisson-word-height-sign-calibration)
+
+`ARGUED` How accurately must the three-word law be calibrated for parity to remain optimal in a finite zero window? Let $A_H(f)$ be the highest Haar accuracy a decoder can attain with the forward-word table $f$. Keep $d\ge2$, $0<\beta_i\le1/2$ for $i\ne q$, and $0<\beta_q\le1/h$. Since $A_H(f)=(1+C(f))/2$, the loss in accuracy relative to parity is
+
+$$
+A_H(P)-A_H(f)=\frac{g^\top(B-D)g}{4N^6},\qquad g=fP .
+$$
+
+Along the exceptional coordinate $q$, half the difference of two sign columns is a ternary column. Write $b=\beta_q$. Split the nonzero entries of $z\in\{-1,0,1\}^N$ into maximal consecutive runs of one sign. A run of length $\ell$ containing $e$ path endpoints has diagonal contribution $\ell(1-b)+be/2$. Each of its $\ell-1$ internal edges contributes $-b$, giving run energy $\ell(1-2b)+b(1+e/2)$. Where opposite runs touch, their crossing edge contributes an additional $+b$. For $b\le1/2$, one interior bin attains the minimum run energy $1-b$. For $b>1/2$, fixing $e$ gives the least energy at the greatest length $\ell=N-2+e$, with value $(N-2)(1-2b)+b+e(1-3b/2)$. Since $b\le1/h\le2-\sqrt2<2/3$, a run covering exactly the interior bins attains the minimum.
+
+$$
+\mu_q=\min_{0\ne z\in\{-1,0,1\}^N}z^\top B_qz
+=\begin{cases}
+1-b,&0<b\le1/2,\\
+(N-2)(1-2b)+b,&1/2<b\le1/h .
+\end{cases}
+$$
+
+The second branch decreases with $b$. At $b=1/h$ it equals $[1-(N-2)(1-\cos(\pi/N))]/h$. Since $1-\cos(\pi/N)\le\pi^2/(2N^2)<5/N^2$, $8(N-2)\le N^2$, and $h<2$, this value exceeds $3/16$. Thus $\mu_q>1/6$ on both branches. Every run costs positive energy, and crossings can only increase the sum. The one-run minimum is therefore the exact minimum for all nonzero ternary columns, even when $B_q$ is singular.
+
+Fix the five ordinary coordinates $x$ and write $g_x$ for the sign column along $q$. Suppose $g_x\ne g_y$ across an edge $x\sim_i y$ in ordinary coordinate $i$. Replace factor $i$ first in $B_o-D_o$ and bound the tensor product of the remaining ordinary factors below by $\tau_i=\prod_{j\ne i,q}(1-h\beta_j)>0$ times the identity. The path Laplacian counts each undirected edge once. Since $B_q\succeq0$, we may retain just this edge. With $z=(g_x-g_y)/2$ we obtain
+
+$$
+\begin{aligned}
+g^\top(B-D)g &\ge 2\beta_i\tau_i\,z^\top B_qz,\\
+A_H(P)-A_H(f)&\ge\frac{\beta_i\mu_q\tau_i}{2N^6}.
+\end{aligned}
+$$
+
+If the columns agree across every ordinary edge, connectedness gives one common column $v$. For $f\ne\pm P$, it changes sign at least once, so $v^\top Lv\ge4$. Only the term containing $D_o$ contributes, giving a loss of at least $\beta_q\operatorname{tr}(D_o)/(2N^6)$, where $\operatorname{tr}(D_o)=\prod_{i\ne q}[N-2(N-1)\beta_i]\ge1$. The minimum of the five edge bounds and the common-column bound is a positive lower bound for the deterministic gap $\Delta_H=\min_{f\ne\pm P}[A_H(P)-A_H(f)]$, even when both upper bounds on the steps are attained.
+
+For the six primes at a common height offset $0<s\le s_N$, take $q=13$ and put $r_p=\log p/\log13$. Then $\beta_p=r_p\beta_{13}$ and $h\beta_{13}\le1$. The $r_p$ increase with $p$, so $\beta_i/\beta_{13}\ge r_2$ and $\tau_i\ge\prod_{p\in\{3,5,7,11\}}(1-r_p)$. The integer comparisons $2^4>13$, $3^7<13^3$, $5^3<13^2$, $7^9<13^7$ and $11^{16}<13^{15}$ give
+
+$$
+\begin{aligned}
+\frac{\beta_i\mu_q\tau_i}{2\beta_{13}}
+&>\frac12\cdot\frac14\cdot\frac16\cdot\frac47\cdot\frac13\cdot\frac29\cdot\frac1{16}\\
+&=\frac1{18144}>\frac1{20000}.
+\end{aligned}
+$$
+
+The corresponding coefficient for the common column is at least $1/2$. Hence throughout $0<s\le s_N$, including $s=s_N$, the deterministic accuracy gap satisfies
+
+$$
+\Delta_H>\frac{\beta_{13}}{20000N^6}.
+$$
+
+Suppose the finite-window calibration gives a total variation bound $\epsilon$ between the zero-window and Haar laws of $(U,V_+,V_-)$. For a fixed table $f$, both laws admit the same decoder class. Write $\delta(u,v,a)$ for the probability of deciding positive given the source word, shifted word and label. With $a=f(v_+)$, the equal-prior success payoff on the triple is $[1+\delta(u,v_+,a)-\delta(u,v_-,a)]/2\in[0,1]$. Its expectation changes by at most $\epsilon$ for each decoder. Maximizing separately over the common class gives $|A_Z(f)-A_H(f)|\le\epsilon$, where $A_Z(f)$ is the best accuracy for $f$ in the window. The finite law may be asymmetric and the maximizing decoders may differ.
+
+Every nonparity table therefore loses at least $\Delta_H-2\epsilon$ in the window. For $\epsilon<\Delta_H/2$ the only optimal tables are the two relabelings $\pm P$. On the six-prime height interval, it suffices to certify that the window satisfies
+
+$$
+\epsilon<\frac{\beta_{13}}{40000N^6}.
+$$
+
+For a binary channel $Q$ with private randomness, independently sample a label at each input word according to its row probabilities. This realizes $Q$ as a mixture of deterministic tables. Let $w$ be its mass outside $\{\pm P\}$. Bayes accuracy is convex in the channel, and exchanging the two parity labels preserves accuracy. Hence $A_Z(P)-A_Z(Q)\ge w(\Delta_H-2\epsilon)$. If a row is randomized, fix positive-probability labels on the other rows. The resulting two positive-weight tables differ only at that row, so at most one is a parity table. Thus $w>0$ and the loss is strict under the stated calibration.
+
+`ARGUED` For the six primes at a common height offset $0<s\le s_N$ and depth $d\ge2$, flipping parity at the single corner word $v=(0,\ldots,0)$ gives a matching upper bound. Call this table $f_v$. Then $g=f_vP=\mathbf1-2e_v$, where $e_v$ is the corner indicator. Since $(B-D)\mathbf1=0$, only the corner diagonal entry contributes to the quadratic form above. The corner bin has one neighbor on each axis, so $B_p(0,0)=1-\beta_p/2$ and $D_p(0,0)=1-\beta_p$. With $F(t)=\prod_p(1-t\beta_p)$, the accuracy gap is
+
+$$
+G:=A_H(P)-A_H(f_v)=\frac{F(1/2)-F(1)}{N^6}
+\le\frac{\sum_p\beta_p}{2N^6}\le\frac{3\beta_{13}}{N^6}.
+$$
+
+Replacing the factors one at a time decreases the product by at most $\beta_p/2$ per factor. Together with the lower bound in the finite-window criterion above, this gives $\beta_{13}/(20000N^6)<\Delta_H\le G$. Thus the least deterministic gap has order $\beta_{13}/N^6$ throughout the interval, including $s=s_N$.
+
+At the same offset, let $A$ consist of the Haar-positive triples with $U=v$, exactly one shifted word equal to $v$, and an odd number of coordinates differing between the shifted words. On axis $p$ the source bin $0$ has mass $1/N$. Only the forward reading moves to the neighbor at one end of the source arc, and only the backward reading moves at the other. Each interval has length $\lambda_p s=\beta_p/(4N)$. The remaining mass $(1-\beta_p/2)/N$ keeps both readings in bin $0$. Fix which endpoint equals $v$. Add the oriented move mass to the hold mass on each axis and multiply. Subtracting the product formed with minus signs counts each odd subset twice. Including both endpoint orientations therefore gives
+
+$$
+\Pr_H(A)=\frac{F(1/4)-F(3/4)}{N^6}>G .
+$$
+
+Each $\beta_p$ is positive and each factor of $F$ stays positive on $[0,1]$, so differentiating the product gives $F''>0$. The decrease on $[1/4,3/4]$ is strictly greater than on the equally long interval $[1/2,1]$.
+
+Take $w=(1,1,0,0,0,0)$. The triple $(v,v,w)$ and its swap $(v,w,v)$ both have positive Haar mass, the product of two prescribed move masses and four hold masses. Remove $0<\delta<\Pr_H(A)$ proportionally from $A$ and add $\delta/2$ to each of these two triples. This preserves swap symmetry, the source-word marginal and the entire Haar support. The removed and added masses are disjoint, so the total variation distance is exactly $\delta$. By the equal-prior forward-word decision rule, the accuracy advantage is half the expected difference of the two cut indicators. Only $P$ separates the endpoints on $A$, giving a payoff difference of $+1/2$. Only $f_v$ separates them on the destination pair, giving $-1/2$. The advantage of parity becomes $G-\delta$, giving a tie at $\delta=G$ and a win for $f_v$ whenever $G<\delta<\Pr_H(A)$. [Forward-word decision rule](#ou-poisson-word-forward-two-label-spectrum)
+
+This synthetic triple law fixes the order of the error that joint total variation alone can tolerate while guaranteeing unique parity up to relabeling. For actual zero windows the preceding RH-based calibration still gives uniqueness whenever $\epsilon<\beta_{13}/(40000N^6)$. A guarantee at errors of larger order would require additional arithmetic information about the sample, such as bounds on each table’s change in accuracy relative to parity that account for count imbalances between swapped triples.
+
+[@thm-ou-ch03-imported-rh] places every nontrivial zero on the critical line. For a height window satisfying the conditions above, let $\kappa=1-h\beta_{13}$ be the spectral margin of the exceptional coordinate. For an absolute constant $C$, the bandwidth condition
+
+$$
+H\ge \frac{CN}{\beta_{13}(\kappa+1/N)}
+$$
+
+preserves the two optimal parity tables. When the spectral margin is bounded below by a positive constant, sufficient bandwidth is $O(N/\beta_{13})$. At the spectral endpoint it is $O(N^2/\beta_{13})$.
+
+Compare a table with parity along the boundary of $S=\{fP=-1\}$. The squared norm of the column half-difference $z$ at an ordinary edge counts its changed entries. The run calculation above gives the exact normalized bound $z^\top B_qz\ge \gamma_q\|z\|_2^2$, where $\gamma_q=1-2b+b/(N-2)$. The energy per entry of a run is $1-2b+b(1+e/2)/\ell$. Since $\ell\le N-2+e$, the three endpoint counts give $1/(N-2)\le 3/[2(N-1)]\le 2/N$ for the smallest possible factors at fixed $e$. Opposite-sign crossings add nonnegative energy. A run covering all the interior bins attains the bound.
+
+At $b=1/h$, we have $\gamma_q=\mu_q/(N-2)>3/(16N)$. The affine dependence on $b$ interpolates between $1$ at $b=0$ and this endpoint value with weights $\kappa$ and $1-\kappa$, respectively. Hence $\gamma_q\ge (3/16)(\kappa+1/N)$. Average the tensor lower bounds obtained by replacing each of the five ordinary factors first to count all ordinary edges at once. The exceptional-coordinate edges are controlled directly by the uniform positive lower bounds on the ordinary diagonal factors. For $N\ge8$, the Haar loss is therefore at least $c\beta_{13}(\kappa+1/N)|\partial S|/N^6$. The preceding total-variation bound covers $N=4$ after adjusting $C$.
+
+For each observed source and shifted word $(u,v)$, the two experiments can overlap only at the label $f(v)$. The optimal error in that row is half the minimum of the positive and overlapping negative masses. In comparing $f$ with parity, this contribution changes only when a possible triple has its two shifted words on opposite sides of $S$. The adjacent-bin condition places every such triple within a bounded coordinate distance of a boundary edge, so only $O(|\partial S|)$ rows enter the difference. Each triple is represented by a bounded number of phase boxes with sides at most $O(1/N)$. The Poisson boundary-strip estimate and sharp cutoff give an absolute error $O(1/(HN^5))$ per triple. Taking the row minima preserves this order, so the error in the relative loss is $O(|\partial S|/(HN^5))$. The bandwidth condition makes that error smaller than the Haar loss for every nonparity table. [Boundary comparison and finite-window calibration](https://github.com/the-omega-institute/trureturing-books/issues/4780#issuecomment-7300570544)
+
+The order of the per-atom tolerance can also be attained under a reflected law that preserves the source-word marginal. For this comparison, reverse the labels along the whole $q$ fiber of one ordinary interior point. Let $C$ be the event that exactly one shifted word lies in the fiber. The two classes in $C$ that parity cuts and leaves uncut have Haar masses $m_d$ and $m_r$, respectively. The Haar accuracy gap is $\Delta=(m_d-m_r)/2>0$. Crossing the fiber depends only on the ordinary coordinates. The mean parity product on the $q$ axis is $E_q=1-2(1-1/N)b=O(\kappa+1/N)$. Independence gives $2\Delta\le E_q(m_d+m_r)$, so $\Delta/m_d\le E_q$.
+
+Remove a total mass $3\Delta/2$ proportionally from the first class. At each source word, split its removed mass equally between a reflected pair of atoms at the same source. Keep the ordinary endpoints of any donor in that row. Choose a hold or an adjacent move on the $q$ axis so that the full endpoints have equal parity. Both choices have positive Haar mass at every $q$ source bin. Each donor moves in at least one ordinary coordinate, so its mass is at most $b/(2N^6)$. A row has a bounded number of atoms, making each change $O(b(\kappa+1/N)/N^6)$. The removed fraction is at most $3/4$. The new law preserves reflection, the source-word marginal and Haar support, and the competing table beats parity by $\Delta/2$. Whether actual zero windows require the stated bandwidth remains open.
+
+### The Exact Parity Frontier for Two Haar Coordinates {#ou-poisson-word-two-axis-parity-frontier}
+
+`ARGUED` Take two independent Haar phases with $N=2^d\ge4$ folded bins per axis. Prescribe the two adjacent-bin offsets independently as $0<x<1$ and $0<y\le1/2$. In the six-prime model a single height shift determines all six offsets. Here the encoding table has just two coordinates. Under the equal-prior forward-word decision rule, put $u_N=N/[2(N-1)]$ and $y_c=N/(3N-4)$. Parity $P(i,j)=(-1)^{i+j}$ is optimal among deterministic Boolean tables exactly when $x\le x_*(y)$, where
+
+$$
+x_*(y)=
+\begin{cases}
+u_N,&0<y\le y_c,\\[2pt]
+\dfrac{y(N-2)}{(2N-3)y-1},&y_c<y\le1/2 .
+\end{cases}
+$$
+
+On this region, put $r=2(1-1/N)$. The one-axis parity correlations are $1-rx$ and $1-ry$, so the optimal accuracy is $[3-(1-rx)(1-ry)]/4$. For $x<x_*(y)$ the only optimal tables are $\pm P$.
+
+View the bins as a path with graph Laplacian $L$ and vertex degrees $\deg i$. The transition for offset $s$ is $K_s=I-sL/2$. Conjugating by the diagonal matrix $S_{ii}=(-1)^i$ gives $B_s=SK_sS=D_s+sL/2$, where $D_s$ is diagonal with $(D_s)_{ii}=1-s\deg i$. For a table $f$, slice $g=fP$ at each second coordinate $j$. Let $c_j$ count the edges where the slice $g_j$ changes sign, and put $z_j=(g_{j+1}-g_j)/2$. Write $R(f)=\mathbb E[f(V_+)f(V_-)]$. Expand the tensor product using $B_y=D_y+yL/2$. Since $g_j^\top Lg_j=4c_j$ and each sign squares to one, the correlation excess is
+
+$$
+E=N^2[R(f)-R(P)]
+=2x\sum_{j=0}^{N-1}(1-y\deg j)c_j
++2y\sum_{j=0}^{N-2}z_j^\top B_xz_j .
+$$
+
+The gain in accuracy over parity is $-E/(4N^2)$. For $0<x\le1/2$, $D_x$ is nonnegative with positive endpoint entries, and the kernel of $L$ consists of the constants. Thus $B_x$ is positive definite. Since $D_y$ is nonnegative, equality forces all slices to agree, and the positive weight of the first slice forces $c_0=0$.
+
+For $x>1/2$, split the nonzero entries of $z_j$ into maximal runs of one sign. For a run of length $\ell$ containing $e$ path endpoints, the diagonal entries sum to $\ell(1-x)+xe/2$ and each of the $\ell-1$ internal edges contributes $-x$. The run therefore contributes $\ell(1-2x)+x(1+e/2)$. Touching runs of opposite signs give an additional positive cross term. Put
+
+$$
+h=N-2(N-1)x,\qquad t=(N-2)(1-2x)+x,\qquad H=x(1-2y)+yt .
+$$
+
+A full run contributes $h$. For fixed $e$ the contribution decreases with length. An interior run therefore costs at least $t$ (length $N-2$), and a run meeting just one endpoint costs at least $(t+h)/2$ (length $N-1$). A run has $2-e$ boundaries inside the path. For $h\ge0$ each of the three minima is at least $(2-e)\min(0,t)/2$. Each boundary accounts for a sign change in at least one of the two slices. At a boundary shared by opposite runs both slices change sign. Hence for $h\ge0$ we have $z_j^\top B_xz_j\ge\frac12\min(0,t)(c_j+c_{j+1})$. In the resulting lower bound for $E$, the coefficient of $c_j$ is $2a$ in the interior and $x+a$ at an endpoint, where $a=\min\{x(1-2y),H\}$.
+
+Thus $h\ge0$ and $H\ge0$ suffice. A table witnesses each constraint. Reading only first-axis parity, $f(i,j)=(-1)^i$, gives $E=2y(N-1)h$. For the other table start with $g\equiv1$ and reverse $I_*=\{1,\ldots,N-2\}$ in a single interior slice. This produces two sign changes in that slice and a difference run of length $N-2$ on each side, giving $E=4H$. Failure of either constraint gives a strict improvement. Since $H=y(N-2)+[1-(2N-3)y]x$ and $H|_{x=u_N}=[N-(3N-4)y]/[2(N-1)]$, the intersection of the two constraints gives the stated frontier. For fixed $y,f$ the excess $E$ is affine in $x$. For $f\ne\pm P$ it is positive at $x=1/2$ and nonnegative at $x=x_*(y)$, hence positive in between.
+
+The Boolean optimum can extend beyond the positive-semidefinite tensor certificate. Put $Q=B_x\otimes B_y-D_x\otimes D_y$. For sign tables $E=g^\top Qg$, so $Q\succeq0$ suffices. For example, with $N=4$ and $y=1/4$, parity is still optimal at $x=2/3$. There the first witness, $g=\mathbf1\otimes p$ with $p_j=(-1)^j$, has $E=0$ but $Qg=(y/2)D_x\mathbf1\otimes Lp\ne0$. A positive-semidefinite matrix annihilates every vector on which its quadratic form vanishes, so the certificate fails at this point.
+
+**Ties on the frontier.** Take $x=x_*(y)$ and count cuts up to exchange of the two labels.
+
+- For $y<y_c$, we have $h=0$ and $a>0$. Equality forces each slice to be constant. Conversely, two constant slices have either zero difference or a full run, both of cost zero. Choosing their signs independently gives $2^{N-1}$ cuts, including $8$ for $N=4$ and $y<1/2$.
+- For $y_c<y\le1/2$, we have $h>0$ and $H=0$, and the first and last slices must be constant. Any run meeting a path endpoint gives a strict inequality, so the only possible nonzero difference is a single run on all of $I_*$. Fix the first slice to be positive. Each interior slice is then all positive or reversed on $I_*$. If $y<1/2$, then $t<0$ and equality requires every sign change to be counted at a run boundary. Two consecutive reversed slices would have sign changes and zero difference. Thus the selected interior slices are nonadjacent, and every such choice attains equality. On the path of $N-2$ interior slices, counting by whether the last slice is selected gives $F_N$ cuts, with $F_1=F_2=1$. If $y=1/2$, then $t=0$ and consecutive reversals are allowed, giving $2^{N-2}$ cuts.
+- At $y=y_c$, we have $h=H=0$. Every nonzero run must have the maximum length for its endpoint count, so it covers $I_*$ and may extend to either or both endpoints. The first and last slices are constant, hence each slice has a common sign on $I_*$. Record two bits telling whether the left and right endpoints differ from this sign. When the interior sign flips, an endpoint that flips must move in the same direction, taking its bit from $0$ to $0$. An endpoint that stays fixed toggles its bit. Each end thus allows $0\to0,0\to1,1\to0$ independently, and the run boundaries account for every slice sign change. When the interior sign holds, the two slices are identical. For $N\ge8$ we have $t<0$, so such a pair must have zero sign changes and only state $00$ can hold. For $N=4$ we have $y_c=1/2$ and $t=0$, so all four states can hold.
+
+Fix the sign of the first slice. Both endpoint slices have state $00$. Let $M=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ and let $E_{00}$ be the four-state matrix whose only nonzero entry is a one on the diagonal at state $00$. The crossover count is $(T^{N-1})_{00,00}$ with $T=M\otimes M+E_{00}$ for $N\ge8$, or $T=M\otimes M+I_4$ for $N=4$. The two summands count a flip and a hold of the interior sign, so they distinguish those choices even when the endpoint bits agree. The crossover gives $25$ cuts for $N=4$. For $N=8$ the frontier counts at $y=1/4,2/5,9/20,1/2$ are $128,2356,21,64$, respectively. [Two-coordinate parity frontier and counts](https://github.com/the-omega-institute/trureturing-books/issues/4818)
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
@@ -345,6 +630,24 @@ $$
 +O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
 $$
 
+### Two uniform trigrams can hide different triplet actions {#ou-native-triplet-transfer}
+
+`MODEL` In this separately prepared two-step coupling, choose the joint law of the two right trigrams. On the twelve projective Hurwitz frames write $O_{k,s}e_i=s_i e_{i+k}$, with cyclic indices and $s_0s_1s_2=1$. Each right letter is uniform on the eight letters in the two nonzero shift classes, and the two shifts are independent. Their sum modulo $3$ gives product shift probabilities $t=(1/2,1/4,1/4)$. These constraints permit correlations between the signs. The right letters can be used in a bilateral pair with cancelling left factors. The fixed-depth uniform-word limit in the zero-window analysis has independent right letters. [Native alphabet and two-step realization](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302376882)
+
+`ARGUED` Let $B$ be the mean signed rotation of the product and $x^{(k)}_i=B_{i+k,i}$. The twelve product probabilities are uniquely determined by $w_{k,s}=(t_k+s\cdot x^{(k)})/4$. This inverts the four sign characters $1,s_0,s_1,s_2$ on each shift. Thus nonnegativity of the twelve expressions describes the entire feasible region. The product law is reversible when it satisfies detailed balance, $w_g=w_{g^{-1}}$. Here this is equivalent to $B=B^\top$, since inversion transposes the rotation and $t_1=t_2$. The independent reference law $w^0_{k,s}=t_k/4$ satisfies detailed balance and has the singular block $B=0$. For every feasible target, assign to an ordered pair $(a,b)$ the probability $w_{ab}/(64 w^0_{ab})$. Fix either letter and the shift of the other. Its four possible signs exhaust the four product signs, so the tilt has mean one on this part of each row or column. Both one-step marginals remain uniform, and the two input shifts remain independent.
+
+The least mutual information between the two right letters for this fixed product law is $I_{\min}=\sum_{k,s}w_{k,s}\log(4w_{k,s}/t_k)$ nats, with zero-weight terms counted as zero. For uniform marginals, mutual information is the relative entropy from the independent reference. The chain rule splits this into the relative entropy of the product laws and the mean relative entropy of their conditional factorizations. Equality fixes the reference conditional law on every occupied product fiber, and the remaining fibers have zero mass. Thus the displayed tilt is the unique minimizer throughout the closed feasible region. [Information cost and pairwise verification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302410532)
+
+If the left factors cancel deterministically and both full-gate marginals are uniform, the second left trigram is the inverse of the first, which is uniform on eight letters. The two left letters then share exactly $3$ bits. Each gate's uniform marginal makes its own left and right letters independent. By the entropy chain rule, the mutual information between the full gates is the sum of the left-letter and right-letter mutual informations plus the mutual information between the left pair and the right pair. Choosing the two pairs independently therefore attains the bilateral minimum of $3+I_{\min}/\log 2$ bits.
+
+`ARGUED` For a real symmetric $B$, write $O=O_{k,s}$ and $\operatorname{sym}O=(O+O^\top)/2$. The entrywise pairing gives $s\cdot x^{(k)}=\operatorname{tr}(B\operatorname{sym}O)$, whose absolute value is at most $\|B\|_{\mathrm{op}}\|\operatorname{sym}O\|_*$, with $\|\cdot\|_*$ the trace norm. For $k=0$, the trace norm is $3$. For $k=1,2$, the rotation cycles the three axes, has trace zero, and satisfies $O^3=I$, so the symmetric part has eigenvalues $1,-1/2,-1/2$ and trace norm $2$. Thus the largest open operator-norm ball of real symmetric blocks centered at zero with strictly positive weights has radius $\min((1/2)/3,(1/4)/2)=1/8$. To see sharpness, let $J$ be the all-ones matrix. The block $B_*=(I-2J/3)/8$ has norm $1/8$ and gives $w_{1,+++}=w_{2,+++}=0$. For $(101/100)B_*$ the minimum weight is $-1/1600$.
+
+Take $D=\operatorname{diag}(1,2,3)/60$ and let $R$ rotate the first two axes with cosine $3/5$ and sine $4/5$. Both $D$ and $RDR^\top$ have norm $1/20$ and the same ordered eigenvalues. They arise from strictly positive reversible product laws with the same shift probabilities.
+
+`CERT` The inversion formula gives minimum weights $1/16$ and $121/2000$ for $D$ and $RDR^\top$, respectively. The corresponding right-letter minima lie in $(0.00547715,0.00547716)$ and $(0.00564131,0.00564132)$ bits. To check the intervals, compute the weights as exact rationals for the four sign triples in each shift, each counted once. For each $r=4w_{k,s}/t_k$ and for $r=2$, put $z=(r-1)/(r+1)$. Enclose $\log r$ by $2\sum_{j=0}^{11}z^{2j+1}/(2j+1)$ with error at most $2|z|^{25}/(25(1-z^2))$, by the geometric bound on the tail. Sum the former intervals with weights $w_{k,s}$ and divide by the interval for $\log 2$.
+
+`ARGUED` In the fixed axes, take the ordered eigenbases $Q_1=I$ for $D$ and $Q_2=R$ for $RDR^\top$. The relative mixing matrix $U=Q_1^\top Q_2$ has $|U_{12}|=4/5$. An aligned pair with the same spectra and shift law has $U=I$ and $|U_{12}|=0$. The Jarlskog invariant is the imaginary part of a quartet of matrix entries and vanishes for both real relative matrices. The three-class law and the spectrum therefore leave the relative real eigenbasis undetermined. Deriving the physical mixing parameters requires further input from the common dynamics. [Flavor symmetry and mixing](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction)
+
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
 `ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
@@ -369,6 +672,32 @@ For the height labels, use the same narrow kernel with $b=a/H^2$ and boundary ma
 
 Keep the sign of each reading and quantize its magnitude. The six signs give the terminal 64-gate label, with the nonnegative convention at a cosine tie. The relative frequency estimate for each complete word gives the same total variation bound for the joint law of the full word and the labels against the model with uniform words and independent product magnitudes and local height. In that model, conditional on the terminal gate, the first $d-1$ gates are independent of these labels. Using only the height label, the six terminal signs and the six magnitude labels, the best probability of recovering the entire prefix therefore differs from $64^{1-d}$ by at most the stated total variation bound.
 
+### Reading one half-circle to distinguish twelve frames {#ou-one-sensor-half-circle}
+
+Which side of a circle contains one measured phase difference? In the limiting six-prime experiment this single decision is enough to attain the largest possible separation between the twelve frame probabilities using one switchable phase sensor. The sender also reads the native bit $Y$. The receiver gets just the agreement bit.
+
+`MODEL` Each trial applies the same depth-one native bilateral gate twice. The bit is $Y=1$ if the starting Hurwitz ray and its next two arrivals are pairwise orthogonal, and $Y=0$ otherwise. The six incoming clocks use the primes $(p_0,p_1,p_2)=(2,3,5)$ and $(q_0,q_1,q_2)=(7,11,13)$. At ordinate $\gamma$, the sensor reads a character of the raw carrier phases $\theta_i=\gamma\log p_i$ and $\theta_{3+j}=\gamma\log q_j$ modulo $2\pi$, before the gate offsets are added. Each trial draws fresh offsets $(v,w)$ and uses the same draw for both gate applications. Their joint density relative to normalized Haar measure is $1+\frac19\sum_{i,j}\cos(v_i-w_j-a_i+b_j)$, with $a=(0,18,57)\pi/32$ and $b=(14,43,13)\pi/32$.
+
+The twelve Hurwitz ray frames are represented by matrices $O$. For each $k=0,1,2$, the cyclic support consists of the edges $e=(j,i)$ with $j=(i+k)\bmod 3$. On those edges $O_{ji}=s_i\in\{-1,1\}$ with $\prod_i s_i=1$, and the other entries are zero. Write $O_e=O_{ji}$, $f_e(\theta)=\cos(\theta_i-\theta_{3+j}+a_i-b_j)$, and $c=1/(18\pi^2)$. The correlated offsets give $\Pr(Y=1\mid\theta,O)=3/8-c\sum_e O_e f_e(\theta)$. [Six-prime preparation and its conditional event law](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
+
+In the limiting model the six raw phases have their joint Haar law. Each independent trial draws one nonzero integer character from a fixed menu using the same probabilities on every trial, independently of the current preparation. The encoder can use any randomized binary rule on the measured phase and $Y$. Its setting and random choices are private. The sensor has a common unknown fixed offset $|\phi|\le\beta$. At each setting, additive jitter $\xi$ is independent of the phases and gate draws and has the same calibrated first moment $m=\mathbb E e^{i\xi}$. The calibration subtracts $\arg m$ from the measured phase when $m\ne0$. Each frame gives an interval of possible population report probabilities. For identification from repeated reports of one unknown frame, the candidate intervals allow separate admissible offsets.
+
+`ARGUED` Write $t=\cos\beta$. For $0\le\beta<\pi/2$, set $r_1=1/(2t)$ and $r_{j+1}=(r_j+1)/t$. The largest achievable minimum distance between the twelve intervals is
+
+$$
+\frac{2c|m|}{\pi(r_2+r_4+r_6)}.
+$$
+
+For $\beta\ge\pi/2$ or $m=0$, all twelve intervals have a common point for every design. For the bound, only the difference between the two binary processing probabilities at $Y=1$ and $Y=0$ enters frame contrasts. This function is bounded in magnitude by one. Character orthogonality lets each setting see at most one left-right edge. Its first cosine projection in any direction has magnitude at most $2/\pi$, attained by the sign of the cosine. The frame-independent baseline is constant in $\phi$ because each nonzero character of Haar phases is uniform. Thus each frame's centered score, before the common factor $-c$, has the form $A_O\cos\phi+B_O\sin\phi$, where $A_O=\sum_e O_e A_e$ and $\sum_e|A_e|\le2|m|/\pi$. Its interval contains $A_O$ and $tA_O$, the latter by averaging its values at the two extreme offsets and using continuity. At $\pm\pi/2$ every interval includes zero in centered score units.
+
+Inside each centered score interval, take the segment with endpoints $A_O$ and $tA_O$. If $2k$ scores lie in $[-R,R]$, their segments also lie there and are at least as far apart as the full intervals. The ordered scores and their negated reverse satisfy the same gap constraints. The function $\min(y,ty)-\max(x,tx)$ is concave, so each adjacent constraint $\min(y,ty)-\max(x,tx)\ge\delta$ defines a convex feasible set. Averaging therefore preserves a segment gap of at least $\delta$. The resulting positive scores start at least at $r_1\delta$ and the $k$-th is at least $r_k\delta$. Order the three cyclic supports by their sums of absolute coefficients. The interval with radius equal to the $j$-th sum contains at least $4j$ scores. Adding the three inequalities gives the bound. For equality let the two active edges on support $h$ in that order have weights $(r_{2h}\pm r_{2h-1})/2$ before normalization by $r_2+r_4+r_6$. Select one edge with its normalized weight, apply its preset phase correction $a_i-b_j$ and the instrument calibration, and take the sign of the cosine. Report one if this sign agrees with $2Y-1$. The four sign combinations on the two selected edges give exactly the desired four levels on each support. [Derivation, sensor conventions and arithmetic example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302775271)
+
+`CERT` Set $\beta=0$ and $m=1$. On each cyclic support $k=0,1,2$, take the edges $e=(j,i)$ with left indices $i=0,1$ and $j=(i+k)\bmod 3$. Their weights are $(2+4k)/21$ and $1/21$, respectively. These are the entries of the nine-coordinate vector $L$, with zeros on the three other edges. Under Haar sampling this six-setting encoder has twelve Bernoulli rates $1/2-2c\ell/(21\pi)$ for $\ell=-11,-9,\ldots,11$. The smallest fixed number of independent trials giving at least 95% identification probability for **each** frame is **32,502,550**. Uniform sampling from the first 128 positive ordinates of the $\zeta$ zeros with analytic multiplicity gives **331,107,340** trials with this six-setting encoder.
+
+Under the empirical law of these 128 ordinates, set $M_{ef}=\mathbb E[f_e(\theta)\operatorname{sgn}(f_f(\theta))]$ and solve for $u=M^{-1}L$. The nine-setting encoder chooses edge $e$ with probability $|u_e|/\|u\|_1$, multiplies its half-circle sign by $\operatorname{sgn}(u_e)$, and reports one if the corrected sign agrees with $2Y-1$. This encoder needs **58,852,383** trials. Each count holds for its specified encoder with a decoder allowed to randomize. The interval certificates give a Bayes upper bound below 95% at one trial fewer. At the stated count a randomized threshold decoder exceeds 95% on every frame. The finite calculations use Arb zero enclosures at 160-bit working precision. The total zero count through height 284 is 128, with one zero in each of the first 128 disjoint enclosures and the 129th enclosure above 284. [Zero enclosures, interval calculation and binomial certificates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302775271)
+
+`ARGUED` The critical-line theorem [@thm-ou-ch03-imported-rh], the sharp-cutoff Landau estimate in Appendix C.1, and Weyl's criterion give the six-prime Haar limit over $0<\gamma\le T$ counted with analytic multiplicity. The fixed six-setting encoder's half-circle boundaries have Haar measure zero, so its twelve report probabilities converge to the Haar rates above. The strict margins at the two adjacent trial counts imply that for all sufficiently large $T$ the minimum for 95% identification on every frame with this fixed encoder is exactly **32,502,550**. The onset height remains open. [The Landau sum with a sharp height cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
 ### Matching Prescribed Words to Target Heights {#ou-poisson-word-target-heights}
 
 `ARGUED` The classical Riemann Hypothesis gives a bound on the argument term that sharpens the multiplicity estimate. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
@@ -390,3 +719,13 @@ With a complete list of stable ordinates for one word, a proposed tolerance $\et
 At tolerance $\eta$, a candidate interval contained in $[y-\eta,y+\eta]$ certifies a match for every possible ordinate in that interval. Intersection with the tolerance window leaves a match possible. Both relations admit the same greedy check. Process targets in increasing order. Among unused candidates, discard intervals whose left endpoint is below $y-\eta$, and take the first remaining interval if its right endpoint is at most $y+\eta$. A discarded interval also fails for every later target. If the right endpoint of the first remaining interval exceeds the upper tolerance, so do the right endpoints of all later intervals. For intersection, discard intervals whose right endpoint is below $y-\eta$, and require the first remaining interval to have left endpoint at most $y+\eta$.
 
 Both checks use monotone endpoints. If a feasible assignment gives an earlier target a later candidate and a later target an earlier candidate, swapping them preserves both endpoint inequalities. Thus any feasible assignment can be put in order. In an ordered assignment, the first target can take the earliest eligible candidate while leaving all subsequent assignments available. Induction proves completeness of the greedy check. With $k$ targets and $n$ sorted candidates, each check uses $O(k+n)$ comparisons. Success of the containment check certifies one assignment for all ordinates in the supplied intervals. Failure of the intersection check rules out a match for any realization in the candidate list. In the remaining cases, the isolating intervals can be refined.
+
+### Radial edge weights on the twelve native rays {#ou-native-radial-finite-graph}
+
+The native quaternion rays form the twelve tetrahedral rotations. Partition them into the three cosets of the Klein four subgroup. Equal rays have rotation distance zero, rays in different cosets are $2\pi/3$ apart, and distinct rays in one coset are $\pi$ apart. On each edge of a finite undirected multigraph give these pairs weights $x\ge y\ge z\ge0$, respectively. Sum over uniformly counted internal rays, leaving two distinct terminals. If every edge also satisfies $x+z\ge2y$, then the effective terminal weights obey $X\ge Y\ge Z$ and $X+Z\ge2Y$. The condition is necessary for an edge type to preserve the distance ordering on every graph that uses it.
+
+To prove sufficiency, call two cosets $+$ and $-$ and label each of their four rays by $a\in\mathbb F_2^2$. Fix all internal vertices in the third coset and their labels; their edges to the other cosets have weight $y$. For two remaining spins with signs $\sigma_i,\sigma_j$, twice the edge weight is $A+\sigma_i\sigma_j B$. With $I=1_{a_i=a_j}$ and $H=2I-1$, expand $A=(z+y)1+(x-z)I$ and $B=(y-z)H+(x+z-2y)I$. The coefficients are nonnegative. Subtract opposite terminal signs from equal terminal signs at fixed terminal labels $0,d$. Summing the internal signs selects the $B$-edge sets odd at the terminals and even elsewhere. Contract equality edges and discard constant edges. The surviving $H$-edges have just these terminal parities after contraction.
+
+Write $Q(p,q)=p+q+pq$ over $\mathbb F_2$, so $H(a,b)=(-1)^{Q(a+b)}$. For distinct terminal vertices, take $d=0$ or $d=(1,0)$ by symmetry. Expanding the exponent leaves $Q(d)+p^TMq+1_{d\ne0}v^Tq$, where $M$ is the interior adjacency matrix modulo two with loops omitted, and $v$ gives the second terminal's interior edge multiplicities modulo two. Summing the $m$ interior $p$-coordinates imposes $Mq=0$. At $d=0$ the result is $C=2^m|\ker M|$. At $d\ne0$ it is $-C$ or zero by character orthogonality. Contracting the terminals together gives zero for unequal labels and a nonnegative count for equal labels. Thus each nonnegative expansion term contributes $(C,-C)$ or $(C,0)$ to $(X-Y,Z-Y)$, proving the inequalities. [Full proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304253090)
+
+For necessity, normalize a single edge so $x+8y+3z=1$. Uniform averaging over the full group and over the Klein subgroup gives nested orthogonal projections. On the two nonconstant summands the eigenvalues are $s=x+3z-4y$ and $t=x-z$. At depth two, the difference between the one-ray weights at $2\pi/3$ and $\pi$ is $(t^2-s^2)/4$. Thus $x+z<2y$ reverses the ordering in two steps. An actual selection among the 64 bilateral labels realizes $x=y=1/9$, $z=0$. At each native input retain every order-three relative increment and four of the eight identity labels by one fixed right-letter sign. The acceptance probability is $36/64$. After two independent accepted steps the three per-ray weights are $9/81,6/81,8/81$. Fresh positions of a fixed-depth six-prime word have the required independent Haar bits in the positive-zero limit. The preparation includes the half-integer branch of the bilateral rotors. [Label counts and squared-angle action threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304035913)
