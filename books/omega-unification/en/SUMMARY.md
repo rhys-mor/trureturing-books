@@ -94,6 +94,7 @@
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
 - [Appendix H Discrete Regge Gravity Stability, Four-Graviton Vertices, and Transfer-Spectrum Reflection Positivity](appendix-h.md)
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
+    - [The squared-edge inner product and the transverse traceless residue](appendix-h-regge-edge-norm.md)
   - [H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
     - [H.2.1 Reflection Positivity and Elapsed Time for Native Arc Paths](appendix-h-native-reflection-and-elapsed-time.md)
     - [The fixed-delay test on a stopped semicircle](appendix-h-stopped-semicircle-test.md)

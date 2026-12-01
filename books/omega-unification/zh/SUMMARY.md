@@ -94,6 +94,7 @@
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
 - [附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性](appendix-h.md)
   - [H.1 雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
+    - [平方边长的内积与横向无迹留数](appendix-h-regge-edge-norm.md)
   - [H.2 有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
     - [H.2.1 原生圆弧路径的反射正性与真实用时](appendix-h-native-reflection-and-elapsed-time.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
