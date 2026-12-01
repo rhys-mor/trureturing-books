@@ -687,7 +687,7 @@ $$
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence-details}
 
-从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
+从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。制备使用四个带标号的读数，并选取已知种子，使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
 
 <a id="ou-unread-spin-input-registration"></a>
 

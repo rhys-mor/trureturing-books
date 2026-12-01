@@ -687,7 +687,7 @@ See [The Gram determinant measures direct and folded tangent transport](appendix
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence-details}
 
-With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The preparation uses the four labelled readings and a known seed with three nonzero, pairwise distinct absolute coordinates of $R_{q_*}i$. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
 
 <a id="ou-unread-spin-input-registration"></a>
 
