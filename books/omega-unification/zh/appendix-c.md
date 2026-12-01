@@ -84,6 +84,38 @@ $$
 
 令 $\beta_Q=\sup_{[-2,2]}|R_Q'-R_\infty'|$。应用正文的谱尾估计，有 $\beta_Q=O(Q^{-2}\log Q)$。镜像割线的变化至多为 $b\beta_Q$。当 $\lambda K\le k$ 时，异臂点已给出不超过 $k$ 的下确界，同臂点只需满足上述切向界。任一异臂点对的输入差至多为 $b|s-t|$，所以 $|G_Q(\lambda)-G_\infty(\lambda)|\le\lambda b\beta_Q$。例如单调控制函数 $R(x)=x+x^3/6$ 的全窗平均斜率为 $5/3$。用 $b=1$ 和精确平衡的标尺时，决定 $M$ 的是接点附近斜率为 $1$ 的割线，因而 $M=2/\sqrt{\pi^2+4}$。经典 RH 为 $R_Q$ 的算术表达提供实际临界线零点。位置到时延的转换由仪器模型指定。[完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297273860)
 
+<a id="ou-unequal-fold-clock-minimax"></a>
+
+**不等腿的相位与反演误差（手工推导）。** [同钟右角折线](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) 的短腿角为 $a,b$。取 $w=\cos a\cos b\in(0,1)$，以 $\tau=-\log w$ 为无量纲总钟时。两腿钟时之差的绝对值为 $\delta=|\log\cos a-\log\cos b|\in[0,\tau]$，端点 $\tau$ 对应退化的一腿。分别令 $p,r=\cos(a/2),\sin(a/2)$ 和 $q,s=\cos(b/2),\sin(b/2)$。取弯点 $i$，两端提升为 $z=p-rj$、$e=q+sk$，基底端点为 $A=H_i(z)$、$C=H_i(e)$。直接路线的末态为 $(1-CA)z/\sqrt{2(1+w)}$，折线末态为 $e$。由 $Az=zi$、$\bar e C=i\bar e$ 可得 $\bar e(1-CA)z=2(pq-rs i)$，所以相对相位幅度的正切为 $rs/(pq)$，镜像折线使相位反号。两条路线都以同一初始提升出发。
+
+写 $C_0=\operatorname{sech}(\tau/2)$。两种弯曲取向在同一登记标架中的对比为
+$$
+X(\delta)=\frac{\cos a+\cos b}{1+w}=C_0\cosh(\delta/2),
+\qquad Y_\pm(\delta)=\pm\sqrt{1-X(\delta)^2}.
+$$
+由 $X$ 可反演 $\delta$，确定无序腿时 $(\tau\pm\delta)/2$。正弦的符号辨认非退化折线的取向。折线与直达参考 $(1,0)$ 只在 $\delta=\tau$ 时同读。
+
+用正文的素数平滑得分 $F_Q(\delta)=R_Q(X(\delta))$，取 $Q\ge4096$ 或 $Q=\infty$，保留全谱归一化和共同割线界 $[c,3c]$。若报告的绝对误差不超过 $\epsilon$，则 $\delta$ 的最坏估计误差 $E_Q(\epsilon)$ 是可共用报告的两种 $\delta$ 的最大间距的一半。确切地说，取所有满足 $F_Q(t+h)-F_Q(t)\le2\epsilon$ 且 $0\le t\le t+h\le\tau$ 的点对，以其最大 $h/2$ 为误差。报告所容许区间的中点给出上界，两状态的得分中点给出下界。
+
+对固定 $\tau>0$ 且充分小的 $\epsilon$，最远的同报对可以从等分 $\delta=0$ 起取。两平方 sinc 窗给 $R_Q''$ 一个独立于 $Q$ 的绝对界，因为二阶导数的级数尾由 $|\gamma|^{-2}$ 控制。于是 $F_Q''(0)=C_0 R_Q'(C_0)/4>0$，在一个共同的零点邻域内 $F_Q$ 严格凸。相隔足够小的一对腿时，若起点在该邻域的前半段，凸性把最小得分差移到等分处。起点在其后时，$F_Q'\ge c X'$ 有共同正下界，故小间距的得分差至少是一次量，等分起点只给二次量。展开 $F_Q(h)-F_Q(0)=C_0 R_Q'(C_0)h^2/8+O_\tau(h^4)$，解出
+$$
+E_Q(\epsilon)=2\sqrt{\frac{\epsilon}{C_0 R_Q'(C_0)}}+O_\tau(\epsilon^{3/2}).
+$$
+这对 $Q\ge4096$ 一致。平方根放大出现在反演，前向读数的一阶差在等分点消失。
+
+当 $Q\ge2^{20}$ 时，整个 $F_Q$ 都严格凸。记内层三角窗宽为 $d_{\rm win}=6g$，$\rho_Q=1-Y/Q$。在 $0\le x\le1$，素数项为仿射函数，背景项的二阶导数由三角窗的二阶导数测度 $4/d_{\rm win}^2$ 的总变差与正文的 $|B|\le2$ 控制。对谱侧余项，二次求导后按正负零点计数分部求和。据此有
+$$
+\frac{\sup_{[0,1]}|R_Q''|}{c}
+\le \frac{16g}{A_2}+\frac{128(\log Q+1)}{g A_2\,\rho_Q^2 Q}<1.
+$$
+用 $0.0253<g<0.02535$、$A_2>0.49$、$Y<73$ 和 $\log(2^{20})+1<14.87$，在 $Q=2^{20}$ 处右侧小于 $0.975$。后项随 $Q$ 增大而递减。由于 $(X')^2/X''=(X^2-C_0^2)/X<1$，上式和 $R_Q'\ge c$ 给出严格凸性。对任意 $\epsilon\ge0$，最远可同报对从等分起取，故
+$$
+E_Q(\epsilon)=\operatorname{arcosh}\left(
+\frac{R_Q^{-1}(\min\{R_Q(1),R_Q(C_0)+2\epsilon\})}{C_0}
+\right).
+$$
+反函数取在 $[C_0,1]$ 对应的得分区间上。经典 RH 的冻结定理为素数窗提供临界线上的实际零点。球面、水平提升和位置量到时延的标定由实验模型给定。 [凸性界与完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297799161)
+
 **同一高度带上的矩形窗与三角窗（手工推导）。** 在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 取 $H=2^{60}$、$c=3H/2$，在 $(H,2H]$ 上用矩形权 $w_B(t)=1$ 或三角权 $w_T(t)=2-4|t-c|/H$，带外权重为零。两者的高度积分均为 $H$。令 $z$ 为实际失谐，$x=\exp(\log 2+z/H)$。对正零点按重数相干加权，读出 $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$。这一有符号读数的中心相位参考跟随实际失谐。
@@ -407,6 +439,40 @@ $$
 $$
 
 同高对称零点的虚移一阶项相消。内条带的二阶代价至多是实轴上 $\sum B$ 的四分之一。外条带以 $u^2e^{Cnu}$ 对上面的尾计数分部积分，再乘 $n^2$，给出 $O(TLw_0)$。先对 $B$ 自身换和并吸收内条带误差，再用 $P^\pm$ 夹逼。均值误差 $O(N(T)r/n)$ 与换和误差都并入 $O(Tr+TL^{-2})$。[带权二阶矩与 Green 归约](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234629760) · [二倍区间的截止](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234728563)
+
+**联动双钟的横向校准（手工推导）。** 固定三缺站布局和一个闭角盒。对每个共同亏额 $0\le\delta\le10^{-8}$，设该盒内唯一的普通站盲点 $\theta_0(\delta)$ 位于内点、秩为十四，且读出行列式的实雅可比可逆。第 7 章固定布局的两盒证书满足这些条件。取相对于当次盲点的物理钟角 $h$，以 $B(h,\delta)$ 和 $p(h,\delta)$ 分别表示普通站读出和极点行。写 $t=\eta^2$，令 $\lambda(h,t,\delta)$ 为 $B^*B+t p^*p$ 的最低本征值。盒内的自由极小允许两钟独立调节。联动扫描在同一盒内沿共同高度方向取固定长度的短线段，中心随横向偏移量 $z$ 移动，零偏移时盲点是线段的内点。每次扫描的 $\delta$ 固定。 [双盒证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7238582634) · [共同高度方向](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
+
+共同谱隙给出随钟角和亏额解析变化的轻带投影。把局部固定标架投影到轻带，再右乘其正定格拉姆矩阵的逆平方根，可得解析的正交标架。简单盲点由隐函数定理随亏额解析移动，其分支可局部延拓到亏额区间的端点之外。盲点的最低本征值简单，因而在 $(h,t,\delta)$ 中也有局部解析分支。设 $u,v$ 为盲点的单位左、右零向量，$c_\delta=|pv|>0$。令 $h^{\mathsf T}M_\delta h=|u^*DB[h]v|^2$，其中 $DB$ 在盲点评价。行列式的雅可比可逆使 $M_\delta$ 正定，因为 $\operatorname{adj} B$ 是 $vu^*$ 的非零倍数。沿零增益的最低单位本征向量 $v(h)$ 求导，可取 $Dv[h]=-B^+DB[h]v$，其中 $B^+$ 为 Moore–Penrose 逆。由此 $B(h)v(h)=u u^*DB[h]v+O(\|h\|^2)$，所以 $\lambda(h,0,\delta)=h^{\mathsf T}M_\delta h+O(\|h\|^3)$。
+
+把钟角写成 $h=zn+yw$，$w$ 是向量 $(\theta_{724}-\theta_{244},\theta_{804}-\theta_{244})$ 归一化后的方向，$n$ 是其单位法向。自由驻点和固定 $z$ 的切向驻点分别解 $\nabla_h\lambda=0$ 与 $\partial_y\lambda=0$。在 $t=z=0$，两方程的导数分别为 $2M_\delta$ 与 $2w^{\mathsf T}M_\delta w$，故有解析的自由角 $h_f(t,\delta)=O(t)$ 和扫描坐标 $y_s(z,t,\delta)=O(|z|+|t|)$。离开盲点邻域后，盒内的零增益平方读数有正下界。结合盲点及邻近扫描点的试读数，可知充分小的 $z,t$ 下两极小点都在各自范围的内点，由这些驻点给出。紧亏额区间上，盲点距边界、最低根的分离宽度和 $M_\delta$ 的最小本征值都有正下界，故邻域及余项可以一致选取。
+
+令 $F(z,t,\delta)=\lambda(zn+y_s w,t,\delta)$，$z_f=n^{\mathsf T}h_f$。在 $z_f$ 处 $F_z=0$。隐式微分切向驻点方程后，$F_{zz}=\lambda_{zz}-\lambda_{zy}^2/\lambda_{yy}$，这是角度 Hessian 消去切向变量的舒尔补。记 $D_\delta=n^{\mathsf T}M_\delta^{-1}n$，则 $F_{zz}(0,0,\delta)=2/D_\delta$。对 $z$ 积分两次，得精确的平方读数差
+
+$$
+F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta),
+\qquad
+J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
+$$
+
+$J$ 解析且为正，$J(0,0,\delta)=1/D_\delta$。因此扫描极小与自由极小相等，当且仅当扫描段经过自由极小角。[《OMEGA 数学》的正定块极小值](https://github.com/the-omega-institute/trureturing-books/blob/b13e90384cc1836301cae0544c606526c03b194d/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
+
+为计算校准，写 $\lambda=f_0+t f_1+t^2 f_2+O(t^3)$，其中 $f_0=\lambda(h,0,\delta)$、$f_1=|p v(h)|^2$。以 $v(h)$ 为外变量、其正交补为正定内块，对移位矩阵 $B^*B+t p^*p-\lambda I$ 作舒尔消元，得 $f_2=-f_1 p_Q K^{-1}p_Q^*$，其中 $Q=v(h)^\perp$、$p_Q=p|_Q$、$K=(B^*B-f_0 I)|_Q$。若 $h_f=ta+t^2b+O(t^3)$，逐次展开自由驻点方程给 $2M_\delta a=-\nabla f_1$ 与 $2M_\delta b=-D^3 f_0[a,a,\cdot]/2-D^2 f_1 a-\nabla f_2$，各导数在盲点评价。记 $\alpha(\delta)=n^{\mathsf T}a$、$\beta(\delta)=n^{\mathsf T}b$。当 $z=O(t)$，两个极小平方读数除以 $t$ 后都趋于 $c_\delta^2$。把平方读数差除以振幅读数之和，复用零亏额校准 $z=t\alpha(0)$ 时就得到
+
+$$
+m_s-m_f=\frac{\eta^3}{2c_\delta D_\delta}\bigl(1+O(\eta^2)\bigr)
+\bigl[\alpha(0)-\alpha(\delta)-\eta^2\beta(\delta)+O(\eta^4)\bigr]^2 .
+$$
+
+固定亏额若改变 $\alpha$，差值的首项为三次。若 $\delta/\eta^2\to\kappa$，除以 $\eta^7$ 的极限为 $(\kappa\alpha'(0)+\beta(0))^2/(2c_0D_0)$。当 $\alpha'(0)\ne0$，方程 $\alpha(0)=z_f(t,\delta)/t$ 在零点附近有唯一解析支 $\delta_*(t)=-t\beta(0)/\alpha'(0)+O(t^2)$。当 $-\beta(0)/\alpha'(0)>0$，此支在充分小正增益下落入允许亏额区间。记 $G(t,\delta)=\alpha(0)-z_f(t,\delta)/t$。沿亏额对 $\partial_\delta G$ 积分，得到 $G(t,\delta)=(\delta-\delta_*(t))\int_0^1 \partial_\delta G(t,\delta_*(t)+s(\delta-\delta_*(t)))\,ds$。积分因子在原点取值 $-\alpha'(0)$。沿 $z=t\alpha(0)$，两个最小平方读数都是 $t$ 乘以趋于 $c_\delta^2$ 的正解析函数，故 $(m_s+m_f)/\eta$ 也正且解析。于是振幅差恰为 $\eta^3(\delta-\delta_*(\eta^2))^2$ 乘以一个正解析系数，该系数在 $(t,\delta)=(0,0)$ 时为 $\alpha'(0)^2/(2c_0D_0)$。在该分支的局部邻域中，正的小增益下只在此支取等。零增益时，复用校准给 $z=0$，任一允许亏额均使两读数为零。实际两盒的系数符号仍待区间认证。连续扫描还要求把线段锚定在当次盲点并能横移，离散零点高度能否实现这两项条件仍待判定。
+
+若扫描仍以当次盲点为锚，但所有允许亏额须共用偏移 $z=tX$，记 $k_\delta=(2c_\delta D_\delta)^{-1/2}$。在任意有界的 $X$ 区间上，把振幅差除以 $\eta^3$，一致得到 $k_\delta^2(X-\alpha(\delta))^2+O(t)$。真正需要比较的 $X$ 可以限制在 $z_f(t,\delta)/t$ 的最小和最大值之间，因为每个扫描差在自己的极小点两侧分别递减和递增。要把首项的平方根控制到 $R$，各闭区间 $[\alpha(\delta)-R/k_\delta,\alpha(\delta)+R/k_\delta]$ 必须有公共点。比较每个左端点与每个右端点即得最小半径
+
+$$
+R_*=\max_{\delta,\delta'}
+\frac{|\alpha(\delta)-\alpha(\delta')|}{1/k_\delta+1/k_{\delta'}} .
+$$
+
+若 $R_*>0$，达到该最大值的一对区间恰好相接，接点给出唯一的首项最优 $X$。若 $R_*=0$，所有中心重合，同样确定 $X$。所以共用偏移的最优最坏振幅超额为 $\eta^3 R_*^2+O(\eta^5)$。零亏额校准 $X=\alpha(0)$ 的相应首项系数为 $\max_\delta k_\delta^2|\alpha(\delta)-\alpha(0)|^2$。对收缩至零的亏额区间 $[0,d]$，若 $\alpha'(0)\ne0$，两个首项系数之比趋于 $1/4$。这是先取小增益首项，再缩小亏额区间所得的比值。实际两盒的数值最优偏移还需要区间夹定。
 
 **极点补读的近极小窗（手工推导）。** 回到[第 7 章的三缺站方案](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)，令 $\lambda_\eta(\theta,\delta,M)$ 为保留极点、布局 $M$ 从三个不同普通轨道各删一站时的最小平方读数。输入是五荷轻空间直和中的单位态，两钟以物理弧度计，共用站点及相位参考。$\eta\in(0,\infty)$ 乘在极点振幅上，$\eta=\infty$ 表示将变分限制在极点静默的输入上。设 $\Lambda_\eta=\min_{\theta,M}\lambda_\eta(\theta,0,M)$，并选一个取到极小值的布局 $M_*$ 和钟角 $\theta_*$。以下角半径和误差界对增益一致。
 
