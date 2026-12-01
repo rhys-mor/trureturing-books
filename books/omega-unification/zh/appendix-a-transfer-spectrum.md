@@ -990,4 +990,6 @@ $$
 
 零点计数的下一项给出交接的对数尺度。令 $\ell=\log(T/(2\pi))$、$f(h)=h\log h-h+1$。将 $T$ 到 $hT$ 的计数乘以 $2\pi/T$，得到 $(h-1)\ell+f(h)+O_r(\log T/T)$。取该累计秩的四分之三，对应的高度是 $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$。令 $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$，则 $r_0$ 附近的两个候选半径乘 $T$ 后分别为 $1/(1+3r)-A(r)/\ell$ 与 $(7-4\sqrt3)/4-A(h_0)/\ell$，各有 $O_r(\ell^{-2})$ 余项。在 $r=r_0+\beta/\ell$ 时，若固定的 $\beta<\beta_*$，角带交接项较大。若 $\beta>\beta_*$，同带项较大。其中 $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$。 [累计秩展开与数值核验](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
 
-[四次作用的静态源标定](appendix-a-gaussian-wall-source.md#sec-ou-appa-quartic-static-exchange)
+## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
+
+见[十九站四次作用的静态源标定](appendix-a-shell-projection.md#sec-ou-appa-quartic-static-exchange)。

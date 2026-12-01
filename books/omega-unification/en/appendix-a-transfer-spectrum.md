@@ -990,4 +990,6 @@ The first term comes from the crossings between angular bands and still uses the
 
 The next term of the zero count resolves the crossover on a logarithmic scale. Put $\ell=\log(T/(2\pi))$ and $f(h)=h\log h-h+1$. The count between $T$ and $hT$, multiplied by $2\pi/T$, is $(h-1)\ell+f(h)+O_r(\log T/T)$. The height at three quarters of this cumulative rank is $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$. Hence, with $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$, the two radius candidates near $r_0$, multiplied by $T$, are $1/(1+3r)-A(r)/\ell$ and $(7-4\sqrt3)/4-A(h_0)/\ell$, each up to $O_r(\ell^{-2})$. At $r=r_0+\beta/\ell$, the crossing term dominates for fixed $\beta<\beta_*$ and the within-band term dominates for $\beta>\beta_*$, where $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$. [Rank expansion and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
 
-[Static source calibration for the quartic action](appendix-a-gaussian-wall-source.md#sec-ou-appa-quartic-static-exchange)
+## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
+
+See [Static Source Calibration in the Nineteen-Site Quartic Action](appendix-a-shell-projection.md#sec-ou-appa-quartic-static-exchange) in the Gaussian-shell appendix.
