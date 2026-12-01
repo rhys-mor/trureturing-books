@@ -146,14 +146,16 @@ $$
 
 ## 一次遇错即停的观测能分辨任意高度分布到什么程度？ {#ou-hurwitz-stopped-height-chain}
 
-`MODEL / ARGUED` 沿用前一奇偶算例的 $k$ 个可选素因子、固定的 Hurwitz 单位，或独立于高度、在两个总体中同分布的单位，以及可自由选择的带标号有理右乘指令。设 $P,Q$ 是隐藏子集的任意两个分布，$D$ 是一次运行中观测记录的最大总变差距离，运行在首次失败或主动停止时结束。则
+`MODEL / ARGUED` 沿用前一奇偶算例的 $k$ 个可选素因子、固定的 Hurwitz 单位，或独立于高度、在两个总体中同分布的单位，以及可自由选择的带标号有理右乘指令。设 $P,Q$ 是隐藏子集的任意两个分布，对每个共同采用的单次策略，比较两总体在首次失败或主动停止前产生的记录分布。记这些策略所能取得的最大总变差距离为 $D$。则
+
 $$
 D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M_k},\qquad M_k=\max_{1\le r\le k}2^r\binom{k}{r}.
 $$
-六个可选素数时，在支撑不交的分布中最小值为 $1/120$。取使 $M_k$ 最大的 $r$，均匀抽一个 $r$ 元集 $R$，再按所属总体均匀抽取 $R$ 的偶数元或奇数元子集，即可取等。对 $R$ 平均后，条件 $T\subseteq S$ 的通过概率仅在 $|T|=r$ 时有差，差的绝对值为 $2^{1-r}/\binom{k}{r}$。固定 $R$ 时，含有 $R$ 以外元素的要求在两个总体中都失败；对 $R$ 的每个真子集，都可用一个自由位将两种奇偶性配对。[精确有限复算](https://github.com/the-omega-institute/trureturing-experiments/blob/66e13887ce0092b4b5dc2789313dcd532a8577dd/experiments/ch39-omega-research/replay/native-axis-order/stopped-height-chain.py)
 
-令 $m=P-Q$、$z(T)=\sum_{S\supseteq T}m(S)$。给定单位和观测者的随机种子，每个可行前缀的成功要求一组素数在场，要求集逐步扩大。遇到对全部剩余输入都不可能的指令时，记录终止。相邻 $z$ 值之差给出首次失败的概率差，末尾还须计入全程成功。把要求集加密成极大链只能增加或保持总变差。依次用链上新加入的素数做标量除法，对每个单位都能实现这条链。因此 $2D$ 恰为极大链上序列 $0,z(C_1),\ldots,z(C_k),0$ 的最大总变差。在上面的取等构造中，每条极大链恰经过一次非零层。
+六个可选素数时，在支撑不交的分布中最小值为 $1/120$。取达到 $M_k$ 中最大值的秩 $r$，均匀抽一个 $r$ 元集 $R$，再按所属总体均匀抽取 $R$ 的偶数元或奇数元子集，即可取等。对 $R$ 平均后，条件 $T\subseteq S$ 的通过概率仅在 $|T|=r$ 时有差，差的绝对值为 $2^{1-r}/\binom{k}{r}$。固定 $R$ 时，含有 $R$ 以外元素的要求在两个总体中都失败；对 $R$ 的每个真子集，都可用一个自由位将两种奇偶性配对。[trureturing-experiments 有限复算程序 `stopped-height-chain.py` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/66e13887ce0092b4b5dc2789313dcd532a8577dd/experiments/ch39-omega-research/replay/native-axis-order/stopped-height-chain.py)
 
-为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。由布尔格 Möbius 反演，$m(S)$ 等于 $\sum_{t\ge s}(-1)^{t-s}\binom{k-s}{t-s}y_t$ 的条件均值。取绝对值再求和，$\|m\|_1$ 至多是各层绝对值按 $\binom{k}{s}$ 加权求和后的期望。对每条链，分别将正、负水平集拆成连续层区间，系数绝对值之和是链上总变差的一半，至多为 $D$。[布尔格反演，例 3.8.3](https://math.mit.edu/~rstan/ec/ec1.pdf)
+令 $m=P-Q$、$z(T)=\sum_{S\supseteq T}m(S)$。给定单位和观测者的随机种子，每个可行前缀的成功要求一组素数在场，要求集逐步扩大。遇到对全部剩余输入都不可能的指令时，记录终止。相邻 $z$ 值之差给出首次失败的概率差，末尾还须计入全程成功。把要求集加密成极大链只能增加或保持总变差。依次用链上新加入的素数做标量除法，对每个单位都能实现这条链。因此 $2D$ 恰为极大链 $C_0=\varnothing\subset C_1\subset\cdots\subset C_k=[k]$ 上序列 $0,z(C_1),\ldots,z(C_k),0$ 的最大总变差。在上面的取等构造中，每条极大链恰经过一次非零层。
 
-对层区间 $[a,b]$，二项式交错部分和给出加权和上界 $c_{a-1}+c_b$。其中 $c_k=1$，$c_0,\ldots,c_{k-1}$ 是 $F_k(x)=((1+2x)^k-x^k)/(1+x)$ 的系数，展开可得 $c_i=\sum_{s\le i}\binom{k}{s}\binom{k-s-1}{i-s}$。这些系数单峰。$k=1,2,3$ 时依次为 $(1),(1,3),(1,5,7)$。乘 $1+2x$ 保持单峰，因为一阶差分至多从正向负换号一次。在 $F_k=(1+2x)F_{k-1}+x^{k-1}$ 中，$k\ge4$ 时修正后的末项 $2^k-1$ 仍小于倒数第二项 $(k-2)2^{k-1}+1$。末尾添上 $c_k=1$ 也保持单峰。因此不同位置的两项之和至多是最大的相邻和，而 $c_{r-1}+c_r=2^r\binom{k}{r}$。由此 $\|m\|_1\le M_kD$，得到所述下界。[完整推导与奇偶算例对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328060975)
+为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。记 $B_s(y)=\sum_{t=s}^k(-1)^{t-s}\binom{k-s}{t-s}y_t$、$L(y)=\sum_{s=0}^k\binom{k}{s}|B_s(y)|$。布尔格 Möbius 反演给出 $m(S)=\mathbb E[B_s(y)\mid C_s=S]$。先取绝对值再按秩求和，得 $\|m\|_1\le\mathbb E L(y)$。在每条固定链上，分别对 $y$ 的正部和负部取超过给定阈值的集合。每个集合是若干连续区间之并，每个区间各有一次进入和离开。按相邻阈值的增量加权后，区间系数绝对值之和恰为链上变差的一半，至多为 $D$。[Richard P. Stanley，《Enumerative Combinatorics》第一卷第二版，例 3.8.3，第 306 页](https://math.mit.edu/~rstan/ec/ec1.pdf)
+
+对层区间 $[a,b]$，将指标写成两道层阈值之差。$b<k$ 时，两道阈值在第 $k$ 层的末项相消。$b=k$ 时，剩下的一个末项的绝对值为 $c_k=1$。由二项式交错部分和，$L(1_{[a,b]})$ 的上界为 $c_{a-1}+c_b$。其中 $c_k=1$，$c_0,\ldots,c_{k-1}$ 是 $F_k(x)=((1+2x)^k-x^k)/(1+x)$ 的系数，展开可得 $c_i=\sum_{s\le i}\binom{k}{s}\binom{k-s-1}{i-s}$。这些系数单峰。$k=1,2,3$ 时依次为 $(1),(1,3),(1,5,7)$。在系数列外补零并取一阶差分 $d_i$，乘 $1+2x$ 后差分为 $d_i+2d_{i-1}$。在原来的符号转折以前两项均非负，以后均非正，至多一对异号，因而仍单峰。在 $F_k=(1+2x)F_{k-1}+x^{k-1}$ 中，$k\ge4$ 时修正后的末项 $2^k-1$ 仍小于倒数第二项 $(k-2)2^{k-1}+1$。末尾添上 $c_k=1$ 也保持单峰。因此不同位置的两项之和至多是最大的相邻和，而 $c_{r-1}+c_r=2^r\binom{k}{r}$。由此 $\|m\|_1\le M_kD$，得到所述下界。[完整推导与奇偶算例对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328060975)
