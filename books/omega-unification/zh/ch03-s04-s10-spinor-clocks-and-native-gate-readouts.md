@@ -425,7 +425,7 @@ $$
 
 若制备保持每一个原生双侧门，也在对数 Hopf 纤维流的一切实时间下平稳，则其概率只能是圆 Haar。这一结论容许一开始就考虑奇异测度。若制备相对于 Haar 绝对连续，一个非零步长的平稳已经足够。在几乎每条非停滞纤维上，保持旋转的条件律是圆上的均匀概率，而原生门又给出第二条旋转轴。全时平稳还排除了两个例外纤维的质量：它们变换到另一轴后与每条常规纤维至多相交两点，且不变性排除原子。若只要求一个共振步长的平稳，奇异制备则可能停留在有限 Hurwitz 轨道。
 
-取[六面汤川标定的味窗](ch08-flavor-boundaries-and-gates.md)和[参照 ξ 时钟](ch12-shared-arithmetic-clock.md)。临界线输入为已引入的定理 [@thm-ou-ch03-imported-rh]。整数时刻 $j$ 的期望亏量是 $j^2/((\gamma/A)^2+j^2)$ 的平均，与单位尺度的逆平方参照律比较。在 $K=1$ 的归一化时钟中，$n$ 个独立平稳寄存器的最先到时给出指数率 $A=2n$。允许自由选择一套零点权重，使其同时给出四个味均值和前三个 ξ 时刻时，最少需要 **八个**寄存器。已有的尺度下界排除一至三个，三时刻禁带排除五个，全谱区间不等式再排除四、六、七个。取八个时，第 37、93、96、164、5946、6320 枚零点上的严格正律满足全部七项条件。若要求全体整数时刻，有界伸缩检验要求至少 501 个。参照半径律的唯一性要求 $A\gamma_1$ 是正零点高度。取 $n=501$ 时 $A=1002$，128 位 Arb 区间给出 $\gamma_{15149}<14162.219<14162.99459<1002\gamma_1<14162.99460<14163.037<\gamma_{15150}$。这两个相邻零点排除了 501 个，因此至少需要 502 个，能否达到仍待确定。[平稳性证明、三个分离不等式与六点正律](https://github.com/the-omega-institute/trureturing-experiments/blob/fa1d6034fb5906b130921c5e2b81b495e547011c/experiments/ch39-omega-research/replay/ch39-hopf-stationary-haar.md)
+取[六面汤川标定的味窗](ch08-flavor-boundaries-and-gates.md)和[参照 ξ 时钟](ch12-shared-arithmetic-clock.md)。临界线输入为已引入的定理 [@thm-ou-ch03-imported-rh]。整数时刻 $j$ 的期望亏量是 $j^2/((\gamma/A)^2+j^2)$ 的平均，与单位尺度的逆平方参照律比较。在 $K=1$ 的归一化时钟中，$n$ 个独立平稳寄存器的最先到时给出指数率 $A=2n$。允许自由选择一套零点权重，使其同时给出四个味均值和前三个 ξ 时刻时，最少需要 **八个**寄存器。已有的尺度下界排除一至三个，三时刻禁带排除五个，全谱区间不等式再排除四、六、七个。取八个时，第 37、93、96、164、5946、6320 枚零点上的严格正律满足全部七项条件。若要求全体整数时刻，[有界伸缩检验](appendix-a-shell-projection.md#ou-all-ticks-scaled-ordinates)要求至少 501 个。参照半径律的唯一性要求 $A\gamma_1$ 是正零点高度。取 $n=501$ 时 $A=1002$，128 位 Arb 区间给出 $\gamma_{15149}<14162.219<14162.99459<1002\gamma_1<14162.99460<14163.037<\gamma_{15150}$。这两个相邻零点排除了 501 个，因此至少需要 502 个，能否达到仍待确定。[平稳性证明、三个分离不等式与六点正律](https://github.com/the-omega-institute/trureturing-experiments/blob/fa1d6034fb5906b130921c5e2b81b495e547011c/experiments/ch39-omega-research/replay/ch39-hopf-stationary-haar.md)
 
 在这个最小寄存器数上，能够共同匹配的初始时刻恰有六个。八个独立寄存器配同一组权，支撑取第 93、95、96、164、238、396、752、5330 枚零点，即可精确匹配前六个参考时刻，且四个标定的味均值严格入窗。任何匹配前六刻并使上夸克平方模和有符号 CP 落在各自闭窗内的概率律，其第七个亏量都比参照高出至少 $1.0579\times10^{-12}$。前七个时钟及常数张成的有理函数空间中，有一函数的参照均值大于 101.66，而两个味窗给出的全谱上界为 61，含前 1024 枚以外的无穷尾。上述八点制备在第七个时刻的差为 $3.59650085136\times10^{-11}$。[全谱证明与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/8a9b3752d28cceae6a0e02dd09e76532d53c3096/experiments/ch39-omega-research/replay/ch39-six-of-seven-arrival-times.md)
 
@@ -449,7 +449,7 @@ $$
 
 另取一种制备，使共享分支上的**所有读头**复制同一格。给定唯一的公共零点序号，各头依同一个条件分布独立采样，每头在 $M\ge3$ 格上的边缘均匀。记 $C_2$ 为前两格不同的概率，$C_3$ 为前三格两两不同的概率。若 $C_3=(1-2/M)C_2$，每个正权序号的条件分布必为均匀分布或集中在一个格上。这两项观测由此决定任意多个读头的联合分布。取完整逆平方序号律，在 $M\ge3$ 中，复制权 $2/5$ 恰在 3 至 25 格可达，$4-\sqrt{66/5}$ 恰在 3 至 31 格可达。此前的四寄存器制备只让首对共享。[碰撞恒等式与有限装箱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/0801ce37c6c397131cd80240fb00a60be78b8883/experiments/ch39-omega-research/replay/ch39-three-common-readers.md)
 
-在 trureturing 修订 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 OmegaInit/OmegaMath 后端，外部 Lean 编译得到的 `Omega.ThreeHeadGap.tripleGap` 与 `Omega.ThreeHeadGap.collisionGap` 核验了交换环上的三重求和恒等式，两条声明的公理闭包均为空。实概率的逐点不等式在官方后端依赖 `propext`、`Classical.choice` 和 `Quot.sound`。对 $M\ge3$ 的归一化非负实概率向量，`Omega.ThreeHeadGap.collisionEqualityIff` 在同一后端用相同三项公理证明了取等分类的两个方向。取等充要条件是该向量为均匀分布或单点质量。 [Lean 源码与打印的公理闭包](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312352964) · [概率模型与取等分类](https://github.com/the-omega-institute/trureturing-experiments/blob/0801ce37c6c397131cd80240fb00a60be78b8883/experiments/ch39-omega-research/replay/ch39-three-common-readers.md) · [实数逐点取等充要条件的 Lean 证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312555518)
+在 trureturing 修订 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 OmegaInit/OmegaMath 后端，外部 Lean 编译得到的 `Omega.ThreeHeadGap.tripleGap` 与 `Omega.ThreeHeadGap.collisionGap` 在 `Omega.CommRingOps` 的交换环公理及合同性假设下核验了三重求和恒等式。两条声明打印的公理闭包均为空。实概率的逐点不等式在官方后端依赖 `propext`、`Classical.choice` 和 `Quot.sound`。对 $M\ge3$ 的归一化非负实概率向量，`Omega.ThreeHeadGap.collisionEqualityIff` 在同一后端用相同三项公理证明了取等分类的两个方向。取等充要条件是该向量为均匀分布或单点质量。 [Lean 源码与打印的公理闭包](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312352964) · [概率模型与取等分类](https://github.com/the-omega-institute/trureturing-experiments/blob/0801ce37c6c397131cd80240fb00a60be78b8883/experiments/ch39-omega-research/replay/ch39-three-common-readers.md) · [实数逐点取等充要条件的 Lean 证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312555518)
 
 设隐变量 $x$ 来自任意概率空间，$p(x)$ 是由 $M\ge3$ 个非负数构成的可测概率向量，各分量之和为一。给定 $x$ 后，各读头都按同一个 $p(x)$ 独立采样。沿用上文的全异概率 $C_2,C_3$，若 $C_3=(1-2/M)C_2$，则对几乎处处的 $x$，$p(x)$ 为均匀分布或单点质量。若单字母边缘也均匀，令 $\alpha=C_2/(1-1/M)$，则 $0\le\alpha\le1$，每个长度为 $L$ 的非空有序词 $w$ 均满足
 
@@ -473,17 +473,11 @@ $$
 \theta_1=\tfrac12Kt\log2,\qquad \theta_0=t h(0).
 $$
 
-`MODEL / ARGUED` 所有平稳概率都是圆球 Haar 测度与下表相应有限轨道上均匀律的凸组合。特别地，任何无原子的平稳制备都服从 Haar 分布。
+`MODEL / ARGUED` 所有平稳概率均为 Haar 和[由两个转角分类的有限轨道](appendix-a-hopf-fiber-clocks.md#ou-log-hopf-stationary-laws)上的均匀律的凸组合。特别地，无原子的平稳制备必为 Haar。
 
-| $\theta_0,\theta_1$ 的条件 | 附加的有限轨道 |
-|---|---|
-| 至少一个不属于 $(\pi/4)\mathbb Z$ | 无 |
-| 两者均属于 $(\pi/2)\mathbb Z$ | 两个各含 24 点的轨道 |
-| 两者均属于 $(\pi/4)\mathbb Z$，且至少一个不属于 $(\pi/2)\mathbb Z$ | 一个 48 点轨道 |
+用双侧门共轭单步作用，可以说明为何奇异连续概率无法保持平稳。两个独立的 Hurwitz 因子把左侧参考极轴和右侧纤维轴分别送到六个带符号坐标轴。固定右轴 $b$，在映射 $q\mapsto qbq^{-1}$ 的纤维上分解概率，条件律须保持六个旋转。只要其中一个转角与 $2\pi$ 的比值为无理数，条件律就均匀。例外纤维至多可数，因为其基点的三个坐标都必须取自可数的对数共振值。另一坐标轴的纤维与每条例外纤维至多交于两点。沿另一轴分解概率。其常规纤维上条件律均匀，至多两点的交集条件质量为零。其至多可数条例外纤维与固定纤维的交点构成可数点集，在无原子制备下质量也为零。由此得到绕 $i,j$ 两轴的纯右旋转不变性。两者生成整个四元数右乘群，因而概率必为 Haar。
 
-用双侧门共轭单步作用，可以说明为何奇异连续概率无法保持平稳。两个独立的 Hurwitz 因子把左侧参考极轴和右侧纤维轴分别送到六个带符号坐标轴。固定右轴 $b$，在映射 $q\mapsto qbq^{-1}$ 的纤维上分解概率，条件律须保持六个旋转。只要其中一个转角与 $2\pi$ 的比值为无理数，条件律就均匀。例外纤维至多可数，因为其基点的三个坐标都必须取自可数的对数共振值。另一坐标轴的纤维与每条例外纤维至多交于两点。沿另一轴分解无原子概率，便知每条例外纤维的质量为零。由此得到绕 $i,j$ 两轴的纯右旋转不变性。两者生成整个四元数右乘群，因而概率必为 Haar。
-
-正质量原子必属于有限轨道。置 $x=\exp(-4\pi/(K|t|))$。在有限轨道上，共轭变换以相反的参考极轴作用，使每个内部值 $u$ 及其互补值 $1-u$ 都是 $x$ 的正有理次幂。一对这样的值便足以推出 $x$ 为代数数。在包含相关数值的数域中取 $2$ 上方的赋值。若 $v(x)\ge0$，旋转矩阵 $\operatorname{Ad}_q$ 的每个元素 $2u-1$ 在特征二的剩余域中都化为 $1$。两列的内积便化为 $1+1+1=1$，与正交性矛盾。若 $v(x)<0$，两个不同的有理次幂具有不同的负赋值，其和无法等于一。因此每个内部值均为 $u=1/2$。矩阵只能是保持定向的带符号置换，其四元数双覆盖是 48 阶二元八面体群，故 $q$ 属于该群。双侧门在群中的两个 Hurwitz 陪集上分别传递，两处被检测的水平在每个陪集中都有代表元。由这两个转角是否使点移出该群、保持两个陪集或把两个陪集接通，便得到表中三种情形。
+正质量原子必属于有限轨道。置 $x=\exp(-4\pi/(K|t|))$。在有限轨道上，共轭变换以相反的参考极轴作用，使每个内部值 $u$ 及其互补值 $1-u$ 都是 $x$ 的正有理次幂。一对这样的值便足以推出 $x$ 为代数数。在包含相关数值的数域中取 $2$ 上方的赋值。若 $v(x)\ge0$，旋转矩阵 $\operatorname{Ad}_q$ 的每个元素 $2u-1$ 在特征二的剩余域中都化为 $1$。两列的内积便化为 $1+1+1=1$，与正交性矛盾。若 $v(x)<0$，两个不同的有理次幂具有不同的负赋值，其和无法等于一。因此每个内部值均为 $u=1/2$。矩阵只能是保持定向的带符号置换，其四元数双覆盖是 48 阶二元八面体群，故 $q$ 属于该群。在此群上应用[两个陪集的有限轨道分类](appendix-a-hopf-fiber-clocks.md#ou-log-hopf-stationary-laws)即可得到原子部分。
 
 取 $h(0)=0$ 时，例外步长恰为 $\pi/(2K\log 2)$ 的非零整数倍。若同一制备同时保持全部 64 门和每个实时间的作用，则唯一平稳律为 Haar。在两个正交相位分量的返回测量中，其直接对数钟给出速率 $A=2/K$。[含零振幅纤维的证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310238760) · [相干返回测量](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308552002)
 
@@ -505,7 +499,7 @@ $$
 
 在同一套控制下，两个独立寄存器给出 $d_{2A}$，同一寄存器的两个带符号副本给出 $d_A$。两个独立寄存器的权重为 $p$ 时，相干混合给出 $[4A^4+(1+p)^2A^2\gamma^2]/[(4A^2+\gamma^2)(A^2+\gamma^2)]$。若经典随机选择分量并分别测量，则读数为 $p\,d_{2A}+(1-p)d_A$。已知 $A$ 时，完整理想相干曲线可以确定各块数的概率。因为 $L(z)=\sum_r p_r rA/(rA+z)$ 在闭右半平面实部为正，所以 $L(z)L(-z)$ 在左半平面的零、极点全来自 $L$，而 $L(0)=1$ 固定归一化。各极点的留数给出权重。同一块数可对应不同的站点归属与符号。[联合律分类及可识别性证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310639050)
 
-已知 $A$ 时，任意 $n-1$ 个互异正频率就足够。在固定频率无噪声测量中，这个数目也是最少的。写 $a_r=rA$，对 $L(z)L(-z)$ 取留数得 $P(\gamma)=\sum_r w_r d_{a_r}(\gamma)$，其中 $w_r=2p_rL(a_r)$。这些权重之和为一，恰在有质量的块数上为正。反过来，任意概率权重 $w$ 都对应唯一的相干模型。把 $\sum_r w_r a_r^2/(a_r^2-z^2)$ 看作 $z^2$ 的函数，每两个相邻的有质量速率平方之间恰有一个零点。取这些零点的负平方根作为 $L$ 的零点，取有质量速率的负值作为极点。零极点交错使留数为正，再由 $L(0)=1$ 完成归一化。将概率乘以已知的分母 $\prod_r(a_r^2+\gamma^2)$，就得到关于 $\gamma^2$ 的次数至多为 $n-1$ 的多项式，由 $n-1$ 个样本和零频率处的读数即可确定。若样本更少，则归一化权重 $w$ 仍有非零零空间方向，可从单纯形内点沿此方向轻微扰动而保持全部读数。因此，当两种制备的混合权重分别未知时，权重为 $w$ 的经典混合可以复现权重为 $p$ 的整条相干曲线。[有限读数证明与逆构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310709667)
+已知 $A$ 时，任意 $n-1$ 个互异正频率即可确定可见的块数概率 $p_r$，在固定频率的无噪声观测中此数最少。权重为 $w_r=2p_rL(rA)$ 的经典混合重现权重为 $p$ 的整条相干曲线。[留数公式、交错反演及最少读数](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-2)
 
 ### 有限分辨率下共享寄存器的信息代价 {#ou-quantized-synchronous-information}
 
