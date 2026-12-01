@@ -41,7 +41,7 @@ $$
 
 这里 $T:T$ 为度量范数平方，迹按 $g$ 取。最后一项是共形扰动 $h_{ij}=g_{ij}\phi$ 的协方差，无质量标量权重为 $20/3$。
 
-`ARGUED` 记 $q_a$ 为按起点索引的步长 $a$ 的边平方长度扰动，$T_a$ 为沿 $a$ 的平移，置 $D_a=T_a-1$、$q_{-a}=T_{-a}q_a$。以 $L(k)$ 收集尚未减半的线性化截面铰链组合 $L_{ab}=D_aD_bq_{a+b}-D_{a+b}(D_bq_a+D_aq_b)$ 的中点傅里叶行，每个平面取一行。含十个平面的轨道取 $(a,b)=(v_i,v_j)$，含十五个平面的轨道取 $(a,b)=(v_i,v_j+v_k)$，所用指标互异。各项都含两个差分因子，因此中点行在全部十五个边坐标上一致为 $O(|k|^2)$。$r^{-2}L(rp)$ 在度量模上趋于相应线性化 Riemann 截面的两倍。将每行除以二并作用秩为二十的截面取值映射的固定最小二乘左逆，可恢复完整线性化 Riemann 张量。未减半行的缩放协方差在缩放动量胞内为 $r^{-2}L(rp)C_W(rp)L(rp)^*$，在胞外延拓为零。固定正边权对应的范数等价，保持光学模的谱隙和六个声学本征值的阶。中心动量胞上一致成立的 $\|L(k)\|\le c_1|k|^2$ 和 $\|C_W(k)\|\le c_2/|k|^2$ 给出上界 $c_3|p|^2$。对 Schwartz 检验函数用控制收敛即得无限体积的分布极限，Wick 公式给出高斯矩。单个铰链对有质量的非度量模可以在零阶就有响应。[二十五个截面读数与重建](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770) · [截面差分式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
+`ARGUED` 记 $q_a$ 为按起点索引的步长 $a$ 的边平方长度扰动，$T_a$ 为沿 $a$ 的平移，置 $D_a=T_a-1$、$q_{-a}=T_{-a}q_a$。以 $L(k)$ 收集尚未减半的线性化截面铰链组合 $L_{ab}=D_aD_bq_{a+b}-D_{a+b}(D_bq_a+D_aq_b)$ 的中点傅里叶行，每个平面取一行。含十个平面的轨道取 $(a,b)=(v_i,v_j)$，含十五个平面的轨道取 $(a,b)=(v_i,v_j+v_k)$，所用指标互异。各项都含两个差分因子，因此中点行在全部十五个边坐标上一致为 $O(|k|^2)$。$r^{-2}L(rp)$ 在度量模上趋于相应线性化 Riemann 截面的两倍。将每行除以二并作用秩为二十的截面取值映射的固定最小二乘左逆，可恢复完整线性化 Riemann 张量。未减半行的缩放协方差在缩放动量胞内为 $r^{-2}L(rp)C_W(rp)L(rp)^*$，在胞外延拓为零。固定正边权对应的范数等价，保持光学模的谱隙和六个声学本征值的阶。在每个非零动量处，有符号 Hessian 的零空间恰为四个格点位移模。在中心动量胞中与零点分离的紧集上，非零谱由连续性与零保持正距离。[全动量环面的谱证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159) 中心动量胞上一致成立的 $\|L(k)\|\le c_1|k|^2$ 和 $\|C_W(k)\|\le c_2/|k|^2$ 给出上界 $c_3|p|^2$。对 Schwartz 检验函数用控制收敛即得无限体积的分布极限，Wick 公式给出高斯矩。单个铰链对有质量的非度量模可以在零阶就有响应。[二十五个截面读数与重建](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770) · [截面差分式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
 
 `ARGUED` 取逐点固定空间超平面的普通欧氏时间反射。用线性化 Riemann 算子的伴随作用于严格支撑在正时侧的光滑曲率检验函数，得到同样支撑在正时侧的守恒应力。令空间第三轴沿非零动量 $\mathbf p$，置 $E=|\mathbf p|$。连接 $t$ 与 $-u$ 时刻的标量核为 $e^{-E(t+u)}/(2E)$。在 $p_0=iE$ 处取应力的 Laplace 变换，守恒性给出 $T^{3\nu}=-iT^{0\nu}$。时间指标的镜反射符号使纵向与时间分量相消，留下非负密度
 
@@ -52,7 +52,7 @@ $$
 
 这给出正时间曲率高斯场的镜反射正性。前两个振幅随横向旋转转过双倍角，在无迹横向的 Weyl 电分量中带有非零的在壳因子 $E^2/2$。共形标量的 Weyl 张量为零，而在壳 Ricci 曲率正比于 $p_\mu p_\nu\phi$，可读出该模。在守恒源极点中，新增的迹—迹项系数是带符号 Einstein 极点的公共前因子的 $1/3$。这些系数针对这里选定的自由场。`OPEN` 何种相互作用选择这一方案，以及它是否普适地耦合到物质，仍待确定。[缩放证明、反射型与六分量复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296371675)
 
-### 固定格距上的几何时间反射 {#ou-regge-geometric-three-layer}
+## 固定格距上的几何时间反射 {#ou-regge-geometric-three-layer}
 
 在度量为 $g=I-\mathbf1\mathbf1^{\mathsf T}/5$ 的平坦四维链剖分上，交换坐标 $\Theta(x_1,x_2,x_3,x_4)=(x_2,x_1,x_3,x_4)$ 翻转超平面 $n=x_1-x_2=0$ 的正交法向，并逐点固定该超平面。令 $z_j$ 表示沿 $e_j$ 的平移，置 $z_S=\prod_{j\in S}z_j$，记从基点出发、步长为 $\sum_{j\in S}e_j$ 的边的平方长度扰动为 $q_S$。取 $R=\{1,2,3\}$，构造
 
