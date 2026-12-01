@@ -163,7 +163,7 @@ $$
 
 取 $q_\sigma=cj+\sqrt{s^2-\xi^2}\,T-\sigma\xi k$ 即达到界。镜像保持每段的两种时钟，末态读数 $\pm\epsilon$ 可共报零。因此单次有向纬角参考可保证判路，当且仅当每份角误差 $\eta<\arcsin(s-\epsilon/c)$。完整初姿采用球面角误差时有相同阈值。$\epsilon=0$ 给出锐角误差界 $\theta$。无向极角在取等对上相同。若 $\epsilon\ge cs$，取 $z_+=z_-=0$，两路可用同一个初姿共报。 [取等构造与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307315570)
 
-`MODEL` 可另将有向读数 $y$ 配准为素数窗心 $\log[(19683/2401)(1+y/64)]$。在正半轴上，用权重 $\Lambda(n)/\sqrt n$ 与核 $(1-(16(e^v-1))^2)^6$，支撑为 $15/16\le e^v\le17/16$。对 $-1\le y\le1$，窗内只有 $8=2^3$，加权窗值随 $y$ 严格递减。`CERT` 取 $(\cos r,\sin r)=(99/101,20/101)$ 的那一对镜像初态，误差前的读数为 $y=\pm324/6565$，相应窗值相差 $0.012192358$ 至 $0.012192359$ 个原加权单位。临界球帽 $r=\theta$ 的零误差末态碰撞给出同一个窗心。经典 RH 在显式公式中将零点指数化为纯相位 $e^{i\gamma t}$。这里的数值界由素数侧直接求和，体面输运也可独立推得。把同一台仪器的读数接到窗心所需的配准仍是物理输入。[输运、取等与实际素数幂的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306091657)
+`MODEL` 可另将有向读数 $y$ 配准为素数窗心 $t(y)=\log[(19683/2401)(1+y/64)]$。在正半轴上读 $W(y)=\sum_{n\ge2}\Lambda(n)K(\log n-t(y))/\sqrt n$。核在 $15/16\le e^v\le17/16$ 内取 $K(v)=(1-(16(e^v-1))^2)^6$，其余处取零。对 $-1\le y\le1$，窗内只有 $8=2^3$，加权窗值随 $y$ 严格递减。`CERT` 取 $(\cos r,\sin r)=(99/101,20/101)$ 的那一对镜像初态，误差前的读数为 $y=\pm324/6565$，相应窗值相差 $0.012192358$ 至 $0.012192359$ 个原加权单位。临界球帽 $r=\theta$ 的零误差末态碰撞给出同一个窗心。经典 RH 在显式公式中将零点指数化为纯相位 $e^{i\gamma t}$。这里的数值界由素数侧直接求和，体面输运也可独立推得。把同一台仪器的读数接到窗心所需的配准仍是物理输入。[输运、取等与实际素数幂的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306091657)
 
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
 
