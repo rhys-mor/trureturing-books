@@ -28,6 +28,18 @@ $$
 
 若其中两条闭合，各自单位轴的像可以取正号或负号。两轴内积为 $-1/3$，旋转保持内积，故两符号相同。同时取正号给恒等旋转，同时取负号给绕两轴公共法线的半周旋转。以前两条为例，法线可取 $(0,1,-1)/\sqrt2$。这一半周旋转使第三条回路在每个单位输入上留下弦距 $\sqrt2$，可用上式直接复算。三条都闭合时，三个独立轴必须取同一符号。全部取负号的行列式为 $-1$，故 $R$ 为恒等，$u=\pm1$，负分量上所有门均恢复原作用。任意两条不同体对角线都保留上述半周盲区，所以在这种四门交换子检验族中三条恰好足够。结论使用同一左乘偏差和完整的带符号回返读数。
 
+为什么最早重合的角只取决于一个斜率？取正文中制备的正交单位向量 $u=(2,-6,-5,-4)/9$、$v=(5,6,-2,-4)/9$。对一对异址门，记 $A=1-\langle H_su,H_tu\rangle$，$B=\langle H_su,H_tv\rangle$。倾转角为 $E$ 时，异址读数为 $(1-A)\cos E+B\sin E$，同址读数为 $\cos E$。同时比较许多这样的通道时，最早的碰撞由斜率 $B/A$ 最高处决定。
+
+::: {.theorem #thm-ou-ch03-angular-collision-threshold title="有符号角读数的碰撞阈值" lean="D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold.collision_threshold"}
+给定任意指标族，设每个指标 $i$ 对应实数 $A_i>0,B_i$，且所有 $B_i/A_i$ 有实数上确界 $S$。写 $\theta(s)=\pi/2-\arctan s$，$D_i(E)=(1-A_i)\cos E+B_i\sin E$。在 $0\le E\le\pi$ 内，$D_i(E)<\cos E$ 当且仅当 $E<\theta(B_i/A_i)$，相等当且仅当 $E=\theta(B_i/A_i)$。至少一个指标读数相等的角组成的集合，其下确界为 $\alpha=\theta(S)$。指标 $i$ 在 $\alpha$ 处达到相等当且仅当 $B_i/A_i=S$。若无指标取得 $S$，则所有读数在 $\alpha$ 处仍严格小于参考读数，且对每个 $\epsilon>0$，在 $(\alpha,\alpha+\epsilon)$ 内有实际碰撞角。若 $S>0$，则 $\alpha=\arctan(1/S)$。
+:::
+
+::: proof
+把 $D_i(E)-\cos E$ 乘以正数 $\cos(\arctan(B_i/A_i))$，得到 $A_i\sin(E-\theta(B_i/A_i))$。角差在 $(-\pi,\pi)$ 内，正弦与角差同号。函数 $\theta$ 连续且严格递减，将斜率上确界送到碰撞角下确界。完整证明由 Lean 内核检查。
+:::
+
+在这组门的 $4032$ 对有序异址中，精确枚举得到 $S=6$，共有十对取到它。将六符号按负号在前的字典序从 $0$ 至 $63$ 编号，$0$ 为全负，$63$ 为全正。门对 $(0,63)$ 给出 $A=1/27,B=2/9$，从而实际在 $\arctan(1/6)$ 相碰。[整数枚举与见证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293636363)
+
 <a id="ou-native-cycle-rh-loss"></a>
 
 ## 有限原生循环的 RH 均值比较
@@ -240,6 +252,18 @@ $$
 
 ## 累积误差与路径用时
 
+### 固定门数下的最坏闭合误差 {#ou-closed-error-finite-polygon-optimum}
+
+`ARGUED` 固定 $m\ge3$。输运后的角误差向量满足 $\sum_jz_j=0$ 和 $\sum_j|z_j|^2=E>0$。当 $0<|\epsilon|\sqrt E$ 充分小时，$\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$ 的最大主角由平面正 $m$ 边形的边序列达到。全部取等序列构成它在共同旋转下的轨道。令 $a=|\epsilon|\sqrt{E/m}$，该转角为
+
+$$
+m\left[2\arccos\big(\cos(\pi/m)\cos(a/2)\big)-2\pi/m\right].
+$$
+
+先归一化 $E=1$。在零和边序列的紧单位球面上，主对数一阶项为零，所以其范数平方除以 $\epsilon^4$ 后可光滑延到 $\epsilon=0$，极限为有向面积向量的范数平方。取正多边形轨道附近的局部截面，将面积轴转到固定法向，再固定平面 Fourier 第一模的相位。以 $E_k$ 表示平面模能量、$E_\perp$ 表示法向能量、$C=\cot(\pi/m)/4$，面积亏量恰为 $CE_\perp+\sum_{k=2}^{m-1}[C-\cot(\pi k/m)/4]E_k$。这些系数均为正。被舍去的各模在截面切空间上的微分无核。若这些模的一阶变化为零，只剩第一模，而能量和相位已固定其实部和虚部变分。因此面积平方在截面上的 Hessian 负定。
+
+有限角目标在共同旋转和门序循环移位下保持不变。对正多边形边序列，一次移位与反向的 $2\pi/m$ 旋转复合后固定该序列。其固定切空间只有共同平面相位的方向。梯度属于该空间，而共同旋转不改变目标，故梯度为零。由隐函数定理，小幅值下正多边形类是附近唯一驻点。紧性及极限目标的取等条件又使所有最大点都落在此邻域。正多边形的有序乘积在小主角分支上给出所示闭式。[二阶面积界](https://github.com/the-omega-institute/trureturing-books/pull/4842) · [推导与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298886889)
+
 `ARGUED` 这些回返测试对一条更长的门路径意味着什么？沿用共同的双侧标架 $W$，设上一段的带误差均方根上界为 $e<\sqrt{2/3}$，由它得到 $\beta_L,\beta_R\le B$。给定一个门词，记 $m$ 为其中负分量门组成的极大连续段数。对每个有符号单位输入，理想末态与重标定末态的弦长至多为
 
 $$
@@ -309,6 +333,35 @@ $$
 对 $q$ 逐个检查 $64$ 个重标定门，所得有符号重叠只有 $1,2/3,0,-1/3$。其中恰有四门固定 $q$。只要执行的都是这些门，实际态就始终距 $q$ 至多 $\delta$。任意等距线性门 $H$ 的重叠函数 $x\mapsto x\cdot Hx$ 在单位球面上的变化量至多为 $2\|x-x'\|$。因此尝试第一个不固定 $q$ 的门时，重叠至多为 $2/3+2\delta$，一项就违反实际期限。接着在参考侧用同一门词，分别从 $q$ 与 $y$ 出发。两条参考路径的逐点距离恒为 $\|y-q\|$。实际被接受的参考重叠至少为 $e^{-T_{\rm ref}/K}$，所以从 $q$ 出发的各步参考重叠严格为正。它的末态仍在前述 $17$ 个状态中，距 $q$ 至多为 $1$。末态比较再用两次三角不等式，即得所述界，全程没有用到门词长度上限。
 
 例如，取 $\delta=0.01$、$T_{\rm imp}=0.3K$、$T_{\rm ref}=2K$。门词 $(154,1,154)$ 对每个这样的制备都可执行。实际侧每步的移动弦长至多 $2\delta$，所以总钟时至多为 $-3K\log(1-2\delta^2)<0.00061K$。参考侧三个重叠分别至少为 $5/6-2\delta,2/3-2\delta,1/2-2\delta$，总钟时小于 $2K$。这个词的末态差至少为 $0.98$，而所有符合两侧期限的词都至多为 $1.02$。
+
+### 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
+
+`ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
+
+$$
+L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
+$$
+
+按弧长重参数化后，最短角长等价于最小能量 $\frac12\int_0^1|u|^2\,dt$。能量有界时，可取控制弱收敛、旋转一致收敛的子列，其积分方程和端点约束都传到极限。末端旋转非恒等时，联合约束 $\int u=0$ 与 $R(1)$ 的端点微分满秩。否则非零端点乘子会给出形如 $R(t)R(1)^{-1}b$ 的常向量，使 $u(t)$ 限在其固定轴。一阶积分为零便迫使 $R(1)=I$。
+
+能量乘子条件因此给出 $u=p+R(t)w$，其中 $p,w$ 为常向量。求导得 $u'=p\times u$。非平凡闭合控制垂直于 $p$ 并完整转过 $k$ 圈，$|p|=2\pi k$ 且 $k\ge1$。此时
+
+$$
+R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
+$$
+
+末端旋转的展开角为 $\sqrt{L^2+4\pi^2k^2}$。要取得主角 $\phi$，大于 $2\pi k$ 的最小展开角是 $2\pi k+\phi$。对 $k$ 取最小得上式，一圈控制达到等号。用共同共轭可指定末端轴。这个界适用于任意分段常值门误差控制，小预算时最大转角的 $L^2$ 首项系数为 $1/(4\pi)$。
+
+带符号旋子的方程 $Q'=uQ/2$ 有相同的满秩论证与旋转极值，而末端公式为 $Q(1)=(-1)^k\exp((u(0)-p)/2)$。若用 $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$ 表示带符号转角，最短角长为 $\sqrt{\psi(4\pi+\psi)}$。特别地，$Q(1)=-1$ 首次能在 $L=2\pi\sqrt3$ 达到。两种符号在任意轴上的 Hopf 读数相同，带符号旋子比较仍能区分。[原生门误差模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
+
+对 $m\ge3$ 个等长扰动组成的正多边形，令总角长为 $L$，$A=\exp(p/(2m))$、$B=\exp(u(0)/(2m))$，其中 $|p|=2\pi$。带符号乘积化为 $A^m(A^{-1}B)^m$。两轴垂直给出 $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$。固定 $L$，写 $S=\sqrt{4\pi^2+L^2}$。扣除一整圈后的展开角为
+
+$$
+2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
+=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
+$$
+
+带符号与射影主角各取相应分支。修正项刻画这族正多边形的收敛速度。[独立核对与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
 
 ### 相对拼接误差下的细分标定 {#ou-clock-relative-subdivision}
 
@@ -475,6 +528,35 @@ $$
 
 对这组约束，最坏局部误差放大倍数 $4$ 已是最小。复算时枚举上面 $21$ 个闭路指数向量的全部 $5985$ 种四元子集。用选定第一行作基准相减，只保留差矩阵行列式绝对值为 $1$ 的子集，它们恰好能对任意三个独立单位相位和任意公共偏置进行全局唯一反演。对整数逆的每个行向量 $r$，四个原始读数上的指数为 $(-\sum r_j,r)$。逐行取绝对值之和，再对三行取最大；共有四个子集达到最小值 $4$。对足够小的独立角误差，按最坏行的符号选择各个误差就能达到这个局部放大倍数。
 
+### 同钟路线的首末切向与标架输运 {#ou-transverse-route-transport}
+
+在单位旋子球 $S^3\subset\mathbb R^4$ 上，设各腿角长为 $0<a_i<\pi/2$、$s_i=\cos a_i$，每个连续子路径的首末内积等于各腿余弦之积。先用可配平路长的路线求首末切向面积，再把同一条三腿路线与其首两腿合并后的路线比较，计算完整标架的回转。
+
+在同一余弦乘积律下，一次和两次正交可以有相同的端点、路长和时钟读数。取 $0<b<\pi/4$，设 $x=2\arctan(\sin 2b)$、$a=x/2+b$。让两段取角长 $(a,a)$，三段取 $(x,b,b)$。两条路线总角长都是 $x+2b$。由 $1-\cos x=\sin x\sin 2b$ 得 $\cos^2a=\cos x\cos^2 b$，所以也有相同的首末内积。可将两路旋到同一对端点。按[静态乘积时空](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)取同一恒速，允许在接缝改变方向，两路便同时到达且累积同一固有时。
+
+在起点取出发单位切向 $v$，在终点取沿行进方向的到达单位切向 $w$。将两者都投到端点张成平面的正交补，用由起点 $q_0$ 和指向终点的单位切向 $n$ 确定的定向，读有向面积 $D=\det(q_0,n,v,w)$。设首末角距为 $d$。将 $n=(q_m-\cos d\,q_0)/\sin d$ 代入，沿首末两腿分别展开 $v,w$，得到
+
+$$
+D=-\frac{\det(q_0,q_m,q_1,q_{m-1})}{\sin d\,\sin a_1\,\sin a_m}.
+$$
+
+两段时行列式的两个内点参数是同一个折点，$D=0$。三段时，逐段正交余量给出分子绝对值 $\sin a_1\sin a_2\sin a_3$，所以 $|D|=\sin a_2/\sin d$，可恢复中间腿。共同保定向转动保持 $D$，共同反射只改其符号。这个实验在两端各测一根切向，只报告一个标量。取 $\cos b=24/25$、$\sin b=7/25$，三段的 $|D|$ 约为 $0.32514$。两路报告的绝对误差各小于 $|D|/2$ 时必能分开，达到这个误差时可在两值的中点同读。
+
+在标架比较中，三腿路线的顶点为 $q_0,q_1,q_2,q_3$，合并后的路线为 $q_0,q_2,q_3$。记 $t=\arccos(s_1s_2)$、$d=\arccos(s_1s_2s_3)$。
+
+`ARGUED` 要读出被端点和总钟省去的方向信息，让两条路线从 $q_0$ 的同一切标架出发。对每条路线的依次顶点 $v_0=q_0,\ldots,v_m=q_3$，沿每一条前向短弧平行移动标架，再沿直接短弧从 $q_3$ 返回 $q_0$。若 $P_{uv}$ 为单位球上沿短弧从 $u$ 到 $v$ 的 Levi–Civita 平行输运，则回转为 $F=P_{v_m v_0}\circ P_{v_{m-1}v_m}\circ\cdots\circ P_{v_0v_1}$。令 $n$ 为 $q_0q_3$ 的起始单位切向。取横向正交单位向量 $e,f$，使 $e\times f=n$。互换入射与分析方向各测一次，取两项之差的一半，得到
+
+$$
+\chi=\tfrac12(\langle f,Fe\rangle-\langle e,Ff\rangle)
+=\frac{\det(q_0,q_1,q_2,q_3)}{2\sin d}.
+$$
+
+一次转弯的回转留在含 $n$ 的三角切平面，故其 $\chi=0$。对三段路线，沿 $q_0q_2$ 分解成两个三角回转。单位球上两腿为 $A,B$ 的直角三角形给出球面超额 $H$，其中 $\tan(H/2)=\sin A\sin B/[(1+\cos A)(1+\cos B)]$。在 $q_0$ 取正向基 $(E_1,E_2,E_3)$，令 $E_1$ 指向 $q_2$，$q_1$ 的 $E_2$ 分量为负。记 $\sigma=\operatorname{sgn}\det(q_0,q_1,q_2,q_3)$。两个回转依序绕 $E_3$ 与 $-\sigma E_2$，超额分别对应腿长 $(a_1,a_2)$ 与 $(t,a_3)$。把乘积旋子的虚部乘以其实部的两倍，再投影到 $n=(s_3\sin t\,E_1+\sigma\sin a_3\,E_3)/\sin d$，即得 $\chi=\sigma\sin a_1\sin a_2\sin a_3/(2\sin d)$。三个正交余量的模长积正是行列式的绝对值。
+
+固定有序腿长，共同保向等距变换留下两个镜向类，由 $\chi$ 的符号区分。允许共同反射时两类合并，$|\chi|$ 仍可区分两种转弯数。固定首末参考方向时，$F\mapsto\chi$ 在算子范数下的增益恰为一，恢复行列式的增益为 $2\sin d$。两路的标量误差若各至多 $\eta$，恰在 $2\eta<|\chi|$ 时保证分离。等腿缩小为 $a$ 时，间距为 $a^2/(2\sqrt3)+o(a^2)$。例如令每腿余弦为 $3/5$，三个相继的正交余量取正取向，则 $\sin d\,\chi=32/125$，一次转弯时为零。
+
+[首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
+
 ## 同一原生钟时的有理求积 {#ou-app-exact-native-prefix-cubature}
 
 这里的前缀、闭路时钟和标架分布沿用[同钟原生前缀标定](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration)。 [两步混合](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)给出有理闭路对 $g,h$、平均算子 $P$、两步范数 $q$ 与覆盖指数 $\beta$。[有限标架检验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame)给出带限空间的矩条件。
@@ -522,6 +604,70 @@ $$
 因 $D,E$ 随 $L$ 三次增长，取偶数深度 $n=(3/\beta)\log L+O(1)$ 并选足够大的加性常数，可使谱隙项至多为 $1/2$。随后控制 $\varepsilon<1/(4D)$ 即可。由上述零点词估计，$\log T$ 取 $L^{3(1+\log 2/\beta)}$ 的充分大常数倍即可达到该界。
 
 计算深度界时，只需控制自旋 $1,\ldots,4L$ 上的两步算子。以 $\rho_\ell$ 表示自旋 $\ell$ 的矩阵表示，令 $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$。用单位四元数的二维复矩阵作用在 $2\ell$ 次对称幂上，单项式基的 Gram 矩阵为 $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$。矩阵元属于 $\mathbb Q(i)$，所以可用精确主子式检验 $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ 的正定性。一旦所有检验通过，条件中的 $s_n$ 就可取 $q_*^{\lfloor n/2\rfloor}$。对 $L=1$，有理闭路在四个自旋上均通过 $q_*=97/100$ 的检验。此时 $D=34$、$E=164$，深度 $n=354$ 给出 $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$。故在这个深度，全部词可供精确求积，在 RH 抽样情形中 $\varepsilon<1/136$ 已足够。
+
+## 由标架比较测量空间曲率
+
+### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
+
+`ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义
+
+$$
+f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
+$$
+
+每个原生门正交地置换这些平面，故 $f$ 在门群下不变。它沿所有测试弧为零，而有限个真平面不能覆盖整个球，所以可选 $c>0$ 使 $\max f=M$，其中 $M>1$ 任取。
+
+在左平移坐标中，给平坦联络 $\nabla^0$ 加上双线性张量 $f(q)[X,Y]$，得到 $\nabla^f$。每个双侧旋转对左坐标施加同一个保括号旋转，因此全部原生门仍保持该联络。叉积形式的附加项保持度量，并因 $[X,X]=0$ 而保留所有带原参数的大圆测地线。沿预先选择的每一条弧，$\nabla^f$ 的标架输运与 $\nabla^0$ 逐点相同。对左不变场，其曲率却为
+
+$$
+R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
+$$
+
+在 $f=M$ 的最大点前两项消失，后一项的系数是 $M(M-1)$，可任意大。故即使给出所有原生门的对称、相同的大圆速率、相同的对数钟及有限次理想标架检验，仍须另外约束联络的空间变化，才可从这些局部观测推出全局平坦性。
+
+### 遍及球面的标架比较能确定什么？ {#ou-app-spatial-curvature-control}
+
+`ARGUED` 如果把比较扩展到每一点，度量与同参数大圆本身能把输运限制到什么范围？设联络光滑、保持圆球度量，且具有与 $\nabla^0$ 相同的带参数测地线。在一点取差张量 $A=\nabla-\nabla^0$。测地线方程给出 $A(X,X)=0$，极化后 $A$ 在前两个输入上反对称。度量相容又使 $\langle A(X,Y),Z\rangle$ 在后两个输入上反对称。因此它是三形式。在定向三维切空间上三形式只有一个独立系数，故在左平移坐标中有唯一光滑实函数 $f$ 使 $A(X,Y)=f(q)[X,Y]$。上面的可变系数族于是给出了全部这样的联络。
+
+令 $X,Y$ 为任意一对正交单位左不变场，记 $Z=X\times Y$。代入曲率式得到
+
+$$
+R^f(X,Y)Y=4f(1-f)X-2(Yf)Z .
+$$
+
+在同一点，只需一对无穷小正交方向就可从标架回转恢复切面分量 $K(q)=\langle R^f(X,Y)Y,X\rangle=4f(q)(1-f(q))$。若在每一点该分量都为零，则 $f(q)\in\{0,1\}$；球面连通，故恰有两个全域选项 $f\equiv0,1$。两者都实际给出平坦输运。这条全域结论使用了处处的无穷小方向比较。
+
+也有稳定版本。若在整个球上都测得 $|K(q)|\leq\epsilon<1$，则 $f$ 不可能经过 $1/2$，因为在那里 $K=1$。连续性使全域处在同一侧。由 $(2f-1)^2=1-K$ 可知存在同一个 $j\in\{0,1\}$ 使
+
+$$
+\sup_q |f(q)-j|\leq \frac{1-\sqrt{1-\epsilon}}2 .
+$$
+
+取常数 $f=(1-\sqrt{1-\epsilon})/2$ 即达此界。这个误差界控制联络的系数；控制系数的空间导数还要使用上式中的横向回转分量。
+
+若观察者只能在不同基点抽样，如何得到全域误差界？假设 $0\leq f\leq1$，沿圆球角距离的 Lipschitz 常数至多为 $L>0$，并以归一化球面体积平均 $K=4f(1-f)$，记平均值为 $\mu$。单位三球上半径 $r\in[0,\pi]$ 的球占比为 $v(r)=(r-\sin r\cos r)/\pi$。如果存在一点 $f=1/2$，则在该点半径 $r_0=\min(\pi,1/(4L))$ 内都有 $1/4\leq f\leq3/4$。于是 $\mu\geq3v(r_0)/4$。测得低于这个阈值的平均值，就能确定全域处在同一平坦分支一侧。
+
+此时取同一侧的平坦常数 $j\in\{0,1\}$，令 $m=\max_q|f(q)-j|$。半径 $\min(\pi,m/(2L))$ 的峰值邻域中，$|f-j|\geq m/2$，且 $K\geq2|f-j|$。因此
+
+$$
+\mu\geq m\,v\!\left(\min\!\left(\pi,\frac{m}{2L}\right)\right).
+$$
+
+对固定 $L$，因 $v(r)\sim2r^3/(3\pi)$，当 $\mu\to0$ 时有 $m=O((L^3\mu)^{1/4})$。四次根的阶可以达到：在一个小测地球内放置高度为 $m$、半径与 $m/L$ 成比例的固定形状光滑径向凸起，球外取零。选取归一化形状的斜率上界即可满足所给 Lipschitz 限制。凸起中央一个固定比例的区域仍有高度至少 $m/2$，故其平均曲率与 $m^4/L^3$ 同阶。以上界针对真实空间平均，有限样本还需计入抽样误差。
+
+### 用一对已标定方向恢复空间变化 {#ou-app-horizontal-curvature-recovery}
+
+`ARGUED` 同一对左不变正交方向 $X,Y$ 若能在各基点重复使用，完整的**带符号**无穷小标架回转还能决定空间变化。继续取 $Z=X\times Y$，于是 $[X,Y]=2Z$。除上述 $K$ 外，算子 $R^f(X,Y)$ 给出
+
+$$
+Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
+Yf=-\tfrac12\langle R^f(X,Y)Y,Z\rangle,\qquad
+Zf=\tfrac12\{X(Yf)-Y(Xf)\}.
+$$
+
+前两式由曲率公式得到，第三式来自左不变场的李括号。若另一个光滑联络 $\nabla^g$ 在每一点这同一个平面上都给出相同的算子，则 $f-g$ 的三个方向导数都为零，故 $g=f+c$，其中 $c$ 为常数。切面分量也相同，代入 $K=4f(1-f)$ 得 $c(1-2f-c)=0$。所以非恒定的 $f$ 由这组观测唯一决定。对常系数，恰有 $f$ 与 $1-f$ 的歧义，两者在 $f=1/2$ 时重合。
+
+还有一个恢复步骤。只要 $Xf$ 或 $Yf$ 在一点非零，取相应方向 $D$，就有 $f=(1-(DK)/(4Df))/2$。从该点起，已恢复的三个方向导数给出其余各点的值。若处处 $Xf=Yf=0$，李括号保证 $f$ 为常数。这个辨识使用带定向的标架读数及其基点变化；单独测量标架旋转角的绝对值会丢失求方向导数所用的符号。
 
 ## 实旋子射线上的标定
 
@@ -689,3 +835,36 @@ $$
 在一个张成 $\mathbb R^3$ 的单轴子载体上，假设候选三元输运满足《OMEGA MATH》§1.3 的 AXIOM-Ω 第一条的消去律和三元结合律。固定基点 $e$，用 $x*z=[x,e,z]$ 得到一个群。若保真度 $(1+u\cdot v)/2$ 再满足第二条的双侧不变性，群的左右平移便成为彼此交换的正交作用。非半转旋转的正交中心化子为交换群。若保向右平移的非恒等元全是半转，任意两个不同半转的轴垂直，其共同中心化子也交换。保向子群至多有两个元素时，整个群至多四阶。三种情形下群均交换，因而无法实现第三条的外槽非交换性。这些几何推导独立于 RH。 [单轴误差与双轴纤维](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [双侧保真的限制](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
 
 在这些双门上取均匀平均，记忆读数还有一个精确性质。任意实线性观察算子都可展开到十六个映射 $L_aR_b(q)=aqb$ 上，$a,b\in\{1,i,j,k\}$。双侧门共轭分别旋转两端的虚单位。每种循环移位的四个偶符号版本平均为零。对上面允许的双门，右侧在四个偶符号上均匀，左侧对每种循环移位仍均匀覆盖四个符号，且两侧独立。故观察算子 $A$ 的平均为 $(\operatorname{tr}A)I/4$。秩二记忆面的平均份额对任一单位输入都是 $1/2$。均匀取单个原生门也给出同一平均。
+
+## 用两项或三项时钟谐波读取两个 CKM 概率 {#sec-ou-appa-ckm-harmonic-means}
+
+**`MODEL`** 在第 12 章标定的六面模型中，高度 $g$ 通过 $c=C\cos\phi$ 决定两个 CKM 概率，其中 $C=816/\sqrt{667443}$，$\phi=(\theta_{804}-\theta_{724})g$，$\theta_d=\arccos(1-d/1734)$。仪器在每个高度都转过完整角度。**`ARGUED`** 绕 $x$、$y$ 轴的实际空间转角分别为 $\alpha=j\phi$、$\delta$ 时，$R_y(\delta)R_x(\alpha)$ 的 $yy$ 投影对任意 $\delta$ 都等于 $\cos\alpha$。固定相位原点与归一化，即可测得 $m_j=\mathbb E_\nu\cos(j\phi)$，取 $m_0=1$。频率偏移 $\Delta\omega$ 会让第一臂的转角改变 $jg\Delta\omega$，须单独标定。[双轴有向投影](ch03-s04-s04-prime-frequency-clock-filters.md) · [六面模型](ch12-shared-arithmetic-clock.md)
+
+**`CERT`** 取下表每行系数与 $(1,m_1,\ldots,m_n)$ 的点积，除以 $10^{17}$ 即得估计值。末列给出下文标定区间内任一高度所确定的六面模型在精确读数下的逐点近似误差上界，对任意味概率律 $\nu$ 取平均后仍成立。**`ARGUED`** 若每个实测均值的绝对误差至多为 $\epsilon$，上夸克行再加 $0.000911497\epsilon$，粲夸克行再加 $0.000781507\epsilon$。这两个因子分别控制两种阶数下非常数系数的绝对值之和。
+
+| 模型量 | $n$ | 常数项 | $m_1$ | $m_2$ | $m_3$ | 误差小于 |
+|---|---:|---:|---:|---:|---:|---:|
+| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 2 | 91523392902452 | −91143526741350 | −6115759429 | — | $2.239\times10^{-12}$ |
+| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 2 | 97695580352502 | 78143873795638 | 6754972061 | — | $3.961\times10^{-12}$ |
+| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 3 | 91523392902452 | −91143526741350 | −6115759418 | −223792 | $1.14\times10^{-16}$ |
+| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 3 | 97695580352502 | 78143873795638 | 6754972068 | 396001 | $7.24\times10^{-17}$ |
+
+**`MODEL`** 参考矩阵 $Y(c)$ 写在按质量递增排列的上型夸克质量基底 $(u,c,t)$ 中。令 $V_0$ 为标准 CKM 矩阵，混合角 $\theta_{12},\theta_{23},\theta_{13}$ 的正弦和 CP 相位依次取精确值 $(0.22501,0.04183,0.003732,1.147)$，相位以弧度计。标定点的下型 Yukawa 奇异值取 $y=(0.0000135,0.000268,0.01401)$。置 $B_{ij}=(V_0)_{ij}y_j\,\overline{(V_0)_{jj}}/|(V_0)_{jj}|$，并固定 $Y_{ii}=B_{ii}$。令 $s=e^{i\arccos(c)/3}$。对 $i\ne j$，若 $i-j\equiv1\pmod3$，取 $(u_s,v_s)=(s,\bar s^2)$，否则取 $(\bar s,s^2)$。令 $Y_{ij}=a_{ij}u_s+b_{ij}v_s$，其中实系数 $a_{ij},b_{ij}$ 由标定条件 $Y_{ij}(c_*)=B_{ij}$ 唯一确定，$c_*=C\cos((\theta_{804}-\theta_{724})\gamma_{11661})$。[参考矩阵标定](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L38-L86)
+
+**`ARGUED`** 置 $H=YY^\dagger/(0.01401)^2$，写特征多项式为 $p(t)=t^3-e_1t^2+e_2t-e_3$。当最大本征值 $t$ 为正且是单根时，其谱投影的前两个对角元就是所求的两个概率，均由 $[(H^2)_{ii}+(t-e_1)H_{ii}+e_3/t]/p'(t)$ 给出。表中的多项式以 $T_j(x)=\cos(j\phi)$ 为基底，其中 $x=\cos\phi$。
+
+**`CERT`** 取精确的十进制端点 $(a,b)=(11282.45619319082459115659611507693504937,\,11282.45619319082459115659611507693504938)$。Python-flint 0.9.0 在 256 位精度下核验 `acb.zeta_zero(11661)` 的虚部严格落在 $(a,b)$ 内，并用 `arb.zeta_nzeros` 在两端求得正纵坐标累计计数 $N(a)=11660$、$N(b)=11661$。计数包含解析重数，故区间内的零点为单根。模型误差界以上述精确参数为输入，适用于 $[a,b]$ 内任一标定高度。所引存档复算使用按序号求得的零点包围。复算全区间时，在构造参考矩阵之前，将 `singlet(11661)` 内的高度换成包住 $[a,b]$ 的 Arb 区间，并固定文中给出的估计式系数。概率计算将 $x\in[-1,1]$ 等分为 1024 段，在每段核验 $p(0.85)<0<p(1.15)$、$p'>0$ 于 $[0.85,1.15]$ 及 $p''(0.85)>0$，从而隔离出单重的正最大本征值。每段中点包围残差和一阶导数，整段包围二阶导数，给出表中的误差界。[钉版模型的标定高度](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L13-L17) · [谱投影与最大本征值检查](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-two-ckm-probabilities.py#L37-L58) · [按序号标定的谐波与四相位复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
+
+**`ARGUED`** 若允许相位圆上的任意概率律，在 $\phi=k\pi/3$（$k=0,1,2,3$）四点取基础权重 $1,2,2,1$，按 $k$ 的奇偶分组并分别归一。两种制备都给出 $m_1=m_2=0$。对每项概率，只用头两个均值的估计器至少在一种制备上的误差达到平均概率差的绝对值之半。**`CERT`** 以同一标定区间为输入，在这四个相位做 Arb 区间计算，上夸克和粲夸克的绝对半差分别超过 $2.2379\times10^{-12}$ 和 $3.9600\times10^{-12}$。**`OPEN`** 限制到筛选后的 ζ 零点时，锐下界仍待确定。
+
+**`MODEL`** 读取带符号的 Jarlskog 不变量 $J$ 时，在参考分支 $e^{i\beta/3}$ 上取内禀味角 $\beta=\arccos c$，由按 $j\beta$ 标定的读头给出 $s_j=\mathbb E_\nu\sin(j\beta)$。测量 $m_j$ 时第一臂转过 $j\phi$。
+
+**`ARGUED`** 采用从 $1$ 开始的下标，在上述上型夸克质量基底中分解 $H=V\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)V^\dagger$。当 $V$ 为酉矩阵且实本征值满足 $\lambda_1<\lambda_2<\lambda_3$ 时，按 CKM 四元乘积 $J=\operatorname{Im}(V_{12}V_{23}\overline{V_{13}V_{22}})$ 的约定，得到
+
+$$
+J=\frac{\operatorname{Im}(H_{12}H_{23}H_{31})}{(\lambda_2-\lambda_1)(\lambda_3-\lambda_1)(\lambda_3-\lambda_2)}.
+$$
+
+按从 $1$ 开始的下标改写冻结的循环恒等式 `down_cycle_im`，再除以正的 Vandermonde 乘积，即得上式。分母是 $p$ 的判别式的正平方根。反转循环方向会共轭乘积，使虚部变号。将味分支取共轭也会使 $J$ 变号。在参考矩阵上，分子等于 $\sin\beta\,Q(c)$，其中 $\deg Q\le3$。提取 $\sin\beta$ 后，利用 $\sin\beta\,U_{j-1}(\cos\beta)=\sin(j\beta)$ 构造估计式。[冻结的循环恒等式](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Gauge/KobayashiMaskawaJarlskogRigidity.lean#L483-L485) · [参考读出的符号约定](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L48-L64)
+
+**`CERT`** 以同一标定区间为输入，Arb 将 $c\in[-1,1]$ 等分为 1024 段，在每段上验证 $p$ 的判别式为正，并包围提取 $\sin\beta$ 后的残差。在精确读数下，用 $(1573280984609831s_1+214106105710785s_2-2451200400255s_3)/10^{19}$ 估计 $\mathbb E_\nu J$ 的绝对误差小于 $6.11\times10^{-9}$。[按序号标定的带符号读数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
