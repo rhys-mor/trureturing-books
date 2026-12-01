@@ -134,6 +134,40 @@ h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
 $$
 以 $v(\theta)$ 的正倍数为斜率可得正间距。若一条使四点间距最大的斜率的反向落在任一区间内，所有端点与它的反向夹角至多为 $2\epsilon<\pi/2$，四个得分差便都为负。因此实际最小值都由区间端点给出。对允许的斜率和四点凸包交换最大最小值，再用 $|d_x|/a+|d_y|/b\le1$，即得上式。对每条报告线按此选择混合比例并报告一个均值时，准确误差条件为 $\delta<D_Q\min_{\theta\in T}h(\theta)$。等号时，取到最小值的报告线允许两条折线共报。例若 $\epsilon=0$ 且 $D=\pi/2$，归一化阈值为 $1/4$。 [端点最小化、最优性及等号判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
 
+<a id="ou-fold-clipped-margin-equality"></a>
+
+**折线角度带何时提高阈值（手工推导）。** 记 $H=\min_T h$、$H_0=\cos\epsilon/(2\sqrt5)$ 和 $\alpha_0=\arctan 2$。在上述角度域中，$H\ge H_0$，且
+$$
+H=H_0
+\quad\Longleftrightarrow\quad
+u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
+$$
+对报告方向 $w=v(\theta)$，沿 $w$ 取允许的最大斜率即可得到 $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$。柯西不等式取等时，$\theta$ 为 $\alpha_0$ 或其关于 $\pi/2$ 的镜像。以 $\theta=\alpha_0$ 为例，两项界同时取等要求凸包包含 $\cos\epsilon\,v(\alpha_0)$。两个裁剪区间须各贡献一个相反端点，平均后才得到该点。由于正带的两个边界都早于负带的反向代表，可把左端点放在正带、右端点放在反向负带。这恰好给出上面的两个条件。若条件失败，$h$ 在紧区间 $T$ 上取到严格较大的最小值。
+
+对固定报告角，$C_\theta$ 是两个端点线段的平均和，可退化为线段或点。它在上半平面内，赋权范数的最小值出现在边界上。逐边只需比较端点和与 $ax_x=\pm bx_y$ 的交点。若给定角度数据的正弦和余弦均为实代数数，则按裁剪端点切换分段，代入 $t=\tan(\theta/2)$。每一候选值都是分子与分母次数至多为四的有理函数。由可行分段的边界和驻点即可得到全局最小值，驻点方程次数至多为六。 [取等条件、分段与退化情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
+
+<a id="ou-fold-touching-bands-margin"></a>
+
+**两条线带相接时的闭式阈值（手工推导）。** 当 $D=\pi/2$ 时，令 $\ell=\pi/2-u>0$、$\beta=\arctan(b/a)=\arctan(1/2)$。在 $0\le\epsilon<G/2$ 下，统一得分条件仍是 $\delta<D_QH$，其中
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon,\ell-\epsilon,\beta\}\bigr),&\ell>\epsilon.
+\end{cases}
+$$
+由反射对称，可取报告角 $\theta=\pi/2+s$、$0\le s\le\epsilon$。两弧在 $\pi/2$ 两侧截出的长度分别为 $\min(\ell,\epsilon-s)$ 和 $\min(\ell,\epsilon+s)$。若 $\ell\le\epsilon$，两长度在 $s=0$ 同时取到 $\ell$，端点平均的纵坐标给出精确阈值。若 $\ell>\epsilon$，在右弧尚未裁到 $\ell$ 时，端点平均为 $\cos\epsilon(-\sin s,\cos s)$。直到 $s=\beta$，纵坐标仍决定赋权范数。越过该角度后，令 $t=\tan((\epsilon+s)/2)$，用斜率 $b(-t,1)/(1+(b/a)t)$ 给出递增的下界，并在 $s=\beta$ 与原界接合。右弧裁到 $\ell$ 后保持原长，左弧继续缩短，两弧凸包之和随之缩小，最小范数只增不减。 [闭式推导与各分界情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301072477)
+
+<a id="ou-fold-overlap-vertical-margin"></a>
+
+**两条线带重叠时，纵向读数何时决定阈值？（手工推导）** 当 $D\ge\pi/2$，令 $w=D-\pi/2$。两条线带相对于 $\pi/2$ 的偏差分别在 $[-\ell,w]$ 与 $[-w,\ell]$ 内。设 $B=\min(\ell,w+2\epsilon)$、$L=\min(\ell,2\epsilon)$、$K=\min(\ell,\max(0,2\epsilon-\ell))$。同一报告容许的两偏差相差至多 $2\epsilon$。余弦在偏差域内严格凹，所以两种最小纵坐标分别由同侧的一对 $(-B,-w)$ 和异侧的一对 $(-L,K)$ 给出，也可同时反射两对。
+$$
+Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
+H\ge b\min(Y_s,Y_o).
+$$
+当 $Y_s\le Y_o$ 且 $(B+w)/2\le\beta$，或 $Y_o\le Y_s$ 且 $(L-K)/2\le\beta$，下界取等。前一条件检验同侧点对，后一条件检验异侧点对。两种纵坐标打平时，共用同一报告的混合仍无法把横坐标的绝对值降到异侧点对以下。特别地，$\ell\le\beta$ 时，$\delta<D_Q b\min(Y_s,Y_o)$ 是精确判别阈值。这里的 $D_Q$ 沿用同一素数平滑窗。 [端点最小值、取等及混合情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
+
+**裁剪决定的剩余情形（手工推导）。** 若整圆阈值与纵向下界都未取等，恰有 $\ell<\beta+\epsilon$、$2\epsilon<\ell+w$、$B+w>2\beta$。最不利的报告可取在距 $\pi/2$ 为 $r_*=\ell-\epsilon$ 的位置，此时外端点刚进入报告角域。令 $\phi_*=(\ell+w)/2-\epsilon$，则 $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$。在此之前，最优混合得分随报告偏离而不增。越过此点，两段可行弧都收缩，最小赋权范数不降。合并三个情形，可直接用 $\delta<D_QH$ 判别这两条线带。 [闭式阈值、匹配见证与边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189)
+
 **保留完整记录时的分辨率。** `ARGUED` 在这对固定时滞中，令 $C$ 表示比较器比特。已知 $C=i$ 后，完整记录 $X$ 的条件律记为 $K_i$，可以保留原始分数和独立抽到的零点标签。只要各路线共用比较器标定、谱样本律与接受方式，路线就只通过点击概率 $p$ 进入记录，给出 $P_p=(1-p)K_0+pK_1$。
 
 以点击概率 $q\in(0,1)$ 为参考，记 $w(X)=\Pr_q(C=1\mid X)$。贝叶斯公式给出似然比 $dP_p/dP_q=1+(p-q)(w-q)/(q(1-q))$。卡方散度 $\chi^2(P_p\Vert P_q)=\mathbb E_q[(dP_p/dP_q-1)^2]$ 等于 $(p-q)^2\operatorname{Var}_q(w)/[q^2(1-q)^2]$。 根据全方差公式，卡方散度至多为 $(p-q)^2/[q(1-q)]$。对于 $p\ne q$，当且仅当完整记录几乎处处确定原来的比较器比特时取等。若记录保留原得分 $S\in[-1,1]$，其两个条件均值之差为 $D_Q$。将得分中心化后与似然比差作柯西–施瓦茨估计，再用 $\operatorname{Var}_q(S)\le1$，所以 $D_Q^2(p-q)^2\le\chi^2(P_p\Vert P_q)$。
