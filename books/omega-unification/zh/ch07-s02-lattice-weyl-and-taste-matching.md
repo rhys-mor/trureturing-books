@@ -90,7 +90,9 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 连续色群同态 $SU(2)\to SU(3)$ 恰有两个非平凡共轭类。对于像为 $SO(3)$ 的自旋一表示，在 $2^3$ 空间环面上存在固定的色场，其和乐不可约，小面偏差可任意小而非零，并有一条有隙弱场闭路的行列式和乐为 $-1$。该闭路的弱场小面偏差较大。[自旋一色表示与弱场的奇绕数交叉](appendix-a-periodic-wilson-holonomy.md#ou-spin-one-colour-obstruction)
 
-周期时间的输运符号记录一个整数的奇偶性。固定一条连续可微的静态空间链闭路，要求沿路的时间零模块 $B(s)$ 处处可逆，时间链保持恒等。让时间自旋扭角 $\phi$ 绕行一周。对任意有限时间格长，取参数环面定向 $ds\wedge d\phi$ 及下文的迹归一化，Wilson 正谱丛的 Chern 数为 $c=\operatorname{wind}_s\det B(s)$，周期时间 Kato 输运的符号为 $(-1)^c$。色场、弱场等空间联络可在这条有隙闭路上同时取非阿贝尔值。[自旋扭角环面与行列式绕数](appendix-a-periodic-wilson-holonomy.md#ou-temporal-spin-twist-chern)
+周期时间的输运符号记录一个整数的奇偶性。固定一条连续可微的静态空间链闭路，要求沿路的时间零模块 $B(s)$ 处处可逆，时间链保持恒等。让时间自旋扭角 $\phi$ 绕行一周。对任意有限时间格长，取参数环面定向 $ds\wedge d\phi$ 以及附录所用的迹归一化，Wilson 正谱丛的 Chern 数为 $c=\operatorname{wind}_s\det B(s)$，周期时间 Kato 输运的符号为 $(-1)^c$。色场、弱场等空间联络可在这条有隙闭路上同时取非阿贝尔值。[自旋扭角环面与行列式绕数](appendix-a-periodic-wilson-holonomy.md#ou-temporal-spin-twist-chern)
+
+对质量 $-1$ 的 Wilson 参考核取周期自旋和恒等时间链。若沿闭路的 $W$ 表示空间小面偏差满足 $\sup_s\sum_{i<j}e_{ij}(s)<1/5$，则有限静态指标给出 $c=\nu_W=4\nu_E$，其中 $e_{ij}(s)$ 是各平面方向的最大偏差。每个小面的偏差严格小于 $1/15$ 就足够，允许色、弱和超荷场同时具有曲率。该静态小方格域的每个连通分支都有规范等变的平行相位。[静态小方格域上的指标](appendix-a-periodic-wilson-holonomy.md#ou-bare-static-wilson-index)
 
 在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
 $$
