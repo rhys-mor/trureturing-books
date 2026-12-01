@@ -63,6 +63,7 @@
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
   - [A.2 Exact Shell Projection on Nine Integer Sites](appendix-a-shell-projection.md)
   - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
+  - [Determinant holonomy of the periodic-time Wilson reference](appendix-a-periodic-wilson-holonomy.md)
   - [A wall-site source on the nineteen-site Gaussian shell](appendix-a-gaussian-wall-source.md)
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
   - [Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)

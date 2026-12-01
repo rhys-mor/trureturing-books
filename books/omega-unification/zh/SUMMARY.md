@@ -63,6 +63,7 @@
 - [附录 A 复算仓库结构、核心脚本与证书索引](appendix-a.md)
   - [A.2 九个整数壳站点上的精确投影](appendix-a-shell-projection.md)
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
+  - [周期时间 Wilson 参考核的行列式和乐](appendix-a-periodic-wilson-holonomy.md)
   - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
