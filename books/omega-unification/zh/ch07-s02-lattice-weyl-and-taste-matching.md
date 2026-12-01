@@ -96,6 +96,40 @@ $$
 
 更一般地，对有限整数电荷多重集，若每个 $d>0$ 与 $-d$ 的重数相等，则由自旋荷共轭，所有有隙场上减去自由值后的站点荷密度均为零。若存在未配对电荷，令 $d_*$ 为未配对电荷中最大的绝对值。奇阶矩除以 $d_*^p$ 趋于 $M_{d_*}-M_{-d_*}\ne0$。同一条正弦方向因此在每个充分细的周期格上都能给出任意接近自由场的非零密度。[细格证明与电荷分类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300994914)
 
+`ARGUED` **将局域测度问题归结到普通行列式截面。** 假设在整个弱场真空分支上，整代 Wilson 正谱行列式有普通光滑单位截面，其 Kato 流为 $a$。对定义表示范数为一的链切向量 $\delta U_e=X_e U_e$，设 $|a_e|\le C_0$、$|D_fa_e|\le C_1e^{-\mu d(e,f)}$，各常数与体积无关。则存在对各站点独立规范变换等变的截面，满足
+$$
+ |j_e|\le 5C_0/2+3,\qquad |D_fj_e|\le C_1e^{-\mu d(e,f)} .
+$$
+Q2 仍须在整个分支上构造具有这些局域性质的普通行列式相位。正谱向量丛的高阶 Chern 类影响整个向量丛的标架障碍。
+
+在整个紧站点群 $K=G^\Gamma$ 上对 $a$ 作 Haar 平均得 $\bar a$。对固定 $g$，沿单位元到 $g$ 的路径可将比值 $g^{-1}s(gU)/s(U)$ 同伦到一，故 $g^*a-a$ 为恰当形式。其平均 $\bar a-a$ 闭且沿每条环路积分为零，故等于某个光滑实函数的 $dH$。截面 $s'=e^{iH}s$ 的流为 $\bar a$。规范拉回只用固定端点矩阵对各链生成元作共轭，故 Haar 平均保持所有分离导数界。比值 $s'(gU)/(g s'(U))$ 对场的微分为零。由于 $\det C:G\to U(1)$ 的核半单，该比值是特征标 $\prod_x\det C(g_x)^{k_x}$。
+
+对 $Z=\operatorname{diag}(2iI_3,-3iI_2)$ 记其在站点 $x$ 的规范变分为 $\mathcal V_x$。微分得到
+$$
+ \bar a(\mathcal V_x)=-i\operatorname{Tr}(P\,dW(Z)_x)+6k_x .
+$$
+在自由场处，每个站点上的自旋偏迹为物质空间恒等算子的两倍，且 $\operatorname{Tr}dW(Z)=0$。故 $b_e=\bar a_e(1;Z)/6$ 是散度为 $k_x$ 的实边流，满足 $|b_e|\le C_0/2$。存在同散度的整数边流 $q$，满足 $\lfloor b_e\rfloor\le q_e\le\lceil b_e\rceil$。事实上，只要还有非整数边，它们就必含无向环，否则叶节点的散度不为整数。沿此环推送环流，直到有边达到整数，再重复即可。截面 $s'\prod_e\det C(U_e)^{-q_e}$ 对完整站点群等变。新增的流系数为 $iq_e\operatorname{tr}_C X_e$，大小至多 $3(C_0/2+1)$ 且与场无关。若原流在真空分支上平移协变，则 $b$ 平移不变且散度为零，可直接用平均后的流。
+
+在任一平移不变且常中心圆在行列式上作用平凡的分支，对参考场 $U_*$ 的所有平移取 $\bar a_e(T_yU_*;Z)/6$ 的平均。由常中心作用平凡，平移后的站点矩平均为零，故仍得到上述有界实边流和相同证明。对任意固定光滑背景，经过其充分细的采样的分支满足这些条件。沿连续路径平移其联络，采样后得到一致弱的路径，端点至多差一个站点规范变换。[独立站点平均、整数边流与 Q2 的局域界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302778374)
+
+只须先在某个固定正格面阈值之下构造普通相位。固定 $0<\epsilon<s<1/5$，假设所需各细分周期体积在 $S<\epsilon$ 上有一致局域测度。选择固定的完整四轴加倍循环次数 $m$，使 $(1773/2500)^m s<\epsilon$。所得细分映射 $F$ 将 $S<s$ 送入该域并保持自由场，因此在两端均限于真空分支时结论仍成立。每次细分先加入常 $\gamma_5$ 重块的体积元（站点空间的两个自旋副本），形变其严格正实部的内因子，再作副本旋转得到加倍场，随后用主对数插值构造横向规范链。将后代站点按原始站点分组，沿途算子的隙至少为 $\min(1,\sqrt{1-5s})$，对复制后的站点群等变，且作用范围与所需导数均有界。
+
+用 $F$ 拉回较弱场域上的截面，反向作行列式 Kato 传输并移除固定的重块体积元。各段对流的修正至多差一个路径方向的符号，等于
+$$
+ -i\int_0^1\operatorname{Tr}P(t)[\partial_tP(t),D_eP(t)]\,dt .
+$$
+由有限程与谱隙界，积分围道上的预解式核具有共同的指数衰减界。将 $\partial_tH$ 分成局部项并对围道投影求导。对流有贡献的迹经过 $e$ 邻域的支集；再对 $f$ 求导后还必须经过 $f$ 邻域的支集。保留一部分指数衰减后，对所有中间站点求和只引入体积无关常数，因为在周期四维网格上，对 $\eta>0$ 有 $\sup_x\sum_y e^{-\eta d(x,y)}$ 一致有界。局部混合插入仅在两站点距离有界时同时标记两者。由此得到的值界与分离导数界可通过固定有限步传递。每条细链只使用原始边的有界邻域，每条原始边影响的后代链数也有界，故链式法则保持拉回目标流的相应估计。因此 $S<\epsilon$ 上的一致局域测度可推广至 $S<s$，常数依赖于两个阈值。[固定正阈值之间的局域传递](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886961)
+
+普通相位还有一个只涉及曲率和环路和乐的充分判据。记 $i:X\hookrightarrow M=G^{\mathcal E}$ 为弱场真空域到全链乘积的包含映射。设实 Kato 曲率可延拓为 $M$ 上光滑闭形式 $\widetilde F$，在所有二维循环上的周期均为零，并有一致估计 $|\widetilde F_{ef}|\le Ce^{-\lambda d(e,f)}$、$|D_h\widetilde F_{ef}|\le Ce^{-\lambda\tau(e,f,h)}$，其中 $\tau$ 为连接相应支集的最短树长。还要求每个在 $M$ 中为二链 $\Sigma$ 之边界的 $X$ 中循环 $c$，满足 $\mathrm{Hol}_\nabla(c)=\exp(-i\int_\Sigma\widetilde F)$。
+
+在 $M$ 的独立**链**左平移上作 Haar 平均。取 $g_e$ 的有界可测对数 $Z_e$，令 $g_t=(e^{tZ_e})_e$、$V_Z(U)_e=Z_eU_e$。由 Cartan 公式，
+$$
+ B=\int_M\int_0^1 L_{g_t}^*\iota_{V_Z}\widetilde F\,dt\,dg,\qquad dB=\overline F-\widetilde F,\qquad \overline F=\int_M L_g^*\widetilde F\,dg .
+$$
+对缩并的链求和后，二点指数界给出 $B_e$ 的值界。分离导数对树长指数求和后仍有指数为 $\lambda/2$ 的二点界。由周期假设，$\widetilde F$ 恰当；平均其任意原始形式可知 $\overline F$ 有左不变原始形式。在不变一形式上，李代数微分由括号给出。不同边的因子对易，故只余单边项。在每个固定李代数副本上，对核的补空间取此微分的逆，得到 $\overline F$ 的有界单边原始形式 $\beta$。于是 $a_0=\beta-B$ 是 $\widetilde F$ 的一致局域原始形式。
+
+由填充假设，$X$ 上的平坦差特征标 $\mathrm{Hol}_\nabla(c)\exp(i\int_c a_0)$ 经过 $i_*H_1(X;\mathbb Z)\subset H_1(M;\mathbb Z)=\mathbb Z^{\mathcal E}$ 分解。在 Smith 坐标下取圆群的根即可将它延拓至整个自由格。其逆特征标可由 $\sum_e b_e\,d\arg\det C(U_e)$ 的积分表示，其中在原边基中选取相位可令各 $|b_e|\le1/2$。把此有界单边形式加到 $a_0$ 后即有全部所需周期；对所得平坦联络作平行传输给出普通截面，再用上文各**站点**独立的平均即得规范等变截面。整个弱场分支上具有上述一致估计与填充和乐的闭延拓仍待构造。[曲率延拓与和乐判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303243238)
+
 **物理电弱子群上单代行列式的局部相位。** 在边长 $L$ 足够大的周期四维立方格上，记 $H=\{(\zeta I_3,V):\zeta^3\det V=1\}\simeq U(2)$，同构为 $(\zeta I_3,V)\mapsto\zeta V$。其乘积覆盖为
 $$
  (t,S)\longmapsto(t^2 I_3,t^{-3}S),\qquad \ker=\{(1,I),(-1,-I)\}.
@@ -232,6 +266,29 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 对质量 $-1$ 的 Wilson 参考核取周期自旋和恒等时间链。在 $2^3\times2$ 格上，静态空间场的一条有隙闭路使整代行列式线的 Kato 和乐为 $-1$。闭路所围闭隙点的最大弱方格偏差为 $15/16$。因此，整个有隙静态域上不存在全局平行单位截面。在有限矩形空间环面上取周期自旋和恒等时间链。若 $W$ 表示中三个空间平面各自的最大方格偏差之和严格小于 $1/5$，则静态域的每个连通分支都有规范等变的 Kato 平行单位截面。每个空间方格在 $W$ 表示中的偏差严格小于 $1/15$ 即可满足该条件。[周期时间的有隙闭路](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296215323) · [静态小方格域的平行相位](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299681255)
 
 上文的方格标架坐标域在周期自旋条件下允许时间—空间混合方格有曲率，并给出体积一致的局域测度。能否把体积一致的局域性推广到自由轨道的一个全维邻域或整个小方格域，仍是开放问题。
+
+`ARGUED` **完整物理群的一般物质表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，厄米 Wilson 核 $H_{-1,R}$ 取质量 $-1$。当且仅当下列条件成立，才存在一个依赖于表示且与体积无关的正的方格缺陷阈值，使任意体积在此阈值下的每个扇区上，正谱子空间 $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ 的行列式线丛都有光滑、对站点规范群等变的单位截面
+
+$$
+ \det R=1,\qquad \operatorname{Tr}\!\left(dR(X)^3\right)=0
+ \quad (X\in\mathfrak g).
+$$
+
+记有限四维周期格为 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，对应平坦欧氏四维环面 $T_\Lambda=\mathbb R^4/\Lambda$。Wilson 参数取 $1$，核取周期自旋边界，也允许沿 $\Lambda$ 采用各物质分量共用的固定标量边界特征标。扇区指容许链场域的连通分支，方格缺陷取算子范数。一个充分的条件是 $S_E<1/(5L)$，其中 $S_E$ 为定义表示 $E=C\oplus V$ 中六个坐标平面各自的方格最大缺陷之和，$S_R$ 为表示 $R$ 中的相应和。$L\ge1$ 为 $R$ 的各不可约成分出现在 $E,E^*$ 张量积中所需因子数的共同上界。由忠实性与 Peter–Weyl 定理，这样的 $L$ 存在。
+
+沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+为看清三次条件的整数信息，令 $u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$。色块的行列式映射给出底为 $BU(1)$、纤维为 $BSU(3)\times BSU(2)$ 的纤维化。$b,c,d$ 的单项式限制到纤维后构成整系数基，由 Leray–Hirsch 定理得到 $H^*(BG;\mathbb Z)=\mathbb Z[u,b,c,d]$。在 $c_1(R)=0$ 时，三次迹消失推出 $c_3(R)=0$。写 $c_2(R)=A u^2+B b+C' c$。由 Cartan 公式及模二恒等式 $\operatorname{Sq}^2c_i=c_1c_i+(i-1)c_{i+1}$，$\operatorname{Sq}^2$ 将 $u^2,b,c$ 分别送到 $0,ub+d,uc$，在 $c_2(R)$ 上的值为 $c_1(R)c_2(R)+c_3(R)=0$。[Joe Davighi、Ben Gripaios 与 Nakarin Lohitsiri，*Global anomalies in the Standard Model(s) and Beyond*，arXiv:1910.11277v3，第 3 节式 (3.16) 与第 4.3 节式 (4.32)](https://arxiv.org/pdf/1910.11277v3)
+
+由各单项式独立，$B,C'$ 均为偶数。三个实表示的复化 $C\oplus C^*$、$V\oplus V^*$、$\det C\oplus(\det C)^*$ 的第二 Chern 类分别为 $2b-u^2$、$2c-u^2$、$-u^2$。取它们的整数虚组合并加上平凡表示，即可在秩及六次以内的 Chern 特征上匹配 $R$。由奇偶性，Atiyah–Hirzebruch 谱序列退化，因此复 $K^0(BG)$ 的骨架滤过在这些次数的分次商均无挠。逐次利用各商可知，上述差属于至少八次滤过。因此在维数至多六的测试空间上，任意 $G$ 丛的 $R$ 类在整数 $K$ 理论中等于某个虚实丛的复化。
+
+逐项展开张量积之差得 $\|R(g)-I\|\le L\|E(g)-I\|$，曲率也有相同的微分上界。四轴细分的副本旋转直接作用于 $R$ 空间上的酉移位，保持各坐标平面的方格交换子界，故旋转途中仍有 $5S_R<1$。随后的链场插值在 $E$ 中取相对链矩阵的主对数。小本征角界保证主对数的总迹为零，插值沿 $G$ 中的链进行，再对这些链施加 $R$。横向方格估计在整个插值中保持 $S_E<1/(5L)$，故 $5S_R\le5LS_E<1$。完整四轴细分会收缩 $S_E$，反复进行，直至每个定义表示方格的缺陷不超过 $\epsilon$，且 $\epsilon\le10^{-15}$、$180\cdot10^9L\epsilon<1$。[一般表示的四轴细分同伦](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301986828) · [副本旋转与横向估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300243160)
+
+立方胞投影保留三秩与二秩的分解。锚点的极分解标架将站点的联合定向体积送到彼此接近的行列式单位向量。取顶点权重平方加权和并归一化，得到单位截面 $d$。在格边上只有两个端点有贡献，边传输的行列式为一，故两端平行标架给出同一体积，$d$ 沿每条格边平行。写 $\nabla^0_{\det}d=\omega d$，从两个块分别减去 $\omega I/5$。所得 $G$ 联络保留全部边传输，在 $R$ 中每面曲率乘面积至多为 $6\cdot10^9L\epsilon$。滑向任意精细的真实采样时，始终有 $5S_R\le180\cdot10^9L\epsilon<1$。
+
+记 $X$ 为弱场空间，将站点群 $K=G^\Gamma$ 分块对角嵌入 $P=SU(5|\Gamma|)$，在 $P$ 上以左乘自由作用。取 $(X\times P)/K$ 的有限 CW 模型的二维骨架 $Z$，重建的 $G$ 丛以 $Z\times T_\Lambda$ 为底，底空间维数至多为六。紧参数 Wilson 比较在 $K^0(Z)$ 中将相对质量指标与连续族指标识别起来。对斜周期格，将矩形覆盖上的同伦限制于不变子空间。周期自旋边界下，实系数类给出的四元数手性指标有平凡复行列式。细分时添入的重副本和质量比较的正质量端点都可变形至常值手性块，其正谱行列式由各站两份 $R$ 纤维的行列式给出，因 $\det R=1$ 而平凡。因此这些辅助块保留原来的行列式线丛。限制到 $Z$ 能检测整系数第一 Chern 类，故该类在 $Z$ 上消失即给出整个商上的单位截面。将其圆值相位提升并在单连通的 $P$ 上取 Haar 平均，便在 $X$ 上得到光滑等变单位截面。整代表示 $W=E\oplus(\Lambda^2E)^*$ 的构造采用相同的质量比较与下降，在按 $W$ 计量的较宽域 $S_W<1/5$ 上成立。[整代表示、紧参数质量比较与等变下降](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+反过来，自由场的常规范群在行列式上按 $(\det R)^{2|\Gamma|}$ 作用，连通群的非平凡特征标在取此正整数次幂后仍非平凡。若三次迹非零，选取整数环面方向，记电荷 $q$ 的重数为 $M_q$，使其满足 $\sum M_q q^3\ne0$。取参数二维环面与单位平坦四维环面 $\mathbb R^4/\mathbb Z^4$ 的乘积，在后者取周期自旋边界。取第一 Chern 类为 $h=ds_0\,dx_0+ds_1\,dx_1+dx_2\,dx_3$ 的线丛，各一次形式按整系数归一化。该丛在每个固定站点的参数空间上限制为平凡丛。对其光滑联络作步长 $a=1/N$ 的边采样，得到任意细的真实规范链族，方格误差为 $O(N^{-2})$。平坦纤维上 $\widehat A=1$，由族指标定理的上同调公式与 Wilson 质量比较，正谱行列式第一 Chern 数的绝对值为 $|\int\sum M_q(qh)^3/6|=|\sum M_q q^3|$。在上述磁通扇区上，每个充分细的网格均有这一障碍。[表示判据与磁通环面检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301986828) · [M. F. Atiyah 与 I. M. Singer，*The Index of Elliptic Operators: IV*，*Annals of Mathematics* 第 93 卷（1971 年），第 3 节分析族指标与拓扑族指标的比较](https://doi.org/10.2307/1970756)
 
 在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
 $$
