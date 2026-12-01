@@ -191,6 +191,32 @@ $$
 
 一个具体背景由常值有理色链和弱链给出。令 $w=1/128$、$a=(1-w^2)/(1+w^2)$、$b=2w/(1+w^2)$、$q=a+ib$。约定 $R_{ij}$ 是上非对角元为 $b$ 的实平面转动，$T_{ij}$ 是两个非对角元均为 $ib$ 的酉分块，两者分块对角元均为 $a$。取色链 $(\operatorname{diag}(q,1,\bar q),R_{12},R_{23},I)$ 与弱链 $(\operatorname{diag}(q,\bar q),R_{12},T_{12},I)$。在高斯有理数上，两方格的同时交换方程组秩分别为 $8$ 和 $3$；方格迹非零，故射影稳定子平凡。此处 $S<6/1024$，对每个 $L$ 所有链均可在固定半径内独立扰动。常数依赖于标架的管邻域。跨过含自由轨道在内的标架退化处，以及由动力学选出该区域，仍待解决。 [开集、有限修正的导数与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301574729) · [阿贝尔重建定理](https://arxiv.org/pdf/hep-lat/9811032)
 
+### 希格斯标架的截面与仅依赖边的下降判据 {#ou-higgs-frame-wilson-section}
+
+`MODEL` 在四坐标有限周期格上取一份质量 $-1$ 的标准四方向 Wilson 自旋块，所有物质分块共用平坦自旋边界符号 $\pm1$。取规范群 $G=S(U(3)\times U(2))$、定义表示 $E=C\oplus V$ 与物质表示 $W=E\oplus(\Lambda^2E)^*$。每站给定一个非零的弱基本表示希格斯双重态，记其单位方向为 $n_i$。以 $g>0$ 记输入场的 Wilson 绝对谱隙下界。Wilson 算子与希格斯作用在 Wilson 物理边上共用弱输运 $V_{ij}$，它把站 $j$ 输运到站 $i$。在这些边上取 $\delta=\max|n_i-V_{ij}n_j|$。
+
+`ARGUED` 若 $4\delta<g$，在边与希格斯场对的空间上，正谱行列式线有光滑的规范等变单位截面，正谱秩为偶数。将 $e_1$ 送至 $n_i$ 的唯一 $S_i\in SU(2)$ 对齐各站标架。在这些标架中置 $z=V'_{ij}e_1$、$D=\operatorname{diag}(1,\det V'_{ij})$，令 $K(z)\in SU(2)$ 将 $e_1$ 送至 $z$。于是 $V'_{ij}=K(z)D$。保持色边 $C_{ij}$，弱边取插值 $\exp(t\log K(z))D$。剩余群在对齐后的弱标架上按 $\operatorname{diag}(1,\det V_i)$ 作用，这条插值等变。$W$ 中仅弱双重态与色弱张量的对偶发生变化，各方向跃迁项距输入至多 $\delta$，故谱隙至少为 $g-4\delta$。在 $t=0$ 处，$E=\mathbf1\oplus F$，其中 $F=C\oplus(\det C)^{-1}$、$\det F=1$。$F\oplus F^*$ 与 $F$ 的中间外幂都有不变实结构。四元数型旋量给出典范的辛行列式体积，沿 $t$ 作 Kato 输运并回到原站标架即得截面。[希格斯标架插值与有限测度联络](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301044735)
+
+`ARGUED` 若只以边为输入，在一个固定的连通周期弱链图上取弱协变 Laplace 算子。要求最低本征值为单重、本征截面逐站非零，且逐站归一化后在 Wilson 边上计算的 $\delta$ 与绝对谱隙下界 $g>0$ 满足 $4\delta<g$。任意共同相位 $z$ 使所得截面乘以 $z^k$，其中
+
+$$
+ k=r_{\mathbf1}+r_{C\otimes L}-r_L-r_C,\qquad L=(\det C)^{-1},
+$$
+
+$r_A$ 是约化背景中系数为 $A$ 的 Wilson 正谱秩。此式来自对齐标架的 $\operatorname{diag}(z,z^{-1})$ 旋转，以及共同实自旋边界符号下的 $r_A=r_{A^*}$。全群中心 $Z(t)=(t^{-2}I_3,t^3I_2)$ 固定所有边，对行列式按 $t^{3k}$ 作用。故 $k=0$ 时，在此仅依赖边的谱域上得到光滑的规范等变单位截面。若 $k\ne0$，稳定子作用使该轨道没有等变单位向量。为构造一个开邻域，取四个 Wilson 方向为图的边，各方向用恒定的对角弱边 $\operatorname{diag}(1,e^{i\alpha_{ij}})$，令第二条线有非平凡的周期输运，并配以平坦色边 $C_{ij}=\operatorname{diag}(e^{-i\alpha_{ij}},1,1)$。平行的第一条线给出单重最低本征截面，$\delta=0$，Wilson 绝对谱隙至少为一。将平坦相位缩至零时，这一下界保持，故各秩等于自由秩且 $k=0$。严格谱条件和各秩在邻域内保持。Laplace 本征截面的选择在格长变化下是否一致空间局域，另需估计。[相位特征与显式有限谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301075999)
+
+`ARGUED` 在同一有限周期 Wilson 格的原始边上，记 $P_{\mu\nu}(x)$ 为从站点 $x$ 出发的 $\mu\nu$ 平面小面。取 $e_{\mu\nu}=\max_x\|I-W(P_{\mu\nu}(x))\|_{\mathrm{op}}$，并对六个平面求和得 $S=\sum_{\mu<\nu}e_{\mu\nu}$。当 $S<1/5$ 时，若从原格到同一对固定光滑丛的细网格取样的比较保持五个电荷块各自的超额秩，则原始边上行列式稳定子作用的指数 $Q=-2r_C+3r_V+4r_{(\Lambda^2C)^*}-r_{(C\otimes V)^*}-6r_{(\det V)^*}$ 为零。在矩形格上，书面比较沿四轴反复二分，保持 $H^2\ge(1-5S)I$，并扣除每个新增重层的自由秩贡献。先在细分所得网格上重构色联络与弱联络，再插入副本并沿这两个联络滑移，得到同一对光滑丛在任意细的等距格上的取样。斜周期情形用有限矩形覆盖及保持谱隙的平坦边界相位比较秩。[中心特征的秩比较，含斜周期](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301151280) · [修正后的四维细分与比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063)
+
+Aoki 等人的光滑数据格点指标定理把足够细的取样上的相对质量指标与连续 Dirac 指标等同。修正后的四维比较计入全部 $81$ 个帽函数重叠项，并在加倍算子的两个非对角块中使用正号且互为伴随的耦合。在正物理质量处，格点块可收缩到 $\gamma_5$，其正谱秩等于自由秩。对于固定负物理质量 $-M$，间距为 $a$ 的取样在无量纲质量 $-1$ 处的谱隙至少为 $\sqrt{1-ca^2}$，当 $a$ 足够小时大于质量改变量 $1-aM$。在平坦自旋环面上，由此可把保持下来的各块超额秩写成 $\int_{T^4}\operatorname{ch}_2(A)$，各块共享同一手征符号。这里 $\operatorname{ch}_2$ 是陈特征的上同调四次分量。[Aoki 等，arXiv:2407.17708v2，§§3–4、定理 3.6–3.7 与引理 4.11](https://arxiv.org/pdf/2407.17708v2) · [帽函数重叠与质量比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063)
+
+在重构网格的每个面上，重构后色与弱因子的总行列式输运为恒等，且曲率通量绝对值小于 $2\pi$。因而逐面通量为零，$c_1(C)+c_1(V)=0$。令 $x_i$ 为五个陈根，$q_i=(-2,-2,-2,3,3)$。极化三次迹得到电荷加权的四次陈特征 $-(\sum_i x_i)(\sum_i q_i x_i)$，其积分为零。各自由秩在 $Q$ 中相消，所以上述秩比较给出 $Q=0$。在前述构造适用处有 $Q=3k$。因此最低本征值单重、本征截面逐站非零且 $4\delta<g$ 时，截面可下降到仅依赖边的谱域。[行列式通量与电荷求和](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301151280)
+
+`MODEL` 在真空模长取一的八层 Regge–Higgs 模型中，以 $T$ 记无量纲的五锚希格斯范数亏损平方均值，以 $w_*>0$ 记单纯形体积分数的一致下界。[五锚仿射作用](appendix-a-regge-stability.md#ou-curved-regge-pell-reflection)
+
+`ARGUED` 对 $R>0$，置 $\eta_R=w_*/[5(15+51R^2)^2]$。若 $T<\eta_R$，则各站希格斯场非零且 $\delta<1/R$。在仿射希格斯场的二次范数多项式上，顶点评值与边差平方泛函的对偶范数平方分别为 $225$ 与 $2520$。因此，若整代超额秩为奇数且绝对谱隙至少为固定的 $g>0$，则 $T\ge\eta_{4/g}$。对于自由秩与零模的界，将物理弱链限制为基本表示的 $SU(2)$ 链，并在 Wilson 与希格斯作用中使用同一组链。在对齐标架中有 $D=I$，而 $SU(2)$ 恒等式 $\|(I-U)e_1\|=\|I-U\|$ 控制整条链的范数缺陷。任取共同的平坦自旋边界符号，自由绝对谱隙都至少为一。取 $R=4$，当 $T<\eta_4$ 时，四方向 Wilson 扰动的范数严格小于一。因此，此块正谱秩偏离自由秩或谱隙闭合都要求 $T\ge w_*/3452805$。在 $\Gamma=\Gamma_c>0$ 且 $\beta=\xi=0$ 时，任一阈值 $T\ge\eta$ 都给出逐位形 Boltzmann 因子上界 $e^{-\Gamma_c\mathcal V T}\le e^{-\Gamma_c\eta\mathcal V}$，其中 $\mathcal V$ 为总四维体积。常值希格斯且 $T=0$ 的位形仍可有范数缺陷等于二的色小面。[单纯形 Gram 矩阵与基本表示 $SU(2)$ 的谱隙和秩界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300991439) · [整代奇数超额秩的势能下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301044735)
+
+### Wilson 参考测度的其他构造与味匹配
+
 空间有曲率时，参考测度也可以严格平行。沿用质量 $-1$ 的整代 Wilson 核，取 $G=S(U(3)\times U(2))$、$W=E_5\oplus(\Lambda^2 E_5)^*$ 和共同实自旋边界，时间方向取反周期。假设 Wilson 核有固定正绝对谱隙，每柱的规范时间绕行为单位元，且所有时间—空间小面平坦。以从零层出发的时间链有序积作规范变换，可将时间链全置为单位元，混合小面平坦随即使空间链逐层相同。记空间移位为 $T_j$，置 $A=\sum_{j=1}^3(1-\operatorname{Re}T_j)$、$S_j=\operatorname{Im}T_j$、$C=i\gamma_5\gamma_t$。时间周期为 $N_t$ 时，动量 $p=(2m+1)\pi/N_t$ 的核满足
 
 $$
