@@ -33,7 +33,7 @@
 
 - [Chapter 7 Universal Spectral Gaps, Site-Variance Cuts, and Three Chiral Generations on a 4D Lattice](ch07-chiral-three-generations.md)
   - [7.2 Lattice Weyl Constructions and Taste Matching](ch07-s02-lattice-weyl-and-taste-matching.md)
-  - [Identifying a matter representation from Cartan windings](ch07-s03-cartan-winding-matter.md)
+  - [7.4 Identifying a matter representation from Cartan windings](ch07-s03-cartan-winding-matter.md)
 - [Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions](ch08-flavor-hierarchy-and-ckm.md)
   - [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md)
 - [Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules](ch09-proton-stability-and-baryon-triality.md)
