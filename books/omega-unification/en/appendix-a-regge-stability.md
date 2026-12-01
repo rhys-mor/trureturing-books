@@ -184,6 +184,35 @@ $$
 
 For $0<\mu^2<12$ the analytically continued free pole $D_0(y_*)=0$ satisfies $y_*=(24+4\mu^2)/(12-\mu^2)>2$. At that pole the forward conformal vertex is $\partial_\sigma D_\sigma(y_*)|_0=2\mu^2M(y_*)=24\mu^2/(12-\mu^2)>0$. This tests one massive mode on the flat identity-connection background. Establishing a physical one-particle state after continuing the interacting lattice theory, its coupling relative to the photon, and the persistence of the same pole at solar-system distances requires additional dynamics. [Chapter 11 affine matter action](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors) · [Pinned action with kinetic, potential and hinge terms](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/破缺希格斯势使有限Regge配分函数出现严格体积阈值.md) · [Exact pole and edge-variation calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296683172)
 
+### Light bending with a positive spin spectrum {#ou-regge-spectrum-lensing}
+
+Work in four-dimensional linearized metric gravity around a static point source. All probes couple universally to the same unscreened conserved-stress vertex, and light follows the metric null cone. Assume a rotation-covariant, ordinarily positive Euclidean curvature covariance, the distributional differential Bianchi identity at both insertions and a positive Lorentzian spin spectrum with the local subtractions of Chapter 10. The massless tensor and scalar pole weights $a,b$ then satisfy $b\ge a/6$ by the transverse-trace inequality. Let $d\rho_2,d\rho_0$ be the positive tensor and scalar measures on $m>0$. Assume that the exterior potentials and the ray integral converge.
+
+For two conserved stresses, the massless tensor exchange has numerator $T:S-\tfrac12\operatorname{tr}T\operatorname{tr}S$. The massive tensor has trace coefficient $1/3$ in place of $1/2$, and the scalar numerator is $\operatorname{tr}T\operatorname{tr}S$. A pair of unit static dust sources therefore has coefficients $1/2,2/3,1$ in those three channels. A unit-energy null ray has zero trace, giving coefficients $1,1,0$ against the same dust. At radius $r>0$ the local contact terms have vanished. In the static weak metric write $g(r)=\Phi'(r)$ for the inward acceleration magnitude and $h(r)=\Phi'(r)+\Psi'(r)$ for the radial derivative governing light bending. With $W(x)=(1+x)e^{-x}$, differentiation of the Yukawa potential $-e^{-mr}/r$ gives, for one common normalization $C>0$,
+
+$$
+\frac{r^2g(r)}{C}=\frac a2+b+
+ \int_{(0,\infty)}W(mr)\left(\tfrac23\,d\rho_2(m)+d\rho_0(m)\right),
+\qquad
+\frac{r^2h(r)}{C}=a+\int_{(0,\infty)}W(mr)\,d\rho_2(m).
+$$
+
+Subtracting cancels the entire massive tensor contribution and gives
+$$
+\frac{r^2}{C}\left(\tfrac32g(r)-h(r)\right)=
+ \tfrac32 b-\tfrac14a+\tfrac32\int_{(0,\infty)}W(mr)\,d\rho_0(m)\ge0 .
+$$
+
+Let $d>0$ be the impact parameter and put $r=\sqrt{d^2+z^2}$ along the unbent ray. The first-order deflection is $\alpha=\int_{\mathbb R}(d/r)h(r)\,dz$. The Einstein inference from the measured acceleration profile is $\alpha_{\rm E}=2\int_{\mathbb R}(d/r)g(r)\,dz$. The pointwise inequality gives $\alpha/\alpha_{\rm E}\le3/4$ for a nonzero denominator. A spectrum supported at zero mass with $a>0,\ b=a/6$ attains equality. Its Euclidean stress numerator is proportional to $T:T-|\operatorname{tr}T|^2/3$, the squared norm of the traceless part on the three-dimensional transverse space. Applying the linear curvature operator at both insertions gives the Bianchi identities, and the Lorentzian tensor and scalar weights are positive. The pure massless pole of the three-to-one edge prescription has $b/a=1/3$, giving $\alpha/\alpha_{\rm E}=3/5$.
+
+For calibration at a single radius $r_0$, set $G_NM=r_0^2g(r_0)$. Since $W'(x)=-xe^{-x}$, the function $r^2g(r)$ is nonincreasing. If $r_0\le d$, the whole ray satisfies $g(r)\le G_NM/r^2$. Integrating the preceding bound on $h$ gives $\alpha\le3G_NM/d$ and hence at most three quarters of the Einstein point-mass deflection $4G_NM/d$.
+
+If $r_0>d$, take one massive tensor of mass $m$ and unit weight. The substitution $z=d\sinh t$ gives $\int_{\mathbb R}e^{-mr}\,dz/r=2K_0(md)$, where $K_\nu$ is the modified Bessel function. Differentiating in $d$ gives $\alpha=2CmK_1(md)$, while $G_NM=2C W(mr_0)/3$. Their comparison with the calibrated Einstein value is
+$$
+\frac{\alpha}{4G_NM/d}=\frac{3md\,K_1(md)}{4W(mr_0)} .
+$$
+Since $K_1(x)\sim\sqrt{\pi/(2x)}e^{-x}$, the ratio diverges as $m\to\infty$ at fixed $r_0>d$. For example, $md=5$ gives a ratio between $0.3751$ and $0.3752$ at $r_0=d$, and between $30.37$ and $30.38$ at $r_0=2d$. A required positive massless pole can be added with $b=a/6$ and $a$ sufficiently small at each fixed mass, by continuity of the ratio. The source strength can be reduced in each example to stay in the linear regime. [Spectral contractions and calibration examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297076849)
+
 ## The critical scale near trivial flat holonomy {#ou-regge-flat-holonomy-critical-scale}
 
 `MODEL` Keep the same fundamental doublet and affine action, and allow an arbitrary fixed flat $SU(2)$ connection on the eight-layer lattice. Its four period matrices commute. Let $r$ be their largest principal eigenangle in $[0,\pi]$ and let $\epsilon=\Gamma-\Gamma_c\ge0$. Keep $\beta=\xi v_*^2$. For the unnormalized $k$-th volume integral $Z_k$, with $k\ge0$ fixed, the uniform two-sided order as $\epsilon+r^4\downarrow0$ is

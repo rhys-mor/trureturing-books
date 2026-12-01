@@ -184,6 +184,35 @@ $$
 
 当 $0<\mu^2<12$ 时，解析延拓的自由极点 $D_0(y_*)=0$ 位于 $y_*=(24+4\mu^2)/(12-\mu^2)>2$。在该极点，前向共形顶点为 $\partial_\sigma D_\sigma(y_*)|_0=2\mu^2M(y_*)=24\mu^2/(12-\mu^2)>0$。这一检验针对平直恒等联络背景上的一个有质量模式。相互作用晶格延拓后是否存在物理单粒子态、它与光子的相对耦合，以及同一极点能否延续到太阳系尺度，都需要进一步的动力学输入。[第 11 章仿射物质作用](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors) · [钉版动能、势能与铰链耦合](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/破缺希格斯势使有限Regge配分函数出现严格体积阈值.md) · [极点与边长变分的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296683172)
 
+### 正自旋谱下的光偏折 {#ou-regge-spectrum-lensing}
+
+考虑四维线性化度量引力中的静态点源。所有探针均通过同一个无屏蔽的守恒应力顶点普适耦合，光沿度量的零锥传播。假设欧氏曲率协方差旋转协变并具有普通正性，在两个插入处均满足分布意义下的微分 Bianchi 恒等式，且具有第 10 章采用的带局域减项的正洛伦兹自旋谱。由横向迹不等式，无质量张量和标量的极点权重 $a,b$ 满足 $b\ge a/6$。记正质量 $m>0$ 上张量与标量的正谱测度为 $d\rho_2,d\rho_0$，并假设源外势及沿光线的积分收敛。
+
+对两个守恒应力，无质量张量交换的分子为 $T:S-\tfrac12\operatorname{tr}T\operatorname{tr}S$。有质量张量的迹系数由 $1/2$ 变为 $1/3$，标量的分子为 $\operatorname{tr}T\operatorname{tr}S$。两个单位静止尘埃源在这三种通道的系数分别是 $1/2,2/3,1$。单位能量光线的应力无迹，与同一尘埃源配对的三个系数是 $1,1,0$。在半径 $r>0$ 处局域接触项消失。对静态弱度量，记向内的加速度大小为 $g(r)=\Phi'(r)$，决定光偏折的径向导数为 $h(r)=\Phi'(r)+\Psi'(r)$。置 $W(x)=(1+x)e^{-x}$，对汤川势 $-e^{-mr}/r$ 求导，可用同一归一因子 $C>0$ 写成
+
+$$
+\frac{r^2g(r)}{C}=\frac a2+b+
+ \int_{(0,\infty)}W(mr)\left(\tfrac23\,d\rho_2(m)+d\rho_0(m)\right),
+\qquad
+\frac{r^2h(r)}{C}=a+\int_{(0,\infty)}W(mr)\,d\rho_2(m).
+$$
+
+两式相减，有质量张量的全部贡献抵消，得到
+$$
+\frac{r^2}{C}\left(\tfrac32g(r)-h(r)\right)=
+ \tfrac32 b-\tfrac14a+\tfrac32\int_{(0,\infty)}W(mr)\,d\rho_0(m)\ge0 .
+$$
+
+令 $d>0$ 为冲量参数，未偏折的光线上有 $r=\sqrt{d^2+z^2}$。一阶偏折为 $\alpha=\int_{\mathbb R}(d/r)h(r)\,dz$。由同一加速度剖面推断的爱因斯坦偏折为 $\alpha_{\rm E}=2\int_{\mathbb R}(d/r)g(r)\,dz$。逐点不等式给出 $\alpha/\alpha_{\rm E}\le3/4$，其中分母非零。取全部谱支撑在零质量且 $a>0,\ b=a/6$，即可达到等号。其欧氏应力分子正比于 $T:T-|\operatorname{tr}T|^2/3$，即三维横向空间中无迹部分的范数平方。在两端作用线性曲率算子即满足 Bianchi 恒等式，洛伦兹张量和标量权重均为正。三比一边权方案的纯无质量极点取 $b/a=1/3$，给出 $\alpha/\alpha_{\rm E}=3/5$。
+
+若只在半径 $r_0$ 标定，令 $G_NM=r_0^2g(r_0)$。由 $W'(x)=-xe^{-x}$，函数 $r^2g(r)$ 单调不增。若 $r_0\le d$，则整条光线上都有 $g(r)\le G_NM/r^2$。沿光线积分前述 $h$ 的上界即得 $\alpha\le3G_NM/d$，至多为爱因斯坦点质量偏折 $4G_NM/d$ 的四分之三。
+
+若 $r_0>d$，取单一质量 $m$ 的张量，权重为一。换元 $z=d\sinh t$ 给出 $\int_{\mathbb R}e^{-mr}\,dz/r=2K_0(md)$，其中 $K_\nu$ 是修正贝塞尔函数。对 $d$ 求导得 $\alpha=2CmK_1(md)$，而 $G_NM=2C W(mr_0)/3$。与标定后的爱因斯坦值相比，偏折比为
+$$
+\frac{\alpha}{4G_NM/d}=\frac{3md\,K_1(md)}{4W(mr_0)} .
+$$
+由于 $K_1(x)\sim\sqrt{\pi/(2x)}e^{-x}$，固定 $r_0>d$ 后，随 $m\to\infty$ 该比值趋于无穷。例如取 $md=5$，在 $r_0=d$ 处标定时比值介于 $0.3751$ 与 $0.3752$，而在 $r_0=2d$ 处标定时介于 $30.37$ 与 $30.38$。若要求无质量极点权重严格为正，固定每个质量后，利用比值的连续性，可加入 $b=a/6$ 且 $a$ 充分小的无质量权重。每个例子都可减小源的强度，使其保持在线性区间内。[谱收缩公式与标定算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297076849)
+
 ## 接近平凡平坦联络时的临界尺度 {#ou-regge-flat-holonomy-critical-scale}
 
 `MODEL` 保留同一基本双重态和仿射作用，允许八层格上的任意固定平坦 $SU(2)$ 联络。四个周期矩阵彼此交换。记它们在 $[0,\pi]$ 中的最大主本征角为 $r$，取 $\epsilon=\Gamma-\Gamma_c\ge0$，并保持 $\beta=\xi v_*^2$。当 $\epsilon+r^4\downarrow0$ 时，对每个固定的 $k\ge0$，第 $k$ 阶未归一化体积积分 $Z_k$ 有一致的双侧量级
