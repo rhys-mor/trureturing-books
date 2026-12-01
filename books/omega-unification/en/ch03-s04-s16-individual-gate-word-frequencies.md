@@ -612,6 +612,19 @@ $$
 +O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
 $$
 
+### A prime-square signal and a frame label in one bit {#ou-hidden-prime-square}
+
+`MODEL` Draw a positive zeta ordinate $g\le T$ uniformly by analytic multiplicity and use the six-prime native gate at the unknown Hurwitz frame $O$. Each independent trial privately chooses between two reports with equal probability. In the first, the orthogonality bit $Y$ is compared with a private sign of conditional mean $F=\sum L_{ji} f_{ji}(g)$, where $f_{ji}$ is the cosine of the known left-right phase difference including the preset offset. The rows of $21L$ are $(2,1,0),(6,1,0),(10,1,0)$. Select one edge with its weight to generate the sign, and send one if the sign agrees with $2Y-1$. The second report sends one with probability $(1+\cos(g\log4))/2$. Its comparison is a fair coin. The receiver knows the cutoff and the protocols and receives one bit per trial, with the private setting withheld. [Six-setting construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302055617)
+
+`ARGUED` Let $j=0,1$ denote the fair and phase-dependent comparisons, $k_O=21\langle O,L\rangle=-11,-9,\ldots,11$ across the twelve frames, $c=1/(18\pi^2)$, and $L_T=T/(2\pi N(T))$. The common experiment gives
+$$
+p_{O,j}(T)=\frac12-\frac{ck_O}{84}-j\frac{\log2}{8}L_T+
+O\!\left(\frac{\log^2(3T)}{N(T)}\right).
+$$
+Every nonconstant mode of $F$ or $F f_{ji}$ has a prime exponent vector of sum zero. The only constant contribution to the vector $\mathbb E[Ff]$ is $L/2$. The sharp-cutoff formula therefore supplies the displayed error for the frame branch. In the phase-dependent branch $4=2^2$ contributes $\Lambda(4)/\sqrt4=(\log2)/2$. The different frames have distinct limits, while the probability change for this particular arithmetic signal tends to zero at rate $L_T$. [Sharp-cutoff formula](https://github.com/the-omega-institute/trureturing-books/blob/962af14dc6591f63e3f6f1f86672ea3a287713d5/books/omega-unification/en/appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+For this experiment the least fixed number of independent trials permitting 95% success on **both** labels for every frame and either readout satisfies $n_{95}(T)L_T^2\to360.39898374\ldots$. Put $a=(\log2)/8$, $\sigma_*^2=1/4-(c/84)^2$. Whenever $nL_T^2\to u>0$ finite, the optimal worst-case success tends to $\Phi(a\sqrt u/(2\sigma_*))$. For a fixed frame the likelihood-ratio threshold between the two Bernoulli laws differs from their midpoint in frequency by $O(L_T^2)$, so the binomial central limit theorem gives the same limiting success on both alternatives. A frame with $|k_O|=1$ supplies the largest limiting variance and its equal-prior binary test gives the upper bound. For attainment, estimate the frame from the nearest of the twelve limiting probabilities before testing at the corresponding midpoint; its fixed spacing makes the first error tend to zero. The critical value follows by inverting the limiting probability. In the first 128 positive ordinates the marked branch changes the final rate by $-0.0306499034781644\ldots$ in every frame. The twenty-four finite probabilities are jointly distinct with minimum gap $0.00000133154538481955\ldots$ by interval arithmetic. [Proof and finite-height calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303037933)
+
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
 `ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
