@@ -690,6 +690,52 @@ At the $45$th critical background and at $\beta=5/2$ for the $11431$st, keep the
 
 With access to the full complex imaginary-time path at $(1,5,29)$ alone, the same two backgrounds admit an alternative using normalized Fourier modes $0,1,2,3,4$. Translation in imaginary time restricts coherent connected moments to pairs with equal total frequency. Write $r_{n,h}=[(H+(2\pi n/\beta)^2I)^{-1}]_{ih}$ for the observed site $i$. The negative response is then $4r_{a,h}r_{b,h}\overline{r_{c,h}r_{d,h}}/\beta^3$ when $a+b=c+d$. Using power readings of identical pairs makes the response columns of the two cyclic images of the observed site coincide. Keeping coherent moments between distinct pairs in the same total-frequency block gives $29$ real readings and full column rank for the coupling block, with smallest singular values of only about $6.36\times10^{-19}$ and $1.80\times10^{-19}$. Four distinct frequencies give ten pair diagonals. Only the two inner frequencies can be midpoints, and four distinct frequencies can give equal sums only by pairing the outer two and the inner two. The three possible complex off-diagonal entries bring the total to at most sixteen additional real readings. These bounds on sites and frequencies apply to the specified balanced connected fourth moments, which are thermal ensemble observables. [Single-site frequency response and rank certificate](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259730158)
 
+## One unitary for the one-step and two-step light spaces of three charges {#sec-ou-appa-three-charge-transport}
+
+Use a common site basis and the fixed signed pole-gauge phases for the three magnetic Laplacians at positive ordinate $g=\gamma_{8359}$ (`MODEL`). For squared chord lengths $d=724,804$, the clock factor from the endpoint farther from the pole to the nearer endpoint is $\exp(ig(\theta_d-\theta_{244}))$, where $\theta_d=\arccos(1-d/1734)$. The reverse direction uses the conjugate factor. The calibrated spoke deficit is $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$. The three edges from $(17,17,17)$ to $(1,5,29),(5,29,1),(29,1,5)$ have weight $1-\delta$. The other 132 edges have weight one. Thus $\operatorname{tr}(L_0)=270-6\delta$. For $q=1,2,-4$, let $P_q$ project onto the three lowest eigenvectors of $L_q$, and $Q_q$ onto the three lightest by $|\lambda(\lambda-c)|$, where $c=\operatorname{tr}(L_0)/18$. If $U$ is applied to a normalized input in the range of $P_q$, the largest probability outside the target space is $\|(I-Q_q)UP_q\|_{\rm op}^2$. Minimize its maximum over the three charges using all $U\in U(19)$. [Charge sectors, softened spokes and mass cut](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [Oriented phases in pole gauge](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [Native spoke deficit](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [Pinned shell geometry and clock phases](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+For two spaces of equal dimension, let $d$ be their largest principal angle. Its sine is the largest norm of the projection of a unit vector in the first space onto the orthogonal complement of the second. The angle obeys the triangle inequality. For a unit vector in the first space, pass through its closest line in the intermediate space, then the closest line in the final space, and apply the triangle inequality for angles between lines. The same bound holds after taking the largest angle. Put $\theta=d(P_1,P_2)$ and $\psi=d(Q_1,Q_2)$, using projectors to denote their ranges. Unitary invariance and two applications of the triangle inequality give $|\psi-\theta|\le d(Q_1,UP_1)+d(Q_2,UP_2)$. Thus every common unitary has worst leakage amplitude at least $e=\sin(|\psi-\theta|/2)$. This analytic lower bound (ARGUED) applies to every unitary on the full nineteen-site space.
+
+The coordinate cycle $\sigma(x,y,z)=(y,z,x)$ preserves all 270 oriented edges, their phases and the softened weights. Use the forward action $Se_v=e_{\sigma(v)}$ on site basis vectors, and label the eigenvalues $\omega^k$ by $k=0,1,2$, where $\omega=e^{2\pi i/3}$.
+
+Set $g_0=8462.06988642754236983937499373539$ and take $I=[g_0-10^{-29},g_0+10^{-29}]$ as the input interval. The ordinate enclosure has a separate zero-count certificate (`CERT`). Arb gives positive zero counts of $8358$ and $8359$ at the lower and upper endpoints of $I$, respectively, counting multiplicity. Thus $I$ contains the $8359$th positive zero, with multiplicity one.
+
+For the specified matrix family, a separate Arb calculation (`CERT`) takes the whole interval $I$ as input for $g$. The selected Laplacian eigenvalues are simple, and each $P_q$ and $Q_q$ has one line per character space. Numbering the Laplacian levels from one in increasing order, the two-step triples in increasing mass order for charges $1,2,-4$ are $(9,10,8)$, $(1,8,9)$ and $(8,1,9)$, respectively. The largest pair angles $\theta\approx 0.08167616$ and $\psi\approx 1.57025731$ radians both belong to the trivial character.
+
+Within each character choose unit vectors $v_1,v_2$ on the charge-one and charge-two source lines, adjusting phase to make their overlap real and positive. For line angle $a$, their orthonormal bisectors are $(v_1+v_2)/\sqrt{2+2\cos a}$ and $(v_1-v_2)/\sqrt{2-2\cos a}$. Each source vector has coordinates $(\cos(a/2),\pm\sin(a/2))$ in this frame. Form the same frame on the target plane, with angle $b$. Map corresponding bisectors to one another. Both lines then miss their own targets by exactly $|b-a|/2$.
+
+The remaining freedom aligns the third charge. Let $F,B$ be the two source and target bisector frames and $u,v$ the source and target unit vectors for charge $-4$ in the same character. Write $a_0=F^*u$, $b_0=B^*v$, $u_\perp=u-Fa_0$ and $v_\perp=v-Bb_0$. On the planes use $F\mapsto B$ up to a common phase. On the orthogonal complements send the direction of $u_\perp$ to that of $v_\perp$ and extend to a unitary. The two freely chosen phases put the plane and complement contributions in phase, giving overlap $s=|b_0^*a_0|+\|u_\perp\|\|v_\perp\|$.
+
+On the whole input interval $I$, Arb interval arithmetic (`CERT`) bounds the charge-$-4$ leakage amplitudes $\sqrt{1-s^2}$ strictly below $0.671680$, $0.246989$ and $0.420772$ in character order $0,1,2$. For charges $1,2$, the amplitudes in characters $1,2$ are strictly below $0.218384$ and $0.260207$, respectively. The same calculation gives $e>0.671680$, so all five amplitudes lie below the value $e$ attained by charges $1,2$ in the trivial character. Under these conditions the direct sum is a unitary commuting with $S$ whose worst leakage attains the analytic lower bound. For every $g\in I$ the exact minimax leakage probability is $\sin^2((\psi-\theta)/2)$, enclosed by $0.4589387041351790002957666\pm4\times10^{-26}$. This is an optimization on the internal nineteen-site fiber. Realizing this unitary with one of the 64 native gates and extending it to full four-dimensional lattice dynamics are separate open problems (`OPEN`). The replay labels characters using $S^{-1}$, which exchanges rows $1$ and $2$ relative to the forward convention here.
+
+To reproduce both certificates, replace the line `h = acb.zeta_zero(8359).imag` in `run(prec)` of the cited replay with the following five lines at the same indentation.
+
+```python
+lo = arb("8462.06988642754236983937499373538")
+hi = arb("8462.06988642754236983937499373540")
+assert lo.zeta_nzeros() == 8358
+assert hi.zeta_nzeros() == 8359
+h = lo.union(hi)
+```
+
+The ball `h` encloses the whole of $I$. In the `for x,dst` loop, insert the following immediately after the strict-order assertion, at the same indentation. The output lists the one-based Laplacian ranks in increasing two-step mass order for each charge.
+
+```python
+if dst is P:
+    laplacian_ranks = {i: rank for rank, i in enumerate(perm, start=1)}
+else:
+    print("charge, two-step ranks", q,
+          tuple(laplacian_ranks[i] for i in perm[:3]))
+```
+
+After the assertion that both largest angles occur in the trivial character, insert the following at the assertion’s indentation. The replay calls $\psi$ `phi`.
+
+```python
+print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
+```
+
+Replace the final probability assertion with `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")` and run at both 256 and 320 bits. [Character-by-character derivation and point replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+
 ## Static and All-Frequency Exchange with Local Masses {#sec-ou-appa-local-mass-exchange}
 
 Take the nineteen-site charge-five magnetic Laplacian $H\succ0$ at the $11431$st positive zero. With zero-based site labels, set $p=e_{14}$ and $u=e_0+e_3+e_4$. A local mass $\Delta\succeq0$ has support only on the rows and columns in a site set $S$ and may have off-diagonal entries there. The continuous-time quadratic action gives exchange $F_\Delta(x)=p^*(H+\Delta+xI)^{-1}u$, where $x$ is the squared Euclidean frequency. At any fixed finite positive inverse temperature, the Matsubara frequencies give infinitely many distinct values of $x$. Since $F_\Delta$ is rational, vanishing on that sequence is equivalent to $F_\Delta\equiv0$.
