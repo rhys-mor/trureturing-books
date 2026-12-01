@@ -561,7 +561,7 @@ $$
 L_5=\min_{U\in U(19)}\max_j\|(I-Q_j)UP_j\|_{\rm op}^2 .
 $$
 
-**为何第四个荷已迫使漏失增加？** `ARGUED` 以最大主角为等维子空间间的距离。记 $\theta,\phi$ 为荷 $1,2$ 两个源空间、两个目标空间的距离，$\rho=(\phi-\theta)/2$。三荷 $1,2,-4$ 的锐值为 $L_3=\sin^2\rho$。这两对空间的最大主角都只出现在循环作用的平凡特征空间内，其主向量线唯一。对源与目标分别选内积为正的匹配主向量，将其和、差规范化，得到正交二标架 $F,B$。[三荷锐值与壳的几何标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+**为何第四个荷已迫使漏失增加？** `ARGUED` 以最大主角为等维子空间间的距离。记 $\theta,\phi$ 为荷 $1,2$ 两个源空间、两个目标空间的距离，$\rho=(\phi-\theta)/2$。三荷构造给出荷 $1,2,-4$ 的锐值 $L_3=\sin^2\rho$。谱证书表明，这两对空间的最大主角均为单重，且均在循环作用的平凡特征空间内取得。对源与目标分别选内积为正的匹配主向量，将其和、差规范化，得到正交二标架 $F,B$。[三荷构造与纵坐标区间](https://github.com/the-omega-institute/trureturing-books/blob/9a090bfd612f587a884a3fc7ac83bceacc65061a/books/omega-unification/zh/appendix-a-transfer-spectrum.md#L391)
 
 若达三荷锐值，从 $Q_1$ 的极端主向量开始，依次投影到 $UP_1,UP_2,Q_2$ 并归一化。各段线角之和至多为 $\rho+\theta+\rho=\phi$，也至少为 $\phi$。取相位使相邻内积为正，这三段只能沿两个匹配目标向量之间的最短圆弧前进。中间投影达到简单最大主角，因而 $UF$ 与 $B$ 只差一个共同相位。此结论对任意共同酉变换成立。
 
