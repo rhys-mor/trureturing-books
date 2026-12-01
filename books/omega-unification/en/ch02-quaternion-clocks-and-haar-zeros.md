@@ -314,6 +314,35 @@ Each square-root order is attained separately. First mix $\sigma_t$ and $\sigma_
 
 For an experiment with $N$ independent two-lap records, suppose $c=15/17$ and $s=8/17$ are calibrated and each $Y_2$ has absolute readout error at most $e$. Clip $(c^2-Y_2)/s^2$ to $[-1,1]$. Since $\max_{[-1,1]}|T_k'|=k^2$, the detector contributes at most $k^2 e/s^2$ to the error in the $k$th mean. For $0<\alpha<1$, Hoeffding's inequality and a union bound give simultaneous coverage of at least $1-\alpha$, with error at most $k^2 e/s^2+\sqrt{2\log(6/\alpha)/N}$ between each measured sample mean and its population value. Intersect each confidence interval with $[0,1]$, then use the upper limits for the first two means and the lower limit for the fourth in the distance certificate.
 
+#### Can two reference loops recover the heading that the two-lap reading loses? {#ou-norm17-three-lap-heading-tomography}
+
+`MODEL` Take one unknown heading $\phi$ from a repeatable preparation in the $i,k$ plane. Starting from $j$, the first loop about $(\cos\phi,0,\sin\phi)$ gives $r=(-s\sin\phi,c,s\cos\phi)$ with $c=15/17$ and $s=8/17$. Append two known native loops and measure the final signed $j$ coordinate. Use two settings with net appended rotations $W_1=A^{-2}$ and $W_2=(AB)^{-1}$, where $A,B$ denote the rotations about $i,k$ above and the rightmost factor acts first. The raw readings come from separate trials of the same preparation. Both settings finish at the assigned time $3\tau$. [Two-lap axial reading](#ou-norm17-two-lap-azimuth)
+
+`ARGUED` To see what the detector measures before those two reference loops, pull its axis back. The two vectors $W_\ell^{-1}j$ are $(0,161,240)/289$ and $(-136,225,120)/289$. For either vector $(u,v,w)$ the scalar observation is its dot product with $r$. Subtract $cv$ and divide by $s\sqrt{u^2+w^2}$ to obtain $\cos(\phi-\beta_\ell)$. The effective view angles are $\beta_1=0$ and $\beta_2=\beta=\arg(15+17i)$.
+
+For the unknown law $\mu$, write $a_h+i b_h=\int e^{ih\phi}\,d\mu$. Averaging $T_h$ of the normalized readings gives $a_h$ in the first setting and $a_h\cos(h\beta)+b_h\sin(h\beta)$ in the second. Here $2\cos(2\beta)=-64/257$. If $\beta/\pi$ were rational, this number would be a rational algebraic integer and hence an integer. Thus $\sin(h\beta)\ne0$ for every integer $h\ge1$. The two distributions recover all Fourier coefficients and therefore determine any probability measure on the heading circle, including point masses. [Gröchenig and Jaming, the two-projection theorem on quadratic surfaces](https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/article/abs/cramerwold-theorem-on-quadratic-surfaces-and-heisenberg-uniqueness-pairs/39E037579DBAC3760E33444900D054E0)
+
+For example, a uniform heading and the density $(1+\lambda\sin(2\phi))/(2\pi)$, $0<|\lambda|\le1$, give identical distributions in the first setting by reflection. In the second, the $T_2$ averages are $0$ and $255\lambda/514$. For a finite harmonic $h$, errors at most $\epsilon$ in each of the two Chebyshev averages give an error at most $(1+|\cos(h\beta)|)\epsilon/|\sin(h\beta)|$ in $b_h$. A conservative explicit lower bound for the denominator is $17/514^{h/2}$ since the imaginary part of $(15+17i)^h$ is a nonzero integer divisible by $17$. Exact identification uses the population distributions. The error estimate applies to the moments that a finite experiment has actually measured.
+
+#### What does a finite set of harmonics determine about the full heading law? {#ou-norm17-finite-heading-law-confidence}
+
+`MODEL` Use the two directions $0,\beta=\arg(15+17\mathrm i)$ of the [equal-clock reference experiment](#ou-norm17-three-lap-heading-tomography). Both settings sample the same unknown heading law $\mu$. Retain only the Chebyshev means of orders $1\le h\le H$. Suppose the population mean in setting $\ell$ at order $h$ lies within $e_{\ell h}$ of its reported value. Use the shortest circular arc in radians as the cost for the Wasserstein distance $W_1$. For any probability law $\nu$ fitting all these intervals, put
+$$
+D_h=2\sqrt{e_{1h}^2+
+\left(\frac{e_{2h}+|\cos(h\beta)|e_{1h}}{|\sin(h\beta)|}\right)^2}.
+$$
+Its distance from the true law satisfies
+$$
+W_1(\mu,\nu)\le 2\pi\sin\frac{\pi}{2(H+2)}
++\left(2\sum_{h=1}^H\frac{D_h^2}{h^2}\right)^{1/2}.
+$$
+
+`ARGUED` The first reference measures the real part of the Fourier coefficient. The second measures that real part times $\cos(h\beta)$ plus the imaginary part times $\sin(h\beta)$. Two feasible laws differ in each mean by at most twice its interval radius, giving a complex coefficient difference at most $D_h$. For the higher orders put $c_j=\sqrt{2/(H+2)}\sin((j+1)\pi/(H+2))$ for $0\le j\le H$. Relative to probability Haar measure on the circle, $K(t)=|\sum_{j=0}^H c_j e^{ijt}|^2$ is a probability density of degree $H$. The sine recurrence gives $\int\cos t\,K(t)\,dt/(2\pi)=\sum_{j=0}^{H-1}c_jc_{j+1}=\cos(\pi/(H+2))$. On the principal interval $|t|\le\pi$ one has $|t|\le\pi|\sin(t/2)|$. Adding an independent angle with density $K$ thus costs at most $\pi\sin(\pi/(2(H+2)))$ on average. After smoothing both laws, their difference has only the first $H$ orders, with each coefficient bounded by $D_h$. For every real $1$-Lipschitz test function $f$, Parseval gives $\sum_{h\in\mathbb Z}h^2|\widehat f_h|^2\le1$. Apply Cauchy–Schwarz in the Wasserstein dual formula, then add the two smoothing costs to obtain the bound.
+
+Exact knowledge through order $H$ can still leave uncertainty of order $1/H$. Rotate one uniform regular $(H+1)$-gon through $\pi/(H+1)$. Both polygons give identical retained means in both settings. Their distance is exactly $\pi/(H+1)$ because this is the distance from each vertex to its nearest vertex on the other polygon. For an individual $h\le H$, the densities $(1\pm t\sin(h\phi))/(2\pi)$ also exhibit the effect of a small denominator. All first-view means coincide. In the second view only order $h$ differs, with means $\pm t\sin(h\beta)/2$. At $t=\min(1,2e_{2h}/|\sin(h\beta)|)$ the laws allow a common record, and the test function $\sin(h\phi)/h$ bounds their distance below by $t/h$.
+
+In an experiment, a per-trial folded-angle error of at most $\eta_\ell$ radians in setting $\ell$ contributes at most $h\eta_\ell$ to the order-$h$ cosine reading. If calibration instead bounds the normalized cosine error by $\xi_\ell$ after clipping to $[-1,1]$, use $h^2\xi_\ell$. For $N_\ell$ independent trials per setting, add $\sqrt{2\log(4H/\alpha)/N_\ell}$ to the applicable detector bound. Hoeffding's inequality and a union bound give simultaneous coverage of at least $1-\alpha$. Substitution of those radii $e_{\ell h}$ yields a confidence radius for the full circular law.
+
 ## 2.2 Hearing Non-Commutativity: Inverse Spectral Uniqueness and Three-Probe Global Injectivity {#sec-ou-2-2}
 
 We now answer our first physical question: **from the two-component spectrum of the 19-point shell alone, can one tell whether $(U, V)$ commute—and recover $(x, y, z)$ uniquely?**
