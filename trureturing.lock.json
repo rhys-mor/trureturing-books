@@ -30582,6 +30582,32 @@
         "propext"
       ]
     },
+    "D5/S3/TotalVariation/HeterogeneousCountIdentifiability.count_identifiability": {
+      "module": "D5/S3/TotalVariation/HeterogeneousCountIdentifiability",
+      "name": "D5.S3.TotalVariation.HeterogeneousCountIdentifiability.count_identifiability",
+      "kind": "theorem",
+      "statement_id": "sha256:a73c13c73033b60a7ff379009bb4eb301097f84347519ec097053e4be8eacc78",
+      "line": 233,
+      "signature": "theorem count_identifiability (δ : I → ℝ) (f : ℕ → ℝ) : Identifiable δ f ↔ if ∃ i, δ i=0 then ∀ k, k≤Fintype.card I → f k=f 0 else if ∀ i j,δ i=δ j then True else ∀ k, k<Fintype.card I → f k=f 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeterogeneousCountIdentifiability.observed_parity": {
+      "module": "D5/S3/TotalVariation/HeterogeneousCountIdentifiability",
+      "name": "D5.S3.TotalVariation.HeterogeneousCountIdentifiability.observed_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:a73c13c73033b60a7ff379009bb4eb301097f84347519ec097053e4be8eacc78",
+      "line": 147,
+      "signature": "theorem observed_parity (δ : I → ℝ) (w : Finset I → ℝ) : observed δ w (-1)=w univ * ∏ i,(-2*δ i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain": {
       "module": "D5/S3/TotalVariation/HeterogeneousHeightReuseNoise",
       "name": "D5.S3.TotalVariation.HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain",
