@@ -114,6 +114,7 @@ The first uses a branch attaining the actual pinned optimum and has bounded sign
 ## How the smallest singular value protects the early slacks
 
 If $S$ is singular throughout a sufficiently short arc, then $\sigma=0$. Otherwise shorten the arc so that $S$ is invertible, and define
+
 $$
  z=\frac{S^{-1}\mathbf 1}{\|S^{-1}\mathbf 1\|},\qquad
  \mathbf 1=(1,1,1)^{\mathsf T},\qquad
@@ -225,13 +226,13 @@ Some middle page $C$ of order $r_0$ must satisfy $|I_C\cdot z|=O(\tau^b)$. Other
 
 In fact $-I_C\cdot z=\Theta(\tau^b)$. If $I_C\cdot z\ge-\sigma_{\min}(S)/40$ along a sequence tending to zero, shift the center by $(\sigma_{\min}(S)/20)I_C$, normalize, and use a disk of radius $\sigma_{\min}(S)/100$. Early projections stay positive and $C$ gets a positive projection of order $\tau^b$. Avoid the terminal strips and take $x$ just above $1+b$. A strong gain on $C$ and weak gains on the other later pages again give a common improving endpoint. A second test rules out a middle slack order above $r_0$. If one exists, take $x$ just above $q$. Both signs of $z$ and their $O(\tau^b)$ neighborhoods protect the early slacks because $x+b>2$. Sign $z$ for the sole possible other middle page of order $r_0$, then tilt toward $I_C$ to give $C$ a positive projection of order $\tau^b$. Use strong gains on the order-$r_0$ pages and weak gains on the higher-order middle pages. After avoiding the two terminal strips, the terminal weak exponent $1+x+b$ is below $2x$ and $p$. This common endpoint would improve the book, so all three middle orders equal $8/3$.
 
-To determine the limiting middle axes, choose any middle pair $i,j$. In the common displacement $X=vt$, use the ellipsoid $X^{\mathsf T}HX\le\eta^2$, where
+To determine the limiting middle axes, choose any middle pair $i,j$. In the common displacement $X=vt$, use the ellipsoid $X^{\mathsf T}Q_{ij}X\le\eta^2$, where
 
 $$
- H=\tau^{-4}\mathrm{Id}+\frac{I_i I_i^{\mathsf T}}{s_i^2}+\frac{I_j I_j^{\mathsf T}}{s_j^2}.
+ Q_{ij}=\tau^{-4}\mathrm{Id}+\frac{I_i I_i^{\mathsf T}}{s_i^2}+\frac{I_j I_j^{\mathsf T}}{s_j^2}.
 $$
 
-For small fixed $\eta>0$, the ellipsoid protects the selected pair and the early slacks. Choose the sign of $X$ for the selected linear term on the third middle page. In the ball obtained by rescaling the ellipsoid, avoiding two strips gives both terminal projections a fixed fraction of their respective ellipsoid supports. For this fixed middle pair, $\min_{T\in\mathcal T}h_T\le K G/\tau$ for some fixed $K$ and all sufficiently small $\tau$, where $h_T=(I_T^{\mathsf T}H^{-1}I_T)^{1/2}$. Indeed, if both supports exceeded $KG/\tau$, strip avoidance would give simultaneous terminal weak gains above $G$ for large enough $K$, since $s_T=O(G)$ and $v^2=O(\tau^4)=o(G)$. By semialgebraicity one fixed terminal realizes the minimum on a sufficiently short arc, so its support is $O(\tau^{8/3})$. Its square $h_T^2$ is the minimum of $s_i^2c_i^2+s_j^2c_j^2+\tau^4\|E\|^2$ over $I_T=c_iI_i+c_jI_j+E$. Since $s_i,s_j=\Theta(\tau^{8/3})$, this gives
+For small fixed $\eta>0$, the ellipsoid protects the selected pair and the early slacks. Choose the sign of $X$ for the selected linear term on the third middle page. In the ball obtained by rescaling the ellipsoid, avoiding two strips gives both terminal projections a fixed fraction of their respective ellipsoid supports. For this fixed middle pair, $\min_{T\in\mathcal T}h_T\le K_0 G/\tau$ for some fixed $K_0$ and all sufficiently small $\tau$, where $h_T=(I_T^{\mathsf T}Q_{ij}^{-1}I_T)^{1/2}$. Indeed, if both supports exceeded $K_0G/\tau$, strip avoidance would give simultaneous terminal weak gains above $G$ for large enough $K_0$, since $s_T=O(G)$ and $v^2=O(\tau^4)=o(G)$. By semialgebraicity one fixed terminal realizes the minimum on a sufficiently short arc, so its support is $O(\tau^{8/3})$. Its square $h_T^2$ is the minimum of $s_i^2c_i^2+s_j^2c_j^2+\tau^4\|E\|^2$ over $I_T=c_iI_i+c_jI_j+E$. Since $s_i,s_j=\Theta(\tau^{8/3})$, this gives
 
 $$
  I_T=c_iI_i+c_jI_j+E,\qquad
@@ -240,7 +241,7 @@ $$
 
 The terminal may depend on the pair. If the pair has collinear limits, the bounded coefficients force their line to be $L$. Equally oriented axes would give the middle triple an open positive hemisphere or put five critical pages on $L$. Opposite axes would give two opposite pairs on $L$ with slacks $o(\tau^2)$. The earlier exclusions rule out these cases. The limiting middle axes are therefore pairwise independent. They lie in $P$ and have no common positive open hemisphere, so they form a strictly positive rank-two circuit. [Finite-angle trial for two collinear opposite pairs](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
 
-The same middle page $C$ constrains the early triple. Put $\nu=\tau^{1/3}$, so $m/\nu\to m_0>0$ and $-I_C\cdot z/\nu\to c_0>0$. The other two middle pages have nonzero projections of opposite signs on $z_*$ by the positive relation among the middle axes. Let $H_i^{\mathrm w}(W)$ be the actual weak branch height and $\gamma_i^{\mathrm w}$ its reference derivative coefficient along $I_i$. Write $d_i=U_i\cdot V_i$. The reference derivative formula and face constraints give
+The same middle page $C$ constrains the early triple. Put $\nu=\tau^{1/3}$, so $m/\nu\to m_0>0$ and $-I_C\cdot z/\nu\to c_0>0$. The other two middle pages have nonzero projections of opposite signs on $z_*$ by the positive relation among the middle axes. Let $H_i^{\mathrm w}(W)$ be the actual weak branch height and $\gamma_i^{\mathrm w}$ its reference derivative coefficient along $I_i$. Write $d_i=U_i\cdot V_i$ and set $H=\sin(e/2)$, $K=\cos(e/2)$, $j=u/K$, and $h=\sqrt{1-j^2}$. The reference derivative formula and face constraints give
 
 $$
  \gamma_i^{\mathrm w}
