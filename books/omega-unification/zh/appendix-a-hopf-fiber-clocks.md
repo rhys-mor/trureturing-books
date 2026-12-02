@@ -40,6 +40,14 @@ $$
 
 <a id="ou-fiber-native-all-frame-quarter-turn"></a>[四分之一转角实验室标架](appendix-a-native-frame-return-tests.md#ou-fiber-native-all-frame-quarter-turn) · <a id="ou-fiber-native-frame-cover-chart"></a>[约化空间](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-chart) · <a id="ou-fiber-native-frame-cover-outer"></a>[外部区间见证](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-outer) · <a id="ou-fiber-native-frame-cover-local"></a>[局部导数界](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-local)
 
+## 对径球冠何时满足精确的正弦距离律？ {#ou-fiber-antipodal-exact-box}
+
+[见完整推导](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
+
+- <a id="ou-fiber-antipodal-sine-sharp"></a>[统一锐阈值](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a>[有限角隙的中点检验](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a>[轴向与体对角标架](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
+
 ## 收缩的三门闭路 {#ou-fiber-clock-shrinking}
 
 `ARGUED` 能否只用极小闭路读出纤维计时尺度？从 $q_0=w+ri$ 出发，其中 $w=\sqrt{1-r^2}$，$0<r<1$，连续执行地址 $30030$ 三次。三个顶点依次为 $w+ri,w+rj,w+rk$，再回到起点。用处方中的短轮圆大弧连接，三段的体角相同，为 $\alpha=\arccos(1-r^2)$。每段体轴是 $\bar q_{\rm start}q_{\rm end}$ 虚部的单位向量。其竖直分量平方依次为 $u,h,u$，其中 $u=(1-r^2)/(2-r^2)$、$h=r^2/(2-r^2)$。
@@ -83,6 +91,84 @@ $$
 
 三套闭路的逐边计时给出六个方向的读数，从中可恢复局部计时度量。[计算与条件性](appendix-a-two-shape-tangent-clocks.md#ou-three-circuit-metric-recovery)
 
+## 两道门之间的相位误差会留下什么读数？ {#ou-fiber-intergate-phase-drift}
+
+见[原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md#ou-fiber-intergate-phase-drift-details)。
+
+### 完整方向和完整旋子能分开同一组高度吗？ {#ou-fiber-intergate-full-reports}
+
+见[原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md#ou-fiber-intergate-full-reports-details)。
+
+### 哪些门间边界可以重置相位？ {#ou-fiber-intergate-checkpoints}
+
+见[原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md#ou-fiber-intergate-checkpoints-details)。
+
+## 两个四分之一转角分配的精确有限间隙临界点 {#ou-fiber-quarter-turn-threshold}
+
+`ARGUED` 比较以恒等与绕 $i$ 半转为球心、半径分别为 $\alpha-t$ 和 $\pi-\alpha-t$ 的两个转角球。每个候选旋子在共同正交实验室标架下报告两条横向单位探针 $Rp,Rq$。当 $\alpha=\pi/4$ 或 $3\pi/4$ 时，最佳清洁盒距恰在 $0<t\le t_*$ 取得测地线上界 $2\sin t$。临界点是下式在 $(0,\pi/4)$ 的唯一解。
+
+$$
+\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1,\qquad t_*=0.5400195394\ldots.
+$$
+
+两对轴向测地线见证给出上界。取等要求每处接触至少有一个饱和的实验室坐标。两条探针不平行时，只有一个坐标饱和的接触允许用横向扰动降低盒距。两条探针平行时，可在单个读数的不同子午线中选取避开各坐标轴的报告差。因此只有两条正交探针的接触切向都对准实验室坐标轴，才可能取等。在 $\alpha=\pi/4$，可取探针 $j,k$，把实验室横向坐标轴绕 $i$ 转 $\pi/4$。左乘半转交换两球，得到 $3\pi/4$ 的结论。[饱和坐标与扰动](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+### 约化平面盒距 {#ou-fiber-quarter-turn-reduction}
+
+把旋子提升写成 $a+bi+xj+yk$，两个复坐标记为 $w=a+\mathrm{i}b$ 与 $v=x+\mathrm{i}y$。旋转的平面块是 $z\mapsto w^2z+v^2\bar z$。令 $\ell=\alpha-t$、$A=\cos(\ell/2)$、$B=\sin((\alpha+t)/2)$、$\beta=B^2$、$m=\sqrt2\sin t$。选择满足 $a_1\ge A$、$b_2\ge B$ 的提升。用绕 $j$ 的半转共同共轭会交换两条实验室平面坐标轴，允许改号。再改第二个提升的符号，即可取 $a_2\ge0$。
+
+令 $P_r=\operatorname{Re}w_r^2$、$Q_r=\operatorname{Im}w_r^2$、$S_r=|v_r|^2$，并记 $p=P_1-P_2$、$q=|Q_2-Q_1|$、$s=|S_2-S_1|$。平面报告差的四个分量按两条对角线分组，得到最大值 $|\operatorname{Re} c|+|\operatorname{Re} d|$ 与 $|\operatorname{Im} c|+|\operatorname{Im} d|$。这里 $c,d$ 是旋转后的 $w^2,v^2$ 差。取这两个最大值的平均可得，平面盒范数乘以 $\sqrt2$ 至少是 $\max(p,q)+s/\sqrt2$。同时有
+
+$$
+p=m+S_1+S_2+2(a_1^2-A^2+b_2^2-\beta).
+$$
+
+仅 $w^2$ 差的最大坐标就有 $(p+q)/\sqrt2$。因此盒距若严格低于 $2\sin t$，必有 $q<m\le p$。固定 $w_1,w_2$，可选横向相位使 $v^2$ 差沿任意方向取最小半径 $s$。当 $p\ge q$ 时，缩放后的平面范数最小值为 $p+g(s,q)$，其中
+
+$$
+g(s,q)=
+\begin{cases}
+q,&s\le\sqrt2q,\\
+\sqrt{s^2-q^2},&s\ge\sqrt2q .
+\end{cases}
+$$
+
+半径落在较小分量最大值的余量内时，把它分给该分量。半径较大时，在半径 $s$ 的圆上平衡两个最大值。所得范数随 $s$ 弱增。
+
+令 $h=\sin\ell=1-2\beta$、$K=\cos\ell=h+m$、$k=1+1/\sqrt2$。对 $Y=b_2^2\ge\beta$，写 $S_Y(a)=1-Y-a^2$，并用下式定义正侧平衡根 $a_+(Y)$。
+
+$$
+2\sqrt Y\,a_+(Y)-h=\frac{S_Y(a_+(Y))}{\sqrt2}.
+$$
+
+当 $Y=\beta$，根在 $(0,\sqrt{1-\beta})$ 内。测地线对和平衡点分别给出缩放后的平面值 $2m$ 和 $m+kS_\beta(a_+(\beta))$，记其较小值为 $L$。
+
+若有一对旋子的值严格低于 $L$，取对角线最大值平均的下界给出 $kS_2+2(Y-\beta)<kS_\beta(a_+(\beta))$，所以
+
+$$
+a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).
+$$
+
+因为 $a_+(\beta)/B\ge h/(2\beta)\ge\tan(\ell/2)$，且 $\sqrt2-1\ge\tan(\ell/2)$，可得 $a_2/\sqrt Y\ge\tan(\ell/2)$。把第一提升换成轴向测地线上转角为 $\ell$ 的提升，在固定 $Y$ 下增大 $a_2$ 以保持 $Q_2-Q_1$。由 $p+q<L\le2m$，新的 $Q_2$ 至多为 $h+q<K-2(Y-\beta)$。这一步可行，因为 $2\sqrt{Y(1-Y)}+2Y$ 在 $[\beta,1]$ 上凹，且两端值都至少为 $K+2\beta=1+m$。
+
+当 $\ell>0$，用固定 $A$ 的平方根差估计，$Q_1$ 至少增加 $S_1\cot(\ell/2)$。因而 $a_2^2$ 至少增加 $S_1$，使 $p$ 与 $s$ 都弱减。当 $\ell=0$，第一球已只含恒等。因此若平面值能严格低于 $L$，第一提升在轴向测地线上时也能做到。
+
+### 测地线上界何时开始失效 {#ou-fiber-quarter-turn-loss}
+
+第一提升固定后，可能低于 $L$ 的缩放平面目标是 $K+2Y-1+S_Y(a)+g(S_Y(a),|2\sqrt Y\,a-h|)$。当 $Y\ge A^2$，首项 $K+2Y-1$ 已至少为 $2K\ge2m$。当 $Y\in[\beta,A^2]$，在 $a\in[0,\sqrt{1-Y}]$ 中的平衡区是区间。由两个非负凹函数 $S_Y(a)\pm(2\sqrt Y\,a-h)$ 的几何平均知，目标在平衡区上凹。区间外各段也凹，因此只需比较 $a$ 的两个端点和平衡点。
+
+当 $a=0$，目标至少为 $K+2Y-1+k(1-Y)$，随 $Y$ 增大且在 $\beta$ 已大于 $L$。当 $a=\sqrt{1-Y}$，目标为 $K+2Y-1+2\sqrt{Y(1-Y)}-h$，对 $Y$ 凹且两端值都至少为 $2m$。各平衡点中，最大根 $a_+(Y)$ 的 $S_Y$ 最小。由平衡方程知 $a_+(Y)$ 随 $Y$ 减小，故 $S_Y(a_+(Y))$ 在内部的导数至少为 $-1$。因而平衡值 $K+2Y-1+kS_Y(a_+(Y))$ 随 $Y$ 增大，在 $\beta$ 取最小值。对准切向的标架中，平面距离最小值即为 $L/\sqrt2$。
+
+令 $\gamma=1/k=2-\sqrt2$、$C^2=1-\beta$、$a_+=a_+(\beta)$。当 $C^2>\gamma m$ 时，在 $a=\sqrt{C^2-\gamma m}$ 比较平衡方程两侧可得，$S_\beta(a_+)<\gamma m$ 等价于
+
+$$
+2B\sqrt{C^2-\gamma m}<K-\gamma m .
+$$
+
+平方后利用 $K=h+m$，化为 $4\beta-2K+\gamma m>0$，即 $\sqrt2\cos t-(\sqrt2-1)\sin t<1$。当 $C^2\le\gamma m$ 时，由 $a_+>0$ 直接得到 $S_\beta(a_+)<\gamma m$。三角式严格下降，并在 $\pi/6$ 与 $\arctan(2/3)$ 之间穿过一。当 $t\le t_*$，有 $C^2>\gamma m$，故平面盒距最小值等于 $2\sin t$。
+
+当 $t>t_*$，由于两个球随 $t$ 增大而缩小，平面距离不会减小，故它至少为 $2\sin t_*>1$。平衡见证的第一旋子在轴向测地线上，第二旋子取 $a=a_+$、$b=B$、$v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$。轴向读数差的绝对值至多为一。因此切向对准标架对每个间隙的完整盒距都是 $L/\sqrt2$。当 $t>t_*$，此标架严格低于测地线上界。盒距关于探针与正交标架连续，设计空间紧，故最佳设计的盒距也严格较小。
+
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
 推导与校准界见[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
@@ -94,6 +180,8 @@ $$
 ### 两根参考射线共同转动时 {#ou-fiber-common-reference-rotation}
 
 推导与校准界见[两根参考射线共同转动时](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
+
+[读取两坐标时的分辨率](appendix-g-spherical-cap-box-distance.md#ou-fiber-cap-tangency-box)
 
 ## 换一条水平联络，哪些纤维计时仍然可见？ {#ou-fiber-clock-connection-alias}
 
@@ -442,6 +530,22 @@ $$
 
 `CERT` 现在只保存基球顶点 $( -3i+4k)/5,(4i+3k)/5,-k$，依次用基球的最短大圆弧闭合。这三个方向沿同一大圆绕行一周，其两两点积依次为 $0,-3/5,-4/5$，标量三重积为零。三个自旋投影算子的乘积迹为 $(1-3/5-4/5)/4=-1/10$，归一化相位恰为 $-1$。按原来的旋子弧投影输运则有 $-0.076759<\eta<-0.076757$，$0.0766828<\operatorname{Im}W<0.0766830$；这些界可用 $\arccos c=\pi/2-\arctan(c/\sqrt{1-c^2})$ 及反正切交错级数核对。设两臂相干、对比度为一，已扣除动力学相位，参考相位校准到读出 $p=(1+\operatorname{Im}W)/2$。两种插值的端口概率分别约为 $0.53834146$ 与 $1/2$，保证区分的绝对概率误差界为严格小于 $\operatorname{Im}W/4\simeq0.01917073$。保留同一组顶点再插值，足以改变这个闭路读数。
 
+<a id="ou-fiber-hidden-loop-clock-budget"></a>
+
+**没有记录到的闭圈需要多长，才能抹去两种插值的相位差？** `MODEL` 上一算例的两种插值给出圆周距离为 $d=|\eta|\simeq0.07675827$ 的闭路相位。在基球的一个已知顶点预留时窗，允许连续控制沿一条分段光滑曲线离开并回到此点，其余路径固定。把这个额外圈的弧长记为 $\ell$，基球半径为一。沿同一曲线保持取向地重新计时或增添采样点，均保留几何相位；两臂共用的额外回程也在相对相位中消去。
+
+`ARGUED` 在标准霍普夫联络下，产生主相位大小 $\theta\in[0,\pi]$ 的闭圈至少要走 $L(\theta)=2\sqrt{\theta(2\pi-\theta)}$。纯态几何相位的等周界给出这个下界，单位布洛赫球弧长为 Fubini–Study 弧长的两倍。取一条过插入点的小圆，选取极角 $r$ 使球冠的一半面积为 $\pi(1-\cos r)=\theta$，其周长 $2\pi\sin r$ 恰为 $L(\theta)$。沿相反方向走可改变相位符号。[纯态几何相位的最短路界](https://doi.org/10.1088/1402-4896/acf8a2)
+
+若只有一种插值容许这样的额外圈，另一种作为精确参考，则两相位首次可重合的长度为 $L(d)\simeq1.38042688$。若两种候选各自都允许长度至多 $\ell$ 的未知圈，每种朝相位中点移动 $d/2$ 即可重合，临界预算降为每种 $L(d/2)\simeq0.97912258$。相位圆上的三角不等式给出相应的下界。当 $\ell<L(d/2)$ 时，二者至少相距 $d-2[\pi-\sqrt{\pi^2-\ell^2/4}]>0$。若基球速率至多为 $v$，且每种候选在该顶点只有 $\Delta t$ 的空档，$v\Delta t<L(d/2)$ 就保证剩余间隔为正。取等的构造假定仪器能转向并走完相应的小圆。
+
+逐段对数钟提供另一种记录。长度为 $\ell$ 的基球圈的水平旋子提升长度为 $\ell/2$。将同一光滑提升分成 $N$ 个等弧长段，记端点为 $q_j$。相邻旋子的球距至多为 $\ell/(2N)$，故当 $\ell/(2N)<\pi/2$ 时，
+$$
+0\le -K_0\sum_{j=0}^{N-1}\log(q_j\cdot q_{j+1})
+\le -N K_0\log\cos\!\left(\frac{\ell}{2N}\right)
+=\frac{K_0\ell^2}{8N}+O(N^{-3}).
+$$
+同一个产生相位 $d$ 的小圆，可让这个钟的总读数随细分趋零。用时窗排除该圈需要独立校准基球速率。每次细分时，干涉仪始终沿原曲线输运。
+
 <a id="ou-fiber-four-address-contrast"></a>
 
 **合并原生门地址的读数，会掩盖等钟路线的差异吗？** 经典 RH 的算术证明在单侧判据中选取二次扭转，使扭转后的 $L$ 函数在包含待排除零点的整个矩形内非零。待检验的对数导数极点便不会被扭转项抵消。实验中遇到符号抵消时，也可以保留探针标签。下面的计算用双侧门模型及沿 $+k$ 的自旋端口。[单侧判据中的扭转选择](https://github.com/the-omega-institute/trureturing/blob/16e7c342b89d321134d741b131168ac1dbf2b96b/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean#L43)
@@ -553,6 +657,26 @@ $$
 展开 $\cos U$ 后，含 $e^{2iU}$ 的项平均为零。在 $[0,1]$ 上将 $\Phi(t)e^{-2\pi i m t}$ 积分，得到 $\Pr(M=m)$。只在 $t=j/n$，$j=0,\ldots,n-1$ 采样并作同样的离散平均，则得到 $\Pr(M\equiv m\bmod n)$；这是有限时间格的精确歧义。若两个时刻独立重抽初相位，该相关为零。
 
 若已知 $M=\pm1$，只需成对读取 $X(0)$ 和 $Y(1/4)$，因为 $Y(1/4)=MX(0)$。精确读数除一个零测集合外当场判定绕向。两项读数绝对误差均不超过 $0\le\delta<1$ 时，只要 $|\cos U|>\delta$，取两者乘积的符号依然正确。即使其余记录全部误判，误判概率也不超过 $2\arcsin(\delta)/\pi$。
+
+<a id="ou-fiber-winding-orthogonal-references"></a>
+
+**如果观察起点偏向某些绕数，两只正交参考钟还能分清有向输运吗？** `MODEL` 设起点相位为 $U$，经过时长 $t$ 后相位为 $U+D$，允许 $U,D$ 具有任意联合分布。给每对读数抽取同一参考角 $\beta$，与路径独立，记 $X_\beta(t)=\cos(\theta(t)-\beta)$。一组配对记录测 $X_\beta(0)X_\beta(t)$，另一组在同样制备条件下测 $X_\beta(0)X_{\beta+\pi/2}(t)$。用这两个总体实数构成复数 $V$，分别作为其实部、虚部再同乘二。[均匀起点时的绕数读数](#ou-fiber-winding-paired-clocks)
+
+`ARGUED` 对每条路径展开余弦，令 $m_2=\mathbb E e^{-2i\beta}$，得到
+
+$$
+V=\mathbb E e^{iD}+m_2\,\mathbb E e^{i(2U+D)}.
+$$
+
+所以对任意初相位和输运律都准确读出 $\mathbb E e^{iD}$ 的充要条件为 $m_2=0$。残余偏差的模至多为 $|m_2|$，固定 $U,D$ 即能达到。若只用两个不同的参考，两个单位复数的加权均值为零要求权重各半且两者互为相反数。换回原参考角，就是等概率选择 $0,\pi/2$（角差按模 $\pi$ 计，允许共同平移），对应标尺 $P,Pi$。这两次正交选择容许初相位与绕数任意相关。
+
+若首个参考的实际概率为 $p$，第二个与第一个相隔 $\pi/2+e$，且末端虚部通道相对每个实际参考的 $\pi/2$ 偏移已独立校准，则上述总体估计的最坏绝对偏差恰为
+
+$$
+|m_2|=\sqrt{(2p-1)^2+4p(1-p)\sin^2e}.
+$$
+
+对整数绕数 $M$ 取 $D=2\pi Mt$，在 $n$ 个等距时刻作傅里叶平均，若第 $r$ 类的概率为 $\pi_r$，离散傅里叶正交性给出该类的偏差为 $m_2\mathbb E[e^{2iU}\mathbf 1_{M\equiv r\pmod n}]$，其模至多为 $|m_2|\pi_r$。实验中的正交关系指两把参考尺的相位差；这个估计式在同一次配对内共享基础参考角，并读取同一路径的两个端点。独立重抽参考角会改变相关量，须另行校准。
 
 ### 从一根霍普夫方向读取半径 {#ou-hopf-radius-camera}
 
@@ -759,6 +883,30 @@ O_S=(T,\tau(T),q_0^{-1}q(T)),
 $$
 其中 $H_i(q)=qi\bar q$，$\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$。共同左作用 $q\mapsto gq$ 是等距的，若基球坐标也随 $g$ 共轭，则 $O_H$ 只作同一坐标搬运而 $O_S$ 的相对旋子不变。端点映射 $H_i$ 的等值集是整条 $qU(1)_i$ 纤维。给定起点 $q_0$、坐标时 $T$ 与固有时 $\tau$ 后，$O_H$ 的可能终点是该纤维与这三项条件下可达集的交。对整条路径作右乘搬运时，起点也随之搬运。$O_S$ 的带符号相对旋子配合 $q_0$ 唯一确定终点。若 $q,-q$ 均可达，射影读数仍将二者认同。把双侧门写成 $q\mapsto Lq\bar R$，要求它在全部输入上等于右乘 $-i$ 时，只有 $(L,R)=(1,i)$ 与 $(-1,-i)$ 两个同一作用的标签；只固定一个输入则有稳定子族。因此“唯一”必须指全输入算子作用类。以下比较的是同一 $T$、同一终点纤维校准、同一 $\tau(T)$ 和带符号终端旋子，途中基球位置和 $\tau(t)$ 仍是更细观测。
 
+### 哪些带符号相位能恢复双侧原生门地址？ {#ou-native-triangle-phase-address}
+
+`ARGUED / CERT` 取双侧门编码中的一个原生门 $G(q)=u q\bar v$，其中 $u=(1+b_L)/2$、$v=(1+b_R)/2$，而 $b_L,b_R\in\{-1,1\}^3$ 是虚四元数坐标中的左右地址。因为 $G$ 正交且 $G^3=I$，三点 $q_0=q,q_1=Gq,q_2=G^2q$ 的两两带符号内积同为 $c$。一次逆门和两次正门都到达 $q_2$，分别走直接短弧和经过 $q_1$ 的两段短弧。取 $0\le c<1$，写 $\ell=\arccos c$。每条弧都长 $\ell$。平面的零–$\pi$ S 弧比较提示应分别登记弧长标定和沿路搬运读数。[双侧门与 S 弧（§38.18）](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+对单位虚四元数 Hopf 轴 $n$，取 $H_n(q)=qn\bar q$。从 $x$ 到 $y$ 的短弧为 $x\cos s+(y-cx)\sin s/\sin\ell$，其左平凡化切向量恒定，联络系数为 $n\cdot\operatorname{Im}(\bar xy)/\sin\ell$。逐腿抵消竖直相位，再按固定顺序比较两个终点 lift，得到
+
+$$
+\Delta(n)=\frac{\ell}{\sin\ell}\,n\cdot A,\qquad A=\operatorname{Im}(\bar q_0q_1+\bar q_1q_2-\bar q_0q_2).
+$$
+
+以 $\bar q$ 左移，设 $d=\bar q b_L q$ 和 $U=(1+d)/2$。三点变成 $1,U\bar v,\bar U v$。$A$ 中首末两项的虚部之差为 $(d-b_R)/2$。中间乘积为 $v\bar U^2v=-vUv$，其虚部为 $-d/2-(1-d\cdot b_R)b_R/4$。由 $c=(1+d\cdot b_R)/4$ 得 $A=-(1-c)b_R$ 和 $\Delta(n)=-a\,n\cdot b_R$，其中 $a=\ell\tan(\ell/2)$。
+
+在该范围内相位幅度至多为 $\sqrt3\pi/2<\pi$。两路终点的水平 lift 及其诱导旋转标架相等，当且仅当 $n\cdot b_R=0$。即使种子和弧长改变，相位方向仍由右地址给出。
+
+对已标定分支的实值带符号相位，令 $M$ 的 $m$ 行为单位观测轴。按固定顺序调正符号后，理想报告是 $aMb_R$。最近角判别只用方向。若 $p=Mb$ 与 $q=Mb'$ 的夹角为 $\theta$，两者到等角平面的距离为 $\|p\|\sin(\theta/2)$ 和 $\|q\|\sin(\theta/2)$。较小者至多为 $\|p-q\|/2$，仅当两者长度相等时取等号。若两个字仅有一个坐标不同，后一量就是对应列的范数。三个列范数的平方和为 $m$，故最短列给出 $\sqrt{m/3}$ 上界。
+
+当 $m\ge3$ 时，紧框架 $M^{\mathsf T}M=(m/3)I$ 达到该界。所有报告向量的长度均为 $\sqrt m$，汉明距离为 $h$ 时半角正弦的平方为 $h/3$。最优时每条翻转一个坐标的边都连接等长向量，所以 $\|Mb\|^2$ 在符号立方体上恒定。其 $b_i b_j$ 项系数迫使 $M^{\mathsf T}M$ 的非对角元为零。取高度为 $1/\sqrt3$ 的纬线上等间隔的单位轴，对每个 $m\ge3$ 都得到紧框架。锐欧氏误差半径为 $a\sqrt{m/3}$。取最短边的中点，即使判别器已知幅度也得到同一上界。若按圆周相位计误差，将三个坐标轴各测 $k$ 次，则对 $m=3k$ 达到 $a\sqrt{k}$。不同地址在幅度 $a,a'\le\pi/2$ 下的报告间距至少为 $\sqrt{k}(a+a')$，相应半径的开球互不相交。
+
+两个轴已足以恢复右地址。取 $n_\pm=(9,\pm5,\pm8)/\sqrt{170}$。两读数取和与差再除以 $\sqrt2$，单位幅度的结果是 $(9b_1,5b_2+8b_3)/\sqrt{85}$。设 $\beta=\arctan(1/3)$，一个半平面的四个方向为 $-3\beta,-\beta,\beta,3\beta$。三个相邻间距都是 $2\beta$，到另一半平面的末段间距是 $\pi-6\beta$。最短角平分线距离为 $3/\sqrt{85}$，故欧氏误差小于 $3a/\sqrt{85}$ 时可判别。所有两轴设计中的全局最优值仍开放。
+
+整个双侧门字也可由两个带符号报告恢复，每种联络各测一次。对三顶点取四元数共轭会交换 $u$ 与 $v$，所以共轭三角上的右相位以同一 $a$ 读取 $b_L$。分别让左轴平行于 $(4,7,21)$，右轴平行于 $(7,9,20)$。两组点积绝对值为 $2\{5,9,12,16\}/\sqrt{506}$ 与 $2\{2,9,11,18\}/\sqrt{530}$，十六个正比值互异。计入两坐标的符号后，64 个门字给出 64 条不同的有向射线。复算核对了 2,016 对，证实小于 $19a/1000$ 的误差下仍可作最近角判别。若报告只含固定一侧的一个带符号相位和共同重叠 $c$，且种子可以随门字变化，另一侧地址仍不唯一。因为共轭 $b_L$ 可遍历半径为 $\sqrt3$ 的球面，各门字都能用合适的实单位种子实现同一个 $c$。
+
+显式以经典 RH 为输入，在正零点纵坐标 $\gamma$ 处指定 Cayley 半角 $\ell=\arctan(1/(2\gamma))$。于是 $a=1/(8\gamma^2)+O(\gamma^{-4})$。圆弧长度为 $\gamma^{-1}$ 阶，分辨地址的相位误差半径为 $\gamma^{-2}$ 阶。在指定零点处精确制备有理种子仍受独立的算术条件约束。
+
 ## 有限纤维变速率下的同钟区间 {#ou-fiber-clock-finite-slew}
 
 [有限纤维变速率下的同钟区间](appendix-g-s-arc-common-native-readout.md#s-arc-clock-finite-slew)
@@ -794,6 +942,8 @@ $$
 取该尺度，临界线 $k$ 坐标的割线界给出每一对合格高度的 $\|D\|_\infty\ge2t$，也给出 $A\ge2t$。由 $A\le2/3$，和向量满足 $\|S\|_\infty\ge B/\sqrt2\ge4/3$。距离公式的三项都达到所需下界，顶端对实现等号。高度差大于 $Hd$ 时，由 $k$ 坐标的严格单调性，割线界也严格，故盒距离严格更大。 [割线界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
 当 $0<\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$、$d_\epsilon=4t_\epsilon/(1+t_\epsilon)$。相差 $Hd_\epsilon$ 的顶端对在任何尺度都可共享报告，因为其最佳盒距离等于 $2\epsilon$。选取 $d_\epsilon$ 对应的最佳尺度后，与同一报告兼容的紧高度集合不能含距离更远的点对。取极端兼容高度的中点，即达到最坏误差 $Hd_\epsilon/2$。零噪声时可以精确恢复高度。当 $\epsilon\ge2/9$ 时，带端点在任一尺度均可共享报告，返回带中心达到误差 $H/2$。 [连续高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
+另见 [任意带宽的四项读数与闭误差反演](appendix-g-native-phase-readouts.md#ou-four-exposure-wide-band)与[制备之间的右相位重置](appendix-g-native-phase-readouts.md#ou-fiber-clock-exposure-resets)。
 
 [实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) 延续几何构造与精确法线时钟。
 
