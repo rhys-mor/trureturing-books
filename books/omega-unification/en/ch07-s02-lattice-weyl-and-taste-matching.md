@@ -805,6 +805,34 @@ The multiset of hopping magnitudes determines the deficit because the spoke weig
 
 `ARGUED` Each odd permutation moves all three softened spokes to the other three pole-to-outer edges. On the eighteen fixed-phase links from the pole to the other stations the diagonal phases must coincide. The two remaining clock equations can be read from edges $0\to7$ and $0\to8$. For physical heights $\gamma$ the clock speeds are $A=\theta_{724}-\theta_{244}$ and $B=\theta_{804}-\theta_{244}$, with $A/B$ irrational by the frozen two-clock frequency separation theorem. Equal effective clock pairs therefore require $\gamma'=\gamma$, and conjugate pairs require $\gamma'=-\gamma$. In particular distinct positive ordinates cannot be identified by either class of transport. The classification covers local phase changes and station permutations in this link family. [Shell-angle independence](ch01-behrend-shell-and-frequencies.md#sec-ou-1-2) · [Frozen two-clock frequency separation](https://github.com/the-omega-institute/trureturing/blob/16e7c342b89d321134d741b131168ac1dbf2b96b/D5/S3/Fourier/Asymptotics/TwoClockFrequencySeparation.lean#L311)
 
+### Which continuous changes of the three spokes preserve every charge spectrum? {#ou-ch07-independent-spoke-spectrum}
+
+`ARGUED` Let the three prescribed radial spokes have independent deficits $t_1,t_2,t_3\in[0,10^{-8}]$ and let the two physical clock angles vary over their full torus. Among homeomorphisms of this entire family that preserve the neutral spectrum and each of the five charged spectra, there are exactly six. They permute the deficits and leave both angles fixed. The induced action of the twelve tetrahedral frames on the backgrounds can therefore have at most three elements. All six permutations give equal spectra at the corresponding backgrounds. For each of the five nonzero charges separately, the winding calculation in the following subsection asks for a projective unitary or antiunitary on station space that varies continuously over clock pairs and works for every triple of spoke strengths at those clocks. Only the three cyclic permutations admit such a transport. [Complete symmetry group](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304384221)
+
+Write $s=\sum_i t_i$, $u=\sum_i t_i^2$, $v=\sum_i t_i^3$. For the softened neutral matrix $H_0(t)$ the first three power traces are
+
+$$
+\begin{aligned}
+\operatorname{tr}(H_0(t)) &= 270-2s,\\
+\operatorname{tr}(H_0(t)^2) &= 4290-60s+s^2+3u,\\
+\operatorname{tr}(H_0(t)^3) &= 71022-1470s+120u+60s^2-s^3-3su-4v.
+\end{aligned}
+$$
+
+They determine the elementary symmetric functions of the deficits by Newton's identities. For the unsoftened charge matrix $H_q$, the independent deficits subtract $W\operatorname{diag}(t_1,t_2,t_3)W^*$, where the three columns are the pole-to-outer differences of site vectors. The pole has degree eighteen and each of the three outer endpoints has degree ten. Each outer endpoint is adjacent to the pole. The outer endpoints are pairwise nonadjacent. Expanding the charged cubic trace relative to that for three equal deficits of mean $s/3$ adds $(120-3s)(u-s^2/3)-4(v-s^3/9)$, independent of both clocks and charge. [Neutral integer coefficients and charged trace expansion](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304320302)
+
+At positive common deficit the only torus homeomorphism preserving the three cubic traces at $q=1,2,-3$ is the identity.
+
+`CERT` At the unique minimum of the first trace, the Jacobian determinant of the latter two traces divided by the squared deficit lies in $(-0.305,-0.295)$.
+
+`ARGUED` The unique minimum is fixed, and the latter two traces give local coordinates there. A preserving homeomorphism therefore fixes a neighborhood pointwise. The trigonometric polynomials of the latter pair have generically finite fibers bounded by Bézout. A common power of the map fixes all these fibers pointwise and hence the whole torus by density. Newman's theorem for periodic homeomorphisms extends the local identity to the connected torus. At zero deficit the three traces instead recover $(a^2,ab,b^2)$ near the origin, where $a,b$ are the clock angles.
+
+`CERT` At the origin, 224-bit interval arithmetic encloses the determinant after division of each row by its factor $-q^2$ in $(2960,2980)$.
+
+`ARGUED` On the zero-deficit torus the traces also admit simultaneous reversal of both angles. [Torus proof and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304250182) · [Newman's periodic transformation theorem](https://doi.org/10.1093/qmath/os-2.1.1-a)
+
+Fix the sorted values of three distinct deficits. Their six orderings give the six connected torus components of this level set. The background homeomorphism preserves the level set in both directions, so its restriction maps each component homeomorphically onto a component. In clock coordinates the charged cubic traces on source and target have the same additive correction to the traces at the common positive mean. The induced torus homeomorphism therefore preserves those common-mean traces, and fixes both angles by the preceding rigidity result. Global continuity preserves the adjacency of the six orders as one crosses either the lower-equal or the upper-equal wall. These give a hexagon with alternating edge types. The image of one chamber determines a type-preserving automorphism of the hexagon, giving at most six maps. Conversely $W^*(zI-H_q)^{-1}W$ is a three-by-three circulant matrix because cyclic coordinate shift permutes the three spokes. Its principal minors of each size are equal. The determinant formula for a rank-three perturbation therefore depends only on the three elementary symmetric functions, giving all six permutations as exact isospectral maps. Density determines their action on the boundaries.
+
 ### Can the same transformation transport all three spoke strengths? {#ou-spoke-global-winding}
 
 `MODEL` Fix one of the five charged nineteen-station operators, allow the two clock angles to vary over the torus, and allow the prescribed three spokes to soften independently. Which permutations of their deficits can a continuously varying projective unitary or antiunitary implement over the torus, using one transformation for every triple of strengths at a given clock pair? Exactly the three cyclic permutations pass this test. At a single clock pair all six permutations admit a semilinear action with the group law. This gives two different predictions for experiments that vary the same background parameters. [Strength-independent transports](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304517850) · [Global winding certificate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304730557)
