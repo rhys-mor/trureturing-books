@@ -255,6 +255,40 @@ $$
 $$
 每个差商是 $F'$ 在对应输入区间的平均。记 $D=|c_j-c_\ell|$。两输入区间相距至少 $|g|(D-2x)\ge |g|D/2$。当 $g\ne0$，$M_j-M_\ell$ 与 $Cg(c_j-c_\ell)$ 同号，绝对值至少为 $k|g|D/2$。乘以 $g$ 后，符号与 $u$ 无关。把上式乘以 $s_js_\ell$，并用 $|s_js_\ell|D\ge\nu$。若三次到达差的绝对值均至多为 $\delta$，可得 $\int\rho_a g^2\sin x\,du\le2\delta/(k\nu)$。三次转角与相位无关。证明所选的一对只用于保证至少一个读数能显出变化。
 
+### 基准速度同报后，未知相位何时只需两次转动？ {#ou-clairaut-second-speed-baseline-rotations}
+
+`ARGUED`。固定一个尺度，设所选大圆上的 $G_v=A+g(u)\cos(m\varphi-\chi)$ 有恒定角向均值 $A>0$。假定原路线对在速度 $v$ 下每次转动都到达同报。若 $mI\le1/(4\sqrt2)$，在第二速度 $w$ 下，两个固定转角可显出分岔区间内任意非零、连续且可变号的 $g$。两种速度须在整个角向值域满足类时条件，振幅受这些物理条件约束。
+
+令 $x=md_a(u)$。第一次速度下，转角 $\vartheta$ 给出到达差 $-2\sin b\int\rho_a g\sin x\,du$，其中 $b=m(I+\vartheta)-\chi$。所有转角同报给出 $\int\rho_a g\sin x\,du=0$。第二次速度下选两个相隔 $\pi/(4m)$ 的转角。其中一个满足 $|\sin(2b)|\ge1/\sqrt2$，所以 $|\sin b\cos b|\ge1/(2\sqrt2)$ 且 $|\cos b|\ge1/(2\sqrt2)$。在该转角下，两余弦 $\cos(b\pm x)$ 与 $\cos b$ 同号，绝对值至少为 $|\cos b|/2$。
+
+记 $M_b(u)$ 为 $F$ 在 $A+g\cos(b+x)$ 与 $A+g\cos(b-x)$ 之间的差商。它等于 $F'$ 在输入区间上的平均，输入重合时取导数。因为 $A$ 恒定，可以用基准速度的恒等式减去 $F'(A)$，得到第二速度的到达差
+$$
+\Delta_b=-2\sin b\int\rho_a g\sin x\,[M_b(u)-F'(A)]\,du .
+$$
+设完整角向值域的曲率下界为 $k$，则 $|M_b-F'(A)|\ge k |g\cos b|/2$。在 $g\ne0$ 的位置，该差与 $Cg\cos b$ 同号，乘以 $g$ 后积分项同号。因此
+$$
+|\Delta_b|\ge\frac{k}{2\sqrt2}\int\rho_a g^2\sin x\,du.
+$$
+只取一个固定转角时，未知相位可以使 $b=0$，此时 $F$ 的两个输入在每处都相同。对任意 $m$，固定尺度下可取两个互不相交的光滑凸起，用异号系数消去唯一的基准矩。前面在基准速度下不可见的光滑一阶谐波场给出非零剖面，并且在所有充分小的尺度都满足基准速度的同报条件。调整它在所选大圆上的角向方向即可实现这个相位。
+
+### 基准速度的校准误差怎样影响判别？ {#ou-clairaut-second-speed-calibration-error}
+
+`ARGUED`。仍取相隔 $\pi/(4m)$ 的两个转角，并设 $mI\le1/(4\sqrt2)$。每次在两种速度下分别记录有符号的到达差 $\Delta_v,\Delta_w$。角向均值 $A$ 恒定时，取 $P=\Delta_w-F'(A)\Delta_v$。这对每个剖面都消去与第一次速度的到达差成比例的项。在满足 $|\sin b\cos b|\ge1/(2\sqrt2)$ 的转角上，差商估计给出
+$$
+|P|\ge K S,\qquad
+K=\frac{k}{2\sqrt2},\quad S=\int\rho_a(u)g(u)^2\sin x\,du .
+$$
+若两个校正后的观测绝对值都至多为 $\delta$，且速度 $v,w$ 下的绝对误差分别至多为 $\varepsilon_v,\varepsilon_w$，则 $S\le(\delta+\varepsilon_w+|F'(A)|\varepsilon_v)/K$。
+
+若角向均值 $A(u)$ 随经向位置变化，校正时用固定标量 $c_0$，并记 $\mu=\sup_u|F'(A(u))-c_0|$。令 $W=\int\rho_a(u)\sin x\,du$。相对于减去局部 $F'(A(u))$ 所得的差，由柯西–施瓦茨不等式，校正后的到达差至多改变 $2\mu\sqrt{WS}$。令 $\eta=\delta+\varepsilon_w+|c_0|\varepsilon_v$，则
+$$
+K S\le\eta+2\mu\sqrt{WS},\qquad
+S\le\frac{2\eta}{K}+\frac{4\mu^2W}{K^2}.
+$$
+基准速度的读数误差线性进入加权平方界，而校正系数的小幅一致误差以二次项进入。
+
+若恒定均值模型在全程成立且 $A$ 未知，用第一次速度在相隔 $\pi/m$ 的两个转角上测同一路线各自的固有时。记该路线的实际长度为 $L$。两次的角向项逐点变号，故读数之和为 $2AL$。若每次读数绝对误差至多为 $\varepsilon_\tau$，用和估计得到的均值误差至多为 $\varepsilon_\tau/L$。若实际均值和估计均值之间满足 $|F''|\le B$，对应的校正系数误差至多为 $B\varepsilon_\tau/L$。在第一次速度的路线差中，共同项 $AL$ 会抵消。单独读出每条路线时，这一项得以保留。
+
 ### 到达读数的噪声怎样限制角向钟速的恢复？ {#ou-clairaut-reflected-lapse-noise}
 
 `ARGUED`。在[镜像路线的构造](#ou-clairaut-reflected-lapse-rigidity)中，固定一个角向傅里叶模式 $m>0$、一种反射奇偶性和充分短的测量区间 $[0,R_m]$。记 $q$ 为该模式的经向剖面，$J(r)$ 为相应归一化到达差。设 $\|q\|_{C^\beta}\le L$，其中 $0<\beta\le1$，范数包含上确界，并设每次读取 $J(r)$ 的绝对误差至多为 $\delta$。当 $\delta/L\to0$ 时，$q$ 的最优最坏一致误差与下式同阶
