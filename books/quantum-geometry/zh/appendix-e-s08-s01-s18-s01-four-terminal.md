@@ -9,11 +9,11 @@ $$
 
 第 $i$ 页的固定端点余量为 $s_i=F_i(1)-u$，其 Puiseux 阶记为 $a_i$，恒零时取 $+\infty$。末组页恰指 $a_i\ge p$ 的页，即 $s_i=O(G)$。
 
-若曲线恰有四张末组页，则 $p\le3$。更一般地，若物理八页书图的高度差满足 $G=o(\tau^3)$，则规范化中心的每个聚点都由八张临界页组成。因为 $\tau\sim\sin(e_b)(e_b-e)$，且 $\arccos$ 在 $u_b$ 处的导数有限非零，自由半径与固定端点半径之差具有相同的衰减阶。[高度差与余量阶](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+恰有四张末组页时，最大的衰减指数为 $3$，平移八页构造达到等号。更一般地，若物理八页书图的高度差满足 $G=o(\tau^3)$，则规范化中心的每个聚点都由八张临界页组成。因为 $\tau\sim\sin(e_b)(e_b-e)$，且 $\arccos$ 在 $u_b$ 处的导数有限非零，自由半径与固定端点半径之差具有相同的衰减阶。[高度差与余量阶](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 ## 有限转角处的严格私有拟合 {#four-terminal-outer-fit}
 
-在所讨论的极限书图中，若有一个公共端点和各页的私有点使所有得分严格高于 $u_b$，则连续性使这同一个端点和同一组私有点在弧上也保有固定的正余量。这与 $u+G\to u_b$ 矛盾。
+以下先研究 $p>3$ 的情形。E.8.1.18 节的极限必要条件给出所有八张极限页都在固定端点活跃，且至少七张临界。若极限书图有一个公共端点和各页的私有点使所有得分严格高于 $u_b$，则连续性使这同一个端点和同一组私有点在弧上也保有固定的正余量。这与 $u+G\to u_b$ 矛盾。
 
 对每张在固定端点活跃的极限页作右乘归一化，使其中心写成 $K_b\pm H_bU$ 和 $-K_b\pm H_bV$，其中 $U,V$ 为单位纯虚四元数，$U\cdot V\ge-u_b$。同页的私有点作相同右乘，得分保持不变。右乘与公共端点 $W$ 的左作用交换，故各页使用同一个 $W$。在本节讨论极限页时，记 $h=\sqrt{(1+u_b)/2}$、$j=\sqrt{(1-u_b)/2}$。对非轴向页，沿 $U-V$ 的单位矢量记为 $I$，沿 $U+V$ 的单位矢量记为 $I'$，并令 $a=-I$、$b_{\rm roll}=I'$，则两个帽心为
 
@@ -188,7 +188,24 @@ $$
  \sim \frac{g\,\sin(e_b)^p}{\sqrt{1-u_b^2}}(e_b-e)^p .
 $$
 
-这里使用 $\tau\sim\sin(e_b)(e_b-e)$ 与 $\arccos$ 在 $u_b$ 处的有限非零导数。四张末组页能否达到 $p=3$ 仍是开放问题。跨越所有分组的八页最优指数满足 $3\le p_8\le11/3$。[八页指数的定量上界](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
+这里使用 $\tau\sim\sin(e_b)(e_b-e)$ 与 $\arccos$ 在 $u_b$ 处的有限非零导数。
+
+## 四张末组页的弧达到三次阶 {#four-terminal-cubic-attainment}
+
+在平移八页构造中，令 $\delta=e_b-e$。四张页共用平移量 $\sigma=A\delta^2$，其中 $A>0$ 取构造中的固定值。其余四张页不平移，满足 $F_i(1)=u$。该书图的缺陷恰为 $e$，上下两侧的三次阶估计给出 $G\asymp\delta^3$。还需确定四张平移页的固定端点余量。[平移八页构造](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+在 $W=1$ 处，平移页的拟合等于均值长度为 $a=K(e)-\sigma/8$ 的对置参照页在对数坐标 $\sigma I$ 处的拟合。记 $u'_b>0$ 为参照固定高度关于 $a$ 在 $a=K(e_b)$ 处的导数。在 $\sigma I$ 处，强分支高度为
+
+$$
+ u+\sigma\big(\lambda_-^b-u'_b/8\big)+O(\delta\sigma+\sigma^2),
+ \qquad \lambda_-^b/u'_b=H_b h>1/2 .
+$$
+
+将平移构造的参照斜率用于实际固定端点，就得到余量至少为 $\sigma$ 的正倍数。由参照固定端点处的 Lipschitz 界，拟合高度至多为 $u(a)+\sigma\le u+\sigma$，故余量也至多为 $\sigma$。
+
+为得到半代数弧，取精确缺陷书图数据、$G/\tau^3$ 和四张平移页的 $s_i/\tau^2$ 的图，并令四张未平移页所对应的页号满足 $s_i=0$。高度和各页余量由单位四元数上的优化定义，且 $u$ 是 $\cos e$ 的代数函数，因此此图是半代数的。已得的界与 $\tau\asymp\delta$ 保证在 $\tau=0$ 存在一个聚点，五个比值在该点均为有限正数。对这个聚点应用半代数曲线选取并用 $\tau$ 参数化，所得收敛弧满足 $p=3$，四张页的余量阶为 $2$，另四张为 $+\infty$。因此末组恰有四张页。[精确缺陷优化与余量阶](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+跨越所有分组的八页最优指数满足 $3\le p_8\le11/3$。[八页指数的定量上界](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 
 ## 七张临界页的余量阶能怎样分配？ {#sec-appe-round-k4-seven-critical-exclusion}
 

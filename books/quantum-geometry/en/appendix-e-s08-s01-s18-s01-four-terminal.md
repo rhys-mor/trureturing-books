@@ -9,11 +9,11 @@ $$
 
 The pinned slack of page $i$ is $s_i=F_i(1)-u$. Write $a_i$ for its Puiseux order, with $+\infty$ for an identically zero slack. The terminal group consists exactly of pages with $a_i\ge p$, equivalently $s_i=O(G)$.
 
-With exactly four terminal pages, $p\le3$. More generally, if physical eight-page books have height gaps $G=o(\tau^3)$, every accumulation point of their normalized centers consists of eight critical pages. The deficit of the free radius from the pinned radius has the same exponent because $\tau\sim\sin(e_b)(e_b-e)$ and the derivative of $\arccos$ at $u_b$ is finite and nonzero. [Height gaps and slack orders](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+With exactly four terminal pages the greatest possible exponent is $3$, attained by the shifted eight-page construction. More generally, if physical eight-page books have height gaps $G=o(\tau^3)$, every accumulation point of their normalized centers consists of eight critical pages. The deficit of the free radius from the pinned radius has the same exponent because $\tau\sim\sin(e_b)(e_b-e)$ and the derivative of $\arccos$ at $u_b$ is finite and nonzero. [Height gaps and slack orders](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 ## Strict private fitting at a finite turn {#four-terminal-outer-fit}
 
-If a common endpoint and private points at the limiting book give every score strictly above $u_b$, continuity gives the a fixed positive margin on the nearby arc. This contradicts $u+G\to u_b$.
+First consider $p>3$. The necessary-limit argument of E.8.1.18 gives eight pinned-active limiting pages, at least seven of them critical. If a common endpoint and private points at the limiting book give every score strictly above $u_b$, continuity gives a fixed positive margin on the nearby arc. This contradicts $u+G\to u_b$.
 
 Right-multiply each active limiting page so that its centers are $K_b\pm H_bU$ and $-K_b\pm H_bV$, where $U,V$ are unit imaginary quaternions and $U\cdot V\ge-u_b$. Right-multiply its private points by the same unit quaternion. Scores are unchanged, and right multiplication commutes with left multiplication by the common endpoint $W$, so all pages still use one common $W$. Write $h=\sqrt{(1+u_b)/2}$ and $j=\sqrt{(1-u_b)/2}$. For a nonaxial page let $I$ and $I'$ be the unit directions of $U-V$ and $U+V$, respectively, so $a=-I$ and $b_{\rm roll}=I'$. The two cap centers are
 
@@ -128,9 +128,9 @@ $$
 
 because $\sqrt{1-A_*^2}=dZ-qR>0$. Reversing $n$ gives the same estimate for the other center. Thus both centers satisfy $|c\cdot n|>A_*>A_0$, where $A_0=93/100$.
 
-**A semicircle containing only one critical cap axis.** Suppose an open semicircle in $\Pi$, defined by $a\cdot m>0$, contains exactly one critical page $S$ by cap-axis count. Choose a unit vector $L$ in $\Pi$ perpendicular to $m$, and put $\ell=1/4$, $\rho=\sqrt{1-\ell^2}$. On the portion of either latitude $t\cdot L=\pm\ell$ with $t\cdot m\ge0$, every other critical cap axis has $a_i\cdot t\le\ell$, so both of its cap centers have support at most $h\ell+j<q$. Wherever $X$ also misses, only the two caps of $S$ can cover.
+**A semicircle containing only one critical cap axis.** Let $m$ be a unit vector in $\Pi$ and suppose the open semicircle $a\cdot m>0$ contains the cap axis of exactly one critical page $S$. Choose a unit vector $L$ in $\Pi$ perpendicular to $m$, and put $\ell=1/4$, $\rho=\sqrt{1-\ell^2}$. On the portion of either latitude $t\cdot L=\pm\ell$ with $t\cdot m\ge0$, every other critical cap axis has $a_i\cdot t\le\ell$, so both of its cap centers have support at most $h\ell+j<q$. Wherever $X$ also misses, only the two caps of $S$ can cover.
 
-If a connected arc in one of these portions is covered by the two caps of $S$, and neither cap alone covers both endpoints, each cap is needed. Their relatively open intersections on the arc must then meet by connectedness. But every point in both caps satisfies $a_S\cdot t>q/h$ and lies in the ball centered at $(q/h)a_S$ with radius $\sqrt{1-q^2/h^2}$. The diameter of this ball is below $1/2$, while the two latitudes are separated by at least $2\ell=1/2$. The two caps cannot therefore intersect on both latitudes.
+If a connected arc in one of these portions is covered by the two caps of $S$, and neither cap alone covers both endpoints, each cap is needed. Their relatively open intersections on the arc must then meet by connectedness. But every point in both caps satisfies $a_S\cdot t>q/h$ and lies in the ball centered at $(q/h)a_S$ with radius $\sqrt{1-q^2/h^2}$, by expanding $|t-(q/h)a_S|^2$. The diameter of this ball is below $1/2$, while the two latitudes are separated by at least $2\ell=1/2$. The two caps cannot therefore intersect on both latitudes.
 
 ### A nonaxial exceptional axis away from $L$
 
@@ -199,7 +199,24 @@ $$
  \sim \frac{g\,\sin(e_b)^p}{\sqrt{1-u_b^2}}(e_b-e)^p .
 $$
 
-This uses $\tau\sim\sin(e_b)(e_b-e)$ and the finite nonzero derivative of $\arccos$ at $u_b$. Attainment of $p=3$ by a physical four-terminal arc remains open. Across all allocations, the optimized eight-page exponent still satisfies $3\le p_8\le11/3$. [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
+This uses $\tau\sim\sin(e_b)(e_b-e)$ and the finite nonzero derivative of $\arccos$ at $u_b$.
+
+## A four-terminal arc attains cubic order {#four-terminal-cubic-attainment}
+
+In the shifted eight-page construction, let $\delta=e_b-e$ and write $\sigma=A\delta^2$ for the common shift of four pages, with $A>0$ fixed as in the construction. The other four pages are unshifted and have $F_i(1)=u$. The book has exact defect $e$, and the matching upper and lower cubic bounds give $G\asymp\delta^3$. It remains to identify the four shifted pages' pinned slacks. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+At $W=1$ a shifted page evaluates its opposed reference fit at logarithm $\sigma I$, with mean length $a=K(e)-\sigma/8$. Write $u'_b>0$ for the derivative of the reference pinned height as a function of $a$, at $a=K(e_b)$. The strong branch at $\sigma I$ has height
+
+$$
+ u+\sigma\big(\lambda_-^b-u'_b/8\big)+O(\delta\sigma+\sigma^2),
+ \qquad \lambda_-^b/u'_b=H_b h>1/2 .
+$$
+
+This is the reference slope of the shifted construction evaluated at its actual pin. It bounds the slack below by a positive multiple of $\sigma$. The Lipschitz bound from the reference pin gives height at most $u(a)+\sigma\le u+\sigma$, so the slack is also bounded above by $\sigma$.
+
+To obtain a semialgebraic arc, record the graph of the exact-defect book data, $G/\tau^3$, and the four shifted pages' $s_i/\tau^2$, imposing $s_i=0$ on the four unshifted page labels. The graph is semialgebraic because the height and private slacks are defined by optimization over unit quaternions and $u$ is algebraic in $\cos e$. The computed bounds and $\tau\asymp\delta$ give an accumulation point at $\tau=0$ with all five ratios finite and positive. Semialgebraic curve selection at that point yields a convergent arc parametrized by $\tau$ on which $p=3$, four slack orders are $2$, and four are $+\infty$. Thus exactly four pages are terminal. [Exact-defect optimization and orders of slack](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+Across all allocations, the optimized eight-page exponent satisfies $3\le p_8\le11/3$. [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 
 ## How can seven critical pages be distributed among the slack orders? {#sec-appe-round-k4-seven-critical-exclusion}
 
