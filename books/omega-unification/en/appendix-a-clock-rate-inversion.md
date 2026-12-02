@@ -115,6 +115,78 @@ x_*=\frac23-\frac{7 I_4}{36 I_2}b^2+O(b^4).
 $$
 On the first half, $h_--h_+=\sqrt2 f_0b^2t(1-t^2)+O(b^4)$. At $x_*$, the derivative $\partial_h f_x(1)=-\sqrt3+O(b^2)$ and the second derivative at $1$ is $O(b^2)$. Thus integrating the first-half rate difference and dividing by $v_*$ gives the waist lead $(3f_0/c)I_1 b^3+O(b^5/c)$. The arrival difference is exactly zero at that speed.
 
+### The outer semicircle’s clock lead over the S-arc {#ou-s-arc-physical-clock}
+
+`ARGUED` In the perpendicular Hopf chart of the selected spindle, let two clocks leave $-R$ together and reunite at $R$, for any $R>0$. Clock $O$ follows the upper semicircle. Clock $S$ follows two semicircles of radius $R/2$ on opposite sides of the real axis, joined at the origin. Each travels planar arclength $\pi R$ at constant planar speed $v$, so the common duration is $T=\pi R/v$. We guide $S$ piecewise through the past tip. Continuous ambient velocity requires a different traversal with a zero-speed reset there. [Unit-radius comparison and tip reset](appendix-a-hopf-fiber-clocks.md#ou-s-arc-actual-spindle-metric)
+
+For $z=\rho e^{i\phi}$ the body metric is $g_B=d\theta^2/2+r(\theta)^2d\phi^2$, with $\theta=\arctan\rho$ and $r(\theta)=(\cos\theta+\sin\theta-1)/2$. Put $q=\sqrt{1+\rho^2}$. The radial and azimuthal body lengths per unit planar length are respectively
+$$
+A(\rho)=\frac{1}{\sqrt2}\frac{d\theta}{d\rho}=\frac{1}{\sqrt2\,q^2},
+\qquad B(\rho)=\frac{r(\arctan\rho)}{\rho}=\frac{1}{q(1+\rho+q)}.
+$$
+The denominator of $B$ strictly increases, so $B$ strictly decreases from its continuous tip value $B(0)=1/2$ and takes the waist value $B(1)=(\sqrt2-1)/2$. Also $A/B=(1+(1+\rho)/q)/\sqrt2\ge\sqrt2$ since $1+\rho\ge q$.
+
+Write $h=s/R\in[0,\pi]$ for scaled planar arclength. The outer tangent is azimuthal, with scale $B(R)$. From an S point to the tip the small circle subtends a central angle $2|h-\pi/2|$, so the chord has length $\rho=R\sin|h-\pi/2|=R|\cos h|$. On each open half, $|d\rho/ds|=\sin h$. The unit planar tangent therefore has azimuthal component of magnitude $|\cos h|$. Its squared body scale $W^2$ satisfies
+$$
+B(R)^2(1+\sin^2 h)\ \le\
+W^2=A(\rho)^2\sin^2 h+B(\rho)^2\cos^2 h\ \le\ \tfrac12 .
+$$
+The lower bound uses $A\ge\sqrt2 B$ and $B(\rho)\ge B(R)$. The upper bound uses $B\le A\le1/\sqrt2$.
+
+In the ultrastatic product $-c^2dt^2+g_B$ the lapse is $n=1$. For $0<k=v/c<\sqrt2$ both clocks are timelike, with proper-time rates $F_O=\sqrt{1-k^2B(R)^2}$ and $F_S=\sqrt{1-k^2W^2}$. Since $dt/T=dh/\pi$, rationalizing $F_O-F_S$ and using $F_O+F_S\le 2F_O$ and the mean $\tfrac12$ of $\sin^2h$ gives
+$$
+\Delta_R=\frac{\tau_O-\tau_S}{T}
+=\frac1\pi\int_0^\pi\frac{k^2(W^2-B(R)^2)}{F_O+F_S}\,dh
+\ge\frac{k^2B(R)^2}{4\sqrt{1-k^2B(R)^2}}>0 .
+$$
+
+At fixed $k$, as $R\to0$ the scales on $0\le\rho\le R$ tend uniformly to $A(0)=1/\sqrt2$ and $B(0)=1/2$. Averaging the limiting rates gives
+$$
+\lim_{R\to0}\Delta_R=\sqrt{1-k^2/4}
+-\frac1\pi\int_0^\pi\sqrt{1-k^2(1+\sin^2h)/4}\,dh>0 .
+$$
+At $k=1$ the limiting fraction is approximately $0.0774513$. The absolute lead $\tau_O-\tau_S=T\Delta_R$ tends to zero since $T=\pi R/v\to0$.
+
+## What does the greatest reunion reading reveal when each clock chooses its speed? {#ou-lapse-optimal-reunion-curve}
+
+`ARGUED` Set two clocks to zero at the event $(0,A)$ and agree to read them at $(T,B)$. Each clock follows its own prescribed route and can choose where to spend more time. Recording every feasible duration $T$ and the greatest arrival proper time $V(T)$ for that duration determines how much arclength each range of stationary clock rates occupies. Maximizing the reading loses the order in which the clock encounters those rates.
+
+The static metric $g=-c^2n^2dt^2+g_B$ prescribes the stationary clock rate $n$. Fix a route $\Gamma(s)$ from $A$ to $B$, parametrized by spatial arclength $0\le s\le L$, with $L>0$. Its lapse profile $N(s)=n(\Gamma(s))$ is positive and continuous. Write $M=\max N$. A schedule is a nondecreasing absolutely continuous function from $s(0)=0$ to $s(T)=L$, timelike almost everywhere, so $0\le v=\dot s<cN(s)$ almost everywhere. Waiting is allowed anywhere, including both endpoints, and acceleration is unrestricted. A clock that reaches $B$ early keeps ticking there until the agreed reading event. The endpoint clock records the potential difference $\int_\Gamma dU=U(B)-U(A)$. The carried clock ticks at $\dot\tau=\sqrt{N(s)^2-(v/c)^2}$, whose integral over coordinate time gives its reunion reading.
+
+Put $T_0=\int_0^L ds/(cN)$. Integrating $v/(cN(s))<1$ along the schedule and changing variables gives $T_0<T$. Equality would require the local speed of light almost everywhere. For any $T>T_0$, the speed $v=(T_0/T)cN$ completes the trip in time $T$, so the feasible domain is $(T_0,\infty)$.
+
+How should the clock distribute that time along the route? Take a parameter $E\ge M$ and put $x=v/(cN)$. Applying Cauchy–Schwarz to the unit vector $(\sqrt{1-x^2},x)$ and the vector $(N,\sqrt{E^2-N^2})$ gives
+
+$$
+\dot\tau+\frac{\sqrt{E^2-N^2}}{cN}\,v\le E,\qquad
+H(E)=\int_0^L\frac{\sqrt{E^2-N(s)^2}}{cN(s)}\,ds .
+$$
+
+Every schedule therefore gives a reading at most $ET-H(E)$, since the term containing $v$ integrates to the arclength integral. Equality holds exactly when the speed equals $v_E$ almost everywhere. The same calculation gives the local carried rate.
+
+$$
+v_E(s)=cN(s)\sqrt{1-N(s)^2/E^2},\qquad \dot\tau=N(s)^2/E .
+$$
+
+For $E>M$, the trip at speed $v_E$ takes $T_E=\int_0^L ds/v_E(s)$. This duration is continuous and strictly decreasing in $E$. It tends to $T_0$ as $E\to\infty$ and, by monotone convergence, to $T_*=\int_0^L ds/v_M(s)$ as $E\downarrow M$, with infinite integrand where $N=M$. For $T_0<T<T_*$ there is a unique $E$ with $T_E=T$. Inverting $t(s)=\int_0^s du/v_E(u)$ gives a schedule attaining the bound, so $V(T)=ET-H(E)$. Since $\dot\tau\le M^2/E$ on that schedule, the greatest reading tends to zero as $T\downarrow T_0$.
+
+If $T_*=\infty$, these moving schedules cover every finite feasible duration. If $T_*<\infty$, the set where $N=M$ has zero arclength and $1/v_M$ is integrable. Now $t(s)=\int_0^s du/v_M(u)$ is absolutely continuous and maps that set to a set of times of measure zero. Its inverse is Lipschitz since $v_M\le cM$, and has speed $v_M$ almost everywhere else. It attains the bound at $T_*$. For $T\ge T_*$, wait an additional $T-T_*$ at any point of maximum lapse. The clock ticks there at $\dot\tau=M$ and still attains equality, giving $V(T)=MT-H(M)$ on this part of the curve. For example, if $N(s)=M-as$ with $a>0$ and $M>aL$, then $1/v_M$ grows like $s^{-1/2}$ near the start, where the clock can spend the extra time. A plateau of positive length at the maximum gives $T_*=\infty$.
+
+Write $\mu=N_*ds$, so $\mu(I)$ is the length of the stretches with $N(s)\in I$ for each rate interval $I$. Its total mass is $L$, and continuity makes $M$ the upper endpoint of its support. The quantities $T_0,T_E,T_*,H(E)$ above are integrals against $\mu$. Thus equal measures give equal feasible domains and equal maximum readings throughout.
+
+Conversely, suppose both routes have the same feasible domain and reading curve. For each $E$ above both maximum lapses, the bound and its attainment at $T_E$ give
+
+$$
+H(E)=\inf_{T>T_0}\{ET-V(T)\},\qquad
+\frac{cH(E)}{E}=\int \sqrt{1-r^2/E^2}\,\frac{d\mu(r)}{r}.
+$$
+
+The right-hand integral agrees on both routes. Near $E^{-2}=0$ the square-root series converges uniformly over their lapse ranges and every coefficient is nonzero. Thus the integrals $\int r^{2k}\,d\mu(r)/r$ agree for every $k\ge0$. These are all the moments of the measure obtained by mapping $d\mu(r)/r$ under $r\mapsto r^2$. Polynomials are uniformly dense in the continuous functions on the common compact interval, so the two measures agree there. Taking the positive square root and multiplying back by the rate recovers the unnormalized $\mu$.
+
+Equality of the maxima at one specified duration supplies one scalar equation. For example, let both routes visit the same four distinct lapse plateaus with identical transitions between levels. At fixed $E>M$, preserving the total length, $T_E$ and $H(E)$ gives three linear constraints on the four plateau lengths. Starting with positive lengths, make a small change along a nonzero null vector and translate the intervening transitions. This changes $\mu$ while preserving the duration $T_E$ and its optimal reading. [Moment inversion for the constant-speed sweep](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+On the mirror arcs $\varphi_\pm(\lambda)=\pm b(1-\lambda^2/b^2)$ above, prescribe the single static field $n=1+(U-1/2)W_y$. Here $U-1/2=\sin\lambda/\sqrt2$ and $W_y=f\sin\varphi$, so the bound $|W_y|<1/4$ gives $n>0$ along the arcs. Switching arcs changes the sign of $W_y$, while reversing latitude changes the sign of $U-1/2$ and preserves arclength. Hence $N_-(s)=N_+(L-s)$. At corresponding positions with $0<\lambda<b$ we have $N_+>N_-$. For the same $E>M$ each clock uses its own optimal speed, and their local carried rates there are $N_+^2/E$ and $N_-^2/E$. The greatest reunion readings agree for every feasible $T$. The endpoint clocks also agree at each matched arclength because the arcs share $U$ there, and both integrals over the full route give $\sqrt2\sin b$. The two Clairaut routes that encounter the same lapse bump early and late give another instance of this reversal. [Endpoint clocks on the mirror arcs](#ou-lapse-single-speed-reunion) · [The lapse bump on the Clairaut routes](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
