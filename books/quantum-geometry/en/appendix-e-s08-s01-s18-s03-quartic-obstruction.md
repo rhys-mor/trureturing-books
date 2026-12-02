@@ -53,7 +53,7 @@ $$
  \end{aligned}
 $$
 
-Here $c_1(\tau)=4HjD_{\rm ref}/(4+K/j)$ is bounded, with $K=\cos(e/2)$, $H=\sin(e/2)$, $j=u/K$, and $D_{\rm ref}=\sqrt{(1-U_N\cdot V_N)/2}$. The slope sum follows by adding the center derivatives of the selected and reflected pairs, whose sums in the two fitting circles are parallel to their mean directions. The ordinary trial also gives $cv|I_N\cdot t|-C(s_N+v^2)$ above $u$, uniformly for a noncritical limit, including an axial one. These estimates use the actual pinned maximizing pair and hold even when the axial pinned maximizers form a circle. [Selected and reflected trials, including axial limits](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+Here $c_1(\tau)=4HjD_{\mathrm{ref}}/(4+K/j)$ is bounded, with $K=\cos(e/2)$, $H=\sin(e/2)$, $j=u/K$, and $D_{\mathrm{ref}}=\sqrt{(1-U_N\cdot V_N)/2}$. The slope sum follows by adding the center derivatives of the selected and reflected pairs, whose sums in the two fitting circles are parallel to their mean directions. The ordinary trial also gives $cv|I_N\cdot t|-C(s_N+v^2)$ above $u$, uniformly for a noncritical limit, including an axial one. These estimates use the actual pinned maximizing pair and hold even when the axial pinned maximizers form a circle. [Selected and reflected trials, including axial limits](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 Together the trials give a lower bound $c'v|g_N(t)|-C'(s_N+v\sqrt{s_N}+v^2)$ above $u$ in the same direction. If $g_N(t)\ge0$ use the selected pair. If $g_N(t)<0$ and $|I_N\cdot t|\ge c_0|g_N(t)|$ for a sufficiently small fixed $c_0>0$, use the ordinary trial. In the remaining case the slope sum gives $\widetilde g_N(t)\ge |g_N(t)|/2-O(\sqrt{s_N})$, so the reflected trial suffices. This choice changes only the private fit of $N$.
 
@@ -165,7 +165,7 @@ For the optimized gap $\cos M_8(e)-u$, compactness and semialgebraic choice give
 
 We now turn the shared endpoint through a finite angle about a direction near this line. For the cap calculation write $a=-I$. Reversing all four axes preserves the two opposite pairs and their common line.
 
-**Manual derivation with an integer interval check for the constant comparisons.** Consider eight-page books whose defect $e$ approaches the critical value $e_b$ from below and whose normalized centers converge. Write $\tau=\cos e-\cos e_b>0$. Suppose that all eight limiting pages are active at the pinned endpoint and that at least seven meet the critical angle condition. Suppose four critical pages have oriented axes tending to $+L,+L,-L,-L$ and each of their actual pinned slacks is $o(\tau^2)$. Then the optimal free height of the book is at least $u(e)+c\tau^2$ for some $c>0$ and all sufficiently small $\tau$. The eighth page may be any pinned-active noncritical page, including an axial page, and its slack may tend to zero at any rate.
+**Manual derivation with an integer interval check for the constant comparisons.** Consider eight-page books whose defect $e$ approaches the critical value $e_b$ from below and whose normalized centers converge. Write $\tau=\cos e-\cos e_b>0$. Suppose that all eight limiting pages are active at the pinned endpoint and that at least seven meet the critical angle condition. Choose a unit vector $\lambda$ spanning $L$. Suppose four critical pages have oriented cap axes tending to $\lambda,\lambda,-\lambda,-\lambda$ and each of their actual pinned slacks is $o(\tau^2)$. Then the optimal free height of the book is at least $u(e)+c\tau^2$ for some $c>0$ and all sufficiently small $\tau$. The eighth page may be any pinned-active noncritical page, including an axial page, and its slack may tend to zero at any rate.
 
 ## Which pages can block a common outer endpoint?
 
@@ -176,7 +176,7 @@ $$
  u=\cos r(e),\quad j=u/K=\sin(r(e)/2),\quad h=\sqrt{1-j^2}.
 $$
 
-Here $4u^2+(1+k)u-(1+k)=0$. Subscript $b$ denotes evaluation at $e_b$. A page has pinned slack $s=F(1)-u$ and is pinned-active in the limit when $s\to0$. A common right multiplication puts the limiting centers of such a page in the form $P,Q=K_b\pm H_bU$, $S,T=-K_b\pm H_bV$ for unit imaginary quaternions $U,V$. The four face cosines are at least $k_b$, so $U\cdot V\ge-u_b$. The critical angle condition is $U\cdot V=-u_b$. In this case let $I$ point along $U-V$, let $I'$ point along $U+V$, and write $a=-I$ for the oriented axis used here. The two cap centers $-U,V$ are $h_ba\pm j_bI'$ and have dot product $u_b$. [Pinned equality and the face constraints](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+Here $4u^2+(1+k)u-(1+k)=0$. Subscript $b$ denotes evaluation at $e_b$. A page has pinned slack $s=F(1)-u$ and is pinned-active in the limit when $s\to0$. A common right multiplication puts the limiting centers of such a page in the form $P,Q=K_b\pm H_bU$, $S,T=-K_b\pm H_bV$ for unit imaginary quaternions $U,V$. The four face cosines are at least $k_b$, so $U\cdot V\ge-u_b$. The critical angle condition is $U\cdot V=-u_b$. For $U\ne V$, choose $I,I'$ along $U-V,U+V$, respectively. For $U=V$ take $I'=U$ and any unit $I\perp I'$. Write $a=-I$ for the oriented cap axis. On a critical page the two cap centers $-U,V$ are $h_ba\pm j_bI'$ and have dot product $u_b$. [Pinned equality and the face constraints](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
 Take $q=159/200$. At $W=\exp(r(e_b)t)$, a page admits a private fit with all five cosines strictly above $u_b$ if the unit direction $t$ satisfies
 
@@ -190,7 +190,7 @@ If the sixteen closed caps $\{t:t\cdot(-U)\ge q\}$, $\{t:t\cdot V\ge q\}$ leave 
 
 ## Why does each pole need a cap from another page?
 
-At $t_*=L$ or $t_*=-L$, the two collinear critical pages with axes opposite to $t_*$ have $g=-h_b$. Suppose the other four pages also have $g\le q$ at the pole. These six pages admit strict private fits. The two critical pages whose axes point toward the pole are at contact there. On each of them the two moved pair means in the symmetric half-angle frame both equal $u_bN$, where $N=II'$ on that page.
+At $t_*\in\{\lambda,-\lambda\}$, the two collinear critical pages with axes opposite to $t_*$ have $g=-h_b$. Suppose the other four pages also have $g\le q$ at the pole. These six pages admit strict private fits. The two critical pages whose axes point toward the pole are at contact there. On each of them the two moved pair means in the symmetric half-angle frame both equal $u_bN$, where $N=II'$ on that page.
 
 If the limiting roll directions $I'$ of the two contact pages are parallel, turn $t_*$ through a sufficiently small fixed angle $\theta\ne0$ on the equator of their common roll line. The response $g$ on both pages becomes $h_b\cos\theta$. The smaller moved mean has squared norm
 
@@ -238,7 +238,7 @@ $$
 
 has right-hand side zero at $k_b$, and both $u$ and $d_{\min}$ have positive derivatives with respect to $k$ there. Thus $B_e$ has a positive leading coefficient at order $\tau$ and vanishes at the limiting contact. Since $s=o(\tau^2)$, both mean norms are at least $u+c_0\tau^2$. The normalized means realize those norms as the four private center scores, and their mutual cosine tends to $1$. The other six pages retain fixed positive margins. Hold the private points fixed in the original frame and shorten the angle by $\eta\tau^2$ for a sufficiently small fixed $\eta>0$. Each private score changes by at most $\eta\tau^2$, and the shared score increases by $\eta\sin r(e_b)\tau^2+o(\tau^2)$.
 
-Consequently, along a sequence with $G=o(\tau^2)$, each pole must have strictly greater than $q$ projection on some cap center among the eight from the other four pages.
+Consequently, along a sequence with $G=o(\tau^2)$, for each pole $t_*$ some cap center $v$ from the other four pages satisfies $v\cdot t_*>q$. The two poles require distinct centers.
 
 ## Can the remaining caps cover both latitude circles?
 

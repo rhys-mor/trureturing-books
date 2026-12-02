@@ -410,7 +410,7 @@ Take $M=\theta A+(1-\theta)B$ and $N=\phi C+(1-\phi)D$ along the two center segm
 $$
  E=\begin{cases}
  ab, & d\ge uab,\\
- ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d<uab .
+ ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d < uab .
  \end{cases}
 $$
 
@@ -429,7 +429,7 @@ $$
  +2\sqrt{1-k^2}\sqrt{\|m\|^2\|n\|^2-(m\cdot n)^2}.
 $$
 
-At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d<uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
+At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d < uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
 
 $$
  H(t)^2=t^2a^2+(1-t)^2b^2+2t(1-t)E .
