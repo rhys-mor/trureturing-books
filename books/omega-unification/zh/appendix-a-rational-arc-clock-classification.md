@@ -54,7 +54,7 @@ $$
 
 对支撑不交的两类分布，$\|JF\|_1=2$。每一项 $F(t)$ 至多贡献给 $w(t)$ 个约数，而 $F(1)=0$，故 $2\le D(F)(A_b(X)-1)$。另取反链 $\mathcal A=I_X\cap(X/p_*,X]$，记其总权为 $W$。以概率 $w(t)/W$ 抽中其中的 $t$ 之后，在其素因子中分别抽一个均匀偶子集或奇子集。对任意真子乘积，翻转一个未要求的素因子就把两类配对，存活质量相同。在 $t$ 本身的差则是 $(-1)^{\omega(t)}2/W$。任意链至多触及一个非零项，而用任何反链成员作标量除数就达到 $2/W$ 的距离。这一构造适用于由非平凡乘积组成的任何非空反链。
 
-反演的精确范数等于下集 $D$ 的加权宽度。给每个支撑 $S$ 赋权 $2^{|S|}$，令 $W(D)$ 为最大反链权重。为在 $D(F)\le1$ 时估计 $\|JF\|_1$，让每条链从一个虚设的零开始。对终点为 $T$ 的每条链，累积上升量减去累积下降量等于 $F(T)$，所以分别对这两个量取最大所得的 $P(T)$、$N(T)$ 也满足 $P(T)-N(T)=F(T)$。两者都随包含关系单调增加，且把链闭合回零可知两者均至多为一。对 $P$ 和 $N$ 用同一个在 $[0,1]$ 上均匀抽取的阈值取上水平集，其示性函数之差的平均值就是 $F$。由反演范数的凸性，只须处理这样一个示性函数之差。它的正、负支撑各自都是序凸的，即含有其任意两成员之间的整个区间。正支撑和负支撑之间没有可比的元素。
+反演的精确范数等于下集 $D$ 的加权宽度。给每个支撑 $S$ 赋权 $2^{|S|}$，令 $W(D)$ 为最大反链权重。求算子范数时，$F$ 可取 $D$ 上的任一实值函数，在空支撑处的值也可自由选取。链两端补入的零都位于 $D$ 之外。从链首补入的零开始，设 $D(F)\le1$。对终点为 $T$ 的每条链，累积上升量减去累积下降量等于 $F(T)$，所以分别对这两个量取最大所得的 $P(T)$、$N(T)$ 也满足 $P(T)-N(T)=F(T)$。两者都随包含关系单调增加，且把链闭合回零可知两者均至多为一。对 $P$ 和 $N$ 用同一个在 $[0,1]$ 上均匀抽取的阈值取上水平集，其示性函数之差的平均值就是 $F$。由反演范数的凸性，只须处理这样一个示性函数之差。它的正、负支撑各自都是序凸的，即含有其任意两成员之间的整个区间。正支撑和负支撑之间没有可比的元素。
 
 分开处理每种符号的支撑。对支撑 $S$，为每个子集 $R\subseteq S$ 建立一个副本 $(S,R)$。每个坐标有缺席、出现但无标记、出现且有标记三种状态。缺席小于两种出现状态，两种出现状态互不可比。序凸支撑集的全体副本在此偏序下仍是序凸集。副本 $(S,R)$ 对反演坐标 $R$ 的贡献为 $(-1)^{|S|-|R|}F(S)$。按固定顺序处理各坐标。若两个留存副本只在当前坐标有区别，一者缺席、一者出现且无标记，就删去这一对。它们对同一个 $R$ 的贡献恰好抵消。
 
@@ -62,7 +62,7 @@ $$
 
 严格 Lean 实验在任意有限维数上证明了上述组合步骤。若一个集合在擦去标记后保持不变且对偏序区间凸，`Omega.MarkedCancellation.remainingAntichain` 断言两个可比的留存者一定相等。将这条定理与剩余切片序凸、跨切片不可比、标记对称和纤维反链拼合四个根放入全新内核重放，共涉及 62 个传递声明，公理数为零。反演范数、概率归一化和高度极限由这里的书面论证给出。[Loning，trureturing-experiments 中 `OmegaMarkedCancellation.lean` 的 `remainingAntichain` 定理](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/OmegaMarkedCancellation.lean#L150) · [五个重放根与内核入口](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/ReplayMarkedCancellation.lean)
 
-每个素数独立抽一个公平标记，各支撑共用这些标记。每个留存副本 $(S,R)$ 与全局标记相符的概率是 $2^{-|S|}$。相符者投影到普通支撑构成反链，因为两个可比支撑若使用相容标记，相应副本就可比。因此这条反链的期望权重恰等于留存副本数。该数至多为 $W(D)$，结合前面的抵消就有 $\|JF\|_1\le W(D)$。要取等号，在最大权反链上置 $F(S)=(-1)^{|S|}$，其余取零。每条链至多读到一个非零项，而反演到任意 $R$ 的各项符号都是 $(-1)^{|R|}$，故 $\|JF\|_1=W(D)$。只要 $D$ 含非空支撑，就有权重为二的单点，其权重大于空支撑的一，所以最大权反链不含空支撑。此时 $F(\varnothing)=0$，正负反演质量各有 $W(D)/2$。归一化就得到距离为 $2/W(D)$ 的两种不交分布。$F(\varnothing)=0$ 说明总有符号质量为零。若从制备中删去基准高度，则还须满足 $(JF)(\varnothing)=0$。只有一个支撑的族没有不交分布对。[任意有限下集的定理与配对证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350)
+每个素数独立抽一个公平标记，各支撑共用这些标记。每个留存副本 $(S,R)$ 与全局标记相符的概率是 $2^{-|S|}$。相符者投影到普通支撑构成反链，因为两个可比支撑若使用相容标记，相应副本就可比。因此这条反链的期望权重恰等于留存副本数。该数至多为 $W(D)$，结合前面的抵消就有 $\|JF\|_1\le W(D)$。要取等号，在最大权反链上置 $F(S)=(-1)^{|S|}$，其余取零。每条链至多读到一个非零项，而反演到任意 $R$ 的各项符号都是 $(-1)^{|R|}$，故 $\|JF\|_1=W(D)$。只要 $D$ 含非空支撑，就有权重为二的单点，其权重大于空支撑的一，所以最大权反链不含空支撑。此时 $F(\varnothing)=0$，正负反演质量各有 $W(D)/2$。归一化就得到距离为 $2/W(D)$ 的两种不交分布。$F(\varnothing)=0$ 说明总有符号质量为零。若从制备中删去基准高度，则还须满足 $(JF)(\varnothing)=0$。例如，只有一个素数 $p$ 时，取 $F(\varnothing)=0$、$F(\{p\})=-1$，反演所得的质量为 $(JF)(\varnothing)=1$、$(JF)(\{p\})=-1$。只有一个支撑的族没有不交分布对。[任意有限下集的定理与配对证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350)
 
 若至少有一个顶点，且没有可行的三素数乘积，上式化为 $1/(2e+v_0)$，其中 $e$ 是边数，$v_0$ 是孤立点数。对 $b=5$，图公式适用于 $13\le X<6409$，取 $X=6408$ 得到 $1/615$。[Loning，trureturing-experiments 中 `hurwitz-height-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-height-cap.py)
 
@@ -76,23 +76,6 @@ $$
 
 $G_b$ 的系数 $g(d)$ 在 $\sigma>1/2$ 时满足 $\sum_d |g(d)|d^{-\sigma}<\infty$，而收敛乘积的各因子为正，故 $G_b(1)>0$。乘积 $\zeta L$ 的系数是 $r_2(n)/4$，其中 $r_2$ 计入顺序与正负号，统计两平方和表示。计算圆盘边界上的单位正方形，得到 $\sum_{n\le y}r_2(n)/4=(\pi/4)y+O(\sqrt y)$。与 $g$ 卷积时，圆盘误差至多是 $O(\sqrt X\sum_{d\le X}|g(d)|/\sqrt d)$，主项的尾部至多是 $O(X\sum_{d>X}|g(d)|/d)$。在 $1/2<\sigma<1$ 时两者都是 $O_{b,\sigma}(X^\sigma)$。所以 $A_b(X)=C_bX+O_{b,\varepsilon}(X^{1/2+\varepsilon})$，其中 $C_b=(\pi/4)G_b(1)>0$。由顶端区间所得的两个渐近端点之比是 $p_*/(p_*-1)$。[NIST《数字数学函数库》第 27.13 节，Jacobi 恒等式 (27.13.7)](https://dlmf.nist.gov/27.13.E7)
 
-为进一步收紧范围，固定 $b=5$、$X\ge13$。将有符号测度的正负部分归一化，得到 $d_5(X)=2/M(X)$，其中 $M(X)=\max_{F(1)=0,\,D(F)\le1}\|JF\|_1$。取前四个或前五个可变素数组成 $P$，$q$ 是下一个可变素数，$B$ 是 $P$ 的子集乘积。每个输入唯一分解成 $md$，其中 $m$ 不含 $P$ 中的素因子且 $d\in B$。在 $B_t=B\cap[1,t]$ 上定义 $c(t)$ 为局部链范数至多一时反演质量范数的最大值。局部允许在 1 处自由取值，因为它在整块中对应 $F(m)$。先对 $d$ 反演，再对 $m$ 反演，局部的反演结果带符号地贡献给 $m$ 的每个约数。由三角不等式，$M(X)\le\sum_m w(m)c(X/m)$。这里及下文的 $m$ 遍历不超过 $X$ 且不含 $P$ 中素因子的允许乘积。
-
-作有限计算时，上述共同阈值表示把 $c(t)$ 化为一对上集示性函数之间的最大反演距离。精确宽度定理也把它确定为 $B_t$ 的不限区间反链最大权重。
-
-另一侧令 $g(t)$ 为 $B\cap(t/q,t]$ 中反链权重的最大值。所选乘积 $md$ 都落在 $(X/q,X]$ 内。若来自不同 $m$ 的两个乘积可相互整除，商中必含至少为 $q$ 的素因子，这在该区间中不可能。同一块内已按反链选取。$X\ge q$ 时，并集不含 1。在并集上置 $F(t)=(-1)^{\omega(t)}$，其余置零。链范数至多为一。在同一个约数 $s$ 处，所有反演贡献的符号都是 $(-1)^{\omega(s)}$，所以 $\sum_m w(m)g(X/m)\le M(X)$。
-
-从计数中删去 $P$ 中的素数，相当于将 Euler 乘积除以 $\prod_{p\in P}(1+2p^{-s})$，其倒数的级数在 $s=1$ 附近绝对收敛。主项系数变为 $C_5 K$，其中 $K=\prod_{p\in P}p/(p+2)$。对阶梯函数 $h=c,g$，取零为初值，写作 $h(t)=\sum_{v\le t}\Delta h(v)$。与 $m$ 的计数交换有限求和次序，就得到以 $C_5 X$ 为单位的主项系数 $K\sum_v\Delta h(v)/v$。函数 $c$ 的断点在 $B$ 中，$g$ 的断点在 $B\cup qB$ 中，计算 $g$ 时须排除严格下边界 $t/q$。精确分数如下。
-
-| $P$ | $q$ | 由 $c$ 得到的上界系数 | 由 $g$ 得到的下界系数 | 端点之比 |
-| --- | ---: | ---: | ---: | ---: |
-| $13,17,29,37$ | 41 | $319108/344565$ | $2164/2337$ | $3270857/3270345$ |
-| $13,17,29,37,41$ | 53 | $1524604/1646255$ | $13988/15105$ | $60603009/60599513$ |
-
-在 $d_5=2/M$ 中取倒数，质量范数的上界系数进入距离的下界。四素数分块已经使首个允许三素数乘积处的有限上下界重合，给出 $M(6409)=1230$；在 $X=9061$ 则得到 $1728\le M(9061)\le1732$。[四素数枚举与有限上下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329584537) · [Loning，trureturing-experiments 中 `hurwitz-four-prime-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-four-prime-cap.py)
-
-在带标号的五个坐标上，另一次有限枚举比较了局部反演范数与不加区间限制的最大反链权重。在含空下集的全部 7,581 个下集上二者相等，坐标置换下的 210 个代表覆盖了这 7,581 个下集。区间限制会改变这个有限问题的值。取 $t=11713$ 时，不限区间的反链权重和局部范数均为 40，而带区间限制的权重为 36。[五素数证明与精确系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329705241) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-five-prime-cap.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/94609f50a9e496341fed76c5ae51edc64d875634/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-five-prime-cap.cpp)
-
 对任意固定基准 $b$，归一化宽度存在极限。取整数 $q>1$，将支撑限制到乘积带 $X/q<n\le X$，记其加权宽度为 $W_q(X)$。删去其余乘积至多损失权重 $A_b(X/q)$。保留的两个乘积若可相互整除，商就严格小于 $q$，所以它们中所有不小于 $q$ 的素因子都相同。按这些大素数的乘积 $m$ 分块，在块内写 $n=md$，其中 $d$ 遍历小于 $q$ 的允许素数的子集乘积。令 $g_q(t)$ 为满足 $t/q<d\le t$ 的反链最大权重，带内没有元素时取零。不同块的元素互不可比，故各块的最优权重相加。
 
 $$
@@ -103,7 +86,18 @@ $$
 
 跳跃量之和只有有限项。把 $g_q$ 展为阈值示性函数之和，再应用排除小于 $q$ 的有限个允许素数后的高度计数，就得到此式。因此 $W(D_X)/(C_bX)$ 的下极限至少为 $L_q$，上极限至多为 $L_q+1/q$。因为 $q$ 可以任意大，极限 $\kappa_b$ 存在，且 $0\le\kappa_b-L_q\le1/q$。顶端带 $(X/p_*,X]$ 中的所有乘积互不可比，归一化权重趋于 $1-1/p_*$，所以极限为正。由精确反演范数，便有 $X d_b(X)\to2/(C_b\kappa_b)$。
 
-对 $b=5$，取 $q=97$，其下九个允许素数为 $13,17,29,37,41,53,61,73,89$。带内的局部宽度给出 $\kappa_5$ 的下界。为求上界，将全局反链限制到每个大素数块，用不加下边界的局部宽度控制该块，仍保留上界 $d\le X/m$。两个计算共用 1,024 个断点。计算局部加权宽度时，将每个支撑 $S$ 替换为 $2^{|S|}$ 个互不可比的副本，把每个真子面的所有副本置于较大面的所有副本之下。由 Dilworth 定理与二部图匹配，宽度是总权重减去最大匹配数。将相同副本压缩后，顶点容量为 $2^{|S|}$，严格包含关系对应容量充分大的边。所得 $\kappa_5$ 的精确区间端点为 $88731700/95812041$ 和 $9833118193676/10617727404375$。若改取 $q=90$，下端点为 $14359588/15505425$。[R. P. Dilworth，*A Decomposition Theorem for Partially Ordered Sets*（1950）](https://doi.org/10.2307/1969503) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-antichain-width.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/f638cb55a4f51e622d6b7700a2f103c2112dd44f/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-antichain-width.cpp)
+对 $b=5$、$X\ge13$，写作 $M(X)=W(D_X)$，于是 $d_5(X)=2/M(X)$。令 $P$ 为小于 $q$ 的允许素数集，$B$ 为其子集乘积，$c(t)$ 为 $B\cap[1,t]$ 的不限区间加权宽度。根据反演范数定理，$c(t)$ 也是局部链范数至多为一时的最大反演质量范数。局部底元的值可自由选取，它对应于大素数部分为 $m$ 的块中的 $F(m)$。令 $g(t)=g_q(t)$ 为 $B\cap(t/q,t]$ 的加权宽度。带内反链给出下界，将全局反链限制到每个完整块则得到上界。因此 $\sum_m w(m)g(X/m)\le M(X)\le\sum_m w(m)c(X/m)$。上面的跳跃公式应用于任一阶梯函数 $h=g,c$，得到以 $C_5X$ 为单位的系数 $K\sum_v\Delta h(v)/v$，其中 $K=\prod_{p\in P}p/(p+2)$。$c$ 的断点在 $B$ 中，$g$ 的断点在 $B\cup qB$ 中，计算带内宽度时排除严格下边界 $t/q$。
+
+| $P$ | $q$ | 由 $c$ 得到的上界系数 | 由 $g$ 得到的下界系数 | 端点之比 |
+| --- | ---: | ---: | ---: | ---: |
+| $13,17,29,37$ | 41 | $319108/344565$ | $2164/2337$ | $3270857/3270345$ |
+| $13,17,29,37,41$ | 53 | $1524604/1646255$ | $13988/15105$ | $60603009/60599513$ |
+
+在 $d_5=2/M$ 中取倒数，质量范数的上界系数进入距离的下界。在首个允许的三素数乘积处，四素数分块给出的上下界重合，得到 $M(6409)=1230$。在 $X=9061$ 处，该分块给出 $1728\le M(9061)\le1732$。全部 183 个可行素数对与不属于任何可行对的 500 个素数构成一条反链，其权重 $4\cdot183+2\cdot500=1732$ 恰好达到上界。[四素数枚举与有限上下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329584537) · [Loning，trureturing-experiments 中 `hurwitz-four-prime-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-four-prime-cap.py)
+
+在带标号的五个坐标上，另一次有限枚举比较了局部反演范数与不加区间限制的最大反链权重。在含空下集的全部 7,581 个下集上二者相等，坐标置换下的 210 个代表覆盖了这 7,581 个下集。区间限制会改变这个有限问题的值。取 $t=11713$ 时，不限区间的反链权重和局部范数均为 40，而带区间限制的权重为 36。[五素数证明与精确系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329705241) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-five-prime-cap.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/94609f50a9e496341fed76c5ae51edc64d875634/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-five-prime-cap.cpp)
+
+对 $b=5$，取 $q=97$，其下九个允许素数为 $13,17,29,37,41,53,61,73,89$。$g$ 和 $c$ 共用 1,024 个断点。计算局部加权宽度时，将每个支撑 $S$ 替换为 $2^{|S|}$ 个互不可比的副本，把每个真子面的所有副本置于较大面的所有副本之下。由 Dilworth 定理与二部图匹配，宽度是总权重减去最大匹配数。将相同副本压缩后，顶点容量为 $2^{|S|}$，严格包含关系对应容量充分大的边。所得 $\kappa_5$ 的精确区间端点为 $88731700/95812041$ 和 $9833118193676/10617727404375$。若改取 $q=90$，下端点为 $14359588/15505425$。[R. P. Dilworth，*A Decomposition Theorem for Partially Ordered Sets*（1950）](https://doi.org/10.2307/1969503) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-antichain-width.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/f638cb55a4f51e622d6b7700a2f103c2112dd44f/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-antichain-width.cpp)
 
 ## 立方根项的留数与四次根误差的障碍 {#ou-hurwitz-height-heat-proof}
 
