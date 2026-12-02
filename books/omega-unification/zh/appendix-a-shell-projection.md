@@ -429,6 +429,10 @@ $$
 
 零点计数的下一项给出交接的对数尺度。令 $\ell=\log(T/(2\pi))$、$f(h)=h\log h-h+1$。将 $T$ 到 $hT$ 的计数乘以 $2\pi/T$，得到 $(h-1)\ell+f(h)+O_r(\log T/T)$。取该累计秩的四分之三，对应的高度是 $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$。令 $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$，则 $r_0$ 附近的两个候选半径乘 $T$ 后分别为 $1/(1+3r)-A(r)/\ell$ 与 $(7-4\sqrt3)/4-A(h_0)/\ell$，各有 $O_r(\ell^{-2})$ 余项。在 $r=r_0+\beta/\ell$ 时，若固定的 $\beta<\beta_*$，角带交接项较大。若 $\beta>\beta_*$，同带项较大。其中 $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$。 [累计秩展开与数值核验](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
 
+六三角形计数在多长的真实零点前缀上首次实现四个味窗口？每轮从 $\gamma_1,\ldots,\gamma_m$ 中均匀抽取一个正零点纵坐标，在全部 $1689$ 次测量中固定它，只接受恰有 $1679$ 次相长、$10$ 次相消的试验。令 $\phi_j=(\theta_{724}-\theta_{804})\gamma_j$，接受后的样本权重正比于 $p_j^{1679}(1-p_j)^{10}$，其中 $p_j=(1+C\cos\phi_j)/2$。在正参考 Yukawa 分支上，首次成功的前缀为 $m=5330$。上、粲、奇异夸克三个跃迁模的均方根依次为 $0.0037329152751\ldots$、$0.04182963867716\ldots$、$0.2250080596450\ldots$，有符号 CP 均值为 $0.00003079234601053559\ldots$，接受率为 $0.00254386465778281\ldots$。[极限计数分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259) · [连续零点区间与有限前缀复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306185354)
+
+加入下一个零点后，有符号 CP 均值降至 $0.00003078075982635258\ldots$，低于 $0.00003079$。前缀从 $5336$ 至 $5450$ 再次全部通过。取 $5451$ 时，上夸克跃迁模的均方根达到 $0.0037338505631\ldots$，超过 $0.003733$。逐一核验至 $5472$ 的全部前缀，恰有 $116$ 个长度满足四窗。由此可见，即使计数规则固定，加入更多真实零点也能让同一读数进入窗口后再次离开。[有限前缀的越界位置](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306185354)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
