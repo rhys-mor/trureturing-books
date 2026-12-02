@@ -28,6 +28,12 @@ $$
 
 **一个固定的观察标架能交换两种次序吗？** 设 $R(w,x,y,z)=(w,x,y,-z)$。固定 $L$ 后，对每个 $s$ 都把 $Q_+(s)$ 送到 $Q_-(s)$ 的正向正交变换唯一，等于 $G_L=R(I-2nn^\mathsf{T})$，其中 $n=(\sin L,-\cos L,-\cos L,-\sin L)/\sqrt2$。正序弧满足 $w-z=\cos L$、$x+y=\sin L$，故落在 $n^\perp$ 内。它的两个端点线性无关，中点又有非零 $k$ 分量，因此这条弧张成整个超平面。超平面上的限制与行列式共同确定四个坐标上的作用。特别地，$G_L$ 将共同起点移动角距离 $\arccos(\cos^2 L)$。在 $L=\pi/2$ 时，$G(w,x,y,z)=(z,x,y,-w)$，以它共轭会置换原生的 64 个门址。独立公平抽选恒等或 $G$ 作用于正序端点，得到成对制备的端点律。单一确定标架会保持支撑的拓扑，而这里两种支撑分别是一条闭弧和两条仅在两端相接的弧。[整数实现与原生门置换](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320657691)
 
+`MODEL / ARGUED` 如果沿同一条太极 S 弧布置两台平面标尺，观察者还可以选择在哪里读数。设每台的两条主轴分别保留振幅 $1$ 与 $1/\sqrt2$，第二台相对第一台的有效角度为 $\theta$。比较一次投回与连续两次投回时，允许在两端分别等距换架。只记成功后的射线，两种操作对全部输入可重合的条件是 $\cos^2\theta=3\sqrt2-4$。把成功与失败也记下来，最小的最坏输入概率差是 $(3-\sqrt5)/4$，在 $\cos^2\theta=2\sqrt5-4$ 处达到。路径相同，改变记录项就改变了标尺要找的角度。[奇异值、旗标概率与可达角](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7326513304)
+
+在标尺上另装连续调制器，用素数 $p$ 把方向预置为 $\gamma\log p/2\pmod\pi$。取单位尺度的霍普夫位置图 $z=2u-1+2iw$，用这个图册的联络相位标定标尺方向。沿 S 弧择取两个有序站点，标准 Hopf 水平搬运能再改变的角度遍及 $[-\alpha,\alpha]$，其中 $\alpha=\pi(1-1/\sqrt2)/2$。记上段两个目标在第一象限内的角为 $r,f$，且 $r>f$。预置角落入以 $\pm r$ 为中心、半宽 $\alpha$ 的两弧之一，就可择站达到射线目标。旗标目标同理。由冻结的经典 RH 和 Landau 显式公式，正零点的这些素数相位按重数等分布。两类实验可在同一零点预置下各择站点的极限比例是 $(4\alpha-2(r-f))/\pi\approx0.431431$。前 $1024$ 个正零点中，素数 $2$ 有 $495$ 个可供两类实验使用，素数 $3$ 有 $485$ 个，两根接线共用的有 $219$ 个。[相位弧长、联合密度与逐零点复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7326578741)
+
+若要求同一物理站点同时读两根接线，可把第一台固定在出去半臂的过去极。给素数 $2$ 接线指定射线目标 $\pm r$，给素数 $3$ 接线指定旗标目标 $\pm f$。沿途两根接线的预置角都减去同一个水平相位 $s\in[0,\alpha]$。在预置角对构成的环面上，精确达标的集合是四条斜线段，因而在正零点中的密度为零。两根接线各允许 $\varepsilon$ 弧度的角偏差时，每条线段沿两个坐标分别加宽，扫出的面积为 $4\varepsilon(\alpha+\varepsilon)$。四个区域首次相触前，共站达标的密度是 $16\varepsilon(\alpha+\varepsilon)/\pi^2$，公式在首触点 $\varepsilon=(\pi-2r-\alpha)/2$ 也成立。取 $1^\circ$ 容差，极限比例约为 $1.351\%$。前 $1024$ 个正零点中有 $16$ 个达标，其中第 $898$ 个所需的角容差最小，约为 $0.00978^\circ$。[共同站点的面积与逐零点核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
+
 ## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
 
 `MODEL / ARGUED` 对两条有次序的无向输入直线，夹角恰好变为直角时，观测能识别的有理旋转可以改变。取 $A=(1,-1,1)$、$B_t=(1,-1,-2)+tA$，其中 $t$ 为有理数。每个 $t\ne0$ 时，两直线唯一的非恒等稳定子是绕 $(1,1,0)$ 的原生半转，故读数能判定未知有理旋转是否原生。到 $t=0$ 两线垂直，绕两条输入轴的半转都保持原读数，其原始旋子平方范数分别为三和六。同一个恒等读数此时也能由非原生旋转产生。另取 $A=(1,-1,0)$、$B_t=(1,1,-2)+tA$，公共法线的平方范数为三，属于禁止情形。每个 $t\ne0$ 都能区分原生群中的全部旋转，而在直角处，绕 $A$ 的原生半转造成精确重合。 [无向直线的稳定子计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
@@ -185,9 +191,56 @@ $$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qqua
 
 `MODEL / ARGUED` 若输入来自**单条指令词自己的最短壳**，则即使高度未知，标准 Hopf 图像的无向直线也能恢复原始分割和执行次序。令 $t=\cos(2\beta)$、$w=\sin(2\beta)$，其中 $\beta$ 为第二段半角。正序的三个坐标绝对值为 $(t,tw,w^2)$，反序则为 $(t,0,w)$。第一个坐标的绝对值确定 $\beta$，随后便得到 $n/m$。中间坐标恰在反序时为零。在 $A=2+i$、$B=3+j$ 的例子中，两组绝对值分别为 $(4/5,12/25,9/25)$ 与 $(4/5,0,3/5)$。若仅知 $d\le H$，两种次序的投影读数之间最小弦距渐近于 $\sqrt{2/H}$。[隐藏高度、固定整数门与单词重建](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853)
 
+## 各自都有观测碰撞的相机，能否共同判定整数执行类？ {#ou-native-hurwitz-camera-array}
+
+`MODEL / ARGUED` 固定已知高度 $d$，对其[由 24 点组成的共同壳](#ou-native-hopf-common-shell)上的同一个输入 $2d^2u$，用单位方向 $v_j$ 同时观测。各相机的权重 $w_j$ 为正且总和为一。每个方向上的两个单位读数取欧氏距离，无向直线读数可选择使距离最小的符号。将各通道的距离按权重取均方根，所得最小跨执行类距离满足
+$$ D_{\rm or}^2=3-\max_{\varepsilon}\varepsilon^\mathsf{T}\!\left(\sum_j w_jv_jv_j^\mathsf{T}\right)\varepsilon,\qquad
+D_{\rm line}^2=2-\max_{\varepsilon}\sum_j w_j\,\left|(\varepsilon\cdot v_j)^2-1\right|. $$
+其中 $\varepsilon$ 取 $(\pm1,\pm1,\pm1)$，整体反号视为同一项。不同执行类输入的相对旋转绕一条体对角线转过 $120^\circ$ 或 $240^\circ$，所有通道经历同一旋转。只要所有相机轴没有同时落在同一条体对角线上，联合读数就能判定此后每个词的成功与首次失败记录；全落在同一条时存在碰撞。两种模式的最佳距离均为 $\sqrt2$。对有向读数，上式中的加权矩阵为对角矩阵当且仅当达到最佳值。对无向读数，每一条相机轴都必须为某条坐标轴或其反向。[联合距离、最优方向与解码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328139043)
+
+在 $k$ 条不同体对角线上各放一台相机，取相同权重，$1\le k\le4$。每台单独使用时都有碰撞。相对旋转至多固定一条所选直线，其余相机的旋转后向量与原向量点积均为 $-1/3$。于是 $D_{\rm or}^2=\tfrac83(1-1/k)$，$D_{\rm line}^2=\tfrac43(1-1/k)$。若有 $r<k$ 个已知通道缺失，保留其他通道原有权重，则最坏情形下只须将 $1-1/k$ 改为 $(k-r-1)/k$。在这 $k$ 条轴上等权能使保底距离最大。不同执行类的精确读数至少有 $k-1$ 个具名通道不同，且有一对达到下界。因而在任意 $e$ 个通道读数被替换、$r$ 个已知通道缺失时能恢复原类的充要条件是 $2e+r<k-1$。四台无向相机可以纠正一条错误读数，或容许两条已知通道缺失。`CERT` 以有理数进行四元数运算，直接枚举了 192 对跨类输入，并逐项核对含通道缺失在内的 130 种配置。[证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328139043) · [精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/075695a412bb1c6f177322f85048427973b4f0c1/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-camera-arrays.py)
+
+## 优先扫描的整数程序能从一个停机时刻读出执行类吗？ {#ou-native-hurwitz-priority-time}
+
+`MODEL / ARGUED` 在同一已知高度的共同壳上，一次体对角线观测可同时兼容三个执行类。沿预定的右指令序列保留实际后继，在第一次失败时停止。通过每个前缀的输入构成整数四元数环上的左模。只要其中包含两个不同壳类，就已张成整壳。首次出现分歧时至少两类给出相同终止记录，因此均匀抽取单位时，最优正确分类率为 $2/3$，只需尝试除以二即可达到。允许复位到同一初始输入时，两次试验足够。不限制正分母时，所需总步数的最坏值恰为二；限制分母为 $30030$ 的因子时，恰为三。[首次失败的轨迹与同输入复位](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327879412)
+
+采用优先扫描时，每一拍都从头扫描同一张有序规则表，应用第一条能得到整数坐标的规则，全部失败便停机。取两条规则
+$$ \big[\,1/2,\;(1-i-j-k)/2\,\big] $$
+并记 $h=(1+i+j+k)/2$，则 $Q_8$、$Q_8h$、$Q_8\bar h$ 三类的停机步数分别为一、二、三。由于 $d$ 为奇数，坐标类输入被除以二后立即停机。半整数单位方向先右乘一次或两次 $\bar h$，随后进入坐标类。即使允许任意分母，规则表仍至少需要两项。分母限定为 $30030$ 的因子时，要由停机时刻精确识别三类，最坏情形至少须执行三拍。严格 Omega 定理 `Omega.HurwitzPriority.deterministic` 证明，对这张规则表，每个可执行的优先扫描单步有唯一后继。`CERT` 在 $d=5$ 时，`depth_one`、`depth_two`、`depth_three` 分别核查从 $50$、$25(1+i+j+k)$、$25(1-i-j-k)$ 出发的完整轨迹。后端 `3c2b408`（Lean 4.35.0） 在空内核中合并重放这四个根，依赖 `OmegaLabelledGuard`、严格整数基础与 OmegaMath 四元数运算，闭包含四个根在内共 228 个声明，公理数为零。[重放后端](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaChecks/InitPort/StrictReplay.lean)。[推导及适用范围](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327879412) · [严格程序](https://github.com/the-omega-institute/trureturing-experiments/blob/08a8d8b4f18d206bde2660f35f68eec8a069288b/experiments/ch39-omega-research/replay/native-axis-order/OmegaHurwitzPriority.lean) · [四个重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/08a8d8b4f18d206bde2660f35f68eec8a069288b/experiments/ch39-omega-research/replay/native-axis-order/ReplayHurwitzPriority.lean)
+
+若另取与 $(d,u)$ 独立的正整数尺度 $\ell$，其抽取概率为 $\ell^{-w}/\zeta(w)$，指数 $w>1$ 未知，则停机时刻为 $L=v_2(\ell)+C$，其中 $C$ 为未作倍乘时的类别停机步数。程序先逐一除去因子二。令 $q=2^{-w}$，则 $v_2(\ell)$ 服从几何分布。由 $\min(L,4)$ 的总体分布得到 $q=\Pr(L\ge4)/\Pr(L\ge3)$，继而得到 $\Pr(C=k)=(a_k-qa_{k-1})/(1-q)$，其中 $a_k=\Pr(L=k)$、$a_0=0$、$1\le k\le3$。若只观察到三步，即使固定在同一高度且相机读数相同，$w=2$ 和 $w=3$ 的两个人群也能对三种截断读数给出同一概率 $1/4,1/4,1/2$。[尺度分布、反演与反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327984974)
+
 ## 在固定有理弧上，哪些整数高度可以达到？ {#ou-native-rational-arc-height-set}
 
 `MODEL / ARGUED` 将总斜率固定为任意既约正有理数 $b/a$，令总半角为 $\arctan(b/a)$，记 $K=a^2+b^2$，取原始首段斜率 $0<n/m<b/a$。其互补段的坐标为 $(am+bn,bm-an)/g$，其中 $g$ 是两个分子的最大公因数。两种乘法次序的平方范数均为 $Kd^2$，整数径向高度为 $d=(m^2+n^2)/g$。记 $\mathcal S$ 为仅含 $1\bmod4$ 素因子的正整数集合。$K$ 为偶数时高度属于 $\mathcal S$，$K$ 为奇数时属于 $\mathcal S\cup2\mathcal S$。截至 $X$，对应集合中至多漏掉 $O_{a,b}(X/(\log X)^{3/4})$ 项。因此 $K$ 为偶数时，不同高度的首项常数与总斜率一相同，$K$ 为奇数时则是其一点五倍。证明选取满足 $g=1$ 的原始高斯整数首段，固定 $K$ 的素因子对应的方向，利用其余素因子的共轭选择进入规定角区。角傅里叶系数的模平方化为 $\cos^2(4\ell e_p\theta_p)$ 的乘积。`CERT` 在总斜率 $1/2$ 处，高度 13 无法达到。截至 $10^4$，大于一的 1630 个允许高度中恰有 1018 个能够达到。误差常数依赖所固定的圆弧。[角区证明与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327331940) · [径向高度精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/rational-arc-height-support.py)
+
+## 要辨别每个原始分割，Hopf 相机需要怎样的精度？ {#ou-native-primitive-split-precision}
+
+`MODEL / ARGUED` 固定总半角 $\pi/4$，取满足 $0<n<m$、$\gcd(m,n)=1$ 的原始首段。按[单条指令词的最短壳逆解](#ou-native-hopf-word-shell)，每组读数取自该有序指令词所接受的最短非零输入。加性误差用环境欧氏距离度量，无向读数比较两个符号。记 $\alpha=\arctan(n/m)$、$d=(m^2+n^2)/\gcd(m+n,m-n)$。在各条指令词自己的最短输入上，取角度 $\alpha,\alpha'$ 的两个反序无向 $i$ 相机读数，两组像之间的最小弦距为 $D_Q=2\sin|\alpha-\alpha'|$。正序则为 $D_P=D_Q\sqrt{1+\cos(2\alpha)\cos(2\alpha')}$。给定 $d\le H$，在不同斜率间取最小值，两种同序弦距均渐近于 $\sqrt2/H$。事实上 $D_Q=2|mn'-m'n|/\sqrt{(m^2+n^2)(m'^2+n'^2)}$，两组奇奇坐标的行列式为偶数，而奇偶类型不同的两组平方范数之积至多为 $2H^2$。取行列式为一的一对原始坐标，令混合奇偶组与奇奇组的平方范数分别趋近高度上界 $H$ 和 $2H$，便可任意逼近此下界的常数。将两个角同时换为相对 $\pi/4$ 的余角，可让正序乘因子趋于一。因此联合恢复分割与次序时，每次读数的最坏加性误差须严格小于有限最小弦距的一半，该阈值渐近于 $1/(\sqrt2 H)$。单读次序的相应阈值渐近于 $1/\sqrt{2H}$。`CERT` 在 $H=10^5$ 的 31,838 个原始斜率上，$H\min D_Q=1.4279900\ldots$、$H\min D_P=1.4558445\ldots$。[证明与精确有限距离](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328227116) · [有限高度的精确距离](https://github.com/the-omega-institute/trureturing-experiments/blob/04817650673deb7803013d757081a2ac0d2d0110/experiments/ch39-omega-research/replay/native-axis-order/first-shell-split-resolution.py)
+
+## 对任意两条正交整数腿，反复撤销能测到什么？ {#ou-native-arbitrary-orthogonal-undo}
+
+`MODEL / ARGUED` 取两条正整数原始正交腿 $A=m+ni$、$B=r+sj$。从 $\ell AB$ 或 $\ell BA$ 出发，反复右乘 $B^{-1}$，直到下一状态出现非整数坐标。置 $M=r^2+s^2$、$O=M/\gcd(2,M)$、$D=O/\gcd(O,n)$。给定深度 $k\ge1$，$M$ 为偶数时令 $c_k=2^{\lfloor k/2\rfloor}$，为奇数时令 $c_k=1$。要连续成功 $k$ 步，正序的充要条件是 $c_kO^{k-1}\mid\ell$，反序则是 $c_kO^{k-1}D\mid\ell$。从末态右乘 $B$ 的整数次幂即可重建每个中间状态。反序多出的因子来自 $BA\bar B^k=mM\bar B^{k-1}+nB^{k+1}i$，两项分别落在互不重叠的坐标平面。取 $A=6+5i$、$B=2+j$，两有序积的第四坐标互为相反数，但 $D=1$，所有深度的放大量门槛都相同。对既约总斜率 $b/a$，令 $d=(m^2+n^2)/\gcd(am+bn,bm-an)$。$d$ 的奇部整除 $D$，所得商整除 $a^2+b^2$ 的奇部。因此对一切不整除 $2(a^2+b^2)$ 的素数，这条门对高度的赋值读数都是精确的。[证明与精确整数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328090968)
+
+`CERT` 直接用整数相乘，在 89,401 对有序原始输入上逐一检查两种次序的前九步，共计 1,609,218 个前缀。 [整数门枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/04817650673deb7803013d757081a2ac0d2d0110/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-leg-undo.py)
+
+## 两条高斯整数轴能生成哪些有理旋转？ {#ou-native-rotation-membership}
+
+`MODEL / ARGUED` 考虑原始正高斯整数腿及其逆元生成的群在方向上的作用。秩二探测方向的三个坐标在 $\mathbb Q$ 上张成二维空间。把这个方向写为 $\alpha x+\beta y$，其中 $x,y\in\mathbb Q^3$ 线性无关，$\alpha,\beta$ 在 $\mathbb Q$ 上线性无关。有理旋转保持其无向读数，当且仅当它将 $x,y$ 同时乘以同一个符号。负号对应绕这个平面的原始法向量作半周转。
+
+对于由 $i$、$j$ 两轴的原始高斯整数腿生成的有理旋转群，惰性素数给出充要判据。原始整数四元数 $q$ 所表示的旋转属于这个群，恰当且仅当 $N(q)$ 没有 $3\bmod4$ 的素因子。证明逆向包含时，先实现所有 Hurwitz 单位和范数为二或五的因子。在分裂素数 $p\ge13$ 处，Hurwitz 序模 $p$ 给出 $M_2(\mathbb F_p)$。旋转 $1+i,1+j$ 生成射影矩阵群中的正八面体群 $S_4$，而 $1+2i$ 在该子群之外。Dickson 的素域子群分类说明它们在 $p+1$ 条像线上传递。于是用这些小因子的乘积 $z$，可将范数为 $p$ 的高斯素元 $g$ 的像线送到目标的像线。此时 $\bar g\bar z q/p$ 属于 Hurwitz 序，其范数中的大素因子按重数少一个。反复约去即可构造所需的指令词。将相差整体符号的旋子计作一个，分解程序测试了各坐标绝对值至多为四的 2,928 个原始整数旋子，精确重建全部 944 个通过判据的旋转。故对原始法向量 $w$，其垂直平面内的秩二探测方向出现原生半周转歧义，恰当且仅当 $N(w)$ 没有惰性素因子。计数 $E(B)$ 及其基于 Dirichlet GRH 的 Euler 乘积因此度量这种歧义的实际发生数。[构造性成员判据与整数分解程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329362105) · [球计数与主项常数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328906798)
+
+成员判据用于旋转。从给定整数状态执行分解出的指令词，还须逐步满足相应的整除条件。 [整数分解程序](https://github.com/the-omega-institute/trureturing-experiments/blob/8828906cb6e1501903121935981f0956e1496be3/experiments/ch39-omega-research/replay/native-axis-order/native-rotation-membership.py)
+
+## 有多少个有理观测平面允许原生半周转？ {#ou-native-ambiguous-plane-count}
+
+`MODEL / ARGUED` 令 $E(B)$ 为欧氏长度至多 $B$、平方范数不含高斯惰性素因子的带符号原始法向量数。采用覆盖全部导子的 Dirichlet GRH 输入，欧氏球中有 $E(B)\sim K B^3/\sqrt{\log B}$，其中
+$$K=\frac6\pi\prod_{p\equiv1(4)}\left(1+\frac1{p(p+1)}\right)\prod_{p\equiv3(4)}(1-p^{-2})^{-1/2}.$$
+每个入选平方长度都形如 $e n m^2$，其中 $e\in\{1,2\}$，$n$ 平方自由，$n,m$ 的素因子均为分裂素数。记 $D=-4en$。由高斯三平方公式和二次序类数公式，有符号原始表示数为 $r_3^*(enm^2)=(24/\pi)m\sqrt{en}\,L(1,\chi_D)\prod_{p\mid m}(1-\chi_D(p)/p)$。特别地，$r_3^*(1)=6$。计算光滑一次矩时，非平方的 Jacobi 符号扭转项经 Mellin 反演后发生抵消。扭转分裂素数级数的平方分解为两个 Dirichlet $L$ 函数及收敛因子；临界线右侧的无零点性给出该处的解析平方根。余下的平方项再对 $m$ 求和，得到上述绝对收敛乘积。乘至素数 $99{,}991$ 的值为 $2.16102151679\ldots$。取 $B=100$ 时精确计数为 $993{,}762$。计数结论使用解析推导及宿主 Lean 中的零点位置定理。[一次矩与 Euler 乘积](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328906798) · [增长量级的独立证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328723255) · [宿主 Lean 的 Dirichlet 无零点定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L22) · [有限计数与乘积截断程序](https://github.com/the-omega-institute/trureturing-experiments/blob/8828906cb6e1501903121935981f0956e1496be3/experiments/ch39-omega-research/replay/native-axis-order/native-detector-leading-constant.py)
+
+## 有歧义的观测平面，其法向量指向哪里？ {#ou-native-ambiguous-plane-directions}
+
+`MODEL / ARGUED` 这些平面法向量在方向上趋于均匀分布。对固定的非常数球谐函数 $Y$，即使给予任意径向权重 $|c_n|\le1$，半径 $B$ 内的原始向量加权和仍为 $O_Y(B^{5/2})$。相应的三平方球谐 theta 级数是尖点形式。对 Fourier 系数应用 Parseval 等式，再用 Möbius 反演除去坐标的共同因子，即得此界。它小于径向计数 $E(B)\asymp B^3/\sqrt{\log B}$ 的量级。对任意有界 Jordan 可测集 $A$，记 $E_A(B)$ 为 $BA$ 内的入选法向量数。球面均匀分布和每个固定 $t>0$ 的径向极限 $E(tB)/E(B)\to t^3$ 给出 $E_A(B)/E(B)\to\operatorname{vol}(A)/(4\pi/3)$。特别地，若球的主项常数为 $K$，盒 $[-B,B]^3$ 的常数就是 $6K/\pi$。此处计数保留法向符号；按无向平面计数时，每对反向法向量对应同一平面。[角向估计与区域极限](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329000855)
 
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
