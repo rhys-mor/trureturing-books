@@ -2,7 +2,7 @@
 
 ## 从单位旋子出发的完整六次矩 {#ou-native-projective-sixth-moment}
 
-`MODEL` 每次从单位旋子 $1$ 出发，抽取一个有序地址 $(a,b)$，末态为 $q=aar b$。原八枚标签是 $u_\alpha=(1+\alpha_1 i+\alpha_2 j+\alpha_3 k)/2$，其中 $\alpha\in\{-1,1\}^3$。读出四维旋子射线 $\mathbb R q$，故 $q$ 与 $-q$ 给出相同读数。门作用可写成三元迁移 $[a,z,b^{-1}]=az\bar b$。单位代表元之间的 AXIOM-Ω 比较量是 $\kappa(s,q)=\langle s,q\rangle^2$。三维有向读数另有其输入和探针。例如对 $k$ 先绕 $i$ 轴、再绕 $j$ 轴各转半周会返回 $k$，只作其中一次则到达 $-k$。这四种选择给出同一条三维方向线。这里的四维射线保留整个旋转，单条三维方向线只记录一个探针的像。[《OMEGA MATH》§1.3](https://github.com/the-omega-institute/trureturing-books/blob/55c2934605de31d0e542b91c17f199a389f8ba3d/books/omega-math/zh/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
+`MODEL` 每次从单位旋子 $1$ 出发，抽取一个有序地址 $(a,b)$，末态为 $q=a\bar b$。原八枚标签是 $u_\alpha=(1+\alpha_1 i+\alpha_2 j+\alpha_3 k)/2$，其中 $\alpha\in\{-1,1\}^3$。读出四维旋子射线 $\mathbb R q$，故 $q$ 与 $-q$ 给出相同读数。门作用可写成三元迁移 $[a,z,b^{-1}]=az\bar b$。单位代表元之间的 AXIOM-Ω 比较量是 $\kappa(s,q)=\langle s,q\rangle^2$。三维有向读数另有其输入和探针。例如对 $k$ 先绕 $i$ 轴、再绕 $j$ 轴各转半周会返回 $k$，只作其中一次则到达 $-k$。这四种选择给出同一条三维方向线。这里的四维射线保留整个旋转，单条三维方向线只记录一个探针的像。[《OMEGA MATH》§1.3](https://github.com/the-omega-institute/trureturing-books/blob/55c2934605de31d0e542b91c17f199a389f8ba3d/books/omega-math/zh/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
 
 `ARGUED` 记 $T$ 为十二条 Hurwitz 射线，$V$ 为其中四条坐标线。按四元数乘法再模去两种符号，$T$ 是四面体旋转群，$V$ 是其 Klein 四元子群。余下八条是半整数代表元所在的线。令 $M=\mathbb E[q^{\otimes6}]$，$M_H$ 为归一化 $S^3$ Haar 测度的同一张量，范数取四维欧氏内积诱导的张量范数。**原生地址的最小平方缺陷是 $1/64$，取等恰在十二条末态射线各占 $1/12$。** 这个下界也适用于从 $1$ 出发的任意有限原生门字。各拍可以相关，也可以共用一个零点高度来选址，因为每个因子都在 Hurwitz 单位群中。
 
