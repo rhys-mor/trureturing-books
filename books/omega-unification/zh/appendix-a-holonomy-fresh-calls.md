@@ -2,16 +2,159 @@
 
 `MODEL / ARGUED` [G.12 的平均读数](appendix-a-actual-normal-frame-dynamics.md#ou-body-holonomy-ternary-readout)已把实际等时路线的曲率分离传入 TFT 三次信道。这里求区分同一对路线所需的新鲜普通调用数。结论是 $\Theta(a_T^{-6}\eta^{-4})$，校准两备择参数后还能得到精确的渐近常数。证明使用实际信道的精确公共模拟，只需原有的平均分离条件 $e_T=o(a_T^3\eta^2)$。
 
-## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
+## 连续自旋输运与两端登记 {#ou-body-holonomy-spin-timing}
 
-沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，三个槽的左系数取 $x=\lambda v$、$y=\lambda w$、$z=\lambda v$，右相位仍全为 $\pi/2$。这些相位对两备择相同。设
+`MODEL` 先给出一次完整前向复合的理想实现。沿用 G.12 的超静态时空、实际路线与 Pauli 取向：$\sigma_a=iU(e_a)$，其中 $e_a=i,j,k$，矩阵前的 $i$ 是复单位。因此 $\sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v)$。在包含两路线及共同返回的强凸邻域选光滑有向正交标架 $E_a$；起始登记仍由腰部标架径向平行输运得到。对分段光滑路径 $\gamma(t)$ 定义
 
 $$
-c_T=\frac{\lambda^3a_T^3}{8},\qquad b_j=-v\times G_jv,\qquad
+\Omega_{ab}(t)=\langle E_a,\nabla_{\dot\gamma}E_b\rangle,
+\qquad \Omega(t)r=\omega(t)\times r.
+$$
+
+`ARGUED` 向量平行输运满足 $\dot r+\Omega r=0$。其连续自旋提升 $V_\gamma(0)=I_2$ 满足局部协变方程
+
+$$
+\left(\frac d{dt}-\frac i2\sigma(\omega(t))\right)\psi=0,
+\qquad \dot V_\gamma=\frac i2\sigma(\omega(t))V_\gamma.
+$$
+
+确实，$[i\sigma(\omega)/2,\sigma(r)]=-\sigma(\omega\times r)$，故 $V_\gamma\sigma(r)V_\gamma^\dagger$ 正好提升该向量方程。在每个接合处连续延续同一个 $V_\gamma$；速度可以跳变，但光滑标架的联络沿路径只有分段有界系数，没有脉冲自旋旋转。静止等待时系数为零。这里规定自旋接口遵循空间 Levi–Civita 输运；这不是从实际加速自旋装置推出的动力学定律。
+
+把已登记的 $A,D$ 两端标架相对 $E$ 的分量矩阵记作 $R_A,R_D\in SO(3)$，并取提升 $Q_A,Q_D$，满足 $Q_x\sigma(r)Q_x^\dagger=\sigma(R_xr)$。若 $P_j^E$ 是路径 $j:A\to D$ 在 $E$ 中的向量输运，则两端登记后的向量和自旋输运分别为
+
+$$
+\widehat P_j=R_D^{\mathsf T}P_j^E R_A,
+\qquad \widehat S_j=Q_D^\dagger V_jQ_A,
+\qquad \widehat S_j\sigma(r)\widehat S_j^\dagger=\sigma(\widehat P_jr).
+$$
+
+同样登记共同直达路径 $0:A\to D$。沿路线 $j$ 去、沿路径 $0$ 返回，得到 $G_j=\widehat P_0^{-1}\widehat P_j$ 与 $S_j=\widehat S_0^\dagger\widehat S_j=Q_A^\dagger V_0^\dagger V_jQ_A$，正是 G.12 在共同起始切空间的约定。两端登记只是固定基的识别，不在 $D$ 额外施加自旋脉冲。一次前向 $S_j$ 包含去程和这一次共同返回；$V_0^\dagger$ 来自实际反向行程，不要求调用未知 $S_j^{-1}$。已登记右子系统留在 $A$，在左载体旅行期间按模型保持恒等演化。
+
+## 精确逆中槽与统一原生门时隙 {#ou-body-holonomy-native-timing}
+
+`ARGUED` [第 15 章的原生相位律](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)已足以构造有限截止下的逆中槽。记六相位为 $\phi$，相应双侧标签律为 $\mu_{T,\phi}$，符号为 $s_p(\phi_p)=\operatorname{sgn}_+\cos(\gamma\log p+2\pi u_p+\phi_p)$。保持同一次抽样的零点及偏移，把全部六相位加 $\pi$。除概率为零的余弦零点外，六个符号逐一变号；而 $u_s=(1+s_1i+s_2j+s_3k)/2$ 满足 $u_{-s}=\bar u_s$。因此对每个允许的有限 $T$，在原生投影过程群上精确有
+
+$$
+\mu_{T,\phi+\pi\mathbf1}(g)=\mu_{T,\phi}(g^{-1})=\mu_{T,\phi}^{\vee}(g).
+$$
+
+这是精确概率律，不依赖 Landau 渐近式。可先抽出中槽 $Y$ 再私下合成其逆，也可用整体移相直接生成逆标签；两种方式都保持中槽与 $X,Z$ 独立。原先右相位 $\pi/2$ 在逆槽变为 $3\pi/2$，同样必须移相。
+
+`MODEL / ARGUED` 统一时长还需要控制规定。对每个原生双侧标签 $(s,t)\in\{\pm1\}^3\times\{\pm1\}^3$，用 [D.6 的双侧 Choi 编码](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，令 $n_s=s/\sqrt3$，并规定在同一静止时隙 $\delta_{\rm nat}>0$ 内施加常值 Hamilton 算子
+
+$$
+H_{s,t}=\frac{\hbar\pi}{3\delta_{\rm nat}}
+\left(\sigma(n_s)\otimes I_2-I_2\otimes\overline{\sigma(n_t)}\right).
+$$
+
+两项对易，且 $U(u_s)=\exp[-i\pi\sigma(n_s)/3]$，故
+
+$$
+e^{-i\delta_{\rm nat}H_{s,t}/\hbar}
+=U(u_s)\otimes\overline{U(u_t)}.
+$$
+
+它在编码态上恰好实现 $q\mapsto u_s q\bar u_t$。同一时隙也适用于每个原生 Hurwitz 对 $(a,b)$：把单位代表写作 $a=\cos\theta_a+n_a\sin\theta_a$、$b=\cos\theta_b+n_b\sin\theta_b$，其中 $n_a,n_b$ 是单位虚轴，中心代表的轴任取。使用 $H_{a,b}=\hbar[\theta_a\sigma(n_a)\otimes I_2-\theta_b I_2\otimes\overline{\sigma(n_b)}]/\delta_{\rm nat}$，其指数即为 $U(a)\otimes\overline{U(b)}$。代表的符号在过程信道中消失。逆标签用 $H_{-s,-t}=-H_{s,t}$，占用相同 $\delta_{\rm nat}$。由此 $Z,Y^{-1},X$ 每个操作均有与标签和路线无关的同一时长。该 Hamilton 控制、切换和静止存储是理想接口规定；这里的指数计算验证其模型内作用，没有建立实际硬件接口。
+
+## 一次完整前向复合的两种时间 {#ou-body-holonomy-full-forward-time}
+
+`MODEL` 每次调用的三个零点及全部偏移、原生标签在计时前生成，控制器私有；各槽独立，几何路线选择独立于这些抽样。固定登记、相位和校准数据之后，从探针制备开始计时，到最终读出结束。规定制备和读出分别在 $A$ 静止进行，共同确定时长为 $t_{\rm p},t_{\rm r}\ge0$，与路线、标签及读出结果无关；零时长是允许的理想极限。制备后的顺序为：在 $A$ 施加 $Z$，左载体沿路线 $j$ 到 $D$ 再沿共同直达线回到 $A$，随后在 $A$ 施加 $Y^{-1},X$ 并读出。旅行中右子系统空闲；三个原生操作中两子系统均静止。
+
+`ARGUED` 记共同去程长度为 $\ell(\eta)$，共同返回长度为 $\ell_0(\eta)$。去程以共同速率 $0<V<c$ 运行，返回以共同速率 $0<V_0<c$ 运行。理想瞬时转向和启停占零时间，并按上述连续输运规定不产生自旋脉冲。对两条路线 $j=1,2$，完整坐标时间及移动左载体积累的固有时间精确为
+
+$$
+\begin{aligned}
+t_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}
++\frac{\ell(\eta)}V+\frac{\ell_0(\eta)}{V_0}+t_{\rm r},\\
+\tau_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}
++\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}
++\frac{\ell_0(\eta)}{V_0}\sqrt{1-V_0^2/c^2}+t_{\rm r}.
+\end{aligned}
+$$
+
+这由 $d\tau=dt\sqrt{1-|\dot\gamma|_{g_B}^2/c^2}$ 逐段积分得到；静止段有 $d\tau=dt$。共同返回只计一次，$S_j$ 不再另加一项调用时长。留在 $A$ 的右时钟积累 $t_{\rm full}^{(j)}$。若 $V_0=V$，两个行程项可合并为总长度 $\ell+\ell_0$ 对应的一项。因而共同长度、去返速率、三个固定原生时隙及共同制备和读出时长共同实现完整前向等时。
+
+观察者仅得到复合信道及其规定的读出，不得到标签、抽样记录、控制场或路线轨迹。计时前的私有抽样和校准成本不含在上述时间中；若纳入它们，须另给共同日程。上述等式适用于同一设置的一次调用，也适用于相同预定调用数的重复块。后面的预算允许自适应停止；不同停止次数及策略自身处理时间不由此获得等时保证。
+
+## 在实际测地回路上光滑停稳的陀螺实现 {#ou-body-holonomy-stopped-fermi-walker}
+
+`MODEL / ARGUED` G.12 的实际回路本身可以承载无力矩的经典陀螺，且精确保留原空间输运。沿每条实际测地腿只作纵向加减速，在所有转向处光滑停稳；方向在共同静止端标架中比较。这里沿用超静态度量 $g=-c^2dt^2+g_B$，并规定引导力不对陀螺施加力矩。以下论证结合[共同停稳剖面](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-smooth-traversal)与[圆球圆角回路的静止向量计算](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，但保持 G.12 的原测地腿、顶点和共同直达返回。
+
+### 任意纵向速率下的精确输运
+
+取一条单位速率空间测地线 $\gamma(s)$，切向为 $T$。令 $e_0=c^{-1}\partial_t$，$v=ds/dt\in[0,c)$，$\chi=\operatorname{artanh}(v/c)$，$\Gamma=\cosh\chi$，并以 $u$、$a=\nabla_u u$ 记四速度、四加速度。对任意沿空间腿平行的向量 $w=w_\perp+qT$，$q=\langle w,T\rangle$ 为常数。将它作无旋助推得到陀螺四向量
+
+$$
+u=c(\cosh\chi\,e_0+\sinh\chi\,T),\qquad
+\mathcal S=w_\perp+q(\sinh\chi\,e_0+\cosh\chi\,T).
+$$
+
+$e_0,T,w_\perp$ 沿该时空腿平行，因此以点表示对固有时间求导，有
+
+$$
+\begin{aligned}
+a&=c\dot\chi(\sinh\chi\,e_0+\cosh\chi\,T),\\
+\nabla_u\mathcal S&=q\dot\chi\,u/c
+=\frac{g(a,\mathcal S)}{c^2}u,\qquad g(u,\mathcal S)=0.
+\end{aligned}
+$$
+
+这正是无力矩 Fermi–Walker 方程；采用 $g(u,u)=-c^2$ 的约定，参见 [Klein–Collas，第 2 节式 (1)](https://arxiv.org/html/0712.3838#S0.E1)。该线性输运方程的初值唯一性给出反向结论：任意初始静止向量的 Fermi–Walker 解，去除上述助推后，精确为空间 Levi–Civita 平行向量。这里没有恒速或低速近似，任意光滑亚光速纵向剖面均适用。
+
+在每个腿端令 $v$ 及其全部时间导数为零。虽然空间多边形的切向改变，按时间参数化的空间路径仍为 $C^\infty$；助推在接合点为恒等，四加速度为零。故同一个 $\mathcal S$ 连续穿过停点，不需旋转脉冲，也不将来向切向人为对齐到去向切向。静止等待时 $a=0$，方向不变。逐腿应用初值唯一性，去程给出 $P_j$，沿共同直达线反向实际旅行给出 $P_0^{-1}$。整次往返的经典静止向量映射因而恰为 $G_j=P_0^{-1}P_j$。这也处理了 $D$ 处的掉头以及在 $A$ 的最终停稳；无需额外掉头旋转。
+
+### 有限固有加速度与共同完整时间
+
+固定速度上限 $0<V_*<c$ 和固有加速度上限 $0<A_*<\infty$，均独立于尺度 $\eta$。记完整空间长度 $L_\eta=\ell(\eta)+\ell_0(\eta)$。在共同去程弧长轴上取两路全部内顶点的并集，加入 $A,D$，再接上共同返回。这样得到至多 $m\le5$ 个正长度区间 $h_k$，满足 $\sum_k h_k=L_\eta$；同一弧长处即使另一条路线没有顶点，也一起停稳。无须假设不同停点之间有统一的相对间距。
+
+在上述停稳构造中，具体取 $\rho(z)=C_\rho\exp[-1/(z(1-z))]$ 于 $0<z<1$，其余处为零，以 $C_\rho>0$ 归一化积分为一。令 $\sigma(z)=\int_0^z\rho(y)\,dy$、$K_1=\|\sigma'\|_\infty$、$K_2=\|\sigma''\|_\infty$ 及 $\Gamma_*=(1-V_*^2/c^2)^{-1/2}$。对长度 $h_k$ 的区间取共同持续时间
+
+$$
+d_k=\max\left\{\frac{K_1h_k}{V_*},
+\sqrt{\frac{\Gamma_*^3K_2h_k}{A_*}}\right\},\qquad
+s(t)=a_k+h_k\sigma\!\left(\frac{t-t_k}{d_k}\right).
+$$
+
+这里 $a_k,t_k$ 是该区间的起始累计弧长和时间。于是 $v\le K_1h_k/d_k\le V_*$，$|dv/dt|\le K_2h_k/d_k^2$。在超静态测地腿上，上述四加速度公式精确给出 $|a|_g=\Gamma^3|dv/dt|\le A_*$，在停点也成立。两个回路使用同一个 $s(t)$，故在每个坐标时刻速率相同，包含整次共同返回。若另插共同静止等待总长 $W\ge0$，定义
+
+$$
+\begin{aligned}
+T_{\rm mov}&=\sum_kd_k,\qquad
+\tau_{\rm mov}=\int_0^{T_{\rm mov}}\sqrt{1-v(t)^2/c^2}\,dt,\\
+t_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}+T_{\rm mov}+W+t_{\rm r},\\
+\tau_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}+\tau_{\rm mov}+W+t_{\rm r}.
+\end{aligned}
+$$
+
+两式对 $j=1,2$ 精确相同，且 $T_{\rm mov}/\Gamma_*\le\tau_{\rm mov}\le T_{\rm mov}$。右子系统留在 $A$，其钟读 $t_{\rm full}^{(j)}$。这给出前面瞬时启停日程的光滑替代，保持原有三个正时长原生槽、私有预抽样和仅复合信道观测的合同。
+
+移动时间的阶也可以双边确定。对任何满足这些上限、完整往返初末静止的日程，纵向速率满足 $|dv/dt|\le A_*$。由两端积分，$v(t)\le\min\{V_*,A_*t,A_*(T_{\rm mov}-t)\}$，故 $L_\eta\le A_*T_{\rm mov}^2/4$ 且 $L_\eta\le V_*T_{\rm mov}$。对刚构造的日程，用 $\max(a,b)\le a+b$ 与 Cauchy–Schwarz 得到
+
+$$
+\max\left\{\frac{L_\eta}{V_*},2\sqrt{\frac{L_\eta}{A_*}}\right\}
+\le T_{\rm mov}
+\le\frac{K_1L_\eta}{V_*}
++\sqrt{\frac{\Gamma_*^3K_2mL_\eta}{A_*}}.
+$$
+
+G.12 给出 $\ell(\eta)/\eta\to6/5$，强凸邻域中的共同返回有 $\ell_0(\eta)=O(\eta)$，因而 $L_\eta=\Theta(\eta)$。所以在充分小的正尺度、固定上述正上限及有限停点数下，该日程及最短可行移动时间的下确界均为 $\Theta(\sqrt\eta)$；没有声称最优常数或下确界的光滑达到性。有限加速度和端点静止排除了 $O(\eta)$ 的移动时间：若强行令 $T_{\rm mov}\le C\eta$，上式要求 $A_*\ge4L_\eta/(C^2\eta^2)=\Omega(\eta^{-1})$。取 $W=0$ 且固定制备、读出和门时隙时，完整调用趋于 $t_{\rm p}+3\delta_{\rm nat}+t_{\rm r}$，而不是零。
+
+### 共同观测几何与量子接口的条件
+
+两个载体在同一 $A$ 出发并静止重逢于同一事件，使用同一径向登记的空间标架；在 $D$ 也共同停稳。原顶点、实际测地线与正法向重叠保持不变，故 G.12 的去程法向钟 $-\log(N_A\cdot N_D)$ 及曲率分离原样适用。它是去程端点几何钟；沿返回作带符号积分会抵消，不能用它代替上述正的往返固有时间。对 G.12 的制备轴、分析轴 $v,w$，经典读数仍为 $\langle w,G_jv\rangle$，不读取控制器的路线记录。
+
+若携带的是相干二维内部自旋空间，还须另行规定其在共同静止 Pauli 标架中的传播，除标量相位外，正是[连续空间自旋提升](#ou-body-holonomy-spin-timing)的局部方程；输运和静止存储不引入退相干、额外非标量旋转或与运动自由度的残留纠缠，右子系统保持恒等。此条件给出对任意输入及辅助系统的信道 $\operatorname{Ad}(S_j)\otimes\operatorname{id}_R$，其中 $S_j=\widehat S_0^\dagger\widehat S_j$；其整体符号和标量相位在该信道中消失。于是原 $Z,S_j,Y^{-1},X$ 构造、三阶总体读数和新鲜调用数论证精确复用，且每次仍只有一次前向 $S_j$。经典陀螺方向相等本身不推出这一相干量子接口，也不校准路径叠加实验的相对标量相位。这里建立的是实际停稳测地回路的经典精确实现及所述接口下的条件性复用；圆球圆角回路的结果仍针对其自己的曲线和速度处方，实际量子比特装置仍需独立动力学依据。
+
+## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
+
+沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，在前向复合 $XY^{-1}(S_jZ)$ 中取 $y_0=v,z_0=w$，即左系数 $x=\lambda w$、$y=\lambda v$、$z=\lambda w$，中槽标签求逆前的右相位仍全为 $\pi/2$。这些相位对两备择相同。设
+
+$$
+c_T=\frac{\lambda^3a_T^3}{8},\qquad b_j=w\times G_j^{\mathsf T}w,\qquad
 \Delta_T=c_T\|b_2-b_1\|,\qquad u=\frac{b_2-b_1}{\|b_2-b_1\|}.
 $$
 
-每次调用独立重抽三个槽内的零点及偏移，返回一个已构造复合的作用。隐藏路线 $j\in\{1,2\}$ 在所有调用间不变。自旋提升及其逆用于构造复合，观察者的接口是该复合信道。预算 $n$ 允许任意辅助系统、跨调用纠缠、自适应操作和至多 $n$ 次调用的停止规则。两备择参数的校准与隐藏路线身份的判别是两个实验，以下精确常数把校准视作已给数据，其成本在调用预算之外。
+每次调用独立重抽三个槽内的零点及偏移，返回一个已构造复合的作用。隐藏路线 $j\in\{1,2\}$ 在所有调用间不变。每个复合按 $Z,S_j,Y^{-1},X$ 构造，含一次前向自旋调用；上述整体移相精确提供 $Y^{-1}$，观察者的接口仍是该复合信道。在登记基 $e_i$ 中，$(G_j^{\mathsf T}w)_i=\langle w,G_je_i\rangle$，故前向系数读数即可校准 $b_j$，无需逆输运调用。预算 $n$ 允许任意辅助系统、跨调用纠缠、自适应操作和至多 $n$ 次调用的停止规则。两备择参数的校准与隐藏路线身份的判别是两个实验，以下精确常数把校准视作已给数据，其成本在调用预算之外。
 
 **定理（模型内书面推导）。** 当 $T\to\infty$、$\eta\downarrow0$ 且 $e_T=o(a_T^3\eta^2)$ 时，$\Delta_T=\Theta(a_T^3\eta^2)$。实际信道对有一个精确公共模拟，其独立隐藏符号的均值为 $\mp\Delta_T/(2s_T)$，其中 $s_T\to1$。它给出任意上述策略的有限样本成功率上界。
 
@@ -33,7 +176,7 @@ n_{\min}(T,\eta,\delta)\sim
 \frac{4[\Phi_{\rm N}^{-1}(1-\delta)]^2}{\Delta_T^2}.
 $$
 
-固定几何输入轴 $n$ 和输出分析轴 $w$ 已能达到同阶预算，无需校准 $u$。上述最优常数由输入轴 $u$ 及精确到 $o(\Delta_T)$ 的两均值中点达到。所有结论均保留 G.12 的理想登记输运和完整读数计时前提。预算计数的是复合调用，其操作范围独立于直接路线或原始自旋观测的资源比较。
+固定几何输入轴 $n$ 和输出分析轴 $v$ 已能达到同阶预算，无需校准 $u$。上述最优常数由输入轴 $u$ 及精确到 $o(\Delta_T)$ 的两均值中点达到。这里 $\Delta_T$ 是前向构造的间隙，不与第三槽共轭构造的范数间隙作数值等同。所有结论均采用上述理想登记输运与完整前向日程。预算计数独立重抽的复合普通调用，每个复合构造含一次前向自旋访问；它不计算完整物理耗时，也不比较直接路线或原始自旋观测的资源成本。
 
 ## 从实际几何得到秩一差值 {#ou-body-holonomy-call-scale}
 
@@ -43,7 +186,7 @@ $$
 G_j+G_j^{\mathsf T}-2I=-(G_j-I)^{\mathsf T}(G_j-I)=O(\eta^4).
 $$
 
-因此 $\langle w,G_jv\rangle=A_{v,w}(G_j)+O(\eta^4)$。G.12 的曲率展开给出已知常数 $k=XMY/(2\|L^{-1}d\|)>0$，并且
+因此 $\langle w,G_jv\rangle=A_{v,w}(G_j)+O(\eta^4)$。由 $(v\times w)\cdot(w\times G_j^{\mathsf T}w)=-v\cdot G_j^{\mathsf T}w$，G.12 的曲率展开给出已知常数 $k=XMY/(2\|L^{-1}d\|)>0$，并且
 
 $$
 \begin{aligned}
@@ -53,10 +196,10 @@ n\cdot(b_2-b_1)&=-\langle w,(G_2-G_1)v\rangle,\\
 \end{aligned}
 $$
 
-这同时给出范数的下界和 $\Delta_T$ 的阶。记实际两量子比特平均信道为 $\Phi_j=\overline\Phi_{T,G_j}$，$\mathcal D_4=\mathcal D\otimes\mathcal D$。G.12 的一致公式化为
+这同时给出范数的下界和 $\Delta_T$ 的阶。由 $[w]_\times[v]_\times^{\mathsf T}=-vw^{\mathsf T}$、$-w^{\mathsf T}G_j[w]_\times=b_j^{\mathsf T}$，有 $R_{G_j}=\lambda^3vb_j^{\mathsf T}/8$。记实际两量子比特平均信道为 $\Phi_j=\overline\Phi_{T,G_j}$，$\mathcal D_4=\mathcal D\otimes\mathcal D$。G.12 的一致公式化为
 
 $$
-\Phi_j=\mathcal D_4+c_T(\mathscr L_{w b_j^{\mathsf T}}\otimes\mathcal D)+\mathcal E_j,
+\Phi_j=\mathcal D_4+c_T(\mathscr L_{v b_j^{\mathsf T}}\otimes\mathcal D)+\mathcal E_j,
 \qquad
 \sup_{A,\omega}\|(\mathcal E_j\otimes\operatorname{id}_A)(\omega)\|_1\le Ce_T.
 $$
@@ -68,8 +211,8 @@ $$
 令 $\mathcal M=(\Phi_1+\Phi_2)/2$、$\mathcal B=(\Phi_2-\Phi_1)/\Delta_T$。对四维输入用归一化最大纠缠态定义 $J(\mathcal F)=(\mathcal F\otimes\operatorname{id})(|\Omega_4\rangle\langle\Omega_4|)$，其中 $|\Omega_4\rangle=\frac12\sum_{r=1}^4|r\rangle|r\rangle$，输出在前。于是 $J(\mathcal D_4)=I_{16}/16$。差值的主项在任意输入算子 $Z$ 上为
 
 $$
-(\mathscr L_{w u^{\mathsf T}}\otimes\mathcal D)(Z)
-=\frac{\sigma(w)\otimes I_R}{4}
+(\mathscr L_{v u^{\mathsf T}}\otimes\mathcal D)(Z)
+=\frac{\sigma(v)\otimes I_R}{4}
 \operatorname{Tr}[(\sigma(u)\otimes I_R)Z].
 $$
 
@@ -77,7 +220,7 @@ $$
 
 $$
 \begin{aligned}
-J(\mathcal B)&=\frac{(\sigma(w)\otimes I_R)\otimes(\sigma(u)\otimes I_R)^{\mathsf T}}{16}
+J(\mathcal B)&=\frac{(\sigma(v)\otimes I_R)\otimes(\sigma(u)\otimes I_R)^{\mathsf T}}{16}
 +O(e_T/\Delta_T),\\
 \|J(\mathcal B)\|_{\rm op}&=1/16+o(1),\qquad
 J(\mathcal M)=I_{16}/16+o(1).
@@ -109,7 +252,7 @@ $$
 
 ## 校准读出与正态极限 {#ou-body-holonomy-call-power}
 
-每次在左边输入 $(I_2+\sigma(u))/2$，右边输入任意固定态，再测量 $\sigma(w)\otimes I_R$。实际独立符号的均值为
+每次在左边输入 $(I_2+\sigma(u))/2$，右边输入任意固定态，再测量 $\sigma(v)\otimes I_R$。实际独立符号的均值为
 
 $$
 m_j=c_T b_j\cdot u+O(e_T)\to0,\qquad
@@ -135,7 +278,7 @@ $$
 
 ## 固定几何分析轴达到同阶预算 {#ou-body-holonomy-call-fixed-axis}
 
-把输入轴改为已知 $n$，仍测量 $w$。令 $g_T=c_Tk\eta^2=\Theta(\Delta_T)$。由已证的横向投影和一次接合的 $A_{v,w}(G_1)=o(\eta^2)$，实际均值满足
+把输入轴改为已知 $n=v\times w$，仍测量 $v$。令 $g_T=c_Tk\eta^2=\Theta(\Delta_T)$。由已证的横向投影和一次接合的 $A_{v,w}(G_1)=o(\eta^2)$，实际均值满足
 
 $$
 \mu_1=-c_T\langle w,G_1v\rangle+O(e_T)=o(g_T),\qquad
@@ -144,4 +287,149 @@ $$
 
 若样本均值的绝对值大于 $g_T/2$，判为两次接合，否则判为一次接合。对充分小的尺度，$|\mu_1|\le g_T/4$ 且 $|\mu_2|\ge3g_T/4$。符号的 Hoeffding 界把每个条件错误控制在 $2\exp(-ng_T^2/32)$ 以内，故固定 $\delta>0$ 时 $O(\Delta_T^{-2})$ 次调用足够。公共模拟给出任意策略的 $\Omega(\Delta_T^{-2})$ 下界。此检验仅用已知几何幅度，无需两均值中点或 $u$ 的校准。
 
-这里的增量是对 G.12 的实际等时信道构造 Choi 正的精确公共模拟，进而在平均分离条件下得到自适应下界。环境参数化模拟、Bernoulli 正态极限与第 15 章的预算夹逼提供已有方法。结合零点计数 $a_T\asymp1/\log T$，本读数的调用阶为 $(\log T)^6\eta^{-4}$。复合的物理构造成本及完整操作日程仍由 G.12 的接口假设负责。
+这里的增量是对 G.12 的实际等时信道构造 Choi 正的精确公共模拟，进而在平均分离条件下得到自适应下界。环境参数化模拟、Bernoulli 正态极限与第 15 章的预算夹逼提供已有方法。结合零点计数 $a_T\asymp1/\log T$，本读数的调用阶为 $(\log T)^6\eta^{-4}$。上述理想日程给出每个复合的时长；调用数定理不为校准、私有标签生成或自适应处理赋予物理成本。
+
+## 一个总相位旗标给出有限高度的精确三次读数 {#ou-body-holonomy-finite-phase-parity}
+
+**MODEL / ARGUED** 给同一次前向实验增加一个公开的总奇偶符号，就能在固定可行截高 $T$ 下精确选出三次项，去掉加性的 Landau 读出余项。控制器仍私下保存零点、偏移、原生标签、相位开关和各槽符号。下面规定这个独立的观察接口，并证明它的校准域、算子恒等式与新鲜调用下界；前面固定相位、无旗标的接口和预算条件保持原义。
+
+**有限校准与有界随机符号。** 沿用 $N(T)>0$、$a_T$ 和六素数次序。每槽先按 G.12 抽取一个零点及六个独立偏移，三槽的全部基础抽样相互独立。取基础左相位为 $0$、右相位为 $\pi/2$，记基础六符号为 $b_p$。有限目录给出精确左边际
+
+$$
+m_p(T)=\mathbb E_T b_p
+=\frac{2}{\pi N(T)}\sum_{0<\gamma\le T}
+\cos(\gamma\log p),\qquad p\in\mathcal P_L,
+$$
+
+其中和按解析重数计数。再独立抽取六个公平开关 $\varepsilon_p\in\{\pm1\}$，在 $\varepsilon_p=-1$ 时把该相位加 $\pi$。实际门符号为 $s_p=\varepsilon_pb_p$，余弦零点仍为零概率事件。对目标左向量 $c$，取
+
+$$
+\theta_p=\frac{a_Tc_p}{m_p(T)},\qquad
+h_c(\varepsilon)=\sum_{p\in\mathcal P_L}\theta_p\varepsilon_p,
+\qquad
+\Pr(F_\tau=f\mid\text{全部基础抽样},\varepsilon)
+=\frac{1+fh_c(\varepsilon)}2 .
+$$
+
+用独立于全部基础抽样及开关的私有均匀随机数实现最后一次抽签；不同槽的随机数相互独立。此处 $F_\tau$ 是槽 $\tau$ 的私有符号。这个线性选择规则可实现的充要条件是
+
+$$
+c_p=0\ \text{若 }m_p(T)=0,\qquad
+\sum_{p:m_p(T)\ne0}\frac{a_T|c_p|}{|m_p(T)|}\le1.
+\tag{FP1}
+$$
+
+零坐标处规定 $\theta_p=0$，不作除法。确实，$\max_\varepsilon|h_c(\varepsilon)|=\sum_p|\theta_p|$，所以 (FP1) 恰好使每个条件概率落在 $[0,1]$，也包括等号边界。全零目标可取独立公平符号。这个加权 $\ell^1$ 域是上述选择规则的精确校准域；G.12 的坐标盒约束本身不保证 (FP1)。
+
+**一个或多个单坐标字符的精确选择。** 对六坐标子集 $A$，开关的 Walsh 正交性给出
+
+$$
+\mathbb E_\varepsilon\!\left[
+h_c(\varepsilon)\prod_{p\in A}\varepsilon_p\right]
+=
+\begin{cases}
+\theta_p,&A=\{p\},\ p\in\mathcal P_L,\\
+0,&\text{其余情形}.
+\end{cases}
+$$
+
+也可直接固定全部基础抽样：给定 $s$ 后只有开关 $\varepsilon_p=s_pb_p$ 会产生它。因此积分私有随机数和基础抽样后，完整双侧标签与槽符号的联合律恰为
+
+$$
+\Pr(s,F_\tau=f)=2^{-7}\left(1+f a_T
+\sum_{p\in\mathcal P_L}c_ps_p\right).
+\tag{FP2}
+$$
+
+这一步不要求同一槽内六个基础符号独立；它保留原来的共享零点。只选一个非零坐标或同时选多个坐标都成立。特别地 $F_\tau$ 公平，忽略它时六个门符号均匀。沿用双侧作用 $U(u_s)\otimes\overline{U(u_t)}$ 和 $\sigma_a=iU(e_a)$，其中 $s,t$ 是左右三符号，$\mathcal D(A)=\operatorname{Tr}(A)I_2/2$。均匀平均为 $\mathcal D_4=\mathcal D\otimes\mathcal D$，而符号加权平均为 $a_T\mathcal K_c\otimes\mathcal D$，其中 $\mathcal K_c(I_2)=0$，$\mathcal K_c(\sigma(r))=\sigma(c\times r)/2$。右侧共轭约定没有改变。
+
+中槽先按目标 $y$ 生成 $(Y,F_Y)$，再把全部六个实际相位加 $\pi$，实现 $Y^{-1}$。因为 $u_{-s}=\bar u_s$，这是[精确逆中槽律](#ou-body-holonomy-native-timing)在同一次抽样上的实现。相对于逆标签 $s'=-s$，(FP2) 的线性项变成 $-f a_Ty\cdot s'_L$；$F_Y$ 仍按逆转前的开关定义。故其中槽加权平均是 $a_T\mathcal K_y^\dagger\otimes\mathcal D$，Bloch 块为 $[y]_\times^{\mathsf T}/2=-[y]_\times/2$，无需再给 $F_Y$ 变号。六相位中的右侧三个也必须逆转。
+
+**只条件于总旗标的完整算子恒等式。** 三槽目标为 $x,y,z$，分别满足 (FP1)，执行次序仍为 $Z,S,Y^{-1},X$。仅公开
+$F=F_XF_YF_Z$。三槽独立，无权平均的复合是 $\mathcal D_4$；以 $F$ 加权的平均是三个加权槽均值按同一次序的复合。用 $\mathcal C_S\mathcal D=\mathcal D$，得到对任意输入算子 $A$ 的精确旗标信道
+
+$$
+\begin{aligned}
+\Theta_G(A)&=\frac12\sum_{f=\pm1}|f\rangle\langle f|\otimes
+\left[\mathcal D_4(A)+f a_T^3
+(\mathscr L_{R_G}\otimes\mathcal D)(A)\right],\\
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}G[z]_\times}{8},
+\qquad \mathscr L_R(I_2)=0,\quad
+\mathscr L_R(\sigma(r))=\sigma(Rr).
+\end{aligned}
+\tag{FP3}
+$$
+
+因为 $\mathbf1_{\{F=f\}}=(1+fF)/2$，每个块的迹是 $\operatorname{Tr}(A)/2$，所以 $F$ 对任意输入均公平，方括号就是条件于 $F=f$ 的信道。恒等式也可张量任意辅助系统。它没有加性余项，也没有对 $T$ 取极限；丢弃 $F$ 则精确只剩 $\mathcal D_4$。总符号与读数的相关性承载信号，个别槽符号和所有开关均不公开。
+
+冻结经典 RH [@thm-ou-ch03-imported-rh] 提供实际零点的临界线输入；[固定频率 Landau 公式](appendix-c.md#尖截断的陆道和)随后给
+$m_p(T)=a_T\ell_p+O(e_T)$。因此充分高截窗的三个左校准坐标均非零，且 $|m_p(T)|\asymp a_T\asymp1/\log T$。例如固定 $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ 后，充分高的 $T$ 对每个单位方向 $q$ 都允许 $c=\lambda q$，因为 $\sum_p|q_p|\le\sqrt3$。在某个具体有限 $T$，仍须用 (FP1) 校准，不能用渐近主项替代 $m_p(T)$。非零性和尺度来自算术估计；(FP2)–(FP3) 的消去是有限概率代数。第 15 章的[共享三槽零点反例](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)与[原生地址的 Walsh 压缩](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression)分别改变槽间依赖或记录地址字符；这里保留独立基础槽，新增的是控制相位后仅记录一个总符号的精确选择。
+
+**固定可行 $T$ 的实际秩一分离。** 取前面实际等时路线的 $v,w,n=v\times w$ 与 $G_j$。固定某个 $T$ 和 $\lambda>0$，要求 $x=z=\lambda w$、$y=\lambda v$ 均满足 (FP1)，并仍记
+
+$$
+c_T=\lambda^3a_T^3/8,\qquad
+b_j=w\times G_j^{\mathsf T}w,\qquad
+\Delta_T=c_T\|b_2-b_1\|,\qquad
+u=(b_2-b_1)/\|b_2-b_1\|.
+$$
+
+由 $[w]_\times[v]_\times^{\mathsf T}=-vw^{\mathsf T}$，(FP3) 的条件信道精确为
+$\mathcal D_4+f c_T(\mathscr L_{v b_j^{\mathsf T}}\otimes\mathcal D)$。[实际几何的秩一分离](#ou-body-holonomy-call-scale)给 $G_j-I=O(\eta^2)$，以及
+$|n\cdot(b_2-b_1)|=k\eta^2+o(\eta^2)$，其中 $k=XMY/(2\|L^{-1}d\|)>0$。所以固定此可行 $T$ 时，$\Delta_T=\Theta(c_T\eta^2)>0$。两设置反对称读数的差也精确具有渐近式
+
+$$
+|S^{F}_{v,w}(G_2)-S^{F}_{v,w}(G_1)|
+=c_T k\eta^2+o(c_T\eta^2),
+$$
+
+其中 $S^{F}$ 用旗标乘测量符号的均值代替原始均值。不再要求 $e_T=o(a_T^3\eta^2)$；几何的 $o(\eta^2)$ 仍保留。
+
+**新鲜旗标调用的自适应下界与锐常数。** 对这个新接口重新构造公共模拟。令 $\bar b=(b_1+b_2)/2$、$r_0=c_T\bar b$、$r_\perp=r_0-(r_0\cdot u)u$，并取
+
+$$
+s_*=\sqrt{1-\|r_\perp\|^2}-|r_0\cdot u|.
+$$
+
+在固定可行 $T$、充分小正 $\eta$ 时，$s_*>0$、$s_*\to1$ 且 $q_*=\Delta_T/(2s_*)<1$。把 (FP3) 中的条件块替换为
+$\mathcal D_4+f(\mathscr L_{v(r_0\pm s_*u)^{\mathsf T}}\otimes\mathcal D)$，定义两个与未知 $j$ 无关的旗标信道 $\Xi_\pm$。向量范数 $\|r_0\pm s_*u\|\le1$：展开平方后，较大值为 $\|r_\perp\|^2+(|r_0\cdot u|+s_*)^2=1$。对任意向量 $r$，条件块的归一化 Choi 矩阵是
+
+$$
+\frac1{16}\left[I_{16}
++f(\sigma(v)\otimes I_R)\otimes
+(\sigma(r)\otimes I_R)^{\mathsf T}\right],
+$$
+
+其特征值为 $(1\pm\|r\|)/16$。因此 $\Xi_\pm$ 完全正且保迹，并精确满足
+
+$$
+\Theta_{G_j}=\frac{1+h_jq_*}{2}\Xi_+
++\frac{1-h_jq_*}{2}\Xi_-,
+\qquad h_1=-1,\quad h_2=1.
+\tag{FP4}
+$$
+
+各调用独立抽取模拟符号，按前面的[公共模拟与数据处理论证](#ou-body-holonomy-call-simulator)，任意辅助、纠缠、自适应及最多 $n$ 次调用的停止策略均满足有限样本界
+
+$$
+p_n^{F}\le\frac12\left[1+\operatorname{TV}\left(
+\operatorname{Bin}\!\left(n,\frac{1-q_*}{2}\right),
+\operatorname{Bin}\!\left(n,\frac{1+q_*}{2}\right)\right)\right].
+$$
+
+直接准备左 Bloch 向量 $u$ 并测量 $\sigma(v)\otimes I_R$，将结果 $B$ 记为分数 $FB$。每个新鲜分数精确为均值 $m_j=c_Tb_j\cdot u$ 的 Bernoulli 符号，满足 $m_j\to0$、$m_2-m_1=\Delta_T$。同时，差映射的秩一部分为
+$(\sigma(v)\otimes I_R)\operatorname{Tr}[(\sigma(u)\otimes I_R)A]/4$。测量输入的 $\sigma(u)$，按结果制备同号或反号的 $\sigma(v)$ 本征态，并将右侧置为 $I_R/2$，给出两个完全正保迹信道；此秩一映射是两者之差的一半，故 diamond 范数至多为一。输入 $+u$ 达到一；公平旗标的两个正交块的迹范数相加。因此两旗标信道之差的 diamond 范数恰为 $\Delta_T$，单调用最优等先验成功率为 $1/2+\Delta_T/4$。
+
+模拟符号的均值差为 $\Delta_T/s_*\sim\Delta_T$，直接分数的均值差为 $\Delta_T$，两者的中点均趋零。因此[已有正态极限证明](#ou-body-holonomy-call-power)的独立有界符号、消失中点与消失均值差假设逐项成立。固定可行 $T$、$\eta\downarrow0$，最优成功率 $p_n^{F}$ 具有同一三段极限：$n\Delta_T^2\to0,\tau\in(0,\infty),\infty$ 时分别趋于 $1/2,\Phi_{\rm N}(\sqrt\tau/2),1$。校准两备择并将读数中点确定到 $o(\Delta_T)$ 后，对 $0<\delta<1/2$，
+
+$$
+n_{\min}^{F}(T,\eta,\delta)\sim
+\frac{4[\Phi_{\rm N}^{-1}(1-\delta)]^2}{\Delta_T^2}.
+\tag{FP5}
+$$
+
+这在固定 $T$ 时给 $\Theta(\eta^{-4})$。沿一致可行且 $\lambda$ 固定的截高族，则写成 $\Theta(a_T^{-6}\eta^{-4})$；(FP5) 的常数用实际 $\|b_2-b_1\|$，不把轴向下界 $k$ 当成该范数的极限。固定几何输入 $n$ 的分数均值为 $-c_T\langle w,G_jv\rangle$，故[固定分析器证明](#ou-body-holonomy-call-fixed-axis)仍给每个条件错误至多 $2\exp[-n(c_Tk\eta^2)^2/32]$，在充分小尺度取得同阶预算。$\delta\ge1/2$ 时零调用足够；$q_*<1$ 时每个有限模拟符号序列在两备择下均有正概率，故 $\delta=0$ 无有限预算。
+
+**完整等时日程与适用范围。** 在[完整前向日程](#ou-body-holonomy-full-forward-time)开始前，控制器预生成基础抽样、全部相位开关、私有随机数、槽符号和总符号。三个原生门仍各占 $\delta_{\rm nat}$，逆中槽仍占同一时隙。将最终总符号的处理与公开放入共同的读出时段；若另需固定静止时长 $t_F\ge0$，就在两路完整坐标时与固有时中同时加 $t_F$。该时长与路线、标签、开关、符号及测量结果无关。[实际测地线的平滑停点日程](#ou-body-holonomy-stopped-fermi-walker)也原样适用：它的经典陀螺读数仍为 $\langle w,G_jv\rangle$，原有速度、固有加速度界与相干自旋接口条件均保留。固定相同调用次数时完整时钟严格相同；自适应停止后的总耗时仍需另计。
+
+这里的误差率和下界针对每次重新抽取全部私有随机量、保留同一未知路线的旗标信道，并把精确有限校准与备择校准作为已给数据。它们与前面无旗标接口在其原有分离条件下的预算并存。重复使用一个已保留复合、未识别的校准或实际硬件不在 (FP4)–(FP5) 的结论内；直接几何或原始自旋观察的资源比较仍未由这些调用数给出。
