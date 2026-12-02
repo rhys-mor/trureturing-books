@@ -77,7 +77,7 @@ $$
 
 固定既约有理数 $t=m/n$，$0<t<1$。两条直角回路均回到 $q=(1,t,t,t^2)/(1+t^2)$。要在同一实验室标架比较输运结果，将 $q$ 处的切向量 $X$ 映到 $\bar q X$。令 $a=(1-t^2)/(1+t^2)$、$b=2t/(1+t^2)$。用 $\bar q$ 左乘两个定向法向量 $-n_A,n_B$，得到轴 $v_A=(0,0,-1)$ 与 $v_B=(-ab,b,a^2)$，其内积为 $-a^2$。[回路定向与切空间中的法向量](appendix-a-cayley-label-information.md#ou-native-corner-holonomy)
 
-绕有理单位轴 $v=P/d$ 的正向四分之一转有整自旋子代表元 $(d,P)$，平方范数为 $2d^2$。对 $v_A$ 可取 $d=1$，对 $v_B$ 可取 $d=(m^2+n^2)^2$。若模 $4$ 余 $3$ 的素数整除 $m^2+n^2$，它便同时整除 $m,n$。约去自旋子坐标的公因子只会从范数中除去平方因子。由惰性素数判据，这两个转动都能表示为绕 $i,j$ 轴的本原高斯步及其逆元组成的词的端点。取 $t=1/2$，两个本原代表元分别为 $(1,0,0,-1)$ 与 $(25,-12,20,9)$。[有理旋转的成员判据](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-rotation-membership)
+绕有理单位轴 $v=P/d$ 的正向四分之一转有整自旋子代表元 $(d,P)$，平方范数为 $2d^2$。对 $v_A$ 可取 $d=1$，对 $v_B$ 可取 $d=(m^2+n^2)^2$。若模 $4$ 余 $3$ 的素数整除 $m^2+n^2$，它便同时整除 $m,n$。约去自旋子坐标的公因子只会从范数中除去平方因子。由惰性素数判据，这两个转动都能表示为绕 $i,j$ 轴的本原高斯步及其逆元组成的词的端点。取 $t=1/2$，两个本原代表元分别为 $(1,0,0,-1)$ 与 $(25,-12,20,9)$。[有理旋转的成员判据](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-rotation-membership) [显式整数词与共同标量阈值](appendix-a-rational-arc-clock-classification.md#ou-registered-quarter-turn-integer-words) 给出三字母与七字母两种实现。
 
 `MODEL` 在上述标架内，将每条回路的指令旋转与绕自身定向轴的固定正向四分之一转复合。两角分别为 $\pi/2+h\Gamma_1$ 与 $\pi/2+h\Gamma_2$。比较两种次序时复用同一对带符号高度，改变增益 $h$ 时固定联合分布与几何参数。每个边缘分布均可选取 [@thm-ou-ch03-imported-rh] 所定位的临界线上，以带符号零点高度定义的全谱中心泊松分布。将加偏置后的两个旋转提升为单位四元数，在两种次序中沿用各自的提升。联合读出须保留所得交换子的标量部 $W$ 及其符号。令 $Y_i=1+\sin(h\Gamma_i)$。由旋转恒等式，$2\,\mathbb E(1-W)/(1-a^4)=\mathbb E[Y_1Y_2]$。例如，取 $t=1/2$，两组相位响应 $(Y_1,Y_2)=(2,625/1088)$ 与 $(2,1875/1088)$ 分别给出 $W=1/2$ 与 $W=-1/2$，对应的 $SO(3)$ 旋转的迹均为零。分别标定两个边缘，可得 $\mathbb E Y_i^2=3/2+2\mathbb E\sin(h\Gamma_i)-\mathbb E\cos(2h\Gamma_i)/2$。在下文的损失标定中，两个正弦均值只通过其和起作用。即使边缘分布不对称，此和也可能已知，或因两项相消而为零。例如，对常值对 $(\Gamma_1,\Gamma_2)=(1,-1)$，两个正弦均值在每个增益 $h$ 处都互为相反数。[交换子的标定](appendix-a-cayley-label-information.md#ou-native-spectral-order-deficit)
 
@@ -88,20 +88,6 @@ $$
 $$
 
 两个正弦之差除以 $h$ 收敛到 $\Gamma_1-\Gamma_2$，其绝对值受 $|\Gamma_1-\Gamma_2|$ 控制。二阶矩有限时用控制收敛定理，无限时用 Fatou 引理。若标定所得 $L(h)$ 在除以 $h^2$ 之前的总绝对误差为 $o(h^2)$，实测极限为零当且仅当两个带符号高度几乎处处相等。该极限无法确定各自的符号。为看出偏置的作用，先从对称分布抽取相等的两个标签。取 $x>0$，从 $x,-x$ 处的两个对角原子各移出质量 $\eta>0$ 给对应的异号配对，$\eta$ 至多为两个原子中较小者的质量。两个边缘分布及所有无偏置的绝对值比较均保持原值，此时的新读数为 $L(h)=4\eta\sin^2(hx)$。在 $h=k\pi/x$（$k$ 为整数）时，这一读数仍为零。例如，若初始分布在模型标签 $\pm2$ 上各取一半质量，从两个对角原子各移出 $\eta=1/8$ 后，两路带符号标签不同的概率为 $1/4$。两种制备在 $h=\pi/2$ 时均给出 $L(h)=0$。同一带符号高度的各次出现读数相同，包括重零点的不同编号。[带符号高度判据的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342291378)
-
-### 哪些整数状态可以依次执行两种四分之一转？ {#ou-registered-quarter-turn-integer-words}
-
-`MODEL` 在有理直角回路 $t=m/n$ 的切标架内，取本原高斯步 $U=1+i$、$V=1+j$、$X=n+mi$、$Y=n+mj$，其中 $0<m<n$ 互素，$S=n^2+m^2$。正向字母使整数四元数状态右乘相应步；逆字母使状态右乘其共轭，再除以平方范数，四个坐标均须整除。给定当前状态 $\psi$、整数四元数分子 $G$、正整数分母 $p$ 和下一整数状态 $z$，一步满足 $\psi G=pz$。[整数右乘步骤的原定义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean#L25)
-
-`ARGUED` 按执行顺序，两个词为 $A=U^{-1}VU$ 与 $B=Y^{-1}X^{-1}UVU^{-1}XY$，其有理右乘子分别为 $1-k$ 与 $1+v_B$。事实上 $UVU^{-1}=1+k$。令 $a=(n^2-m^2)/S$，$b=2mn/S$。计算 $Y^{-1}X^{-1}$ 的共轭作用时，先绕 $i$ 轴反转，将 $k$ 送到 $b\,j+a\,k$，再绕 $j$ 轴反转，将其送至 $v_B=-ab\,i+b\,j+a^2k$。这两个右乘子分别表示绕 $v_A=-k$ 和 $v_B$ 的正四分之一转，两条轴均取自[注册切标架](#ou-signed-ordinate-quarter-turns)。非零旋子代表元 $Q$ 通过 $u\mapsto QuQ^{-1}$ 作用在纯四元数方向 $u$ 上。
-
-从正整数标量 $D$ 起步，$AB$ 和 $BA$ 两种次序的所有前缀均可整除，当且仅当 $\operatorname{lcm}(2,S^2)$ 整除 $D$。词 $A$ 的首个前缀分母为二。词 $B$ 的第二个前缀分子为本原四元数 $(n^2,-mn,-mn,-m^2)$，分母为 $S^2$。由 $m,n$ 互素可知 $\gcd(n^2,m^2)=1$，故这两个前缀迫使两个整除条件同时成立。反之，设 $\operatorname{lcm}(2,S^2)\mid D$。初始状态的四个坐标均为偶数，故可从 $D$ 执行 $A$。由 $S^2\mid D$，便可执行 $B$ 的头两个字母。中段 $UVU^{-1}$ 的正向前缀均为整数，整段乘积为 $1+k$，余下两个字母也是整数。执行 $AB$ 时，$A$ 的最终乘子 $1-k$ 给随后每个前缀加上一个整数左因子。执行 $BA$ 时，$B$ 作用于 $D$ 的端点是
-
-$$
-\frac{D}{S^2}\bigl(S^2,-2mn(n^2-m^2),2mnS,(n^2-m^2)^2\bigr).
-$$
-
-若 $S$ 为奇数，$D$ 为偶数，故 $D/S^2$ 为偶数。若 $S$ 为偶数，则 $m,n$ 均为奇数，括号内四个分量全为偶数。因此随后都可执行 $A$ 的首个逆步。取 $t=1/2$，最小输入为 $50$，$AB,BA$ 的端点分别为 $(68,16,64,-32)$ 与 $(68,-64,16,-32)$。二者平方范数同为 $10{,}000$，射线不同。该最小值针对这里写出的两个词及标量输入。[推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [分母不超过 64 的全部 1,259 个既约斜率的整数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py)
 
 ## 直角处的钟时拼接与曲率 {#orthogonal-right-corner-curvature}
 
