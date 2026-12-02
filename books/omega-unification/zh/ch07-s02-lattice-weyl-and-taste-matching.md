@@ -371,36 +371,6 @@ $$
 
 `ARGUED` 取质量为 $-1$ 的正谱 Wilson 投影，自旋在三个空间方向和时间方向均满足周期边界条件。在 $L\ge4$ 的周期 $N^3\times L$ 格子上，若光滑流在各站点独立的规范变换下不变，且具有整代 Wilson 行列式曲率，则在真空分支的某处，存在端点距离至少为 $\lfloor L/2\rfloor-1$ 的非零链导数。在 $N,L$ 可独立取充分大值的周期长方格上，若整个弱场真空分支满足一致界 $|D_fj_e|\le C e^{-\mu d(e,f)}$，且 $d$ 为未缩放的端点图距离，则 $\mu\le\log 4$。 [链间距离与一致衰减指数](appendix-a-periodic-wilson-holonomy.md#ou-wilson-current-strict-range)
 
-**哪些环面磁通扇区具有有限体积相位？** 在有限矩形周期四维格上取 $T=U(1)^r$，整数物质权为 $\lambda$，重数为 $M_\lambda$。令 $L=\max(1,\max_\lambda\|\lambda\|_1)$，并要求各定义圆特征标直和中的缺陷满足 $S_*<1/(5L)$。定义
-$$
- B_1=\sum_\lambda M_\lambda\lambda,\qquad
- T_3(A,B,C)=\sum_\lambda M_\lambda\lambda(A)\lambda(B)\lambda(C).
-$$
-在六个磁通向量为 $m_{ij}\in\mathbb Z^r$ 的非空扇区上，存在光滑、对站点规范群等变的行列式单位截面，当且仅当 $B_1=0$ 且对所有 $i<j$ 和所有 $A,B$ 均有 $T_3(m_{ij},A,B)=0$。特别地，零磁通扇区只要求一次荷和消失。例如电荷 $(1,1,-2)$ 在整个零磁通扇区上存在光滑有限体积相位，而在每个容许的非零磁通扇区上有非零第一 Chern 类。
-
-为将扇区约化到绕行角，记定义表示中的主值格面角为 $F$，其平移平均为 $\bar F$。每个立方胞六个面角的带号和的绝对值均小于 $2\pi$，因此 Bianchi 恒等式提升为实数上的 $dF=0$。差 $F-\bar F$ 的所有周期为零。在 $d$ 的像上选择固定的线性右逆，解 $dA=F-\bar F$。逐链乘以 $\exp(-isA_e)$、$0\le s\le1$，将面角插值到 $\bar F$，各面方向原有的最大缺陷始终仍是上界。这给出到常曲率场的规范等变形变收缩。两个常曲率场相差一个平坦余循环。在生成树上固定标架就能消去保持基点的规范变换，留下四个周期特征标构成的环面 $\mathcal T=T^4$ 及剩余常规范群 $T$。
-
-对单权记 $B_\lambda=\sum_{i<j}\lambda(m_{ij})x_i x_j$、$M_\lambda^{\rm mix}=\sum_j\alpha_j(\lambda)x_j$，其中 $x_i$ 与 $\alpha_j(\lambda)$ 分别为空间与周期特征标的归一化一次类。将光滑常曲率参考线与普适平坦族张量。插入站点并移至最终位置时，新矩形格面的面积均是旧面面积的一个比例，故 $R$ 的缺陷和仍由 $L S_*$ 控制，任意细的真实采样都具有相同的约化质量类。在指标比较中沿空间积分三次 Chern 特征得绕行环面上的普通行列式类 $c_1=-\frac12\sum_\lambda M_\lambda\int_{T^4}B_\lambda(M_\lambda^{\rm mix})^2$。在两个不同绕行方向的余特征 $A,B$ 上，其系数除定向符号外为 $T_3(m_{ij},A,B)$，其中 $i,j$ 是互补的两个空间方向。绕行环面的上同调无挠，故这些检验检出整数类。
-
-由各磁通扇区的正谱秩，剩余常规范群在行列式上的特征标为 $2|\Gamma|B_1-\sum_\lambda M_\lambda\lambda\,\operatorname{Pf}(\lambda(m))$。绕行环面上的类消失时，将 Pfaffian 和作用于余特征会得到若干含两个磁通向量的带号三次配对，它们均为零。这时行列式特征标平凡当且仅当 $B_1=0$。绕行环面切片上的普通单位截面可通过保基点规范作用和上述等变同伦延拓。该构造给出固定体积上的相位存在性，测度流的衰减界仍需额外分析。[逐磁通判据与常曲率约化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301648337)
-
-**真空分支上的表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，存在一个充分小且依赖于表示的正方格阈值，使所有有限矩形周期格的自由场分支都具有光滑、站点规范等变的 Wilson 行列式单位截面，当且仅当
-$$
- \det R=1,\qquad
- \operatorname{ch}_3(R)\in\mathbb Q\,u^3,\qquad u=c_1(C).
-$$
-这些条件在所有 $\det C$ 空间磁通为零的弱场扇区中也充分。特别地，纯中央三次迹可在此有限体积真空检验下保留。
-
-令 $\pi(g)=\det C(g)$。其群截面 $j(z)=(\operatorname{diag}(z,1,1),\operatorname{diag}(z^{-1},1))$ 把 $u$ 拉回为圆的生成元，并把 $b=c_2(C)$、$c=c_2(V)$ 和 $d=c_3(C)$ 拉回为零。表示 $R_{\rm ab}=(R\circ j)\circ\pi$ 由行列式线的各次幂组成。在上述条件下，$R-R_{\rm ab}$ 的第一及第三 Chern 特征均为零。对这一虚表示仍可作同样的 $\operatorname{Sq}^2c_2$ 模二计算，并应用整数六维骨架论证。因此在所有充分弱的扇区上，两条 Wilson 行列式线之比具有等变单位截面。$R_{\rm ab}$ 的线从一次荷和为零的阿贝尔零磁通扇区拉回，由磁通环面判据可取等变截面。两者相乘即得所需截面。[磁通环面判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301648337)
-
-为证必要性，写 $\operatorname{ch}_3(R)=A d+B u b+C_0 u c+D u^3$。三个参数曲面可在空间丛平凡的条件下检测前三个系数。先在 $S^2\times T^4$ 上用度一压缩映射拉回 $S^6$ 的殆复切丛作为 $C$，并取 $V$ 平凡，得到积分 $2A$。余下两项取参数圆 $s,t$，用 $c_1(L)=v=ds\,dx_0$ 的 Poincaré 线 $L$，以及 $c_2(K)=k=dt\,dx_1dx_2dx_3$ 的四元数线 $K$。后者沿通向 $S^4$ 的度一压缩映射拉回。取 $C=L\oplus K$、$V=L^{-1}\oplus\mathbf1$ 时，$u=v$、$b=k$、$c=0$、$d=vk$，除定向符号外检测 $A+B$。取 $C=L^2\oplus\mathbf1^2$、$V=L^{-1}\otimes K$ 时，$u=2v$、$b=d=0$、$c=k$，检测 $2C_0$。各站点限制的行列式类都为零，在参数曲面上均为平凡 $G$ 丛。可选取站点标架使基参数的链全为恒等，各空间格面的缺陷一致为 $O(N^{-2})$。由相对质量与族指标比较，这些积分在定向符号外就是普通第一 Chern 数。因此三个系数都须消失，而自由场稳定子又要求 $\det R=1$。[真空扇区判据与三个测试族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301769680)
-
-**经过指定光滑背景的分支。** 固定任意光滑空间 $G$ 丛 $P_0$ 及其联络，令 $m=c_1(C_0)$。对每个充分细周期格上含该背景采样的分支，若 $m=0$ 则适用真空判据，若 $m\ne0$ 则三次项须全部消失。两种情形都要求 $\det R=1$。事实上，常中央圆在两个定义表示块上按 $(z^2 I_3,z^{-3} I_2)$ 作用。采样场中电荷 $q$ 的正谱秩为 $2N^4\dim R_q-\operatorname{ind}D^+_{R_q(P_0)}$。连续体指标固定，因此非零的中央线性迹在大 $N$ 时给出非零行列式权。
-
-三个非中央系数也都能经过这个指定背景来检验。在 $S^2\times T^4$ 上，取一个避开基参数切片的六维球，用 $TS^6$ 的 $SU(3)$ 粘接映射在此球内重粘色丛。由切除原理，只有六次特征积分改变，于是检出 $2A$。再将 $P_0$ 在 $S^1_{x_0}\times B^3_{123}$ 上平凡化。在色块或弱块中使用度一映射 $B^3/\partial B^3\to SU(2)$ 构成规范变换，取其参数为 $t$ 的映射环面。在 $S^1_t\times T^3_{123}$ 上，由相对 $S^4$ 粘接可知受影响的第二 Chern 类增添周期 $\pm1$，另一块没有 $t$ 分量。令 $p=c_1(L)=ds\,dx_0$，将色块与弱块分别同 $L^2,L^{-3}$ 张量，以加入独立参数 $s$。新的行列式类为 $m+6p$。当 $A=0$ 时，两个混合检验分别读出 $\pm6B,\pm6C_0$，与原有空间瞬子数无关。
-
-若 $m_{kl}\ne0$，对互补方向 $i,j$ 同时取两个中央平坦扭转，使 $p=ds\,dx_i+dt\,dx_j$。此时 $|\int(m+6p)^3|=216|m_{kl}|$，故在该扇区还要求纯三次系数 $D$ 消失。这些测试曲面在所有站点处的 $G$ 丛均平凡，取站点标架后得到普通光滑弱链。可在基参数切片上指定原竖直联络，使测试族确实经过原采样配置。充分性由前述全扇区构造与零行列式磁通构造得到。充分细的格距阈值允许依赖给定的空间数据。[经过任意光滑背景的测试族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301830071)
-
 用三条链绕过一条边，可以从规范场本身构造参考测度。取第一轴长度为偶数的矩形周期格，沿用质量 $-1$ 的整代 Wilson 核和共同实自旋边界。保留第一方向的所有链及偶层出发的横向链。对奇层出发的横向链 $(x,j)$，令 $a=x-\hat 1$，取
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
@@ -537,7 +507,7 @@ $$
 
 记有限四维周期格为 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，对应平坦欧氏四维环面 $T_\Lambda=\mathbb R^4/\Lambda$。Wilson 参数取 $1$，核取周期自旋边界，也允许沿 $\Lambda$ 采用各物质分量共用的固定标量边界特征标。扇区指容许链场域的连通分支，方格缺陷取算子范数。一个充分的条件是 $S_E<1/(5L)$，其中 $S_E$ 为定义表示 $E=C\oplus V$ 中六个坐标平面各自的方格最大缺陷之和，$S_R$ 为表示 $R$ 中的相应和。$L\ge1$ 为 $R$ 的各不可约成分出现在 $E,E^*$ 张量积中所需因子数的共同上界。由忠实性与 Peter–Weyl 定理，这样的 $L$ 存在。
 
-沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) 在非空的弱场环面扇区上，一次荷和须为零，三次荷张量与六个磁通中的每一个收缩也须为零。对行列式特征标平凡的物理群表示，弱场真空分支容许纯中央三次项。在行列式磁通非零的固定光滑背景上，充分细的采样能检出这一项。 [Wilson 行列式的磁通扇区](appendix-a-periodic-wilson-holonomy.md#ou-wilson-torus-flux-sectors)
 
 为看清三次条件的整数信息，令 $u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$。色块的行列式映射给出底为 $BU(1)$、纤维为 $BSU(3)\times BSU(2)$ 的纤维化。$b,c,d$ 的单项式限制到纤维后构成整系数基，由 Leray–Hirsch 定理得到 $H^*(BG;\mathbb Z)=\mathbb Z[u,b,c,d]$。在 $c_1(R)=0$ 时，三次迹消失推出 $c_3(R)=0$。写 $c_2(R)=A u^2+B b+C' c$。由 Cartan 公式及模二恒等式 $\operatorname{Sq}^2c_i=c_1c_i+(i-1)c_{i+1}$，$\operatorname{Sq}^2$ 将 $u^2,b,c$ 分别送到 $0,ub+d,uc$，在 $c_2(R)$ 上的值为 $c_1(R)c_2(R)+c_3(R)=0$。[Joe Davighi、Ben Gripaios 与 Nakarin Lohitsiri，*Global anomalies in the Standard Model(s) and Beyond*，arXiv:1910.11277v3，第 3 节式 (3.16) 与第 4.3 节式 (4.32)](https://arxiv.org/pdf/1910.11277v3)
 
