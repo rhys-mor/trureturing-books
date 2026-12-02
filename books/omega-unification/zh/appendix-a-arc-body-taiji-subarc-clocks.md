@@ -93,6 +93,10 @@ $$
 
 这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
 
+还有一种共同钟的检验。让外半圆与完整 S 弧以同一圆球线速度运行，它们的用时分别为 $T$ 与 $cT$，其中 $c=\sqrt2$。设一根连续指针 $U_t$ 在任意起点经过这两个时长，增量都属于同一有限集 $D$。各时长的滑动增量随起点连续，故沿每条这样的轨迹分别恒为 $a,b$。任意整数 $m,n$ 给出 $U_{t+mT+ncT}/U_t=a^m b^n$。因 $c$ 无理，这些平移稠密。连续延拓表明 $U_t/U_0$ 是实数加法群到圆周的连续同态，故 $U_t=U_0e^{i\omega t}$。随机制备可选择不同的角速率，公度的两段时长也可容许基本周期内的变速。
+
+若要求这两个时长都读到素数二的五站相位差，取第 $1,2,6,7,11$ 枚正零点的相位 $z_j=2^{i\gamma_j}$，令 $D=\{z_j\bar z_k\}$。另外限定指针角速率满足 $|\omega|T\le\pi$，则短拍增量的主幅角固定了 $\omega T=\arg a$。遍历二十个非单位 $a$ 和全部长拍中心 $b$，得到最小弦距 $|\exp(ic\arg a)-b|>0.01266$。因此在这个速率范围内，能在两种滑动钟拍下都读到该点集的连续指针只有静止指针。路线的线速度决定用时比，指针的角速率界决定能否排除额外整周。[两种用时、有限相位差与误差半径](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334297295)
+
 ### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
