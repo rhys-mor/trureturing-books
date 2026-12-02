@@ -604,6 +604,20 @@ The exact integer replay checks the two-turn construction and the single-shell c
 python3 books/omega-unification/replay/prime-power-waist-turns.py
 ~~~
 
+## Reflection classes under the meridian ternary comparison {#ou-actual-body-meridian-heap-classes}
+
+`ARGUED` On a fixed regular meridian let $q(\theta)=e^{i\theta}$ and apply the Omega ternary comparison $[x,y,z]=xy^{-1}z$. Center the three angles at the waist, writing $u,v,w$, and assume $|u|+|v|+|w|<\pi/4$ so every compared output stays in the regular meridian. The output coordinate is $u-v+w$. A common reflection of all three inputs negates that output. Separate input reflection classes determine a unique output class precisely when at most one of $u,v,w$ is nonzero. Indeed requiring $(s_1u-s_2v+s_3w)^2$ to be constant over the eight sign patterns forces its three distinct pair-sign coefficients $-2uv,2uw,-2vw$ to vanish.
+
+The simultaneous-reflection-invariant squares and pair products do determine the output through
+$$
+(u-v+w)^2=u^2+v^2+w^2-2uv+2uw-2vw.
+$$
+A fixed finite spectral height space can recover the odd Hopf height products from disk measurements. For the angular products use $u=-\arcsin Z/2$ for height $Z$, and multiply the recovered $Z_iZ_j/4$ by the two even factors $\arcsin(Z_i)/Z_i$ and $\arcsin(Z_j)/Z_j$ with their limiting values at zero. On a compact regular band these factors are Lipschitz in the corresponding squared heights. Thus a linear kernel error gives a linear error in the squared ternary output, with square-root resolution for its absolute angle at the waist. [Meridian reflection and correlations](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
+For positive input magnitudes $a,b,c$, the four candidate output magnitudes are $a+b+c$, $|a+b-c|$, $|a-b+c|$ and $|-a+b+c|$. The latter three squared differences are $4a(b-c)$, $4b(a-c)$ and $4c(a-b)$. There are four distinct classes when the magnitudes are pairwise distinct, three when exactly two agree and two when all agree. The minimum squared separation also includes the gaps to the largest value, namely $4a(b+c)$, $4b(a+c)$ and $4c(a+b)$. An error below half the minimum gap preserves the nearest label. [Class count and separation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307074622)
+
+The common reflection formula used the one-meridian carrier. In the full-imaginary-spindle analogue, the ordinary rays $2+i$, $1+i$, $1+j$ give ternary output $3-i+3j-k$. Its reflection is proportional to $11-3i+9j-3k$. Reflecting the inputs first gives the output $3+i+3j+k$. The two output directions are distinct even in the reflection quotient, since actual reflection preserves the oriented imaginary direction. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
 ## Exact rational waist corrections at the sharp geometric tolerance {#ou-rational-waist-sharp-equalization}
 
 `ARGUED` Take two rational vertex paths on the actual round waist with the same endpoints and equal angular length $S<\pi$. Each leg is acute and each interior join is right. Use the same rational short closing arc to register their signed based returns. Suppose the relative spin is $W=\cos\theta+u\sin\theta$, with $0\le\theta<\pi/2$ and positively registered scalar part. Then the exact smallest maximum principal rotation angle needed in two rational correcting returns that equalize the signed outputs is $\theta$. The correcting returns can have identical physical lengths and adjacent-overlap clocks. [Actual waist and its right turns](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)

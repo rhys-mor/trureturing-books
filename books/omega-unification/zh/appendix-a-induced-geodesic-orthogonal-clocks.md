@@ -604,6 +604,20 @@ $$
 python3 books/omega-unification/replay/prime-power-waist-turns.py
 ~~~
 
+## 子午线三元比较下的反射等价类 {#ou-actual-body-meridian-heap-classes}
+
+`ARGUED` 固定正则子午线 $q(\theta)=e^{i\theta}$，用 Omega 三元比较 $[x,y,z]=xy^{-1}z$。以腰部为角度原点，记三个输入为 $u,v,w$，并令 $|u|+|v|+|w|<\pi/4$，使各个输出都在正则子午线上。输出坐标为 $u-v+w$，同时反射三项输入使输出取反。三个各自的反射类恰在 $u,v,w$ 至多有一项非零时确定唯一输出类。若 $(s_1u-s_2v+s_3w)^2$ 对八种符号恒定，则三个不同的乘积符号的系数 $-2uv,2uw,-2vw$ 必须全为零。
+
+同时反射下不变的平方与两两乘积给出输出
+$$
+(u-v+w)^2=u^2+v^2+w^2-2uv+2uw-2vw.
+$$
+固定的有限频率高度空间可由圆盘观测恢复奇霍普夫高度的两两乘积。因高度 $Z$ 与角度满足 $u=-\arcsin Z/2$，只须将恢复的 $Z_iZ_j/4$ 乘上 $\arcsin(Z_i)/Z_i$ 和 $\arcsin(Z_j)/Z_j$ 两个偶因子，并取其零点处的极限值。在紧正则带上，这两个因子关于对应高度平方是 Lipschitz 的。因此相关核的线性误差给出三元输出平方的线性误差，而腰部的角度绝对值恢复为平方根阶。[子午线反射与相关量](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
+对正输入幅值 $a,b,c$，四个候选输出幅值为 $a+b+c$、$|a+b-c|$、$|a-b+c|$ 和 $|-a+b+c|$。后三项的平方两两相差 $4a(b-c)$、$4b(a-c)$ 和 $4c(a-b)$。三幅值互异时有四个类，恰两项相等时有三个，全相等时有两个。最小平方间隔还要与到最大项的三个差 $4a(b+c)$、$4b(a+c)$、$4c(a+b)$ 比较。误差小于最小间隔的一半即可按最近候选定类。[类别计数与间隔](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307074622)
+
+共同反射公式用到了同一子午线。对整个虚部空间上的弧体推广，普通射线 $2+i$、$1+i$、$1+j$ 的三元输出为 $3-i+3j-k$，其反射正比于 $11-3i+9j-3k$。若先反射三个输入，则输出为 $3+i+3j+k$。两种输出的有向虚方向不同，因此即使在反射商中仍然不同。[有理数重放](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
 ## 腰球面在锐几何容差处的精确有理修正 {#ou-rational-waist-sharp-equalization}
 
 `ARGUED` 在实际圆腰球面上取两个有理顶点路径，端点相同且总角长同为 $S<\pi$。各腿为锐角，内接点均为直角。用同一条有理短闭合弧登记有符号基点回返。设带正实部的相对旋量为 $W=\cos\theta+u\sin\theta$，其中 $0\le\theta<\pi/2$。要用两条有理修正回路使有符号输出相等，两条修正的最大主旋角所能达到的最小值恰为 $\theta$。两条修正可有完全相同的物理长度及相邻重叠钟。 [实际腰球面与直角转弯](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
