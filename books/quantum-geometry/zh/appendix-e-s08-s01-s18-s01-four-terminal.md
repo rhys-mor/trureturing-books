@@ -207,6 +207,151 @@ $$
 
 跨越所有分组的八页最优指数满足 $3\le p_8\le11/3$。[八页指数的定量上界](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 
+## 不等位移四末组页书图的三次系数 {#four-terminal-cubic-coefficient}
+
+**手工推导。** 以下精确缺陷构造对四张页施加两种不同的位移，从而给出可计算的三次半径系数。固定端点处的拟合确定哪四张页属于末组。计算系数还需控制其余所有共用端点处的拟合。
+
+以弧度记 $\delta=e_b-e>0$，令 $\tau=\cos e-\cos e_b$、$k=\cos e$、$K=\cos(e/2)$、$H=\sin(e/2)$。取 $u=u(e)$ 为 $1-2(u/K)^2=u$ 的正根，则 $r(e)=\arccos u$。令 $j=u/K$、$h=\sqrt{1-j^2}$。下标 $b$ 表示在 $e_b$ 处取值，其中 $u_b$ 是 $2u_b^3-5u_b^2-2u_b+1=0$ 在 $(0.300896,0.300897)$ 中的根。
+
+### 标架与精确面缺陷
+
+在满足 $e_0e_1=e_2$ 的虚四元数基 $(e_0,e_1,e_2)$ 中，取轴向种子与横向种子
+
+$$
+ (A,B)=((-216,-905,366),(820,-372,-435)),\qquad
+ (A',B')=((-480,-134,867),(7522,-5714,3281)).
+$$
+
+将每对种子的轴向向量与横向向量在轴垂面上的投影分别单位化，得到 $(a,b)$。依次对两个向量同时施加坐标变号 $(+++),(+--),(-+-),(--+)$。所得八个标架记为 $(a_i,b_i)$，并取 $I_i=-a_i$、$I_i'=b_i$、$N_i=I_iI_i'$。每个四轴轨道都正张成三维空间。四轴之和为零，且种子的三个坐标都非零，故线性张成三维。每个轨道内部按 $0,1,2,3$ 编号。
+
+下列常数在 $e_b$ 处定义，右边的 $K,H,k,j,h$ 取临界值。
+
+$$
+\begin{aligned}
+ \gamma&=\frac{4j^2}{K+4j}, & \lambda&=\gamma Hh,\\
+ \mu&=\frac{H}{(4+K/j)2jh}\left(\frac{8KH}{(1-k)^2}+\frac{\gamma H}{2}\right),&
+ \beta&=\frac{2/h^2+2j^2}{4(1+4j/K)},\qquad
+ \kappa=\frac{1-u_b^2}{5-u_b^2}.
+\end{aligned}
+$$
+
+第一轨道的位移为 $\sigma_i=0$。第二轨道取 $\alpha=(1,1,27/25,27/25)$、$T_*=467/100$、$T_i=T_*\alpha_i$，并令
+
+$$
+ \tan(\sigma_i/2)=\frac{\mu^2}{\beta\lambda}T_i
+                 \left(\frac{\tau}{\sin e_b}\right)^2 .
+$$
+
+于是 $\sigma_i=2\mu^2T_i\delta^2/(\beta\lambda)+O(\delta^3)$。用页的均值长度 $m$ 定义
+
+$$
+ b_m=\sqrt{1-m^2},\quad d=\frac{k+m^2}{1-m^2},\quad
+ D=\sqrt{\frac{1-d}{2}},\quad E=\sqrt{\frac{1+d}{2}},
+ \qquad U=DI_i+EI_i',\quad V=-DI_i+EI_i'.
+$$
+
+取四个中心
+
+$$
+\begin{aligned}
+ P&=m+b_m U,  & Q&=\exp(\sigma_i I_i)(m-b_m U),\\
+ S&=-m+b_m V, & T&=\exp(\sigma_i I_i)(-m-b_m V).
+\end{aligned}
+$$
+
+由方程 $(2m^2-1)\cos\sigma_i+2mb_mD\sin\sigma_i=k$ 在 $K$ 附近选取 $m$。在 $\sigma_i=0$ 处，左端对 $m$ 的导数为 $4K>0$。由 $D_b=h_b$ 得唯一的邻近根满足 $m=K-H_bh_b\sigma_i/2+O(\delta\sigma_i+\sigma_i^2)$。两个对内面余弦均等于方程左端，两个交叉面余弦均等于 $-m^2+b_m^2d=k$。取单位辐条与环边增益 $QP^{-1},PS^{-1},ST^{-1}$，反向边取逆，即得到四个面缺陷均恰为 $e$ 的单位四元数页。半角公式把 $\exp(\sigma_i I_i)$ 表成 $\tan(\sigma_i/2)$ 的有理函数。选定的均值根和所得增益关于 $\tau$ 都是半代数的。[页增益与缺陷的约定](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+### 固定端点附近的私有拟合
+
+设共用势为 $1,W$。第 $i$ 页的私有势取 $yP^{-1},zS^{-1}$，其中 $|y|=|z|=1$。记 $F_i(W)$ 为五项 $y\cdot P,y\cdot WQ,z\cdot S,z\cdot WT,y\cdot z$ 在私有变量上的最大最小值。这族书图的自由半径 $R$ 满足
+
+$$
+ \cos R(e)=\max_{|W|=1}\min\{\operatorname{Re}W,F_1(W),\ldots,F_8(W)\},
+$$
+
+其中八项私有拟合遍历两个轨道。当 $W=\exp X$ 时，参照页所见的对数坐标为 $X_i'=\log(\exp X\exp(\sigma_i I_i))=X-\sigma_i a_i+O(\sigma_i|X|)$。在 $X_i'=0$ 处，参照高度是 $1-2(u_m/m)^2=u_m$ 的正根 $u_m$。令 $j_m=u_m/m$、$h_m=\sqrt{1-j_m^2}$，仅有两对最大化点 $y=j_m\pm h_mN_i$、$z=-j_m\pm h_mN_i$，两边同号。对置均值强制 $\operatorname{Re}y\ge j_m$、$\operatorname{Re}z\le-j_m$，相互余弦的界取等即给出这两对点。
+
+四个中心余弦在私有变量中的微分线性无关。在参照固定端点处，以 $(j_m/m,j_m/m,j_m/m,j_m/m,1)$ 加权，余弦和为 $1+2j_m^2-|y-z-2j_m|^2/2$。在五项余弦相等的切空间上，二阶型的零方向要求 $y,z$ 的增量相同且垂直于 $1,U,V,N_i$，因此两增量均为零。五个权重严格为正，两个非退化的平稳方程组分别给出光滑可行分支 $F_+$（弱支，取正号）和 $F_-$（强支，取负号）。紧性保证邻近参数的最大化点趋向两对固定端点之一，乘子的正性使其附近五项约束均取等。因此邻近的实际私有最优高度为 $\max(F_+,F_-)$。[对置参照页的平稳方程](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+记 $L_i(Z)=a_i\cdot Z$、$Q_i(Z)=(N_i\cdot Z)^2-(b_i\cdot Z)^2-\kappa L_i(Z)^2$。两条参照分支在 $L_i$ 上的线性系数分别为 $2b_m(h_mE-j_mD)/(4+m/j_m)$ 和 $-2b_m(j_mD+h_mE)/(4+m/j_m)$。在零位移处用 $(h_mE-j_mD)(h_mE+j_mD)=(u_m+d)/2$、$d=(1+3k)/(1-k)$ 与 $d u_m/dm=4j_m^2/(m+4j_m)$。以 $dk/d\delta=2KH$、$dK/d\delta=H/2$ 求导，再用 $D_b=h_b$、$E_b=j_b$、$H_bj_b=K_b$，得到展开式
+
+$$
+\begin{aligned}
+ u_m&=u-\lambda\sigma_i/2+O(\delta\sigma_i+\sigma_i^2),\\
+ F_+&=u_m+(\mu\delta+O(\delta^2+|\sigma_i|))L_i(X_i')
+       +\beta Q_i(X_i')+O((\delta+|\sigma_i|)|X_i'|^2+|X_i'|^3),\\
+ F_-&=u_m-(\lambda+O(\delta+|\sigma_i|))L_i(X_i')+O(|X_i'|^2).
+\end{aligned}
+$$
+
+赤道方向的二阶项是 $\beta[(N_i\cdot X_i')^2-(b_i\cdot X_i')^2]$。左乘 $\exp(-X_i'/2)$ 后得到对称标架。将 $X_i'$ 的 $N_i$ 分量反号，在坐标 $(1,I_i,I_i',N_i)$ 中以 $\operatorname{diag}(1,-1,-1,1)$ 反射各点并颠倒每对中心的次序。将 $I_i'$ 分量反号，则以 $\operatorname{diag}(-1,1,-1,1)$ 反射，交换两对中心并颠倒每对的次序。两种变换都保持分支符号，消去所有混合二阶项。沿 $t=-I_i$ 在 $e_b$ 处记 $\ell=\sin(|X_i'|/2)$、$c_0=\cos(|X_i'|/2)$。对称标架中的两对均值为 $\ell H_bj_bN_i\pm(K_b c_0-\ell H_bh_b)$。均值的一阶等式和单位约束使两私有点关于 $\ell$ 的导数均垂直于 $1,N_i$。由 $tU=h_b-j_bN_i$、$tV=-h_b-j_bN_i$，加权二阶系数为 $-2j_b^2-|\dot y-\dot z|^2/2$。零导数满足一阶等式并使该系数达到最大值。独立的私有微分允许以二阶修正使五项余弦取同值。将关于 $\ell^2$ 的加权系数除以 $4(1+4j_b/K_b)$，得到关于 $|X_i'|^2$ 的共同系数 $-\beta\kappa$。[赤道方向的二阶变分](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+在实际固定端点 $W=1$ 处，第一轨道相对 $u$ 的余量恒零。平移页的强支超过弱支，且余量为 $\lambda\sigma_i/2+O(\delta\sigma_i+\sigma_i^2)>0$。因此四张平移页相对 $\tau$ 的余量阶为 $2$，其余四张为 $+\infty$。
+
+### 共用端点的尺度限制
+
+以固定端点作试探可知，所有最大化端点的高度至少为 $u$。共用边的余弦因而给出主对数的界 $|X|\le r(e)$。在 $e_b$ 处，位移消失。针对这八个标架，临界角区间证书排除每个 $0<|X|\le r(e_b)$。当 $0<|X|\le v_0=2\arcsin(1/3)$ 时用加权双列界。在 $v_0\le |X|\le r(e_b)$ 上，以 $t=X/|X|$ 检查 $h_b(a_i\cdot t)+j_b|b_i\cdot t|>h_b$，使两对均值中较小的范数严格小于 $u_b$。区间包含 $r(e_b)$，所以随参数移动的端点 $|X|\le r(e)$ 若有非零极限，也会被严格排除。由私有最大值的连续性，任意最大化序列都满足 $X\to0$。[临界角内、外两段的判据](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+写 $X=(\mu/\beta)\delta x$。若 $x$ 趋向有限非零向量，则在极限投影 $L_i(x)$ 为正的页上，强支损失为 $\delta$ 阶。以 $(\mu^2/\beta)\delta^2$ 为单位，弱支余量在居中轨道趋于 $L_i(x)+Q_i(x)$，在平移轨道趋于 $L_i(x)+Q_i(x)-T_i$。为排除这些极限，对坐标作偶数次变号后写成 $x=zv/(1-z)$，其中 $v=(1,p,\pm q),(p,1,\pm q)$ 或 $(p,q,\pm1)$，且 $0\le p,q,z\le1$。变号的复合对应编号 $0,1,2,3$ 的按位异或。阈值向量在掩码 $0,1$ 下不变，因此复算检查掩码 $0,2$ 对应的两组阈值。在每个闭盒上，要求有一张页满足 $c=L_i(v)>0$，并令 $w=1-z$、$q_i=Q_i(v)$，检查相应的严格式
+
+$$
+ wc+zq_i<0\quad\text{（居中轨道）},\qquad
+ zwc+z^2q_i-T_i w^2<0\quad\text{（平移轨道）},
+$$
+
+其中平移阈值按当前掩码重排。当 $0<z<1$ 时，这些严格不等式保证极限弱支余量为负。
+
+在 $z=1$ 处，同一覆盖在每个方向都选出一张页，其投影有一致正下界，弱支二次型有一致负上界。若 $\delta\ll|X|\to0$，该页强支的线性损失和弱支的二次损失都压过误差。若 $\delta^2\ll|X|\ll\delta$，由正张成性可选一张平移页使 $L_i(X)\ge c_1|X|$，其中 $c_1>0$ 固定。其强支损失压过位移，弱支损失 $\lambda\sigma_i/2$ 压过 $O(\delta|X|+|X|^2)+o(\delta^2)$。这两种情形与 $|X|/\delta$ 有有限非零极限的情形一同穷尽 $|X|/\delta^2$ 无界的子序列。因此所有最大化端点都满足 $|X|=O(\delta^2)$。
+
+### 三次系数的匹配上下界
+
+令 $Y$ 为某个最大化端点序列中 $X/\delta^2$ 的极限。各平移页的弱支低于 $u$，差为 $\delta^2$ 阶。其强支余量除以 $\delta^2$ 后趋于 $\mu^2T_i/\beta-\lambda L_i(Y)$，故有 $L_i(Y)\le\mu^2T_i/(\beta\lambda)$。对 $L_i(Y)>0$ 的居中页，强支损失为 $\delta^2$ 阶，弱支余量除以 $\delta^3$ 后趋于 $\mu L_i(Y)$。若 $Y=0$，由正张成性可选一张在实际 $X$ 上投影非负的居中页。其强支余量上界为 $O(|X|^2)$，弱支余量为 $o(\delta^3)$。
+
+记两轨道中变号后的整数轴向种子分别为 $A_i,A'_i$。当 $Y\ne0$，令 $J$ 为投影严格为正的居中页编号集，它是非空真子集。用 $Z=Y/[(\mu^2T_*/(\beta\lambda))\sqrt{1000045}]$，把平移页约束写成 $A'_i\cdot Z\le\alpha_i$。为给居中页最小正投影作上界，在这些约束及下列约束下最大化 $t$。
+
+$$
+ t-A_i\cdot Z\le0\quad(i\in J),\qquad A_i\cdot Z\le0\quad(i\notin J).
+$$
+
+在 $14$ 个符号区域中，复算均找到一个可行有理顶点，并以约束行的非负线性组合得到目标行 $(0,0,0,1)$，使对偶界与顶点值相等。各最大值均至多为 $2353/335$。在 $J=\{0,2\}$ 的区域中，两条平移约束行 $0,2$ 各取对偶权重 $905/268$，两条居中目标行 $0,2$ 各取权重 $1/2$。取向量
+
+$$
+ Z_*=\left(-\frac{61}{48300},-\frac{13}{1675},-\frac{3}{4025}\right).
+$$
+
+其居中投影符号为 $(+,-,+,-)$，平移约束左端依次为 $(1,171/805,27/25,-9227/4025)$。
+
+固定任意 $0<\varepsilon<1$，取同一个端点
+
+$$
+ X=(1-\varepsilon)\delta^2\frac{\mu^2T_*}{\beta\lambda}\sqrt{1000045}\,Z_* .
+$$
+
+四条平移约束都严格成立，给出 $\delta^2$ 阶强支余量。居中轨道上，负投影页的强支余量为 $\delta^2$ 阶，两张正投影页给出三次高度下界。共用边余弦趋于 $1$，八张页的私有选择可在这一端点同时实现。令 $\varepsilon\downarrow0$，即与符号区域给出的上界匹配。由 $|A|^2=999637$、$|A'|^2=1000045$，再以 $\arccos$ 的导数将余弦增益换为半径亏损，得到
+
+$$
+\begin{gathered}
+ r(e)-R(e)=C\delta^3+o(\delta^3),\qquad
+ C=\frac{\mu^3}{\beta\lambda\sqrt{1-u_b^2}}\,
+       \frac{467}{100}\frac{2353}{335}\sqrt{\frac{1000045}{999637}},\\
+ 22.96294414093208\le C\le22.96294425577768.
+\end{gathered}
+$$
+
+因此这族半代数精确缺陷书图达到三次阶，恰有四张末组页。由于 $M_8(e)$ 是精确缺陷为 $e$ 的八页书图的最大自由半径，故 $M_8(e)\ge R(e)$，从而
+
+$$
+ \limsup_{e\uparrow e_b}\frac{r(e)-M_8(e)}{(e_b-e)^3}\le C<22.963 .
+$$
+
+### 固定横向标架与位移比例的下界
+
+固定上述两对种子及其变号，保持第一轨道居中与第二轨道的比例 $\alpha_i$。允许任意共同幅度 $T_0>0$，使 $\sigma_i=2\mu^2 T_0\alpha_i\delta^2/(\beta\lambda)+o(\delta^2)$，仍由同一面余弦方程选取 $m$。若 $T_0\le4663/1000$，取共用端点 $X=(\mu/\beta)\delta\,(-297,365916,-7106)/100000$。复算检查八张页的投影均非零。在 $T_0=4663/1000$ 时，每张正投影页归一化后的弱支余量严格为正。减小 $T_0$ 只会增大这一尺度上的平移弱支余量。负投影页给出 $\delta$ 阶强支增益。该试探给出至少为 $\delta^2$ 正倍数的半径亏损，因此这一幅度范围内没有有限三次系数。若 $T_0>4663/1000$，以 $T_0$ 替换 $T_*$ 后，使用 $(1-\varepsilon)Z_*$ 的同一试探仍成立。任何有限三次系数都大于 $C\cdot(4663/1000)/T_*$ 的认证下端点 $22.92852431031394$。所构造的系数与这个固定标架、固定比例族的下确界相差不到 $0.035$。无约束的最优系数与超三次八页弧的存在性仍是开放问题。
+
+复算以 $10^{-14}$ 为单位作外向整数舍入，访问 $63{,}128$ 个临界角闭盒和 $17{,}652$ 个中间尺度闭盒，并核对 $14$ 个有理最大值、匹配端点及限制幅度的试探。可从仓库根目录运行。[精确区间与有理证书](../replay/two-page-quaternion-check.py)
+
+    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --cubic-coefficient
+
 ## 七张临界页的余量阶能怎样分配？ {#sec-appe-round-k4-seven-critical-exclusion}
 
 反设一条 $p>3$ 的半代数曲线恰有七张临界极限页。按固定端点余量阶，把落在 $(1,2]$、$(2,3]$、$[p,+\infty]$ 的临界页分别记为 $\mathcal A,\mathcal B,\mathcal T$，恒零余量的阶取 $+\infty$。有限阶只有有限多个，故可把两个开单位窗口的左端点分别取在略大于 $1$、$2$ 处，使它们分离、包含在 $(1,p)$ 内，且其中的临界页恰为 $\mathcal A,\mathcal B$。三组各至少有两张临界页。若 $\mathcal A$ 有三张，则 $\mathcal B,\mathcal T$ 各为一对反向轴，三组合计已占满七张。第二窗口的轴线必须出现在更高阶的临界页上，只能是末组对的轴线。因此四张临界页共线。[尺度窗口与轴线条件](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
