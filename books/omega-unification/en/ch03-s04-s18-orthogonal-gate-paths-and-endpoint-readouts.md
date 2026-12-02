@@ -268,6 +268,26 @@ Below $\varepsilon_1$, the report determines the full midpoint label. At the sam
 
 At $\varepsilon_1$ and above, adjacent midpoints in a parity class can also share a report. Pair signed label weights of opposite signs along admissible edges. The remaining mass equals the maximum cut deficit. Even if any two endpoints of the same parity could share a report, positive mass at one midpoint could not cancel negative mass at its opposite corner. One such cut in each parity gives the lower bound. Exhausting the positive-label subsets in the actual endpoint graph gives the same maximum deficit. The second coefficient is about $0.298321$. The arithmetic remainder changes the minimum total variation by at most $R_H$. [Shared-report graph and rational cut certificate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337421956)
 
+**How many independent trials do finer midpoint measurements require?** Keep the endpoint error at $\eta\ge\eta_1$ and give the tester the common memoryless channel $K$ and the two preparation laws. Under the uniform input law, let $D_i$ denote the leading signed contrast of a full label. Let $I_{\min}$ be the minimum of $\mathbb E[(\mathbb E[D_i\mid Y])^2]$ over admissible channels, with $Y$ their report. The worst-case count for at least $75\%$ success under each order satisfies
+
+$$
+\lambda_H^2\sup_K n_{75}(H,K)\ \longrightarrow\
+\frac{4(\Phi^{-1}(3/4))^2}{I_{\min}} .
+$$
+
+For $0\le\varepsilon<\varepsilon_1$, $I_{\min}=\sum_r(c_r+d_r)^2$ and the trial coefficient is about $0.337457117$. The report identifies the midpoint, giving the lower bound from its conditional mean. At each midpoint, subtract this common mean from the scores of all its endpoints. Rational bounds certify that the positive mass at coordinate-axis endpoints matches the negative mass at third-turn endpoints in both sign directions. A shared report for each matched pair attains the lower bound.
+
+For $\varepsilon_1\le\varepsilon<\varepsilon_2$, define
+
+$$
+\begin{aligned}
+U&=8c_1+10c_2-6c_3+6d_1+6d_2-8d_3,\\
+V&=8c_1-4c_2+6c_3+10d_1-8d_2+4d_3 .
+\end{aligned}
+$$
+
+Then $I_{\min}=[(1/12+1/20)U^2+(1/18+1/14)V^2]/64$, about $0.372100$, with trial coefficient about $4.890476$. In each parity, place one midpoint and its opposite in separate groups and assign the remaining two corners' labels by score. The group sizes are $12,20$ in positive parity and $18,14$ in negative parity. For the lower bound, complete the square for each report using one of the group means. Opposite corners cannot share a report, so their rows are forced to use their group's mean. The other rows take the smaller of the two lower bounds. To attain the bound, subtract each group's mean from its scores. Rational cut checks certify complete matching of the centered signed mass along shared-report edges. The information-minimizing channels have leading TV coefficient $(U+V)/64$, exceeding the minimum TV coefficient above by $(d_1-c_3)/32>0$. The trial limit uses the preceding likelihood-ratio normal approximation, with the height-window remainder from the Landau estimate and frozen classical RH. [Square bound, shared-report construction, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337939579)
+
 #### Order testing without calibrating the midpoint instrument {#ou-native-midpoint-uncalibrated}
 
 The decoder retains the exact projective endpoint. Suppose the error instrument sees only the nominal midpoint line and its reporting law is unknown. Trials are independent with the same law. For error below the opposite-corner threshold, coarsen every possible report to an edge containing all its compatible corners. This uses only the reported line and the geometric error bound. The same coarsening works when the radius is too small for any pair to share a report.
