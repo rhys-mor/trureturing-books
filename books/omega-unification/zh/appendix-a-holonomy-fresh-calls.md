@@ -145,6 +145,156 @@ G.12 给出 $\ell(\eta)/\eta\to6/5$，强凸邻域中的共同返回有 $\ell_0(
 
 若携带的是相干二维内部自旋空间，还须另行规定其在共同静止 Pauli 标架中的传播，除标量相位外，正是[连续空间自旋提升](#ou-body-holonomy-spin-timing)的局部方程；输运和静止存储不引入退相干、额外非标量旋转或与运动自由度的残留纠缠，右子系统保持恒等。此条件给出对任意输入及辅助系统的信道 $\operatorname{Ad}(S_j)\otimes\operatorname{id}_R$，其中 $S_j=\widehat S_0^\dagger\widehat S_j$；其整体符号和标量相位在该信道中消失。于是原 $Z,S_j,Y^{-1},X$ 构造、三阶总体读数和新鲜调用数论证精确复用，且每次仍只有一次前向 $S_j$。经典陀螺方向相等本身不推出这一相干量子接口，也不校准路径叠加实验的相对标量相位。这里建立的是实际停稳测地回路的经典精确实现及所述接口下的条件性复用；圆球圆角回路的结果仍针对其自己的曲线和速度处方，实际量子比特装置仍需独立动力学依据。
 
+## 等钟、等回返的路径次序 {#ou-body-holonomy-path-order}
+
+`ARGUED / MODEL` 正则腰球上的两个实际闭路可以拼出终点、完整时钟剖面和带符号 $\operatorname{Spin}(3)$ 回返都相同的路径。在固定空间一形式的迭代积分中，$AB$ 与 $BA$ 最早在二阶分开，$ABBA$ 与 $BAAB$ 最早在三阶分开。
+
+### 实际几何、共同日程与带符号回返
+
+采用[腰部全测地面及平行子午方向](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls)的正则度量
+
+$$
+g_B=du^2+f(u)^2g_{S^2},\quad |u|<\frac{\pi}{4\sqrt2},\qquad
+f(u)=\frac{\sqrt2\cos(\sqrt2u)-1}{2}>0,\qquad
+r=f(0)=\frac{\sqrt2-1}{2}.
+$$
+
+反射 $u\mapsto-u$ 使腰球 $u=0$ 全测地，且 $f'(0)=0$ 使 $e_0=\partial_u$ 沿腰球平行。在方向球取正交单位向量 $v_0,v_1,v_2$，固定 $0<\epsilon<\pi/4$。以 $P=(0,v_0)$ 为共同注册基点，令 $A$ 依次沿腰球短测地线经过
+
+$$
+v_0,\quad q=\cos\epsilon\,v_0+\sin\epsilon\,v_1,
+\quad z=\cos\epsilon\,v_0+\sin\epsilon\,v_2,\quad v_0.
+$$
+
+令 $Jv_0=v_0,Jv_1=-v_1,Jv_2=-v_2$，取 $B=JA$，方向与腿序由 $J$ 推送。字母表示实际体路径，按时间从左到右读。两三角形除 $P$ 外互不相交，均处于 $v_0\cdot v>0$ 的小凸球帽内。三腿的法向角依次为 $(\epsilon,b,\epsilon)$，其中 $b=\arccos(\cos^2\epsilon)<\pi/2$；实际腿长为 $h=(r\epsilon,rb,r\epsilon)$。它们是实际空间测地线，腰球上的单位外法向为 $N=(0,v)$。腰球的内在曲率为 $r^{-2}$。取其定向使 $A$ 的平行输运角为 $\Omega>0$，Gauss–Bonnet 给出 $\Omega=r^{-2}\operatorname{Area}(A)$。$J$ 保向并固定 $P$，故两回返都固定 $e_0$，并在同一个注册切平面旋转同一角 $\Omega$。
+
+还须确定提升的符号。在同一正则坐标邻域选定适配子午方向的自旋标架，把两回路随 $\epsilon\downarrow0$ 连续缩到常值路径，并从 $+1$ 提升。在腰球上联络保持平行的 $e_0$，所以提升位于同一轴的 $\operatorname{Spin}(2)$ 子群。两条提升投影相同，且连续从同一 $+1$ 出发，因而精确有
+
+$$
+G_A=G_B=G_0,\qquad S_A=S_B=S_0,
+\qquad G_W=G_0^m,\quad S_W=S_0^m\quad(|W|=m).
+\tag{PO1}
+$$
+
+各字的回返映射统一写在 $P$ 的同一个参考标架中。
+
+`MODEL / ARGUED` 对每个字母的三腿复用光滑停稳日程。第 $k$ 腿以 $s_k(t)=h_k\sigma((t-t_k)/d_k)$ 行进，沿用其中的 $\sigma,K_1,K_2,V_*,A_*,\Gamma_*$，取
+
+$$
+d_k=\max\{K_1h_k/V_*,\sqrt{\Gamma_*^3K_2h_k/A_*}\},
+\qquad D=\sum_{k=1}^3d_k.
+$$
+
+每个顶点与字母接头都平滑停稳，速度和各阶导数为零，故时间参数化的路径光滑，空间像分段正则。纵向加速满足原来的速度和固有加速度界。无力矩陀螺的静止端映射仍精确为 (PO1)。 [光滑停稳日程](#ou-body-holonomy-stopped-fermi-walker)在超静态模型 $-c^2dt^2+g_B$ 中，任意两个长度为 $m$ 的正字，在 $0\le t\le mD$ 的每个共同时间具有同一速率 $v(t)$，故其参考钟和移动钟的完整剖面分别为
+
+$$
+t_{\rm ref}(t)=t,\qquad
+\tau(t)=\int_0^t\sqrt{1-v(a)^2/c^2}\,da.
+\tag{PO2}
+$$
+
+法向钟也逐时刻匹配。依序列出全部腿，设当前腿为 $k$，已走法向角为 $\theta_k(t)$，完整腿角为 $\theta_j\in\{\epsilon,b\}$。每腿重置并累加的钟和固定基点势分别为
+
+$$
+C_{\rm leg}(t)=\sum_{j<k}-\log\cos\theta_j
+-\log\cos\theta_k(t),\qquad
+U_P(t)=-\log\bigl(N_P\cdot N_{\gamma_W(t)}\bigr).
+\tag{PO3}
+$$
+
+$J$ 保留弧长、每腿起点的法向内积及 $N_P$，且两字在同一时间处于同一字母内位置，故 (PO3) 中两条剖面对任意同长字都相同。全部内积为正。每完成一个字母，$C_{\rm leg}$ 增加 $-4\log\cos\epsilon>0$，$U_P$ 回到零。
+
+### 归一化顺序积分与四维记录器
+
+在 $A$ 一条腿的内部取一个与 $B$ 不交的小管状邻域，选沿该腿正向坐标 $\xi$ 与非负光滑截断 $\chi$，使 $\int_A\chi\,d\xi>0$，并将 $\widetilde\alpha=\chi\,d\xi$ 零延拓到空间邻域。在 $B$ 的私有腿段同样取 $\widetilde\beta$。一次固定
+
+$$
+\alpha=\frac{\widetilde\alpha}{\int_A\widetilde\alpha},\qquad
+\beta=\frac{\widetilde\beta}{\int_B\widetilde\beta},\qquad
+\int_A(\alpha,\beta)=(1,0),\quad
+\int_B(\alpha,\beta)=(0,1).
+$$
+
+各候选字共用这组无量纲标定。对固定光滑空间一形式 $\omega_1,\ldots,\omega_d$ 定义
+
+$$
+I_{i_1\cdots i_k}(\gamma)=
+\int_{0<t_1<\cdots<t_k<T}
+\omega_{i_1}(\dot\gamma(t_1))\cdots
+\omega_{i_k}(\dot\gamma(t_k))\,dt_1\cdots dt_k,
+\qquad I_\varnothing=1.
+\tag{PO4}
+$$
+
+把这些系数按非交换字组成级数 $\mathcal S_\omega(\gamma)$，则分割积分单纯形得 Chen 拼接式 $\mathcal S(\gamma\delta)=\mathcal S(\gamma)\mathcal S(\delta)$。对已固定的 $(\alpha,\beta)$，记其形式字母为 $X,Y$。由于另一形式在整块上为零，单变量积分给出 $\mathcal S(A)=e^X,\mathcal S(B)=e^Y$，其中同字重复 $k$ 次的系数是 $1/k!$。于是 $I_{\alpha\beta}(AB)=1$、$I_{\alpha\beta}(BA)=0$，虽然这两路径的全部上述钟与完整回返相同。任意固定形式的一次积分只按加法累积，仍无法分辨 $AB/BA$。
+
+$ABBA$ 与 $BAAB$ 对任意固定的空间一形式族都匹配第一、第二阶。对任意上述有限形式族，写两块级数为 $1+a+a_2+\cdots$ 与 $1+b+b_2+\cdots$，下标为齐次次数。$ABBA$ 与 $BAAB$ 的一次项同为 $2(a+b)$，二次项同为
+
+$$
+2(a_2+b_2)+a\otimes a+b\otimes b
++2(a\otimes b+b\otimes a).
+\tag{PO5}
+$$
+
+这是对任意固定形式的恒等式，保留了块内二次积分。用所选局部形式，级数为 $e^Xe^{2Y}e^X$ 与 $e^Ye^{2X}e^Y$，故精确有
+
+$$
+I_{\alpha\beta\alpha}(ABBA)=2,\qquad
+I_{\alpha\beta\alpha}(BAAB)=0.
+\tag{PO6}
+$$
+
+`MODEL / ARGUED` 用 $E_{ij}$ 表示 $4\times4$ 矩阵单位，置 $M_\alpha=E_{12}+E_{34}$、$M_\beta=E_{23}$。数学记录器取 $H(0)=I_4$、右乘方程
+
+$$
+dH=H(M_\alpha\alpha+M_\beta\beta),\qquad
+H_{14}(T)=I_{\alpha\beta\alpha}(\gamma).
+$$
+
+因所有四次矩阵积为零，且唯一非零的三次积为 $M_\alpha M_\beta M_\alpha=E_{14}$，这里没有高阶余项。两块输出分别为 $I_4+M_\alpha,I_4+M_\beta$。按时间从左到右相乘得到
+
+$$
+H_{ABBA}=\begin{pmatrix}1&2&2&2\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix},\qquad
+H_{BAAB}=\begin{pmatrix}1&2&2&0\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix}.
+\tag{PO7}
+$$
+
+记录器沿途取样 $\alpha,\beta$。如果允许在 $P$ 重设起点，循环移位两个字母就会交换 $ABBA$ 与 $BAAB$。式 (PO7) 固定起始事件、初值和空间注册。
+
+### 无界字长下没有固定充分的截断阶
+
+取正 Thue–Morse 字 $U_0=A,V_0=B$，递归 $U_{n+1}=U_nV_n,V_{n+1}=V_nU_n$。以 $[w]F$ 表示级数 $F$ 中字 $w$ 的系数，$[a,b]=ab-ba$ 表示交换子。对每个 $n\ge1$，两字长均为 $2^n$，任意固定有限空间形式族的全部迭代积分到次数 $n$ 都相同；对所选 $(\alpha,\beta)$，第一次分离恰在次数 $n+1$，且
+
+$$
+[X^nY]\bigl(\mathcal S(U_n)-\mathcal S(V_n)\bigr)
+=(-1)^{n-1}2^{(n-1)(n-2)/2}\ne0.
+\tag{PO8}
+$$
+
+给出保留块内积分的证明。记 $P_n=\mathcal S(U_n),Q_n=\mathcal S(V_n),D_n=P_n-Q_n$。拼接式给出
+
+$$
+D_{n+1}=P_nQ_n-Q_nP_n=D_nQ_n-Q_nD_n.
+$$
+
+$D_1$ 没有一次项，二次项为 $[a,b]$，若 $D_n$ 的最低次数至少为 $n+1$，则上式中的常数项抵消，其余乘积的次数至少为 $n+2$。这证明对任意固定形式族的共同低阶部分。对局部形式，$(Q_n)_1=2^{n-1}(X+Y)$。若 $d_n=(D_n)_{n+1}$，则
+
+$$
+d_1=[X,Y],\qquad d_{n+1}=2^{n-1}[d_n,X+Y].
+$$
+
+两字各含 $2^{n-1}$ 个 $A$，故纯 $X$ 系数相同。设 $c_n=[X^nY]d_n$，则右乘产生的纯 $X^{n+1}$ 项为零，左乘只贡献 $-2^{n-1}c_n$。从 $c_1=1$ 得 (PO8)，也证明此前各次相同而该次非零。因而对任意固定阶 $k$，取 $n\ge\max(1,k)$，便有实际不同的路径同时匹配端点、(PO1)–(PO3) 及全部至 $k$ 阶的固定形式积分。路径留在同一个球帽内。长度与历时都是单块值的 $2^n$ 倍。该障碍也适用于矩阵积超过 $k$ 次即为零的记录器。
+
+### 等价范围、出处与 TFT 接口
+
+换元表明保向重参数化保持 (PO4)，静止区间的贡献为零。给定指标序列 $i_1,\ldots,i_k$，可用联络 $\sum_{j=1}^k E_{j,j+1}\omega_{i_j}$ 的输运矩阵第 $(1,k+1)$ 项读取该积分。唯一有贡献的乘积依次使用 $k$ 个相邻矩阵单位。若光滑同伦的微分秩至多为一，拉回到同伦矩形的联络曲率为零。矩形上的平坦输运与常值端点轨迹使两条路径的该项相同。因而 (PO6) 和 (PO8) 的非零差也区分各自的固定端点薄同伦类。
+
+Chen 拼接与有界变差路径的签名背景见 Hambly–Lyons，*Uniqueness for the signature of a path of bounded variation and the reduced path group*，*Annals of Mathematics* **171** (2010), 109–167，[DOI:10.4007/annals.2010.171.109](https://doi.org/10.4007/annals.2010.171.109)。相关的 $k$-二项 Thue–Morse 分离归于 Ochsenschläger，见 Lejeune–Leroy–Rigo，[arXiv:1812.07330，Lemma 30](https://arxiv.org/abs/1812.07330)，*JCTA* **176** (2020), 105284，[DOI:10.1016/j.jcta.2020.105284](https://doi.org/10.1016/j.jcta.2020.105284)。该引理计数散布子序列。式 (PO8) 还包含带阶乘分母的块内积分。
+
+与[逐段等钟的地址 55 闭路](appendix-g-s-arc-common-native-readout.md#ou-actual-rational-loop-order-address)、[四顶点五边的最小非交换回返图](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-theta-minimal-spin-carrier)相比，这里的回返矩阵本身已相同。[相干中心转移](appendix-a-actual-normal-frame-dynamics.md#ou-actual-central-transfer)保留投影标架遗漏的符号，本节连该符号也匹配。[有限 Stokes 的有向传递检验](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-bend-redshift-potential)读取一形式的闭路周期；(PO5) 进一步令任意固定一形式的一、二阶读数同时相同。
+
+在后面的[精确旗标 TFT 恒等式 (FP3)](#ou-body-holonomy-finite-phase-parity)中，在原相干自旋接口下保持同一个算术基础律、校准、槽目标与注册基，等长字的共同 $G=G_0^m$ 给出相同的整个 $\Theta_G$，包括任意辅助系统上的作用。其 $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ 通过 $G$ 依赖路径。故即使[全局七个线性均值](#ou-body-holonomy-seven-linear-global)恢复完整带增益矩阵，也不能区分本节的两条历史；(PO7) 增加的是沿途记录。冻结经典临界线定理 [@thm-ou-ch03-imported-rh] 为算术律提供 $\operatorname{Re}\rho=1/2$。式 (PO1)–(PO8) 使用实际度量、腰球对称性和指定日程。 [共同 RH 算术问题](https://github.com/the-omega-institute/trureturing-books/issues/3967)
+
 ## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
 
 沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，在前向复合 $XY^{-1}(S_jZ)$ 中取 $y_0=v,z_0=w$，即左系数 $x=\lambda w$、$y=\lambda v$、$z=\lambda w$，中槽标签求逆前的右相位仍全为 $\pi/2$。这些相位对两备择相同。设
@@ -184,7 +334,13 @@ $$
 
 中腿从腰点径向出发，实际长度 $l(\eta)$ 在零处导数为正。要使该腿积分等于指定的 $s(\eta)$，就在其方向的窄锥中放置径向密度 $(s\circ l^{-1})'(r)$，再从相邻末腿的目标中扣掉这项径向场对它的贡献。其余五条腿各自在一处避开其他路线的角窗通过。在此窗内，观测半径和一个角坐标可以恢复路线尺度及沿腿位置。在窗内布置光滑密度，就能在每个尺度上给出尚需的沿腿积分。六处密度均为半径乘上一个随半径和方向光滑变化的函数，总和在腰点局部 Lipschitz，在腰点以外光滑。同一固定系数在每个充分小腰部尺度同时配平两个镜像，因而覆盖按每枚充分高的正纵坐标零点选取的尺度。若系数在腰点可微，则一项共同仿射近似已足以保留双镜像障碍。径向原函数和五个角窗指定的是探针耦合模型。[精确沿腿积分、角窗坐标与正则性分界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7340753345)
 
+在给定尺度 $\eta$，要在同一标架中同时配平两个镜像，探针的耦合需要变化得有多快？取[实际腰部的等钟路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)，用保度量联络 $\nabla^\tau_XY=\nabla_XY+\tau X\times Y$。令 $E_\eta$ 为两个镜像的相对旋转角中较大者，$H_\eta$ 为标量场 $\tau$ 在腰点半径 $3\eta$ 的球内的协变 Hessian 范数上界。设场值和梯度有界。一项仿射近似至少在一个镜像上留下 $0.30388\eta^2+o(\eta^2)$ 的差。用仿射近似代替原场，沿任一路线场值改变至多 $9\eta^2H_\eta/2$。相对旋转的改变以两条路线上的角生成元差的积分为界，每条路线长至多 $2\eta$。故 $E_\eta+18\eta^3H_\eta\ge(0.30388-o(1))\eta^2$。
+
+这一阶可以达到。在两个一次正交路线的四条腿以及两次正交路线的中腿和末腿上各选一段，布置六个互不干扰的光滑局部控制。支撑按 $\eta$ 缩小，振幅按 $\eta$ 缩小。两个相对旋转向量的六个首项分量形成六个振幅的可逆仿射函数。在其零点周围取球，实际缩放旋转在球上一致趋近该仿射函数。映射度给出有界振幅，使每个足够小的给定尺度上的两个镜像同时精确配平。这些场有 $H_\eta=O(1/\eta)$。若可按几何零点高度 $\gamma$ 分别制备材料，且场值与梯度的容许界足够大并保持固定，则所需 Hessian 的最小阶为 $\Theta(\gamma)$。[六处空间控制与分辨率下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341130746)
+
 即使三条路线的返回旋转相同，两只额外的标定三角形仍保留一项有符号读数。在同一腰点，分别在纬向与经向切平面内制备微小直角三角形。各取有向正交轴 $p,q$，令 $n=p\times q$，记短测地三角形面积为 $A$。若返回旋转为 $G$，近单位对数向量为 $h$，测得的两投影半差为 $(q\cdot Gp-p\cdot Gq)/2=(n\cdot h)\sin(|h|)/|h|$。对任何在腰点连续的标量耦合，此读数与面积之比趋于 $K(P)-\tau(o)^2$。把耦合冻结为腰点处的值，其空间变化的首项是平面内切向量的线积分。沿已登记法线测量时只剩更高阶余项，对这些固定形状的三角形，余项除以面积趋零。两个归一读数之差因而为 $K_a-K_m=8+6\sqrt2$。每台仪器都需登记本平面的法线和手性。只测迹时读到的是转角的大小，可能包含更大的面内分量。[有向法线读数、连续性估计与输运数值复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341328176)
+
+若安装法线可偏转 $\delta$，多准才够？写 $[v]_\times=(G-G^T)/2$，将 $v=Nn+v_T$ 分解为真实法向与面内分量。仪器倾斜会把至多 $\sin\delta\,\|v_T\|$ 的面内信号混入读数。设 $w(\eta)$ 是三角形附近耦合偏离腰点值的上界。一阶扰动沿三边累积，故面内分量除以面积为 $O(\eta+w(\eta)/\eta)$。对每一固定连续材料，$\delta=O(\eta)$ 即足够。对有共同 Hölder 常数、指数 $0<\alpha<1$ 的材料，要保证归一读数收敛，锐条件是 $\delta=o(\eta^{1-\alpha})$。例如选局部面内坐标 $y$，耦合随 $(\max(y,0))^\alpha$ 增长，面内主项的量值为 $\eta^{1+\alpha}/(1+\alpha)$。若安装偏角恰与边界阶成比例，这项会留下有限偏差。对共同 Lipschitz 上界，偏角趋零就够。每台仪器的原始角度误差还须为 $o(\eta^2)$，相对面积误差须趋零。[法线安装容差与实验读数区间](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342191346)
 
 ## 从实际几何得到秩一差值 {#ou-body-holonomy-call-scale}
 
