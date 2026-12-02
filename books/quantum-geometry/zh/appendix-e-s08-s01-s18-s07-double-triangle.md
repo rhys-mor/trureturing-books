@@ -160,7 +160,7 @@ $$
  \qquad 1567.08<\frac{\mu A}{2}<1567.09 \quad (A=8192).
 $$
 
-该高度系数对应这里选定的位移幅度。相应的半径差与 $G/\sqrt{1-u_b^2}$ 渐近等价。再平移两张末组页，可将半径系数降至 $0.472286$ 以下。
+该高度系数对应这里选定的位移幅度。相应的半径差与 $G/\sqrt{1-u_b^2}$ 渐近等价。重新选取这六张页的二次位移幅度，再给两张末组页作三次平移，可将半径系数降至 $0.472286$ 以下。
 
 ## 双极点位移怎样把三次半径差系数压到 $0.472286$ 以下？
 
@@ -175,7 +175,7 @@ $$
 \end{aligned}
 $$
 
-这里 $M_8(e)$ 是所有精确缺陷八页书图的最大自由半径。三次系数以下均按 $\delta$ 计。沿用 $\tau=k-k_b$，置 $s_b=\sin e_b=2K_bH_b$，$\eta=\tau/s_b$。于是 $\tau=s_b\delta+O(\delta^2)$，$\eta=\delta+O(\delta^2)$，且临界点处 $dk/d\delta=s_b$。
+这里 $M_8(e)$ 是所有精确缺陷八页书图的最大自由半径。三次系数以下均按 $\delta$ 计。沿用 $\tau=k-k_b$，置 $s_b=\sin e_b=2K_bH_b$，$\eta=\tau/s_b$。于是 $\tau=s_b\delta+O(\delta^2)$，$\eta=\delta+O(\delta^2)$，且临界点处 $dk/d\delta=s_b$。按弧度计的弱斜率为 $\mu_\delta=s_b\mu$，其中 $\mu$ 是前述六页位移构造中按 $\tau$ 计的系数。
 
 ### 精确面缺陷与位移幅度
 
@@ -205,12 +205,12 @@ $$
    \left(\frac{1-u_b}{8u_b+1+k_b}+\frac{4}{(1-k_b)^2}\right),\\
  \Lambda&=u_bK_bh_b,\qquad A_0=b_0^2/\Lambda,\\
  \lambda&=\frac{4j_b^2H_bh_b}{K_b+4j_b},&
- \mu&=\frac{2b_0}{4+K_b/j_b},&
+ \mu_\delta&=\frac{2b_0}{4+K_b/j_b},&
  \beta&=\frac{2/h_b^2+2j_b^2}{4(1+4j_b/K_b)} .
 \end{aligned}
 $$
 
-这里 $\mu$ 是弱分支斜率对 $\delta$ 的导数。若对 $\tau$ 求导，所得系数为 $\mu/s_b$。取固定的 $\xi\ge0$，令
+这里 $\mu_\delta$ 是弱分支斜率对 $\delta$ 的导数。若对 $\tau$ 求导，所得系数为 $\mu_\delta/s_b$。取固定的 $\xi\ge0$，令
 
 $$
  2\tan(\sigma_i/2)=
@@ -263,7 +263,7 @@ $$
 
 ### 固定端点附近，哪些转角能达到 $u$？
 
-写 $W=\exp X$，$L_i(X)=a_i\cdot X$，记前文的弱二次型为 $Q_i(X)$。参考页看到的对数为 $X_i'=\log(\exp X\,R_i)=X-\sigma_i a_i+O(|\sigma_i||X|)$。两条光滑分支的较大值就是该页的实际最优拟合。面方程给出 $m=K-H_bh_b\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$。对 $u_m=1-2(u_m/m)^2$ 关于 $m$ 求导，得到临界导数 $4j_b^2/(K_b+4j_b)$。所以参考页在 $X_i'=0$ 的高度为 $u-\lambda\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$。沿 $a_i$ 的强斜率为 $-\lambda+O(\delta+|\sigma_i|)$，弱斜率由 $2B_e/(4+K/j)$ 给出首阶项 $\mu\delta$。代入 $X_i'$ 后，强、弱分支满足
+写 $W=\exp X$，$L_i(X)=a_i\cdot X$，记前文的弱二次型为 $Q_i(X)$。参考页看到的对数为 $X_i'=\log(\exp X\,R_i)=X-\sigma_i a_i+O(|\sigma_i||X|)$。两条光滑分支的较大值就是该页的实际最优拟合。面方程给出 $m=K-H_bh_b\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$。对 $u_m=1-2(u_m/m)^2$ 关于 $m$ 求导，得到临界导数 $4j_b^2/(K_b+4j_b)$。所以参考页在 $X_i'=0$ 的高度为 $u-\lambda\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$。沿 $a_i$ 的强斜率为 $-\lambda+O(\delta+|\sigma_i|)$，弱斜率由 $2B_e/(4+K/j)$ 给出首阶项 $\mu_\delta\delta$。代入 $X_i'$ 后，强、弱分支满足
 
 $$
 \begin{aligned}
@@ -271,7 +271,7 @@ $$
    &=\lambda\sigma_i/2-(\lambda+O(\delta+|\sigma_i|))L_i(X)
         +O(\delta|\sigma_i|+\sigma_i^2+|X|^2),\\
  F_{i,+}-u
-   &=-\lambda\sigma_i/2+\mu\delta L_i(X)+\beta Q_i(X)\\
+   &=-\lambda\sigma_i/2+\mu_\delta\delta L_i(X)+\beta Q_i(X)\\
    &\quad+O\bigl(\delta|\sigma_i|+\sigma_i^2+
             (\delta^2+|\sigma_i|)|X|+\delta |X|^2+|X|^3\bigr).
 \end{aligned}
@@ -279,12 +279,12 @@ $$
 
 余项在这八个固定标架及其给定小位移下统一成立。弱分支对应参考页的 $+N_i$ 私有解，强分支对应 $-N_i$。上式保留了位移在强、弱分支截距上相反的符号。[符号分支、二次型与局部最优性](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
 
-先设 $v=|X|\ge70\delta$，且 $X$ 在固定端点的充分小邻域内。用前文 $w=0$ 的方向证书选一页，使 $L_i(X/v)>0$ 且 $Q_i(X/v)<-L_i(X/v)/32$。闭区间盒上的严格证书给所选投影一个统一正下界。强分支损失为 $v$ 的正倍数。弱分支的非正位移截距可舍去，其角向主项至多为 $vL_i(X/v)(\mu\delta-\beta v/32)$。因为 $\beta>0.16$，$\mu<0.34$，且 $0.16(70)/32>0.34$，这是一个统一的严格二次损失。其余项除 $O(v^3)$ 外均为 $o(v^2)$，缩小固定邻域即可吸收 $O(v^3)$ 项。因此这些端点达不到 $u$。若三次位移带负号，其额外截距为 $O(\delta^3)$，同样可被吸收。
+先设 $v=|X|\ge70\delta$，且 $X$ 在固定端点的充分小邻域内。用前文 $w=0$ 的方向证书选一页，使 $L_i(X/v)>0$ 且 $Q_i(X/v)<-L_i(X/v)/32$。闭区间盒上的严格证书给所选投影一个统一正下界。强分支损失为 $v$ 的正倍数。弱分支的非正位移截距可舍去，其角向主项至多为 $vL_i(X/v)(\mu_\delta\delta-\beta v/32)$。因为 $\beta>0.16$，$\mu_\delta<0.34$，且 $0.16(70)/32>0.34$，这是一个统一的严格二次损失。其余项除 $O(v^3)$ 外均为 $o(v^2)$，缩小固定邻域即可吸收 $O(v^3)$ 项。因此这些端点达不到 $u$。若三次位移带负号，其额外截距为 $O(\delta^3)$，同样可被吸收。
 
 再设 $v\le70\delta$。正交标架与 $0<\kappa<1$ 给出 $|Q_i(X)|\le v^2$。对四个非极点页，弱分支除以 $\delta^2$ 后的增益至多为
 
 $$
- -\lambda\,5200/2+70\mu+70^2\beta+o(1)
+ -\lambda\,5200/2+70\mu_\delta+70^2\beta+o(1)
  < -858+856.8+o(1),
 $$
 
@@ -296,7 +296,7 @@ $$
 
 ### 固定端点与移动端点怎样决定系数？
 
-在 $X=0$，第 $7,8$ 页的强分支各给出 $\xi\delta^3+O(\delta^4)$，其余六页有严格的二阶正余量。若 $\xi=0$，两张末端页无位移，在固定端点恰好达到 $u$。因此当 $\delta$ 充分小时 $G\ge0$。对任一最大点，从第 $7,8$ 页选出满足 $L_i(X)=q$ 的一页。其强余量至多为 $\xi\delta^3-(\lambda+O(\delta))q+O(\delta^4)$，弱余量为 $-\xi\delta^3+\mu\delta q+O(\delta^4)$。令 $g=\mu A_0/2$。这给出 $G/\delta^3\le\max(\xi,g-\xi)+o(1)$，也涵盖 $q$ 为三次或更小量的端点。
+在 $X=0$，第 $7,8$ 页的强分支各给出 $\xi\delta^3+O(\delta^4)$，其余六页有严格的二阶正余量。若 $\xi=0$，两张末端页无位移，在固定端点恰好达到 $u$。因此当 $\delta$ 充分小时 $G\ge0$。对任一最大点，从第 $7,8$ 页选出满足 $L_i(X)=q$ 的一页。其强余量至多为 $\xi\delta^3-(\lambda+O(\delta))q+O(\delta^4)$，弱余量为 $-\xi\delta^3+\mu_\delta\delta q+O(\delta^4)$。令 $g=\mu_\delta A_0/2$。这给出 $G/\delta^3\le\max(\xi,g-\xi)+o(1)$，也涵盖 $q$ 为三次或更小量的端点。
 
 另取 $X=\pm(1-\varepsilon)(A_0/2)\delta^2 x$，其中 $0<\varepsilon<1$ 固定。两张标记极点页的强分支余量为正的二阶量。四张非极点页也有二阶正余量，因为 $A_0<6<5200$。投影为负的末端页在强分支上有 $\lambda(1-\varepsilon)(A_0/2)\delta^2+O(\delta^3)$ 的余量，投影为正的末端页在弱分支上给出 $[(1-\varepsilon)g-\xi]\delta^3+O(\delta^4)$。这些试探端点的共享边余弦趋于 $1$。先令 $\delta\downarrow0$，再令 $\varepsilon\downarrow0$，得到
 

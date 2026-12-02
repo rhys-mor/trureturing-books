@@ -160,7 +160,7 @@ $$
  \qquad 1567.08<\frac{\mu A}{2}<1567.09 \quad (A=8192).
 $$
 
-This height coefficient is for the displayed amplitude. The corresponding radius deficit is asymptotic to $G/\sqrt{1-u_b^2}$. Moving the two terminal pages as well gives a radius coefficient below $0.472286$.
+This height coefficient is for the displayed amplitude. The corresponding radius deficit is asymptotic to $G/\sqrt{1-u_b^2}$. Choosing new quadratic amplitudes on these six pages and adding cubic shifts on the last two gives a radius coefficient below $0.472286$.
 
 ## How do shifts at the two poles bring the cubic radius coefficient below $0.472286$?
 
@@ -175,7 +175,7 @@ $$
 \end{aligned}
 $$
 
-Here $M_8(e)$ is the maximum free radius over all eight-page books of exact defect $e$. All cubic coefficients below use $\delta$. With $\tau=k-k_b$ as above, set $s_b=\sin e_b=2K_bH_b$ and $\eta=\tau/s_b$. Then $\tau=s_b\delta+O(\delta^2)$, $\eta=\delta+O(\delta^2)$, and $dk/d\delta=s_b$ at criticality.
+Here $M_8(e)$ is the maximum free radius over all eight-page books of exact defect $e$. All cubic coefficients below use $\delta$. With $\tau=k-k_b$ as above, set $s_b=\sin e_b=2K_bH_b$ and $\eta=\tau/s_b$. Then $\tau=s_b\delta+O(\delta^2)$, $\eta=\delta+O(\delta^2)$, and $dk/d\delta=s_b$ at criticality. The weak slope per radian is $\mu_\delta=s_b\mu$, where $\mu$ is the coefficient per unit $\tau$ in the six-shift construction.
 
 ### Exact face defects and shift amplitudes
 
@@ -205,12 +205,12 @@ $$
    \left(\frac{1-u_b}{8u_b+1+k_b}+\frac{4}{(1-k_b)^2}\right),\\
  \Lambda&=u_bK_bh_b,\qquad A_0=b_0^2/\Lambda,\\
  \lambda&=\frac{4j_b^2H_bh_b}{K_b+4j_b},&
- \mu&=\frac{2b_0}{4+K_b/j_b},&
+ \mu_\delta&=\frac{2b_0}{4+K_b/j_b},&
  \beta&=\frac{2/h_b^2+2j_b^2}{4(1+4j_b/K_b)} .
 \end{aligned}
 $$
 
-The derivative of the weak slope in $\delta$ is $\mu$. Its derivative in $\tau$ is $\mu/s_b$. Fix $\xi\ge0$ and set
+The derivative of the weak slope in $\delta$ is $\mu_\delta$. Its derivative in $\tau$ is $\mu_\delta/s_b$. Fix $\xi\ge0$ and set
 
 $$
  2\tan(\sigma_i/2)=
@@ -263,7 +263,7 @@ For the same axes and contact pairs, suppose the marked page at one pole has $\s
 
 ### Which small turns can reach $u$?
 
-Write $W=\exp X$, let $L_i(X)=a_i\cdot X$, and use the weak quadratic form $Q_i(X)$ from above. The reference page sees $X_i'=\log(\exp X\,R_i)=X-\sigma_i a_i+O(|\sigma_i||X|)$. Its actual private optimum is the larger of two smooth branches. The face equation gives $m=K-H_bh_b\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$. Differentiating $u_m=1-2(u_m/m)^2$ with respect to $m$ gives the critical derivative $4j_b^2/(K_b+4j_b)$. Thus at $X_i'=0$ the reference height is $u-\lambda\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$. The strong slope along $a_i$ is $-\lambda+O(\delta+|\sigma_i|)$, and $2B_e/(4+K/j)$ gives the leading weak slope $\mu\delta$. Substitution of $X_i'$ gives
+Write $W=\exp X$, let $L_i(X)=a_i\cdot X$, and use the weak quadratic form $Q_i(X)$ from above. The reference page sees $X_i'=\log(\exp X\,R_i)=X-\sigma_i a_i+O(|\sigma_i||X|)$. Its actual private optimum is the larger of two smooth branches. The face equation gives $m=K-H_bh_b\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$. Differentiating $u_m=1-2(u_m/m)^2$ with respect to $m$ gives the critical derivative $4j_b^2/(K_b+4j_b)$. Thus at $X_i'=0$ the reference height is $u-\lambda\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$. The strong slope along $a_i$ is $-\lambda+O(\delta+|\sigma_i|)$, and $2B_e/(4+K/j)$ gives the leading weak slope $\mu_\delta\delta$. Substitution of $X_i'$ gives
 
 $$
 \begin{aligned}
@@ -271,7 +271,7 @@ $$
    &=\lambda\sigma_i/2-(\lambda+O(\delta+|\sigma_i|))L_i(X)
         +O(\delta|\sigma_i|+\sigma_i^2+|X|^2),\\
  F_{i,+}-u
-   &=-\lambda\sigma_i/2+\mu\delta L_i(X)+\beta Q_i(X)\\
+   &=-\lambda\sigma_i/2+\mu_\delta\delta L_i(X)+\beta Q_i(X)\\
    &\quad+O\bigl(\delta|\sigma_i|+\sigma_i^2+
             (\delta^2+|\sigma_i|)|X|+\delta |X|^2+|X|^3\bigr).
 \end{aligned}
@@ -279,12 +279,12 @@ $$
 
 The errors are uniform for the eight fixed frames and their specified small shifts. The weak branch comes from the $+N_i$ private pair at the reference pin and the strong branch from the $-N_i$ pair. The shift changes their intercepts with opposite signs. [Signed branches, quadratic form and local optimality](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
 
-First let $v=|X|\ge70\delta$, with $X$ in a sufficiently small fixed neighborhood of the pin. Apply the $w=0$ directional certificate to select a page with $L_i(X/v)>0$ and $Q_i(X/v)<-L_i(X/v)/32$. The strict bounds on the closed boxes give the selected projection a uniform positive lower bound. The strong branch loses a positive multiple of $v$. The weak branch has a nonpositive shift intercept, and its leading angular terms are bounded above by $vL_i(X/v)(\mu\delta-\beta v/32)$. Since $\beta>0.16$, $\mu<0.34$, and $0.16(70)/32>0.34$, this is a uniform strict quadratic loss. All other errors are $o(v^2)$ apart from $O(v^3)$, which is absorbed by shrinking the fixed neighborhood. Thus these endpoints fall below $u$. A negative cubic shift gives only an $O(\delta^3)$ intercept, also absorbed by this loss.
+First let $v=|X|\ge70\delta$, with $X$ in a sufficiently small fixed neighborhood of the pin. Apply the $w=0$ directional certificate to select a page with $L_i(X/v)>0$ and $Q_i(X/v)<-L_i(X/v)/32$. The strict bounds on the closed boxes give the selected projection a uniform positive lower bound. The strong branch loses a positive multiple of $v$. The weak branch has a nonpositive shift intercept, and its leading angular terms are bounded above by $vL_i(X/v)(\mu_\delta\delta-\beta v/32)$. Since $\beta>0.16$, $\mu_\delta<0.34$, and $0.16(70)/32>0.34$, this is a uniform strict quadratic loss. All other errors are $o(v^2)$ apart from $O(v^3)$, which is absorbed by shrinking the fixed neighborhood. Thus these endpoints fall below $u$. A negative cubic shift gives only an $O(\delta^3)$ intercept, also absorbed by this loss.
 
 Now let $v\le70\delta$. Orthonormality and $0<\kappa<1$ give $|Q_i(X)|\le v^2$. On each of the four nonpolar pages the weak surplus divided by $\delta^2$ is at most
 
 $$
- -\lambda\,5200/2+70\mu+70^2\beta+o(1)
+ -\lambda\,5200/2+70\mu_\delta+70^2\beta+o(1)
  < -858+856.8+o(1),
 $$
 
@@ -296,7 +296,7 @@ $$
 
 ### How do the pin and the displaced endpoint determine the coefficient?
 
-At $X=0$, each of pages $7,8$ has strong surplus $\xi\delta^3+O(\delta^4)$, and the other six pages have strictly positive quadratic slack. The two terminal pages fit at $u$ exactly at the pin when $\xi=0$. Thus $G\ge0$ for small $\delta$. On any maximizing endpoint select the page from $7,8$ with $L_i(X)=q$. Its strong surplus is at most $\xi\delta^3-(\lambda+O(\delta))q+O(\delta^4)$, and its weak surplus is $-\xi\delta^3+\mu\delta q+O(\delta^4)$. With $g=\mu A_0/2$, this gives $G/\delta^3\le\max(\xi,g-\xi)+o(1)$, including endpoints with $q$ of cubic or smaller order.
+At $X=0$, each of pages $7,8$ has strong surplus $\xi\delta^3+O(\delta^4)$, and the other six pages have strictly positive quadratic slack. The two terminal pages fit at $u$ exactly at the pin when $\xi=0$. Thus $G\ge0$ for small $\delta$. On any maximizing endpoint select the page from $7,8$ with $L_i(X)=q$. Its strong surplus is at most $\xi\delta^3-(\lambda+O(\delta))q+O(\delta^4)$, and its weak surplus is $-\xi\delta^3+\mu_\delta\delta q+O(\delta^4)$. With $g=\mu_\delta A_0/2$, this gives $G/\delta^3\le\max(\xi,g-\xi)+o(1)$, including endpoints with $q$ of cubic or smaller order.
 
 For each fixed $0<\varepsilon<1$, try $X=\pm(1-\varepsilon)(A_0/2)\delta^2 x$. Both marked polar pages have strictly positive quadratic strong surplus. So do the four nonpolar pages, since $A_0<6<5200$. The strong surplus of the terminal page with negative projection is $\lambda(1-\varepsilon)(A_0/2)\delta^2+O(\delta^3)$. The terminal page with positive projection gains $[(1-\varepsilon)g-\xi]\delta^3+O(\delta^4)$ on the weak branch. The shared cosine tends to $1$ at all of these trial endpoints. Letting $\delta\downarrow0$ and then $\varepsilon\downarrow0$ gives
 
