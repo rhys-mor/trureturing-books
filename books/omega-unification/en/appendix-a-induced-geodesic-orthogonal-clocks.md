@@ -60,6 +60,25 @@ $$
 
 The rest-to-rest threshold is $2\ell/C_*+C_*/A$, where $D_{2\ell}(C_*)=K$. The function $D_L$ is strictly increasing below its maximal feasible plateau speed, since its derivative is $(Cd'(C)-d(C))(L/C^2-1/A)$. Its value tends to zero as $C$ tends to zero. At the minimum feasible long-route time it equals the largest deficit for length $2\ell$, greater than $K$. If the long route must also stop at its join, its two lengths are both $\ell$. The minimal deficit as a function of time is strictly convex, with derivative $d(C)-Cd'(C)$ increasing in time. The optimal allocation is equal time in both legs. The sharp threshold in that case is $2(\ell/C_*+C_*/A)$ with $D_\ell(C_*)=K/2$.
 
+### A rate-of-change cap at a fixed arrival time {#ou-induced-geodesic-symmetric-speed-band}
+
+The [two rational approximants](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rational-swapped-closure) in §H.2.3 can match proper time by varying speed over a common coordinate duration $T$. `ARGUED` In the same ultrastatic model, let $v_l$ be the long route's constant speed and $v_s$ be the short route's mean speed, with $0<v_s\le v_l<c$. Confine the latter to $[v_s-a,v_s+a]\subset(0,c)$ with $a>0$. Suppose the endpoints have free speeds and the short route's speed is $A$-Lipschitz in coordinate time, with $A>0$. Put $b=\min(a,AT/2)$ and $f(v)=\sqrt{1-v^2/c^2}$. The least average proper-time rate on the short route is
+
+$$
+m_A=\frac1{AT}\int_{v_s-b}^{v_s+b} f(v)\,dv+
+\left(\frac12-\frac b{AT}\right)\bigl(f(v_s-b)+f(v_s+b)\bigr).
+$$
+
+An attaining schedule rises from $v_s-b$ to $v_s+b$ at slope $A$ and spends half of the remaining time at each endpoint speed. To see why it is optimal, first rearrange any admissible schedule by increasing speed. Crossing any two speeds in its range takes at least their difference divided by $A$, so the increasing quantile remains $A$-Lipschitz. The attaining schedule minus this quantile is nonpositive on its lower plateau, nonnegative on its upper plateau, and nondecreasing over the ramp. If the schedules differ, compare the derivatives of $f$ at their crossing speed. Both speeds lie below that value before the crossing and above it afterwards. By concavity, the difference in their $f$ values on either side is at most the derivative at the crossing times their speed difference. Integration makes this bound zero because the means agree.
+
+Jensen's inequality makes the constant speed $v_s$ the maximizer. Convex combinations of the minimizing and maximizing schedules keep both the cap and the mean, so exact clock matching is possible precisely when $f(v_l)\ge m_A$. With $a>0$ fixed and $\Delta=v_l-v_s$ approaching zero from above, the least required acceleration $A_{\min}$ satisfies
+
+$$
+A_{\min}T=\sqrt{24v_s(1-v_s^2/c^2)\Delta}+O(\Delta^{3/2}).
+$$
+
+In this limit the ramp fills the time window. Integrating over its uniform speed interval gives $m_A=f(v_s)+f''(v_s)(AT)^2/24+O((AT)^4)$. Equating it to $f(v_l)$ yields the expansion. The cap here governs the change in speed along a route. Vector acceleration on bends or at right-angle joins also depends on how the direction of travel changes.
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
@@ -335,3 +354,68 @@ If $R_0\ne R_1$, the positive denominator makes algebraicity of the transport co
 Any finite product of algebraic bilateral quaternion gates has algebraic full-frame coefficients in algebraic frames. Its signed lift is algebraic as well, since the spin covering has finite algebraic fibres. Therefore the oblique waist-departure case prevents exact one-leg reproduction by such gates even for double-rational endpoints. A mixed leg arriving at the waist can be followed by one or two algebraic waist geodesics with actual right joins by using successive perpendicular angular directions. Their algebraic factors preserve the obstruction to the full route transport when there is just one nonalgebraic factor. Products of several oblique corrections can have other cancellation conditions.
 
 The cancellation case also gives an exact rational signed family. At opposite latitudes $-\lambda,+\lambda$ with angular separation $\Phi$, the normal-minor signed denominator squared is $2+2\langle N_0,N_1\rangle=4\cos^2\lambda\cos^2(\Phi/2)$. Choose $\lambda=2\arctan a$ and $\Phi=4\arctan q$ for small positive rational $a,q$. Both endpoint normals and their registered body rays are rational, and the positive denominator and the signed step are rational. The actual oblique leg shares this exact signed step even with its transcendental momentum. The earlier Clairaut obstruction separates the two geometric trajectories.
+
+## The least prime-power shell for two consecutive waist turns {#ou-prime-power-waist-turns}
+
+`ARGUED` Fix an odd prime $p$ and the registered Cartesian frame of the actual waist sphere. Its induced metric is the round metric of radius $(\sqrt2-1)/2$, and reflection makes this sphere totally geodesic in the body. Consider successive shortest legs of angles strictly between zero and $\pi/2$. Among the shells of directions with coordinate denominators dividing $p^k$, the least $k$ admitting two consecutive right turns is exactly two. [Round waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+To see the lower bound, put $N=p^2$ and write three consecutive directions as $A/p,B/p,C/p$ with $|A|^2=|B|^2=|C|^2=N$ and integer vectors. Set $U=A\cdot B$ and $V=B\cdot C$. The two tangent projections at the joint are proportional to $A-UB/N$ and $C-VB/N$. A right turn means $N(A\cdot C)=UV$. The acute nonzero leg conditions give $0<U,V<N$. Thus $U=pu$ and $V=pv$ with $1\le u,v<p$. By computing the squared volume after perpendicular projection off $B$,
+$$
+\det[A,B,C]^2=p^2(p^2-u^2)(p^2-v^2).
+$$
+The determinant has $p$-adic valuation exactly one. If $B$ were nonzero modulo $p$, it would be isotropic over $\mathbb F_p$, with the isotropic residues of $A,C$ perpendicular to it. Any isotropic vector in $B^\perp$ is a multiple of $B$. An independent such vector would span a two-dimensional totally isotropic space contained in its one-dimensional orthogonal complement. Subtracting suitable multiples of the column $B$ from $A,C$ would therefore make both columns divisible by $p$, a contradiction. Hence $B$ is a signed coordinate axis multiplied by $p$. Conversely, at an axis a right turn is exactly perpendicularity of the projected integer coordinate pairs. Two consecutive right turns on this shell would give consecutive signed coordinate-axis directions, with dot product in $\{-1,0,1\}$. Such a leg cannot be acute and nonzero. This also excludes smaller denominators dividing $p$.
+
+For existence on the next shell, write $p=a^2+b^2+d^2+e^2$ by the four-square theorem, assigning terms so both pairs $(a,b)$ and $(d,e)$ have a nonzero entry. Conjugation of $i$ by $(a+bi+dj+ek)/\sqrt p$ gives a rational direction $C$ whose first coordinate is $(2(a^2+b^2)-p)/p$. After an overall sign choose $c=C\cdot B\in(0,1)$ for $B=(1,0,0)$. The numerator of $c$ is nonzero modulo $p$. Let $A$ have first coordinate $c$ and take its other two coordinates from those of $C$ by a quarter turn. Set
+$$
+D=cC+B\times C.
+$$
+Then $D$ is a unit direction and $B\cdot A=B\cdot C=C\cdot D=c$. The turn at $B$ is right by the transverse quarter turn. At $C$ the two tangent projections are proportional to $B-cC$ and $B\times C$, which are perpendicular. Thus $A\to B\to C\to D$ gives two right turns, with all three angles $\arccos c$ and identical physical leg times at a common constant speed. The first coordinate of $D$ is $c^2$, so its reduced denominator is exactly $p^2$. The four coordinates sets are on the same arithmetic shell after clearing to denominator $p^2$.
+
+For $p=5$, take $A=(3,-4,0)/5$, $B=(1,0,0)$, $C=(3,0,4)/5$ and $D=(9,-20,12)/25$. The dot and right-turn relations are exact integer equalities after clearing denominators.
+
+### A denominator obstruction to matching a one-turn route {#ou-prime-power-waist-clock-obstruction}
+
+The equal-angle two-turn route admits a real, equal-length, equal-endpoint one-turn comparison only for one choice of the relative turn signs. For a rational one-turn comparison its common adjacent cosine $c$ must have a reduced denominator with at least two distinct odd prime divisors, each congruent to $1$ or $3$ modulo $8$. In particular the equal-angle construction above has no all-rational one-turn match, even allowing an unrestricted denominator for the one-turn joint.
+
+To prove this, write $A=cB\pm(B\times C)$ and $D=cC\pm(B\times C)$. Their endpoint cosine is $H=c^3\pm(1-c^2)$. A one-turn comparison with acute angles $P,Q$ must satisfy $P+Q=3\arccos c$ and $\cos P\cos Q=H$. Thus $c>1/2$ and, with $K=4c^3-3c$, one must have $H\le(1+K)/2$. The plus sign is impossible because $(1+K)/2-H=(c-1)(2c^2+4c+1)/2<0$. In the minus case, $H>0$ implies $c>3/4$. Conversely, when $H=c^3+c^2-1>0$ the real comparison exists. The upper bound is strict by $(1+K)/2-H=(1-c)(3-2c^2)/2>0$. If the total angle is at most $\pi/2$, the infimum of the product over acute legs with that total is $K$, and $H-K=(1-c)(3c-1)(c+1)>0$. For total angle above $\pi/2$ the infimum is zero. A spherical right triangle with the resulting leg angles can be mounted between the same endpoints.
+
+If both leg cosines are rational, their squared sum and difference give two rational squares:
+$$
+\begin{aligned}
+(\cos P+\cos Q)^2&=[(1+c)(2c-1)]^2[1-2(1-c)^2],\\
+(\cos P-\cos Q)^2&=[(1-c)(2c+1)]^2[3-2c^2].
+\end{aligned}
+$$
+Indeed $\cos(P-Q)=2H-K$. Write $c=u/D$ in lowest terms. There must be integer squares $m^2=D^2-2(D-u)^2$ and $n^2=3D^2-2u^2$. An even $D$ gives $m^2\equiv2\pmod 4$, impossible. For odd $D$, $m,n$ are odd and positive, and $r=(n+m)/2$ and $s=(n-m)/2$ give $rs=D(D-u)$. Put $x=1-c\in(0,1/4)$. Then $m/D=\sqrt{1-2x^2}\ge1-2x^2$ and $n/D=\sqrt{1+4x-2x^2}>1+x$, so $D<r<2D$ and $0<s<D$. For an odd prime divisor $p$ of $D$, the congruence $m^2\equiv-2u^2\pmod p$ implies the stated residue condition. Moreover $p$ cannot divide both $r,s$, which would force $p\mid m$. If $D=p^k$, all $k$ factors of $p$ must divide one of $r,s$, contradicting their strict ranges.
+
+The same two square equations constrain composite denominators. Put $h=D-u$. Then $r,s$ are coprime. A common odd prime would divide both $m,n$ and hence $Dh$, although $m^2=D^2-2h^2$ is nonzero modulo any such prime by $\gcd(D,h)=1$. They cannot both be even since $m,n$ are odd and $r+s=n$. With $m<D$, $n<D+2h$ one has $0<r-D<h$, and $rs=Dh$ gives $0<s<h$. Therefore $D$ factors as the coprime product $\gcd(D,r)\gcd(D,s)$, with both factors strictly between one and $h$. Each divides $r-D$ or $s$, respectively. In particular $h^2>D$ and every full prime-power divisor of $D$ is smaller than $h<D/4$. This also excludes $D=3p^k$ for primes $p\ne3$.
+
+For a rational $c$ in the real admissible interval the exact all-rational criterion is that $1-c^2$ be a sum of two rational squares and both displayed square factors be rational squares. Necessity of the carrier condition follows by taking the rational orthogonal reflection that moves the middle vertex to $e_1$. Conversely choose $C=(c,y,z)$ from the carrier condition and construct the three-leg route with the minus sign. The two other squares give rational acute leg cosines $a=\cos P$, $b=\cos Q$. A rational one-turn joint is
+$$
+X=\frac{(a-Hb)A+(b-Ha)D+(H-K)(A\times D)}{1-H^2}.
+$$
+The first two terms give the desired endpoint dot products. The Gram determinant is $(1-a^2)(1-b^2)=(H-K)^2$, so the perpendicular component makes $X$ unit. With $1-c=2t/(1+2t^2)$ the simultaneous square test becomes $y^2=4t^4+16t^3-4t^2+8t+1$. The remaining carrier requirement is that $t(2t^2-t+1)$ be a sum of two rational squares. For $t=A'/B'>0$ in lowest terms this means that $A'$, $B'$, and $2A'^2-A'B'+B'^2$ are each sums of two integer squares, since the three factors have no shared odd prime. In particular $A'\not\equiv2B'\pmod7$. Otherwise the identity $4(2A'^2-A'B'+B'^2)=(2B'-A')^2+7A'^2$ would force an odd valuation at seven.
+
+The exact integer replay checks the two-turn construction and the single-shell classification for seven primes.
+
+~~~sh
+python3 books/omega-unification/replay/prime-power-waist-turns.py
+~~~
+
+## Exact rational waist corrections at the sharp geometric tolerance {#ou-rational-waist-sharp-equalization}
+
+`ARGUED` Take two rational vertex paths on the actual round waist with the same endpoints and equal angular length $S<\pi$. Each leg is acute and each interior join is right. Use the same rational short closing arc to register their signed based returns. Suppose the relative spin is $W=\cos\theta+u\sin\theta$, with $0\le\theta<\pi/2$ and positively registered scalar part. Then the exact smallest maximum principal rotation angle needed in two rational correcting returns that equalize the signed outputs is $\theta$. The correcting returns can have identical physical lengths and adjacent-overlap clocks. [Actual waist and its right turns](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+To see the arithmetic, at a rational corner $B$ the neighboring tangent projections are $A-(A\cdot B)B$ and $C-(C\cdot B)B$. The second is a rational multiple of the cross product of $B$ with the first, because these are nonzero rational vectors along the same line. Their lengths are the corresponding positive sines. Hence along each path all sines have rational ratios. All half-angle tangents are rational multiples of a common $r$ with $r^2\in\mathbb Q$. In the factors $1+i\tan(\theta_j/2)$ the product has rational real part because every even power of $r$ is rational. Multiplying that real part by $\prod_j\cos(\theta_j/2)$ gives $\cos(S/2)$.
+
+Each unnormalized leg spin $1+\overline{N_{j+1}}N_j$ has norm squared $(2\cos(\theta_j/2))^2$. Thus its path norm product times a nonzero rational square equals $\cos^2(S/2)$. The two path products are in the same rational square class, and the common closing factor preserves this equality. For rational closed numerators $A_0,B_0$, the denominator $\sqrt{N(A_0)N(B_0)}$ in $W=\bar A_0 B_0/\sqrt{N(A_0)N(B_0)}$ is rational. The meridian vector is parallel along the totally geodesic waist, and in the registered tangent coordinates it is rational. Both returns fix it, so $u$ can be chosen as a signed rational unit meridian. It follows that $\tan(\theta/2)=\sin\theta/(1+\cos\theta)$ is rational.
+
+For $\theta>0$ choose positive rationals $a,b<1$ with $ab=\tan(\theta/2)$. In mounted unit normal coordinates $1,j,k$ take $U=c_a+s_a j$, $V=c_b+s_b k$ with $c_a=(1-a^2)/(1+a^2)$ and $s_a=2a/(1+a^2)$, and the corresponding $b$ formulas. Choose the orientation so $jk=u$. These are rational waist vertices and all overlaps are positive. The triangle $1\to U\to V\to1$ has unnormalized spin $2[(1+c_a)(1+c_b)+s_a s_b u]$. Its signed unit spin is $h=\exp(u\theta/2)$ because the axial to scalar ratio is $ab$. The reverse triangle gives $h^{-1}$ with precisely the same length and adjacent clock. Prepending them gives adjusted relative spin $h^{-1}Wh^{-1}=1$. At the same constant physical speed the adjusted paths retain the common coordinate and proper times. When $\theta=0$ the corrections can be empty.
+
+The initial relative tangent rotation has principal angle $2\theta$. Two corrections of angle at most $r$ can decrease it by at most $2r$ by the triangle inequality for the invariant distance on $\mathrm{SO}(3)$. Thus the exact rational construction attains the lower bound. The published matched waist example with half-angle tangents $(1/18,1/21,11/24)$ and $(1/3,3/14)$ gives $W=(220+21u)/221$ in one mounting. The replay checks exact equal angular lengths and rational equality after corrections with $a=1/4$, $b=4/21$.
+
+At total angle $S=\pi$ the cosine condition has a genuine obstruction even with common rational endpoints. For a rational unit vertex $A$ and rational perpendicular tangent $V$ of squared norm $d$, a half-angle tangent $a\sqrt d$ gives next vertex $B=cA+kV$, where $c=(1-da^2)/(1+da^2)$ and $k=2a/(1+da^2)$. The forward tangent at $B$ of squared norm $d$ is $cV-dkA$. Use either signed cross product with $B$ to turn right. Starting at $(1,0,0)$, take $(d,V,a_1,a_2,a_3)=(2,(0,1,1),1/4,1/2,1/2)$ and $(5,(0,1,2),1/5,2/5,1/5)$, choosing the negative then positive cross signs. All legs are acute. Each total is $\pi$ because $d(a_1a_2+a_1a_3+a_2a_3)=1$ and the half-angle product is positive imaginary. The final normals are $(-41,64,28)/81$ and $(-41,68,16)/81$. The rational rotation about the starting axis with cosine $60/61$ and sine $11/61$ aligns them. Subdivide their common minor return into rational positive-overlap legs. The two forward norm products are $2(32/9)^2$ and $5(20/9)^2$, and the common return changes them by the same factor. Their signed or tangent outputs cannot be equalized by rational corrections of equal norm square class. This boundary example uses two right turns in each route.
+
+~~~sh
+python3 books/omega-unification/replay/rational-waist-sharp-equalization.py
+~~~

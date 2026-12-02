@@ -34,6 +34,75 @@ Add a continuous modulator to the detector and use a prime $p$ to preset its dir
 
 To read both wires at the same physical station, fix the first instrument at the past pole of the outgoing half-arm. Let the prime $2$ wire measure the ray targets $\pm r$ and the prime $3$ wire measure the flag targets $\pm f$. At each station both preset angles decrease by the same horizontal phase $s\in[0,\alpha]$. The presets that hit both targets exactly form four diagonal segments on the torus of angle pairs, so their density among positive zeros is zero. Allow an angular error of $\varepsilon$ radians on each wire. Widening each segment in both coordinates sweeps out area $4\varepsilon(\alpha+\varepsilon)$. Until the four regions first touch, the density of zeros admitting a common station is $16\varepsilon(\alpha+\varepsilon)/\pi^2$. The formula also holds at first contact, $\varepsilon=(\pi-2r-\alpha)/2$. With a $1^\circ$ tolerance the limiting proportion is approximately $1.351\%$. Of the first $1024$ positive zeros, $16$ qualify. Zero number $898$ requires the least angular tolerance, about $0.00978^\circ$. [Common-station area and the finite zero count](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
 
+### Two right turns on a prime norm shell {#ou-prime-half-shell-two-right-turns}
+
+`ARGUED` Take integral quaternions $Q_0,Q_1,Q_2,Q_3$ of common squared norm $N=2p$, with $p$ an odd prime. Choose lifts so that the three short leg overlap numerators $m=Q_0\cdot Q_1$, $n=Q_1\cdot Q_2$ and $r=Q_2\cdot Q_3$ lie in $(0,N)$. Suppose the route has a right angle at both internal vertices. Its total logarithmic time cannot equal that of the direct projective arc between its endpoints. The claim applies to arbitrary selected integral endpoint arcs on the shell, including routes obtained from the native gates of *Quantum Geometry* §38.18.
+
+The two tangent orthogonality equations are $N(Q_0\cdot Q_2)=mn$ and $N(Q_1\cdot Q_3)=nr$. Let $k=Q_0\cdot Q_3$. Equal times would give $mnr=N^2|k|$. At least two of $m,n,r$ must equal $p$, the only positive multiple of $p$ below $N$. If $n=p$, the corner equations force both outer numerators even, which contradicts that requirement. Therefore $m=r=p$ and $n=4|k|$. Put $u=n/2$, an even integer strictly between $0$ and $p$, and set $b=u/p$, $d=k/N$.
+
+Eliminate the middle pair from the Gram matrix of the normalized vectors. That pair has Gram determinant $B=1-b^2$. The two outer residuals perpendicular to it have squared lengths $3/4$ and inner product $d-b/4$. The full Gram determinant is
+
+$$
+B\left[\frac9{16}-(d-b/4)^2\right].
+$$
+
+It is positive since $|d|=b/4<1/4$. It equals $(\det[Q_0,Q_1,Q_2,Q_3]/N^2)^2$, which is a rational square.
+
+For $d=b/4$, the determinant makes $B$ a rational square. Left multiplying by $\overline Q_1$ and dividing by $N$ puts the junction at the unit quaternion and its two tangent residuals in rational imaginary space. The residuals are orthogonal and have squared lengths $3/4,B$. Normalize the residual of squared length $B$ and send it to a coordinate axis by a rational reflection. Its perpendicular vector would express $3/4$ as a sum of two rational squares. The valuation at $3$ of a nonzero sum of two rational squares is even, which excludes this case.
+
+For $d=-b/4$, the determinant requires $(p^2-u^2)(9p^2-4u^2)$ to be a square. The positive factors have greatest common divisor dividing $5$, since subtracting four times the first from the second gives $5p^2$ and $p$ is prime to the first. Their common squarefree part is $1$ or $5$. If it is $5$, write the factors as $5w^2,5z^2$. Then $(z-2w)(z+2w)=p^2$. The distinct positive factors are $1,p^2$, giving $w=(p^2-1)/4>p/\sqrt5$, a contradiction to $5w^2=p^2-u^2$.
+
+For common squarefree part $1$, write $p^2=u^2+w^2$ and $9p^2=4u^2+z^2$. Reducing the second equation modulo three forces $3\mid u,z$. Dividing it by nine gives another primitive Pythagorean triple of hypotenuse $p$, now with even leg $2u/3$. Both triples are primitive because their positive even legs are below the prime $p$. A prime hypotenuse has a unique even leg in a primitive Pythagorean triple. The relatively prime conjugate Gaussian factors of the squared hypotenuse are associates of the squares of the two conjugate Gaussian primes over $p$. Hence $u=2u/3$, contrary to $u>0$.
+
+Selected endpoint arcs can match on a composite norm shell. At squared norm $450$, take
+
+$$
+Q_0=(-1,11,18,2),\quad Q_1=(1,5,10,18),\quad
+Q_2=(-6,10,5,17),\quad Q_3=(-2,-2,-9,19).
+$$
+
+The leg numerators are $270,400,270$, both skip-one numerators are $240$, and the direct numerator is $-144$. Both turns are right and the product of the three leg overlaps equals $8/25$, the absolute direct overlap. If an actual zero catalogue selects shells or preparations, its use of the critical line retains the classical RH premise. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+## Which symmetries appear exactly at a right angle? {#ou-native-projective-orthogonal-jump}
+
+`ARGUED` For two ordered unoriented input lines, arriving at a right angle can change which rational rotations the observation identifies. Take the lines through $A=(1,-1,1)$ and $B_t=(1,-1,-2)+tA$, with rational $t$. At every $t\ne0$ their only nonidentity stabilizer is the native half-turn about $(1,1,0)$, so their readings determine whether an unknown rational rotation is native. At $t=0$ they are perpendicular and both input half-turns stabilize the readings. Their primitive squared norms are three and six. The identity reading now includes a nonnative rotation. Conversely, with $A=(1,-1,0)$ and $B_t=(1,1,-2)+tA$, the common normal has forbidden norm three. Every $t\ne0$ distinguishes all rotations on the native domain. At the right angle the native half-turn about $A$ produces an exact collision. [Projective stabilizer calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
+## How close can a rotation come to changing only one sign? {#ou-native-projective-mixed-sign-tolerance}
+
+`ARGUED` The onset of a sign ambiguity also has an exact angular tolerance. Choose oriented unit representatives $a,b$ with $0<\theta=\angle(a,b)<\pi/2$, and orient their plane so the short turn from $a$ to $b$ is counterclockwise. Minimize over $SO(3,\mathbb R)$ the maximum of the angles from $Ra$ to $a$ and from $Rb$ to $-b$. The smallest possible maximum angular error is $\pi/2-\theta$. The gap between the two input vectors' angular distance and that between the two signed targets is twice this number. A half-turn about the in-plane line halfway between $a$ and the clockwise perpendicular to $b$ realizes the bound. For rational input lines the rational rotations attain this real minimum exactly when $\sin\theta$ is rational. Otherwise their infimum equals the real minimum by density, and the unique real minimizer is irrational. [Stabilizers and optimal mixed-sign error](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
+## How does closing the angle between two oriented inputs change precision? {#ou-native-coalescing-input-power}
+
+`ARGUED` For this and the next three shrinking-angle laws, fix the coordinate frame and take $a=e_1$, $b=(\cos\beta)e_1+(\sin\beta)e_2$. A candidate rotation $Q$ has height $h$ equal to the Euclidean norm of its primitive integer quaternion representative up to sign. Against a target $R$, measure $\max(\|Qa-Ra\|_2,\|Qb-Rb\|_2)$. Hold $R$ fixed and vary $\beta$ with the native height budget $H$. For fixed $\sigma\ge0$, if that angle is $H^{-\sigma}$ radians, the best simultaneous chord error at all sufficiently large budgets has power
+$$
+             H^{-\min(2,(4+\sigma)/3)+o(1)}
+$$
+for Haar-almost every target. Fixed orthogonal inputs retain full-frame precision, of power $4/3$. An opening $H^{-1}$ gives power $5/3$. Once the opening is $H^{-2}$ or smaller, the power reaches the single-axis value $2$. For any fixed angle $\beta>0$ between the inputs, the factor comparing their maximum chord error to the full-frame operator chord is bounded below sharply by $\sin(\beta/2)$, taking $0<\beta\le\pi/2$. The proof for changing openings counts pairs of nearby integer spins through one complex determinant and one real determinant, then uses norm-prime rotations to bound the missed Haar measure. [Power law](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332411438) · [Angular volume and distortion](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332247965)
+
+## How large is the set of exceptionally well approximated targets? {#ou-native-coalescing-input-dimension}
+
+`ARGUED` Fix $\sigma\ge0$ in the coordinate frame above. Measure Hausdorff dimension in the ordinary rotation-angle metric. At each candidate's own height $h$, take the two inputs at opening $h^{-\sigma}$ and require the maximum two-input chord error $<h^{-\tau}$ infinitely often, with $\tau>0$. Put $v=\max(0,\tau-\sigma)$. The Hausdorff dimension of the target set is $\min(3,4/v,1+(4-v)/\tau)$, with $4/0=+\infty$, for both native and unrestricted rational candidates. Locally the first-axis reading supplies two coordinates of width $h^{-\tau}$; the residual rotation phase supplies the third coordinate, with width of power $h^{-v}$. [Dimension and rectangular mass transference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
+
+## What happens at the critical inverse-square opening? {#ou-native-critical-opening-log-laws}
+
+`ARGUED` At the inverse-square opening, two logarithmic thresholds distinguish what is counted at a single budget from what a target can attain at infinitely many heights. Let $\beta(h)=h^{-2}(\log h)^b$. Set $\delta=1/2$ for native gates and $\delta=0$ for unrestricted rational rotations. If the opening is chosen at each candidate's own height $h$, then for Haar-almost every target the pair of oriented readings attains maximum chord error $<h^{-2}(\log h)^{-a}$ infinitely often exactly when
+$$
+ a\le\min\left(\frac{1-\delta}{2},\frac{1-\delta-b}{3}\right).
+$$
+If both axes are fixed at the final budget $H$ while considering all candidates of height at most $H$, every fixed quantile of the best error between probability zero and one has order $H^{-2}(\log H)^g$, where $g=\max(\delta/2,(\delta+b)/3)$. In particular for the opening $h^{-2}$, the infinitely-many-hits endpoint is $a=1/6$ for native rotations and $a=1/3$ unrestricted. At a single budget the corresponding quantile powers of $\log H$ are $1/4$ and zero. [Critical logarithmic transition](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332523828)
+
+## How do logarithms distinguish the two gates before the critical opening? {#ou-native-slow-opening-log-law}
+
+`ARGUED` Fix $0\le\sigma<2$ and take opening $h^{-\sigma}$ at each candidate’s own primitive spin height $h$. For Haar-almost every target rotation, a maximum two-axis chord error below $h^{-(4+\sigma)/3}(\log h)^{-a}$ occurs infinitely often exactly for $a\le1/6$ with native gates and $a\le1/3$ with unrestricted rational gates. When one common opening $H^{-\sigma}$ and one target are used for both gates at budget $H$, the logarithm of the ratio of their best errors divided by $\log\log H$ tends to $1/6$ in probability. [Shrinking-angle logarithmic law](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332564496)
+
+## How does Dirichlet zero location select an allowed prime shell? {#ou-native-grh-progression-shell}
+
+`ARGUED` The hosted Dirichlet zero-location input allows a prime shell to be chosen in a specified arithmetic progression. Put $X=3H^2/4$ and $Y=H^2/4$. If $q$ is divisible by four, $a\bmod q$ is a reduced class with $a\equiv1\bmod4$, and $X\ge(23\varphi(q)\log q)^2,\ Y\ge\varphi(q)(\log X+8)\sqrt X$, the short-interval theorem of Dudek, Grenié and Molteni supplies a prime $H^2/2<p<H^2$ in that class. The shell consists of primitive integer spins of Euclidean height $\sqrt p$. Its $4(p+1)$ native rotations give exactly $2p$ different oriented images of the first coordinate vector $e_1$. For example $H=1000,q=20,a=1$ permits $p=500041$, with $2000168$ rotations and $1000082$ directions. The pinned official Mathlib backend records `Classical.choice`, `Quot.sound` and `propext` for `LFunction_eq_zero_re_of_isPrimitive`. It places zeros with real part strictly between zero and one on the critical line for primitive characters at every positive conductor. [Pinned Lean theorem](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L26) · [Axiom record](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [Short-interval theorem](https://arxiv.org/abs/1606.08616)
+
+## Which angular precision is available on the chosen shell? {#ou-native-prime-shell-two-readings}
+
+`ARGUED` For two oriented inputs separated by $\beta\in[0,\pi/2]$ and a target drawn from Haar probability on $SO(3)$, the quantile at each fixed probability in $(0,1)$ of the best maximum chord error on this single shell is comparable to $\max(p^{-1/2},(\sin\beta/p)^{1/3})$, with absolute comparison factors for each fixed quantile. The short-interval prime theorem supplies the shell. The Parzanchevski–Sarnak Ramanujan estimate for the normalized shell Hecke operator and the volume of a two-reading ball control angular coverage. [Hecke normalization](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057) The imported Lean result supplies zero location in the critical strip for primitive Dirichlet characters of every conductor. The shell-selection and resolution arguments use the published analytic theorems. [Progression conditions, shell and quantiles](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
 ## At which total leg lengths does exchanging the orders preserve the native gate dictionary? {#ou-small-arc-native-observers}
 
 The proper frame preserves all 64 native gate addresses at total leg lengths $L=\pi/4$ and $L=\pi/2$. [Classification and exceptional splits](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
