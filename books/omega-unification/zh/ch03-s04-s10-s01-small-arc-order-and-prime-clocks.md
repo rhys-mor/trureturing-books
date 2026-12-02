@@ -259,6 +259,14 @@ $$
 
 以左端点为基数，右端点比它高约百万分之 2.2511。若用 $L$、$U$ 分别表示上述下端点与上端点，则 $2/(C_5U)\le\lim_{X\to\infty} Xd_5(X)\le2/(C_5L)$。[精确宽度、高度极限与整数计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [约去配对与最大权反链的证明](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
 
+高度上限增大时，有限实验以多快的速度接近极限规律？令 $W_b(X)=W(D_X)$、$K_b=C_b\kappa_b$、$Q=\sqrt{\log X\,\log\log X/2}$。对每个固定的 $b$ 以及一切充分大的实数 $X$，
+
+$$
+W_b(X)/X=K_b+O_b(e^{-Q}),\qquad Xd_b(X)=2/K_b+O_b(e^{-Q}).
+$$
+
+让素数截点随 $X$ 增大而调整即可得到这个误差界。宽度误差能否节省一个固定幂次仍未确定。[定量收敛与边界算例](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-rate-proof)
+
 ## 对高度计数作指数平滑后，还能读出哪些项？ {#ou-hurwitz-height-heat}
 
 `MODEL / ARGUED` 继续取基准素数 5。允许的 $n$ 无平方因子，各素因子均模 $4$ 余 $1$ 且异于 5，权重为 $a(n)=2^{\omega(n)}$，包括 $a(1)=1$，其余正整数的权重为零。把高度 $5n$ 的硬截断 $5n\le5X$ 换成指数衰减权重 $e^{-n/X}$。记 $C_5$ 为硬截断计数的主项系数，则对每个 $\varepsilon>0$，平滑和满足
