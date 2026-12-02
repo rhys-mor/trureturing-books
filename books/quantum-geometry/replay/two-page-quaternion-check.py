@@ -864,7 +864,7 @@ def cubic_scale_cover(frames, kappa, thresholds, face, sign):
     return visited, smallest_margin
 
 
-def cubic_radial_cover(frames, kappa, thresholds, face, sign):
+def cubic_radial_cover(frames, kappa, thresholds, face, sign, *, polar_window):
     """Enclose all possible nonnegative radii on each closed angular box."""
     side = 2**17
     stack = [((0, side),)*2]
@@ -876,6 +876,8 @@ def cubic_radial_cover(frames, kappa, thresholds, face, sign):
         box = stack.pop()
         visited += 1
         assert visited <= 10000, ("cubic radial box budget", face, sign, box)
+        if face == 2 and max(hi for _, hi in box) <= side*polar_window:
+            continue
         x, y = (Interval.rational(Fraction(lo, side), Fraction(hi, side)) for lo, hi in box)
         direction = cube_direction(face, sign, x, y)
         lower_bound, upper_bound = 0, None
@@ -1063,38 +1065,94 @@ def certify_sharper_cubic_family(u):
         ((-285, -852, 366), (7797, -4485, -4369)),
         ((-502, -123, 867), (7142, -6196, 3256)),
     )
-    thresholds = (Fraction(9, 4), Fraction(9, 4), Fraction(41, 20), Fraction(41, 20))
     frames = tuple(eight_critical_frames(seeds, rescale=True))
     counts, margins = certify_eight_critical_pages(u, frames)
     assert sum(map(sum, counts)) == 68794
     assert margins == [209876362, 103278330]
 
     kappa = (1-u.square())/(5-u.square())
-    results = cubic_chart_results(cubic_radial_cover, frames, kappa, thresholds)
-    counts, gaps, curvatures = zip(*results)
-    assert sum(counts) == 3208 and min(gaps) == 34483725 and min(curvatures) > 0
-    print(f"Sharper cubic angular cover: {sum(counts)} boxes ({list(counts)}).")
-    print(f"Sharper cubic minimum discriminant or radial-gap margin: {min(gaps)}/{SCALE}.")
-    print(f"Sharper cubic minimum joint projection and negative quadratic margin: "
-          f"{min(curvatures)}/{SCALE}.")
+    axis, roll, normal = frames[4]
+    matrix = [[normal[i]*normal[j]-roll[i]*roll[j]-kappa*axis[i]*axis[j]
+               for j in range(3)] for i in range(3)]
+    T_star = axis[2].square()/(-4*matrix[2][2])
+    z_star = axis[2]/(-2*matrix[2][2])
 
-    maximum, witness, caps = certify_cubic_linear_programs(seeds, thresholds)
-    assert maximum == Fraction(3053, 205)
-    assert witness == (Fraction(61, 105605), Fraction(-43, 2460), Fraction(19, 42242))
-    assert caps == (Fraction(9, 4), Fraction(-1195421, 422420),
-                    Fraction(41, 20), Fraction(-124197, 84484))
-    print(f"Sharper cubic LP witness: {tuple(map(str, witness))}.")
-    print(f"Sharper cubic LP cap values: {tuple(map(str, caps))}.")
+    # The two positive polar projections belong to pages 0 and 3.
+    window = Fraction(1, 8)
+    transverse = Interval.rational(-window, window)
+    assert dot(axis, (transverse, transverse, 1)).lo > 0
+    assert dot(frames[7][0], (transverse, transverse, 1)).lo > 0
+    discriminant_form = [[axis[i]*axis[j]+4*T_star*matrix[i][j] for j in range(3)]
+                         for i in range(3)]
+    exx, exy, exz = discriminant_form[0]
+    _, eyy, eyz = discriminant_form[1]
+    slope = exz/eyz
+    polar_curvature = exx-2*slope*exy+slope.square()*eyy
+    cross = exy-slope*eyy
+    assert polar_curvature.hi < Fraction('-2.18')*SCALE
+    assert max(-slope.lo, slope.hi) < Fraction('.018')*SCALE
+    assert eyz.lo > Fraction('4.39')*SCALE
+    assert 0 < cross.lo <= cross.hi < Fraction('7.03')*SCALE
+    assert eyy.hi < Fraction('1.85')*SCALE
+    assert window*(2*Fraction('7.03')+Fraction('1.85')*(1+Fraction('.018'))) \
+        < 2*Fraction('4.39')
 
-    centered, shifted = (axis for axis, _ in seeds)
-    assert (dot(centered, centered), dot(shifted, shifted)) == (941085, 1018822)
-    norm_ratio = Interval.rational(Fraction(dot(shifted, shifted), dot(centered, centered))).sqrt()
-    coefficient = cubic_radius_coefficient(u, 1, maximum, norm_ratio)
-    assert 1084557629198501 <= coefficient.lo <= coefficient.hi <= 1084557629201899
-    assert coefficient.hi < Fraction("10.846")*SCALE
-    print(f"Sharper cubic coefficient enclosure: [{coefficient.lo}, {coefficient.hi}]/{SCALE}.")
-    balanced = coefficient / 2
-    assert balanced.hi < Fraction("5.423") * SCALE
+    threshold = Interval.rational(Fraction(213, 100))
+    assert threshold.hi < T_star.lo
+    angular = [cubic_radial_cover(frames, kappa, (threshold,)*4, face, sign,
+                                 polar_window=window)
+               for face in range(3) for sign in (1, -1)]
+    visited, gaps, curvatures = zip(*angular)
+    assert visited == (193, 11, 183, 57, 277, 75)
+    assert min(gaps) > 0 and min(curvatures) > 0
+    print(f"Nonpolar cubic cover: {sum(visited)} boxes ({list(visited)}).")
+    print(f"Nonpolar radial and joint curvature lower bounds: "
+          f"{[min(gaps), min(curvatures)]}/{SCALE}.")
+
+    # A turn with a single positive shifted projection bounds each signed shift.
+    trial = tuple(Interval.rational(Fraction(x, 1000)) for x in (-360, -1540, 11))
+    strip = (Interval.of(0), Interval.rational(Fraction(-1, 10), Fraction(1, 10)), z_star)
+    for i, frame in enumerate(frames):
+        c = dot(frame[0], trial)
+        if i in (0, 2, 4):
+            target = Fraction(43, 25) if i == 4 else 0
+            assert c.lo > 0 and (c+cubic_weak_form(frame, trial, kappa, c)).lo > target*SCALE
+        else:
+            assert c.hi < 0
+        c = dot(frame[0], strip)
+        if i in (0, 3):
+            assert c.lo > 0 and (c+cubic_weak_form(frame, strip, kappa, c)).lo > 10*SCALE
+        elif i in (4, 7):
+            assert c.lo > 0
+        else:
+            assert c.hi < 0
+
+    # Opposite polar pages have equal quadratic term on the strip.
+    derivative = axis[1]+2*matrix[1][2]*z_star
+    assert derivative.lo > Fraction('5.1')*SCALE and matrix[1][1].lo > 0
+    floor, upper = Fraction(17, 10), Fraction(533, 250)
+    assert T_star.hi < upper*SCALE
+    assert (upper-floor)/Fraction('5.1') < Fraction(1, 10)
+
+    maximum, witness, caps = certify_cubic_linear_programs(seeds, (1,)*4)
+    assert maximum == Fraction(284, 41)
+    assert witness == (0, Fraction(-1, 123), 0) and caps == (1, -1, 1, -1)
+    centered, shifted = (seed[0] for seed in seeds)
+    v = Fraction(-centered[0], centered[2])
+    denominator = shifted[0]+shifted[2]*v
+    multiplier = (-shifted[0]+shifted[2]*v)/denominator
+    assert denominator > 0 and 2*abs(centered[0])/denominator < maximum
+    assert multiplier > 1 and multiplier*(upper-floor) < upper+floor
+
+    norm_squared = dot(centered, centered), dot(shifted, shifted)
+    assert norm_squared == (941085, 1018822)
+    norm_ratio = Interval.rational(Fraction(norm_squared[1], norm_squared[0])).sqrt()
+    coefficient = cubic_radius_coefficient(u, T_star, maximum, norm_ratio)
+    balanced = coefficient/2
+    assert 1075259828132165 <= coefficient.lo <= coefficient.hi <= 1075259828137146
+    assert 537629914066082 <= balanced.lo <= balanced.hi <= 537629914068573
+    print(f"Optimal shift threshold enclosure: [{T_star.lo}, {T_star.hi}]/{SCALE}.")
+    print(f"Optimal centered coefficient enclosure: [{coefficient.lo}, {coefficient.hi}]/{SCALE}.")
     print(f"Balanced cubic coefficient enclosure: [{balanced.lo}, {balanced.hi}]/{SCALE}.")
 
 

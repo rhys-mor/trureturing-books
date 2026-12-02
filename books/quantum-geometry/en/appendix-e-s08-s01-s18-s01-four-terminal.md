@@ -218,15 +218,21 @@ To obtain a semialgebraic arc, record the graph of the exact-defect book data, $
 
 Across all allocations, the optimized eight-page exponent satisfies $3\le p_8\le11/3$. [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 
-## The cubic coefficient of an asymmetric four-terminal book {#four-terminal-cubic-coefficient}
+## The cubic coefficient for two fixed frame orbits {#four-terminal-cubic-coefficient}
 
-**Manual derivation.** For every sufficiently small $\delta=e_b-e>0$, the exact-defect eight-page book below has four terminal pages. Its free radius $R(e)$ satisfies $r(e)-R(e)=C\delta^3+o(\delta^3)$ with $10.84557629198501\le C\le10.84557629201899$. Balancing the two endpoint gains by a further cubic shift of the first orbit gives
+Keep the first four pages exactly centered at the pinned endpoint. For the frames below, the minimum of $\liminf_{e\uparrow e_b}(r(e)-R(e))/\delta^3$ over four independent signed axial shifts of the second orbit tending to zero is $C_0$. A common third-order shift of the first orbit then gives a physical eight-page book with exactly half the coefficient. For this last family,
 
 $$
- \limsup_{e\uparrow e_b}\frac{r(e)-M_8(e)}{(e_b-e)^3}\le C/2<5.423 .
+\begin{aligned}
+ r(e)-R(e)&=\frac{C_0}{2}\delta^3+o(\delta^3),\\
+ 10.75259828132165 &\le C_0\le10.75259828137146,\\
+ 5.37629914066082 &\le \frac{C_0}{2}\le5.37629914068573,\\
+ \limsup_{e\uparrow e_b}\frac{r(e)-M_8(e)}{\delta^3}
+    &\le \frac{C_0}{2}.
+\end{aligned}
 $$
 
-Measure angles in radians and write $\tau=\cos e-\cos e_b$, $k=\cos e$, $K=\cos(e/2)$ and $H=\sin(e/2)$. Let $u=u(e)$ be the positive root of $1-2(u/K)^2=u$, so $r(e)=\arccos u$. Put $j=u/K$ and $h=\sqrt{1-j^2}$. A subscript $b$ denotes evaluation at $e_b$. The critical height $u_b$ is the unique root of $2u_b^3-5u_b^2-2u_b+1=0$ in $(0,1)$, bracketed below by the rational endpoints $0.30089628493153$ and $0.30089628493154$.
+Measure angles in radians and write $\delta=e_b-e$, $\tau=\cos e-\cos e_b$, $s=\tau/\sin e_b=\delta+O(\delta^2)$, $k=\cos e$, $K=\cos(e/2)$ and $H=\sin(e/2)$. Let $u$ be the positive root of $1-2(u/K)^2=u$, so $r(e)=\arccos u$. Put $j=u/K$ and $h=\sqrt{1-j^2}$. A subscript $b$ denotes evaluation at $e_b$. The critical height $u_b$ is the unique root of $2u_b^3-5u_b^2-2u_b+1=0$ in $(0,1)$, bracketed by $0.30089628493153$ and $0.30089628493154$.
 
 ### Frames and exact face defects
 
@@ -253,14 +259,33 @@ $$
 \end{aligned}
 $$
 
-The centered orbit has thresholds $T_i=0$. On the shifted orbit take $(T_0,T_1,T_2,T_3)=(9/4,9/4,41/20,41/20)$. For both orbits set
+On the unmasked second frame, use subscripts $x,y,z$ for the three coordinates in order. Define the weak quadratic form matrix and the polar threshold.
 
 $$
- \tan(\sigma_i/2)=\frac{\mu^2}{\beta\lambda}T_i
-                 \left(\frac{\tau}{\sin e_b}\right)^2 .
+\begin{aligned}
+ M&=NN^{\mathsf T}-bb^{\mathsf T}-\kappa aa^{\mathsf T},\\
+ T_*&=\frac{a_z^2}{-4M_{zz}},\\
+ z_*&=\frac{a_z}{-2M_{zz}}.
+\end{aligned}
 $$
 
-Thus $\sigma_i=2\mu^2T_i\delta^2/(\beta\lambda)+O(\delta^3)$. For the page mean norm $m$ put
+The outward replay verifies $M_{zz}<0$ and
+
+$$
+ 2.13156827101264\le T_*\le2.13156827101578,\qquad 4.96<z_*<4.97.
+$$ Fix $t\ge0$. On every page set the half-angle of its axial shift by
+
+$$
+ \tan(\sigma_i/2)=
+ \begin{cases}
+  (t/\lambda)s^3 & \text{on the first orbit},\\\
+  (\mu^2/(\beta\lambda))s^2(T_*+\sqrt{s}) & \text{on the second orbit}.
+ \end{cases}
+$$
+
+Here $t=0$ gives the exactly centered family. The positive $\sqrt{s}$ correction makes the polar exclusion strict and leaves the limiting quadratic shift amplitude equal to $T_*$.
+
+For the page mean norm $m$ put
 
 $$
 \begin{aligned}
@@ -279,7 +304,7 @@ $$
 \end{aligned}
 $$
 
-Choose $m$ near $K$ by the equation $(2m^2-1)\cos\sigma_i+2mb_mD\sin\sigma_i=k$. At $\sigma_i=0$ its left side has $m$ derivative $4K>0$. The unique nearby root satisfies $m=K-H_bh_b\sigma_i/2+O(\delta\sigma_i+\sigma_i^2)$, since $D_b=h_b$. The two within-pair face cosines equal the left side of the equation, and the two cross-face cosines equal $-m^2+b_m^2d=k$. Unit spokes and rim gains $QP^{-1},PS^{-1},ST^{-1}$, with inverse gains on reversed edges, give unit-quaternion pages with all four face defects exactly $e$. The half-angle formula expresses $\exp(\sigma_i I_i)$ rationally in $\tan(\sigma_i/2)$. The selected mean root and the resulting gains are semialgebraic in $\tau$. [Page gains and defect conventions](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+Choose $m$ near $K$ by the equation $(2m^2-1)\cos\sigma_i+2mb_mD\sin\sigma_i=k$. At $\sigma_i=0$ its left side has $m$ derivative $4K>0$. The unique nearby root satisfies $m=K-H_bh_b\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$, since $D_b=h_b$. The two within-pair face cosines equal the left side of the equation, and the two cross-face cosines equal $-m^2+b_m^2d=k$. Unit spokes and rim gains $QP^{-1},PS^{-1},ST^{-1}$, with inverse gains on reversed edges, give unit-quaternion pages with all four face defects exactly $e$. The half-angle formula expresses $\exp(\sigma_i I_i)$ rationally in $\tan(\sigma_i/2)$. The selected mean root and the resulting gains are semialgebraic in $\tau$. [Page gains and defect conventions](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
 ### Private fits near the pin
 
@@ -289,15 +314,15 @@ $$
  \cos R(e)=\max_{|W|=1}\min\{\operatorname{Re}W,F_1(W),\ldots,F_8(W)\},
 $$
 
-where the list of eight private fits includes both orbits. At $W=\exp X$ the reference page sees $X_i'=\log(\exp X\exp(\sigma_i I_i))=X-\sigma_i a_i+O(\sigma_i|X|)$. Its height at $X_i'=0$ is the positive root $u_m$ of $1-2(u_m/m)^2=u_m$. The only maximizing pairs are $y=j_m\pm h_mN_i$, $z=-j_m\pm h_mN_i$ with matching signs, where $j_m=u_m/m$ and $h_m=\sqrt{1-j_m^2}$. The opposed means force $\operatorname{Re}y\ge j_m$, $\operatorname{Re}z\le-j_m$, and equality in the mutual cosine bound forces these pairs.
+where the list of eight private fits includes both orbits. At $W=\exp X$ the reference page sees $X_i'=\log(\exp X\exp(\sigma_i I_i))=X-\sigma_i a_i+O(|\sigma_i||X|)$. Its height at $X_i'=0$ is the positive root $u_m$ of $1-2(u_m/m)^2=u_m$. The only maximizing pairs are $y=j_m\pm h_mN_i$, $z=-j_m\pm h_mN_i$ with matching signs, where $j_m=u_m/m$ and $h_m=\sqrt{1-j_m^2}$. The opposed means force $\operatorname{Re}y\ge j_m$, $\operatorname{Re}z\le-j_m$, and equality in the mutual cosine bound forces these pairs.
 
 The four center-score differentials in the private variables are independent. With weights $(j_m/m,j_m/m,j_m/m,j_m/m,1)$ the score sum at the reference pin is $1+2j_m^2-|y-z-2j_m|^2/2$. On the tangent space to the five score equalities, a null Hessian direction would have equal increments of $y,z$ perpendicular to $1,U,V,N_i$, hence both zero. The five weights are strictly positive, so the two nonsingular stationary systems give smooth feasible branches $F_+$ (weak, upper sign) and $F_-$ (strong, lower sign). Compactness sends every nearby maximizing pair to one of the two pinned pairs, and positivity of the multipliers keeps all five constraints active there. Thus the actual nearby private optimum is $\max(F_+,F_-)$. [Stationarity of opposed reference pages](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
-Set $L_i(Z)=a_i\cdot Z$ and $Q_i(Z)=(N_i\cdot Z)^2-(b_i\cdot Z)^2-\kappa L_i(Z)^2$. The reference slopes multiplying $L_i$ are $2b_m(h_mE-j_mD)/(4+m/j_m)$ and $-2b_m(j_mD+h_mE)/(4+m/j_m)$. At zero shift use $(h_mE-j_mD)(h_mE+j_mD)=(u_m+d)/2$, $d=(1+3k)/(1-k)$ and $d u_m/dm=4j_m^2/(m+4j_m)$. Differentiating with $dk/d\delta=2KH$ and $dK/d\delta=H/2$, and using $D_b=h_b$, $E_b=j_b$, $H_bj_b=K_b$, gives the expansion
+Set $L_i(Z)=a_i\cdot Z$ and $Q_i(Z)=(N_i\cdot Z)^2-(b_i\cdot Z)^2-\kappa L_i(Z)^2$. The reference slopes multiplying $L_i$ are $2b_m(h_mE-j_mD)/(4+m/j_m)$ and $-2b_m(j_mD+h_mE)/(4+m/j_m)$. At zero shift use $(h_mE-j_mD)(h_mE+j_mD)=(u_m+d)/2$, $d=(1+3k)/(1-k)$ and $du_m/dm=4j_m^2/(m+4j_m)$. Differentiating with $dk/d\delta=2KH$ and $dK/d\delta=H/2$, and using $D_b=h_b$, $E_b=j_b$, $H_bj_b=K_b$, gives the expansion
 
 $$
 \begin{aligned}
- u_m&=u-\lambda\sigma_i/2+O(\delta\sigma_i+\sigma_i^2),\\
+ u_m&=u-\lambda\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2),\\
  F_+&=u_m+(\mu\delta+O(\delta^2+|\sigma_i|))L_i(X_i')\\
     &\quad+\beta Q_i(X_i')+O((\delta+|\sigma_i|)|X_i'|^2+|X_i'|^3),\\
  F_-&=u_m-(\lambda+O(\delta+|\sigma_i|))L_i(X_i')+O(|X_i'|^2).
@@ -306,104 +331,107 @@ $$
 
 The equatorial second variation gives $\beta[(N_i\cdot X_i')^2-(b_i\cdot X_i')^2]$. In the symmetric frame obtained by left multiplication by $\exp(-X_i'/2)$, reversal of the $N_i$ component of $X_i'$ reflects the points by $\operatorname{diag}(1,-1,-1,1)$ in coordinates $(1,I_i,I_i',N_i)$ and reverses each center pair. Reversal of the $I_i'$ component acts by $\operatorname{diag}(-1,1,-1,1)$ and exchanges the two pairs with order reversed. Both operations preserve the branch sign and eliminate mixed quadratic terms. Along $t=-I_i$, at $e_b$, write $\ell=\sin(|X_i'|/2)$ and $c_0=\cos(|X_i'|/2)$. The pair means in the symmetric frame are $\ell H_bj_bN_i\pm(K_b c_0-\ell H_bh_b)$. The first-order mean equalities and unit constraints make the private derivatives with respect to $\ell$ perpendicular to $1,N_i$. Since $tU=h_b-j_bN_i$ and $tV=-h_b-j_bN_i$, the weighted second coefficient is $-2j_b^2-|\dot y-\dot z|^2/2$. Zero derivatives satisfy the first-order equalities and attain its maximum. The independent private differentials give second-order corrections equalizing the five scores. Dividing by $4(1+4j_b/K_b)$ converts the weighted coefficient in $\ell^2$ to the common coefficient in $|X_i'|^2$, which is $-\beta\kappa$. [Equatorial second variations](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
-At the actual pin $W=1$ the first orbit has zero slack over $u$. The shifted strong branch has slack $\lambda\sigma_i/2+O(\delta\sigma_i+\sigma_i^2)>0$ and exceeds the weak branch. The four shifted slacks have order $2$ in $\tau$ and the other four have order $+\infty$.
+### Which shared endpoints can maximize the height?
 
-### Localization over all shared endpoints
-
-The pin achieves height $u$, so the principal logarithm of every maximizing endpoint satisfies $|X|\le r(e)$. At $e_b$ the shifts vanish. For $0<|X|\le v_0=2\arcsin(1/3)$, the weighted two-column bound excludes a private fit, with interval variable $w=\tan(|X|/2)\in[0,1/\sqrt8]$. For $v_0\le |X|\le r(e_b)$, a page with $h_b(a_i\cdot t)+j_b|b_i\cdot t|>h_b$, where $t=X/|X|$, has smaller pair-mean norm strictly below $u_b$. The outer test uses the threshold at $v_0$, checked on the stated root bracket. Together the covers visit $68{,}794$ boxes, with minimum strict margins $209876362$ and $103278330$ in units of $10^{-14}$ for the outer and inner tests, respectively. The cover includes $r(e_b)$. Compactness and continuity of the private maxima therefore force $X\to0$ along every maximizing sequence. [Inner and outer critical-angle tests](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
-
-Scale any nonzero direction by its largest absolute coordinate. A proper coordinate sign change then puts it in one of six charts $v=(1,x,\pm y),(x,1,\pm y),(x,y,\pm1)$ with $x,y\in[0,1]$. The critical-angle tests use $v/|v|$. The masks preserve inner products and permute the pages within each orbit by bitwise XOR on their indices. One check per chart suffices at the critical angle, where the shifts vanish. In the shifted book, masks $0,1$ fix the threshold vector, so only the two permutations given by masks $0,2$ are needed.
-
-Suppose $X/[(\mu/\beta)\delta]$ tends to a finite nonzero vector. Write the limit as $sv$ with $s>0$ and use the thresholds permuted for its chart. On a page with $c_i=L_i(v)>0$ the strong branch loses order $\delta$. In units of $(\mu^2/\beta)\delta^2$ the weak surplus tends to
+The pin gives height at least $u$, so every maximizing endpoint has principal logarithm $|X|\le r(e)$. At $e_b$ both orbits are unshifted. For $0<|X|\le v_0=2\arcsin(1/3)$, the weighted two-column test excludes a private fit. For $v_0\le v=|X|\le r(e_b)$, the smaller pair-mean norm is below $u_b$ if the page's support $h_b(a_i\cdot X/v)+j_b|b_i\cdot X/v|$ exceeds
 
 $$
- c_i s+q_i s^2-T_i,\qquad q_i=Q_i(v).
+ f(v)=\frac{1-2u_b^2+k_b\cos v}{\sin e_b\sin v}.
 $$
 
-On each closed direction box use only pages whose projection has a strictly positive lower bound. Replace $c_i,q_i$ by rational upper bounds $\bar c_i,\bar q_i$ to bound this polynomial from above for all $s\ge0$. If its discriminant $\Delta_i=\bar c_i^2+4\bar q_iT_i$ is strictly negative, the upper polynomial is everywhere negative. Otherwise nonnegativity requires
+The sign of $f'$ is the sign of $-k_b-(1-2u_b^2)\cos v$, an increasing function on this interval. The replay verifies $f(v_0)<0.8064<0.8065<h_b$, and $f(r(e_b))=h_b$. Thus a strict support bound above $h_b$ suffices on the full closed outer interval. The two tests cover all six direction charts in $68{,}794$ boxes. By continuity and compactness, every maximizing sequence has $X\to0$. [Inner and outer critical-angle tests](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+On the scale $X=(\mu/\beta)\delta x$, let $f_i(x)=L_i(x)+Q_i(x)$. On a bounded annulus, a page whose projection $L_i(x)$ is bounded below by a positive constant loses order $\delta$ on the strong branch. Its weak surplus in units of $(\mu^2/\beta)\delta^2$ is $f_i(x)-T+O(\delta)$, with $T=0$ on the first orbit and $T=T_*+\sqrt{s}$ on the second.
+
+Write $x=\rho v$ with $\rho>0$ and $\max_j|v_j|=1$. Proper sign changes give the six charts $v=(1,p,\pm q),(p,1,\pm q),(p,q,\pm1)$ for $p,q\in[0,1]$. They permute each orbit and preserve its common threshold. Outside the two polar windows $v=(p,q,\pm1)$ with $|p|,|q|\le1/8$, use the smaller thresholds $0$ and $2.13$. For each closed box and each page with a strict positive projection lower bound, round $L_i(v),Q_i(v)$ outward in units of $10^{-14}$ to obtain upper bounds $c,q_0$. They give the upper polynomial $c\rho+q_0\rho^2-T$. A negative discriminant $\Delta=c^2+4q_0T$ excludes that page at all radii. Otherwise nonnegativity requires
 
 $$
 \begin{aligned}
- s&\ge \frac{2T_i}{\bar c_i+\sqrt{\Delta_i}},\\
- s&\le \frac{\bar c_i+\sqrt{\Delta_i}}{-2\bar q_i}
-            &&(\bar q_i<0).
+ \rho&\ge\frac{2T}{c+\sqrt{\Delta}},\\
+ \rho&\le\frac{c+\sqrt{\Delta}}{-2q_0}
+           &&(q_0<0).
 \end{aligned}
 $$
 
-The replay rounds outward in units of $10^{-14}$. It starts from the closed unit square and bisects the longest side, choosing the first coordinate on ties. A box is accepted when a discriminant is strictly negative or the necessary radial intervals of the selected pages have a strictly empty intersection. The six charts and their two threshold patterns use $3{,}208$ boxes, with a minimum certified negative discriminant magnitude or radial separation of $34483725/10^{14}$. Thus at any finite nonzero limit there is a positive-projection page whose two branches both fall below $u$.
+In the nonpolar cover the necessary radial intervals have strictly empty intersection wherever the discriminant test does not already exclude the box. The replay visits $796$ boxes. Either test also certifies a page with a positive projection and a strictly negative quadratic form on that box.
 
-Either acceptance criterion requires a selected page with $\bar q_i<0$. The replay bounds both $c_i$ and $-q_i$ on the same page below by $693503860255/10^{14}$. Normalizing $v$ alters these bounds by at most fixed factors. If $\delta\ll|X|\to0$, the strong linear loss and weak quadratic loss of that page dominate the errors. If $\delta^2\ll|X|\ll\delta$, positive spanning gives a shifted page satisfying $L_i(X)\ge c_1|X|$, where $c_1=\min_j|(A')_j|/(\sqrt3|A'|)>7/100$. The convex hull of the four sign vectors contains the ball of radius $1/\sqrt3$, and scaling its coordinates gives the stated inradius bound. Its strong loss dominates the $O(\delta^2)$ shift, and its weak loss $\lambda\sigma_i/2$ dominates $O(\delta|X|+|X|^2)+o(\delta^2)$. These regimes and the finite nonzero limit of $|X|/\delta$ exhaust the possible subsequences with unbounded $|X|/\delta^2$. Thus every maximizing endpoint satisfies $|X|=O(\delta^2)$.
-
-### Matching cubic bounds
-
-Let $Y$ be any limit of $X/\delta^2$ along maximizing endpoints. Each shifted weak branch is below $u$ by order $\delta^2$. The strong surplus divided by $\delta^2$ tends to $\mu^2T_i/\beta-\lambda L_i(Y)$, so $L_i(Y)\le\mu^2T_i/(\beta\lambda)$. On a centered page with $L_i(Y)>0$, the strong branch loses order $\delta^2$ and the weak surplus divided by $\delta^3$ tends to $\mu L_i(Y)$. If $Y=0$, choose a centered page with nonnegative projection on the actual $X$. Its strong surplus is at most $O(|X|^2)$ and its weak surplus is $o(\delta^3)$.
-
-Write $A_i,A'_i$ for the masked integer axis seeds and set $Z=Y/[(\mu^2/(\beta\lambda))|A'|]$. If $Y\ne0$, the set $J$ of centered pages with positive projection is a nonempty proper subset. To bound the smallest positive integer-axis projection from above, maximize $t$ under
+In the positive polar window, second-orbit pages $0,3$ have strictly positive projections. Set $E=aa^{\mathsf T}+4T_*M$, $d=E_{xz}/E_{yz}$, $w=q+dp$ and use $v=(p,q,1)$. Since $E_{zz}=0$ and mask $3$ negates both transverse coordinates, the forms satisfy
 
 $$
 \begin{aligned}
- A'_i\cdot Z &\le T_i &&(0\le i\le3),\\
- t-A_i\cdot Z &\le0 &&(i\in J),\\
- A_i\cdot Z &\le0 &&(i\notin J).
+ \min_{i\in\{0,3\}}v^{\mathsf T}E_i v
+     &=K_p p^2+2B_p pw+E_{yy}w^2-2E_{yz}|w|,\\
+ K_p&=E_{xx}-2dE_{xy}+d^2E_{yy},\\
+ B_p&=E_{xy}-dE_{yy}.
 \end{aligned}
 $$
 
-Each sign cell has eight constraint rows. The replay enumerates four-row subsets, solves for their intersection by rational elimination and checks feasibility against all rows. It also solves the transposed system for nonnegative weights giving the objective row $(0,0,0,1)$. Equality of the feasible vertex value and the dual bound certifies the cell maximum. The largest of the $14$ maxima is $3053/205$. In the cell $J=\{0,2\}$ the two centered objective rows have dual weights $1/2$, and the two shifted cap rows $0,2$ have weights $142/41$, since
+The outward bounds $K_p<-2.18$, $|B_p|<7.03$, $E_{yy}<1.85$, $E_{yz}>4.39$, and $|d|<0.018$ make this expression nonpositive for $|p|,|q|\le1/8$. Indeed, $|w|\le(1+|d|)/8$ and $2|B_p p|+E_{yy}|w|<2E_{yz}$. For the selected page, $L_i(v)^2+4T_*Q_i(v)\le0$ and its positive projection forces $Q_i(v)$ to be uniformly negative. The maximum of $\rho L_i(v)+\rho^2Q_i(v)$ is then at most $T_*$. The $\sqrt{s}$ correction dominates the uniform $O(\delta)$ error on bounded annuli, including the pole itself. A proper sign change gives the negative polar window.
+
+If $\delta\ll|X|\to0$, the page with positive projection and uniformly negative quadratic form has strong linear and weak quadratic losses. If $\delta^2\ll|X|\ll\delta$, positive spanning by the second orbit supplies a page with $L_i(X)\ge c|X|$ for a fixed $c>0$. Its strong loss dominates the shift, and its weak loss of order $\delta^2$ dominates the turn terms. These cases and the finite nonzero $\delta$-scale limits exhaust the subsequences with unbounded $|X|/\delta^2$. All maximizing endpoints therefore satisfy $|X|=O(\delta^2)$ for every fixed $t\ge0$ in the construction.
+
+### What coefficient do the pin and the displaced endpoint give?
+
+Let $X/\delta^2\to Y$ along a maximizing subsequence. Every second-orbit weak branch lies strictly below $u$ at order $\delta^2$, so its strong branch imposes $L_i(Y)\le\mu^2 T_* /(\beta\lambda)$. For $Y\ne0$ let $J$ be the nonempty proper set of first-orbit pages with $L_i(Y)>0$. Each such page has a strong loss of order $\delta^2$ and weak cubic coefficient $\mu L_i(Y)-t$. With $A_i,A'_i$ the masked integer axes and $Z=Y/[(\mu^2/(\beta\lambda))|A'|]$, the linear program maximizes $b_0$ subject to
 
 $$
 \begin{aligned}
- \frac{A_0+A_2}{2} &= \frac{142}{41}(A'_0+A'_2)=(0,-852,0),\\
- \frac{142}{41}\left(\frac94+\frac{41}{20}\right)&=\frac{3053}{205}.
+ A'_i\cdot Z&\le T_* &&(0\le i\le3),\\
+ b_0-A_i\cdot Z&\le0 &&(i\in J),\\
+ A_i\cdot Z&\le0 &&(i\notin J).
 \end{aligned}
 $$
 
-Saturating caps $0,2$ and imposing $A_0\cdot Z=A_2\cdot Z$ gives
+The replay pairs a feasible rational vertex with a nonnegative dual bound for each of the $14$ sign cells with unit caps. The largest maximum is $284/41=852/123$. Its witness $Z_*=(0,-T_*/123,0)$ has positive first-orbit projections on precisely $0,2$ and second-orbit projections $(T_*,-T_*,T_*,-T_*)$. In height units the cubic bound for $Y\ne0$ is $g-t$, where
 
 $$
 \begin{aligned}
- Z_*&=\left(\frac{61}{105605},-\frac{43}{2460},\frac{19}{42242}\right),\\
- (A'_i\cdot Z_*)_{i=0}^3
-   &=\left(\frac94,-\frac{1195421}{422420},\frac{41}{20},-\frac{124197}{84484}\right).
+ g&=\frac{\mu^3}{\beta\lambda}\frac{284}{41}
+       \sqrt{\frac{1018822}{941085}}\,T_*,\\
+ C_0&=\frac{g}{\sqrt{1-u_b^2}}.
 \end{aligned}
 $$
 
-The centered signs are $(+,-,+,-)$ and the two positive values both equal $3053/205$. For any fixed $0<\varepsilon<1$ take the single endpoint
+For $Y=0$, choose a first-orbit page with nonnegative actual projection $L_i(X)$. Its strong branch is at most $u+t\delta^3+o(\delta^3)$ and its weak branch is $u-t\delta^3+o(\delta^3)$. The pin gives the lower bound $t$ because the second orbit has positive quadratic slack. For the other lower bound, take the common trial
 
 $$
- X=(1-\varepsilon)\delta^2\frac{\mu^2}{\beta\lambda}|A'|\, Z_* .
+ X=(1-\varepsilon)\delta^2\frac{\mu^2}{\beta\lambda}|A'|Z_*,
+ \qquad 0<\varepsilon<1.
 $$
 
-All shifted caps become strict, giving strong surpluses of order $\delta^2$. On the centered orbit the negative projections also give strong surpluses of order $\delta^2$, and the positive projections give the cubic lower bound through the weak branches. The shared cosine tends to $1$, so all eight pages fit at this one endpoint. Sending $\varepsilon\downarrow0$ matches the upper bound from the sign cells. The derivative of $\arccos$ converts the height gain to a radius deficit.
+Contraction makes all four caps strict. The second-orbit pages and the negatively projected first-orbit pages thus gain at order $\delta^2$. The two positive first-orbit pages give weak cubic coefficient $(1-\varepsilon)g-t$. At this same endpoint the shared cosine tends to $1$. Taking the defect limit and then $\varepsilon\downarrow0$ gives the matching cosine coefficient $\max(t,g-t)$. For $t=0$ the first orbit is exactly centered and has radius coefficient $C_0$. The choice $t=g/2$ gives radius coefficient $C_0/2$ by the derivative of $\arccos$ at $u_b$. Its first four pinned slacks have order three and its last four order two.
+
+### Can independent signed shifts improve the centered coefficient?
+
+Keep the first orbit exactly centered and let all four second-orbit shifts $\sigma_i(e)\to0$ be real and independent. Write $G=\cos R-u$. At the pin each shifted page has slack $\lambda|\sigma_i|/2+O(\delta|\sigma_i|+\sigma_i^2)$ by the two branch expansions, so $G\ge0$. Along any sequence with $G/\delta^3$ bounded, take a subsequence on which the four normalized shifts converge in the extended reals.
 
 $$
-\begin{aligned}
- r(e)-R(e)&=C\delta^3+o(\delta^3),\\
- C&=\frac{\mu^3}{\beta\lambda\sqrt{1-u_b^2}}\,
-       \frac{3053}{205}\sqrt{\frac{1018822}{941085}},\\
- 10.84557629198501&\le C\le10.84557629201899 .
-\end{aligned}
+ T_i=\lim\frac{\beta\lambda\,\sigma_i(e)}{2\mu^2\delta^2}.
 $$
 
-### Balancing the loss at the pinned and displaced endpoints
+For a fixed trial $X=(\mu/\beta)\delta x$, a finite-threshold page with negative projection has strong gain of order $\delta$. Its normalized weak surplus tends to $f_i(x)-T_i$ on a positive-projection page. If $T_i=-\infty$, the weak surplus is $-\lambda\sigma_i/2+o(|\sigma_i|)$ for any projection, since $\delta^2+\delta|\sigma_i|+\sigma_i^2=o(|\sigma_i|)$. If $T_i=+\infty$ on a negative-projection page, its strong surplus is $\lambda\sigma_i/2+\lambda|L_i(X)|+o(|\sigma_i|+\delta)$. These estimates also follow from the two branch expansions when the shifts are larger than the turn.
 
-Write $g=C\sqrt{1-u_b^2}$ for the cubic coefficient of the cosine gain before moving the first orbit. For a fixed $t\ge0$, give all four pages of that orbit the same additional shift, defined by
+At $x=(-360,-1540,11)/1000$, the replay gives positive projections only on first-orbit pages $0,2$ and second-orbit page $0$. The first two have $f_i(x)>0$ and the last has $f_0(x)>1.72$. This single shared endpoint and its proper sign images force $T_i>1.72$ for all four shifts, including the exclusion of $-\infty$. Now set $D_p=a_y+2M_{yz}z_*$. At $x=(0,y,z_*)$ with $|y|\le1/10$, the only positive second-orbit projections belong to $0,3$. The positive first-orbit pages both have $f_i(x)>10$. The replay verifies $D_p>5.1$ and $M_{yy}>0$. If $T_0+T_3\le2T_*$, both thresholds are finite and $y=(T_0-T_3)/(2D_p)$ satisfies $|y|<1/10$. The two polar weak surpluses then both equal
 
 $$
- \tan(\sigma_{\rm c}/2)=\frac{t}{\lambda}
-             \left(\frac{\tau}{\sin e_b}\right)^3 .
+ T_*-\frac{T_0+T_3}{2}+M_{yy}y^2 .
 $$
 
-Choose each page mean by the same face equation. This gives semialgebraic exact-defect pages with $\sigma_{\rm c}=2t\delta^3/\lambda+o(\delta^3)$. Their strong pinned surplus is $t\delta^3+o(\delta^3)$ and their weak pinned surplus is $-t\delta^3+o(\delta^3)$. The second orbit still has positive pinned surplus of order $\delta^2$.
+A strictly positive value would give a quadratic escape at one endpoint shared by all pages. Thus $T_0+T_3\ge2T_*$, with equality only when both entries are $T_*$. A sign change gives the same result for $T_1+T_2$.
 
-The new optimum continues to satisfy $X=O(\delta^2)$. Indeed, moving the first four centers changes their private scores uniformly by $O(\delta^3)$. On fixed nonzero turns the strict limiting exclusions persist. For $|X|\gg\delta$ tending to zero the excluding weak branch has negative margin of order $|X|^2$. At nonzero finite limits of $|X|/\delta$ the intermediate certificate gives a negative margin of order $\delta^2$. For $\delta^2\ll|X|\ll\delta$, a positively projected second-orbit page already has negative margin of order $\delta^2$. Each exclusion survives the additional shift.
+Set $H_i=\min(T_i,2T_*-1.7)$. Each of the two polar pair sums is still at least $2T_*$ because the mate of a clipped entry exceeds $1.7$. Consequently one of the pairs $0,2$ and $1,3$ has sum at least $2T_*$. A mask lets us take $0,2$. Put $P=(H_0+H_2)/2$, $D_0=(H_0-H_2)/2$, $v_1=285/366$ and $d_0=-502+867v_1>0$. The common cubic trial uses
 
-Take a subsequence with $X/\delta^2\to Y$. If $Y\ne0$, the second-orbit caps still bound $Y$. On each first-orbit page with strictly positive projection on $Y$, the strong branch loses at order $\delta^2$, and the weak cubic surplus loses $t$ in its coefficient. The same sign-cell maximum therefore gives the upper coefficient $g-t$. Zero projections impose no condition in this upper estimate. If $Y=0$, positive spanning gives a first-orbit axis $a_i$ with $a_i\cdot X\ge0$ at each endpoint. Its strong linear term is nonpositive, its weak linear term is $O(\delta |X|)=o(\delta^3)$, and $|X|^2=o(\delta^3)$. The larger of its two branches has coefficient at most $t$.
+$$
+ Z=\left(\frac{D_0}{d_0},-\frac{P}{123},\frac{v_1D_0}{d_0}\right)
+$$
 
-The pin itself attains $t$. Contracting the matching vertex into the strict second-orbit caps gives the other coefficient $g-t$ as the contraction tends to one after the defect limit. All pages use the same displaced endpoint, and the positive first-orbit projections at the matching vertex are strict. Thus the cosine coefficient is $\max(t,g-t)$. Its minimum is $g/2$, at $t=g/2$. For the frame coefficient $C$ computed above this gives an exact-defect eight-page family with radius coefficient $C/2<5.423$. Its four first-orbit slacks now have order three.
+in place of $Z_*$ in the contracted endpoint formula. Its first-orbit projections on $0,2$ equal $(852/123)P$, and the other two are negative since $570/d_0<852/123$ and $|D_0|\le P$. The second-orbit projections are $H_0,H_2$ on $0,2$ and $-P\pm[(502+867v_1)/d_0]D_0$ on the remaining pages. The latter are strictly below $1.7$ by the replayed inequality $[(502+867v_1)/d_0](T_*-1.7)<T_*+1.7$. Contraction gives strict caps for all finite thresholds. A $+\infty$ page has positive strong slack of order $\sigma_i$ at this scale. After the defect limit and $\varepsilon\downarrow0$, the trial gives cubic height at least $gP/T_*\ge g$.
 
-### A lower bound for these rolls and shift ratios
+Apply this argument to any sequence realizing a finite lower limit of the radius deficit divided by $\delta^3$. This proves the centered infimum $C_0$. If the lower limit equals $C_0$, both clipped sums on the pairs $0,2$ and $1,3$ are at most $2T_*$, since either pair with a larger sum yields a strictly larger trial. The total is therefore $4T_*$, and both clipped polar sums equal $2T_*$. No threshold can reach the clipping value, because its clipped mate exceeds $1.7$. The polar equality conditions force every limiting threshold to be $T_*$. By compactness of the extended reals, all four normalized shifts converge to $T_*$ along every subsequence realizing the minimum. When the full coefficient converges to $C_0$, this applies to the full limit.
 
-How far can the shift amplitude alone reduce the cubic coefficient? Fix a different pair of frames with seeds
+### How much can a common amplitude improve a fixed shift pattern?
+
+Fix a different pair of frames with seeds
 
 $$
 \begin{aligned}
@@ -416,7 +444,7 @@ Use the same masks and exact face equation. Keep the centered orbit unchanged, a
 
 For $T_0\le4663/1000$, use $X=(\mu/\beta)\delta\,(-297,365916,-7106)/100000$. All eight projections are nonzero. At $T_0=4663/1000$ the replay certifies strictly positive normalized weak surpluses on the positive-projection pages. Reducing $T_0$ can only increase the shifted weak surpluses at this scale. The negative projections give strong gains of order $\delta$, so the radius deficit is at least a positive multiple of $\delta^2$.
 
-For the half-angle construction at $T_0=467/100$, the replay checks the same critical-angle inequalities. It also substitutes $s=z/(1-z)$ and checks $c_i>0$ together with $(1-z)c_i+zq_i<0$ on a centered page or $z(1-z)c_i+z^2q_i-T_i(1-z)^2<0$ on a shifted page. The check for $0<z<1$ excludes every finite positive radial limit, and the check at $z=1$ gives a joint projection and quadratic margin. The two covers use $63{,}128$ and $17{,}652$ boxes, respectively. With the cap bounds divided by $T_0$, the linear program has maximum $2353/335$. A matching vector and its shifted cap values are
+For the construction take $T_0=467/100$ and $\tan(\sigma_i/2)=(\mu^2/(\beta\lambda))T_0\alpha_i s^2$ on the second orbit. The replay checks the same critical-angle inequalities. At the intermediate scale it substitutes $\rho=z/(1-z)$ and uses $c_i=L_i(v)$, $q_i=Q_i(v)$ and $T_i=T_0\alpha_i$ on the shifted orbit. It checks $c_i>0$ together with $(1-z)c_i+zq_i<0$ on a centered page or $z(1-z)c_i+z^2q_i-T_i(1-z)^2<0$ on a shifted page. The check for $0<z<1$ excludes every finite positive radial limit, and the check at $z=1$ gives a joint projection and quadratic margin. The two covers use $63{,}128$ and $17{,}652$ boxes, respectively. With the cap bounds divided by $T_0$, the linear program has maximum $2353/335$. A matching vector and its shifted cap values are
 
 $$
 \begin{aligned}
@@ -426,7 +454,7 @@ $$
 \end{aligned}
 $$
 
-The matching bounds above give this construction's cubic coefficient $C_{\rm fix}$.
+The same localization and sign-cell bounds give this construction's cubic coefficient $C_{\rm fix}$.
 
 $$
 \begin{aligned}
@@ -436,7 +464,7 @@ $$
 \end{aligned}
 $$
 
-For any $T_0>4663/1000$, the same trial using $(1-\varepsilon)Z_*$ scales with $T_0$ and gives a height lower bound linear in $T_0$. Any finite cubic coefficient thus exceeds $22.92852431031394$, the certified lower endpoint for $C_{\rm fix}(4663/1000)/(467/100)$. The displayed $C_{\rm fix}$ is within $0.035$ of the infimum of finite cubic coefficients for these fixed frames and ratios.
+For any $T_0>4663/1000$, the trial using $(1-\varepsilon)T_0 Z_*$ gives a height lower bound linear in $T_0$. Any finite cubic coefficient thus exceeds $22.92852431031394$, the certified lower endpoint for $C_{\rm fix}(4663/1000)/(467/100)$. The displayed $C_{\rm fix}$ is within $0.035$ of the infimum of finite cubic coefficients for these fixed frames and ratios.
 
 The interval covers, rational vertices and restricted amplitude trial can be replayed from the repository root. The unrestricted optimized cubic coefficient, the existence of a supercubic eight-page arc and attainment of the exponent $11/3$ remain open. [Exact interval and rational certificate](../replay/two-page-quaternion-check.py)
 
