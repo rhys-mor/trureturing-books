@@ -281,7 +281,7 @@ $$
 - <a id="sec-ou-appa-shell-flux-current-shell"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
 - <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)。四次响应的一致下界适用于该图上正定的无权磁拉普拉斯与有限正逆温。
 
-### 两种零点先验共用一个原生计数规则 {#ou-native-two-prior-count-rule}
+### 两种相位先验共用一个原生计数规则 {#ou-native-two-prior-count-rule}
 
 `MODEL` 每轮从先验抽取一个隐藏相位 $\theta$，并在整轮内固定。给定 $\theta$，原生六三角形干涉仪 的各次二元输出相互独立，相消概率为 $p(\theta)=(1-C\cos\theta)/2$，其中 $C=816/\sqrt{667443}$。记 $K$ 为相消次数。$H$ 是圆周上的均匀相位律，$X$ 则将上文按重数赋予权重 $\gamma^{-2}/S_2$ 的正零点纵坐标映到 $\theta=(\theta_{804}-\theta_{724})\gamma\bmod 2\pi$。味读数取在第 $11661$ 个正零点标定的正参考 Yukawa 矩阵。接受后的 $|V_{ub}|,|V_{cb}|,|V_{us}|$ 均方根目标依次为开区间 $(0.003731,0.003733)$、$(0.04182,0.04184)$、$(0.22500,0.22502)$，有符号 CP 均值目标为 $(0.00003079,0.00003081)$。计算时将前三个窗口的端点平方，与相应模方的条件均值比较。决策只使用记录的二元词和独立于试验的随机性，允许在最坏长度预算内提前停止。四窗是标定模型的目标，接受规则是实验设计的输入。 [原生二元探测器](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-six-triangle-count) · [正参考标定](appendix-a-native-ckm-clock-harmonics.md) · [四窗基准](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo)
 
