@@ -188,6 +188,34 @@ $$
 
 ---
 
+### 有限径向见证与 Toeplitz 最小特征值 {#sec-ch31-9-cayley-toeplitz-resolution}
+
+`ARGUED` 设上述 Cayley 谱在 $k$ 个不同点 $Re^{i\theta_j}$ 处取得最大模 $R>1$，其合计权重为 $\alpha_j$。其余点模至多 $r<R$，绝对权重和至多 $M$。由于谱高很大时节点趋于 $1$，这个径向间隙存在。记 $A^2=\sum_j|\alpha_j|^2$。当 $k\ge2$，令 $d=\min_{i\ne j}|1-e^{i(\theta_i-\theta_j)}|$ 和 $L=\max(1,\lceil4(k-1)/d\rceil)$。单点取 $L=1$。对从任意 $K\ge0$ 开始的 $L$ 项连续滞后，总有一项 $n$ 满足
+
+$$
+|m_n|\ge R^n\left(A/\sqrt2-M(r/R)^K\right).
+$$
+
+外层相位指数的平均 Gram 矩阵对角为一，几何级数给出非对角元模至多 $2/(Ld)$。行和界使最小特征值至少为 $1/2$，故至少一个相位和的模不低于 $A/\sqrt2$。其余谱点的贡献至多 $MR^n(r/R)^K$。若 $M(r/R)^K\le A/(2\sqrt2)$ 且 $R^KA/(2\sqrt2)>|m_0|+4\eta$，则至迟在滞后 $K+L-1$，所有逐项误差不超过 $\eta$ 的报告都能认证真实两点检验失败。报告认证条件是 $|\widehat m_n|-\widehat m_0>2\eta$。真间隙只超过 $2\eta$ 时，所有受扰两点不等式仍失败，而报告认证可能需要更大的间隙。
+
+取经典 RH 为输入，由 [@conj-riemann-hypothesis] 的冻结声明将非平凡零点写为 $\rho=1/2+i\gamma$。令 $\mu_n$ 为 $(m_{j-k})_{0\le j,k<n}$ 的最小特征值。谱点测度有正权且包含无穷多个不同节点，所以每个 $\mu_n>0$。用普通零点计数给出上界
+
+$$
+\log\mu_n\le-2n\log n+2n\log\log n+O(n).
+$$
+
+上界取 $H=\lfloor n/\log n\rfloor$。用 $n-1$ 次多项式 $P$ 消去高度至 $H$ 的每对不同共轭节点，并把剩余零阶放在 $z=1$。按重数的正纵坐标计数保证次数预算。中心纵坐标不存在，因为 $1/2$ 处的交错 Dirichlet eta 级数为正，等于 $(1-\sqrt2)\zeta(1/2)$。对高度 $\gamma$ 的共轭对，两段 Cayley 距离的积在尾部至多为 $1/(\gamma^2+1/4)$，在 $z=-1$ 为 $4\gamma^2/(\gamma^2+1/4)$。$1$ 处每个零因子给归一化比值 $|P(z_\rho)/P(-1)|$ 至多 $(2H)^{-1}$。因此比值平方至多为 $(2H)^{-2(n-1)}\exp(4\sum_{\gamma\le H}\log(H/\gamma))$，这里对不同正纵坐标求和。分部求和及零点计数给出指数项 $O(H\log H)=O(n)$。尾权重为 $O(\log H/H^3)$，且 $|P(-1)|^2\le n\|\operatorname{coeff}(P)\|_2^2$，从而得到 Rayleigh 上界。
+
+下界用[带限 Montgomery 公式 (1.5)](https://arxiv.org/abs/1406.5462)。对固定非负测试函数 $f(u)=(\sin(\pi u/2)/(\pi u/2))^2$，其 RH 条件下的渐近式表明，高度至 $2V$ 且间距至多 $h=2\pi/\log(2V)$ 的有序零点对只有 $O(V\log V)$ 个。该测试函数的傅里叶支撑为 $[-1/2,1/2]$，在 $[-1,1]$ 上至少为 $4/\pi^2$。Montgomery 权重在这些零点对上也有统一的正下界。对相关求和与零点计数均保留重数，包括纵坐标相同的零点对。
+
+把 $(V,2V]$ 划为宽 $h$ 的连续区间，末区间可短一些。记各区间计数为 $b_j$，则普通零点计数给出 $\sum_j b_j\asymp V\log V$，近邻对上界给出 $\sum_j b_j^2=O(V\log V)$。Cauchy–Schwarz 不等式表明有 $\gg V\log V$ 个非空区间。选非空区间较多的奇偶类，从每个区间各留一个纵坐标。所得纵坐标互异且相隔至少 $h$。取 $V=Cn/\log n$，固定常数 $C$ 足够大，即有 $n$ 个依序排列的 Cayley 节点，其距离至少为 $c|i-j|\log n/n^2$，权至少为 $cn^{-4}$。第 $j$ 个 Lagrange 插值多项式的系数范数至多为 $2^{n-1}(n^2/(c\log n))^{n-1}/((j-1)!(n-j)!)$，从而至多为 $(C'n/\log n)^{n-1}$。插值得到 $\mu_n\ge cn^{-5}(C'n/\log n)^{-2(n-1)}$，故
+
+$$
+\log\mu_n=-2n\log n+2n\log\log n+O(n).
+$$
+
+记 $\eta_n$ 为使块矩阵奇异或不定的实对称 Toeplitz 扰动所需的最小统一滞后误差预算。相应扰动的算子范数至多为 $n\eta$，故 $\eta_n\ge\mu_n/n$。上界取 $e_k=-\eta(-1)^k$，使同一试验多项式的二次型恰改变 $-\eta|P(-1)|^2$。把原二次型除以 $|P(-1)|^2$，用前面的尾界，即得与 $\mu_n$ 相同的对数上界。因此 $\log\eta_n=-2n\log n+2n\log\log n+O(n)$。下界使用经典 RH 条件下已证的限制支撑对相关公式。
+
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
 
 如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨正定、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：
@@ -272,6 +300,39 @@ $$
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="theta-lift-m-step-seesaw-sqrt-balance" height="520"}
 **$m$ 步 $\theta$-提升链拉锯平衡与 $x^{1/2}$ 平方根鞍点实验卡（`theta-lift-m-step-seesaw-sqrt-balance`）。** 在基准尺度 $X = 64$ 下，左台紫色纺锤 $\mathcal{B}_\Omega$ 上并列两端品红色切向喇叭 $X/m$、$m$ 根紫色中段横档与青色总误差链，底部墨色拉锯横梁两端悬挂 $X/m$ 与 $m$，右板同步绘制品红色曲线 $X/m$、紫色直线 $m$ 与青色总和包络；在唯一平方根鞍点 $m_* = \sqrt{X} = 8$（`8 + 8 = 16 = 2√64`）处链条贴合纺锤且横梁持平，拖动右端琥珀色手柄偏离 $m_*$ 即可直观对比欠剖分与过剖分的双向失衡（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]）。
 :::
+
+### 哪些有限 Li 读数保留径向偏移？ {#sec-ch31-9-li-radial-projection}
+
+对实际非平凡泽塔零点，以经典黎曼猜想为输入，其 Cayley 旋子的 $z=1-1/\rho$ 位于单位圆上。为比较[Li 矢高模型](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen)的有限读数，取相位为 $\pm\theta_j$、径向对数为 $\pm\eta_j$ 的合成四重组。径向投影把两种半径都置为一，并保留各项重数。一组对第 $n$ 项 Li 和的贡献为 $4-4\cos(n\theta_j)\cosh(n\eta_j)$，与投影和之差为 $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$。
+
+取 $K$ 个四重组，令 $\theta_j=(2j+1)\pi/(2K)$、$0\le j<K$，并固定共同径向偏移 $\eta>0$。这 $2K$ 个单位相位是 $z^{2K}=-1$ 的全部根。它们的第 $n$ 次幂和为零，除非 $n=2Km$，此时为 $2K(-1)^m$。故前 $2K-1$ 个 Li 读数与单位相位投影完全相同。第 $2K$ 项首次不同，第 $4K$ 项首次为负。
+
+对 $K$ 个四重组，首次差异的序号已达上界。原旋子和投影旋子的首一根多项式均为 $4K$ 次，常数项为一。四重组对取倒数封闭，所以系数回文。Newton 恒等式由前 $2K$ 个幂和确定前 $2K$ 个系数，其余由回文确定。若这些 Li 读数也一致，则两组带重数的根必相同。
+
+由逆映射 $\rho=1/(1-z)$，当 $z=e^\eta e^{i\theta}$ 时，横向偏移与高度分别为
+
+$$
+\operatorname{Re}\rho-\tfrac12=-\frac{\sinh\eta}{2(\cosh\eta-\cos\theta)},\qquad
+\operatorname{Im}\rho=\frac{\sin\theta}{2(\cosh\eta-\cos\theta)}.
+$$
+
+当 $\cos\theta<e^{-|\eta|}$ 时，各点在开临界带内。取 $\eta=\alpha(\pi/(2K))^2$，其中 $0<\alpha<1/2$ 固定，即满足此条件。最小相位处的横向偏移绝对值趋于 $\alpha$，高度渐近于 $2K/\pi$。在这个合成比较中，即使横向偏移趋于固定非零值，起初的有限读数仍完全一致。
+
+若预先标定相位并允许各个 $\eta_j$ 独立变化，$K$ 个指定读数即可恢复径移平方 $u_j=\eta_j^2$。取 $\nu_0=2K$、$\nu_i=i$，其中 $1\le i<K$。正交余弦矩阵 $U$ 的第零行恒为 $1/\sqrt K$，其余元素为 $\sqrt{2/K}\cos(i\theta_j)$。因 $\cos(2K\theta_j)=-1$，第 $2K$ 项 Li 残差提供常数行。将各项残差除以 $-2\nu_i^2$ 并按行归一，常数行再变号，得到
+
+$$
+F_i(u)=\sum_j U_{ij}\frac{2(\cosh(\nu_i\sqrt{u_j})-1)}{\nu_i^2}.
+$$
+
+$U^{\mathsf T}F(u)$ 的首项为 $u$。第 $m\ge2$ 次项为 $2U^{\mathsf T}\operatorname{diag}(\nu_i^{2m-2})Uu^{\circ m}/(2m)!$。于是，在 $0\le u_j\le M$ 的盒上，余项 $R(u)=U^{\mathsf T}F(u)-u$ 的欧氏 Lipschitz 常数至多为 $\sinh z/z-1$，其中 $z=2K\sqrt M$。当 $z\le1$ 时，归一化读数映射的 Lipschitz 下界为 $2-\sinh1$。若比较点须在开临界带内，选择估计闭盒的各坐标上界，使 $\cos\theta_j<e^{-\eta_j}$ 在盒内处处成立。
+
+若标定的单位圆基线已知，且每个原始 Li 读数的误差至多为 $\varepsilon$，则归一化后的欧氏误差至多为
+
+$$
+\varepsilon\left[\frac1{64K^5}+\frac1{2K}\sum_{n=1}^{K-1}\frac1{n^4}\right]^{1/2}.
+$$
+
+对归一化数据 $y$，迭代 $v\mapsto\Pi(U^{\mathsf T}y-R(v))$，其中 $\Pi$ 是到容许盒的坐标投影。投影不扩张距离，该映射为压缩映射。所得平方径移误差至多为归一化读数误差除以 $2-\sinh1$。开平方即可得出各径移的误差界。由区域不变性，少于 $K$ 个连续实读数无法识别开 $K$ 维盒内的任意径移。共同径移恰好不出现在前 $K-1$ 个所选频率中，第 $2K$ 项给出这个自由度。
 
 ---
 
