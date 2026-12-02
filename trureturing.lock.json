@@ -6298,6 +6298,19 @@
         "propext"
       ]
     },
+    "D5/S3/Estimation/ThreeApertureDeterminant.determinant_calibration": {
+      "module": "D5/S3/Estimation/ThreeApertureDeterminant",
+      "name": "D5.S3.Estimation.ThreeApertureDeterminant.determinant_calibration",
+      "kind": "theorem",
+      "statement_id": "sha256:d2959d3f0516024da62db581f47b97c442ac8622f478c7aa4ea4c6ecd3a27f55",
+      "line": 49,
+      "signature": "theorem determinant_calibration (w y : Fin n → ℝ) (a d : ℝ) (hw : ∀ i,0≤w i) (hy : ∀ i,0≤y i) (mass : ∑ i,w i=1) (ha : 0<a) (hd : 0<d) : determinant w y a d = (1-marginal w y a)*d^2/2* (∑ i,∑ j,(w i*factor (y i) a d)*(w j*factor (y j) a d)*(y i-y j)^2) ∧ (0<determinant w y a d ↔ ∃ i j,0<w i ∧ 0<w j ∧ 0<y i ∧ 0<y j ∧ y i≠y j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Factorization/Automata/ExactPrimeDivisionNoDFAO.no_finite_dfao_for_exact_prime_division": {
       "module": "D5/S3/Factorization/Automata/ExactPrimeDivisionNoDFAO",
       "name": "D5.S3.Factorization.Automata.ExactPrimeDivisionNoDFAO.no_finite_dfao_for_exact_prime_division",
