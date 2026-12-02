@@ -241,7 +241,7 @@ $$
 \frac{88731700}{95812041}\ \le\ \kappa_5\ \le\ \frac{9833118193676}{10617727404375}.
 $$
 
-The upper endpoint exceeds the lower by about 2.2511 parts per million of the lower endpoint. Putting their reciprocals into $2/(C_5\kappa_5)$ gives the corresponding bounds for the limiting distance. [Exact width, height limit and integer computation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [Proof by cancellation and antichains](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
+The upper endpoint exceeds the lower by about 2.2511 parts per million of the lower endpoint. If $L$ and $U$ denote the displayed lower and upper endpoints, then $2/(C_5U)\le\lim_{X\to\infty} Xd_5(X)\le2/(C_5L)$. [Exact width, height limit and integer computation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [Proof by cancellation and antichains](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
 
 ## What survives exponential smoothing of the height count? {#ou-hurwitz-height-heat}
 

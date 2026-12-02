@@ -241,7 +241,7 @@ $$
 \frac{88731700}{95812041}\ \le\ \kappa_5\ \le\ \frac{9833118193676}{10617727404375}.
 $$
 
-以左端点为基数，右端点比它高约百万分之 2.2511。在 $2/(C_5\kappa_5)$ 中取相应倒数，就给出距离极限的上下界。[精确宽度、高度极限与整数计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [约去配对与最大权反链的证明](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
+以左端点为基数，右端点比它高约百万分之 2.2511。若用 $L$、$U$ 分别表示上述下端点与上端点，则 $2/(C_5U)\le\lim_{X\to\infty} Xd_5(X)\le2/(C_5L)$。[精确宽度、高度极限与整数计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [约去配对与最大权反链的证明](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
 
 ## 对高度计数作指数平滑后，还能读出哪些项？ {#ou-hurwitz-height-heat}
 
