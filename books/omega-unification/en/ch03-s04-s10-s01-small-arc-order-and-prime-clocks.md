@@ -259,7 +259,7 @@ $$
 
 The upper endpoint exceeds the lower by about 2.2511 parts per million of the lower endpoint. If $L$ and $U$ denote the displayed lower and upper endpoints, then $2/(C_5U)\le\lim_{X\to\infty} Xd_5(X)\le2/(C_5L)$. [Exact width, height limit and integer computation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [Proof by cancellation and antichains](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
 
-How large must the cap be for its limiting law to apply? Put $W_b(X)=W(D_X)$, $K_b=C_b\kappa_b$, and $Q=\sqrt{\log X\,\log\log X/2}$. For each fixed $b$ and all sufficiently large real $X$,
+How quickly does the one-run distance approach its limiting law as the height cap grows? Put $W_b(X)=W(D_X)$, $K_b=C_b\kappa_b$, and $Q=\sqrt{\log X\,\log\log X/2}$. For each fixed $b$ and all sufficiently large real $X$,
 
 $$
 W_b(X)/X=K_b+O_b(e^{-Q}),\qquad Xd_b(X)=2/K_b+O_b(e^{-Q}).
