@@ -649,6 +649,10 @@ $$
 
 若要求每次曝光均出现相长输出，试验前用公平硬币选择 $88$ 或 $89$ 次，可使两个模的均方根入窗，此时有符号 CP 的均值为 $0.000026583987921006\ldots$。任何与高度独立的全相长长度分布都受同一排除界限制。记连续相长 $n$ 次的上夸克跃迁模平方均值和有符号 CP 均值为 $U_n,J_n$，令 $u_+=(0.003733)^2$。对直至 $256$ 次的长度直接作区间积分，得 $J_n-U_n+u_+<0.000026611$。其后单调递增的第一余弦均值超过 $0.99610662$。对已标定的三项正弦近似，使用 $|\sin(k\beta)|\le k\sin\beta$ 与 $\beta=\arccos(C\cos\phi)$ 得 $J_n-U_n+u_+<0.000030424$。凸混合保持该界，所以只要上夸克跃迁模均方根入窗，有符号 CP 就低于目标下端。[全相长排除界与硬币试验复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305640031)
 
+奇异夸克跃迁给出第四个基准窗口。在同一批 $1679$ 次相长、$10$ 次相消的试验中，其模的均方根介于 $0.2250083765702825$ 与 $0.2250083765703141$ 之间，落在 $(0.22500,0.22502)$ 内。因此，接受单一计数组合时，同时落入四窗的最短长度也是 $1689$。将中间本征值谱投影的七阶余弦近似按计数权重积分，两者乘积的次数至多为 $1696$，故 $2048$ 个等距点的均值精确积分该近似式。全圆上的概率余项小于 $7.1\times10^{-15}$。[第四个跃迁与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259)
+
+若每次记录的输出各以概率 $\epsilon$ 独立翻转，观察到相长输出的概率变为 $p_d=(1+(1-d)C\cos\phi)/2$，其中 $d=2\epsilon$。在整个区间 $0\le d\le10^{-6}$ 上，三个跃迁模的均方根均处于各自窗口内，有符号 CP 均值严格递减。最先触及的是有符号 CP 的下端点 $0.00003079$，其临界误码率满足 $4.8275646287\times10^{-7}<\epsilon_*<4.8275646335\times10^{-7}$。对覆盖该区间的 $64$ 个闭子区间分别作三角求和，给出奇异夸克跃迁模均方根的统一界 $0.22500837497253$ 至 $0.22500842857415$。[独立误码核算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305863298) · [第四窗区间界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259)
+
 ### Hopf 对数钟的径向响应 {#spinor-ou-haar-logarithmic-radial-clock}
 
 在均匀制备的球面上，直达自旋子钟给出什么时间尺度？固定参考 Hopf 纤维 $C=\{\exp(i\theta)\}$，把实单位球面 $S^3$ 上的点写成 $q=z_1+z_2j$。它相对于极点的 Hopf 读数是 $U=\operatorname{rayKernel}(1,q)=|z_1|^2$。在 $U>0$ 处，$C$ 上距离 $q$ 最近的点与它的正实重叠振幅为 $\sqrt U$。[以正振幅计时的直达钟](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-clock-prime-rank) 因而给出 $h=-K\log\sqrt U$，其中 $K>0$。
