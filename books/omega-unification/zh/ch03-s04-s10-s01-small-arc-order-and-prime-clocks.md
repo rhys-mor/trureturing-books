@@ -52,6 +52,24 @@ $$
 
 允许次序依赖角度时，同一轨道律可以对应相距很远的正序概率。令 $f$ 为直达制备在坐标 $t=\arccos y$ 上的密度，记 $f^R(t)=f(\pi-t)$，以 $g$ 表示观测密度。若 $g+g^R=f+f^R$，可实现的正序先验恰是 $[\operatorname{TV}(g,f^R),\,1-\operatorname{TV}(g,f)]$。写出分给正序的质量密度 $h$，就可将其夹在 $(g-f^R)_+$ 与 $\min(f,g)$ 之间，两个端值都满足 $g=h+f^R-h^R$。在实际正零点律上，独立公平选序产生的精确报告也可由约 $0.01029687$ 到 $0.98970313$ 之间的任一正序先验实现。[正序先验的精确可辨区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321677558)
 
+## 单个素数壳会错过哪些目标旋转？ {#ou-native-prime-shell-radial-gap}
+
+`MODEL / ARGUED` 固定模四余一的素数 $p$，取所有平方范数为 $p$ 的整数四元数代表的旋转，相差整体符号的计作同一旋转。对目标旋转 $T$ 和夹角为 $\beta$ 的两根有向单位输入轴，用一个壳上旋转同时逼近两个目标像，记两根轴上较大弦误差的最小值为 $D$。令 $m=\lfloor\sqrt p\rfloor$，取 $a_j=2\arccos((m-j)/\sqrt p)$，其中 $j=0,1$。整数旋子的标量坐标只能取整数，所以壳上的旋转角避开整个区间 $(a_0,a_1)$。取这个区间的中间一半，按 Haar 测度均匀抽取的目标落入该环带的概率与 $p^{-3/4}$ 同阶。用夹角 $0<\beta\le\pi/2$ 的两根有向轴观测，每个这样的目标都有至少 $2\sin((a_1-a_0)/8)\sin(\beta/2)$ 的最大弦长误差。固定开角时，这个下界与 $p^{-1/4}$ 同阶，误差中位数则与 $p^{-1/3}$ 同阶。取 $p=500041$ 和两根正交轴，环带的概率为 $0.0000350055\ldots$，显式误差下界为 $0.01311258\ldots$。[径向空隙与 Haar 测度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332930104)
+
+## 哪些误差矩能测出径向空隙？ {#ou-native-prime-shell-error-moments}
+
+`MODEL / ARGUED` 固定 $0<\beta\le\pi/2$，按 Haar 测度均匀抽取目标旋转。单壳方差和双轴误差球体积给出 $\Pr(D>r)\ll_\beta\min(1,1/(pr^3))$，其中 $0<r\le1/4$。积分 $kr^{k-1}\Pr(D>r)$，再用中位数下界，可得 $0<k<3$ 时 $\mathbf E D^k\asymp_{\beta,k}p^{-k/3}$。当 $k>9$ 时，仅用径向空隙就有 $\mathbf E(p^{1/3}D)^k\gg_{\beta,k}p^{(k-9)/12}$。缩放误差的中位数有界，其高阶矩却发散。这些估计仍给不出 $3\le k\le9$ 时各阶矩的准确量级。 [径向空隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332930104) · [单壳方差与分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
+## 两个素数门依次作用后，能从终点读出顺序吗？ {#ou-native-prime-step-endpoint-law}
+
+`MODEL / ARGUED` 对本实验用到的正整数 $n$，令 $\mu_n$ 是平方范数为 $n$ 的原始整数四元数所代表的旋转上的均匀分布，相反符号计作同一旋转。每一步独立抽取。取两个不同的模四余一素数 $p,\ell$，两种顺序的终点分布都是 $\mu_{p\ell}$。若在同一素数壳上抽两次，则 $\mu_p*\mu_p=(\mu_1+p\mu_{p^2})/(p+1)$。平方范数为 $p\ell$ 或 $p^2$ 的原始乘积模 $p$ 后秩为一，其核线决定四个可能的范数 $p$ 的右旋转因子，每个右因子唯一确定左因子。两枚范数 $p$ 的旋子若相乘得到非原始乘积，它等于 $p$ 乘一个单位。四个单位旋转各有 $4(p+1)$ 种有序分解。固定具体的一对门，交换顺序可以改变第一轴读数。将旋子 $(1,2,0,0)$ 与 $(2,0,3,0)$ 依次相乘，两种顺序所得第一轴的既约分母分别为 $65$ 和 $13$。 [右因子与卷积分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
+## 一根有向轴可以区分一步和两步吗？ {#ou-native-prime-step-hopf-decision}
+
+`MODEL / ARGUED` 取相等先验概率，比较从 $\mu_p$ 抽一步与独立抽两步。完整终点确定其原始旋子高度，因此可以零误判地区分两种实验。两根不平行的精确有向输入轴就足以还原完整终点。若只观测精确方向 $Re_1$，取其三个坐标的最小公共正分母。一步后分母 $1,p,p^2$ 处的概率依次为 $(2,p-1,0)/(p+1)$，两步后为 $(p+3,2(p-1),p(p-1))/(p+1)^2$。固定一个有正概率的分母，各可达方向等概率。最优判别在分母为 $p^2$ 时判两步，其余判一步，误判率为 $(3p+1)/(2(p+1)^2)$。 [高斯提升与分母计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
+`CERT` 在 $p=5$ 时，误判率为 $2/9$。遍历全部 $24^2$ 个有序旋转对，得到四个单位终点各 24 次，120 个原始范数 25 终点各四次。取素数 5 与 13，两种顺序均得到 336 个范数 65 终点各四次，并给出 130 个有向第一轴读数。 [精确端点计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
 ## 第二拍能揭示首拍分子的哪些信息？ {#ou-native-hidden-lift-laws}
 
 `MODEL / ARGUED` 沿用[整数右指令与六素数观测律](appendix-a-rational-orthogonal-gates.md#ou-six-prime-instruction-depth)。首拍分子能否执行，由它对于该拍分母的剩余类决定。超过当前分母所需的随机数位会影响实际后继。取 $P=(6,3,2,1)$、$Q=(6,3,2,-1)$，依次使用分母五和二。首拍分子的四个坐标独立均匀取自 $0,1,2,3,4$，次拍四个坐标独立均匀取自 $0,1$。在一万条等可能路径中，两步都成功的路径分别有 224 和 208 条。首拍改取中心代表 $-2,-1,0,1,2$，计数变为 176 和 240 条，差值改变符号。若首拍每个坐标都扩至 $0,\ldots,9$，两态的两步成功概率同为 $1/50$。这三套首拍取样所得模五分布完全相同。一般地，对任意两个非零的整数四元数初态，若每步都按剩余分母之积独立均匀取样，则两个初态在任意正整数分母的每个有限序列上，直到首次失败为止观测到的成功与失败记录同分布，当且仅当其平方范数和各自的坐标最大公因数都相同。[整数代表反例与完整分类证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324305732) · [两拍计数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/hidden-chain-lifts.py)
