@@ -809,6 +809,24 @@ $$
 
 记边际成功概率为 $R_i$，第 $0$ 个比特与第 $i$ 个比特的协方差为 $C_i$。在共享组内给定 $Y$ 后，有序事件 $01$ 的概率为 $(1-u_0)u_i=a(u_0-u_i)/(id)$。混合两种抽样方式后，得到 $C_i=\kappa[(1-R_0)R_i-(a/d)(R_0-R_i)/i]$。算得 $(R_0,R_1,R_2)=(5/12,13/40,4/15)$，$(C_1,C_2)=(1/320,1/360)$。这两个方程以 $\kappa,\kappa a/d$ 为未知量，系数行列式为 $7/172800$，因此唯一解给出 $\kappa=1/2$、$a=2$。如果 $Y$ 只有一个取值，改变共享概率不会改变任何记录的分布。固定上述三个实测边际概率，再在协方差方程中令 $\kappa=1$，第一式推得 $a=179/88$，第二式却推得 $a=55/27$。同一个孔径无法满足这两式。在相同制备与共享机制下，两个端点的轴向记录分布仍完全相同。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306695560)
 
+为什么两项协方差能同时标定孔径和共享率？先考虑有限高度表，取 $Y$ 的独立同分布副本 $Z$，设 $H(y)=(y+a)(y+a+d)(y+a+2d)$。
+
+::: {.theorem #thm-ou-three-aperture-determinant title="三孔径标定行列式" lean="D5/S3/Estimation/ThreeApertureDeterminant.determinant_calibration"}
+设 $a,d>0$，$Y$ 取有限个非负高度，各项权重非负且总和为一。令 $R_i=\mathbb E[Y/(Y+a+id)]$，$i=0,1,2$，以及 $\Delta=(1-R_0)[R_2(R_0-R_1)-R_1(R_0-R_2)/2]$。则
+$$
+\Delta=\frac{(1-R_0)d^2}{2}\,\mathbb E\!\left[\frac{YZ(Y-Z)^2}{H(Y)H(Z)}\right].
+$$
+$\Delta>0$ 当且仅当有两个不同的正高度各自具有正权重。
+:::
+
+::: proof
+把 $Y$ 和 $Z$ 交换后取平均，乘积之差化为平方项。每项都非负，正项恰好来自两个不同且有正权重的正高度。完整证明由 Lean 内核检查。
+:::
+
+对一般严格正的非单点分布，可作同样的对称化。令 $f(y)=1/(y+a)$，则 $(u_0-u_i)/i=d f u_i$，而 $u_1(y)/u_2(y)=1+d/(y+a+d)$ 给出上式的平方因子。独立的两次抽样有正概率取到不同值，故 $\Delta>0$。当 $\kappa>0$ 时，先求出 $\kappa$ 和 $\kappa a/d$，两者之比便定出孔径。$\kappa=0$ 时，这对协方差方程只能读出零共享率。[行列式推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318021642)
+
+能否只凭三张两位记录表完成同样的工作？实际零点高度给出 $Y=g^2+1/4>0$。在允许 $Y=0$ 的合成校准中，若高度只有一个正取值，期望中的被积项也恒为零。设 $\Pr(Y=y)=q=1-\Pr(Y=0)$，其中 $0<q<1$、$y>0$。此时 $R_i=h/(s+id)$，$s=y+a=dR_1/(R_0-R_1)$、$h=qy=sR_0$。记 $A=\mathbb E[B_0B_1]/(R_0R_1)-1$、$T=\mathbb E[B_0B_1B_2]/(R_0R_1R_2)-1$，其中 $B_i$ 为第 $i$ 位。共享时，指定 $j$ 位同时取一的概率是相应边际乘积的 $q^{1-j}$ 倍，因而 $A=\kappa(q^{-1}-1)$、$T=\kappa(q^{-2}-1)$。若 $\kappa>0$，可由三位同读恢复 $q=A/(T-A)$、$y=h/q$、$a=s-y$ 和 $\kappa=Aq/(1-q)$。例如 $d=1$ 时，两组 $(q,y,a,\kappa)=(1/2,2,2,1/3),(2/3,3/2,5/2,2/3)$ 的三张两位表逐项相同，三位同时取一的概率分别为 $1/60$ 和 $11/720$。[完整记录的识别与逐格复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318319271)
+
 ### 三个素数通道能否恢复零点抽取的共享方式？ {#ou-folded-prime-three-partitions}
 
 `MODEL` 取三个不同素数 $p_i$ 和固定的正整数谐波阶数 $k_i$。每条记录先为三个通道随机抽取一个分区。各块独立地从高度 $H$ 以下的正零点纵标中均匀抽取一个 $X$，按重数计。同块通道共用该次抽取。记 $V_i=\cos(k_i X\log p_i)$，给定校准的边缘均值 $\mu_i$，置 $Z_i=V_i-\mu_i$、$A_i=p_i^{-k_i/2}\log p_i$。这个实验在同一条记录中分别读取三个通道。附录 G.5.2 的四段时钟通过改变终端相位求出其分区分布。[双通道素数校准](#ou-folded-prime-channel-covariance) · [四段时钟的分区实验](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -926,8 +944,7 @@ $$
 **有限窗的界与取等。** 设 $x_i$ 的概率为 $p_i>0$，令 $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$。共享减独立的平方均值差可写成
 
 $$
-\delta\mathbb E[(n^{\mathsf T}Rv)^2]
-=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
 $$
 
 每个 $f_{ij}\in[0,1]$，故差的绝对值至多 $1-\sum_i p_i^2$。任意两点 $x_1<x_2$ 的正权窗都可取等。取 $a=\pi/[2(x_2-x_1)]$、$b=2a$，令 $u=(0,1,1)/\sqrt2$、$v=R_x(-ax_1)u$、$n=R_y(bx_1)u$。消去首相位后，有向读数的两行是 $(1,0)$ 和 $(0,-1)$。平方后共享均值为 $1$，独立均值为 $p_1^2+p_2^2$，而同一探针的有向均值均为 $p_1-p_2$。
@@ -945,6 +962,16 @@ $$
 若两路幅值都取自已知的 $0<g_1<\cdots<g_m$，并已知两张边际概率表，选 $0<\tau<\pi/g_m$。在 $(h,k)=(j\tau,l\tau)$、$1\le j,l<m$ 处测混合读数。用已知的边际补齐第零行和第零列，得到余弦表 $C=VPV^\mathsf T$。这里 $P$ 是联合质量表，$V_{ji}=\cos(j\tau g_i)$，$0\le j<m$。次数从 $0$ 到 $m-1$ 的切比雪夫多项式在各不相同的 $\cos(\tau g_i)$ 上的取值构成可逆矩阵，故 $P=V^{-1}CV^{-\mathsf T}$。所需混合读数恰为 $(m-1)^2$ 个。对 $P$ 而言，行和、列和均为零的扰动空间维数是 $(m-1)^2$，更少的此类固定标量读数在其上必有非零核。对严格正的表沿核的任一方向作充分小的扰动仍保持正性。
 
 `CERT` 只在对角线扫描，即使遍历全部增益，也可能漏掉通道间依赖的方向。把半宽为 $1/2$ 的中心泊松配备条件化在前三个正零点高度 $g_i$ 上，将 $p_i\propto(1/4+g_i^2)^{-1}$ 归一化。令 $T_{12}=T_{23}=T_{31}=1$，反向下标处取 $-1$，对角线取零。两张表 $pp^\mathsf T\pm\varepsilon T$ 取 $\varepsilon=\min_{i<j}(p_i p_j)/2$，均严格为正且有相同的边际。配上公平符号即保持单通道的中心对称律。写 $X_h=(X_h(g_i))_i$，在 $h=k$ 时，反对称性给出 $X_h^\mathsf T T X_h=0$。在 $h=\pi/g_1$、$k=\pi/g_2$ 时，用 $192$ 位区间包围三个纵坐标和相应的余弦，得到归一化读数之差（正扰动减负扰动）为 $2\varepsilon X_h^\mathsf T T X_k\in(0.025230,0.025232)$。因此这次扫描可以分辨两个幅值各自进入哪个通道，而符号仍不能从这些读数确定。
+
+**小增益下判别两路是否共用同一幅值。** `ARGUED` 设两路幅值有相同的已知边际分布，且当 $h\downarrow0$ 时联合分布固定。记 $D=D_1=D_2$。共用幅值时的读数为 $J(h)=\mathbb E X_h(\Gamma_1)^2=2D(h)-D(2h)/2$。由 $X_h^2=2X_h-X_{2h}/2$ 及边际分布相同可知，归一化亏量为 $\Delta(h)=J(h)-B(h,h)=\tfrac12\mathbb E\bigl[(\cos(h\Gamma_1)-\cos(h\Gamma_2))^2\bigr]$。
+
+当两路增益一起趋于零时，$\lim_{h\downarrow0}\frac{\Delta(h)}{h^4}=\tfrac18\mathbb E\bigl[(\Gamma_1^2-\Gamma_2^2)^2\bigr]$。两个余弦之差除以 $h^2$，逐点趋于 $(\Gamma_2^2-\Gamma_1^2)/2$。在 $s\ge0$ 上，函数 $s\mapsto\cos(h\sqrt{s})$ 的导数绝对值至多为 $h^2/2$，故该差商的绝对值对所有增益均至多为 $|\Gamma_1^2-\Gamma_2^2|/2$。右侧的期望有限时用支配收敛定理。期望无穷时由 Fatou 引理得到极限为 $+\infty$。
+
+两路边际分布不同时，同一证明适用于由标定读数算得的差值 $\Delta=D_1(h)+D_2(h)-[D_1(2h)+D_2(2h)]/4-B(h,h)$。若这五个读数各自的绝对误差至多为 $e(h)$，则差值误差至多为 $7e(h)/2$。因此，若差值的测量总绝对误差为 $o(h^4)$，则测得的差值为 $o(h^4)$ 当且仅当 $|\Gamma_1|=|\Gamma_2|$ 几乎处处成立。纵坐标的符号仍可不同。对尚未除以 $u/2$ 的平均提升亏量，相应的误差尺度为 $o(uh^4)$。
+
+在全谱中心泊松配备中，取质量分别为 $p_a,p_b$ 的两个不同正幅值 $a,b$。从共用幅值的耦合出发，把 $(a,a),(b,b)$ 上各 $0<\varepsilon\le\min(p_a,p_b)$ 的质量分别移至 $(a,b),(b,a)$。为两路各配上公平符号即可恢复原有的中心对称有符号边际分布。交换后 $\Delta(h)=\varepsilon(\cos(ha)-\cos(hb))^2$，其四阶系数为 $\varepsilon(a^2-b^2)^2/4$，严格为正且可任意小。因此这两种配备的读数都有相同主项 $Ch\log(1/h)$，而交换后的配备以 $2\varepsilon$ 的概率给出不同幅值。`CERT` 若将半宽 $1/2$ 的配备条件化在前两个正高度 $g_1,g_2$，则权重为 $p_i\propto(1/4+g_i^2)^{-1}$。取 $\varepsilon=p_2/2$，四阶系数落在 $(2282.77943,2282.77944)$ 内，而 $\Delta(10^{-4})/10^{-16}$ 落在 $(2282.77699,2282.77700)$ 内。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [四阶极限与双原子交换](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7340926711)
+
+**一个固定增益下的失配概率。** 本书引用的冻结黎曼猜想定理给出临界线前提。`MODEL` 设两路在全部有符号零点纵坐标上都服从半宽 $1/2$ 的中心泊松边际分布，允许任意耦合。`CERT` 取 $h=1/540$，前 $512$ 个正高度的相位均在第一象限内，余弦在此范围严格递减。最小余弦间距 $m>0.00027255458546$ 出现在第 $4$、$5$ 个高度之间。采用计入重数的全谱解析归一化，区间计算给出每路幅值超过截点的概率 $\tau=\Pr(|\Gamma_i|>\gamma_{512})$，满足 $0.04896727687<\tau<0.04896727688$。`ARGUED` 若两路幅值都在前 $512$ 个正高度之中且彼此不同，则余弦差的平方至少为 $m^2$。由归一化亏量等于余弦平方差期望的一半可知，该事件的概率至多为 $2\Delta(h)/m^2$。至少一路幅值超过截点的概率至多为 $2\tau$。设 $\widehat\Delta$ 为测得的归一化亏量，$E$ 为计入测量与标定不确定性的总绝对误差上界。若 $\widehat\Delta+E\le10^{-11}$，则 $\Pr(|\Gamma_1|\ne|\Gamma_2|)\le 2\tau+2(\widehat\Delta+E)/m^2<0.098204$。 [固定增益下的估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7341554351) · [区间计算脚本](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py) · [随机增益下的失配率](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-random-gain-magnitude-mismatch)
 
 ### 全部零点能否共用一个辨识增益？ {#ou-cayley-full-spectrum-gain}
 

@@ -101,7 +101,9 @@ $$
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$。
 有限多个不同纵坐标的系数相加。对每一对固定的不同纵坐标，取尺度 $2\epsilon$、两项深度均为 $1$，[两零点亏损的重叠界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap)给出加权重叠积分为 $O(\epsilon^3)$。有限集内可逐对求和。
 
-对无穷尾，[Poisson 亏损的一致截断界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail)可取尺度 $h=2\epsilon$、深度为 $1$。先用各因子亏损之和及 Poisson 卷积 $P_a*P_h=P_{a+h}$，将全乘积与截断乘积的亏损之差在 $P_a(t)\,dt$ 下的积分除以 $\epsilon$ 后控制在 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$ 以内。由 $P_{a+h}\le(1+h/a)P_a$ 得所引一致界 $2\pi(1+2\epsilon/a)\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，可和尾项一致控制误差，故可先处理有限和，再令纵坐标截断趋于无穷。[无穷亏损乘积的一致首项极限](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order)统一给出该步骤，要求不同中心与可和权重 $m_\gamma P_a(\gamma)$，对深度 $r\in[0,1]$ 一致。取 $a=1/2$，将两项相减并传回 Mellin 范数，得
+对无穷尾，[Poisson 亏损的一致截断界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail)可取尺度 $h=2\epsilon$、深度为 $1$。先用各因子亏损之和及 Poisson 卷积 $P_a*P_h=P_{a+h}$，将全乘积与截断乘积的亏损之差在 $P_a(t)\,dt$ 下的积分除以 $\epsilon$ 后控制在 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$ 以内。由 $P_{a+h}\le(1+h/a)P_a$ 得所引一致界 $2\pi(1+2\epsilon/a)\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，可和尾项一致控制误差，故可先处理有限和，再令纵坐标截断趋于无穷。[无穷亏损乘积的一致首项极限](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order)统一给出该步骤，要求不同中心与可和权重 $m_\gamma P_a(\gamma)$，对深度 $r\in[0,1]$ 一致。
+
+[实际移位商的 Poisson 能量首项](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order)给出每个正 Cauchy 尺度 $a$ 的系数 $4\pi\sum_{\gamma\in\mathcal Z}m_\gamma(1-c_{m_\gamma})P_a(\gamma)$。锚点导数贡献 $4\pi\sum_\gamma m_\gamma P_a(\gamma)$，从中扣除深度为一的乘积亏损系数 $4\pi\sum_\gamma m_\gamma c_{m_\gamma}P_a(\gamma)$。尺度为零时，Cauchy 测度是在零处的 Dirac 测度，当 $\epsilon$ 从正值趋于零时，首项系数为零。[零尺度能量的四阶系数](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order)在 $\epsilon\to0$ 的双侧极限中为 $16(\sum_{\gamma>0}m_\gamma/\gamma^2)^2$，每对互为反射的纵坐标只取正项。取正尺度 $a=1/2$，再用书面的 Mellin–Plancherel 比较将一阶 Poisson 系数传回算术误差，得到
 
 $$
 \|f_{2\epsilon}+\chi\|_2^2
@@ -109,67 +111,9 @@ $$
 \frac{m_\gamma(1-c_{m_\gamma})}{\gamma^2+1/4}+o(\epsilon).
 $$
 
-去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率与这两个小阻尼首项均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
+去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
-**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。在 $(0,1]$，乘 $x^{k\epsilon}$ 保留原有的固定阻尼尾界。在 $(1,\infty)$，用绝对和控制 $x^{-1-\beta\epsilon}N^{-2\epsilon}$。因此 $L^2$ 极限的变换为
-
-$$
-\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
-{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
-$$
-
-完备化以后，ζ 比值中的完备函数之商为 $\overline{B_\epsilon(t+ik\epsilon)}$。将上面的完备化因子误差界应用于 $s_-=s_0-(1-k)\epsilon$、$s_+=s_0+(1+k)\epsilon$，同一个 $K$ 对全部 $k\in[0,1]$ 给出 $K\epsilon$ 的范数修正。取 $a=1/2$ 对应 Mellin 范数。对每个固定 $a>0$，记 $S_1=\sum_\gamma m_\gamma P_a(\gamma)$。Poisson 恒等式的第一项是 $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$，其中余项对 $k$ 一致。
-
-模平方亏损中，第 $\gamma$ 个因子为
-$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$。
-令 $t=\gamma+(1+k)\epsilon u$，并置
-
-$$
-r=\frac{4k}{(1+k)^2},\qquad
-F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
-G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du.
-$$
-
-逐零点极限对 $k$ 一致，因为缩放后的亏损不超过 $m_\gamma/(1+u^2)$。有限不同零点间的交叠仍为 $O(\epsilon^3)$。取 $h=(1+k)\epsilon$、$r=4k/(1+k)^2$，卷积先将余下的亏损积分除以 $\epsilon$ 后控制在 $4\pi k/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_{a+h}(\gamma)$ 以内，再由一致界得 $4\pi k(1+h/a)/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，此界对 $k$ 一致控制尾项。由于 $h/\epsilon=1+k\in[1,2]$，无穷亏损乘积的一致首项极限同时控制所有深度 $r=4k/(1+k)^2$。结合前述移位商与 Mellin 比较的书面推导，在 $a=1/2$ 时，对全部 $k\in[0,1]$ 一致有
-
-$$
-\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
-=\epsilon C(k)+o(\epsilon),\qquad
-C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
-$$
-
-$C(0)$ 给出 $S_1$，而 $k\mapsto r$ 是 $[0,1]$ 上的严格递增双射，故整条曲线给出 $G$。在积分的半轴上换元 $y=r/(1+u^2)$，得到 Abel 积分
-
-$$
-\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
-\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
-=\pi\int_0^z F(y)y^{-3/2}\,dy .
-$$
-
-第二个等式交换两层积分后使用 $\mathrm B(1/2,1/2)=\pi$，由 $0\le F(y)\le S_1y$ 保证可积。微分恢复 $0<z<1$ 的 $F(z)$，连续性给出 $F(1)$。若 $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$，则 $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ 的幂级数系数依次给出每个重数组的权重。
-
-**反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是
-
-$$
-F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n.
-$$
-
-写 $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$。把 $y=r/(1+u^2)$ 代入，$G$ 差等于 $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$。Beta 积分给出 $I_{n+1}/I_n=1-1/(2n)$。若 $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$，去权端点的差精确为
-
-$$
-\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
-\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
-$$
-
-令 $x=n(1-r)$。用 $1+k=2/(1+\sqrt{1-r})$，对 $x\in[0,n]$ 有
-
-$$
-\frac{\Delta_n(k)}{\Delta_n(1)}
-=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
-\le (1+2x)e^{-x}\le 2/\sqrt e.
-$$
-
-在 $x=1/2$，左边趋近 $2/\sqrt e$。故全曲线的一致差渐近于 $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$。这两组抽象权重表明，即使总质量和一阶矩已知，一般重数权重的反演在一阶矩加权距离下也缺乏统一连续性。 [书面推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+在固定正 Poisson 尺度下，连续改变权重所得的首项系数可以恢复重数权重。[重数反演与有限取样](appendix-m-nyman-multiplicity-sampling.md) 给出整条曲线的反演、有限支撑的取样判据和反演误差。
 
 **可变 Poisson 窗恢复纵标。** 前面的 Mellin 范数固定 $a=1/2$。若能读取不同窗宽的边界系数 $C_a(0)$，则 $C_a(0)/(8a)=T(a^2)$，其中
 
