@@ -364,10 +364,10 @@ python3 -m pip install "python-flint==0.9.0" "numpy>=2,<3" "sympy==1.14.*"
 # 3. Run zero-dependency standard-library exact certificates (fail-fast assertions)
 cd experiments/ch39-omega-research/replay
 python3 ch39-native-hypercharge-filter.py
-python3 ch39-heldout-schur-threshold.py
 python3 ch39-baryon-triality-operator-floor.py
 
 # 4. Run python-flint (Arb / fmpq_mat) rigorous interval and rational-matrix certificates
+python3 ch39-heldout-schur-threshold.py
 python3 ch39-shared-clock-checks.py
 python3 ch39-fixed-vacuum-weight-dimension.py
 python3 ch39-three-clock-minimal-memory.py

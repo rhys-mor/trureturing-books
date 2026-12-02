@@ -364,10 +364,10 @@ python3 -m pip install "python-flint==0.9.0" "numpy>=2,<3" "sympy==1.14.*"
 # 3. 进入复算目录，运行纯标准库精确证书（零浮点误差，失败即触发异常）
 cd experiments/ch39-omega-research/replay
 python3 ch39-native-hypercharge-filter.py
-python3 ch39-heldout-schur-threshold.py
 python3 ch39-baryon-triality-operator-floor.py
 
 # 4. 运行 python-flint (Arb / fmpq_mat) 严格区间与有理矩阵证书
+python3 ch39-heldout-schur-threshold.py
 python3 ch39-shared-clock-checks.py
 python3 ch39-fixed-vacuum-weight-dimension.py
 python3 ch39-three-clock-minimal-memory.py
