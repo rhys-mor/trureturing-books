@@ -113,7 +113,7 @@ $$
 
 去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
-**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。在 $(0,1]$，乘 $x^{k\epsilon}$ 保留原有的固定阻尼尾界。在 $(1,\infty)$，用绝对和控制 $x^{-1-\beta\epsilon}N^{-2\epsilon}$。因此 $L^2$ 极限的变换为
+**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。[连续权重下的 Riesz 截断速率](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight)对每个固定 $0<b<\epsilon\le1/4$ 给出同一个常数 $K_{\epsilon,b}$。将有限 Riesz 合成与无穷合成同乘 $x^{k\epsilon}$ 后，二者都在正半轴的 $L^2(dx)$ 中，且平方距离至多为 $K_{\epsilon,b}X^{-2b}$，适用于所有 $k\in[0,1]$ 与 $X>0$。在 $0<x\le1$，乘子至多为一。在 $x>1$，第 $n$ 项的 Riesz 亏损为 $\min(1,n/X)$，包括截断留下的权重偏差和截去的尾项，两部分由 $(n/X)^b$ 一并控制。接下来的书面 Mellin 推导给出 $L^2$ 极限加上 $\chi$ 的变换
 
 $$
 \frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
@@ -132,7 +132,9 @@ F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
 G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du.
 $$
 
-逐零点极限对 $k$ 一致，因为缩放后的亏损不超过 $m_\gamma/(1+u^2)$。有限不同零点间的交叠仍为 $O(\epsilon^3)$。取 $h=(1+k)\epsilon$、$r=4k/(1+k)^2$，卷积先将余下的亏损积分除以 $\epsilon$ 后控制在 $4\pi k/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_{a+h}(\gamma)$ 以内，再由一致界得 $4\pi k(1+h/a)/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，此界对 $k$ 一致控制尾项。由于 $h/\epsilon=1+k\in[1,2]$，无穷亏损乘积的一致首项极限同时控制所有深度 $r=4k/(1+k)^2$。结合前述移位商与 Mellin 比较的书面推导，在 $a=1/2$ 时，对全部 $k\in[0,1]$ 一致有
+[一般高度的 Poisson 能量恒等式](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy)适用于非负位移和高度 $\epsilon,y$，要求 $h=y+\epsilon>0$ 和固定非负 Cauchy 尺度 $a$。位移商的模平方乘积在每个带符号纵坐标 $\gamma$ 处取因子 $((t-\gamma)^2+(y-\epsilon)^2)/((t-\gamma)^2+h^2)$，指数为解析重数。在这里取 $y=k\epsilon$、$h=(1+k)\epsilon$，再令 $\lambda=y/h=k/(1+k)$，给出深度 $4\lambda(1-\lambda)=4k/(1+k)^2$。
+
+[实际移位商能量的一致首项](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order)给出实际移位商的 Poisson 能量 $E_a(h,\lambda)/h$ 在 $h\to0^+$ 时对 $\lambda\in[0,1]$ 的一致极限。对每个固定 $a>0$，极限为 $4\pi(1-\lambda)S_1-G(4\lambda(1-\lambda))$。当 $a=0$ 时，测度是在零处的 Dirac 测度，一致极限为零。由于 $h/\epsilon=1+k$ 介于一与二之间，改用 $\epsilon$ 归一化后仍对 $k\in[0,1]$ 一致。取 $a=1/2$，再用书面的 Mellin 范数比较传回算术误差，得到
 
 $$
 \|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
