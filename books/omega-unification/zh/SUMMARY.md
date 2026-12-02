@@ -83,6 +83,7 @@
     - [零点窗何时保留门深检验？](ch03-s04-s10-s01-gate-depth-fourier-transfer.md)
     - [小弧次序与素数时钟读数](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
   - [D.8 完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
+    - [由零点条件抽样精确制备循环律](ch03-s04-s16-s01-exact-cycle-preparation.md)
     - [D.8.1 从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md)
     - [D.8.2 十二条原生射线的径向图与三端正交](appendix-d-native-radial-three-terminals.md)
     - [D.8.3 有限零点样本中的门深度与首返拍](appendix-d-finite-gate-depth-and-return.md)
