@@ -382,6 +382,38 @@ $$
 
 若改用实际零点制备，就从有限高度窗按解析重数抽取一枚纵标，按两种假设分别读深度一或二的六素数门词，并在两个输入上重用同一门词。以经典 RH 为输入，[有限窗门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)给出这两种门词分布与其均匀模型的总变差 $O(1/H+1/\log T)$，其中 $H$ 是窗的带宽。读出与同一个容许噪声核都压缩总变差，所以最优等先验成功率及其在误差预算内的最坏值，与均匀模型相差至多同阶。
 
+## 六段水平直角折线与端点钟 {#ou-hopf-six-horizontal-clock}
+
+`ARGUED` 在单位 $S^3$ 的固定轴 Hopf 水平分布内，连续走六条等角圆弧，角长为 $0<\alpha<\pi/12$。在每个折点，到达与出发的切线正交。记 $a=\cos\alpha$、$s=\sin\alpha$、$t=s^2$。由三角不等式，任意连续 $n$ 腿的端点重叠 $O$ 为正，逐腿重叠乘积为 $P=a^n$。用 $\kappa|\log(O/P)|$ 量直达与逐腿时间之差，其中 $\kappa>0$ 是钟的比例常数。对所有连续子段取最大值，再在路线中取最小值，得到
+
+$$
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}|O-P|=at(2-3t),\qquad
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}\kappa|\log(O/P)|
+=\kappa\log\left(1+\frac{t(2-3t)}{(1-t)^2}\right).
+$$
+
+把 Hopf 观测写成 $qK\bar q$，其中 $K$ 是固定的单位纯虚四元数。第 $i$ 条水平腿以 $a+sA_i$ 作右乘，$A_i$ 是垂直于 $K$ 的单位纯虚四元数。到达 $q_i$ 时，指向起点的切向量是 $-q_iA_i$，所以相邻两腿的体坐标轴在同一个二维平面内正交。选取垂直轴 $I,J$，体坐标轴在 $\sigma_iI$ 和 $\sigma_iJ$ 之间交替，取轴的朝向使 $\sigma_1=\sigma_2=+1$。每个子段的端点重叠是依序相乘后四元数的实部。
+
+令 $d_i=\sigma_i\sigma_{i+2}$，其中 $1\le i\le4$。四腿子段的实部展开给出
+
+$$
+O-P=-a^2t(d_i+d_{i+1})-t^2d_id_{i+1}.
+$$
+
+$s$ 的二阶项来自两对同轴腿，四阶项用到 $IJIJ=-1$。若相邻两个 $d_i$ 同号，该子段误差至少为 $t(2-3t)$。两个 $d$ 交替的情形对应归一化符号词 $+++-++$ 与 $++-+++$，它们可经路线反向互换。在第一种情形中，四个三腿差为 $(-at,at,-at,at)$，三个四腿差都是 $t^2$。两个五腿差为 $-at(2-3t)$ 和 $3at^2$，六腿差为 $-a^2t(2-3t)$。由 $t<1/6$ 可得第一个最小值及其两个归一化取等词。
+
+对对数钟记 $R=t(2-3t)/(1-t)^2$。每个 $d$ 交替的路线都有五腿相对误差 $-R$。若 $d$ 出现连续 $++$，则有四腿相对误差小于 $-R$。因为 $0<R<1$，两种情况的钟差都大于 $\kappa\log(1+R)$。其余词含连续 $--$，对应相对误差 $+R$。取 $d=(-1,-1,-1,-1)$，归一化符号词为 $++--++$。三到六腿的差依次为 $at$、$t(2-3t)$、$at(2-5t)$ 和 $a^2t(2-5t)$。除以 $P$ 后都在 $[0,R]$ 内，达到第二个最小值。在余下的其他 $d$ 词里，总有三项 $+--$ 或 $--+$。该五腿子段的同轴二阶项合为 $2a^3t$，三项四阶乘积合为 $at^2$。相对误差 $t(2-t)/(1-t)^2$ 严格大于 $R$。故 $++--++$ 是对数钟唯一的归一化取等词。
+
+重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。以经典黎曼猜想为输入，对临界线正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+### 原生门词的短角障碍 {#ou-native-short-horizontal-affine}
+
+从 $q_0=1$ 出发依次右乘前四个因子，把 $q_i-q_0$（$1\le i\le4$）在 $1,I,J,IJ$ 中的坐标排成行列式。代入 $s^2=1-a^2$ 后，$\sigma_3=\sigma_4=+1$ 时为 $-2(1-a)^3(1+a)^3$，两号相反时为 $2a(1-a)^3(1+a)^2$，两号均负时为 $2(1-a)^4(1+a)^2$。对于正急角，这三式均不为零。因此五个端点仿射张成 $\mathbb R^4$。
+
+原生门位于 24 个赫维茨单位的双侧作用群中。在单位四元数上的作用核是两个同步中心符号，所以该群有 $288$ 个作用。同一个原生轨道内的端点都能写为 $q_i=h_iq_0$，其中 $h_i$ 属于这个群，两种射影符号均可取。记 $d=2\sin(\alpha/2)$。每个 $h_i$ 及其逆使 $q_0$ 移动的弦长至多为 $4d$。它们生成的子群中的任何元素最多使用 $287$ 个这样的因子，因而使 $q_0$ 移动至多 $1148d$。因子数的上界来自子群 Cayley 图中不重复顶点的最短路径。
+
+若 $1148d<\sqrt2$，轨道上的每个像与 $q_0$ 的内积都为正。它们的平均是非零不动向量。五个端点与该向量的内积必须相同，这与仿射张成矛盾。在以 RH 为条件的 Cayley 准备中，$d=2/\sqrt{4\gamma^2+1}<1/\gamma$。所以 $\gamma>1148/\sqrt2$ 时，两种六腿最优构形的前四腿端点都无法置于同一个原生轨道，相邻端点之间允许多枚门时也如此。最优的角度阈值仍待确定。[64 个双侧原生门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
 ## 七段正交路径的最小竖向分量 {#ou-seven-leg-sharp-clock}
 
 在圆度量的单位四元数球面上取七段等长急弧，写成 $g_i=\cos\alpha+\sin\alpha\,u_i$，其中 $u_i$ 为单位纯虚四元数。所有循环接点都正交，即 $u_i\cdot u_{i+1}=0$。在左坐标中固定 Hopf 轴 $\mathbf k$。令 $H=\max_i|u_i\cdot\mathbf k|$、$s=\sin(\pi/14)$、$a=\sqrt{s/(1+s)}$ 及 $\phi=\arcsin\sqrt{s}$。射影闭合允许 $g_0\cdots g_6=\pm1$。锐界为 $H\ge a$。在下列三个角上，射影闭合路径恰能取等。

@@ -382,6 +382,38 @@ For the oriented pair, concatenate the two vectors and allow raw reports in $\ma
 
 For an actual zero preparation, sample one ordinate with analytic multiplicity in a finite height window and read a depth-one or depth-two six-prime word, according to the hypothesis. Reuse that word for both input preparations. With classical RH as input, the [finite-window word law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window) places each word distribution within $O(1/H+1/\log T)$ in total variation of its uniform model, for window bandwidth $H$. The readout and any common allowable error channel contract total variation. Consequently the optimal equal-prior success, including its worst-case value under an error budget, differs from the uniform model by the same order.
 
+## Six horizontal legs, right joins and the endpoint clock {#ou-hopf-six-horizontal-clock}
+
+`ARGUED` Take six consecutive round legs of equal angle $0<\alpha<\pi/12$ in the fixed-axis horizontal distribution of the unit $S^3$. At each join the incoming and outgoing tangent lines are perpendicular. Put $a=\cos\alpha$, $s=\sin\alpha$ and $t=s^2$. For a contiguous block of $n$ legs its endpoint overlap $O$ is positive by the triangle inequality, and the segmented overlap is $P=a^n$. For a clock scale $\kappa>0$, use $\kappa|\log(O/P)|$ to measure the discrepancy between the direct and segmented times. The least possible worst discrepancies over all blocks are
+
+$$
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}|O-P|=at(2-3t),\qquad
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}\kappa|\log(O/P)|
+=\kappa\log\left(1+\frac{t(2-3t)}{(1-t)^2}\right).
+$$
+
+Write the Hopf observation as $qK\bar q$ with a fixed imaginary quaternion unit $K$. A horizontal leg is right multiplication by $a+sA_i$, with $A_i$ a unit imaginary quaternion perpendicular to $K$. At its endpoint $q_i$, the tangent toward the start is $-q_iA_i$. Thus consecutive body axes must be perpendicular in the same two-dimensional plane. Choose perpendicular axes $I,J$ so the body axes alternate between $\sigma_iI$ and $\sigma_iJ$, with signs $\sigma_1=\sigma_2=+1$. Each block overlap is the real part of its ordered quaternion product.
+
+Put $d_i=\sigma_i\sigma_{i+2}$ for $1\le i\le4$. The real-part expansion for a four-leg block gives
+
+$$
+O-P=-a^2t(d_i+d_{i+1})-t^2d_id_{i+1}.
+$$
+
+The quadratic term in $s$ uses the two equal-axis pairs. The quartic term uses $IJIJ=-1$. Equal neighboring $d_i$ therefore give error magnitude at least $t(2-3t)$. The two alternating $d$ words correspond to the normalized sign words $+++-++$ and $++-+++$, which are related by route reversal. In the first one the three-leg errors are $(-at,at,-at,at)$ and the four-leg errors are all $t^2$. The five-leg errors are $-at(2-3t)$ and $3at^2$, and the six-leg error is $-a^2t(2-3t)$. They give the first minimum and its two normalized words since $t<1/6$.
+
+For the clock write $R=t(2-3t)/(1-t)^2$. Each alternating $d$ word has a five-leg relative error $-R$. A consecutive $++$ in $d$ gives a four-leg relative error below $-R$. Both cases exceed $\kappa\log(1+R)$ because $0<R<1$. All other words contain a consecutive $--$ in $d$, yielding relative error $+R$. With $d=(-1,-1,-1,-1)$, the normalized word is $++--++$. For respective block lengths three through six the signed errors are $at$, $t(2-3t)$, $at(2-5t)$ and $a^2t(2-5t)$. Dividing by $P$ places them in $[0,R]$ and attains the second minimum. Any other remaining $d$ word has a triple $+--$ or $--+$. On that five-leg block the same-axis quadratic terms sum to $2a^3t$, and the three quartic terms sum to $at^2$. Its relative error $t(2-t)/(1-t)^2$ exceeds $R$. This makes $++--++$ the unique normalized clock minimizer.
+
+The overlap minimum is $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$. The clock minimum divided by $\kappa$ is $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$. With classical RH as input, put $\alpha=2\arctan(1/(2\gamma))$ for a positive critical-line ordinate $\gamma$. Both normalized discrepancies then have leading size $2/\gamma^2$. The observables here use total-space overlaps of horizontal lifts. The Taiji S-arc's constant-speed timing uses its specified arclength. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Taiji S-arc](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+### A short-angle obstruction for native gate words {#ou-native-short-horizontal-affine}
+
+Starting with $q_0=1$, multiply the first four factors in order and take the determinant of the rows $q_i-q_0$ for $1\le i\le4$ in coordinates $1,I,J,IJ$. After $s^2=1-a^2$, the determinant is $-2(1-a)^3(1+a)^3$ for $\sigma_3=\sigma_4=+1$, $2a(1-a)^3(1+a)^2$ for opposite signs, and $2(1-a)^4(1+a)^2$ for two minus signs. Each is nonzero for acute positive angle. The five endpoints therefore affinely span $\mathbb R^4$.
+
+The native gates lie in the bilateral action group of the 24 Hurwitz units. The kernel of this action on unit quaternions is the two simultaneous central signs, so the group has $288$ actions. Each endpoint in a common native orbit can be written as $q_i=h_i q_0$ for an action $h_i$ in this group. This includes either choice of projective sign. Let $d=2\sin(\alpha/2)$. Each $h_i$ and its inverse displace $q_0$ by at most $4d$. Any element of the subgroup they generate uses at most $287$ of these factors and hence moves $q_0$ by at most $1148d$. The length bound follows by removing repeated vertices from a shortest path in the subgroup's Cayley graph.
+
+If $1148d<\sqrt2$, each image has positive inner product with $q_0$. Their average is a nonzero fixed vector. All five endpoints must then have the same inner product with that vector, contradicting the affine span. In the RH-conditioned Cayley preparation, $d=2/\sqrt{4\gamma^2+1}<1/\gamma$. Thus $\gamma>1148/\sqrt2$ precludes placing even the first four legs of either six-leg optimum in a common native orbit, including when several gates are allowed between consecutive endpoints. The optimal angle threshold remains open. [64 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
 ## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
 
 Consider seven equal acute legs on the round unit quaternion sphere, written $g_i=\cos\alpha+\sin\alpha\,u_i$ with unit imaginary directions $u_i$. The cyclic joins are right, so $u_i\cdot u_{i+1}=0$. The Hopf axis $\mathbf k$ is fixed in left coordinates. Let $H=\max_i|u_i\cdot\mathbf k|$, $s=\sin(\pi/14)$, $a=\sqrt{s/(1+s)}$ and $\phi=\arcsin\sqrt{s}$. Projective closure allows $g_0\cdots g_6=\pm1$. The sharp bound is $H\ge a$. Equality at a projective return occurs at exactly these angles.
