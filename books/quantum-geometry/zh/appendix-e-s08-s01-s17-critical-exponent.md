@@ -343,7 +343,7 @@ $$
 
 八页若能达到四次阶，余量的阶数就迫使两对反向临界页共用一条轴线。沿这条轴考察两个极点，可排除两个不能覆盖纬圈的球冠中心。若余下各球冠能覆盖高度为 $\pm1/4$ 的两条纬圈，同一张临界页的一对球冠就须在两条纬圈上都相交，而交集的直径小于纬圈之间的距离。这排除了 $p_8=4$。 [八页四次阶的排除](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
 
-对半代数八页曲线，固定端点余量阶 $a_i\ge p$ 的页构成末组。两个阶数窗口合计至少需要四张非末组页，而恰有四张末组页时 $p\le3$，平移八页构造达到等号。因此 $p>3$ 时有两张或三张末组页，且全都临界。三张临界末组页给出 $p\le7/2$，故 $p>7/2$ 时末组恰为一对反向临界轴。[四张末组页的衰减阶](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal) · [三张临界末组页的衰减阶](appendix-e-s08-s01-s18-s05-three-critical-terminal.md#sec-appe-round-k4-three-critical-terminal)
+对半代数八页曲线，固定端点余量阶 $a_i\ge p$ 的页构成末组。若 $p>3$，两个阶数窗口合计至少需要四张非末组页。恰有四张末组页时 $p\le3$，平移八页构造达到等号。因此 $p>3$ 时有两张或三张末组页，且全都临界。三张临界末组页给出 $p\le7/2$，故 $p>7/2$ 时末组恰为一对反向临界轴。[四张末组页的衰减阶](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal) · [三张临界末组页的衰减阶](appendix-e-s08-s01-s18-s05-three-critical-terminal.md#sec-appe-round-k4-three-critical-terminal)
 
 若 $p>7/2$，八张极限页均临界。三张页的余量阶在 $[p-2,2]$，三张在 $[p-1,p)$，两张末组页的有向轴反向。取早组三根实际轴所组成矩阵的最小右奇异向量，可以同时控制三个固定端点余量。若 $p>11/3$，沿这个方向附近能选出一个共同改善八页的端点，故 $p_8\le11/3$。 [八页指数的定量上界](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 

@@ -141,7 +141,7 @@ Since $A,D$ use at least two pages each, exactly one extra page goes into $A,J,D
 
 Let $L$ be the opposite terminal line. Distributing the two extra pages among $A,J,D$ beyond $(2,0,2)$ gives six tuples.
 
-**$(4,0,2,2)$.** Here $D=B$ and the pair lies on $L$ by transfer. This allocation satisfies the window constraints. A seven-critical limit violates the open semicircle count.
+**$(4,0,2,2)$.** Here $D=B$ and the pair lies on $L$ by transfer. This allocation satisfies the window constraints. The two-pole test below rules out the two opposite pairs on one axis line.
 
 **$(3,1,2,2)$.** Transfer puts the $D$ pair on $L$. If $L$ lies outside $\operatorname{span}(A)$, take a normal of $\operatorname{span}(A)$ nonorthogonal to $L$ and choose its sign for the selected reference derivative of the $J$ page. At $x=2-\varepsilon$, $A$ retains its slacks by the small-drift bound, $J$ retains its slack by the signed derivative, and $D,T$ gain weakly. If $L$ lies inside $\operatorname{span}(A)$, the lone $J$ ray cannot fill the nonzero quotient.
 
