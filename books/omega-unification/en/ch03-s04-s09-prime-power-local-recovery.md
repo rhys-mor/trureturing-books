@@ -650,6 +650,14 @@ The Fourier factor attains its minimum at the widest window, between $0.32827246
 
 If the shared center stays within $|\delta|\le1/200$, the instrument has a sharp error threshold. Where the increment is positive, $\log J$ is strictly concave in the center $S$, so the minimum lies at an endpoint. Comparing the two endpoints at the widest window gives $J_{\min}=0.006128135336609\ldots$, attained at the left endpoint. If the readings have separate additive errors each bounded in magnitude by $\epsilon$, the reported increment is guaranteed to stay strictly positive exactly when $\epsilon<J_{\min}/2$. At equality the two errors can take opposite limiting values and erase the increment.
 
+**When the two half-widths differ slightly.** `CERT` Keep the same center interval. Use half-width $w$ at cutoff $255$ and $w-d$ at cutoff $256$, both in the width interval above. Let $A_T$ be the explicit-formula reading at cutoff $T$, and let $Y_T=A_T-R$ subtract the prime-power reading $R(S,v)$ at that channel's own half-width. The comparison now gives
+
+$$
+Y_{256}(S,w-d)-Y_{255}(S,w)=J(S,w-d)+Y_{255}(S,w-d)-Y_{255}(S,w).
+$$
+
+The width correction includes the changes in the original $110$ zero pairs, the main term, the trivial-zero contribution, and the two prime-power atoms. For $0\le d\le1/200000$, interval derivative bounds and endpoint comparisons place the minimum at $S=\log257-1/200,\ w=17/1024$, where it is strictly decreasing in $d$. If the absolute error bound is $61/20000$ per channel, the first width difference at which strict positivity can fail lies in $(0.0000018115856301,0.0000018115856303)$. At $d=1/200000$, the sharp error radius drops to $0.003025250910231070\ldots$. Adding the maximum error to the lower-cutoff reading and subtracting it from the higher-cutoff reading then gives a difference of about $-0.00004949818$ at the minimizing window. A physical clock that registers the shared center still needs independent calibration of both widths to use this sign test. [Width correction, endpoints, and threshold calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7353287377)
+
 <a id="prime-local-native-prime-common-offset"></a>
 
 **Can a smoothed prime-power scan distinguish a common clock offset from a relative route delay?** `MODEL` On the prime side of this section's explicit formula, first form $Y(S)=e^{S/2}R(S,w)$, then translate the whole profile along the log coordinate. Take $g(u)=35(1-u^2)_+^3/32$, $w=1/128$, $h=1/64$, and normalize the scan by its mass on $I=[\log8-1/16,\log9+1/16]$. For every shift of magnitude at most $2h$, only $8=2^3$ and $9=3^2$ contribute, with their complete smoothing kernels inside the window. The nearest exterior prime powers are $7,11$, with $\log7+2h+w<\inf I$ and $\log11-2h-w>\sup I$. [Explicit formula for the smoothed primes and zeros](#prime-local-local-prime-jump-density)
