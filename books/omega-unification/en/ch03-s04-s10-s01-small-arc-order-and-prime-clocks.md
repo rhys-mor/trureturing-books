@@ -48,6 +48,14 @@ for Haar-almost every target. Fixed orthogonal inputs retain full-frame precisio
 
 `MODEL / ARGUED` The exceptional targets can also be measured in the ordinary rotation-angle metric. At each candidate's own height $h$, take the two inputs at opening $h^{-\sigma}$ and require error $<h^{-\tau}$ infinitely often, with $\tau>0$. Put $v=\max(0,\tau-\sigma)$. The Hausdorff dimension of the target set is $\min(3,4/v,1+(4-v)/\tau)$, with $4/0=+\infty$, for both native and unrestricted rational candidates. Locally the first-axis reading supplies two coordinates of width $h^{-\tau}$; the residual rotation phase supplies the third coordinate, with width of power $h^{-v}$. [Dimension and rectangular mass transference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
 
+## What happens at the critical inverse-square opening? {#ou-native-critical-opening-log-laws}
+
+`MODEL / ARGUED` At the inverse-square opening, two logarithmic thresholds distinguish what is counted at a single budget from what a target can attain at infinitely many heights. Let $\beta(h)=h^{-2}(\log h)^b$. Set $\delta=1/2$ for native gates and $\delta=0$ for unrestricted rational rotations. If the opening is chosen at each candidate's own height $h$, then for Haar-almost every target the pair of oriented readings attains maximum chord error $<h^{-2}(\log h)^{-a}$ infinitely often exactly when
+$$
+ a\le\min\left(\frac{1-\delta}{2},\frac{1-\delta-b}{3}\right).
+$$
+If both axes are fixed at the final budget $H$ while considering all candidates of height at most $H$, every fixed quantile of the best error between probability zero and one has order $H^{-2}(\log H)^g$, where $g=\max(\delta/2,(\delta+b)/3)$. In particular for the opening $h^{-2}$, the infinitely-many-hits endpoint is $a=1/6$ for native rotations and $a=1/3$ unrestricted. At a single budget the corresponding quantile powers of $\log H$ are $1/4$ and zero. [Critical logarithmic transition](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332523828)
+
 ## At which total leg lengths does exchanging the orders preserve the native gate dictionary? {#ou-small-arc-native-observers}
 
 The proper frame preserves all 64 native gate addresses at total leg lengths $L=\pi/4$ and $L=\pi/2$. [Classification and exceptional splits](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
