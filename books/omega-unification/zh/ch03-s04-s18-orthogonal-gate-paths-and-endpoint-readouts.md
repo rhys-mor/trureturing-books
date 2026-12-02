@@ -506,6 +506,16 @@ $$
 
 两端都能取到，在 $\theta=0$ 时有 $E=0$。这给出了观测误差与射影角距离之间的标定。`CERT` 例如门 $910$ 与 $1430$ 的输出总相差右乘 $i$，第一次霍普夫方向相同。再施加任一已知原生门以后，两个方向互为对跖点，向量距离为 $2$。区分这两个候选时，两个终点用的是同一枚后续门和同一套有向坐标。
 
+### 深度二时，四个相位足以分辨标架 {#ou-even-depth-four-phase-orthogonality}
+
+`MODEL` 按素数 $2,3,5,7,11,13$ 的顺序取六个圆周相位。深度二时，每轴给出 $\cos\theta,\cos 2\theta$ 的符号 $s_0,s_1$，恰为零时取正。前三轴驱动左侧四元数门字 $L$，后三轴驱动右侧门字 $R$。每步由三轴符号 $u,v,w$ 取得单位门 $(1+ui+vj+wk)/2$，后一步从左相乘。沿用同一次抽样，将 $F(x)=Lx\bar R$ 连用两次。令 $Y_x$ 表示 $x,F(x),F^2(x)$ 两两正交这一事件的指示量。换射线代表元保持零内积，所以这个事件定义在射线上。[三点正交与深度一制备](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
+
+`CERT` 在乘积 Haar 测度下，每轴四种符号对各以 $1/4$ 的概率出现。要让**两个原生起始标架**的事件概率不同，偏移密度至少须依赖四个相位坐标。下界可用整数复算。地址位按左第一步、左第二步、右第一步、右第二步排列，每组依次占三位，从最低位数起。枚举 $2^{12}$ 个地址及 $1,i,j,k,(1\pm i\pm j\pm k)/2$ 代表的十二条射线。对每个标架取整数 Walsh 变换 $W_x(h)=\sum_zY_x(z)(-1)^{\operatorname{popcount}(z\mathbin{\&}h)}$。各行都有 $W_x(0)=384$。按掩码涉及的不同相位坐标数 $0,\ldots,6$ 分组，系数随标架改变的掩码数依次为 $0,0,0,0,162,108,18$。对未选的 Haar 坐标积分，含其符号的 Walsh 项全部消去。这个下界对所选坐标上的任意高次谐波也成立。[整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1ec35a2af690c88b639d0bc6eb5e7b1478bc803a/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
+
+`ARGUED / CERT` 达到下界的制备是在载波上加偏移 $v$，相对于归一化 Haar 测度取密度 $1+\epsilon\cos(v_2+v_3-v_7-v_{11})$，其中 $0<\epsilon\le1$，下标为素数。各单坐标边缘均匀。将圆分成八段积分，单轴四个 Walsh 函数 $1,s_0,s_1,s_0s_1$ 对 $e^{i\theta}$ 的积分为 $0,a,0,b$，其中 $a=2/\pi$、$b=2(\sqrt2-1)/\pi$。对所选四轴，把能留下的乘积按其中 $s_0s_1$ 的个数分组，整数系数差 $W_k-W_1$ 的组内总和为 $0,0,256,0,0$。故固定载波 $\theta$ 时，以 $[k]$ 的事件概率减去 $[1]$ 的事件概率，得 $\epsilon D\cos(\theta_2+\theta_3-\theta_7-\theta_{11})$，其中 $D=256a^2b^2/4096=(\sqrt2-1)^2/\pi^4>0$。
+
+`MODEL / ARGUED` 令 $\theta_p=\gamma\log p$，一次试验内共用同一正零点纵标。取 $\omega=\log(77/6)$，在 $0<\gamma<T$ 上按解析重数和权重 $w_\gamma=(\gamma/T)^2(1-\gamma/T)^2$ 抽样，记 $\langle f\rangle=\sum w_\gamma f(\gamma)/Z_T$、$Z_T=\sum w_\gamma>0$。原始概率差为 $\epsilon D\langle\cos(\omega\gamma)\rangle$。另取随机符号，给定 $\gamma$ 时与门偏移独立，条件均值为 $\cos((\omega+\log2)\gamma)$。报告该符号与 $2Y_x-1$ 是否相同，所得一致概率差为 $\epsilon D\langle\cos(\gamma\log2)+\cos(\gamma\log(5929/18))\rangle/2$。在所引临界线结论下，定频 Landau 公式与分部求和给出 $T\to\infty$ 时带标记的概率差 $-\epsilon D T\log2/(120\pi\sqrt2\,Z_T)+O(\epsilon D\log^2(3T)/Z_T)$。只有频率所对应的 $2$ 贡献素数幂主项，权函数在单位区间的积分为 $1/30$。取 $T=284,\epsilon=1$，目录内 128 个经舍入的纵标给出原始概率差 $0.00008357446$、带标记概率差 $-0.00016886290$。这些概率差对应于上述两种观察律。比较实际路线的用时，还需在路线上测量时钟。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Landau 和](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [纵标目录](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限样本读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351701327)
+
 ### 共用地址的多少份端点读数可以确定六十四门的概率 {#ou-native-address-moment-recovery}
 
 ARGUED。按任意概率律从六十四个三爻对中抽取地址 $(\alpha,\beta)$。同一实验块内，对每份重新制备的输入施加这一次抽取的门。对完整带符号旋子记 $Gq=u_\alpha q\bar u_\beta$。取 $e_0=1,e_1=i,e_2=j,e_3=k$，令 $\alpha_0=\beta_0=1$，并记 $E_{ij}q=e_i q\bar e_j$。由于 $q\mapsto pqr$ 的实迹为 $4\operatorname{Re}p\operatorname{Re}r$，十六个 $E_{ij}$ 构成 Frobenius 正交基，平方范数均为四。展开两个半单位得到
