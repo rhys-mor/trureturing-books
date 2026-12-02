@@ -40,11 +40,11 @@ $$
 
 ## 一个旋转可以多接近只改变一个输入的符号？ {#ou-native-projective-mixed-sign-tolerance}
 
-`MODEL / ARGUED` 符号歧义出现时的最小角容差也能求出。对锐夹角 $\theta$ 选有向代表 $a,b$，要求一个旋转同时逼近目标 $a,-b$。两条读数的最大角误差最小值为 $\pi/2-\theta$。两个输入之间的角距离和两个带符号目标之间的角距离相差该值的两倍。在输入平面中，取 $a$ 与 $b$ 顺时针垂线的角平分线作轴，绕它半转即可达到此界。对有理输入轴，唯一最优旋转为有理旋转的充要条件是 $\sin\theta$ 为有理数。[稳定子与混合符号的最小误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+`MODEL / ARGUED` 符号歧义出现时的最小角容差也能求出。选有向单位代表 $a,b$，使 $0<\theta=\angle(a,b)<\pi/2$，并给其平面定向，使从 $a$ 到 $b$ 的短转动是逆时针的。在 $SO(3,\mathbb R)$ 上极小化 $Ra$ 与 $a$ 的夹角和 $Rb$ 与 $-b$ 的夹角中的较大者。两条读数的最大角误差最小值为 $\pi/2-\theta$。两个输入之间的角距离和两个带符号目标之间的角距离相差该值的两倍。在输入平面中，取 $a$ 与 $b$ 顺时针垂线的角平分线作轴，绕它半转即可达到此界。对有理输入轴，有理旋转达到此实数最小值的充要条件是 $\sin\theta$ 为有理数。其余情形下，有理旋转的稠密性给出相同的下确界，唯一的实最优旋转为无理旋转。[稳定子与混合符号的最小误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
 
 ## 两个有向输入的夹角收拢时，精度怎样变化？ {#ou-native-coalescing-input-power}
 
-`MODEL / ARGUED` 固定一个实旋转目标，让两个有向输入的夹角随原生旋子高度预算 $H$ 改变。固定 $\sigma\ge0$，若夹角为 $H^{-\sigma}$ 弧度，则对 Haar 测度下几乎所有目标，在每个充分大的预算上，两条读数的最佳共同弦误差都满足
+`MODEL / ARGUED` 本节及接下来的三节使用同一坐标标架，取 $a=e_1$、$b=(\cos\beta)e_1+(\sin\beta)e_2$。候选旋转 $Q$ 的高度 $h$ 是其本原整数四元数代表的欧氏范数，代表元相差整体符号。给定目标旋转 $R$，两轴的误差取 $\max(\|Qa-Ra\|_2,\|Qb-Rb\|_2)$。固定 $R$，令夹角 $\beta$ 随原生高度预算 $H$ 改变。固定 $\sigma\ge0$，若夹角为 $H^{-\sigma}$ 弧度，则对 Haar 测度下几乎所有目标，在每个充分大的预算上，两条读数的最佳共同弦误差都满足
 $$
              H^{-\min(2,(4+\sigma)/3)+o(1)}.
 $$
@@ -68,11 +68,11 @@ $$
 
 ## Dirichlet 零点定位怎样选出指定同余类中的原生素数壳？ {#ou-native-grh-progression-shell}
 
-`MODEL / ARGUED` 仓库中已验证的 Dirichlet 零点位置结论可用于在指定算术级数中选取旋子素数壳。令 $X=3H^2/4,\ Y=H^2/4$。取四的倍数 $q$ 和其中满足 $a\equiv1\bmod4$ 的既约剩余类。若 $X\ge(23\varphi(q)\log q)^2,\ Y\ge\varphi(q)(\log X+8)\sqrt X$，则由 Dudek、Grenié 和 Molteni 的短区间定理，该类中存在 $H^2/2<p<H^2$ 的素数。该壳的 $4(p+1)$ 个原生旋转给出恰好 $2p$ 个有向第一轴读数。例如 $H=1000,q=20,a=1$ 可取 $p=500041$，得到 $2000168$ 个旋转、$1000082$ 个方向。 钉版官方 Mathlib 后端对 `LFunction_eq_zero_re_of_isPrimitive` 记录的公理为 `Classical.choice`、`Quot.sound` 和 `propext`。该声明覆盖每个正导子的本原特征，断定实部严格介于零与一的零点位于临界线上。 [钉版 Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L26) · [公理记录](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [短区间定理](https://arxiv.org/abs/1606.08616)
+`MODEL / ARGUED` 仓库中已验证的 Dirichlet 零点位置结论可用于在指定算术级数中选取旋子素数壳。令 $X=3H^2/4,\ Y=H^2/4$。取四的倍数 $q$ 和其中满足 $a\equiv1\bmod4$ 的既约剩余类。若 $X\ge(23\varphi(q)\log q)^2,\ Y\ge\varphi(q)(\log X+8)\sqrt X$，则由 Dudek、Grenié 和 Molteni 的短区间定理，该类中存在 $H^2/2<p<H^2$ 的素数。该壳由欧氏高度为 $\sqrt p$ 的本原整数旋子构成。其 $4(p+1)$ 个原生旋转将第一坐标向量 $e_1$ 映到恰好 $2p$ 个不同的有向读数。例如 $H=1000,q=20,a=1$ 可取 $p=500041$，得到 $2000168$ 个旋转、$1000082$ 个方向。 钉版官方 Mathlib 后端对 `LFunction_eq_zero_re_of_isPrimitive` 记录的公理为 `Classical.choice`、`Quot.sound` 和 `propext`。该声明覆盖每个正导子的本原特征，断定实部严格介于零与一的零点位于临界线上。 [钉版 Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L26) · [公理记录](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [短区间定理](https://arxiv.org/abs/1606.08616)
 
 ## 选定的素数壳可以达到怎样的双轴精度？ {#ou-native-prime-shell-two-readings}
 
-`MODEL / ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则对均匀抽取的目标，只在这一个壳上选取最佳旋转，两条读数的最大弦误差的每个固定分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，Hecke 方差界与双读数球体积控制它的角覆盖。所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+`MODEL / ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则按 $SO(3)$ 上的 Haar 概率抽取目标，只在这一个壳上选取最佳旋转。对每个固定分位概率 $u\in(0,1)$，两条读数的最大弦误差的 $u$ 分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，归一化的壳 Hecke 算子的方差界与双读数球体积控制它的角覆盖。所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
 
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
