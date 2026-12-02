@@ -339,7 +339,7 @@ For fixed sufficiently small $\epsilon>0$, the Lipschitz cost $O(\epsilon v^2)$ 
 
 The exact eight-page exponent remains open in $[3,4]$. The nine-page construction below attains quartic order, so the minimum page count for that order is eight or nine.
 
-When the terminal group of pages whose slack orders are at least the gap exponent $p$ has exactly four members, a further argument gives the per-arc bound $p\le7/2$. The inequality is strict if all eight limiting pages are critical. Equality requires seven critical pages, a repeated terminal line of the second interval pair, and specific slack orders. The allocations with two or three terminal pages still require analysis. [The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
+When exactly four pages have slack order at least the gap exponent $p$, each semialgebraic arc satisfies $p<7/2$. Distinct limiting lines for the two interval pairs give $p\le13/4$. Both fitting branches have positive quadratic gain near either normal of a critical terminal page. This excludes the allocation with seven critical limiting pages in which the second pair shares its line with two critical terminals. The two- and three-terminal allocations remain open. [The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
 
 ## Nine pages with a quartic deficit
 
