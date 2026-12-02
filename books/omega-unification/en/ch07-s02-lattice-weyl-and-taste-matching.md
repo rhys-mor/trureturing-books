@@ -305,6 +305,30 @@ $$
 
 Changing $p_0$ subtracts a constant from the lift and multiplies the reference vector by the compensating phase. The resulting section is independent of $p_0$, so left invariance of Haar measure gives $\sigma(kU)=k\sigma(U)$. [Equivariant section and scope of the construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
 
+**Site bundles in Borel Wilson families.** For the action of $K=G^\Gamma$, a finite CW test of the Borel construction gives a principal $K$ bundle over the parameters $Z$ and actual gauge edges between its associated site bundles. Their edge transports identify every matter site bundle with a chosen $W_0$. The full-generation mass-$-1$ positive projector and the reconstructed spacetime matter bundle $\mathcal W$ satisfy
+$$
+ [\mathcal P_W]=2|\Gamma|[W_0]-\pi_![\mathcal W]\quad\text{in }K^0(Z),
+$$
+where $\pi_!$ is the four-torus Dirac pushforward. Indeed every inserted auxiliary block deforms to two positive spin copies of the added site spaces. The positive-mass endpoint contributes two copies of every fine site, and the compact-parameter relative mass class gives the continuum index integrally. Subtracting the inserted copies leaves exactly the original site count, including on torsion parameter spaces.
+
+In the rational character calculation add four even site classes $s_u,s_b,s_c,s_d$ to the nineteen even and twenty-eight odd mixed generators. For a fixed smooth spatial background $P_0$ set
+$$
+ \widehat g=s_g+\sum_{\varnothing\ne I,\ |I|<\deg g}y_{g,I}x_I+g(P_0),\qquad
+ B_j(v)=2v\,T_j(s)-[x_0x_1x_2x_3]T_{j+2}(\widehat g).
+$$
+Here $T_j$ is the full-generation Newton polynomial, $g=u,b,c,d$ and $v=N^4$ on the periodic lattice. A polynomial identity in the positive Borel characters holds through this background at all sufficiently fine volumes exactly when substituting the $B_j(v)$ gives zero as a polynomial including in $v$. The colour determinant face flux identifies the spatial $u$. The colour and weak Wilson ranks are constant in the component. The single-fibre mass comparisons give their indices $\int(u^2/2-b)$ and $\int(u^2/2-c)$, fixing the spatial $b,c$ by the reference samples.
+
+For necessity realize each site generator on a separate projective factor by $h,h^2,h^2,h^3$ and the mixed generators by their previous sphere and projective factors. The Postnikov lift now holds the reference fixed on $\{z_0\}\times T^4$. Every relative cohomology basis class contains a positive parameter factor. Coordinate powers and sphere degree maps kill the finite obstructions and rescale the independent variables. Sampling on the product of the site frame bundles gives the principal $G^\Gamma$ family, with the reference orbit attained at $z_0$. The same compact parameter data work on all sufficiently fine lattices. Since $N^4$ takes infinitely many distinct values, the resulting families detect every nonzero polynomial in $v$ and these independent coefficient monomials through any specified degree.
+
+At the free field the constant hypercharge circle has charges $2,-3,-4,1,6$ with multiplicities $3,2,3,6,1$ on $W$. Its restriction of the $j$-th Borel character on $BU(1)$ is $2|\Gamma|h^j/j!$ times their $j$-th power sum. All positive even sums are positive, and at odd $j\ge5$ one has $6^j>3\cdot4^j+2\cdot3^j$. Thus at one fixed lattice the characters of every order $j\ge2$ except three already have nonzero powers of every order at the free orbit. The ordinary projective families detect arbitrary powers at order three across volumes. [Borel index, character calculation and hypercharge test](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
+
+Order three has a primitive stabilizer test on the same vacuum component. Put $\xi=x_0x_1$, $\eta=x_2x_3$ and take $C=L_\xi\oplus L_\xi^*\oplus1$, $V=L_\eta\oplus L_\eta^*$ with direct-sum unitary connections. Each special unitary block comes from a two-torus and is trivial. In global frames scale the connection to zero; the compact path is uniformly weak at sufficiently fine spacing. In diagonal site frames the sampled background is fixed by the circle of weights $r=(1,0,-1)$ on colour and $s=(1,-1)$ on the weak block. Put $a=(1,-1,0)$, $b=(1,-1)$ for the spatial flux coefficients. The six dual cross lines have weight $-(r_i+s_j)$ and Dirac index $a_i b_j$. The other lines have zero index. Correcting the free positive ranks $2N^4$ by the negative of these indices gives
+$$
+ \operatorname{ch}_3(\mathcal P_W)|_{BU(1)}
+ =\frac{h^3}{6}\sum_{i,j}a_i b_j(r_i+s_j)^3=h^3 .
+$$
+Thus on a fixed sufficiently fine vacuum component every order $j\ge2$ has nonzero Borel powers of every order. The determinant line is classified by the integral first Chern class and admits the finite-volume equivariant section constructed above. Q2 additionally requires a connection current with a volume-independent spatial locality bound. [Primitive third character in the vacuum component](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302674365)
+
 A three-link detour gives a reference measure that depends only on the gauge field. Take a rectangular periodic lattice with an even first side length and the mass-$-1$ Wilson block for one generation, with common real spin boundary signs. Keep every link in direction $1$ and every transverse link starting on an even layer. For a transverse link $(x,j)$ starting on an odd layer, put $a=x-\hat 1$ and reconstruct it by
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
