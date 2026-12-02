@@ -498,7 +498,7 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 上文的方格标架坐标域在周期自旋条件下允许时间—空间混合方格有曲率，并给出体积一致的局域测度。能否把体积一致的局域性推广到自由轨道的一个全维邻域或整个小方格域，仍是开放问题。
 
-`ARGUED` **完整物理群的一般物质表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，厄米 Wilson 核 $H_{-1,R}$ 取质量 $-1$。当且仅当下列条件成立，才存在一个依赖于表示且与体积无关的正的方格缺陷阈值，使任意体积在此阈值下的每个扇区上，正谱子空间 $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ 的行列式线丛都有光滑、对站点规范群等变的单位截面
+<a id="ou-wilson-general-matter-criterion"></a>`ARGUED` **完整物理群的一般物质表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，厄米 Wilson 核 $H_{-1,R}$ 取质量 $-1$。当且仅当下列条件成立，才存在一个依赖于表示且与体积无关的正的方格缺陷阈值，使任意体积在此阈值下的每个扇区上，正谱子空间 $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ 的行列式线丛都有光滑、对站点规范群等变的单位截面
 
 $$
  \det R=1,\qquad \operatorname{Tr}\!\left(dR(X)^3\right)=0
@@ -507,7 +507,7 @@ $$
 
 记有限四维周期格为 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，对应平坦欧氏四维环面 $T_\Lambda=\mathbb R^4/\Lambda$。Wilson 参数取 $1$，核取周期自旋边界，也允许沿 $\Lambda$ 采用各物质分量共用的固定标量边界特征标。扇区指容许链场域的连通分支，方格缺陷取算子范数。一个充分的条件是 $S_E<1/(5L)$，其中 $S_E$ 为定义表示 $E=C\oplus V$ 中六个坐标平面各自的方格最大缺陷之和，$S_R$ 为表示 $R$ 中的相应和。$L\ge1$ 为 $R$ 的各不可约成分出现在 $E,E^*$ 张量积中所需因子数的共同上界。由忠实性与 Peter–Weyl 定理，这样的 $L$ 存在。
 
-沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) 在非空的弱场环面扇区上，一次荷和须为零，三次荷张量与六个磁通中的每一个收缩也须为零。对行列式特征标平凡的物理群表示，弱场真空分支容许纯中央三次项。在行列式磁通非零的固定光滑背景上，充分细的采样能检出这一项。 [Wilson 行列式的磁通扇区](appendix-a-periodic-wilson-holonomy.md#ou-wilson-torus-flux-sectors)
 
 为看清三次条件的整数信息，令 $u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$。色块的行列式映射给出底为 $BU(1)$、纤维为 $BSU(3)\times BSU(2)$ 的纤维化。$b,c,d$ 的单项式限制到纤维后构成整系数基，由 Leray–Hirsch 定理得到 $H^*(BG;\mathbb Z)=\mathbb Z[u,b,c,d]$。在 $c_1(R)=0$ 时，三次迹消失推出 $c_3(R)=0$。写 $c_2(R)=A u^2+B b+C' c$。由 Cartan 公式及模二恒等式 $\operatorname{Sq}^2c_i=c_1c_i+(i-1)c_{i+1}$，$\operatorname{Sq}^2$ 将 $u^2,b,c$ 分别送到 $0,ub+d,uc$，在 $c_2(R)$ 上的值为 $c_1(R)c_2(R)+c_3(R)=0$。[Joe Davighi、Ben Gripaios 与 Nakarin Lohitsiri，*Global anomalies in the Standard Model(s) and Beyond*，arXiv:1910.11277v3，第 3 节式 (3.16) 与第 4.3 节式 (4.32)](https://arxiv.org/pdf/1910.11277v3)
 
