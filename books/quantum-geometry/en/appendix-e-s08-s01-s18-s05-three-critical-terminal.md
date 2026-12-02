@@ -2,6 +2,8 @@
 
 **Manual derivation.** Consider a convergent semialgebraic arc of physical eight-page books of defect exactly $e$. As $\tau=\cos e-\cos e_b\downarrow0$, let the optimal height gap of each book be $G=\max_W B(W)-u\sim g\tau^p$, with $g>0$. Write $a_i$ for the order of the pinned slack $s_i=F_i(1)-u$, using $+\infty$ for an identically zero slack. With exactly three terminal pages, $p\le7/2$. Attainment of $7/2$ in this allocation remains open. If $p>7/2$, all eight limiting pages are critical and the two terminal axes are opposite. [Necessary limits for eight-page books](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
 
+For a physical arc with $p>3$, the open semicircle count at a finite endpoint excludes a seven-critical limit. The scale argument below also treats that case directly to identify the slack orders controlled by each window. [Exclusion of seven critical limits](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
+
 Suppose $7/2<p\le4$. All eight limiting pages are pinned-active. If all eight are critical, the oriented axes positively span three-space. If seven are critical, their oriented axes positively span a plane, and the remaining noncritical page $X$ lies outside the terminal group, since the four-terminal bound would already give a contradiction. Set
 
 $$

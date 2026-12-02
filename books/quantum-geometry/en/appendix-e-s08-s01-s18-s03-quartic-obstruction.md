@@ -13,7 +13,7 @@ $$
 
 Assume $G\sim g\tau^4$ with $g>0$. A positive slack has a Puiseux leading term $s_i\sim b_i\tau^{a_i}$, $b_i>0$. For $s_i\equiv0$ set $a_i=+\infty$. A page is terminal if $a_i\ge4$. Criticality is a property of the *limiting page*. In the pinned reference coordinates of E.8.1.18 it means $U_i\cdot V_i\to-u_b$. Denote the actual oriented reference axis by $I_i(\tau)$ and its limit by $\bar I_i$. A line is unoriented, whereas an axis in a cone or a hemisphere keeps its orientation.
 
-There are only two possible allocations of the **critical** pages.
+The slack-order windows and small-turn trials leave at most the following two allocations of the **critical** pages. The open semicircle count also rules out the seven-critical allocation. [Exclusion of seven critical limits](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
 
 | Critical limits | Slack order $2$ | Slack order $3$ | Terminal critical pages |
 | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Write tuples in the order $(|A|,|J|,|D|,|T|)$. The minima $(2,0,2,2)$ use six cr
 
 **$(2,0,3,2)$.** The cone test puts an opposite $B$ pair on the $A$ line $M$. If $L=M$ for the terminal pair, the third $D$ ray cannot supply both transverse signs. Otherwise choose $t_0\in M^\perp$ nonorthogonal to $L$, with strictly positive projection on the third $D$ axis if it is transverse to $M$. At $x=3-\varepsilon$ the $B$ pair retains its slacks and the terminals gain weakly. The third $D$ page gains strongly if transverse, retains its order-$3$ slack if parallel and in $B$, or retains its slack after projection onto its actual equator if parallel and in $H$. These margins also accommodate $N$.
 
-**$(3,0,2,2)$.** Here $D=B$, and its two pages are opposite on the terminal line $L$ by transfer. This allocation survives.
+**$(3,0,2,2)$.** Here $D=B$, and its two pages are opposite on the terminal line $L$ by transfer. This allocation satisfies the window constraints. A seven-critical limit violates the open semicircle count.
 
 ## Eight critical limits with three terminals
 
@@ -141,7 +141,7 @@ Since $A,D$ use at least two pages each, exactly one extra page goes into $A,J,D
 
 Let $L$ be the opposite terminal line. Distributing the two extra pages among $A,J,D$ beyond $(2,0,2)$ gives six tuples.
 
-**$(4,0,2,2)$.** Here $D=B$ and the pair lies on $L$ by transfer. This allocation survives.
+**$(4,0,2,2)$.** Here $D=B$ and the pair lies on $L$ by transfer. This allocation satisfies the window constraints. A seven-critical limit violates the open semicircle count.
 
 **$(3,1,2,2)$.** Transfer puts the $D$ pair on $L$. If $L$ lies outside $\operatorname{span}(A)$, take a normal of $\operatorname{span}(A)$ nonorthogonal to $L$ and choose its sign for the selected reference derivative of the $J$ page. At $x=2-\varepsilon$, $A$ retains its slacks by the small-drift bound, $J$ retains its slack by the signed derivative, and $D,T$ gain weakly. If $L$ lies inside $\operatorname{span}(A)$, the lone $J$ ray cannot fill the nonzero quotient.
 

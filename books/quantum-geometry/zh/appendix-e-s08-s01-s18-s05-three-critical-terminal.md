@@ -2,6 +2,8 @@
 
 **手工推导。** 设一条半代数曲线由缺陷恰为 $e$ 的物理八页书图组成，页中心收敛，且在 $\tau=\cos e-\cos e_b\downarrow0$ 时，各书图的最优高度差满足 $G=\max_W B(W)-u\sim g\tau^p$，其中 $g>0$。记固定端点余量 $s_i=F_i(1)-u$ 的阶为 $a_i$，恒零时取 $+\infty$。恰有三张末组页时 $p\le7/2$，等号能否实现仍然开放。若 $p>7/2$，则八张极限页均临界，末组恰有两张，极限轴反向。[八页书图的极限条件](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
 
+对于 $p>3$ 的物理弧，七临界极限已由有限端点的开半圆计数排除。下面的尺度论证也直接处理这一反设，以说明各窗口分别约束哪些余量。 [七临界极限的排除](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
+
 反设 $7/2<p\le4$。八张极限页均在固定端点活跃。若有八张临界页，其有向轴正张成三维空间。若有七张，则正张成一个平面，余下的非临界页 $X$ 必在末组之外，否则四张末组页的界已给出矛盾。设
 
 $$
