@@ -200,7 +200,7 @@ $$K=\frac6\pi\prod_{p\equiv1(4)}\left(1+\frac1{p(p+1)}\right)\prod_{p\equiv3(4)}
 
 ## 在分裂素数壳上，整数放大成本怎样增长？ {#ou-native-prime-shell-dilation}
 
-`MODEL / ARGUED` 对分裂素数 $p$，在范数为 $p$ 的 $8(p+1)$ 个带符号整数旋子中，对每个 $1\le L<p$，满足 $D(q)\le L$ 的至多有 $O(L^2/\sqrt{\log(2L)})$ 个。成功合成时，只有一条腿的范数含 $p$。在其前缀与后缀中，至少一侧的范数不超过 $L$，这条腿模 $p$ 有四条候选特征线。对固定的短前缀 $U$，$q$ 的像线是这四条线经 $U$ 变换后的候选之一。对固定的短后缀 $V$，$q$ 的核线是这四条线经 $V^{-1}$ 变换后的候选之一。每条线至多对应 24 个旋子。因此所需尺度的中位数至少为 $c\sqrt p(\log p)^{1/4}$。令 $\gamma=1+(2/3)\log_5 2$，则全壳上有 $D(q)\le p^{2\gamma+o(1)}$，而比例趋于一的旋子满足 $D(q)\le p^{\gamma+o(1)}$。这些上界利用范数五的 Ramanujan 图传送高斯像线，同时计入用两条允许轴实现第三条轴的整数放大成本。[计数下界与 Ramanujan 图上界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329314692) · [范数五的 Ramanujan 图定理](https://doi.org/10.1007/BF02126799)
+`MODEL / ARGUED` 对分裂素数 $p$，在范数为 $p$ 的 $8(p+1)$ 个带符号整数旋子中，对每个 $1\le L<p$，满足 $D(q)\le L$ 的至多有 $O(L^2/\sqrt{\log(2L)})$ 个。若一个指令词合成了 $dq$，且 $1\le d\le L<p$，则恰有一条腿的范数含 $p$。在其前缀与后缀中，至少一侧的范数不超过 $L$。模 $p$ 后，这条秩一腿的像线和核线是其自身旋转轴的两条特征线。两条允许轴 $i,j$ 合计给出四条固定的候选线。对固定的短前缀 $U$，$q$ 的像线是这四条线经 $U$ 变换后的候选之一。对固定的短后缀 $V$，$q$ 的核线是这四条线经 $V^{-1}$ 变换后的候选之一。每条线至多对应 24 个旋子。因此所需尺度的中位数至少为 $c\sqrt p(\log p)^{1/4}$。令 $\gamma=1+(2/3)\log_5 2$，则全壳上有 $D(q)\le p^{2\gamma+o(1)}$，而比例趋于一的旋子满足 $D(q)\le p^{\gamma+o(1)}$。这些上界利用范数五的 Ramanujan 图传送高斯像线，同时计入用两条允许轴实现第三条轴的整数放大成本。[计数下界与 Ramanujan 图上界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329314692) · [范数五的 Ramanujan 图定理](https://doi.org/10.1007/BF02126799)
 
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
