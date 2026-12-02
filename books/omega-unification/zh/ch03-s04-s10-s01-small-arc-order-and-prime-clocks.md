@@ -216,7 +216,7 @@ $$\frac{9K\zeta(3)}{16\zeta(2)}\frac{T^2}{B\sqrt{\log T}}.$$
 
 ## 随机实探测方向的两种读数可以有多近？ {#ou-native-random-real-camera}
 
-`MODEL / ARGUED` 均匀抽取实探测方向 $v$，以 $T$ 限制相对四元数长度，记 $\delta_v(T)$ 为非恒等原生旋转的无向读数与恒等读数间的最小弦距。令 $N_T$ 为长度在 $(T/2,T]$ 内的不同原生半周转轴线数。基于 Dirichlet GRH 的球计数给出 $N_T\sim(7K/16)T^3/\sqrt{\log T}$。当 $sN_T\to0$ 时，$\delta_v(T)\le s$ 的概率趋于零；当 $sN_T\to\infty$ 时，该概率趋于一。半周转轴近乎垂直于探测方向时，会使所测向量近乎反向。两条轴同时如此的概率涉及轴夹角正弦的倒数。角向均匀分布与近邻轴对的统一计数给出其均值 $\pi/2$，从而得到二阶矩估计。对几乎每个固定标定方向，均有 $\limsup_{T\to\infty}(-\log\delta_v(T))/\log T=3$。在 $1/N_T$ 的固定倍数处，极限分布仍待确定。[随机实方向、球带交集与精度指数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329944498)
+`MODEL / ARGUED` 在单位球面上均匀抽取 $v$。令 $R$ 遍历原始四元数欧氏长度至多为 $T$ 的非恒等原生旋转，取 $\min(\|Rv-v\|,\|Rv+v\|)$ 的最小值为无向弦距 $\delta_v(T)$。令 $N_T$ 为长度在 $(T/2,T]$ 内的不同原生半周转轴线数。基于 Dirichlet GRH 的球计数给出 $N_T\sim(7K/16)T^3/\sqrt{\log T}$。当 $sN_T\to0$ 时，$\delta_v(T)\le s$ 的概率趋于零；当 $sN_T\to\infty$ 时，该概率趋于一。半周转轴近乎垂直于探测方向时，会使所测向量近乎反向。两条轴同时如此的概率涉及轴夹角正弦的倒数。角向均匀分布与近邻轴对的统一计数给出其均值 $\pi/2$，从而得到二阶矩估计。对几乎每个固定标定方向，均有 $\limsup_{T\to\infty}(-\log\delta_v(T))/\log T=3$。在 $1/N_T$ 的固定倍数处，极限分布仍待确定。[随机实方向、球带交集与精度指数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329944498)
 
 ## 在临界灵敏度下，哪些平面会让大量半周转轴同时产生歧义？ {#ou-native-critical-planar-clusters}
 
@@ -224,11 +224,13 @@ $$\frac{9K\zeta(3)}{16\zeta(2)}\frac{T^2}{B\sqrt{\log T}}.$$
 $$
        \Pr\!\left(Z_T\ge\frac9{8\pi}T^2\right)\sim3\epsilon^2 .
 $$
-相机接近任一条无向坐标法线时，就能同时测到该平面内的一族轴。这族轴的数目除以 $T^2$ 趋于 $9/(4\pi)$。每条坐标法线的两端，各取角正弦小于 $\sqrt2\,\epsilon$ 的球冠，合计贡献渐近概率 $\epsilon^2$。一般地，对长度为整数 $m$ 的原始法向 $w$，平面密度为 $A_w=(9/(4\pi m))\prod_{p\mid m,\ p\equiv3(4)}p/(p+1)$。对其余原始法向，二次剩余筛给出平面密度零。若 $c>0$ 固定且阈值 $cT^2$ 避开所有平台值 $c=A_w$，每条满足 $A_w>c$ 的无向法线贡献 $\tfrac12\csc^2(\pi c/(2A_w))\,\epsilon^2$。三维格的体积填装估计说明，这种规模的聚簇只能来自有限多个平面。利用钉版壳层计数，一个坐标平面就足以使第三下降阶乘矩至少按 $\log T$ 增长。固定探测条数的极限分布仍待判定。[填装及矩下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330050106) · [平面分类与尾概率常数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330083022)
+三条无向坐标法线各自对应一个平面，壳中该平面全部轴的数目除以 $T^2$ 趋于 $9/(4\pi)$。对其中一条法线 $w$，记 $r=\sin(\angle(v,w))/\epsilon$。当 $r\le1$ 时，相机测到该平面的全部轴。固定 $r>1$ 时，测得比例趋于 $(2/\pi)\arcsin(1/r)$，在 $r=\sqrt2$ 时恰为一半。法线两端 $r<\sqrt2$ 的两个球冠对此半密度事件合计贡献渐近概率 $\epsilon^2$。一般地，对长度为整数 $m$ 的原始法向 $w$，平面密度为 $A_w=(9/(4\pi m))\prod_{p\mid m,\ p\equiv3(4)}p/(p+1)$。对其余原始法向，二次剩余筛给出平面密度零。若 $c>0$ 固定且阈值 $cT^2$ 避开所有平台值 $c=A_w$，每条满足 $A_w>c$ 的无向法线贡献 $\tfrac12\csc^2(\pi c/(2A_w))\,\epsilon^2$。三维格的体积填装估计说明，这种规模的聚簇只能来自有限多个平面。利用钉版壳层计数，一个坐标平面就足以使第三下降阶乘矩至少按 $\log T$ 增长。固定探测条数的极限分布仍待判定。[填装及矩下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330050106) · [平面分类与尾概率常数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330083022)
 
 ## 固定有理平面与旋转轴上的原生方向怎样分布？ {#ou-native-fixed-plane-counts}
 
-`MODEL / ARGUED` 固定原始整数法向 $w$。绕 $w$ 的原生旋转与垂直平面 $w^\perp$ 中的原生半周转轴，两类计数都取决于 $|w|$ 的算术性质。若 $|w|=m$ 为整数，任一类在原始欧氏高度 $T$ 以内的数目均渐近于 $\pi T^2/(2m\zeta(2))\prod_{p\mid m,\ p\equiv3(4)}p/(p+1)$。若 $|w|$ 非整数，各类计数均渐近于 $K_L T^2/\sqrt{\log T}$，每个格子都有正的主项常数。两种情形下，固定方向弧占有的份额都趋于它的弧长比例。在非平方情形，平方长度可写为虚二次域 $\mathbb Q(\sqrt{-w\cdot w})$ 的范数乘以一个固定系数。在有限多个素数以外，一个有理素数须在该域与 $\mathbb Q(i)$ 内同时分裂，原始理想才可选取其上的一个素理想。有限射线类编码其余同余条件，角度 Hecke 特征给出各弧的份额。逐点固定 $(1,1,0)$ 轴的旋转，其常数为 $\sqrt{\pi\log(1+\sqrt2)}/(4\zeta(2))$，高度 $T=100$ 以内恰有 $1128$ 个。[固定格与角度分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330793764) · [对角轴](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330642587)
+`MODEL / ARGUED` 固定原始整数法向 $w$。绕 $w$ 的原生旋转与垂直平面 $w^\perp$ 中的原生半周转轴，两类计数都取决于 $|w|$ 的算术性质。若 $|w|=m$ 为整数，任一类在高度 $T$ 以内的数目均渐近于 $\pi T^2/(2m\zeta(2))\prod_{p\mid m,\ p\equiv3(4)}p/(p+1)$。若 $|w|$ 非整数，各类计数均渐近于 $K_L T^2/\sqrt{\log T}$，每个格子都有正的主项常数。绕轴旋转的高度取原始四坐标旋子的欧氏长度，半周转的高度取原始三坐标轴向量的长度，相反符号表示同一轴。两种算术情形下，固定弧段所占的份额均趋于其弧长在相应射影旋子圆或无向轴圆上的比例。旋转的物理转角等于射影旋子角的两倍。在非平方情形，平方长度可写为虚二次域 $\mathbb Q(\sqrt{-w\cdot w})$ 的范数乘以一个固定系数。在有限多个素数以外，一个有理素数须在该域与 $\mathbb Q(i)$ 内同时分裂，原始理想才可选取其上的一个素理想。有限射线类编码其余同余条件，角度 Hecke 特征给出各弧的份额。逐点固定 $(1,1,0)$ 轴的旋转，其常数为 $\sqrt{\pi\log(1+\sqrt2)}/(4\zeta(2))$。[固定格与角度分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330793764)
+
+`CERT` 高度 $T=100$ 以内恰有 $1128$ 个这样的旋转，含恒等旋转。枚举满足 $a^2+2b^2\le100^2$ 的互素整数对 $(a,b)$，相差整体符号的只计一次，并剔除范数含 $3\bmod8$ 素因子的整数对。[对角轴](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330642587)
 
 ## 随机相机超过移动计数阈值的概率是多少？ {#ou-native-moving-camera-threshold}
 
