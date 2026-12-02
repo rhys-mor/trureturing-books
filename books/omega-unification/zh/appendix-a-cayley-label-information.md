@@ -944,8 +944,7 @@ $$
 **有限窗的界与取等。** 设 $x_i$ 的概率为 $p_i>0$，令 $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$。共享减独立的平方均值差可写成
 
 $$
-\delta\mathbb E[(n^{\mathsf T}Rv)^2]
-=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
 $$
 
 每个 $f_{ij}\in[0,1]$，故差的绝对值至多 $1-\sum_i p_i^2$。任意两点 $x_1<x_2$ 的正权窗都可取等。取 $a=\pi/[2(x_2-x_1)]$、$b=2a$，令 $u=(0,1,1)/\sqrt2$、$v=R_x(-ax_1)u$、$n=R_y(bx_1)u$。消去首相位后，有向读数的两行是 $(1,0)$ 和 $(0,-1)$。平方后共享均值为 $1$，独立均值为 $p_1^2+p_2^2$，而同一探针的有向均值均为 $p_1-p_2$。
