@@ -70,6 +70,16 @@ $$
 
 `CERT` 在 $p=5$ 时，误判率为 $2/9$。遍历全部 $24^2$ 个有序旋转对，得到四个单位终点各 24 次，120 个原始范数 25 终点各四次。取素数 5 与 13，两种顺序均得到 336 个范数 65 终点各四次，并给出 130 个有向第一轴读数。 [精确端点计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
 
+## 长程素数游走的终点还可以区分哪些步数？ {#ou-native-prime-walk-parity}
+
+`MODEL / ARGUED` 在同一个素数壳 $p$ 上独立抽门，取 $k\ge1$ 和固定 $h\ge1$，以相等先验比较走了 $k$ 步和走了 $k+h$ 步两种假设。完整旋转确定步数的奇偶性。若 $h$ 为奇数，精确完整终点对每个 $k$ 都可零误判地区分两种假设。只观察精确的有向坐标轴 $Re_1$ 时，最优误判率在 $k\to\infty$ 时趋于 $2p/(p+1)^2$。若 $h$ 为偶数，任一观测的最优误判率均趋于 $1/2$。原始旋子平方高度的素数指数在零处必上升，其他位置以上升概率 $p/(p+1)$ 和下降概率 $1/(p+1)$ 移动。只读坐标轴时，提升到旋子所含的一部分 $p$ 因子会从分母中消失。在高壳上，分母丢失奇数个 $p$ 因子的概率趋于 $2p/(p+1)^2$。取 $p=5,h=1$，单轴误判率从 $k=1$ 时的 $2/9$ 趋于 $5/18$。 [径向游走与终点判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333249433)
+
+## 哪些单轴可以还原终点或判定奇偶性？ {#ou-native-prime-gate-three-axes}
+
+`MODEL / ARGUED` 以长度已知的原始整数向量 $W$ 表示有向标定轴，观测值取精确有理向量 $RW$。在范数为五的独立素数门模型里，一次精确的有向轴观测能保留多少信息，取决于输入轴 $W$。取 $(1,1,0)$ 可以确定整个终点。纯四元数 $W$ 的特征多项式 $X^2+2$ 在模五时不可约，本原旋子高度平方为 $5^e$ 时，读数分母恰为 $5^e$，只有恒等旋转固定这根有向轴。取 $(1,1,2)$ 可以确定步数奇偶性。把输出三坐标的乘积除以输入的坐标乘积，在三元域中所得恰为 $(-1)^k$。范数为 25 的旋子 $(1,2,2,4)$ 固定这根轴，因此同一读数可对应不同终点。取坐标轴 $(1,0,0)$ 连奇偶性也会丢失，单个范数为五的旋子 $(1,2,0,0)$ 就固定它。 有理观测的识别结论由算术推导给出。即使选用能识别整个终点或保留奇偶性的输入轴，各个高度也没有统一的正的弦距容差。范数五旋子 $(1,2,0,0)$ 的一列奇次幂趋向恒等旋转。 [三种算术观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333377027)
+
+`FORM` 在三元域上，严格 Omega 证明范数为负一的四元数作一次归一化作用时三坐标的乘积变号，以及任意有限门串的坐标乘积变号律。 两个根位于 `Omega.PrimeGateParity` 命名空间，分别为 `stepFlips` 和 `pathProduct`。后端 `3c2b408` 使用 Lean 4.35.0，在新空内核中重放包括这两个根在内的 54 条声明，公理数为零。导入模块为 `OmegaInit.Prelude` 和 `OmegaPrimeGateParity`。 [严格根声明](https://github.com/the-omega-institute/trureturing-experiments/blob/4e1b3ce8429b595356aa13ec20b6dec22138b775/experiments/ch39-omega-research/replay/native-axis-order/OmegaPrimeGateParity.lean) · [空内核重放](https://github.com/the-omega-institute/trureturing-experiments/blob/4e1b3ce8429b595356aa13ec20b6dec22138b775/experiments/ch39-omega-research/replay/native-axis-order/prime-gate-parity-replay.md)
+
 ## 第二拍能揭示首拍分子的哪些信息？ {#ou-native-hidden-lift-laws}
 
 `MODEL / ARGUED` 沿用[整数右指令与六素数观测律](appendix-a-rational-orthogonal-gates.md#ou-six-prime-instruction-depth)。首拍分子能否执行，由它对于该拍分母的剩余类决定。超过当前分母所需的随机数位会影响实际后继。取 $P=(6,3,2,1)$、$Q=(6,3,2,-1)$，依次使用分母五和二。首拍分子的四个坐标独立均匀取自 $0,1,2,3,4$，次拍四个坐标独立均匀取自 $0,1$。在一万条等可能路径中，两步都成功的路径分别有 224 和 208 条。首拍改取中心代表 $-2,-1,0,1,2$，计数变为 176 和 240 条，差值改变符号。若首拍每个坐标都扩至 $0,\ldots,9$，两态的两步成功概率同为 $1/50$。这三套首拍取样所得模五分布完全相同。一般地，对任意两个非零的整数四元数初态，若每步都按剩余分母之积独立均匀取样，则两个初态在任意正整数分母的每个有限序列上，直到首次失败为止观测到的成功与失败记录同分布，当且仅当其平方范数和各自的坐标最大公因数都相同。[整数代表反例与完整分类证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324305732) · [两拍计数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/hidden-chain-lifts.py)
