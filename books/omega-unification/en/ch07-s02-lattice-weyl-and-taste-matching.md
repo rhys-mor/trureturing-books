@@ -498,7 +498,7 @@ For the mass-$-1$ Wilson reference with periodic spin and identity time links, t
 
 The plaquette-frame chart above gives a volume-uniform local measure with periodic spin and mixed time–space plaquette curvature. Extending volume-uniform locality to a full-dimensional neighbourhood of the free orbit or to the entire small-plaquette domain remains open.
 
-`ARGUED` **A criterion for general matter representations of the physical group.** Let $R$ be a finite-dimensional unitary representation of $G=S(U(3)\times U(2))$ and $H_{-1,R}$ its Hermitian mass-$-1$ Wilson kernel. There exists a positive plaquette defect threshold depending only on $R$ such that, at every volume and on every sector below that threshold, the determinant line of the positive spectral subspace $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ admits a smooth unit section equivariant under the site gauge group exactly when
+<a id="ou-wilson-general-matter-criterion"></a>`ARGUED` **A criterion for general matter representations of the physical group.** Let $R$ be a finite-dimensional unitary representation of $G=S(U(3)\times U(2))$ and $H_{-1,R}$ its Hermitian mass-$-1$ Wilson kernel. There exists a positive plaquette defect threshold depending only on $R$ such that, at every volume and on every sector below that threshold, the determinant line of the positive spectral subspace $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ admits a smooth unit section equivariant under the site gauge group exactly when
 
 $$
  \det R=1,\qquad \operatorname{Tr}\!\left(dR(X)^3\right)=0
