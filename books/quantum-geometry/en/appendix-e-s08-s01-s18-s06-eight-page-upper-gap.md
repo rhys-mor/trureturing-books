@@ -204,4 +204,54 @@ $$
  c\delta^{11/3}\le r(e)-M_8(e)\le C\delta^3 .
 $$
 
-The existence of a physical arc of exponent $11/3$, or of any physical arc of exponent strictly above $3$, remains open. [Exact-defect optimization and the eight-page cubic construction](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+## What would equality at $11/3$ require?
+
+**Manual derivation.** Suppose a convergent semialgebraic arc of physical eight-page books of defect exactly $e$ satisfies $G\sim g\tau^{11/3}$ with $g>0$. The optimizing arc above would satisfy this hypothesis if $p_8=11/3$. In the three–three–two classification, $q=5/3$, $r_0=8/3$ and $b=1/3$. Put $w_i=\tau^2/s_i$ for $i\in A$ and $S_w=\operatorname{diag}(w_i)S$. Equality requires
+
+$$
+ a_i=\frac83\quad(i\in D),\qquad
+ \#\{i\in A:a_i=2\}\ge2,\qquad
+ \sigma_{\min}(S),\ \sigma_{\min}(S_w)=\Theta(\tau^{1/3}).
+$$
+
+When $S$ is invertible, let $z=S^{-1}\mathbf 1/\|S^{-1}\mathbf 1\|$ and let $m=1/\|S^{-1}\mathbf 1\|$ be the common positive early projection. The preceding positive-disk test, now with radius $m/10$, rules out $d=\operatorname{ord}_\tau m<b$. Avoid the five later strips and take $1+d<x<q-d$, excluding the finitely many early ties between slack and linear terms. Weak gains dominate the later slacks and quadratic errors. Each early page clears the target by a positive strong gain or by retaining its slack. The resulting common endpoint would improve the book. Thus $m=O(\tau^b)$, and $m\ge\sigma_{\min}(S)/\sqrt3$ gives $\sigma_{\min}(S)=O(\tau^b)$. This singular-value upper bound holds automatically when $S$ is singular.
+
+If $\sigma_{\min}(S_w)$ has order $d_w>b$, choose a minimizing unit direction $n$. The early projections satisfy $|I_i\cdot n|\le\sigma_{\min}(S_w)/w_i=o(1)$ since $a_i\ge q$. Its limit is normal to the early axes and has a nonzero projection onto $P$ because all eight limiting axes span three-space. Take
+
+$$
+ b<k<\min(d_w,1/2),\qquad \max(2-k,1+k)<x<q.
+$$
+
+At $v=\tau^x$, within $O(\tau^k)$ of either sign of $n$, the early linear losses are $O(\tau^{x+d_w-2}s_i+\tau^{x+k})=o(s_i)$, and so are the Taylor errors. The two terminal-projection tests above apply. If the limiting projection vanishes, the finite-angle exclusions allow at most one middle page on $L$. Give it a favorable direction and avoid both terminal strips. If the limiting projection is nonzero, (1) bounds the two middle projection orders outside the page chosen for a strong gain by $\min(a_i-r_0,b)$. The comparisons in both tests are strict with $k>b$, giving another common improving endpoint. Since $w_i=O(1)$, $\sigma_{\min}(S_w)\le O(1)\sigma_{\min}(S)$. The semialgebraic orders and these bounds give the stated $\Theta(\tau^b)$ estimates for both singular values and for $m$.
+
+Write $B_i=|I_j\times I_\ell|$ for the other two early rows and $B=\max_{i\in A}B_i$. Column $i$ of $S^{-1}$ has length $B_i/|\det S|$, and the corresponding column of $S_w^{-1}$ divides this length by $w_i$. Comparing the two inverse norms gives $B_i=O(w_iB)$. The triangle inequality for $|I_j\times I_\ell|=\|I_j I_j^{\mathsf T}-I_\ell I_\ell^{\mathsf T}\|_{\mathrm{op}}$ makes at least two $B_i$ comparable to $B$. Their weights are bounded below, so their slack orders are $2$. More generally, $a_i=2$ whenever the other two limiting early axes are independent, since then $B_i$ is bounded below. In particular, all three early orders equal $2$ if the limiting early axes form a strictly positive rank-two circuit, with pairwise independence and a linear relation with strictly positive coefficients.
+
+Some middle page $C$ of order $r_0$ must satisfy $|I_C\cdot z|=O(\tau^b)$. Otherwise, in the positive disk of radius $\sigma_{\min}(S)/10$ about $z$, every middle page of order $r_0$ retains a projection of order less than $b$. Strip avoidance gives all other later pages absolute projections at least a constant times $\tau^b$. Taking $x$ just above $1+b$ makes the weak gains dominate the respective slacks and errors, while the early pages clear by the positive-disk test. If $z_*$ is perpendicular to $L$, the finite-angle exclusions allow at most one such limiting zero projection. If $z_*$ has a nonzero projection onto $L$, the common-endpoint test proving (1) also applies to $z$, since it protects the early pages by the Lipschitz bound alone. Pairing $C$ with either other middle page forces that page's projection to have order zero. Thus $C$ is the unique middle page with $I_C^*\cdot z_*=0$.
+
+In fact $-I_C\cdot z=\Theta(\tau^b)$. If $I_C\cdot z\ge-\sigma_{\min}(S)/40$ along a sequence tending to zero, shift the center by $(\sigma_{\min}(S)/20)I_C$, normalize, and use a disk of radius $\sigma_{\min}(S)/100$. Early projections stay positive and $C$ gets a positive projection of order $\tau^b$. Avoid the terminal strips and take $x$ just above $1+b$. A strong gain on $C$ and weak gains on the other later pages again give a common improving endpoint. A second test rules out a middle slack order above $r_0$. If one exists, take $x$ just above $q$. Both signs of $z$ and their $O(\tau^b)$ neighborhoods protect the early slacks because $x+b>2$. Sign $z$ for the sole possible other middle page of order $r_0$, then tilt toward $I_C$ to give $C$ a positive projection of order $\tau^b$. Use strong gains on the order-$r_0$ pages and weak gains on the higher-order middle pages. After avoiding the two terminal strips, the terminal weak exponent $1+x+b$ is below $2x$ and $p$. This common endpoint would improve the book, so all three middle orders equal $8/3$.
+
+Finally choose any middle pair $i,j$. In the common displacement $X=vt$, use the ellipsoid $X^{\mathsf T}HX\le\eta^2$, where
+
+$$
+ H=\tau^{-4}\mathrm{Id}+\frac{I_i I_i^{\mathsf T}}{s_i^2}+\frac{I_j I_j^{\mathsf T}}{s_j^2}.
+$$
+
+For small fixed $\eta>0$, the ellipsoid protects the selected pair and the early slacks. Choose the sign of $X$ for the selected linear term on the third middle page. In the ball obtained by rescaling the ellipsoid, avoiding two strips gives both terminal projections a fixed fraction of their respective ellipsoid supports. If both supports were much larger than $G/\tau$, both terminal weak gains would dominate $G$ and the $O(\tau^4)$ errors. Thus some terminal page $T$ has support $h_T=(I_T^{\mathsf T}H^{-1}I_T)^{1/2}=O(\tau^{8/3})$. The square $h_T^2$ is the minimum of $s_i^2c_i^2+s_j^2c_j^2+\tau^4\|E\|^2$ over $I_T=c_iI_i+c_jI_j+E$. Since $s_i,s_j=\Theta(\tau^{8/3})$, this gives
+
+$$
+ I_T=c_iI_i+c_jI_j+E,\qquad
+ |c_i|+|c_j|=O(1),\qquad \|E\|=O(\tau^{2/3}).
+$$
+
+The terminal may depend on the pair. If the pair has collinear limits, the bounded coefficients force their line to be $L$. Equally oriented axes would give the middle triple an open positive hemisphere or put five critical pages on $L$. Opposite axes would give two opposite pairs on $L$ with slacks $o(\tau^2)$. The earlier exclusions rule out these cases. The limiting middle axes are therefore pairwise independent. They lie in $P$ and have no common positive open hemisphere, so they form a strictly positive rank-two circuit. [Finite-angle trial for two collinear opposite pairs](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
+
+These conditions can coexist at the level of oriented axes and slacks. Put $\nu=\tau^{1/3}$, normalize the rows below, and assign slacks $\tau^2$ and $\tau^{8/3}$ to the early and middle groups, respectively.
+
+$$
+ \begin{array}{c|ccc}
+ A&(-1,0,\nu)&(3/5,4/5,\nu)&(3/5,-4/5,\nu)\\
+ D&(1,0,-4\nu)&(-1,0,1)&(-1,0,-1)
+ \end{array}
+$$
+
+Here $z=e_z$, and the two early matrices coincide and have smallest singular value $\Theta(\nu)$. The sole middle projection tending to zero is $-4\nu/\sqrt{1+16\nu^2}$. Both limiting triples are strictly positive rank-two circuits. Every actual middle pair spans the plane $y=0$, so the terminal pages can have zero slacks and axes either $\pm e_x$ or $\pm e_z$, where $e_x,e_z$ are coordinate unit vectors. The example specifies only axes and slacks. Whether the physical quaternion fit admits exponent $11/3$, or any exponent strictly above $3$, remains open. [Exact-defect optimization and the eight-page cubic construction](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
