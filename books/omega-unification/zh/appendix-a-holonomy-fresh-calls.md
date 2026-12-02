@@ -66,6 +66,8 @@ $$
 
 原生左旋转均值为 $\kappa(e_1e_2^\mathsf{T}+e_2e_1^\mathsf{T})/2$。令前两轴依次为已登记的经向和第一纬向。平均主转角的 $\eta^2$ 系数在一次正交的两种镜像下约为 $0.251774,0.251765$，在两次正交下约为 $0.120511$。连续走圈，使第二路累计平均角趋于 $\pi$，此时 $k\eta^2\simeq26.068951$。两种镜像下的 Bell 返回概率差在小尺度极限中均超过 $0.980$。这里需要每圈有相干的物理共轭、两素数共用零点，以及实际经纬与卦轴的相对登记。[五站配对、镜像分支与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7338236286)
 
+仪器也可沿未知方向安装。装好后在三个素数对中等概率选一对，连续走一组闭路。组内固定素数对与安装方向，每圈重新抽零点、偏移和翻号。分别调节各对的两个分析相位，得到符号相关 $\kappa_{23},\kappa_{25},\kappa_{35}$ 约为 $0.206675,0.070990,0.176091$。记 $H_1,H_2$ 为两条路线几何旋转系数的模，$n$ 为旋转的单位轴在仪器内的坐标，取 $z=1.29$。对素数对 $a,b$，取最接近 $4z/(\kappa_{ab}H_1\eta^2)$ 的整圈数。若该平面遗漏第 $i$ 轴，路线 $j$ 的极限 Bell 非返回概率为 $\sin^2((zH_j/H_1)\sqrt{1-n_i^2})$。单位向量在三个坐标平面上的投影长度平方和为二。对 $0<d\le\pi/2$，函数 $s\mapsto\sin^2(d\sqrt s)$ 在单位区间上为凹，故一次正交的平均非返回概率至少为 $2\sin^2(z)/3$，两次正交至多为 $\sin^2(\sqrt{2/3}\,zH_2/H_1)$。即使两套安装各自任意，极限概率差仍超过 $0.36$。这里先安装、再随机选素数对；若允许按抽到的素数对改变安装，每次都能把旋转轴放在遗漏的方向。[三对素数、最坏方位与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7338817238)
+
 ## 一次完整前向复合的两种时间 {#ou-body-holonomy-full-forward-time}
 
 `MODEL` 每次调用的三个零点及全部偏移、原生标签在计时前生成，控制器私有；各槽独立，几何路线选择独立于这些抽样。固定登记、相位和校准数据之后，从探针制备开始计时，到最终读出结束。规定制备和读出分别在 $A$ 静止进行，共同确定时长为 $t_{\rm p},t_{\rm r}\ge0$，与路线、标签及读出结果无关；零时长是允许的理想极限。制备后的顺序为：在 $A$ 施加 $Z$，左载体沿路线 $j$ 到 $D$ 再沿共同直达线回到 $A$，随后在 $A$ 施加 $Y^{-1},X$ 并读出。旅行中右子系统空闲；三个原生操作中两子系统均静止。
@@ -458,6 +460,85 @@ $$
 对实际路线对 $G_1,G_2$，共同非零增益保留每个线性对比：$\mu_{ad}(G_2)-\mu_{ad}(G_1)=\kappa_T(G_2-G_1)_{ad}$。令 $n_0=v\times w$，前述几何给 $|n_0\cdot(b_2-b_1)|=|w^{\mathsf T}(G_2-G_1)v|=k\eta^2+o(\eta^2)$。若同时估计十八个矩阵元并共用一组参考，每组仍取 $n$ 次，把 $r_n$ 中的 $20$ 换成 $38$，总计 $19n$ 次。逐项误差 $E$ 给任意单位 $v,w$ 的成对对比误差至多 $6E$，因为每个矩阵误差的算子范数至多 $3E$。取足够小的 $E=O(\eta^2)$ 可分辨该几何差，得到 $O(|\kappa_T|^{-2}\eta^{-4}\log(1/\delta))$ 的充分每组预算；恢复领先系数还要求 $E=o(\eta^2)$。漂移误差 $d/|\kappa_0|$ 也须至多为 $\eta^2$ 的充分小常数倍；保留领先系数则须为 $o(\eta^2)$。该保证不继承下文已知成对校准时的最优常数。
 
 参考提供增益的独立测量，不分别识别三个 $m_a$。与直接给定精确 $m_a$ 的校准相比，它增加参考样本及分母误差。若九个总体均值组成精确矩阵 $M=\kappa_TG$，且已知 $G\in SO(3)$，则 $\det M=\kappa_T^3$ 本已确定带符号增益 $\kappa_T=\sqrt[3]{\det M}$；恒等参考提供独立校准，而非在此完整总体模型中首次建立可识别性。以上均为所规定接口中的书面推导。
+
+### 四个固定标量同时恢复旋转与带符号增益 {#ou-body-holonomy-four-scalar-inverse}
+
+**MODEL / ARGUED** 若只需单位阵附近的完整旋转，可省去独立恒等参考。沿用上表的四个固定设置 $G_{11},G_{21},G_{31},G_{32}$，每个设置只保留一个总体均值。共同基础律、独立槽与新鲜调用、先定义中槽符号再反转全部六个相位的要求不变。记
+
+$$
+y=(a,b,c,d)=\kappa(G_{11},G_{21},G_{31},G_{32}),\qquad
+\kappa=\kappa_T=m_1m_2m_3/8\ne0,
+\qquad \mathcal U=\{G\in SO(3):G_{11}>0,\ G_{33}>0\}.
+\tag{FS1}
+$$
+
+这是 [#5709 的同增益设置](https://github.com/the-omega-institute/trureturing-books/pull/5709)的局部逆：第一列的单位长度给出增益大小，两项正号选择增益符号与剩余旋转分支。增益由数据估计，控制器不输入其值，也不分别恢复三个 $m_a$。
+
+**精确像与双向恢复。** 先把非零增益作为独立参数，允许它取任意给定集合 $K\subset\mathbb R\setminus\{0\}$。映射 (FS1) 在 $\mathcal U\times K$ 上恰好一一对应到
+
+$$
+\mathcal Y_K=\{(a,b,c,d):a\ne0,\ d^2<a^2+b^2,
+\ \operatorname{sgn}(a)\sqrt{a^2+b^2+c^2}\in K\}.
+$$
+
+物理均值模型要求 $|\kappa|\le1/8$；固定基础律更把 $K$ 限为单点 $\{\kappa_T\}$。上述较大的代数像不声称每种增益都由某个实际有限零点目录实现。对像中任意 $y$，定义
+
+$$
+\begin{aligned}
+h&=\sqrt{a^2+b^2+c^2},&\quad \kappa&=\operatorname{sgn}(a)h,\\
+u&=(u_1,u_2,u_3)=(a,b,c)/\kappa,& t&=d/\kappa,\\
+D&=1-u_3^2,& q&=\sqrt{1-u_3^2-t^2}>0,\\
+v&=\left(\frac{-u_1u_3t-u_2q}{D},
+\frac{-u_2u_3t+u_1q}{D},t\right),& G&=(u,\ v,\ u\times v).
+\end{aligned}
+\tag{FS2}
+$$
+
+这里括号内三项为矩阵的列。条件 $d^2<a^2+b^2$ 给 $q>0$ 与 $D>0$，而 $u_1=|a|/h>0$。直接代入有 $u\cdot v=0$、$\|u\|=\|v\|=1$、$(u\times v)_3=q$，所以所得 $G\in\mathcal U$，四个均值精确等于原 $y$。反过来，任意 $G\in\mathcal U$ 的第一列给 $h=|\kappa|$，$a$ 的符号给带符号增益。令第二列为 $v$，则 $v_3=t$、$u\cdot v=0$，且 $u_1v_2-u_2v_1=G_{33}>0$；正交单位列还给 $G_{33}^2=1-u_3^2-t^2$。这两个线性方程唯一解出 (FS2)，第三列由保向性确定。由此证明两个方向，而不需猜测平方根的符号。所有公式在所述开域上光滑。
+
+两个正号是分支信息。令 $H_1=\operatorname{diag}(-1,-1,1)$，则 $(G,\kappa)$ 与 $(GH_1,-\kappa)$ 的四个均值相同，但 $G_{11}$ 异号；第二分支是在 (FS2) 中把 $q$ 换成 $-q$；它保留第一列与 $v_3$，并使 $G_{33}<0$。在 $q=0$ 处两支相接，逆的导数可发散。$\kappa=0$ 时所有均值均为零，旋转不可恢复。
+
+**用实测第一列长度给出置信证书。** 预先固定 $n\ge1$、$0<\delta<1$，四组各作 $n$ 次独立新鲜调用，共 $4n$ 次；每次分数仍为 $FB\in\{\pm1\}$。设四个样本均值为 $\widehat y$，并定义
+
+$$
+r=\sqrt{\frac{2\log(8/\delta)}n},\qquad
+\widehat h=\sqrt{\widehat a^2+\widehat b^2+\widehat c^2},\qquad
+L=\widehat h-\sqrt3r.
+$$
+
+Hoeffding 不等式给每组失败概率至多 $2e^{-nr^2/2}$，四组合界给同时事件 $\|\widehat y-y\|_\infty\le r$ 的概率至少为 $1-\delta$。假设真实旋转属于明确的小邻域 $\|G-I\|_F\le1/4$。仅当
+
+$$
+|\widehat a|>r,\qquad L>0,\qquad
+\widehat u_3^2+\widehat t^2\le1/4
+\tag{FS3}
+$$
+
+时接受 (FS2) 的插值估计 $\widehat\kappa,\widehat G$，其中带帽变量按同一公式计算。以至少 $1-\delta$ 的概率，凡接受的输出同时满足
+
+$$
+\begin{aligned}
+|\widehat\kappa-\kappa|&\le\sqrt3r,&
+|\kappa|&\ge L,\\
+\operatorname{sgn}\widehat\kappa&=\operatorname{sgn}\kappa,&
+\|\widehat G-G\|_F&\le\frac{60r}{\widehat h},\qquad
+\frac{|\widehat\kappa-\kappa|}{|\kappa|}\le\frac{\sqrt3r}{L}.
+\end{aligned}
+\tag{FS4}
+$$
+
+这是预定样本数下的同时置信保证，不是以接受事件为条件重新归一化的概率；未通过 (FS3) 就不出具精度证书。
+
+常数可逐步核对。置 $E=r/\widehat h$。符号由 $|\widehat a|>r$ 保证，归一化第一列给 $\|\widehat u-u\|\le2\sqrt3E\le4E$，除法给 $|\widehat t-t|\le(1+\sqrt3)E\le3E$。真实与估计的 $(u_3,t)$ 均在半径 $1/2$ 的圆盘内，所以 $D,\widehat D\ge3/4$、$q,\widehat q\ge\sqrt3/2$，平方根的梯度范数至多 $1/\sqrt3$，从而 $|\widehat q-q|\le5E$。写 $p=(u_1,u_2)$、$Jp=(-u_2,u_1)$、$N=qJp-u_3tp$。利用 $\|p\|\le1$、$|u_3t|\le1/8$ 得 $\|\widehat N-N\|\le13E$，且 $|\widehat D-D|\le4E$。因 $N/D$ 是单位第二列的水平分量，水平误差至多 $(4/3)(13+4)E$；加上竖直误差得 $\|\widehat v-v\|\le26E$。叉积误差至多两列误差之和，故 Frobenius 误差至多 $2(4+26)E=60E$。
+
+当 $r\le|\kappa|/128$ 时，以上同时事件还保证 (FS3) 自动通过：$G_{11}\ge3/4$，$\widehat h\ge|\kappa|/2$，且
+$\| (\widehat u_3,\widehat t)\|\le\sqrt2/4+14/128<1/2$。于是 $\|\widehat G-G\|_F\le120r/|\kappa|$。对目标误差 $0<\epsilon\le1$，充分规则为 $r\le|\kappa|\min(1/128,\epsilon/120)$；实用证书仍是观测量 (FS3)–(FS4)。这给充分预算 $O(|\kappa|^{-2}\epsilon^{-2}\log(1/\delta))$。冻结 RH 与固定频率 Landau 输入只用于此前的 $|\kappa_T|\asymp(\log T)^{-3}$，故高截高族的充分预算为 $O((\log T)^6\epsilon^{-2}\log(1/\delta))$。在单位阵，令 $G=I+[\omega]_\times+O(\|\omega\|^2)$，四均值的一阶变化是 $(d\kappa,\kappa\omega_3,-\kappa\omega_2,\kappa\omega_1)$；旋转恢复的逆增益 $1/|\kappa|$ 因而已在微分中出现。
+
+**何种意义下四是最少？** 在包含单位阵的旋转开邻域与独立非零增益开区间 $J$ 上，任何固定的 $k$ 个连续标量均值，若允许同时精确恢复这两个参数，就必须是单射。局部旋转坐标与 $J$ 的乘积是 $\mathbb R^4$ 的开集。若 $k<4$，把输出补零嵌入 $\mathbb R^4$，便得到从该开集到 $\mathbb R^4$ 的连续单射。定义域不变定理要求其像是开集，但像包含在真线性子空间中，矛盾。[Hatcher, *Algebraic Topology*, §2.B, Theorem 2B.3, p. 172](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=181)。结合 (FS2)，四在这个独立增益的开放参数模型中恰好足够。
+
+固定算术目录的 $\kappa_T$ 是一个数，并不自动形成上述开区间；只辨别已知两条路线也不是四维重建问题。下界不涵盖自适应设置、跨调用相关观测或完整向量／联合分布所携带的信息；一个三维向量不是一个标量。相邻的[固定夹角探针](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-five-fixed-angular-probes)恢复旋转到取逆等价类，其观测函数不同；[双原生探针的标架校准](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)使用自身的报告与漂移假设。这里的用途是将同增益奇偶接口中的完整局部旋转恢复压到四个预选总体均值，不改变那些观测模型的最少数结论。
+
+实际 G.12 族已有 $G_j-I=O(\eta^2)$，所以充分小的 $\eta$ 自动落在上述小邻域与正号分支；本文不赋予全部旋转这个保证。固定可行有限 $T$ 仍须 $m_1m_2m_3\ne0$，共同基础律不能由相同截高替代，(FP1) 的多坐标选择域也保持原义。每次仍只有一次前向路线输运，四个设置按上表改变各槽所选的单坐标、已登记探针与分析轴；[完整前向日程](#ou-body-holonomy-full-forward-time)、中槽逆门哈密顿量与[平滑停点的自旋条件](#ou-body-holonomy-stopped-fermi-walker)原样保留。预选相同调用数时两路总时钟仍相等；这里没有额外参考输运，也不据此推断硬件标定或物理成本。
 
 ### 已校准方向的实际分离与调用预算 {#ou-body-holonomy-calibrated-parity-budget}
 
