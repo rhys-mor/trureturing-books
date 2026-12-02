@@ -112,7 +112,7 @@ $$
  \end{aligned}
 $$
 
-这里弱分支因位移产生的斜率误差为 $O(\psi_i)$，已计入 $O(\psi_i v)$。展开在各页的正交标架中进行，所以标架转动时估计仍一致。在固定端点，位移页的余量为 $\lambda\psi_i/2+o(\psi_i)$，末组余量为零。三组的余量阶依次为 $2$、$8/3$、$+\infty$。缩小邻域后，弱余项满足 $|R_{i,+}|\le \lambda\psi_i/6+\eta v^2$，其中 $\eta>0$ 可任取。取一个充分大的有理数 $\chi>0$，强分支的上界为 $\lambda\psi_i-\Lambda(\tau)\mathbf a_i\cdot X+\chi v^2$，其中 $\Lambda(\tau)=\lambda+O(\tau)\ge\lambda/2$。
+这里弱分支因位移产生的斜率误差为 $O(\psi_i)$，已计入 $O(\psi_i v)$。展开在各页的正交标架中进行，所以标架转动时估计仍一致。在固定端点，位移页的余量为 $\lambda\psi_i/2+o(\psi_i)$，末组余量为零。三组的余量阶依次为 $2$、$8/3$、$+\infty$。缩小邻域后，弱余项满足 $|R_{i,+}|\le \lambda\psi_i/6+\eta v^2$，其中 $\eta>0$ 可任取。取一个充分大的有理数 $\chi>0$，强分支相对 $u$ 的余量至多为 $\lambda\psi_i-\Lambda(\tau)\mathbf a_i\cdot X+\chi v^2$，其中 $\Lambda(\tau)=\lambda+O(\tau)\ge\lambda/2$。
 
 先看整张闭帽。令 $t=X/v$、$w=\tan(v/2)$。重放在六个闭方向图上覆盖 $0\le w\le1/\sqrt8$，逐盒找到一页，使其极限帽投影 $c=\mathbf a_i^*\cdot t$ 和三条加权双列界的余量都至少为 $10^{-14}$。每个 $0<v\le v_0$ 因而都有一页的极限私有高度严格小于 $u_b$。在 $w=0$，三条余量中的第二条化为
 
