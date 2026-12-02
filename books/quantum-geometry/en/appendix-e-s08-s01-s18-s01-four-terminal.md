@@ -273,7 +273,9 @@ The outward replay verifies $M_{zz}<0$ and
 
 $$
  2.13156827101264\le T_*\le2.13156827101578,\qquad 4.96<z_*<4.97.
-$$ Fix $t\ge0$. On every page set the half-angle of its axial shift by
+$$
+
+Fix $t\ge0$. On every page set the half-angle of its axial shift by
 
 $$
  \tan(\sigma_i/2)=
