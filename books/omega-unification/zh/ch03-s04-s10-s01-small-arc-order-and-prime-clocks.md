@@ -258,6 +258,14 @@ $$
 
 `MODEL / ARGUED` 设目标误差半径 $\psi(h)$ 单调不增且趋于零。若禁用的奇素数在有限个例外以外构成固定模数的一组既约剩余类，占全部既约类的比例为 $\delta<1$，则判据为 $\sum_{h\ge2}h^3\psi(h)^3/(\log h)^\delta$。级数发散时，无穷多次命中的目标占全部 Haar 测度，收敛时其测度为零。原生群对应 $\delta=1/2$，所有有理旋转对应 $\delta=0$。每个二进高度壳内的中心数与 $H^4/(\log H)^\delta$ 同阶。对两个高度同时作上界筛，可控制造成观测球重叠的中心对数。与壳计数及旋转平移不变性相结合，这给出级数发散时的结论，并允许半径跳降。对 $0<s<3$，把判据中的 $\psi(h)^3$ 换成 $\psi(h)^s$，则发散和收敛分别对应每个非空球内的 Hausdorff $s$ 维测度为无穷和零。上述判据描述随高度增长反复逼近的目标。要在指定的有限高度控制所有目标的最大误差，另需覆盖估计。 [原生旋转对估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331501357) · [单调逼近定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331505749) · [素数剩余类对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331510180)
 
+## 保留一条有向坐标轴还能判定有理旋转的原生成员资格吗？ {#ou-native-coordinate-hopf-membership}
+
+`MODEL / ARGUED` 相机只保留一个有理标架的第一条有向轴，仍能判定原生门的素数限制。把单位方向约为 $(A,B,C)/d$，取 $d>0$。当且仅当 $d$ 没有 $3\bmod4$ 素因子，给出这个读数的所有有理旋转都属于原生群。该方向的最小整数旋子平方高度在 $A$ 为奇数时等于 $d$，在 $A$ 为偶数时等于 $2d$。在高斯整数上将射影旋子对 $[u:v]$ 约至互素，其余整数提升都是把两项同时乘一个高斯整数 $z$。原始整旋子要求 $z$ 的实、虚部互素，故其范数不含惰性素因子。最小提升的 Hopf 坐标在约分时至多约去一个 2。这使读数的最简分母足以判定整条有理纤维是否原生。例如最简分母为三的方向没有原生提升，而 $(3,4,0)/5$ 的每个有理提升都属于原生群。 [高斯整数提升与分母](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
+## 限定旋子高度后，有多少个不同的有向坐标轴读数？ {#ou-native-coordinate-hopf-height-count}
+
+`MODEL / ARGUED` 每个满足条件的奇分母 $d$ 恰有 $6\varphi(d)$ 个不同有向读数。其中 $2\varphi(d)$ 个的最小平方高度为 $d$，另有 $4\varphi(d)$ 个为 $2d$。旋子高度不超过 100 时，原生群有 $42\,246\,832$ 个旋转，这台相机能读出 $14\,879\,526$ 个方向。相机将相差一个绕输入轴的有理相位的旋转识别为同一方向。[纤维判据与计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
 ## 固定有理平面与旋转轴上的原生方向怎样分布？ {#ou-native-fixed-plane-counts}
 
 `MODEL / ARGUED` 固定原始整数法向 $w$。绕 $w$ 的原生旋转与垂直平面 $w^\perp$ 中的原生半周转轴，两类计数都取决于 $|w|$ 的算术性质。若 $|w|=m$ 为整数，任一类在原始欧氏高度 $T$ 以内的数目均渐近于 $\pi T^2/(2m\zeta(2))\prod_{p\mid m,\ p\equiv3(4)}p/(p+1)$。若 $|w|$ 非整数，各类计数均渐近于 $K_L T^2/\sqrt{\log T}$，每个格子都有正的主项常数。两种情形下，固定方向弧占有的份额都趋于它的弧长比例。在非平方情形，平方长度可写为虚二次域 $\mathbb Q(\sqrt{-w\cdot w})$ 的范数乘以一个固定系数。在有限多个素数以外，一个有理素数须在该域与 $\mathbb Q(i)$ 内同时分裂，原始理想才可选取其上的一个素理想。有限射线类编码其余同余条件，角度 Hecke 特征给出各弧的份额。逐点固定 $(1,1,0)$ 轴的旋转，其常数为 $\sqrt{\pi\log(1+\sqrt2)}/(4\zeta(2))$，高度 $T=100$ 以内恰有 $1128$ 个。[固定格与角度分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330793764) · [对角轴](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330642587)
