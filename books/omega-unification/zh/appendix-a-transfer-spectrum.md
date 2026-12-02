@@ -171,6 +171,12 @@ $R$ 在 $0$ 处为零，在 $1,4,9$ 处有双零点，因而第二个核矩阵�
 - <a id="ou-pell-elapsed-renewal-law"></a>[原生 Pell 类反差的精确真实用时更新律](appendix-h-native-reflection-and-elapsed-time.md#ou-pell-elapsed-renewal-law-detail)
 - <a id="ou-actual-position-os-obstruction"></a>[真实物理位置全代数的反射正性](appendix-h-native-reflection-and-elapsed-time.md#ou-actual-position-os-obstruction-detail)
 
+`ARGUED` 把圆周上的一根指针当作状态，每拍让它乘上一个素数相位。取第 $1,2,6,7,11$ 枚正零点，按五个正权抽取 $z_j=\exp(i\gamma_j\log 2)$，记 $M_k=\sum_jw_jz_j^k$，其中 $M_0=1,\ M_1=M_2=0$。各拍独立，初始指针均匀。先考虑正走或反走同一次抽样，各以一半概率选定方向。第 $k$ 个傅里叶模的一步乘子为 $\Re M_k$。将时刻 $n$ 反射到 $1-n$，可逆性把任意未来有限柱函数的反射型化为 $\langle g,Pg\rangle$，其中 $P$ 为一步转移，$g$ 是给定切口旁首个状态后的条件均值。单时刻观测可取任意有界 $g$。前三个正谐波中前两项为零，第三项约为 $-0.6794717744$，已给出负型。[五个零点的选取与正权](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330269339)
+
+改为独立抽两站，第一站正走、第二站反走，乘子变为 $|M_k|^2$，对全部未来柱函数均满足链路反射正性。若严格复用同一站再反走，乘子则恒为一。即使独立双抽的离散转移为正，精确消失的首谐波仍约束时间细分。假设在同一整个相位空间 $L^2(S^1)$ 上，它等于强连续自伴半群在有限正时刻的作用 $T_t$。取被消去的非零首谐波 $f$，则 $\|T_{t/2}f\|^2=\langle f,T_tf\rangle=0$。反复折半，与零时的强连续性矛盾。
+
+圆底速率受限时，真实路程也限制已完成的相位。固定太极上臂的同一起点，以标准 Hopf 联络沿子弧前进、沿较短大圆返回。设圆底半径为 $r$、最高速率为 $v$，小圆余纬为 $b=\pi/4$。半经度跨度为 $d$ 的一圈长 $L(d)=2r[\sin b\,d+\arcsin(\sin b\sin d)]$，相角绝对值为 $\Phi(d)=\arctan(\cos b\tan d)-\cos b\,d$。在短时段内，单圈相位随圈长严格凸，故将给定总长集中在一圈可取得最大绝对相位。允许反走和等待时，其上限为 $B(t)=\Phi(L^{-1}(vt))=(vt/r)^3/192+O((vt/r)^5)$。若每个细分时段都须回到同一基点，且相位增量律可按 $\mu_t=(\mu_{t/n})^{*n}$ 拼接，则支撑到单位元的角距至多 $nB(t/n)$，极限为零。沿弧运动时仍保留中途位置和行进阶段的模型具有更多可观测状态。[闭路的路长、短时复算与连续时间条件](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333348130)
+
 ## 两步原生回返所见的等价 {#ou-native-two-step-overlap-quotient}
 
 `ARGUED` 对自由单位旋量，记字面 Hurwitz 地址的严格合格重叠为 $u_a$，令 $Z(s)=\sum_a u_a^s$。群坐标中的各地址是右增量，逆元的重叠相同。由自由性，两步有符号回返概率为 $p(s)=Z(2s)/Z(s)^2$。射影回返概率也相同。若两个字面地址的乘积是中心反足元，一项必为中心反号乘另一项的逆元。这种元素为六阶，而每个字面作用为三阶。[完整急性轨道与重叠核](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-gap)
