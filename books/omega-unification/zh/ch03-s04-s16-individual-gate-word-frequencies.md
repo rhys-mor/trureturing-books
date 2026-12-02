@@ -811,15 +811,7 @@ $$
 
 ### 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests}
 
-`MODEL` 按解析重数均匀抽取正零点高度 $\gamma\le T$，对 $(p_j)=(2,3,5,7,11,13)$ 取 $\theta_j=\gamma\log p_j$。等概率选无序对 $a,b$，以 $(1+\cos(\theta_a-\theta_b))/2$ 的概率接收第一次比较。再独立地等概率选一个时钟，以 $(1+\cos\theta_j)/2$ 的概率接收第二次比较。给定高度与选中的时钟，两次比较的接收结果用相互独立的伯努利抽样生成。对两次都通过的试验，测量原来的深度一重复门字正交事件。给定高度后，其相关门偏移与两次比较独立生成。`CERT` 在 $T=284$ 以内有 128 个正零点高度。接收概率介于 $0.18682281670224314$ 和 $0.18682281670224315$ 之间。十二个标架的条件正交概率两两不同，最小间距介于 $0.00000545379605506208$ 和 $0.00000545379605506209$ 之间。
-
-`ARGUED` 写 $V=1+\sum_{a<b}\cos(\theta_a-\theta_b)/15$、$M=1+\sum_j\cos\theta_j/6$。给定 $\theta$ 时的接收概率是 $VM/4$。对 $h=\cos(\theta_a-\theta_b+\delta)$，Haar 积分给出 $\int VM=1$、$\int VMh=\cos\delta/30$。展开三个有限多项式，$VMh$ 在 $e_j$ 的傅里叶系数实部在 $j$ 是端点时为 $\cos\delta/20$，其余为 $\cos\delta/180$。令 $P_-$、$P_+$ 分别为符号 $(-1,-1,1)$、$(1,-1,-1)$ 的循环位移一标架在通过两次比较的条件下的正交概率。二者的 Haar 极限相等。令 $c=1/(18\pi^2)$、$w(p)=\log(p)/\sqrt p$，含高度端点的 Landau 公式给出
-$$
- \lim_{T\to\infty}\frac{2\pi N(T)}T(P_--P_+)
- =-\frac{8c}{45}\cos(43\pi/32)\{w(2)+w(11)-w(5)-w(7)\}
- =-0.00011421751831542566\ldots .
-$$
-`CERT` 在 $T=284$，概率差介于 $-0.00015575329052460$ 和 $-0.00015575329052459$ 之间。对每个 $T\ge10^{20}$，其符号也严格为负。上述多项式中每个有理频率的最简分子与分母之积至多为 $13^5$。闭截断公式在整个高度区间内将未归一化概率差的缩放误差控制在 $1.4\cdot10^{-8}$ 以内。这里使用原生门的相关偏移和上文的共同高度。[区间枚举、系数与高度界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302786694)
+在 $T=284$，两次条件独立的相位比较能在被接收的试验中区分全部十二个标架。[接收律、有限间距与大高度的符号](appendix-g-native-phase-readouts.md#ou-native-two-symmetric-finite-phase-tests-detail)
 
 ### 用对称读数检验整词稳定性 {#ou-poisson-word-symmetric-stability}
 
