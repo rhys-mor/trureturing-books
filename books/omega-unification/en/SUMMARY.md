@@ -96,6 +96,7 @@
   - [F.7 Smooth Exposure and Mixed Vacuum and Newton Readings](appendix-f-smooth-exposure-and-mixed-readings.md)
 - [Appendix G Spinor Parallel Transport, Hopf-Fiber Geometric Phase, and Relativistic Proper-Time Kinematics](appendix-g.md)
   - [G.1 Endpoints and Hopf Observations of Isotropic Arc Pairs](ch03-s04-s01-isotropic-arc-pair-observations.md)
+    - [Separation Loss with Fixed Shutters](appendix-g-fixed-clock-shutters.md)
   - [G.2 Geometry and Timing of Four-Leg Orthogonal Routes](ch03-s04-s02-four-leg-orthogonal-routes.md)
     - [G.2.1 Gain ratios of two first-click detectors](ch03-s04-s17-paired-first-click-detectors.md)
   - [G.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
