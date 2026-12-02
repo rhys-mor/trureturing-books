@@ -257,3 +257,56 @@ Then all these requirements can be met. Write $\beta=\sqrt{1-(I_i\cdot I_T)^2}$.
 If $\beta\ge4\lambda$, the part of the $I_i$ equator with $|I_T\cdot t|\ge2\lambda$ has length bounded below by a positive constant, and $I_i\cdot t=0$ there. Directions remain after removing the other critical strips. If $\beta<4\lambda$, work on the $I_T$ equator instead. The arc length on which $|I_i\cdot t|\le q$ is at least $4\min(1,q/(4\lambda))$, with the entire circle available when the two axes are collinear. The ratio hypothesis ensures that this length exceeds the total length removed by the other strips.
 
 In both cases the surviving directions are symmetric under $t\mapsto-t$, so choose the sign to make the reference derivative of the selected branch on page $j$ nonnegative. The linear loss on page $i$ is at most $\eta|\alpha_i|s_i$. With sufficiently small $\eta$ and $v^2=o(s_i),o(s_j)$, both pages retain strict margins. In the second case, tilt toward $I_T$ by $O(\rho)$ and normalize to clear the target by the strong trial. If a noncritical terminal is present, a further $O(\rho)$ perturbation can give its absolute projection a sufficient lower bound, using the gradient of the spherical projection when that projection is small. First fix the constant for this perturbation, then take the constant in the tilt toward $T$ large enough that its strong gain survives. Since $\rho=o(\lambda)$ and $\lambda\le\Lambda$, all the weak projection margins survive as well. The height cost $O(v\rho)=O(\mathcal E)$ of the perturbations is $o(s_\ell)$ on both current pages, and the whole book exceeds its optimum. Under the stated scale conditions, optimality therefore precludes divergence of the ratio.
+
+## Can breaking the page symmetries beat cubic order? {#stable-cubic-neighborhoods}
+
+Put $\delta=e_b-e>0$ and let $R$ be the individual book's optimal free radius, so $\cos R=u+G$. Fix a limiting book with all pages pinned-active and critical, and denote its oriented reference axes by $I_i^*$. Let $k\ge1$ be an integer. Suppose there are no $k$ mutually disjoint nonempty sets of page labels such that the convex hull of the axes in each set contains zero. Then some open neighborhood $\mathcal U$ of the ordered normalized centers of this book and constants $c,\varepsilon>0$ satisfy
+
+$$
+ r(e)-R\ge c\delta^k
+ \qquad(0<\delta<\varepsilon,\ \mathcal C\in\mathcal U)
+$$
+
+for every physical book of exact defect $e$ with this page count and normalized centers $\mathcal C$.
+
+There is also a bound over the full class of eight-page books. Write $s_{(1)}\le\cdots\le s_{(8)}$ for the ordered actual pinned slacks. For every fixed finite $L\ge0$, there are $c_L,\varepsilon_L>0$ such that every physical eight-page book of exact defect $e$ satisfies
+
+$$
+ s_{(4)}\le LG,\quad 0<\delta<\varepsilon_L
+ \quad\Longrightarrow\quad r(e)-R\ge c_L\delta^3 .
+$$
+
+Both bounds follow from the same passage to an arc. If the neighborhood bound fails, for each positive integer $n$ take a book with $\mathcal C$ within $1/n$ of the prescribed centers, $0<\delta<1/n$ and $(r(e)-R)/\delta^k<1/n$. If the second bound fails for a fixed $L$, use $k=3$ and choose books with those radius ratios tending to zero, $\delta\downarrow0$ and $s_{(4)}\le LG$. In this case compactness gives a convergent subsequence of normalized centers, and a further subsequence fixes four labels with $s_i\le LG$.
+
+On either sequence the radius deficit tends to zero, so $G\to0$. Now $\tau\sim\sin(e_b)\delta$ and the derivative of $\arccos$ at $u_b$ give
+
+$$
+ \frac{r(e)-R}{\delta^k}
+ \sim\frac{\sin^k(e_b)}{\sqrt{1-u_b^2}}\frac{G}{\tau^k}
+ \longrightarrow0 .
+$$
+
+The graph of $(\tau,\mathcal C,G/\tau^k)$ on exact-defect books is semialgebraic by the polynomial center constraints and optimization over unit quaternions. In the second case restrict it by the four fixed slack inequalities, which are semialgebraic as well. Curve selection at the limiting tuple with last coordinate zero gives an arc with the same limiting centers and $G/\tau^k\to0$, preserving the imposed inequalities. Use the eventually monotone positive coordinate $\tau$ as parameter. Strict subcritical improvement gives $G>0$, so $G\sim g\tau^p$ with $g>0$ and $p>k$. [E.8.1.18, Maximizing books and orders of slack, and the sequence argument in Necessary limits for an eight-page deficit smaller than cubic order](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+Choose $k-1$ disjoint open unit windows $(x,x+1)\subset(1,p)$ with endpoints avoiding the finitely many finite slack orders. There is room for these windows since $p>k$. Their groups of critical pages, together with the critical pages of the terminal group $a_i\ge p$, are disjoint. The scale argument in E.8.1.18 shows that each group has no common positive open hemisphere. Otherwise one turn strictly improves every private fit and the shared score above $u+G$. By strict separation of a finite convex hull from zero, each group is nonempty and its limiting axes have zero in their convex hull. This contradicts the neighborhood hypothesis. In the second case the four imposed inequalities ensure at least four terminal pages, including identically zero slacks. The two disjoint windows require at least four further pages. Thus there are exactly four terminal pages, and the preceding four-terminal proof gives $p\le3$, a contradiction. [E.8.1.18, Each scale requires at least two critical pages](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+For a pinned-active all-critical eight-page limit with no opposite pair of axes, take $k=3$. Every set with zero in its convex hull then contains at least three pages, so three disjoint such sets would need nine. The cubic construction above uses the four even coordinate sign changes of each of the two axis seeds
+
+$$
+ A_1=(-216,-905,366),\qquad A_2=(-480,-134,867),
+ \qquad I=-A/|A| .
+$$
+
+The conclusion can be made uniform in the axes themselves. For every fixed $\rho>0$, all eight-page books with defined current axes satisfying $|I_i+I_j|\ge\rho$ for $i\ne j$ admit common constants $c_\rho,\varepsilon_\rho>0$ in the cubic lower bound. Otherwise take a sequence violating the bound and pass to convergent normalized centers. Every page at that limit is active and critical, by the exclusion of seven critical limits. The reference axes are continuous there because the defining differences $U_i-V_i$ have nonzero limits. The separation passes to the limit, where the count of three disjoint groups above rules out a deficit smaller than cubic order. [Criticality of all eight limiting pages](#sec-appe-round-k4-seven-critical-exclusion)
+
+For the displayed seeds, the least unnormalized dot products among distinct mask images within the first orbit, within the second and across the two are $-906325,-964133,-334912$, respectively. These are the minima over the four relative sign masks, omitting the identity within each orbit. The squared norms are $999637$ and $1000045$, so all distinct normalized nominal axes $J_i,J_j$ satisfy $J_i\cdot J_j>-97/100$ and $|J_i+J_j|>6/25$. If each actual axis moves by a chordal distance $|I_i-J_i|\le1/10$, then $|I_i+I_j|>1/25$. Thus the same $c_{1/25}$ works throughout these independent displacements, for arbitrary rolls and pinned slacks. [The exact eight-page frames](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+The full-class bound also covers two four-page conjugacy orbits at every defect. Simultaneous quaternion conjugation of the four centers preserves $F_i(1)$ by conjugating both private points. Each orbit has one pinned slack, and evaluating the whole book at $W=1$ gives
+
+$$
+ s_{(4)}=s_{(1)}=B(1)-u\le G .
+$$
+
+Thus $L=1$ works even when both prototypes and all conjugating frames vary with $e$. The full-class bound allows arbitrary symmetry breaking as long as the actual four smallest slacks satisfy the displayed hypothesis for a fixed $L$.
+
+Consequently, a sequence with $r(e)-R=o(\delta^3)$ requires $s_{(4)}/G\to+\infty$ and $\min_{i<j}|I_i+I_j|\to0$. A subsequence violating either condition would have a uniform cubic lower bound. The possibility of such a physical sequence with an approaching opposite pair and divergent fourth slack ratio remains open.
