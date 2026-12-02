@@ -595,6 +595,8 @@ $$
 
 `MODEL` 例如，在固定子图中保留生成树与四个直行原始周期回路，将固定边总数补至 $3413$。分别用互异素数相位驱动一、二或三个不同周期，其余置为恒等。`ARGUED` 固定子图连通，故 $r=4267$，原始周期回路分别给出 $\nu=1,2,3$。连续场指数依次为 $1/4$、$0$ 和 $-1/4$。在同一张图上改变可见素数相位数，三种极限均能出现。[同一零点驱动部分积分联络的体积律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300903596)
 
+`MODEL / ARGUED` 取连续场，令 Wilson 权重恒为一。用素数二驱动高度周期，将周期输运置于高度接缝。跨缝的 $512$ 条边全部参与积分，其余 $7168$ 条边构成连通图。从中保留一棵生成树，并将固定边补至 $3413$ 条。在每个素数角下，所有固定边的输运都等于恒等元。对每个正倾斜参数和每个包含正零点纵坐标的截止高度，两种制备的各扇区权重均相同，所得体积分布完全相等。此时 $c=1$、$f=r=4267$、$\nu=0$，连续场指数为 $1/2$，故当 $\epsilon\downarrow0$ 时，共同分布满足 $\epsilon V\Rightarrow\operatorname{Gamma}(1/2,1)$。[固定边图与两种制备](https://github.com/the-omega-institute/trureturing-books/pull/5561#issuecomment-7333412923)
+
 `MODEL` 比较两种制备时，采用完全固定的平坦联络模型。取连续场、$f=0$，并匹配曲率耦合 $\beta=\xi v_*^2$。从上述素数中选取 $1\le m\le4$ 个互异素数，每个至少分配给一个原始周期。映射 $E$ 按需重复选定的素数角，并为恒等周期插入零。在带符号的主值角坐标中，角半径为 $\varrho=\|E\theta\|_\infty=\|\theta\|_\infty$。
 
 `ARGUED` 让每个抽取的零点保留原有概率，先用周期角为 $E\theta$ 的扇区配分函数归一化该扇区的体积分布，再取算术平均。沿每条 $T\to\infty$、$\epsilon\downarrow0$ 且 $\epsilon>0$ 的路径，未缩放体积均依分布收敛到 $Q_*$，即在素数角 $\theta\ne0$ 上按 Haar 测度混合归一化临界扇区所得的分布。在远离恒等元的闭角域上，四次势估计给出可积控制。在固定的有正测度的有界内点区域上积分，给出各扇区配分函数的一致正下界。因此，有界连续检验函数的扇区积分一致收敛到连续的临界扇区积分。由等分布，略去小角盒所致的误差可以任意小。故 $\epsilon V\to0$（依概率）。沿 $\epsilon^{1/4}\log T\to\infty$ 的路径，在同一完全固定模型中先平均未归一化权重，所得 $\epsilon V$ 趋于 $\operatorname{Gamma}((12803-m)/4,1)$。对任意固定的 $a>0$，事件 $\epsilon V\le a$ 在先归一化各扇区时概率趋于一，在先平均权重时趋于该 Gamma 律在 $a$ 的分布函数值。令 $a\downarrow0$，即得两种体积边缘分布的总变差距离趋于一。[固定联络估计](#ou-regge-flat-holonomy-critical-scale) · [先平均权重的 Gamma 极限](#ou-regge-prime-phase-volume)
