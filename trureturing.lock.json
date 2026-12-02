@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e1c12e772422a580c82f3d526230fcf6e55837b4",
-  "pinned_at": "2026-12-02T11:03:30Z",
+  "commit": "4a89c38cefeb7322bf477acd44664ceb7253bf78",
+  "pinned_at": "2026-12-02T12:32:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1478,6 +1478,32 @@
       "statement_id": "sha256:498e40b9c0a33cea37b70b5e72079f9382ef4b4bf8b31e050212213005dc1886",
       "line": 357,
       "signature": "theorem shifted_xi_interior_energy_first_order (a : ℝ≥0) : Tendsto (fun ε : ℝ => ε⁻¹ * (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) ((t : ℂ) + ε * I)‖ ^ 2 ∂cauchyMeasure 0 a)) (𝓝[>] 0) (𝓝 (4 * Real.pi * ∑' n : ℕ, (actualData.multiplicity n : ℝ) * (1 - b (actualData.multiplicity n)) * cauchyPDFReal 0 a (actualData.gamma n).re))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.anchored_samples_identify": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.anchored_samples_identify",
+      "kind": "theorem",
+      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "line": 230,
+      "signature": "theorem anchored_samples_identify {M : ℕ} (hM : 0 < M) {w v : Fin M → ℝ} {S : Finset ℝ} (hS : ↑S ⊆ Ioc (0 : ℝ) 1) (hcard : S.card = M - 1) (h0 : multiplicityCoefficient (finiteMultiplicityWeights w) 0 = multiplicityCoefficient (finiteMultiplicityWeights v) 0) (heq : ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k) : w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.fewer_samples_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "line": 308,
+      "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14418,6 +14444,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.balanced_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedApertureElimination.balanced_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:314bff44e16ff031b63f334553f7bd73ad28c4ed0c614bed8e6010045e8f46c0",
+      "line": 128,
+      "signature": "theorem balanced_obstruction : (∀ a b : ℝ, let q : Spin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.cross_recovery": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedApertureElimination.cross_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:314bff44e16ff031b63f334553f7bd73ad28c4ed0c614bed8e6010045e8f46c0",
+      "line": 86,
+      "signature": "theorem cross_recovery (q : Spin) : (axial q≠transverse q → eliminate (axial q) (transverse q) (q.re^2) (q.imI^2) (exposure side q) (exposure plus q) (exposure minus q)=y q) ∧ ∀ p : Spin, records q=records p → ((h q=h p ∧ y q=y p) ∨ (h q=y p ∧ y q=h p)) ∧ (q.imI^2<q.re^2 → adaptive q=adaptive p → y q=y p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse.plane_block_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse",
       "name": "D5.S3.Geometry.UnitQuaternions.PairedComplexSquareInverse.plane_block_law",
@@ -15063,6 +15115,19 @@
       "statement_id": "sha256:aa98f3d97aefae1bd76833f5e8f63d71879209a9a35f8af5d9afd5f31ebb96f7",
       "line": 30,
       "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P"
+    },
+    "D5/S3/Observer/Conditioning/LaggedRetentionInverse.lagged_inverse": {
+      "module": "D5/S3/Observer/Conditioning/LaggedRetentionInverse",
+      "name": "D5.S3.Observer.Conditioning.LaggedRetentionInverse.lagged_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:948fc6eb0182c7c02b258d1d929e2105bbb3fec89e2b7569651985f121235d2b",
+      "line": 93,
+      "signature": "theorem lagged_inverse (a b X Y h₀ h₁ h₂ : ℝ) (ha : 0<a) (hb : 0<b) : ((∃ p : Rates, physical p ∧ lag a b p 1 = X ∧ lag a b p 2 = Y) ↔ feasible a b X Y) ∧ (∀ p : Rates, physical p → lag a b p 1 = X → lag a b p 2 = Y → fit a b X Y = p) ∧ (feasible a b X Y → let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight": {
       "module": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight",
