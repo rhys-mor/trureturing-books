@@ -316,6 +316,20 @@ $$
 
 这个标量障碍针对将整个逆代价替换为 $\theta^{-1}\mathsf C$ 的充分条件。若先求带符号算子的试解，再只控制它留下的误差，便能保留不同粗格方向的真实响应。下面给出这一替代条件及其完整残差。
 
+### 从原坐标零格均值得到方向性证书 {#sec-ou-appb-cm-zero-means-schur}
+
+取整个 $1024$ 格空间作粗格空间。在 $Q_{1024}\mathcal H_{10}$ 上令 $A=A_h$、$B=A^{-1/2}$、$K=Q_{1024}(a_0I+V)Q_{1024}$。令 $M_0=\iota_{1024}^*\mathcal L\iota_{1024}$ 为完整粗格压缩，$R=Q_{1024}\mathcal L\iota_{1024}$ 为完整粗格耦合。取 $1024$ 的倍数 $m>1024$，令 $\mathcal S=(P_m-P_{1024})\mathcal H_{10}$。$A$ 的正下界保证 $B$ 有界且自伴。将归一化变量正交分解为 $z=v+w$，其中 $v\in B\mathcal S$。由 $B$ 的对称性，$Bw\perp\mathcal S$。$Bw$ 已属于 $Q_{1024}\mathcal H_{10}$，因此在每个细格上的均值均为零。设 $\tau_m=\tau_0(\pi m/10)$，原坐标中的 Gamma 界给出 $\|w\|^2\ge\tau_m\|Bw\|^2$。
+
+若 $\operatorname{Re}\langle u,Ku\rangle\ge-\beta\|u\|^2$ 且 $\tau_m>\beta$，剩余对角形式至少为 $(\tau_m-\beta)\|Bw\|^2$。完整带符号混合项将 $Bw$ 与 $Rx+KBv$ 配对。写 $v=By$，其中 $y\in\mathcal S$，并令 $a=B^2y=A^{-1}y$。若下式对所有 $x\in\mathbb C^{1024}$、$y\in\mathcal S$ 成立，[Lean 的 Schur 判据](lean:D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound) 给出完整归一化形式的非负性。
+
+$$
+\langle x,M_0x\rangle+\operatorname{Re}\langle y,a\rangle
++\operatorname{Re}\langle a,Ka\rangle+2\operatorname{Re}\langle a,Rx\rangle
+\ \ge\ \frac{\|Rx+Ka\|^2}{\tau_m-\beta}.
+$$
+
+若完整归一化形式具有一致正下界 $g$，且 $\rho,\kappa,\gamma$ 分别控制 $R,K,B$ 的范数，三角不等式与二维 Cauchy–Schwarz 不等式表明，当 $(\rho^2+(\kappa\gamma)^2)/(\tau_m-\beta)\le g$ 时，正下界足以支付联合扣除项。Schur 判据保留每个保留方向上的实际带符号残差。验证这里的具体不等式还需要上述 Gamma 算子的实现和完整保留 Gram 矩阵。已有 $\tau_{524288}>27.95$，且 $K\succeq-27.44I$，所以这一分解的分母为正。$2048$ 格逆算子证书使用另一分解，其中提出的 $335/32$ 下界已被有限见证排除。[零格均值的常数](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) · [有理反例](https://github.com/the-omega-institute/trureturing-books/issues/5883)
+
 ### 只用 Gamma 界控制带符号试解的残差 {#sec-ou-appb-cm-signed-residual-certificate}
 
 令 $N>256$ 为 $256$ 的倍数，$J_N$ 等距嵌入 $P_N-P_{256}$，$T_N=I-P_N$。重新定义全部保留块，不能沿用较小分解的剩余算子：
@@ -414,23 +428,23 @@ $$
 
 第一行可将每项向下取整到 $10^{-12}$ 后相加核对。完整 Gamma 尾仍保留。相对比较 $E_{2048}\succeq(5/8)A_{2048}$ 将推出 $E_{2048}\succeq(335/32)I$，使残差系数可取 $c=32/335$。然而，更细的带符号探针排除了这个谱隙，也就排除了该层级上的相对比较。下面的固定试解矩阵余量不能据此提升为连续正性。
 
-**一个精确的 $8192$ 格谱隙障碍。** 以下是书面推导与有理证书（`ARGUED`），不是 Lean 验证。[完整整数向量、核来源与精确验算](https://github.com/the-omega-institute/trureturing-books/issues/5883)给出 $8192$ 个整数 $Y_j$。在正交归一格基 $e_j^{(8192)}$ 中置
+**精确带符号格见证排除谱隙 $10$。** 以下是书面推导与有理证书（`ARGUED`），不是 Lean 验证。取 $n\in\{8192,16384\}$，令 $r=n/2048$。表中来源分别给出 $n$ 个整数 $Y_j$。在正交归一格基 $e_j^{(n)}$ 中置
 
 $$
 \begin{aligned}
-y&=\sum_{j=0}^{8191}Y_je_j^{(8192)},&
+y&=\sum_{j=0}^{n-1}Y_je_j^{(n)},&
 v&=T_{2048}y,& a&=J_{2048}^*y,\\
-\sum_{j=32k}^{32k+31}Y_j&=0\quad(0\le k<256),&
-s_k&=\sum_{j=4k}^{4k+3}Y_j\quad(0\le k<2048).
+\sum_{j=8rk}^{8r(k+1)-1}Y_j&=0\quad(0\le k<256),&
+s_k&=\sum_{j=rk}^{r(k+1)-1}Y_j\quad(0\le k<2048).
 \end{aligned}
 $$
 
-粗格约束精确成立，故 $y\in(P_{8192}-P_{256})\mathcal H_{10}$。高格分量的范数可直接用整数核对：
+粗格约束精确成立，故 $y\in(P_n-P_{256})\mathcal H_{10}$。高格分量的范数为 $\|v\|^2=\sum_jY_j^2-r^{-1}\sum_ks_k^2$。整数运算与完整能量包围给出：
 
-$$
-\|v\|^2=\sum_jY_j^2-\frac14\sum_ks_k^2
-        =\frac{562949943358645}{2}>0.
-$$
+| 格数 $n$ 与完整证书 | $\|v\|^2$ | $\mathfrak w(y)/\|v\|^2$ 的严格包围 |
+| --- | --- | --- |
+| [$8192$](https://github.com/the-omega-institute/trureturing-books/issues/5883) | $562949943358645/2$ | $(10084/1000,10085/1000)$ |
+| [$16384$](https://github.com/the-omega-institute/trureturing-books/issues/5901) | $1125899894983301/4$ | $(9424/1000,9425/1000)$ |
 
 用已经证明的 $H_{2048}\succ0$ 配方，保留整个有限秩修正，得到
 
@@ -441,27 +455,23 @@ $$
    +\bigl\|H_{2048}^{1/2}
        (a+H_{2048}^{-1}F_{2048}^*v)\bigr\|^2,\\
 \frac{\langle v,E_{2048}v\rangle}{\|v\|^2}
- &\le\frac{\mathfrak w(y)}{\|v\|^2}
- <\frac{101}{10}<\frac{335}{32}.
+ &\le\frac{\mathfrak w(y)}{\|v\|^2}.
 \end{aligned}
 $$
 
-验算第二行无需数值逆或特征值。令 $b_d$ 为已有完整 $65536$ 格 Toeplitz 核的二进制有理近似系数，其算子误差小于 $10^{-13}$。每八格合并，精确压缩后的系数为 $\widehat t_d=\tfrac18\sum_{r,s=0}^7b_{|8d+r-s|}$。正交压缩不增大误差。以整数相关量 $C_d=\sum_{j=0}^{8191-d}Y_jY_{j+d}$ 计算
+验算表中包围无需数值逆或特征值。令 $b_d$ 为已有完整 $65536$ 格 Toeplitz 核的二进制有理近似系数，其算子误差小于 $10^{-13}$。令 $q=65536/n$；每 $q$ 格合并，精确压缩后的系数为 $\widehat t_d=q^{-1}\sum_{i,j=0}^{q-1}b_{|qd+i-j|}$。正交压缩不增大误差。以整数相关量 $C_d=\sum_{j=0}^{n-1-d}Y_jY_{j+d}$ 计算
 
 $$
 \begin{aligned}
 \widehat W&=\widehat t_0C_0+
-                   2\sum_{d=1}^{8191}\widehat t_dC_d,\\
-|\mathfrak w(y)-\widehat W|&\le10^{-13}C_0,\\
-\frac{10084}{1000}
- &<\frac{\widehat W-10^{-13}C_0}{\|v\|^2}
- \le\frac{\mathfrak w(y)}{\|v\|^2}
- \le\frac{\widehat W+10^{-13}C_0}{\|v\|^2}
- <\frac{10085}{1000}.
+                   2\sum_{d=1}^{n-1}\widehat t_dC_d,\\
+|\mathfrak w(y)-\widehat W|&\le10^{-13}C_0.
 \end{aligned}
 $$
 
-所有接受比较均为精确有理运算；核仍含完整 Gamma 尾、全部 $322$ 个带符号算术项与三个本原修正。这个正能量见证排除 $E_{2048}\succeq(335/32)I$，因而也排除 $E_{2048}\succeq(5/8)A_{2048}$；它没有给出完整 Weil 形式的负方向。通用残差恒等式继续成立，但所用连续下界必须另证；减小下界、增大 $c$ 时也须重新验算固定试解的矩阵余量。
+将 $\widehat W\pm10^{-13}C_0$ 除以表中精确范数，再与各有理端点比较，即得所列严格包围。$16384$ 格验算还用任意精度整数的多项式乘法独立核对全部相关量。核仍含完整 Gamma 尾、全部 $322$ 个带符号算术项与三个本原修正。
+
+$8192$ 格见证排除 $E_{2048}\succeq(335/32)I$，因而也排除 $E_{2048}\succeq(5/8)A_{2048}$。$16384$ 格见证进一步给出 $\mathfrak w(y)/\|v\|^2<19/2<10$，所以把谱隙降为 $10$ 仍不可行。若通过正标量下界 $E_{2048}\succeq\gamma I$ 使用残差证书，则必须有 $\gamma<19/2$，从而 $c=\gamma^{-1}>2/19>1/10$；矩阵余量也须按可行系数重新验算。两个见证的 Weil 能量均为正，没有给出完整形式的负方向，也没有否定通用残差恒等式。连续正性仍需独立证明。
 
 具体有限精度验收与前面的 Gamma 试解类似。设
 
@@ -590,5 +600,45 @@ S_{2048}-\mathsf J_Z-\frac{32}{335}\widehat\Gamma
  \succeq\frac1{2000000}I.
 $$
 
-这一残差验收及连续误差证明仍为手工推导（`ARGUED`），不是 Lean 验证。它补齐了固定试解的完整 Gram 上界与有限求解误差，但不能完成连续提升：$8192$ 格见证已排除所配的谱隙 $E_{2048}\succeq(335/32)I$ 及更强的连续 $5/8$ 比较。通用残差方法需要可行的连续下界，并按相应系数重新验算矩阵余量。长度十完整 Weil 正性、任意支撑的 CM 零点局部化，以及独立于现有 Dirichlet GRH 证明的完整人工证明，仍需各自的论证。
+**较弱谱隙必须配套较小的余量。** 上式配套的连续谱隙已被排除，不能只更换其数值而沿用矩阵结论。对同一有理试解，[完整残差预算与有理方向见证](https://github.com/the-omega-institute/trureturing-books/issues/5917)认证：系数 $2/17$ 可以保留余量 $1/10^8$，却不能保留原来的 $1/2000000$。这仍是手工解析与计算证书（`ARGUED`）。
+
+记程序中的能量、投影 Gram 与投影误差矩阵为 $\widehat K,\widehat G,\widehat T$，相应算子误差为 $\varepsilon_K,\varepsilon_G,\varepsilon_T$，并取有理上界 $d\ge16\|r\|$。先对完整残差范数单独认证
+
+$$
+e_0^*e_0\preceq\widehat G+\widehat T
+ +(\varepsilon_G+\varepsilon_T)I\preceq\frac94I.
+$$
+
+因此可将误差公式中的 $b=4$ 收紧为 $b=3/2$。由 $\|\mathcal E_Z-e_0\|\le d$，新的完整上包络及其余量为
+
+$$
+\begin{aligned}
+\widehat\Gamma_{3/2}
+ &=\widehat G+\widehat T+
+   (\varepsilon_G+\varepsilon_T+3d+d^2)I
+ \succeq\mathcal E_Z^*\mathcal E_Z,\\
+S_{2048}-\mathsf J_Z-\frac2{17}\widehat\Gamma_{3/2}
+ &\succeq\frac1{10^8}I.
+\end{aligned}
+$$
+
+验收仍使用同一完整核与有号算术项，并计入 $S_{2048}-\mathsf J_Z\succeq\widehat K-(\varepsilon_K+\|r\|^2/4)I$ 的误差。最终三角因子下界大于 $3/10^8$，因子残差小于 $1/10^{10}$，其余总误差小于 $1/(4\cdot10^7)$；前者严格大于后两者之和。这证明了新的矩阵不等式。若另行证明连续下界 $E_{2048}\succeq(17/2)I$，前述平方完成便推出长度十完整 Weil 形式的非负性；这里没有证明该连续下界。
+
+**原余量的失败是实际方向障碍。** 取证书中的非零整数粗格向量 $x$，令 $k_x=x^*\widehat Kx/\|x\|^2$、$g_x=x^*\widehat Gx/\|x\|^2$。有理数 $b_x$ 满足 $b_x^2\ge g_x+\varepsilon_G$，故 $\|(P_n-P_N)e_0x\|\le b_x\|x\|$。只用投影 Gram 作下界，再计入完整有限求解修正，可得
+
+$$
+\begin{aligned}
+\frac{\|\mathcal E_Zx\|^2}{\|x\|^2}
+ &\ge g_x-\varepsilon_G-2b_xd,\\
+\frac{x^*(S_{2048}-\mathsf J_Z-
+                  \frac2{17}\mathcal E_Z^*\mathcal E_Z)x}{\|x\|^2}
+ &\le k_x+\varepsilon_K-
+       \frac2{17}(g_x-\varepsilon_G-2b_xd)
+ <\frac{33}{10^8}<\frac1{2000000}.
+\end{aligned}
+$$
+
+最后的严格比较全部采用精确有理数。这排除了同一试解在 $2/17$ 系数下的原余量，即使改用更紧的完整 Gram 上界也无法恢复它；它不排除较小正余量或其他试解。
+
+因此，新的条件残差预算已经成立，连续谱隙 $17/2$ 仍需独立论证。长度十完整 Weil 正性、任意支撑的 CM 零点局部化，以及独立于现有 Dirichlet GRH 证明的完整人工证明，仍需各自的论证。
 
