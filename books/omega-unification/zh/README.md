@@ -51,7 +51,7 @@
 
 本书将经典黎曼猜想（RH）作为已证定理使用。每个非平凡黎曼零点均可写为 $\rho=1/2+i\gamma$。第三章引用 D5 的冻结定理 `riemannHypothesis`，它直接证明 Mathlib 的 `RiemannHypothesis`，也可传给早期引理的同名显式前提。第三章同时给出狄利克雷 $L$ 函数的相应冻结定理。零点是否单重和指定的物理时钟是否实现同一谱律仍须各自的证据。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
 
-**复算仓库永久快照与归档位置。** 本书引用的全部 Python/Arb 复算脚本、数据与独立检验文件，均已归档至组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) 的 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) 目录，并固定指向提交快照 [`ba0ac953`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)。
+**复算仓库永久快照与归档位置。** 实验库的 `ba0ac953` 提交快照收录了 Python/Arb 复算脚本、数据与独立检验文件。各处复算引用分别固定所用的版本。 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) · [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) · [`ba0ac953` 快照说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)
 :::
 
 ## 0.3 全书五卷版图：从十九点球壳到四问全景总账 {#sec-ou-0-3}
