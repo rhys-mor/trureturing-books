@@ -305,6 +305,32 @@ $$
 
 改变 $p_0$ 时，实提升减去常数，而参考向量乘以补偿相位。因此所得截面与 $p_0$ 无关，Haar 测度的左不变性给出 $\sigma(kU)=k\sigma(U)$。[等变截面及构造的适用范围](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
 
+**平坦绕行相位上的正谱向量丛。** 令 $T$ 为 $S(U(3)\times U(2))$ 的对角极大环面。固定 $\Gamma=\mathbb Z^4/\Lambda$ 的一组正定向周期基，各个周期的绕行输运在 $T$ 中独立变化。全部方格输运均为恒等。对每个物质权 $\lambda$，以 $\alpha_j(\lambda)$ 记其圆特征标在 $T^4$ 第 $j$ 个因子上的整数一次类。质量 $-1$ 的完整 Wilson 正谱向量丛 $\mathcal P_W$ 的秩为 $30|\Gamma|$，其整数全 Chern 类为
+$$
+ \eta_\lambda=\alpha_0(\lambda)\alpha_1(\lambda)\alpha_2(\lambda)\alpha_3(\lambda),\qquad
+ c(\mathcal P_W)=\prod_{\lambda\ {\rm with\ multiplicity}}(1+\eta_\lambda).
+$$
+在四个超荷圆上，每个有限体积都有 $\int c_2=\sum_qM_q q^4=2280$。因此仅考虑平坦场，整个正谱空间就已不存在连续整体基。
+
+对单电荷的动量 $p$，记 $C_j=i\gamma_5\gamma_j$、$C_4=\gamma_5$，其有序乘积为 $-I$。将 $(\sin p_0,\ldots,\sin p_3,3-\sum_j\cos p_j)$ 归一化为 $n$，正旋量能带是按外法向定向的 $S^4$ 上二秩投影 $(1+n\cdot C)/2$ 的拉回。Clifford 迹给出 $\operatorname{Tr}P(dP)^4=-3\,\mathrm{vol}_{S^4}$，故球面上第二 Chern 特征的积分为 $+1$。北极各原像的 Jacobian 符号之和为 $\sum_{r=1}^4\binom4r(-1)^r=-1$，其中 $r$ 为等于 $\pi$ 的动量数。故动量能带满足 $c_1=0$、$\int c_2=1$。在有限体积的绕行角上，允许的动量构成有限覆叠 $p\mapsto(\ell_j\cdot p)_j$，其中 $\ell_j$ 是所选的正定向周期基。归一化 Fourier 向量在覆叠上整体有定义。将有限体积的丛拉回，得到动量能带各平移的直和。对第二 Chern 特征积分时，覆叠次数与平移副本数相消。因环面的上同调无挠，有限覆叠的拉回在有理系数上为单射，故有限体积的 $c_1$ 也消失。再按各权特征标拉回并用 Whitney 乘法，即得上式。
+
+在四个极大环面因子中，均按定义表示前四个对角元的角度顺序取定向，第五个角为其和的负值。在所得十六维参数空间上，$\int c_8=2840$。将四个选中的物质权写成矩阵 $A$ 的四行，其贡献为 $(\det A)^4$。在 $1365$ 种选择中，行列式绝对值依次为 $0,1,2,3$ 的项数为 $425,835,100,5$，总和为 $835+100\cdot16+5\cdot81=2840$。用 Cauchy–Binet 公式另算子式平方和，得 $\sum(\det A)^2=1280$。[有限体积 Fourier 分解与整数 Chern 类计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301273193)
+
+**探测手性的高阶 Chern 数。** 在每个充分细的周期 $N^4$ 格上，整代质量 $-1$ 的 Wilson 正谱丛都存在一个由光滑 $SU(3)\times SU(2)$ 链构成的参数族，参数空间为 $Z=S^4\times S^2$，满足 $c_1=c_2=0$、$\int_Z c_3=-2$。换成共轭物质表示后，第三 Chern 数为 $+2$。该族包含自由场，每个空间丛的瞬子数均为零，完整表示的最大方格缺陷为 $O(N^{-2})$。
+
+将空间环面写成 $T^2_{01}\times T^2_{23}$。用一个光滑度一映射 $S^4\times T^2_{01}\to S^6$ 拉回殆复球面 $S^6$ 的复切丛。其行列式平凡，第三 Chern 数等于 Euler 示性数 $2$。再用光滑度一映射 $S^2\times T^2_{23}\to S^4$ 拉回第二 Chern 数为 $1$ 的四元数 Hopf 线丛。两个映射都可取为在一个定向球以外为常值，且两球均避开选定的基参数。在 $Z\times T^4$ 上得到色丛 $C$ 和弱丛 $V$。固定空间站点后，两映射分别经 $S^4\to S^6$ 和 $S^2\to S^4$ 分解，这两者均零伦。因此各站点丛在 $Z$ 上有整体特殊酉标架。光滑空间平行输运在这些标架中给出真正的链矩阵，且标架可使基参数处的链全部为恒等。紧族上的曲率有界，给出一致的方格缺陷估计。
+
+记两个参数球面的归一化定向类为 $u,v$，两个空间二维环面的定向类为 $\xi,\zeta$。写 $[C]=3+x$、$[V]=2+y$。由球面上的类拉回得到 $\operatorname{ch}(x)=u\xi$、$\operatorname{ch}(y)=-v\zeta$、$[C^*]=3-x$ 和 $[V^*]=[V]$。用 $C,V$ 的行列式体积元分解整代物质丛，得到
+$$
+ [W]=2[C]+[V]+[C^*][V]+1=15+4y-xy,\qquad
+ \pi_*\operatorname{ch}(W)=uv .
+$$
+其中 $\pi_*$ 表示沿四个空间变量积分。唯一空间次数为四的项是 $-\operatorname{ch}(x)\operatorname{ch}(y)=uv\xi\zeta$。由族指标定理，平坦自旋环面的手性指标具有 Chern 特征 $uv$。充分细的 Wilson 质量族比较将此指标识别为正质量端点减去本书的负质量端点。在已平凡化的站点上，正质量端点可形变到具有常标架的块。因此质量 $-1$ 的正谱丛具有约化 Chern 特征 $-uv$。因 $S^4\times S^2$ 的整数上同调无挠，故 $c_1=c_2=0$，且 $c_3=2\operatorname{ch}_3=-2uv$。由自旋荷共轭，共轭物质的正谱丛是原正谱丛的共轭，这个奇数阶 Chern 类随之反号。[构造、定向与族指标](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301346200)
+
+沿透镜空间拉回，可检验整个正谱向量丛的有限阶。设 $L^5(n)\to\mathbb{CP}^2$ 是 Euler 类为 $nh$ 的圆丛，$n\ge2$。令 $g:L^5(n)\to S^4$ 为圆丛投影后再压缩 $\mathbb{CP}^1$ 的映射。记 $s,y$ 为按 $u,v$ 定向的 $S^4,S^2$ 上的 Bott 生成元。因 $K^0(S^4\times S^2)$ 以 $1,s,y,sy$ 为整系数基，具有 Chern 特征 $-uv$ 的约化 Wilson 类在整数 $K$ 理论中就等于 $-sy$。用光滑映射代表 $g$，沿 $g\times\mathrm{id}$ 拉回同一链族。令 $a=[H]-1$，其中线丛 $H$ 的第一 Chern 类为 $h$，则压缩映射把 $s$ 拉回到 $\mathbb{CP}^2$ 上的 $a^2$。圆丛的 $K$ 理论序列给出 $K^0(L^5(n))=\mathbb Z[a]/(a^3,(1+a)^n-1)$。约化部分的两个关系为 $na+\binom n2a^2=0$ 和 $na^2=0$，故 $a^2$ 的确切阶为 $n$。由 $S^2=\mathbb{CP}^1$ 的乘积公式，拉回后的约化类 $-a^2y$ 也恰有阶 $n$。
+
+令 $t$ 为 $h$ 在透镜空间上的拉回。普通圆丛的 Gysin 序列给出 $H^4(L^5(n);\mathbb Z)=\mathbb Z/n$，生成元为 $t^2$。新的第三 Chern 类为 $-2t^2v$，其阶为 $n/\gcd(n,2)$。$c_1,c_2$ 消失，更高阶类也因维数消失。取 $n=2$，得到 $\mathbb{RP}^5\times S^2$ 上的真实弱物理场族，全部正次数整系数 Chern 类都为零，而约化复 $K$ 理论中仍有非零二阶类。在 $L^5(n)\times S^2$ 上，$k$ 份副本的直和存在普通整体基当且仅当 $k$ 为 $n$ 的倍数，因为此处的秩已进入稳定消去范围。[透镜空间上的确切阶与 Wilson 族拉回](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301586259)
+
 用三条链绕过一条边，可以从规范场本身构造参考测度。取第一轴长度为偶数的矩形周期格，沿用质量 $-1$ 的整代 Wilson 核和共同实自旋边界。保留第一方向的所有链及偶层出发的横向链。对奇层出发的横向链 $(x,j)$，令 $a=x-\hat 1$，取
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
