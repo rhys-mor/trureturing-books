@@ -9,7 +9,7 @@ $$
  \qquad (0<\delta<\delta_m).
 $$
 
-For seven and nine pages the lower bounds sharpen to $c_7\delta^3$ and $c_9\delta^4$, respectively. The nine-page construction below makes the latter order exact. For eight pages the optimized exponent lies in $[3,4]$.
+For seven and nine pages the lower bounds sharpen to $c_7\delta^3$ and $c_9\delta^4$, respectively. The nine-page construction below makes the latter order exact. For eight pages the optimized exponent lies in $[3,4)$.
 
 ## Maximizing books and orders of slack
 
@@ -271,7 +271,7 @@ $$
  \qquad (0<\delta<\delta_0).
 $$
 
-The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$ and $3\le p_8\le4$. The exact exponent $p_8$ and its leading coefficient $a_8$ remain open. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$ and $3\le p_8<4$. The exact exponent $p_8$ and its leading coefficient $a_8$ remain open. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
 ## Necessary limits for an eight-page deficit smaller than cubic order
 
@@ -337,9 +337,9 @@ $$
 
 For fixed sufficiently small $\epsilon>0$, the Lipschitz cost $O(\epsilon v^2)$ on each of the seven critical pages preserves a strict quadratic margin. The eighth page now gains at leading order $\lambda\epsilon v^2>0$. This again gives a common improving endpoint, forcing $Q_n<0$. Since $C_q>0$, this requires $C_p<0$. The positive root of the first coefficient formula is the stated threshold for $X$. It exceeds $1$ because $L>0$ and $B+2h/j-L=2B-3-A/B+2h/j>0$, using $B>13/20$, $A/B<7/13$, and $h/j>13/10$.
 
-The exact eight-page exponent remains open in $[3,4]$. The nine-page construction below attains quartic order, so the minimum page count for that order is eight or nine.
+At quartic order the pinned slacks would force two pairs of opposite critical pages onto one axis. Testing both poles of that axis leaves too few cap vertices to cover both latitude circles at heights $\pm1/4$. This rules out $p_8=4$. [Why eight pages cannot attain quartic order](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
 
-When exactly four pages have slack order at least the gap exponent $p$, each semialgebraic arc satisfies $p<7/2$. Distinct limiting lines for the two interval pairs give $p\le13/4$. Both fitting branches have positive quadratic gain near either normal of a critical terminal page. This excludes the allocation with seven critical limiting pages in which the second pair shares its line with two critical terminals. The two- and three-terminal allocations remain open. [The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
+When exactly four pages have slack order at least the gap exponent $p$, each semialgebraic arc satisfies $p<7/2$. Distinct limiting lines for the two interval pairs give $p\le13/4$. Both fitting branches have positive quadratic gain near either normal of a critical terminal page. This excludes the allocation with seven critical limiting pages in which the second pair shares its line with two critical terminals. [The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
 
 At the critical defect, seven planar critical pages on a regular heptagon and an axial page along the normal attain the pinned radius. The heptagon has no opposite pair of oriented axes, so this book cannot occur as a limit of a subcritical sequence with deficit $o(\delta^3)$. [The heptagonal construction](appendix-e-s08-s01-s18-s02-planar-heptagon.md#sec-appe-round-k4-planar-heptagon)
 
@@ -660,4 +660,4 @@ $$
 
 Both coefficients are positive. Using $\sin e_b=2KH$, the critical root bracket and outward rational square-root bounds give $0.18187121883<c_A<0.18187121886$ and $0.28821870051<c_B<0.28821870054$. For example, with integer endpoints in units of $10^{-14}$, the square root of a nonnegative interval $[p,q]10^{-14}$ is enclosed by endpoints $\lfloor\sqrt{p10^{14}}\rfloor$ and $\lfloor\sqrt{q10^{14}}\rfloor+1$ in the same units.
 
-Maximizing the radius over all physical nine-page books and applying the uniform lower bound still gives $c_9\delta^4\le r(e)-M_9(e)\le C_2\delta^4$. Thus the optimized deficit has leading term $a_9\delta^4$ with $a_9>0$. The calculation above determines the coefficient of the displayed family at fixed $A,B$, and the optimized $a_9$ remains open. Repeating a page preserves the defect and free radius, so the seven-page bound also excludes quartic decay at every smaller page count. The minimum count for quartic decay is eight or nine. The exact eight-page exponent and its optimized leading coefficient remain open.
+Maximizing the radius over all physical nine-page books and applying the uniform lower bound still gives $c_9\delta^4\le r(e)-M_9(e)\le C_2\delta^4$. Thus the optimized deficit has leading term $a_9\delta^4$ with $a_9>0$. The calculation above determines the coefficient of the displayed family at fixed $A,B$, and the optimized $a_9$ remains open. Repeating a page preserves the defect and free radius. Quartic decay with fewer than eight pages would therefore give it with eight, contradicting $p_8<4$. The minimum count for quartic decay is nine. The exact eight-page exponent and its optimized leading coefficient remain open.
