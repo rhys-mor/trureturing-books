@@ -950,8 +950,6 @@ $$
 
 每个 $f_{ij}\in[0,1]$，故差的绝对值至多 $1-\sum_i p_i^2$。任意两点 $x_1<x_2$ 的正权窗都可取等。取 $a=\pi/[2(x_2-x_1)]$、$b=2a$，令 $u=(0,1,1)/\sqrt2$、$v=R_x(-ax_1)u$、$n=R_y(bx_1)u$。消去首相位后，有向读数的两行是 $(1,0)$ 和 $(0,-1)$。平方后共享均值为 $1$，独立均值为 $p_1^2+p_2^2$，而同一探针的有向均值均为 $p_1-p_2$。
 
-<a id="ou-cayley-half-turn-projective-readout"></a>
-
 **半转的射影读出。** 取两个等权相位，第一臂用有理单位四元数 $1,i$，第二臂用 $1,j$，依次作共轭。以 $v=e_z$ 为输入，按 $(1,1),(1,j),(i,1),(i,j)$ 的顺序，输出为 $e_z,-e_z,-e_z,e_z$。共享只取首尾两对，独立重抽等权取四对，所以 $z$ 向有向均值分别为 $1$ 和 $0$。以纯虚四元数 $k,-k$ 表示这两个有向 Hopf 输出。非零整数因子 $1,-1$ 满足 $1k=(-1)(-k)$，所以两者在 $\operatorname{RayEquiv}$ 下给出同一条直线。对这个输入，任意固定读头 $n$ 的平方投影对四种配对都等于 $(n^{\mathsf T}e_z)^2$。 [《OMEGA 数学》的有符号整比例射影关系](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/omega-math/zh/ch03-canonical-ternion-manifold.md#thm-ch03-quaternion-norm-and-heap-laws)
 
 第二种设置同时改变输入和读头，取 $v=n=(e_x+e_y)/\sqrt2$。按同一顺序，四个输出为 $v,w,-w,-v$，其中 $w=(-e_x+e_y)/\sqrt2$ 与 $v$ 正交。因此有向投影为 $1,0,0,-1$，共享与独立重抽的平均平方投影分别为 $1$ 和 $1/2$。
