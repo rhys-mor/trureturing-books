@@ -313,6 +313,8 @@ $$
 
 在同一隐藏路线下独立重抽已构造的三槽复合，只需上述平均分离条件，就有精确的自适应判别下界。校准两备择后，最小固定置信度预算有阶 $a_T^{-6}\eta^{-4}$ 及精确渐近常数，固定几何分析轴也达到同阶。[定理与完整证明](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
 
+在直接调用闭路自旋输运的装置中，若隐藏的物理标架连续保持 $B$ 次调用、随后独立重装，固定判错率所需的最少前向调用数为 $\Theta(\max\{\eta^{-2},1/(B\eta^4)\})$。这里每个新块的轴向量条件均值为零，块边界已知，并允许在最后一块中提前读出。对一包 $m$ 次相干走圈，新制备 Bell 对的非返回概率为 $\sin^2(m\theta_j/2)$。令 $m=\min(B,\lfloor\eta^{-2}\rfloor)$，两种伯努利律的 Bhattacharyya 系数为 $\cos(m|\theta_1-\theta_2|/2)$。重复整包就能达到此阶。反过来，对每个含 $k$ 次调用的自适应块，将转角从零连续增大。对隐藏轴平均后，一阶项为零。含任意辅助记忆的输出对转角的二阶导数迹范数至多为 $k^2$，因为每次调用的一、二阶导数钻石范数均至多为一。合计这个界和逐次替换的线性界，便得到相同阶数的下界。以 Cayley 重叠选尺度后，调用数为 $\max(\gamma^2,\gamma^4/B)$ 阶。[分块重装标架的证明与调用数计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337802088)
+
 另一个观察接口只增加一个公开的总相位奇偶符号，在精确有限校准的加权 $\ell^1$ 域内给出无加性 Landau 余项的同一次前向三次信道。其固定可行 $T$ 的实际路线分离、新鲜调用下界与完整等时控制见[有限高度的精确旗标读数](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-finite-phase-parity)。
 
 ### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
