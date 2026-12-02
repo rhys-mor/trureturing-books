@@ -429,6 +429,12 @@ $$
 
 零点计数的下一项给出交接的对数尺度。令 $\ell=\log(T/(2\pi))$、$f(h)=h\log h-h+1$。将 $T$ 到 $hT$ 的计数乘以 $2\pi/T$，得到 $(h-1)\ell+f(h)+O_r(\log T/T)$。取该累计秩的四分之三，对应的高度是 $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$。令 $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$，则 $r_0$ 附近的两个候选半径乘 $T$ 后分别为 $1/(1+3r)-A(r)/\ell$ 与 $(7-4\sqrt3)/4-A(h_0)/\ell$，各有 $O_r(\ell^{-2})$ 余项。在 $r=r_0+\beta/\ell$ 时，若固定的 $\beta<\beta_*$，角带交接项较大。若 $\beta>\beta_*$，同带项较大。其中 $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$。 [累计秩展开与数值核验](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
 
+### 四窗原生计数器中的相关记录误差 {#ou-app-correlated-native-counter}
+
+在六三角形试验中，当每轮 $N=1689$ 次测量恰好记录 $r=10$ 次相消时，正参考味分支落入全部四窗。令一个随机掩码翻转记录的符号，其选择独立于共同相位及全部理想输出。若每个位置发生翻转的边际概率都以 $\epsilon$ 为上界，对所有这类误码仍可保证四窗成立的临界值为 $\epsilon_*=1.321177440954388971\ldots\times10^{-7}$，临界值本身除外。此时有符号 CP 均值可触及窗口下端点。达到该端点的一种误码机制以概率 $2.479409664191069969\ldots\times10^{-5}$ 均匀选取九个位置一并翻转，其余试验完整保留。[固定计数与独立误码标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259) · [相关误码证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306037053)
+
+固定翻转个数 $k$，令 $t$ 为翻转位置中记录为相消的个数，令 $q=k+r-2t$。给定相长概率 $p$，计数通过的概率为 $A_k=\sum_t\binom{k}{t}\binom{N-k}{r-t}p^{N-q}(1-p)^q$。对每个窗端点，取朝窗内为正的距离 $g$；三个均方根窗口均在模平方上取距离。它在极限时钟上的未归一化余量为 $M_g(k)=\mathbb E[A_kg]$，且各 $M_g(0)$ 皆正。在八个端点及 $1\le k\le N$ 上取 $(M_g(0)-M_g(k))/(kM_g(0))$ 的最大值 $B$，即可控制每次翻转引起的相对余量损失。任意掩码若含 $K$ 个翻转，所保留的相对余量至少为 $1-B\mathbb EK\ge1-BN\epsilon$。唯一达到最大值的组合是 $k=9$ 与有符号 CP 下端点。以概率 $1/(9B)$ 翻转九个位置，就在 $\epsilon_*=1/(NB)$ 处取得零余量。[有限区间极值核算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306037053)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
