@@ -247,16 +247,17 @@ $$
 
 A scalar division tests whether a given product divides the hidden one. The lower bound combines all these tests by divisor inversion. For the upper bound choose a product from the top interval with weight $2^{\omega(n)}$ and sample a uniform even or odd subset of its primes according to the population. These products form an antichain under divisibility, so a run can meet at most one requirement that distinguishes the two populations. Since $A_b(X)\sim C_bX$ with $C_b>0$, the worst distance has order $b/H$ for fixed $b$. A cap $L$ on the initial vector length gives $2(bn)^2\le L$ and distance of order $b/\sqrt L$. [Height count and finite examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329437538)
 
-For $b=5$ and $X=1000$, draw an edge for each allowed product of two primes and a vertex for each prime. There are 11 edges and 71 isolated vertices. The exact minimum is $1/(2\cdot11+71)=1/93$. More generally, with $e$ edges and $v_0$ isolated vertices the minimum is $1/(2e+v_0)$ whenever at least one variable prime and no triple fit under the cap. At very large heights, separating the five primes $13,17,29,37,41$ gives
+The exact answer depends on divisibility. In any finite downward-closed family $D$ of prime supports, give $S$ weight $2^{|S|}$. Let $W(D)$ be the largest total weight of an antichain, a collection of supports in which none contains another. As long as $D$ contains at least two supports, the minimum one-run distance is $2/W(D)$. The empty support is an admissible preparation of height $b$. Removing this preparation imposes an extra zero mass at the bottom of the inverse measure and changes the optimization.
+
+For $b=5$ and $X=1000$ there are no triples. Draw an edge for each allowed pair of primes and a vertex for each prime. A maximum-weight antichain consists of all edges and all isolated vertices. Indeed, for any collection of nonisolated singletons in an antichain, replacing them by all incident edges gains at least as much weight, since each edge has two endpoints. Here 11 edges and 71 isolated vertices give $W=4\cdot11+2\cdot71=186$ and $d_5(1000)=1/93$. The same formula applies whenever at least one variable prime and no triple fit under the cap.
+
+For the numerical height family $D_X$, the normalized width $W(D_X)/(C_bX)$ has a positive limit $\kappa_b$. Consequently $X d_b(X)\to2/(C_b\kappa_b)$. For $b=5$, separating the nine eligible primes below 97 yields
 
 $$
-\frac{2}{C_5(1524604/1646255)}
-\ \le\ \liminf_{X\to\infty} X d_5(X)
-\ \le\ \limsup_{X\to\infty} X d_5(X)
-\ \le\ \frac{2}{C_5(13988/15105)}.
+\frac{88731700}{95812041}\ \le\ \kappa_5\ \le\ \frac{9833118193676}{10617727404375}.
 $$
 
-The ratio of the two outer endpoints is $60603009/60599513$. The existence and value of a common limit remain open. [Divisor inversion, the height count and the prime blocks](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
+The upper endpoint exceeds the lower by about 2.2511 parts per million of the lower endpoint. If $L$ and $U$ denote the displayed lower and upper endpoints, then $2/(C_5U)\le\lim_{X\to\infty} Xd_5(X)\le2/(C_5L)$. [Exact width, height limit and integer computation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [Proof by cancellation and antichains](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
 
 ## What survives exponential smoothing of the height count? {#ou-hurwitz-height-heat}
 
