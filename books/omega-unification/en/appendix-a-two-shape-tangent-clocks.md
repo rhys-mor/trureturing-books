@@ -87,7 +87,56 @@ More generally, a discrete clock using more than one distinct ordinate cannot fa
 
 The logarithmic clock has a finite continuum limit on paths with angular quadratic variation. For a sequence of partitions let $\delta$ be the largest step angle and suppose $\sum_j a_j^2\to Q$ as $\delta\to0$. On $[0,\delta]$ the second derivative of $-\log\cos a$ lies between $1$ and $\sec^2\delta$, giving $a^2/2\le-\log\cos a\le a^2\sec^2\delta/2$. Consequently the accumulated reading converges to $KQ/2$. A path of bounded length has $Q=0$ under angular refinement. Taking $N$ equal angular steps of size $1/\sqrt N$ gives $Q=1$ and a limiting reading $K/2$. These conclusions concern the stated refinements.
 
+<a id="ou-native-brownian-bridge-area"></a>
+
+**What can an area phase distinguish when random loops have the same endpoints and native clock?** `MODEL` In a flat two-dimensional angular tangent plane, let $B$ be a standard Brownian bridge of duration $T>0$ from the origin to itself. Its coordinates are independent, each with covariance $\min(s,t)-st/T$. For a constant positive semidefinite diffusion matrix $\Sigma$ put $X=\Sigma^{1/2}B$. On uniform dyadic grids take $a_j=\|\Delta X_j\|$ as the step angles and use the native logarithmic clock $-K\sum_j\log\cos a_j$ with $K>0$. Continuity eventually puts every step below $\pi/2$. The probability law on closed paths here is the Brownian bridge law.
+
+`ARGUED` The dyadic angular quadratic variation is $T\operatorname{tr}\Sigma$ almost surely. Indeed the standard bridge can be written $W_s-sW_T/T$. The linear correction has finite variation, and Brownian motion has dyadic quadratic covariation matrix $TI_2$. The preceding logarithmic clock estimate therefore gives $C=KT\operatorname{tr}\Sigma/2$. For positive trace, $\sum_j a_j\ge\sum_j a_j^2/\max_j a_j\to\infty$, so the polygonal optical path length diverges.
+
+Use the Stratonovich signed area $A=\tfrac12\int(X_1\circ dX_2-X_2\circ dX_1)$. Choose a positive zero ordinate $\gamma$ and a nonzero calibrated area phase gain $g$, and average the phase over repeated preparations. The linear transformation multiplies area by $\sqrt{\det\Sigma}$. Lévy's conditional characteristic function for a closed planar Brownian curve of duration $2\pi$ is $\pi u/\sinh(\pi u)$. Brownian scaling to duration $T$ scales area linearly in time, giving
+$$
+ F=\mathbb E e^{i\gamma g A}=\frac{z}{\sinh z},\qquad
+ z=\frac{|\gamma g|\,T\sqrt{\det\Sigma}}{2},\qquad F(0)=1 .
+$$
+[Lévy (1951), §§1.2–1.3, equations (1.3.3)–(1.3.4)](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf#page=3)
+
+The function $z/\sinh z$ decreases strictly for $z>0$ since $z\cosh z-\sinh z$ has derivative $z\sinh z>0$. Thus with $K,T,\gamma,g$ calibrated, one population mean phase gives $\det\Sigma$ and the clock $C$ gives $\operatorname{tr}\Sigma$. The two diffusion eigenvalues are the roots of $x^2-(\operatorname{tr}\Sigma)x+\det\Sigma$. Rotating the diffusion eigenframe preserves both readings.
+
+`CERT` Set $T=1$ and take $\Sigma_1=\operatorname{diag}(2r^2,0)$ and $\Sigma_2=r^2I_2$, with $r>0$. Both clocks read $Kr^2$. Setting $g=2/(\gamma_1 r^2)$ with the first positive ordinate $\gamma_1$ gives respective mean phases $1$ and $1/\sinh(1)\in(0.85091,0.85093)$. Holding the gain fixed as $r\downarrow0$ instead gives a gap of $(\gamma_1g)^2r^4/24+O(r^8)$. A separate check uses the four equally spaced vertices $p_j=X(jT/4)$. The closed quadrilateral has signed area $A_4=\det(p_2,p_3-p_1)/2$. From the bridge covariance the diagonal vectors are independent and each has law $N(0,T\Sigma/4)$. Conditioning on the first standard Gaussian vector and using the $\chi^2_2$ law for its squared length gives $\mathbb E e^{i\gamma g A_4}=1/(1+z^2/16)$. At the stated calibration the four-vertex mean phases are $1$ and $16/17$.
+
 There is an exact endpoint test for a `MODEL` with random directions. At each point on the sphere, choose the next tangent direction with zero conditional mean and take a fixed angle $a$ for every step. The conditional mean of the next position is $\cos a$ times the present position. After $N$ steps the mean projection onto the initial position is $(\cos a)^N$. Hence setting $\cos a=\exp[-t/(KN)]$ for $K>0$ gives an accumulated clock reading exactly $t$ and a mean endpoint projection exactly $\exp(-t/K)$ for every $N$. The zero conditional mean of the tangent direction is a physical hypothesis that can be tested separately.
+
+<a id="ou-native-bridge-free-pinned-cut"></a>
+
+**Does cutting a random loop at its midpoint give the same path integral as requiring that midpoint to pass through a marked position?** Use the [tangent-plane Brownian bridge and its area readout](#ou-native-brownian-bridge-area). Let the diffusion duration be $T$, put $h=T/2$, and take $X=\Sigma^{1/2}B$ with $\Sigma$ positive definite, where $B$ is a standard planar Brownian bridge from the origin back to the origin. A zero ordinate $\gamma>0$ and a nonzero gain $g$ give the phase $e^{ig\gamma\mathcal A}$ of the signed area $\mathcal A=\frac12\int(X_1\circ dX_2-X_2\circ dX_1)$. Write $u=|g\gamma| h\sqrt{\det\Sigma}/2$, $F(u)=u/\sinh u$ and $a=u\coth u>1$.
+
+`ARGUED` Given midpoint $X_h=x$, let $y=\Sigma^{-1/2}x$. The two legs are independent endpoint bridges. Lévy's conditional area formula gives the mean phase of the first leg as $F(u)\exp[-|y|^2(a-1)/(2h)]$. The second leg is the time reversal of a bridge of that same kind. Its area changes sign and its mean phase equals the same real number. Multiplying the leg means and integrating over the midpoint recovers the original loop. Indeed, $B_h$ has covariance $(h/2)I$, so $V=|B_h|^2/h$ is exponential with mean one. Hence
+
+$$
+\mathbb E e^{ig\gamma\mathcal A}
+=F(u)^2\int_0^\infty e^{-(a-1)v}e^{-v}dv
+=F(u)^2/a=F(2u).
+$$
+
+Requiring the midpoint to return to the origin gives the conditional reading $F(u)^2$. Its value at a probability-zero point is specified by the continuous family of endpoint bridges. A finite aperture accepts only paths with $V\le s$, for $s>0$. Its acceptance probability is $1-e^{-s}$ and its conditional mean phase is
+
+$$
+F(2u)\frac{1-e^{-as}}{1-e^{-s}}.
+$$
+
+At $u=\log2$, integration over all midpoints gives $16\log2/15$, while a fixed midpoint at the origin gives $16(\log2)^2/9$. Both preparations have the same endpoints and the same native elapsed time defined by quadratic variation. Selecting a midpoint changes the area distribution. Here the phase average uses the specified Brownian bridge probability. Diffusion duration and light propagation time along a guide are separate readings. [Lévy's conditional area formula, §1.3](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf)
+
+<a id="ou-native-bridge-polygon-area-spectrum"></a>
+
+**How many recorded slices of a closed path are needed before its signed area becomes visible?** For the [Brownian bridge area phase](#ou-native-brownian-bridge-area), retain the positions at the endpoints of $n$ equal time steps and connect them by straight segments. There are $n-1$ interior observation times. Whitening the covariance to the identity changes the area frequency to $\lambda=|g\gamma|\sqrt{\det\Sigma}$. Write $z=\lambda T/2$ and $h=T/n$. The mean phase of the polygonal record is
+
+$$
+F_n(z)=\frac{2z}{(1+z/n)^n-(1-z/n)^n},\qquad F_n(0)=1 .
+$$
+
+`ARGUED` For planar points set $x\wedge y=x_1y_2-x_2y_1$. Multiply the planar Gaussian transition density at time $h$ by the edge phase $\exp(i\lambda x\wedge y/2)$. Integrating over the successive intermediate positions gives an $m$-step kernel of the form $C_m\exp[-p_m|x-y|^2/(2h)+i\lambda x\wedge y/2]$. It starts with $p_1=1$ and $C_1=(2\pi h)^{-1}$. Completing the square in the next planar Gaussian integral, with $t=z/n$, gives $p_{m+1}=(p_m+t^2)/(1+p_m)$ and $C_{m+1}=C_m/(1+p_m)$. Set $D_m=(1+t)^m-(1-t)^m$. Then $p_m=t[(1+t)^m+(1-t)^m]/D_m$ and $1+p_m=D_{m+1}/D_m$. At the common endpoint zero, dividing $C_n$ by the untwisted return density $(2\pi n h)^{-1}$ gives the displayed formula, with $t=0$ obtained by continuity.
+
+The coefficient of $z^{j-1}$ in $1/F_n$ is $\binom nj/n^j$ for odd positive $j\le n$. For $j\ge3$ each such coefficient increases strictly once it appears. Thus $F_1=F_2=1$. With a single interior observation the polygon simply retraces its first segment. Two interior times already give $F_3=1/(1+z^2/27)$, while four segments give $F_4=1/(1+z^2/16)$. For fixed $z>0$, each extra segment from $n=2$ onward strictly decreases the mean polygonal phase, with limit $F(z)=z/\sinh z$. Expanding $n\log(1\pm z/n)$ gives $F_n/F=1+z^2/(2n)+O(n^{-2})$. The finite-slice bias consequently has a definite sign and a calculable convergence rate.
 
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
