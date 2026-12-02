@@ -293,8 +293,11 @@ Choose $k-1$ disjoint open unit windows $(x,x+1)\subset(1,p)$ with endpoints avo
 For a pinned-active all-critical eight-page limit with no opposite pair of axes, take $k=3$. Every set with zero in its convex hull then contains at least three pages, so three disjoint such sets would need nine. The cubic construction above uses the four even coordinate sign changes of each of the two axis seeds
 
 $$
- A_1=(-216,-905,366),\qquad A_2=(-480,-134,867),
- \qquad I=-A/|A| .
+ \begin{aligned}
+ A_1&=(-216,-905,366),\\
+ A_2&=(-480,-134,867),\\
+ I&=-A/|A|.
+ \end{aligned}
 $$
 
 The conclusion can be made uniform in the axes themselves. For every fixed $\rho>0$, all eight-page books with defined current axes satisfying $|I_i+I_j|\ge\rho$ for $i\ne j$ admit common constants $c_\rho,\varepsilon_\rho>0$ in the cubic lower bound. Otherwise take a sequence violating the bound and pass to convergent normalized centers. Every page at that limit is active and critical, by the exclusion of seven critical limits. The reference axes are continuous there because the defining differences $U_i-V_i$ have nonzero limits. The separation passes to the limit, where the count of three disjoint groups above rules out a deficit smaller than cubic order. [Criticality of all eight limiting pages](#sec-appe-round-k4-seven-critical-exclusion)
