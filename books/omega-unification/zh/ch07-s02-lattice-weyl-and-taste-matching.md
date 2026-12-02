@@ -371,6 +371,21 @@ $$
 
 `ARGUED` 取质量为 $-1$ 的正谱 Wilson 投影，自旋在三个空间方向和时间方向均满足周期边界条件。在 $L\ge4$ 的周期 $N^3\times L$ 格子上，若光滑流在各站点独立的规范变换下不变，且具有整代 Wilson 行列式曲率，则在真空分支的某处，存在端点距离至少为 $\lfloor L/2\rfloor-1$ 的非零链导数。在 $N,L$ 可独立取充分大值的周期长方格上，若整个弱场真空分支满足一致界 $|D_fj_e|\le C e^{-\mu d(e,f)}$，且 $d$ 为未缩放的端点图距离，则 $\mu\le\log 4$。 [链间距离与一致衰减指数](appendix-a-periodic-wilson-holonomy.md#ou-wilson-current-strict-range)
 
+**$SU(2)$ 物质的挠性检验。** 对普通自旋结构与独立的 $SU(2)$ 规范群，以 $V$ 为定义双重态，写 $R=\bigoplus_n m_n\operatorname{Sym}^n V$。在一个固定的正方格阈值以下，每个有限体积上的所有分支均存在站点规范等变的 Wilson 行列式单位截面，当且仅当 $I(R)$ 是偶数，其中
+$$
+ I(R)=\sum_n m_n\binom{n+2}{3}
+ \equiv\sum_{n\equiv1\!\!\!\pmod4}m_n\pmod2 .
+$$
+$\operatorname{Sym}^n V$ 的二次迹除以 $V$ 的二次迹为 $\frac12\sum_{k=0}^n(n-2k)^2=\binom{n+2}{3}$，故 $c_2(R)=I(R)c_2(V)$。因 $H^*(BSU(2);\mathbb Z)=\mathbb Z[c_2(V)]$，秩及 $c_2(V)$ 的系数决定普适复 $K$ 类模八次滤过的值。在偶性条件下，该类至六维骨架等于 $\operatorname{rank}R+\frac12 I(R)(2[V]-4)$。因 $V$ 为四元数型，此为虚实丛的复化。令 $L$ 至少为一且不小于所有出现的 $n$，由张量积差的逐项展开得 $S_R\le L S_V$。在 $S_V<1/(5L)$ 上应用紧参数行列式族比较，即得充分性。十六顶点的双重态重构保持四元数结构，因此给出 $SU(2)$ 联络。[同位旋反常的奇偶条件](https://arxiv.org/pdf/1910.11277) · [有限体积整数行列式比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301191917)
+
+奇性情形的普通复线丛障碍已能在单一规范轨道内出现。在空间四环面上，将 Hopf 线沿度一映射向 $S^4$ 拉回，取满足 $\int c_2(V_0)=1$ 的光滑四元数线 $V_0$。令 $\lambda$ 为 $Z=\mathbb{RP}^2$ 上的重言实线。外积 $\lambda\boxtimes V_0$ 为四元数丛，承载原有的空间联络。因 $BSp(1)$ 三连通，它在每个空间站点上限制为 $Z$ 上的平凡四元数线。取整体站点标架后，其输运成为真实链矩阵族。在 $\lambda$ 上局部选择单位向量，场就与同一条固定联络规范等价。换取相反单位向量仅引入规范中心的负号。因此所有场规范等价，格面缺陷均为 $O(N^{-2})$。
+
+在充分细的周期网格上，记固定场在 $\operatorname{Sym}^n V_0$ 中的 Wilson 正谱秩为 $r_n$。正物理质量端点的秩为偶数，而连续体指标的奇偶性为 $\binom{n+2}{3}$，故 $r_n$ 也有这一奇偶性。在 $Z$ 上的正谱丛是常正谱空间与 $\lambda_\mathbb C^{\otimes n}$ 的张量积。整条行列式等于 $\lambda_\mathbb C$ 的 $\sum_n m_n n r_n$ 次张量幂，其指数与 $I(R)$ 同奇偶。整数 Bockstein 将 $w_1(\lambda)$ 送到 $H^2(\mathbb{RP}^2;\mathbb Z)=\mathbb Z/2$ 的生成元 $c_1(\lambda_\mathbb C)$。因此 $I(R)$ 为奇数时，每个充分细的网格在该规范轨道上均有非平凡复行列式，规范中心稳定子也按 $-1$ 作用。[挠性族及阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301486309)
+
+含自由场的分支也具有这一挠性障碍，而在该分支上，每个点的稳定子均平凡地作用于行列式。取空间四元数线 $V_+,V_-$，其第二 Chern 数分别为 $+1,-1$，并在 $\mathbb{RP}^2\times T^4$ 上取 $\mathcal B=(\lambda\boxtimes V_+)\oplus(\mathbf1\boxtimes V_-)$。此四元数秩二丛的单位球纤维为 $S^7$，在六维底上存在单位截面。去掉它张成的平凡四元数线，得到一个真正的双重态 $\mathcal V$，满足 $\mathbf1_{\mathbb H}\oplus\mathcal V\simeq\mathcal B$。每个空间限制的 $c_2=0$，因此空间丛平凡。选择一条在某个基参数处平坦的竖直联络，并使此处的站点标架给出恒等链。每个充分细的格距下，所得紧族均位于弱场的真空分支。
+
+两个空间实指标分别为 $-1,+1$，第一项在参数空间上与 $\lambda$ 张量，去掉的平凡双重态指标为零。因此 $\operatorname{Ind}_{\mathbb R}D^+_{\mathcal V}=1-[\lambda]$，其复化的第一 Chern 类为 $\beta(w_1(\lambda))$。对任意同位旋，应用六维骨架上的恒等式 $[R]-\operatorname{rank}R=I(R)([V]-2)$，在同一族上得到 $I(R)\beta(w_1(\lambda))$。基本双重态的实 Wilson 行列式沿 $\pi_1(\mathbb{RP}^2)$ 的生成元还有 Kato 符号 $-1$。真空分支中每个场的各不可约正谱秩均取自由场的偶数值，故规范中心保持行列式。由基于同一点的方格及周期输运的共同中心化子，其余可能的稳定子为一个极大圆或整个 $SU(2)$。自旋荷共轭使相反环面权的秩相等，$SU(2)$ 本身也没有非平凡特征标。因此这里的全部点稳定子检验均通过，而奇 $I(R)$ 仍给出非平凡普通行列式线。[真空分支的挠性族与稳定子检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301531528)
+
 用三条链绕过一条边，可以从规范场本身构造参考测度。取第一轴长度为偶数的矩形周期格，沿用质量 $-1$ 的整代 Wilson 核和共同实自旋边界。保留第一方向的所有链及偶层出发的横向链。对奇层出发的横向链 $(x,j)$，令 $a=x-\hat 1$，取
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
