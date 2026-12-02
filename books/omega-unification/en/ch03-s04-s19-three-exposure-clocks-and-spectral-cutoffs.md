@@ -117,7 +117,7 @@ A two-slot correlation can test whether a four-slot phase contrast comes from sh
 
 ### How often do two channels draw different zero magnitudes? {#ou-random-gain-magnitude-mismatch}
 
-`ARGUED` In the equal-gain order experiment, let $X=|\Gamma_1|$ and $Y=|\Gamma_2|$ have any fixed joint law on strictly positive magnitudes. To recover the mismatch probability $p=\Pr(X\ne Y)$, draw the common gain $h$ independently of the pair with density $2(1-h/H)/H$ on $[0,H]$, where $H>0$. The calibrated population deficit gives $M_H=2\mathbb E_h\Delta(h)=\mathbb E[(\cos(hX)-\cos(hY))^2]$. Integrating $\cos(hz)$ against the gain density gives $F_H(z)=(\sin(Hz/2)/(Hz/2))^2$, with $F_H(0)=1$. Expanding the square, the gain average for a given pair is
+`ARGUED` In the equal-gain order experiment, let $X=|\Gamma_1|$ and $Y=|\Gamma_2|$ have any fixed joint law on strictly positive magnitudes. To recover the mismatch probability $p=\Pr(X\ne Y)$, draw the common gain $h$ independently of the pair with density $2(1-h/H)/H$ on $[0,H]$, where $H>0$. The calibrated population deficit gives $M_H=2\mathbb E_h\Delta(h)=\mathbb E[(\cos(hX)-\cos(hY))^2]$. The paired scan uses gains up to $H$. If single-channel readings supply the calibration, the terms $D_j(2h)$ require effective gains up to $2H$. Integrating $\cos(hz)$ against the gain density gives $F_H(z)=(\sin(Hz/2)/(Hz/2))^2$, with $F_H(0)=1$. Expanding the square, the gain average for a given pair is
 
 $$
 k_H(x,y)=1+\tfrac12 F_H(2x)+\tfrac12 F_H(2y)-F_H(x-y)-F_H(x+y).
