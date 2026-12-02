@@ -1,6 +1,6 @@
 # E.8.1.18.4 The two signed fitting heights at the pin {#sec-appe-round-k4-signed-pin}
 
-Set the shared edge gain and both endpoint frames to $1$. A page has four unit-quaternion centers $P,Q,S,T$, with the Euclidean dot product on $\mathbb R^4$. For unit private points $y,z$, the fitting height is the minimum of five scores.
+**Manual derivation.** Set the shared edge gain and both endpoint frames to $1$. A page has four unit-quaternion centers $P,Q,S,T$, with the Euclidean dot product on $\mathbb R^4$. For unit private points $y,z$, the fitting height is the minimum of five scores.
 
 $$
  y\cdot P,\qquad y\cdot Q,\qquad z\cdot S,\qquad z\cdot T,\qquad y\cdot z
