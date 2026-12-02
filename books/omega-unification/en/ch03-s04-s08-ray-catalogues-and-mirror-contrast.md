@@ -592,6 +592,75 @@ The displacement fixes the mean velocity vector on each half, with magnitude $rc
 
 For $\nu=1/3$ we have $r=3/5,\ q=4/5$. Now travel a full circle of diameter $d$ at constant speed, passing the start, its antipode and the start again at exactly the same three times. The required speed is $\pi r c/2$, giving $\tau/T=\sqrt{1-9\pi^2/100}\simeq0.33427$. At $\nu=1/2$ the rational upper bound is $3/5$, while completing this circle on time would require $2\pi c/5>c$. Interpreting equality as the reading of a particular clock therefore requires its path and speed protocol. The specified equatorial displacement and reunion event give the sharp bound above. [Reunion clocks on equal-length Taiji paths](#mirror-s-arc-reunion-gyroscope)
 
+<a id="mirror-s-arc-unmatched-clock-laws"></a>
+
+**Can unpaired arc spreads and clock rates test whether they describe the same routes?** `MODEL` Use the [proper-time bound for the three prescribed events](#mirror-s-arc-rational-equatorial-budget). Each trial has rational parameter $\nu$, relative midpoint displacement $r=2\nu/(1+\nu^2)$ and geometric ceiling $Q=\sqrt{1-r^2}$. Keep the distributions of the geometric ceiling and the proper-time ratio $B=\tau/T$ from the same population, discarding the record identifiers. If spread is measured by a disk area fraction, it is $r^2=1-Q^2$. A spectral detector of $B$ requires its constant rate for each trial to be calibrated to that trial’s $\tau/T$. Take the two marginal laws as inputs. Allow piecewise causal trajectories in flat spacetime with ideal instantaneous turns, constrained by the three events. [Recovering a clock-rate law from all-delay zero readings](ch03-s04-s09-s01-prime-jump-calibration.md#jump-all-delay-clock-law)
+
+`ARGUED` Write $F_X(x)=\Pr(X\le x)$. Among all pairings with these marginals, the smallest fraction violating $B\le Q$ is
+$$
+p_*=\sup_x [F_Q(x)-F_B(x)]_+.
+$$
+At each threshold, $\Pr(Q\le x<B)$ is at least $F_Q(x)-F_B(x)$. Conversely, take $U$ uniform on $(0,1)$ and set $B=F_B^{-1}(U)$ and $Q=F_Q^{-1}((U+p_*)\bmod 1)$, using left quantiles and ignoring null endpoints. For $0<U<1-p_*$, the inequality $F_B\ge F_Q-p_*$ gives $B\le Q$. Thus $p_*=0$ is exactly the criterion for a compatible pairing. It also suffices for geometric realization. Given $0\le B\le Q$, let $a=\sqrt{1-B^2}\ge r$. During the outward half, use velocities $+ac,-ac$ along the displacement axis for fractions $(1+r/a)/2,(1-r/a)/2$ of that half, then retrace the route in reverse. The three events are attained at constant speed magnitude. Stay at rest if $a=0$. For $B=0$ use piecewise light rays and their vanishing proper time. A prescribed circular guide or a bound on acceleration can further restrict feasibility. [Minimum disagreement probability for stochastic order, del Barrio et al.](https://arxiv.org/abs/1804.02905)
+
+`ARGUED` Along each feasible trajectory let $w=\boldsymbol v/c$, $f=\sqrt{1-|w|^2}$ and let $\mu$ be the mean of $w$ on the current half. Write $\langle\cdot\rangle_t$ for the average over the full laboratory duration. Since $|\mu|=r$ on both halves and $\langle f\rangle_t=B$, expanding the squares gives
+$$
+\left\langle|w-\mu|^2\right\rangle_t+\operatorname{Var}_t(f)=Q^2-B^2.
+$$
+Thus the two unpaired second moments give the population mean of the sum of the two dispersions as $\mathbb E Q^2-\mathbb E B^2$. In a feasible population it vanishes exactly when almost every trajectory has constant velocity vector on each half, up to zero time. The constant-speed construction above puts the entire difference into the first term. The outgoing azimuth remains free. [Scalar speed variance at fixed path length](#mirror-s-arc-proper-speed-budget)
+
+`CERT` Take $\nu=1/2,1/3$ with equal weights, giving ceilings $Q=3/5,4/5$. If the two equally weighted readings are $B=1/2,17/20$, the mean test passes with $\mathbb EB=27/40<7/10=\mathbb EQ$. So does the second-moment test, since $\mathbb EB^2=389/800<1/2=\mathbb EQ^2$. Yet the threshold $x=4/5$ gives $p_*=1/2$, so at least half the records violate the three-event geometry. Changing $17/20$ to $3/4$ gives $p_*=0$ and a mean combined dispersion of exactly $1/2-13/32=3/32$.
+
+<a id="mirror-s-arc-sharp-velocity-dispersion"></a>
+
+**How much velocity variation does a paired clock record require?** `MODEL / ARGUED` In the [three-event variance identity](#mirror-s-arc-unmatched-clock-laws), fix the relative midpoint displacement $r$ and the measured proper-time ratio $B$, with $r^2+B^2\le1$. Write $V=\langle|w-\mu|^2\rangle_t$ for the dispersion of the velocity vector about its mean on each half. For $B>0$ put $k=\min\{1,(1-r)/B\}$ and $g(y)=2y/(1+y^2)$. With piecewise light rays and ideal turns allowed, the exact range is
+$$
+1-r^2-Bg(k)\le V\le1-r^2-B^2.
+$$
+When $B=0$ the only value is $V=1-r^2$. For the lower bound reweight laboratory time by $f/B$, where $f=\sqrt{1-|w|^2}$. Set $y=f/(1+|w|)\in[0,1]$, so $g(y)=f$ and $fy=1-|w|$. The reweighted mean of $y$ is $(1-\langle|w|\rangle_t)/B\le k$, since the mean velocity on each half has magnitude $r$. The function $g$ is increasing and concave on $[0,1]$, hence $\langle f^2\rangle_t/B\le g(k)$. Substituting in $V=1-r^2-\langle f^2\rangle_t$ gives the lower bound. The upper bound follows from $\langle f^2\rangle_t\ge B^2$.
+
+Constant speed magnitude with timed reversals realizes the upper endpoint. For the lower endpoint when $k<1$, spend a fraction $B/g(k)$ of each half moving at relative speed $(1-k^2)/(1+k^2)$ and the rest following a light ray in the same direction. Reverse the direction for the return half. The condition $B^2\le1-r^2$ gives $B/g(k)\le1$. When $k=1$, spend fraction $B$ at rest and fractions $(1-B+r)/2,(1-B-r)/2$ on forward and backward rays relative to each half's displacement. Both fractions are nonnegative. Each construction gives the prescribed half-displacements and total proper time. Rescale and concatenate the two endpoint schedules in each half in any fixed proportion to reach every intermediate value. Light rays contribute zero proper time. A material clock with a speed cap below $c$ still satisfies the lower bound, with attainability depending on the cap.
+
+`CERT` The rational parameter $\nu=1/3$ gives $r=3/5$. If the clock reads $B=2/3$, then $k=3/5$, $g(k)=15/17$ and $22/425\le V\le44/225$. The lower-endpoint route spends $34/45$ of each half moving at $8c/17$ and the remaining $11/45$ on a forward light ray. The two routes share all three events and the proper time between adjacent events, although their velocity dispersions differ.
+
+<a id="mirror-s-arc-unpaired-clock-confidence"></a>
+
+**How reliably do unequal samples detect incompatibility when the clocks have measurement error?** `MODEL` Let $Q$ be the displacement ceiling, $B$ the proper-time ratio and $p_*=\sup_x[F_Q(x)-F_B(x)]_+$ the minimum fraction of violations over all pairings. Fix the sample sizes $m,n$ in advance. The $m$ true geometric observations are independent and identically distributed within their sample, as are the $n$ true clock observations within theirs. The samples may depend on one another. Each record supplies a deterministic enclosure $[Q^-,Q^+]$ or $[B^-,B^+]$ for its true value. An interval $[r^-,r^+]\subset[0,1]$ for relative displacement gives $Q^-=\sqrt{1-(r^+)^2}$ and $Q^+=\sqrt{1-(r^-)^2}$. For nonnegative intervals $[\tau^-,\tau^+]$ and $[T^-,T^+]$ on proper and laboratory durations, with $T^->0$, intersect $[\tau^-/T^+,\tau^+/T^-]$ with $[0,1]$ to get the clock enclosure. [Geometric feasibility without pairing](#mirror-s-arc-unmatched-clock-laws)
+
+`ARGUED` Let $\widehat F$ denote the empirical distribution function of the indicated endpoints, assigning weight $1/m$ or $1/n$ to each record in its own sample. For $0<\alpha<1$, compute
+$$
+D_-=\sup_x[\widehat F_{Q^+}(x)-\widehat F_{B^-}(x)]_+,\qquad
+D_+=\sup_x[\widehat F_{Q^-}(x)-\widehat F_{B^+}(x)]_+,\qquad
+E=\sqrt{\frac{\log(4/\alpha)}{2m}}+\sqrt{\frac{\log(4/\alpha)}{2n}}.
+$$
+Both suprema can be computed by scanning the distinct interval endpoints. With probability at least $1-\alpha$,
+$$
+\max(0,D_--E)\le p_*\le\min(1,D_++E).
+$$
+The endpoint distributions bracket the latent empirical distributions. The two-sided Dvoretzky–Kiefer–Wolfowitz inequality on each latent sample gives failure probability at most $\alpha/2$ per sample. A union bound yields the stated interval. Rejecting $p_*=0$ when $D_->E$ has false-rejection probability at most $\alpha$, even for a threshold chosen after observing the data. If $u_Q,u_B$ bound the respective interval widths in advance, the condition $\sup_x[F_Q(x-u_Q)-F_B(x+u_B)]>2E$ gives detection probability at least $1-\alpha$. Indeed $Q^+\le Q+u_Q$ and $B^-\ge B-u_B$, so $D_-$ falls at most $E$ below this population supremum on the same event. [Massart’s two-sided empirical distribution bound](https://doi.org/10.1214/aop/1176990746)
+
+`CERT` Give each ceiling $Q=3/5,4/5$ equal weight and each ratio $B=1/2,17/20$ equal weight. Allow absolute measurement errors of at most $0.01$ and report intervals of half-width $0.01$ about each reading. Each interval has width at most $0.02$. At $x=0.825$ the difference $F_Q(0.805)-F_B(0.845)=1/2$. For $m=800,n=200,\alpha=0.05$, one has $E<0.157$, satisfying the detection criterion. If each realized sample contains equal counts at its two respective levels, then $D_-=1/2$ for any allowed measurement errors, and the reported $95\%$ confidence lower bound exceeds $0.343$. Conversely, at fixed $Q=0.80$, constant true clock ratios $0.79$ and $0.81$ can both produce the reading $0.80$ on every trial. Their minimum violation fractions are zero and one. Repetition at this precision cannot distinguish them.
+
+<a id="mirror-s-arc-three-preparation-measures"></a>
+
+**Does a common arrival time determine the clock-rate distribution an observer reads?** `MODEL` In the three-event experiment, use routes with constant velocity on each half. All routes reunite at laboratory time $T$, with clock ratio $X=\tau/T=(1-\nu^2)/(1+\nu^2)$ and relative midpoint displacement $r=2\nu/(1+\nu^2)$. For other routes $X$ gives a ceiling on the proper-time ratio. On the continuous completion $[0,1]$ of the rational parameters $\nu$, use $(r\cos\phi,r\sin\phi,X)$ as coordinates on the upper unit hemisphere. Draw one route per trial with an independent uniform azimuth $\phi$. Consider uniform sampling with respect to length in the parameter interval, area of the projected equatorial disk, or surface area of the hemisphere. [Three-event proper-time bound](#mirror-s-arc-rational-equatorial-budget)
+
+`ARGUED` Write $F(x)=\Pr(X\le x)$. The first row follows from $\nu=\sqrt{(1-X)/(1+X)}$. The disk gives $\Pr(r\le a)=a^2$, and the hemisphere has area element $|dX|\,d\phi$, giving the next two rows. The means follow by integrating $1-F(x)$ over $[0,1]$.
+
+| Preparation measure | $F(x)$ for $0\le x\le1$ | $\Pr(X\le3/5)$ | $\Pr(X\le4/5)$ | $\mathbb E X$ |
+|---|---:|---:|---:|---:|
+| Parameter interval length | $1-\sqrt{(1-x)/(1+x)}$ | $1/2$ | $2/3$ | $\pi/2-1$ |
+| Projected disk area | $x^2$ | $9/25$ | $16/25$ | $2/3$ |
+| Hemisphere surface area | $x$ | $3/5$ | $4/5$ | $1/2$ |
+
+Mix the three preparations with classical probabilities $u,d,1-u-d$, and denote the measured fractions at the two thresholds by $P_1,P_2$. Then
+$$
+\binom{P_1-3/5}{P_2-4/5}
+=\begin{pmatrix}-1/10&-6/25\\-2/15&-4/25\end{pmatrix}\binom{u}{d}.
+$$
+The determinant is $-2/125$, so the two fractions identify the mixture within this three-preparation family. The inferred weights are nonnegative and sum to one exactly when the observation lies in the closed triangle spanned by the three probability pairs in the table. These weights describe route selection on repeated trials. A prediction for coherent recombination additionally requires complex route amplitudes, propagation phases, and the recombiner.
+
+`CERT` Finitely many rational clock ratios reproduce both threshold fractions exactly. Divide $[0,1]$ into $m$ equal cells with $6\mid m$, choosing the left endpoint of each cell as its rational preparation parameter. For the three rows respectively, assign the cell the increment of $v$, $r(v)^2$ or $1-X(v)$ between its endpoints. These rational weights are nonnegative and sum to one. Both thresholds are grid points in parameter space, at $\nu=1/2,1/3$, so this assignment preserves the mass on each side. Since $|X'(\nu)|=4\nu/(1+\nu^2)^2\le2$, each rounded reading moves by at most $2/m$. Thus the finite mean converges to its value in the table with the same bound. Clock readings are independent of azimuth, so finitely many equally weighted azimuths suffice to reproduce the same threshold statistics.
+
 <a id="mirror-s-arc-observer-window-lune"></a>
 
 **Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?** `MODEL` At $\nu=1/2$ the [rational budget](#mirror-s-arc-rational-equatorial-budget) gives the unit vector $u=(3/5,4/5)$. Use the line spanned by a unit vector $m$ as a Euclidean memory window and record the squared projection $|\langle u,m\rangle|^2$ and the squared orthogonal remainder. The window $m=(1,0)$ gives $(9/25,16/25)$, while $m=(4/5,3/5)$ gives $(576/625,49/625)$. Both pairs sum to one. Rotating this readout leaves the proper time of the same worldline unchanged. A clock interpretation of the projection calls for a physical calibration such as the preceding protocol.
@@ -599,6 +668,19 @@ For $\nu=1/3$ we have $r=3/5,\ q=4/5$. Now travel a full circle of diameter $d$ 
 `ARGUED` In a separate angular experiment, take the north pole $p$ of the unit Bloch sphere and equatorial points $a=(1,0,0)$ and $b=(\cos\phi,\sin\phi,0)$. For $-\pi<\phi<\pi$ their real Gram determinant is $\sin^2\phi$. With $P_s=(I+s\cdot\sigma)/2$, the ordered Bargmann product $\operatorname{tr}(P_pP_aP_b)=(1+\cos\phi+i\sin\phi)/4$ has argument $\phi/2$. Travel north to south on the meridian through $a$ and return north through $b$. The oriented solid angle of this two-meridian lune is $2\phi$, giving Berry phase $-\phi$ modulo $2\pi$ for adiabatic transport of the positive eigenstate aligned with its field. At $\phi=\pm\pi/2$ both real Gram determinants equal one, yet the two oriented lune phases have opposite signs. The Bargmann product above compares three projectors, while the closed lune follows two meridians through distinct equatorial points. [Berry's original paper](https://doi.org/10.1098/rspa.1984.0023)
 
 For two equal-amplitude arms coupled to normalized marker states $m_1,m_2$, put $d=\langle m_1|m_2\rangle$ and include a tunable reference in the relative phase $\Delta$. A balanced recombiner gives port probabilities $(1\pm\operatorname{Re}(d e^{i\Delta}))/2$. Ignoring orthogonal markers gives half the counts at either port. Identical markers permit a full fringe scan. Removing the final recombiner makes the detectors read the separate arm populations, also one half each at balanced input. Choosing a readout basis, recording an arm and selecting the first executable gate in a classical rule list are independently specifiable operations. [Experimental realization of Wheeler's delayed choice](https://arxiv.org/abs/quant-ph/0610241)
+
+<a id="mirror-s-arc-stationary-meridian-pin"></a>
+
+**Do a common arrival time and stationary action select a unique meridian?** `MODEL` Take the unit sphere, a fixed duration $T>0$, moment of inertia $I>0$, and action $S[n]=(I/2)\int_0^T|\dot n|^2dt$. For a north-to-south traversal put $a=m\pi/T$ with $m$ a positive odd integer. At each azimuth $\phi$ the great-circle path $n_\phi(t)=(\sin(at)\cos\phi,\sin(at)\sin\phi,\cos(at))$ satisfies $\ddot n_\phi=-a^2 n_\phi$. Its first action variation vanishes for tangent variations with fixed endpoints. Its action is $S_m=I m^2\pi^2/(2T)$. All azimuths have the same action at fixed $m$. The same arrival time also admits a stationary $m=3$ path with nine times the shortest-arc action.
+
+`ARGUED` Set $e_\phi=(-\sin\phi,\cos\phi,0)$. For $f(0)=f(T)=0$ take the transverse spherical perturbation $n_\epsilon=\cos(\epsilon f)n_\phi+\sin(\epsilon f)e_\phi$. Direct differentiation gives $|\dot n_\epsilon|^2=a^2\cos^2(\epsilon f)+\epsilon^2\dot f^2$. The second variation and its eigenvalues for the sine modes $f_k(t)=\sin(k\pi t/T)$ are
+$$
+S''(0)=I\int_0^T(\dot f^2-a^2f^2)\,dt,\qquad
+\lambda_k=I\pi^2(k^2-m^2)/T^2,\quad k=1,2,\ldots .
+$$
+On the shortest arc, $m=1$, changing the azimuth produces the nonzero Jacobi field $\partial_\phi n_\phi=\sin(\pi t/T)e_\phi$ with eigenvalue zero. Every meridian crosses the equator at $T/2$, so recording only whether the equator was reached preserves this degeneracy. Prescribing one particular equatorial point at $T/2$ imposes $f(T/2)=0$. Expanding in Dirichlet sine modes on each half raises the lowest transverse eigenvalue to $3I\pi^2/T^2$. On the $m=3$ path, the $k=2$ mode still obeys the midpoint constraint and has eigenvalue $-5I\pi^2/T^2$. This perturbation lowers the action while preserving all three events. [Second variation of geodesic energy, §3.5](https://loeh.app.uni-regensburg.de/teaching/diffgeo_ws2021/lecture_notes.pdf)
+
+Coherently summing stationary paths requires an azimuthal integration measure, path amplitudes and a detector model. Transporting a spin eigenstate aligned with the Bloch-sphere direction adds a geometric phase for the lune enclosed by two meridians under that spin-transport protocol. [Meridian lune, Berry phase and recombination](#mirror-s-arc-observer-window-lune)
 
 <a id="mirror-s-arc-unread-cut"></a>
 
