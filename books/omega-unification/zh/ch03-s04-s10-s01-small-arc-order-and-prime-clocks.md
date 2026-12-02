@@ -250,6 +250,14 @@ $$
 
 `MODEL / ARGUED` 若规定一条原始整数转轴 $w$，两族二次参数可在同一转轴上将每个实转角逼近到 $O_w(T^{-2/3})$。一个素数处的二次非剩余条件使两族不会同时给出同一有限有理斜率。若 $|w|=m$ 为整数，则充分大 $T$ 下最大的转角空隙恰为 $2\arctan(m/A_T)\sim2m/T$。其中 $A_T$ 是不超过 $\sqrt{T^2-m^2}$、且与 $m$ 的所有高斯惰性素因子互素的最大整数；有一条最大的空弧紧邻恒等旋转。[两族参数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331019334) · [整数长度轴的空弧](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330982550)
 
+## 哪种素数限制会改变几乎每个旋转可达到的精度？ {#ou-native-prime-metric-threshold}
+
+`MODEL / ARGUED` 固定同一个实旋转目标，用旋转角测量误差，允许使用哪些门会改变可达到的精度。以原始整四元数表示有理旋转，整体反号视为同一表示，记其欧氏长度为 $H$。对 Haar 测度下几乎每个目标，无穷多个原生旋转达到误差 $<H^{-4/3}(\log H)^{-a}$ 的充要条件是 $a\le 1/6$。允许全部有理旋转时，临界条件是 $a\le 1/3$。取 $a=1/4$，同一个典型目标有无穷多个达到精度的有理逼近，其中只有有限多个来自原生门。原生门要求旋子的平方范数没有 $3\bmod 4$ 素因子。这组素数共同决定每个高度可用的方向数。 [素数剩余类与临界指数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331510180)
+
+## 怎样判定收缩观测球中有无穷多次命中？ {#ou-native-monotone-ball-law}
+
+`MODEL / ARGUED` 设目标误差半径 $\psi(h)$ 单调不增且趋于零。若禁用的奇素数在有限个例外以外构成固定模数的一组既约剩余类，占全部既约类的比例为 $\delta<1$，则判据为 $\sum_{h\ge2}h^3\psi(h)^3/(\log h)^\delta$。级数发散时，无穷多次命中的目标占全部 Haar 测度，收敛时其测度为零。原生群对应 $\delta=1/2$，所有有理旋转对应 $\delta=0$。每个二进高度壳内的中心数与 $H^4/(\log H)^\delta$ 同阶。对两个高度同时作上界筛，可控制造成观测球重叠的中心对数。与壳计数及旋转平移不变性相结合，这给出级数发散时的结论，并允许半径跳降。对 $0<s<3$，把判据中的 $\psi(h)^3$ 换成 $\psi(h)^s$，则发散和收敛分别对应每个非空球内的 Hausdorff $s$ 维测度为无穷和零。上述判据描述随高度增长反复逼近的目标。要在指定的有限高度控制所有目标的最大误差，另需覆盖估计。 [原生旋转对估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331501357) · [单调逼近定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331505749) · [素数剩余类对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331510180)
+
 ## 固定有理平面与旋转轴上的原生方向怎样分布？ {#ou-native-fixed-plane-counts}
 
 `MODEL / ARGUED` 固定原始整数法向 $w$。绕 $w$ 的原生旋转与垂直平面 $w^\perp$ 中的原生半周转轴，两类计数都取决于 $|w|$ 的算术性质。若 $|w|=m$ 为整数，任一类在原始欧氏高度 $T$ 以内的数目均渐近于 $\pi T^2/(2m\zeta(2))\prod_{p\mid m,\ p\equiv3(4)}p/(p+1)$。若 $|w|$ 非整数，各类计数均渐近于 $K_L T^2/\sqrt{\log T}$，每个格子都有正的主项常数。两种情形下，固定方向弧占有的份额都趋于它的弧长比例。在非平方情形，平方长度可写为虚二次域 $\mathbb Q(\sqrt{-w\cdot w})$ 的范数乘以一个固定系数。在有限多个素数以外，一个有理素数须在该域与 $\mathbb Q(i)$ 内同时分裂，原始理想才可选取其上的一个素理想。有限射线类编码其余同余条件，角度 Hecke 特征给出各弧的份额。逐点固定 $(1,1,0)$ 轴的旋转，其常数为 $\sqrt{\pi\log(1+\sqrt2)}/(4\zeta(2))$，高度 $T=100$ 以内恰有 $1128$ 个。[固定格与角度分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330793764) · [对角轴](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330642587)
