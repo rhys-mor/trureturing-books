@@ -386,7 +386,11 @@ $$
 用整系数生成元 $x_0,x_1,x_2,x_3$ 定向空间环面，置 $\alpha=x_0x_1+x_2x_3$，则其平方的积分为二。存在秩三和秩二的特殊酉丛 $C,V$，在两个基点切片上取定平凡化，并对某个正整数 $M$ 满足
 
 $$
- c_2(C)=0,\qquad c_2(V)=M h\alpha,\qquad c_3(C)=-M^2h^2\alpha
+\begin{gathered}
+c_2(C)=0, \\
+c_2(V)=M h\alpha, \\
+c_3(C)=-M^2h^2\alpha
+\end{gathered}
 $$
 
 事实上，$\mathbb{CP}^D\wedge T^4$ 单连通且整系数同调自由，正次数上同调以 $h^ix_I$ 为基，其中 $i\ge1$、$I$ 非空。$BSU(3)\times BSU(2)$ 的特征映射 $(c_2(C),c_2(V),c_3(C))$ 到 $K(\mathbb Z,4)^2\times K(\mathbb Z,6)$ 是有理同伦等价。由 $SU(2)\to SU(3)\to S^5$ 得有理同伦群的秩，四元数 Hopf 丛与 $S^6$ 的八元数概复切丛检测相应生成元。因此各有限维提升阶段的障碍系数群均有限。射影空间的保基点映射 $[z_i]\mapsto[z_i^e]$ 将 $h$ 送至 $eh$；将它与空间恒等映射作缩并积，便消去系数群指数为 $e$ 的全部正次数上同调。在 Postnikov 塔的各级依次预合成这样的映射，有限步后即可提升三元组 $(0,h\alpha,-h^2\alpha)$。将各步在 $h$ 上的倍数相乘即得式中的 $M$。从缩并积拉回，在站点特殊酉标架中对光滑联络采样，取它在参数基点的空间切片为平坦联络，所得族经过自由场且表示中的格面误差为 $O(N^{-2})$。
@@ -394,8 +398,10 @@ $$
 在表示环中 $W=2C+V+C^*V+1$。记 $c=c_2(V)$、$d=c_3(C)$。由 $\alpha^3=0$，$c,d$ 的一切三因子乘积为零。色根满足 $z^3=d$，弱根满足 $z^2=-c$，故 $\operatorname{ch}(W)$ 中空间次数为四的部分是 $c^2/3+cd/2+d^2/60$。其负值在空间环面上的积分给出 Wilson 正谱丛的正次 Chern 特征。利用 $\log c=\sum_{j\ge1}(-1)^{j-1}(j-1)!\operatorname{ch}_j$，在 $\mathbb Q[h]/(h^{D+1})$ 中得到
 
 $$
- \operatorname{ch}(\mathcal P_W)_{>0}=-\frac{2M^2}{3}h^2+M^3h^3-\frac{M^4}{30}h^4,\qquad
- c(\mathcal P_W)=\exp\!\left(\frac{2M^2}{3}h^2+2M^3h^3+\frac{M^4}{5}h^4\right).
+\begin{gathered}
+\operatorname{ch}(\mathcal P_W)_{>0}=-\frac{2M^2}{3}h^2+M^3h^3-\frac{M^4}{30}h^4, \\
+c(\mathcal P_W)=\exp\!\left(\frac{2M^2}{3}h^2+2M^3h^3+\frac{M^4}{5}h^4\right).
+\end{gathered}
 $$
 
 每个整数 $j\ge2$ 都是若干个二和三之和，因此该指数式从二阶到 $D$ 阶的每个系数均为正。由整系数上同调，这些系数都是整数。普通有理 Chern 特征在十阶以上消失，而总 Chern 类的非零阶数没有与体积无关的上界。[射影空间参数族与总 Chern 类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302029994)
@@ -405,8 +411,11 @@ $$
 为证上界，取 $u=c_1(C)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$，权重分别为 $1,2,2,3$。对 $\operatorname{ch}_{j+2}(W)$ 有贡献的单项式权重至少为七，故至少有三个因子。在普通族上每个因子的空间次数为正。若有四因子，每个都贡献一个空间一次类，且由权重界至少两个属于 $b,c,d$。若有三因子，含 $u$ 且权重至少为七的唯一可能是 $ud^2$。它的系数为零，因为对五个根作二项式展开并用 Newton 恒等式可得
 
 $$
- \operatorname{ch}_7(W)=-\frac{e_2 e_5}{24}
- =-\frac{(b+c-u^2)dc}{24},\qquad e_i=c_i(E).
+\begin{gathered}
+\operatorname{ch}_7(W)=-\frac{e_2 e_5}{24}
+ =-\frac{(b+c-u^2)dc}{24}, \\
+e_i=c_i(E).
+\end{gathered}
 $$
 
 因此有贡献的三因子必须都属于 $b,c,d$，其空间次数是 $1,1,2$ 的一个排列。积分后的每一项都至少包含十二个奇次参数类中的两个，这十二个类是 $b,c,d$ 中 $x_0,\ldots,x_3$ 的系数。从这组中取十三个因子必重复某个奇次生成元，乘积为零。取 $I$ 中七个因子已至少给出十四个这样的因子。
@@ -414,7 +423,11 @@ $$
 为达到该界，令 $Z=(S^3)^8\times(S^5)^4\times\mathbb{CP}^8$。记 $a_i,b'_i,t_i$ 为三组各四个球面生成元，次数分别为 $3,3,5$，取射影空间生成元 $h$ 及 $\alpha=x_0x_1+x_2x_3$。指定
 
 $$
- A=\sum_i a_ix_i+h\alpha,\quad B=\sum_i b'_ix_i+h\alpha,\quad D_0=\sum_i t_ix_i+h^2\alpha .
+\begin{gathered}
+A=\sum_i a_ix_i+h\alpha, \\
+B=\sum_i b'_ix_i+h\alpha, \\
+D_0=\sum_i t_ix_i+h^2\alpha .
+\end{gathered}
 $$
 
 对某个 $M>0$，$Z\times T^4$ 上的实际 $SU(3)\times SU(2)$ 丛实现 $u=0$、$c=MA$、$b+c=MB$、$d=M^2D_0$。在 $Z\wedge T^4$ 上对特征类 $(B-A,A,D_0)$ 逐级作有限 Postnikov 提升。若一级的系数群指数为 $e$，在各三维球面预合成次数 $e$ 的自映射，在各五维球面取次数 $e^2$，并在射影空间取 $h\mapsto eh$。该自映射在缩并积上消去相应系数的全部正次上同调。将各级的指数相乘即得 $M$。两个基点切片的平凡化给出相容的站点标架，可取经过自由场的真实联络采样。网格充分细时，由紧参数指标比较得 $\operatorname{ch}_5(\mathcal P_W)=M^4\int_{T^4}ABD_0/24$。
@@ -422,9 +435,11 @@ $$
 置 $J_{ij}=\int_{T^4}x_ix_j\alpha$，则 $J$ 有两对标准辛基。外二次式 $\int ABD_0$ 在十二个奇次生成元上的矩阵至多差一个整体符号等于 $Q\otimes J$，其中
 
 $$
- Q=\begin{pmatrix}0&h^2&h\\ h^2&0&h\\h&h&0\end{pmatrix},\qquad
- \det Q=2h^4,\qquad
- \left|\int_Z\operatorname{ch}_5(\mathcal P_W)^6\right|=4\cdot6!\left(\frac{M^4}{24}\right)^6 .
+\begin{gathered}
+Q=\begin{pmatrix}0&h^2&h\\ h^2&0&h\\h&h&0\end{pmatrix}, \\
+\det Q=2h^4, \\
+\left|\int_Z\operatorname{ch}_5(\mathcal P_W)^6\right|=4\cdot6!\left(\frac{M^4}{24}\right)^6 .
+\end{gathered}
 $$
 
 事实上，该斜对称矩阵在 $\mathbb Q[h]$ 上的行列式为 $16h^{16}$，故其 Pfaffian 为 $\pm4h^8$，在 $\mathbb{CP}^8$ 上仍非零。外二次式的六次幂用尽全部十二个球面生成元。[统一幂零指数与达到该界的族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302106974)
@@ -446,8 +461,10 @@ $$
 `ARGUED` **整系数 Chern 类全部消失时的任意有限稳定阶。** 对每个 $n\ge2$，周期真空分支上都存在一个普通光滑透镜空间族，规范场仅取值于弱 $SU(2)$ 子群，而整代质量 $-1$ 的 Wilson 正谱丛满足
 
 $$
- c(\mathcal P_W)=1,\qquad
- \operatorname{ord}_{\widetilde K^0}([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=n .
+\begin{gathered}
+c(\mathcal P_W)=1, \\
+\operatorname{ord}_{\widetilde K^0}([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=n .
+\end{gathered}
 $$
 
 固定这个紧族的光滑数据后，结论在每个充分细的网格上成立。
@@ -457,8 +474,11 @@ $$
 拉回到 $\mathcal O(1)^{\otimes q}$ 的单位圆丛，即透镜空间 $L^{2D+1}(q)$。普通上同调与复 $K$ 理论的 Gysin 正合列给出，对 $1\le j\le D$ 有
 
 $$
- H^{2j}(L^{2D+1}(q);\mathbb Z)=(\mathbb Z/q)h^j,\qquad
- K^0(L^{2D+1}(q))=\mathbb Z[a]/(a^{D+1},g_q),\qquad g_q=(1+a)^q-1 .
+\begin{gathered}
+H^{2j}(L^{2D+1}(q);\mathbb Z)=(\mathbb Z/q)h^j, \\
+K^0(L^{2D+1}(q))=\mathbb Z[a]/(a^{D+1},g_q), \\
+g_q=(1+a)^q-1 .
+\end{gathered}
 $$
 
 射影空间上的总 Chern 类为 $\exp(tq h^2)$。取 $D!\mid q$，每个正次系数都是 $q$ 的倍数，故拉回后消失。为算稳定阶，由于 $g_q=qa+O(a^2)$，给定整系数分子，除以 $g_q$ 后至 $D-1$ 次有唯一的有理商。这个商的系数全为整数，当且仅当分子模 $a^{D+1}$ 属于关系理想。利用 $z/(e^z-1)=1+\sum_{r\ge1}\beta_rz^r$，可得
@@ -472,8 +492,10 @@ $$
 `ARGUED` **稳定阶的检测。** 透镜空间约化 $K$ 群上的一个加性特征标能检测这个有限阶。各 $H/i$ 的最大公因数为一，故可取整数 $b_i$ 满足 $\sum_{i=1}^{D-1}b_i(-1)^{i-1}H/i=1$。对常数项为零的整系数多项式 $f$，置
 
 $$
- \Phi([f])=-\sum_{i=1}^{D-1} b_i[a^i]\frac{f(a)}{g_q(a)}\pmod{\mathbb Z},\qquad
- \Phi([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=\frac1n\pmod{\mathbb Z}.
+\begin{gathered}
+\Phi([f])=-\sum_{i=1}^{D-1} b_i[a^i]\frac{f(a)}{g_q(a)}\pmod{\mathbb Z}, \\
+\Phi([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=\frac1n\pmod{\mathbb Z}.
+\end{gathered}
 $$
 
 加上 $g_q$ 的整系数多项式倍数只使商改变整数系数，故 $\Phi$ 定义良好。由 $f/g_q$ 至 $D-1$ 次模整系数等于 $-t\ell$ 可得其值。真空分支上的正谱秩为 $r=30N^4$。$N$ 充分大时，$2r\ge2D+1$，右边是透镜底空间的维数。球面纤维 $U(k+1)/U(k)=S^{2k+1}$ 保证在维数至多为 $2k$ 的底空间上秩 $k$ 丛的稳定化为单射。因此，对 $s\ge1$，这个正谱丛的 $s$ 个副本存在普通全局光滑酉标架，当且仅当 $n\mid s$。[挠特征标与具有全局标架的精确副本数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302288329)
@@ -483,16 +505,20 @@ $$
 `ARGUED` **普通真空分支上全部有理特征恒等式的检验。** 取两个定义块的特征类 $g=u,b,c,d_3$，其上同调次数为 $2,4,4,6$，其中 $d_3=c_3(C)$。对每个非空轴集 $I\subset\{0,1,2,3\}$，若 $|I|<\deg g$，引入次数为 $\deg g-|I|$ 的 $y_{g,I}$。令 $R$ 为由这十九个偶次、二十八个奇次生成元生成的自由分次交换有理代数。用空间外代数生成元 $x_i$ 及其有序乘积 $x_I$ 写出
 
 $$
- \bar g=\sum_I y_{g,I}x_I,\qquad
- \sum_{k=0}^5 e_k s^k=(1+\bar u s+\bar b s^2+\bar d_3 s^3)(1-\bar u s+\bar c s^2).
+\begin{gathered}
+\bar g=\sum_I y_{g,I}x_I, \\
+\sum_{k=0}^5 e_k s^k=(1+\bar u s+\bar b s^2+\bar d_3 s^3)(1-\bar u s+\bar c s^2).
+\end{gathered}
 $$
 
 取 $p_0=5$，用 Newton 恒等式算五个根的幂和 $p_m$。合并 $E$ 及其二次外幂的对偶给出
 
 $$
- T_m=\frac1{m!}\left[p_m+\frac{(-1)^m}{2}
- \left(\sum_{k=0}^m\binom mk p_kp_{m-k}-2^mp_m\right)\right],\qquad
- F_j=-[x_0x_1x_2x_3]T_{j+2}.
+\begin{gathered}
+T_m=\frac1{m!}\left[p_m+\frac{(-1)^m}{2}
+ \left(\sum_{k=0}^m\binom mk p_kp_{m-k}-2^mp_m\right)\right], \\
+F_j=-[x_0x_1x_2x_3]T_{j+2}.
+\end{gathered}
 $$
 
 提取系数前按分次符号将空间类移到右侧。对正次 Chern 特征的任意有理多项式 $P$，它在每个有限体积的每个普通弱场真空族上消失，当且仅当 $R$ 中 $P(F_1,F_2,\ldots)=0$。可预置 $F_1=0$，以及 $j>10$ 时 $F_j=0$。对任一实际族，由于站点标架固定，重构特征类中空间次数为零的项消失；由到自由场的路径，纯空间项也消失。余下的混合系数给出从 $R$ 出发的同态。Wilson 指标中的负空间积分将 $F_j$ 送到 $\operatorname{ch}_j(\mathcal P_W)$。

@@ -386,7 +386,11 @@ The construction proves existence of the multiplier and of a sufficiently fine s
 Orient the spatial torus by its integral generators $x_0,x_1,x_2,x_3$ and put $\alpha=x_0x_1+x_2x_3$. Its square integrates to two. There exist special unitary bundles $C,V$ of ranks three and two trivialized on the two base-point slices with
 
 $$
- c_2(C)=0,\qquad c_2(V)=M h\alpha,\qquad c_3(C)=-M^2h^2\alpha
+\begin{gathered}
+c_2(C)=0, \\
+c_2(V)=M h\alpha, \\
+c_3(C)=-M^2h^2\alpha
+\end{gathered}
 $$
 
 for a positive integer $M$. Indeed $\mathbb{CP}^D\wedge T^4$ is simply connected, has free integral homology, and its positive cohomology has basis $h^ix_I$ with $i\ge1$ and $I$ nonempty. The characteristic map $(c_2(C),c_2(V),c_3(C))$ for $BSU(3)\times BSU(2)$ is a rational homotopy equivalence to $K(\mathbb Z,4)^2\times K(\mathbb Z,6)$. The quaternionic Hopf bundle and the octonionic almost-complex tangent bundle of $S^6$ detect the generators, using $SU(2)\to SU(3)\to S^5$ for the ranks. Each finite-dimensional lifting stage therefore has a finite obstruction coefficient group. The based map $[z_i]\mapsto[z_i^e]$ on projective space sends $h$ to $eh$. On the smash with the spatial identity it kills all positive cohomology with coefficients of exponent $e$. Precomposing at the successive Postnikov stages lifts the class triple $(0,h\alpha,-h^2\alpha)$ after finitely many such maps. The product $M$ of their degrees on $h$ gives the displayed classes. Pull back from the smash and sample a smooth connection flat at the parameter base point in special unitary site frames. The family passes through the free field with represented plaquette errors $O(N^{-2})$.
@@ -394,8 +398,10 @@ for a positive integer $M$. Indeed $\mathbb{CP}^D\wedge T^4$ is simply connected
 In the representation ring $W=2C+V+C^*V+1$. Write $c=c_2(V)$ and $d=c_3(C)$. All triple products of $c,d$ vanish since $\alpha^3=0$. The colour roots satisfy $z^3=d$ and the weak roots satisfy $z^2=-c$, giving the spatial-degree-four part $c^2/3+cd/2+d^2/60$ in $\operatorname{ch}(W)$. Integrating its negative over the spatial torus yields the positive Wilson character. The identity $\log c=\sum_{j\ge1}(-1)^{j-1}(j-1)!\operatorname{ch}_j$ then gives in $\mathbb Q[h]/(h^{D+1})$
 
 $$
- \operatorname{ch}(\mathcal P_W)_{>0}=-\frac{2M^2}{3}h^2+M^3h^3-\frac{M^4}{30}h^4,\qquad
- c(\mathcal P_W)=\exp\!\left(\frac{2M^2}{3}h^2+2M^3h^3+\frac{M^4}{5}h^4\right).
+\begin{gathered}
+\operatorname{ch}(\mathcal P_W)_{>0}=-\frac{2M^2}{3}h^2+M^3h^3-\frac{M^4}{30}h^4, \\
+c(\mathcal P_W)=\exp\!\left(\frac{2M^2}{3}h^2+2M^3h^3+\frac{M^4}{5}h^4\right).
+\end{gathered}
 $$
 
 Every integer $j\ge2$ is a sum of twos and threes, so the exponential has a positive coefficient in every degree from two through $D$. Integral cohomology makes it a positive integer. Thus the total Chern classes have no volume-independent upper order even though the ordinary rational Chern character vanishes above order ten. [Projective families and the total Chern class](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302029994)
@@ -405,8 +411,11 @@ Every integer $j\ge2$ is a sum of twos and threes, so the exponential has a posi
 For the upper bound use $u=c_1(C)$, $b=c_2(C)$, $c=c_2(V)$ and $d=c_3(C)$. Every contributing monomial for $\operatorname{ch}_{j+2}(W)$ has weight at least seven for weights $1,2,2,3$, so it has at least three factors. Each factor contributes positive spatial degree in the ordinary family. Four factors must each contribute a spatial degree-one class, and at least two belong to $b,c,d$ by the weight bound. With three factors the unique weight-seven-or-higher possibility involving $u$ is $ud^2$. Its coefficient vanishes since binomial expansion on the five roots and Newton's identities give
 
 $$
- \operatorname{ch}_7(W)=-\frac{e_2 e_5}{24}
- =-\frac{(b+c-u^2)dc}{24},\qquad e_i=c_i(E).
+\begin{gathered}
+\operatorname{ch}_7(W)=-\frac{e_2 e_5}{24}
+ =-\frac{(b+c-u^2)dc}{24}, \\
+e_i=c_i(E).
+\end{gathered}
 $$
 
 The three contributing factors must therefore belong to $b,c,d$ and have spatial degrees $1,1,2$ in some order. Every term after integration contains at least two of the twelve odd parameter classes which are the coefficients of $x_0,\ldots,x_3$ in $b,c,d$. Thirteen factors from this list always repeat an odd generator and vanish. Seven factors from $I$ already supply at least fourteen.
@@ -414,7 +423,11 @@ The three contributing factors must therefore belong to $b,c,d$ and have spatial
 For sharpness put $Z=(S^3)^8\times(S^5)^4\times\mathbb{CP}^8$. Write $a_i,b'_i,t_i$ for the three lists of four spherical generators of degrees $3,3,5$, take the projective generator $h$, and set $\alpha=x_0x_1+x_2x_3$. Prescribe
 
 $$
- A=\sum_i a_ix_i+h\alpha,\quad B=\sum_i b'_ix_i+h\alpha,\quad D_0=\sum_i t_ix_i+h^2\alpha .
+\begin{gathered}
+A=\sum_i a_ix_i+h\alpha, \\
+B=\sum_i b'_ix_i+h\alpha, \\
+D_0=\sum_i t_ix_i+h^2\alpha .
+\end{gathered}
 $$
 
 Actual $SU(3)\times SU(2)$ bundles on $Z\times T^4$ realize $u=0$, $c=MA$, $b+c=MB$, $d=M^2D_0$ for some $M>0$. Use the finite Postnikov lifting construction on $Z\wedge T^4$ for the characteristic classes $(B-A,A,D_0)$. At a stage with coefficient exponent $e$, precompose with degrees $e$ on the three-spheres, $e^2$ on the five-spheres and $h\mapsto eh$ on projective space. Every positive smash cohomology class with these coefficients vanishes under the self-map. The product of the exponents gives $M$. The two trivialized base-point slices allow compatible site frames and a true sampled connection through the free field. For all sufficiently fine grids the compact-parameter index gives $\operatorname{ch}_5(\mathcal P_W)=M^4\int_{T^4}ABD_0/24$.
@@ -422,9 +435,11 @@ Actual $SU(3)\times SU(2)$ bundles on $Z\times T^4$ realize $u=0$, $c=MA$, $b+c=
 Let $J_{ij}=\int_{T^4}x_ix_j\alpha$, so $J$ has two standard symplectic pairs. The matrix of the exterior two-form $\int ABD_0$ on the twelve odd generators is, up to overall sign, $Q\otimes J$, where
 
 $$
- Q=\begin{pmatrix}0&h^2&h\\ h^2&0&h\\h&h&0\end{pmatrix},\qquad
- \det Q=2h^4,\qquad
- \left|\int_Z\operatorname{ch}_5(\mathcal P_W)^6\right|=4\cdot6!\left(\frac{M^4}{24}\right)^6 .
+\begin{gathered}
+Q=\begin{pmatrix}0&h^2&h\\ h^2&0&h\\h&h&0\end{pmatrix}, \\
+\det Q=2h^4, \\
+\left|\int_Z\operatorname{ch}_5(\mathcal P_W)^6\right|=4\cdot6!\left(\frac{M^4}{24}\right)^6 .
+\end{gathered}
 $$
 
 Indeed the determinant of the skew matrix over $\mathbb Q[h]$ is $16h^{16}$, so its Pfaffian is $\pm4h^8$, which survives on $\mathbb{CP}^8$. Its sixth exterior power uses all twelve spherical generators. [Uniform exponent and the family attaining it](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302106974)
@@ -446,8 +461,10 @@ The Jacobian minor of the three underlying polynomials in $A,B,C'$ is $D'(BC'-AD
 `ARGUED` **Every finite stable order with vanishing integral Chern classes.** For each $n\ge2$ there is an ordinary smooth lens-space family using the weak $SU(2)$ subgroup in the periodic vacuum component, for which the full-generation mass-$-1$ positive Wilson bundle satisfies
 
 $$
- c(\mathcal P_W)=1,\qquad
- \operatorname{ord}_{\widetilde K^0}([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=n .
+\begin{gathered}
+c(\mathcal P_W)=1, \\
+\operatorname{ord}_{\widetilde K^0}([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=n .
+\end{gathered}
 $$
 
 The same compact family works at every sufficiently fine spacing for its smooth data.
@@ -457,8 +474,11 @@ Choose $D\ge3$ with $n\mid H=\operatorname{lcm}(1,\ldots,D-1)$, and put $t=H/n$.
 Pull back to the unit circle bundle of $\mathcal O(1)^{\otimes q}$, the lens space $L^{2D+1}(q)$. The ordinary and complex $K$ Gysin sequences give, for $1\le j\le D$,
 
 $$
- H^{2j}(L^{2D+1}(q);\mathbb Z)=(\mathbb Z/q)h^j,\qquad
- K^0(L^{2D+1}(q))=\mathbb Z[a]/(a^{D+1},g_q),\qquad g_q=(1+a)^q-1 .
+\begin{gathered}
+H^{2j}(L^{2D+1}(q);\mathbb Z)=(\mathbb Z/q)h^j, \\
+K^0(L^{2D+1}(q))=\mathbb Z[a]/(a^{D+1},g_q), \\
+g_q=(1+a)^q-1 .
+\end{gathered}
 $$
 
 The projective total Chern class is $\exp(tq h^2)$. If $D!\mid q$, every positive coefficient is a multiple of $q$, so it vanishes after pullback. For the stable order, the unique rational quotient by $g_q=qa+O(a^2)$ through degree $D-1$ is integral precisely when the corresponding integral numerator is in the relation ideal modulo $a^{D+1}$. Using $z/(e^z-1)=1+\sum_{r\ge1}\beta_rz^r$, one has
@@ -472,8 +492,10 @@ Choose $q$ also divisible by the denominators of all coefficients of $\beta_r\el
 `ARGUED` **Detection of the stable order.** An additive character on the reduced lens $K$ group detects the missing order. Choose integers $b_i$ with $\sum_{i=1}^{D-1}b_i(-1)^{i-1}H/i=1$, possible since the $H/i$ have greatest common divisor one. For an integral augmentation polynomial $f$ set
 
 $$
- \Phi([f])=-\sum_{i=1}^{D-1} b_i[a^i]\frac{f(a)}{g_q(a)}\pmod{\mathbb Z},\qquad
- \Phi([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=\frac1n\pmod{\mathbb Z}.
+\begin{gathered}
+\Phi([f])=-\sum_{i=1}^{D-1} b_i[a^i]\frac{f(a)}{g_q(a)}\pmod{\mathbb Z}, \\
+\Phi([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=\frac1n\pmod{\mathbb Z}.
+\end{gathered}
 $$
 
 An integral multiple of $g_q$ alters the quotient by integral coefficients, so $\Phi$ is well defined. Its value follows from $f/g_q\equiv-t\ell$ modulo integral coefficients through degree $D-1$. On the vacuum component the positive rank is $r=30N^4$. For sufficiently fine $N$, $2r\ge2D+1$, the dimension of the lens base. The sphere fibres $U(k+1)/U(k)=S^{2k+1}$ give injective stabilization of rank-$k$ bundles on bases of dimension at most $2k$. Therefore $s\ge1$ copies of this positive generation admit an ordinary global smooth unitary basis exactly when $n\mid s$. [Torsion character and exact number of copies](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302288329)
@@ -483,16 +505,20 @@ An integral multiple of $g_q$ alters the quotient by integral coefficients, so $
 `ARGUED` **Testing every rational character identity on the ordinary vacuum component.** Take $g=u,b,c,d_3$ of cohomological degrees $2,4,4,6$ for the defining two blocks, with $d_3=c_3(C)$. For each nonempty set of axes $I\subset\{0,1,2,3\}$ of size $|I|<\deg g$, introduce $y_{g,I}$ of degree $\deg g-|I|$. Let $R$ be the free graded-commutative rational algebra on these 19 even and 28 odd generators. With spatial exterior generators $x_i$ and their ordered products $x_I$, form
 
 $$
- \bar g=\sum_I y_{g,I}x_I,\qquad
- \sum_{k=0}^5 e_k s^k=(1+\bar u s+\bar b s^2+\bar d_3 s^3)(1-\bar u s+\bar c s^2).
+\begin{gathered}
+\bar g=\sum_I y_{g,I}x_I, \\
+\sum_{k=0}^5 e_k s^k=(1+\bar u s+\bar b s^2+\bar d_3 s^3)(1-\bar u s+\bar c s^2).
+\end{gathered}
 $$
 
 Compute the five-root power sums $p_m$ by Newton's identities with $p_0=5$. The contribution of $E$ and the dual exterior square gives
 
 $$
- T_m=\frac1{m!}\left[p_m+\frac{(-1)^m}{2}
- \left(\sum_{k=0}^m\binom mk p_kp_{m-k}-2^mp_m\right)\right],\qquad
- F_j=-[x_0x_1x_2x_3]T_{j+2}.
+\begin{gathered}
+T_m=\frac1{m!}\left[p_m+\frac{(-1)^m}{2}
+ \left(\sum_{k=0}^m\binom mk p_kp_{m-k}-2^mp_m\right)\right], \\
+F_j=-[x_0x_1x_2x_3]T_{j+2}.
+\end{gathered}
 $$
 
 Move the spatial classes to the right with the graded signs before taking the coefficient. For any rational polynomial $P$ in the positive Chern characters, its vanishing on every ordinary weak vacuum family at every finite volume is equivalent to $P(F_1,F_2,\ldots)=0$ in $R$. One can set $F_1=0$ and $F_j=0$ for $j>10$. For the forward calculation on any family, the reconstructed classes have zero spatial-degree-zero terms by the fixed site frames, and zero purely spatial terms by a path to the free field. Their mixed coefficients therefore define a homomorphism out of $R$. Negative spatial integration in the Wilson index sends $F_j$ to $\operatorname{ch}_j(\mathcal P_W)$.
