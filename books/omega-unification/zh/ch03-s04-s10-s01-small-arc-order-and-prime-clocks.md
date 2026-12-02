@@ -248,7 +248,7 @@ $$
 
 ## 在指定整数轴上，原生转角的最大空隙有多大？ {#ou-native-fixed-axis-covering}
 
-`MODEL / ARGUED` 若规定一条原始整数转轴 $w$，两族二次参数可在同一转轴上将每个实转角逼近到 $O_w(T^{-2/3})$。一个素数处的二次非剩余条件使两族不会同时给出同一有限有理斜率。若 $|w|=m$ 为整数，则充分大 $T$ 下最大的转角空隙恰为 $2\arctan(m/A_T)\sim2m/T$。其中 $A_T$ 是不超过 $\sqrt{T^2-m^2}$、且与 $m$ 的所有高斯惰性素因子互素的最大整数；有一条最大的空弧紧邻恒等旋转。[两族参数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331019334) · [整数长度轴的空弧](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330982550)
+`MODEL / ARGUED` 固定一条原始整数转轴 $w$，取该轴上原始旋子长度至多为 $T$ 的原生旋转，可以把该轴的每个实转角逼近到 $O_w(T^{-2/3})$。当 $w\cdot w$ 非平方时，两族二次参数给出这个上界。在一个奇素数处作二次非剩余检验，可知两族的有限有理斜率像不相交。当 $|w|=m$ 为整数时，在平面旋子格的一类固定同余点中取整，给出更强的 $O_w(T^{-1})$ 上界。在这种情形，充分大 $T$ 下最大的转角空隙恰为 $2\arctan(m/A_T)\sim2m/T$。其中 $A_T$ 是不超过 $\sqrt{T^2-m^2}$、且与 $m$ 的所有高斯惰性素因子互素的最大整数；有一条最大的空弧紧邻恒等旋转。[两族参数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331019334) · [整数长度轴的空弧](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330982550)
 
 ## 哪种素数限制会改变几乎每个旋转可达到的精度？ {#ou-native-prime-metric-threshold}
 
