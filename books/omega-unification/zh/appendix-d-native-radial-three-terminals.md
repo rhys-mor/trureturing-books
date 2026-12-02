@@ -22,9 +22,11 @@ $$
 
 `ARGUED` 取整数代表 $2e_0,\ldots,2e_3$ 和八个 $(1,\pm1,\pm1,\pm1)$，各自的模平方都是 $4$。整数内积的绝对值按上面三类依次为 $4,2,0$。例如四条坐标轴射线正好组成一个陪集，另两个陪集按后三位符号乘积区分。令 $G$ 为三个单位代表的**实内积** Gram 矩阵。由 Hadamard 不等式的取等条件，$\det G=1$ 恰指三个标签在同一陪集且各不相同。翻转代表的符号会同时翻转 $G$ 的对应行列，保持行列式。
 
-在四元数射线模型中，AXIOM-Ω 的消去律允许以 $[1]$ 为单位选参考，双侧保真使共同更换参考保持两两读数。此处的保真度 $\kappa$ 是实内积的平方，三类取值为 $1,1/4,0$。公理 II 的保真核矩阵以 $\kappa$ 为条目，而 $G$ 以带符号内积为条目。冻结的 Gram 声明给出归一化行列式的非负性，取等条件与图概率在这里另行推导。图权又在共同置换陪集以及各陪集内标签下不变，故 $A$ 均匀，条件于 $A=[1]$ 的 $q$ 与未锚定的概率相等。[AXIOM-Ω 的三条法则](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/zh/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega) · [归一化 Gram 定义和冻结非负性](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#def-ch06-bargmann-and-gram3)
+在四元数射线模型中，AXIOM-Ω 的消去律允许以 $[1]$ 为单位选参考，双侧保真使共同更换参考保持两两读数。此处的保真度 $\kappa$ 是实内积的平方，三类取值为 $1,1/4,0$。公理 II 的保真核矩阵以 $\kappa$ 为条目，而 $G$ 以带符号内积为条目。冻结的 Gram 声明给出归一化行列式的非负性，取等条件与图概率在这里另行推导。图权又在共同置换陪集以及各陪集内标签下不变，故 $A$ 均匀，条件于 $A=[1]$ 的 $q$ 与未锚定的概率相等。[AXIOM-Ω 的三条法则](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/zh/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega) · [归一化 Gram 行列式](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#def-ch06-bargmann-and-gram3) · [冻结的 Gram 非负性定理](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#thm-ch06-detgram3-nonneg)
 
-§38.18 的双侧门给出这些射线的原生标签，零 $\pi$ S 弧用弧长除以恒速得到走时。这里的图模型只为射影端点赋权，等时与 Hopf 投影需要各自的观测条件。具体地，在固定初轴 $k$ 的两拍共轭例中，$(1,1)$ 与 $(i,j)$ 都到达 $+k$，而 $(i,1)$ 与 $(1,j)$ 都到达 $-k$。$+k$ 与 $-k$ 具有不同的有向读数，在 RayEquiv 下却是同一射线。[《量子几何》§38.18 的恒速弧和双侧门](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+§38.18 的双侧门给出这些射线的原生标签，零 $\pi$ S 弧用弧长除以恒速得到走时。这里的图模型只为射影端点赋权，等时与 Hopf 投影需要各自的观测条件。 [《量子几何》§38.18 的恒速弧和双侧门](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+两拍的纯四元数共轭例从固定初轴 $k$ 出发，$(1,1)$ 与 $(i,j)$ 都到达 $+k$，而 $(i,1)$ 与 $(1,j)$ 都到达 $-k$。$+k$ 与 $-k$ 具有不同的有向读数，在 RayEquiv 下却是同一射线。 [D.10 的半转例](appendix-a-cayley-label-information.md#ou-cayley-half-turn-projective-readout)
 
 先用一个隐藏点连三条臂。若每臂权为 $(30,9,6)$，则 $q=129/4000$。另一棵星的每臂用 $(26,11,2)$，得到 $q=457/12000$。两棵星都给出上述三张联合表。给定 $A=[1]$，另两端有六种合格的有序标记。对其中任意一种，三个与端点相同的隐藏标签贡献 $3xz^2$，同陪集剩下的标签贡献 $z^3$，另两个陪集的八条射线贡献 $8y^3$。两套臂权的行和都为 $120$，所以 $q=6(3xz^2+z^3+8y^3)/120^3$。
 
@@ -96,13 +98,13 @@ $$
 
 C.9.4 根据较短的路径边缘追问整路还能保留什么信息。这里在无外场径向图中固定三张完整的端点表，仍可以通过三端正交事件区分制备。 [较短子路径的边缘与整路读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-proper-route-marginals)
 
-`ARGUED` 取光滑隆起函数 $\phi(v)=\exp(1-1/(1-v^2))$（$|v|<1$），区间外及端点取零，故 $\phi(0)=1$。对 $p=2,3$，令 $g_p(u)=\phi(10(u-\log p))$、$G_p(s)=\int_{\mathbb R}g_p(u)e^{su}\,du$。每个窗只含一个正整数的对数 $\log p$。因此真实 von Mangoldt 和恰为 $\log p$。用 $e^{u/2}g_p(u)$ 测试正滞后窗的 Guinand–Weil 显式公式，把同一个值写为
+`ARGUED` 取光滑隆起函数 $\phi(v)=\exp(1-1/(1-v^2))$（$|v|<1$），区间外及端点取零，故 $\phi(0)=1$。对 $p=2,3$，令 $g_p(u)=\phi(10(u-\log p))$、$G_p(s)=\int_{\mathbb R}g_p(u)e^{su}\,du$。每个窗只含一个正整数的对数 $\log p$。因此真实 von Mangoldt 和恰为 $\log p$。用 $e^{u/2}g_p(u)$ 测试正滞后恒等式可将同一读数写成谱形式。乘入权重后，背景 $B(u)$ 化为 $e^u-\sum_{k\ge1}e^{-2ku}$，故
 
 $$
 \sum_{n\ge2}\Lambda(n)g_p(\log n)
  = G_p(1)-\sum_{\gamma}G_p(1/2+i\gamma)-\sum_{k\ge1}G_p(-2k).
 $$
 
-[@thm-ou-ch03-imported-rh] 将每个非平凡零点放在 $\Re s=1/2$ 上。零点和涵盖正负纵坐标并按解析重数计，极点项和负偶数背景均保留。光滑紧支撑给出临界线上按任意幂衰减，结合零点计数保证该和绝对收敛。 [正滞后显式公式和冻结证据](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+[@thm-ou-ch03-imported-rh] 将每个非平凡零点放在 $\Re s=1/2$ 上。零点和涵盖正负纵坐标并按解析重数计，极点项和负偶数背景均保留。光滑紧支撑给出临界线上按任意幂衰减，结合零点计数保证该和绝对收敛。 [由所钉积分公式导出的正滞后恒等式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 `MODEL` 先记录三端正交事件，再用标定的条件开关在正交时读 $g_3$，其余时候读 $g_2$。期望读数为 $\log 2+q\log(3/2)$，概率误差 $\delta q$ 转成绝对读数误差 $|\delta q|\log(3/2)$。任一森林比三角形的期望至少多 $(129/4000-q_\triangle)\log(3/2)>0.0005912$。每种制备的均值误差若小于 $0.0002956$，两者的读数范围便分离。实际装置还需要实现此条件开关，并证明满足该误差预算。
