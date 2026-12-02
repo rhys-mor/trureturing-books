@@ -204,9 +204,9 @@ $$K=\frac6\pi\prod_{p\equiv1(4)}\left(1+\frac1{p(p+1)}\right)\prod_{p\equiv3(4)}
 
 ## 有理探测方向到什么高度会首次混淆两个原生旋转？ {#ou-native-rational-projective-budget}
 
-`MODEL / ARGUED` 以原始带符号整数向量 $w$ 表示有理探测方向。首次原生无向歧义的高度，是满足 $u\perp w$ 且 $|u|^2$ 无惰性素因子的最短原始向量 $u$ 的长度。在坐标平面中选择一条垂直轴，就能在高度 $|w|$ 以内找到碰撞。若均匀抽取长度不超过 $B$ 的带符号原始探测向量，当 $T\log B=o(B)$ 且 $T\to\infty$ 时，高度 $T$ 内这些垂直轴线的平均数（相反符号计作同一条轴线）渐近于
+`MODEL / ARGUED` 以原始带符号整数向量 $w$ 表示有理探测方向。对给出相同无向读数的两个不同原生旋转 $R_1,R_2$，取 $R_1^{-1}R_2$ 的原始整数旋子的欧氏长度为相对高度。发生碰撞的旋转对所能达到的最小相对高度就是首次歧义高度。首次原生无向歧义的高度，是满足 $u\perp w$ 且 $|u|^2$ 无惰性素因子的最短原始向量 $u$ 的长度。在坐标平面中选择一条垂直轴，就能在高度 $|w|$ 以内找到碰撞。若均匀抽取长度不超过 $B$ 的带符号原始探测向量，当 $T\log B=o(B)$ 且 $T\to\infty$ 时，高度 $T$ 内这些垂直轴线的平均数（相反符号计作同一条轴线）渐近于
 $$\frac{9K\zeta(3)}{16\zeta(2)}\frac{T^2}{B\sqrt{\log T}}.$$
-证明对每个 $u$ 在余体积为 $|u|$ 的垂直格内计数原始探测向量，再用[基于 Dirichlet GRH 的球计数](#ou-native-ambiguous-plane-count)求和。因此对任意固定 $\alpha<1/4$，首次歧义高度超过 $\sqrt B(\log B)^\alpha$ 的概率趋于一。固定 $0<a<1$，在环壳 $aB<|w|\le B$ 中，若 $T^2\le aB$，两条不同的短垂直轴将给出比 $w$ 更短的非零整数叉积，故每个探测方向至多发生一次。此时碰撞概率等于轴数均值，渐近式多出因子 $(1-a^2)/(1-a^3)$。[关联计数与有限算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329603751)
+证明对每个 $u$ 在余体积为 $|u|$ 的垂直格内计数原始探测向量，再用[基于 Dirichlet GRH 的球计数](#ou-native-ambiguous-plane-count)求和。因此对任意固定 $\alpha<1/4$，首次歧义高度超过 $\sqrt B(\log B)^\alpha$ 的概率趋于一。固定 $0<a<1$，在环壳 $aB<|w|\le B$ 中，若 $T^2\le aB$，两条不同的短垂直轴将给出比 $w$ 更短的非零整数叉积，故每个探测方向至多有一条合格的垂直轴线。此时碰撞概率等于轴数均值，渐近式多出因子 $(1-a^2)/(1-a^3)$。[关联计数与有限算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329603751)
 
 `CERT` 在 $16<|w|\le32$ 中共有 99,936 个带符号原始探测向量。轴高上限为 4 时，恰有 29,040 个向量各有一条允许轴。上限为 6 时，58,080 个向量有至少一条允许轴，关联总数为 67,728。 [精确关联计数](https://github.com/the-omega-institute/trureturing-experiments/blob/4f342d74255195822a4ffa712342fddada32d1d6/experiments/ch39-omega-research/replay/native-axis-order/native-camera-incidences.py)
 
