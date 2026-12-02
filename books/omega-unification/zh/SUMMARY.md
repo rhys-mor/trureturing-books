@@ -80,6 +80,7 @@
   - [有限门词的镜像对比度与整数中心](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+    - [零点窗何时保留门深检验？](ch03-s04-s10-s01-gate-depth-fourier-transfer.md)
     - [小弧次序与素数时钟读数](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
   - [D.8 完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
     - [D.8.1 从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md)

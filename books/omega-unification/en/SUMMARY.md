@@ -80,6 +80,7 @@
   - [Mirror contrast for finite gate programs and integer hubs](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+    - [When does a zero window preserve the gate-depth test?](ch03-s04-s10-s01-gate-depth-fourier-transfer.md)
     - [Small-Arc Order and Prime Clock Readouts](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
   - [D.8 Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
     - [D.8.1 Inferring Height Reuse from Agreement Records](appendix-d-agreement-counts-and-height-reuse.md)
