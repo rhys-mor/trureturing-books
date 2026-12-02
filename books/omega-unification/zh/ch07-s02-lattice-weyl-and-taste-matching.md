@@ -319,7 +319,26 @@ $$
  \sigma(U)=s(U,p_0)\exp\left(i\int_P\varphi(U,p)\,dp\right).
 $$
 
-改变 $p_0$ 时，实提升减去常数，而参考向量乘以补偿相位。因此所得截面与 $p_0$ 无关，Haar 测度的左不变性给出 $\sigma(kU)=k\sigma(U)$。[等变截面及构造的适用范围](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+改变 $p_0$ 时，实提升减去常数，而参考向量乘以补偿相位。因此所得截面与 $p_0$ 无关，Haar 测度的左不变性给出 $\sigma(kU)=k\sigma(U)$。<a id="ou-ordinary-wilson-index"></a>[等变截面及构造的适用范围](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+`ARGUED` **站点纤维固定的普通 Wilson 丛。** 令 $B$ 为满足 $\sum_{i<j}e_{ij}(W)<1/5$ 的实际链的有限 CW 参数空间。沿用上文固定的共同标量边界角色，记 $P_W=\mathbf1_{(0,\infty)}(H_{-1})$ 为无量纲质量 $-1$ 的整代正谱投影，$\mathcal P_W=\operatorname{Ran}P_W$。紧参数族的书面比较给出原格上的约化指标。立方投影保留秩三色块 $C$ 和秩二弱块 $V$，从联络中减去共同的标量迹项后仍保持这一分解和全部边输运。在顶点处，这两个丛限制为 $B$ 上相应的平凡站点丛。细分插入的正手征辅助块和正质量端点在 $B$ 上也都是平凡丛。在约化复 $K$ 理论中去掉这些平凡项，得到
+
+$$
+\begin{aligned}
+ [\mathcal P_W]-(\operatorname{rank}\mathcal P_W)[\mathbf1]
+   &=-\widetilde{\operatorname{Ind}}_{\mathbb C}D_{\mathcal W}^{+},\\
+ \operatorname{ch}(\mathcal P_W)_{>0}
+   &=-\left[\int_{T_\Lambda}\operatorname{ch}(\mathcal W)\right]_{>0}.
+\end{aligned}
+$$
+
+这里 $\mathcal W=(C\oplus V)\oplus(\Lambda^2(C\oplus V))^*$ 为 $B\times T_\Lambda$ 上重构的物质丛，$T_\Lambda=\mathbb R^4/\Lambda$。波浪号表示在各分支上减去 Dirac 指标的秩。第二式用到平坦自旋环面的 $\widehat A$ 类为一。[紧参数族比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) · [两块丛的重构](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301420068)
+
+`ARGUED` **有理 Chern 特征的锐上界。** 由站点处的平凡性，$u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$ 的各 Künneth 分量都具有正空间次数。空间积分至多容许四个因子，每个因子的次数至多为六，故 $j>10$ 时 $\operatorname{ch}_j(\mathcal P_W)=0$。在最高次数只有 $d^4$ 能贡献。$(S^5)^4$ 上的一个固定光滑族，在充分细的相容采样上有非零的 $\operatorname{ch}_{10}$，例如可取同一环面上所有充分细的规则 $N^4$ 网格。[锐上界与实际族构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301907570)
+
+`ARGUED` **整体标架的障碍。** 由 $j\ge5$ 的 $\operatorname{ch}_j$ 生成的高阶特征理想，其最优统一幂零指数为七。较低阶特征的乘积可使任意高阶的整系数 Chern 类非零。透镜空间族的总 Chern 类可以为一，而约化稳定类可有任意指定的有限阶 $n\ge2$。非零高阶特征、非零正阶 Chern 类和非零稳定挠类各自阻碍整个正谱丛取得全局标架。上文的等变截面是其行列式线的截面。Q2 还要求测度流满足与体积无关的空间局域界。参数族的构造及有理恒等式的混合生成元检验见附录。[普通 Wilson 参数族的计算](appendix-a-periodic-wilson-holonomy.md#ou-ordinary-wilson-characteristics)
+
+`ARGUED` **混合系数与 Borel 参数。** 普通特征检验中，$y_{g,I}$ 是重构特征类 $g\in\{u,b,c,d\}$ 中 $x_I$ 的混合系数，其中 $x_I$ 为空间一次生成元的有序乘积，$0<|I|<\deg g$。Newton 多项式 $T_m$ 由这些特征类给出 $\operatorname{ch}_m(\mathcal W)$。Borel 参数族容许非平凡站点丛，并从这些丛中得到纯参数类。指标中的站点项使 Borel 特征的非零阶数和幂次即使在固定体积上也可超过普通情形的界。[Borel 站点项与特征检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
 
 **三个阿贝尔场与任意弱链。** `ARGUED` 取周期自旋边界条件。设 $J=\{(\operatorname{diag}(z_1,z_2,z_3),V):z_1z_2z_3\det V=1\}$，三个物理标量链为 $(a,b,d)=(z_1,z_2,z_1z_2z_3)$。在乘积覆盖中取 $t^2=d$，映射为
 $$
