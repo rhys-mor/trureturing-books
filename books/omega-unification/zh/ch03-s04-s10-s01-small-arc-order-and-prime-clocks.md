@@ -56,6 +56,18 @@ $$
 $$
 若两条轴按最终预算 $H$ 固定，再选取高度不超过 $H$ 的全部候选，则最佳误差的任一固定分位数（分位概率介于零与一之间）都与 $H^{-2}(\log H)^g$ 同阶，其中 $g=\max(\delta/2,(\delta+b)/3)$。特别地，在夹角 $h^{-2}$ 下，无穷次命中的端点对原生旋转是 $a=1/6$，对全部有理旋转是 $a=1/3$。在同一给定预算内，两者的分位数中 $\log H$ 的幂次分别为 $1/4$ 和零。[临界夹角的对数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332523828)
 
+## 达到临界开角前，怎样用对数幂区分两类门？ {#ou-native-slow-opening-log-law}
+
+`MODEL / ARGUED` 固定 $0\le\sigma<2$，在每个候选自身的原始旋子高度 $h$ 取开角 $h^{-\sigma}$。对 Haar 几乎处处的目标旋转，双轴最大弦误差小于 $h^{-(4+\sigma)/3}(\log h)^{-a}$ 的候选有无穷多个，原生门恰需 $a\le1/6$，全部有理旋转恰需 $a\le1/3$。在同一预算 $H$ 和同一目标下，两组候选统一采用开角 $H^{-\sigma}$，则原生与全有理最佳误差比的对数除以 $\log\log H$ 依概率趋于 $1/6$。 [收拢双轴的对数律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332564496)
+
+## Dirichlet 零点定位怎样选出指定同余类中的原生素数壳？ {#ou-native-grh-progression-shell}
+
+`MODEL / ARGUED` 仓库中已验证的 Dirichlet 零点位置结论可用于在指定算术级数中选取旋子素数壳。令 $X=3H^2/4,\ Y=H^2/4$。取四的倍数 $q$ 和其中满足 $a\equiv1\bmod4$ 的既约剩余类。若 $X\ge(23\varphi(q)\log q)^2,\ Y\ge\varphi(q)(\log X+8)\sqrt X$，则由 Dudek、Grenié 和 Molteni 的短区间定理，该类中存在 $H^2/2<p<H^2$ 的素数。该壳的 $4(p+1)$ 个原生旋转给出恰好 $2p$ 个有向第一轴读数。例如 $H=1000,q=20,a=1$ 可取 $p=500041$，得到 $2000168$ 个旋转、$1000082$ 个方向。 钉版官方 Mathlib 后端对 `LFunction_eq_zero_re_of_isPrimitive` 记录的公理为 `Classical.choice`、`Quot.sound` 和 `propext`。该声明覆盖每个正导子的本原特征，断定实部严格介于零与一的零点位于临界线上。 [钉版 Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L26) · [公理记录](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [短区间定理](https://arxiv.org/abs/1606.08616)
+
+## 选定的素数壳可以达到怎样的双轴精度？ {#ou-native-prime-shell-two-readings}
+
+`MODEL / ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则对均匀抽取的目标，只在这一个壳上选取最佳旋转，两条读数的最大弦误差的每个固定分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，Hecke 方差界与双读数球体积控制它的角覆盖。所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
