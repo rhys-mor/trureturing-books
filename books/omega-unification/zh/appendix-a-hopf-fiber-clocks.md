@@ -42,35 +42,11 @@ $$
 
 ## 对径球冠何时满足精确的正弦距离律？ {#ou-fiber-antipodal-exact-box}
 
-取单位球面上对径的名义方向 $n,-n$，球冠半径为 $\alpha-t,\pi-\alpha-t$，其中 $0<t\le\min(\alpha,\pi-\alpha)$。两候选的角间隙为 $2t$。记 $s=\sin\alpha$。在固定三坐标标架里，令 $\sigma_i>0$ 为各坐标的误差单位，盒范数为 $\|x\|_{\infty,\sigma}=\max_i|x_i|/\sigma_i$。定义 $B_\sigma=\prod_i[-\sigma_i,\sigma_i]$、$S=\|\sigma\|_2$，并取
+[见完整推导](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
 
-$$
-h_*=\max\{n\cdot w:w\in B_\sigma,\ 0\le n\cdot w\le s\|w\|_2\}.
-$$
-
-### 统一锐阈值 {#ou-fiber-antipodal-sine-sharp}
-
-当 $\sin t\le\min_i\sigma_i/S$，完整盒距恰为 $D=2s\sin t/h_*$。阈值含等号。超过阈值时，有允许的半径分配与名义方向使公式失效。等误差单位下，阈值为 $1/\sqrt3$。
-
-交换两候选可令 $\alpha\le\pi/2$。将单位球面报告差写成 $2\sin\ell\,v$，其中 $v$ 是单位方向且 $n\cdot v=\sin\beta>0$，$\beta,\ell\in[0,\pi/2]$。中点在 $v^\perp$，长度为 $\cos\ell$。它的可达高度区间和球冠限定的高度区间相交，恰当且仅当 $\sin\beta\sin\ell\ge s\sin t$ 且 $|\beta-\ell|\le\alpha-t$。若 $\sin\beta\le s$，把 $v$ 放缩进 $B_\sigma$ 就得到盒距下界。若 $\sin\beta>s$，转角 $\delta=\beta-\alpha$ 达到高度 $s$。设 $a=\min_i\sigma_i/S$，转后与转前的盒范数之比至多为 $\cos\delta+\sqrt{a^{-2}-1}\sin\delta$，适用于 $\delta\le\arccos a$。更大转角使用下界 $\|v\|_{\infty,\sigma}\ge1/S$ 给出的比值上界 $1/a$。可行的 $\ell$ 至少为 $t+\delta$。若 $\sin t\le a$，正弦增长比 $\sin(t+\delta)/\sin t$ 支配相应盒范数增益。
-
-若 $h_*<\sum_i|n_i|\sigma_i$，最优盒点处的锥约束取等，其单位方向和 $\ell=t$ 可实现距离。若最优高度已经达到 $\sum_i|n_i|\sigma_i$，取最高盒角。其单位高度 $r$ 介于 $\sin t$ 和 $s$，令 $\sin\ell=s\sin t/r$ 同样可达。锐性来自靠近盒角的名义轴。选最窄误差坐标使盒范数旋转的一次增益为 $\sqrt{a^{-2}-1}$。若 $\cot t$ 小于这个量，则高度略大于 $s$ 的可行报告差优于锥内候选。 [异权锐阈值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296135853) · [等权阈值的证明与反例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295924532)
-
-### 有限角隙的中点检验 {#ou-fiber-antipodal-midpoint-box}
-
-也可把球冠写为 $n\cdot p\ge A$ 和 $n\cdot q\le B$，其中 $-1\le B<A\le1$。测试盒距是否至多 $\tau>0$ 时，写 $p-q=\tau w$ 并设 $h=n\cdot w$、$R=\|w\|_2^2$。只需检查 $h\ge(A-B)/\tau$ 的盒切片。若 $R\le4/\tau^2$，中点正交于 $w$，长度平方为 $1-\tau^2R/4$。它在 $n$ 方向的最大可达高度为
-
-$$
-P=\sqrt{(1-\tau^2R/4)(1-h^2/R)}.
-$$
-
-球冠条件给中点高度区间的中心 $(A+B)/2$，半宽为 $(\tau h-A+B)/2$。两个区间相交即可恢复球面报告。固定 $h$ 时，盒切片上的平方长度填满一个闭区间。把其上端裁到 $4/\tau^2$ 后，$P$ 在离 $2h/\tau$ 最近的允许平方长度取得最大值。最大平方长度来自盒切片的顶点。最小值由 $w_i=\operatorname{sgn}(n_i)\min(\sigma_i,\mu|n_i|)$ 给出，$\mu\ge0$ 由高度方程确定。对实代数输入，消去正平方根后每支至多需要判定四次多项式的符号。 [精确中点判定与最大长度反例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295662701)
-
-### 轴向与体对角标架 {#ou-fiber-antipodal-frame-comparison}
-
-等误差单位下，交换候选可令 $\alpha\le\pi/2$。名义轴对准坐标轴时，完整盒距在整个角域为 $2\sin t\max(s,\cos\alpha/\sqrt2)$。若名义轴对准体对角，定义 $\mu(s)=\sqrt{(1-3s^2)/2}$（$s\le1/3$）与 $\mu(s)=s/\sqrt3+\sqrt{1-s^2}/\sqrt6$（$s\ge1/3$）。当 $s\le1/3$，距离是 $2\sin t\,\mu(s)$。当 $s\ge1/3$，两项 $2\sin t\,\mu(s)$ 与 $2\cos(\alpha-t)/\sqrt3$ 取小值。后一比较来自沿允许报告差方向的对数凹性，所以只需比较高度为 $s$ 的方向与名义轴。 [两种标架的全角域计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296041567)
-
-例如 $s=1/2$ 时，体对角标架把盒距除以 $2\sin t$ 的系数从 $\sqrt6/4$ 提到 $(3\sqrt2+2\sqrt3)/12$，增幅约 $4.88\%$。角预算相同，变化来自逐坐标误差单位所定义的盒。 [两种标架的系数交叉区间](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295654466)
+- <a id="ou-fiber-antipodal-sine-sharp"></a>[统一锐阈值](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a>[有限角隙的中点检验](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a>[轴向与体对角标架](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
 
 ## 收缩的三门闭路 {#ou-fiber-clock-shrinking}
 
@@ -204,6 +180,8 @@ $$
 ### 两根参考射线共同转动时 {#ou-fiber-common-reference-rotation}
 
 推导与校准界见[两根参考射线共同转动时](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
+
+[读取两坐标时的分辨率](appendix-g-spherical-cap-box-distance.md#ou-fiber-cap-tangency-box)
 
 ## 换一条水平联络，哪些纤维计时仍然可见？ {#ou-fiber-clock-connection-alias}
 
@@ -905,6 +883,30 @@ O_S=(T,\tau(T),q_0^{-1}q(T)),
 $$
 其中 $H_i(q)=qi\bar q$，$\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$。共同左作用 $q\mapsto gq$ 是等距的，若基球坐标也随 $g$ 共轭，则 $O_H$ 只作同一坐标搬运而 $O_S$ 的相对旋子不变。端点映射 $H_i$ 的等值集是整条 $qU(1)_i$ 纤维。给定起点 $q_0$、坐标时 $T$ 与固有时 $\tau$ 后，$O_H$ 的可能终点是该纤维与这三项条件下可达集的交。对整条路径作右乘搬运时，起点也随之搬运。$O_S$ 的带符号相对旋子配合 $q_0$ 唯一确定终点。若 $q,-q$ 均可达，射影读数仍将二者认同。把双侧门写成 $q\mapsto Lq\bar R$，要求它在全部输入上等于右乘 $-i$ 时，只有 $(L,R)=(1,i)$ 与 $(-1,-i)$ 两个同一作用的标签；只固定一个输入则有稳定子族。因此“唯一”必须指全输入算子作用类。以下比较的是同一 $T$、同一终点纤维校准、同一 $\tau(T)$ 和带符号终端旋子，途中基球位置和 $\tau(t)$ 仍是更细观测。
 
+### 哪些带符号相位能恢复双侧原生门地址？ {#ou-native-triangle-phase-address}
+
+`ARGUED / CERT` 取双侧门编码中的一个原生门 $G(q)=u q\bar v$，其中 $u=(1+b_L)/2$、$v=(1+b_R)/2$，而 $b_L,b_R\in\{-1,1\}^3$ 是虚四元数坐标中的左右地址。因为 $G$ 正交且 $G^3=I$，三点 $q_0=q,q_1=Gq,q_2=G^2q$ 的两两带符号内积同为 $c$。一次逆门和两次正门都到达 $q_2$，分别走直接短弧和经过 $q_1$ 的两段短弧。取 $0\le c<1$，写 $\ell=\arccos c$。每条弧都长 $\ell$。平面的零–$\pi$ S 弧比较提示应分别登记弧长标定和沿路搬运读数。[双侧门与 S 弧（§38.18）](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+对单位虚四元数 Hopf 轴 $n$，取 $H_n(q)=qn\bar q$。从 $x$ 到 $y$ 的短弧为 $x\cos s+(y-cx)\sin s/\sin\ell$，其左平凡化切向量恒定，联络系数为 $n\cdot\operatorname{Im}(\bar xy)/\sin\ell$。逐腿抵消竖直相位，再按固定顺序比较两个终点 lift，得到
+
+$$
+\Delta(n)=\frac{\ell}{\sin\ell}\,n\cdot A,\qquad A=\operatorname{Im}(\bar q_0q_1+\bar q_1q_2-\bar q_0q_2).
+$$
+
+以 $\bar q$ 左移，设 $d=\bar q b_L q$ 和 $U=(1+d)/2$。三点变成 $1,U\bar v,\bar U v$。$A$ 中首末两项的虚部之差为 $(d-b_R)/2$。中间乘积为 $v\bar U^2v=-vUv$，其虚部为 $-d/2-(1-d\cdot b_R)b_R/4$。由 $c=(1+d\cdot b_R)/4$ 得 $A=-(1-c)b_R$ 和 $\Delta(n)=-a\,n\cdot b_R$，其中 $a=\ell\tan(\ell/2)$。
+
+在该范围内相位幅度至多为 $\sqrt3\pi/2<\pi$。两路终点的水平 lift 及其诱导旋转标架相等，当且仅当 $n\cdot b_R=0$。即使种子和弧长改变，相位方向仍由右地址给出。
+
+对已标定分支的实值带符号相位，令 $M$ 的 $m$ 行为单位观测轴。按固定顺序调正符号后，理想报告是 $aMb_R$。最近角判别只用方向。若 $p=Mb$ 与 $q=Mb'$ 的夹角为 $\theta$，两者到等角平面的距离为 $\|p\|\sin(\theta/2)$ 和 $\|q\|\sin(\theta/2)$。较小者至多为 $\|p-q\|/2$，仅当两者长度相等时取等号。若两个字仅有一个坐标不同，后一量就是对应列的范数。三个列范数的平方和为 $m$，故最短列给出 $\sqrt{m/3}$ 上界。
+
+当 $m\ge3$ 时，紧框架 $M^{\mathsf T}M=(m/3)I$ 达到该界。所有报告向量的长度均为 $\sqrt m$，汉明距离为 $h$ 时半角正弦的平方为 $h/3$。最优时每条翻转一个坐标的边都连接等长向量，所以 $\|Mb\|^2$ 在符号立方体上恒定。其 $b_i b_j$ 项系数迫使 $M^{\mathsf T}M$ 的非对角元为零。取高度为 $1/\sqrt3$ 的纬线上等间隔的单位轴，对每个 $m\ge3$ 都得到紧框架。锐欧氏误差半径为 $a\sqrt{m/3}$。取最短边的中点，即使判别器已知幅度也得到同一上界。若按圆周相位计误差，将三个坐标轴各测 $k$ 次，则对 $m=3k$ 达到 $a\sqrt{k}$。不同地址在幅度 $a,a'\le\pi/2$ 下的报告间距至少为 $\sqrt{k}(a+a')$，相应半径的开球互不相交。
+
+两个轴已足以恢复右地址。取 $n_\pm=(9,\pm5,\pm8)/\sqrt{170}$。两读数取和与差再除以 $\sqrt2$，单位幅度的结果是 $(9b_1,5b_2+8b_3)/\sqrt{85}$。设 $\beta=\arctan(1/3)$，一个半平面的四个方向为 $-3\beta,-\beta,\beta,3\beta$。三个相邻间距都是 $2\beta$，到另一半平面的末段间距是 $\pi-6\beta$。最短角平分线距离为 $3/\sqrt{85}$，故欧氏误差小于 $3a/\sqrt{85}$ 时可判别。所有两轴设计中的全局最优值仍开放。
+
+整个双侧门字也可由两个带符号报告恢复，每种联络各测一次。对三顶点取四元数共轭会交换 $u$ 与 $v$，所以共轭三角上的右相位以同一 $a$ 读取 $b_L$。分别让左轴平行于 $(4,7,21)$，右轴平行于 $(7,9,20)$。两组点积绝对值为 $2\{5,9,12,16\}/\sqrt{506}$ 与 $2\{2,9,11,18\}/\sqrt{530}$，十六个正比值互异。计入两坐标的符号后，64 个门字给出 64 条不同的有向射线。复算核对了 2,016 对，证实小于 $19a/1000$ 的误差下仍可作最近角判别。若报告只含固定一侧的一个带符号相位和共同重叠 $c$，且种子可以随门字变化，另一侧地址仍不唯一。因为共轭 $b_L$ 可遍历半径为 $\sqrt3$ 的球面，各门字都能用合适的实单位种子实现同一个 $c$。
+
+显式以经典 RH 为输入，在正零点纵坐标 $\gamma$ 处指定 Cayley 半角 $\ell=\arctan(1/(2\gamma))$。于是 $a=1/(8\gamma^2)+O(\gamma^{-4})$。圆弧长度为 $\gamma^{-1}$ 阶，分辨地址的相位误差半径为 $\gamma^{-2}$ 阶。在指定零点处精确制备有理种子仍受独立的算术条件约束。
+
 ## 有限纤维变速率下的同钟区间 {#ou-fiber-clock-finite-slew}
 
 [有限纤维变速率下的同钟区间](appendix-g-s-arc-common-native-readout.md#s-arc-clock-finite-slew)
@@ -940,6 +942,8 @@ $$
 取该尺度，临界线 $k$ 坐标的割线界给出每一对合格高度的 $\|D\|_\infty\ge2t$，也给出 $A\ge2t$。由 $A\le2/3$，和向量满足 $\|S\|_\infty\ge B/\sqrt2\ge4/3$。距离公式的三项都达到所需下界，顶端对实现等号。高度差大于 $Hd$ 时，由 $k$ 坐标的严格单调性，割线界也严格，故盒距离严格更大。 [割线界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
 当 $0<\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$、$d_\epsilon=4t_\epsilon/(1+t_\epsilon)$。相差 $Hd_\epsilon$ 的顶端对在任何尺度都可共享报告，因为其最佳盒距离等于 $2\epsilon$。选取 $d_\epsilon$ 对应的最佳尺度后，与同一报告兼容的紧高度集合不能含距离更远的点对。取极端兼容高度的中点，即达到最坏误差 $Hd_\epsilon/2$。零噪声时可以精确恢复高度。当 $\epsilon\ge2/9$ 时，带端点在任一尺度均可共享报告，返回带中心达到误差 $H/2$。 [连续高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
+另见 [任意带宽的四项读数与闭误差反演](appendix-g-native-phase-readouts.md#ou-four-exposure-wide-band)与[制备之间的右相位重置](appendix-g-native-phase-readouts.md#ou-fiber-clock-exposure-resets)。
 
 [实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) 延续几何构造与精确法线时钟。
 
