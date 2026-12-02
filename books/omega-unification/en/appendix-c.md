@@ -819,9 +819,7 @@ Write the clock angle as $h=zn+yw$, with $w$ the normalized direction of $(\thet
 Set $F(z,t,\delta)=\lambda(zn+y_s w,t,\delta)$ and $z_f=n^{\mathsf T}h_f$. At $z_f$ we have $F_z=0$. Implicit differentiation of the tangential stationarity equation gives $F_{zz}=\lambda_{zz}-\lambda_{zy}^2/\lambda_{yy}$, the Schur complement of the angle Hessian after eliminating the tangential variable. Write $D_\delta=n^{\mathsf T}M_\delta^{-1}n$, so $F_{zz}(0,0,\delta)=2/D_\delta$. Integrating twice in $z$ gives the exact excess in the squared reading
 
 $$
-F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta),
-\qquad
-J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
+F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta), \qquad J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
 $$
 
 The factor $J$ is positive and analytic, with $J(0,0,\delta)=1/D_\delta$. The scan minimum equals the free minimum precisely when the scan segment contains the free minimizing angle. [Positive-block minimization in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b13e90384cc1836301cae0544c606526c03b194d/books/omega-math/en/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
@@ -888,9 +886,7 @@ For the second bound, expand $P(t)-P(0)$ at zero. The full-band remainder is at 
 Let $S=R-\Lambda_\eta I$. Subtract $\Lambda_\eta$ from the trial's squared Rayleigh quotient. Its numerator is $2\Re\langle Sx,v(t)\rangle+v(t)^*Sv(t)$ because the pole term cancels. The numerator is zero at the center and nonnegative on both sides, so $\Re\langle Sx,v'(0)\rangle=0$. Also $R^2\preceq5R$ gives $\|Sx\|\le\sqrt5 W+W^2$. With $r_0=1/4000$ and $Z=11.72+231r_0$, for $|t|\le r_0$ this yields
 
 $$
-0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta
-\le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2
-\le700t^2 .
+0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta \le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2 \le700t^2 .
 $$
 
 Use the same pole-preserving correction when the deficit varies. Each of the three softened edges contributes a Laplacian of norm at most $2$, so $\|\partial_\delta P\|\le6/0.915<7$. Correcting a unit minimizer at one endpoint to a trial at the other changes the input by less than $41|\Delta\delta|$. The starting minimum lies in $[0,5]$, so the same quotient expansion bounds the one-sided error by $5(2+41|\Delta\delta|)41|\Delta\delta|/(1-41|\Delta\delta|)^2$. Interchanging the endpoints gives an absolute error of at most $500|\Delta\delta|$. Taking the minimum over layouts preserves this bound.
@@ -914,8 +910,7 @@ Positive definiteness first confines the qualifying phases to $\theta_f+O(\eta^4
 Use the fast kernel on the fixed coordinate axes for every orientation. A displacement crossing the ellipse boundary must reach at least the distance to the nearest boundary point, and the ball of radius $h/2$ about that point lies in the tube. These two distance bounds give the same brackets and complex second-derivative estimate uniformly under rotation. Applying the modewise Landau estimate and the disc-weighted tail above, absorb the inner-strip error for the boundary weight first and then bracket the closed window. This gives
 
 $$
-\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\}
-=N(T)\frac{rs}{4\pi}+O(Tr).
+\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\} =N(T)\frac{rs}{4\pi}+O(Tr).
 $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.
@@ -962,26 +957,9 @@ In cosine coordinates, put masses $1/(3+R)$, $(1+r_A)/(3+R)$, and $(1+r_B)/(3+R)
 
 ### Equal-weight samples in the side-$2/3$ square {#sec-ou-appc-first-band-samples}
 
-For the centered side-$2/3$ square at zero Fourier error, an equal-weight sample attains mass $1/12$ exactly when its size $N$ is divisible by twelve and repetitions are allowed. Equality in the bilinear bound forces every sample point into the torus preimages of $(1,1),(-1,-1),(-1/2,1),(1,-1/2)$ in cosine coordinates. These four cosine pairs give only six distinct points, so a distinct sample cannot attain $1/12$. The twelve-point extremizer uses one origin, three copies of $(1/2,1/2)$, and two copies of each of the four axis points with nonzero coordinate $\pm1/3$.
+For the centered open square of side $2/3$, boundary points are excluded. At zero first-band Fourier error, an equal-weight sample of size $N$ can attain mass $1/12$ if and only if $N$ is divisible by twelve and repeated points are allowed. Equality in the bilinear bound forces every sample point into the torus preimages of $(1,1),(-1,-1),(-1/2,1),(1,-1/2)$ in cosine coordinates. These four cosine pairs give only six distinct points, so a distinct sample cannot attain $1/12$. The twelve-point extremizer uses one origin, three copies of $(1/2,1/2)$, and two copies of each of the four axis points with nonzero coordinate $\pm1/3$.
 
-More generally, for $4\le N\le11$ the minimum number of hits is one if repetitions are allowed. It remains one for distinct samples through $N=10$ and becomes two at $N=11$. For one-hit constructions, write $G_{n,s}=\{(j/n,sj/n)\bmod 1:0\le j<n\}$. The grids $G_{4,2},G_{5,2},G_{6,2},G_{9,3}$ have exactly one hit and their eight sums vanish by geometric summation. In the following cases each listed cosine pair contributes all its distinct preimages on the torus. The repeated pair at $N=11$ is counted twice. The three cosine moments sum to zero in every row.
-
-| $N$ | Cosine pairs |
-|---:|:---|
-| $7$ | $(1,1),(-1/2,1),(1,-3/4),(-1,-3/4)$ |
-| $8$ | $(1,1),(-1,-1),(-2/3,1),(1/3,-1/2)$ |
-| $10$ | $(1,1),(-1,-1),(1/2,-1/2),(-1/2,1/2)$ |
-| $11$ | $(1,1),(-1,-1),(-1,-1),(-1/2,3/4),(3/4,-1/2)$ |
-
-To see why a distinct eleven-point sample needs two hits, suppose there is just one. Let $a,b,c$ count points outside in only the first coordinate, only the second, and both. Thus $a+b+c=10$. The three polynomials $X+Y+2XY$, $X+2Y+2XY$, and $2X+Y+2XY$ all sum to zero. Their respective upper bounds on the hit region and the three exterior regions are $(4,-1/2,-1/2,0)$, $(5,1/2,-1,-1)$, and $(5,-1,1/2,-1)$ by the corner test. Consequently $a+b\le8$, $a\ge4$, and $b\ge4$. Equality in the first comparison forces both points counted by $c=2$ to be the unique torus point with $(X,Y)=(-1,-1)$. The disjoint union of $G_{6,2}$ and $G_{5,2}+(1/60,0)$ has eleven distinct points and two hits.
-
-The eleven-point samples with one hit admit a complete classification. In angular coordinates let $A=2\pi/3$ and write $\mathcal O(s)$ for the four-point orbit of $(A,s)$ under $(x,y)\mapsto(-y,x)$. Besides the origin and two copies of $(\pi,\pi)$, the sample consists of $\mathcal O(m+d)$ and $\mathcal O(m-d)$, with multiplicity when the orbits coincide. Up to square symmetries the parameters are uniquely $0\le m\le\arccos(3/4)$ and $d=\arccos(3/(4\cos m))$. The sample has ten distinct locations until the upper endpoint, where the two orbits coincide and there are six distinct locations.
-
-Equality in the first polynomial puts the other eight points on the four sides. The identity $\sum\sin x(\cos y+1/2)=0$ gives a sum of $5/2$ for $\cos y+1/2$ on each vertical side. Thus each side has exactly two points with free-coordinate cosine sum $3/2$. The same argument covers the horizontal sides. The axial sine equations and $\sum\sin x\sin y=0$ force the free-coordinate sine sums on the right, left, top, and bottom to be $r,-r,-r,r$. The nonzero sum of two unit complex numbers determines their unordered pair, so the four sides come from two quarter-turn orbits. For right-side angles $m\pm d$ the cosine condition is $2\cos m\cos d=3/2$. Each $\mathcal O(s)$ contributes $2\cos s-1$ to each axial Fourier sum and $-2\cos s$ to each diagonal sum. The three fixed entries complete the cancellation in all eight modes.
-
-The equality family is quantitatively stable. For an eleven-point sample with exactly one hit, let $\delta$ be the largest modulus of its eight normalized Fourier coefficients. Let $D$ be its angular bottleneck distance to the equality family, matching with multiplicity. For sufficiently small $\delta$, two points lie near each side. Let $g$ be the largest half-gap between their free angles on any side. Then $D=O(\sqrt\delta/(g+\delta^{1/4}))$. The uniform exponent $1/4$ is sharp. For separated orbits the exponent improves to $1/2$, and its constant grows inversely with the orbit gap.
-
-The polynomial deficit bounds squared displacements at the three fixed entries and normal displacements at the eight side entries. After projection to the sides, the four complex resultants differ by $O(\sqrt\delta)$. Projecting one resultant onto $3/2+i[-\sqrt7/2,\sqrt7/2]$ and recovering the half-gap from its cosine gives the bound. Near orbit collision, increasing the half-gap on two adjacent sides by $t$ and moving the origin and one corner entry cancels the first-order Fourier error. The residual Fourier error is $\Theta(t^4)$. Every exact sample has one common half-gap on all four sides, so $D\ge t/2$.
+For $4\le N\le11$ the least hit count is one when repeats are allowed. Requiring distinct points raises it to two for $N=11$. The parameter table, the complete eleven-point equality family and its stability are given in [the detailed calculation](appendix-c-band-stability-and-flux.md#first-band-small-samples-calculations).
 
 **All sample sizes and stability.** Zero first-band error is possible exactly for $N\ge4$. The repeated minimum is $\lceil N/12\rceil$, and the distinct minimum is $\lceil N/12\rceil+\mathbf1_{N\bmod12\in\{0,11\}}$. In particular two distinct hits suffice through $N=22$ and three are necessary at $N=23$. At $N=12k-1$ with zero Fourier error, the three corner inequalities force every $k$-hit sample to repeat the corner. Rational interval certificates supply the final two-hit seeds, and an invertible Fourier Jacobian lets these seeds absorb arbitrarily small distinct perturbations of the extremal blocks. For $N=12k$ with exactly $k$ hits and normalized first-band error at most $\delta$, the angular bottleneck distance to the unique extremal multiset is $O_N(\sqrt\delta)$. Splitting two corner copies in opposite directions shows the exponent $1/2$ is sharp. [#3747](https://github.com/the-omega-institute/trureturing-books/issues/3747#issuecomment-7258450369)
 
