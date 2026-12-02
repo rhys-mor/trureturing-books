@@ -340,9 +340,11 @@ Let $P_j$ denote the outbound transport and $R$ the common return transport. Und
 Can the two routes still be distinguished when each instrument may rotate its own observation frame? Close both routes along the same short direct geodesic and let their principal rotation angles be $\theta_1,\theta_2$. Under independent frame rotations, the smallest possible relative angle of the two transports is exactly $|\theta_1-\theta_2|$. The triangle inequality gives the lower bound, and aligning the oriented axes attains it. Both runs use the same physical return path.
 
 Write $S=X^2+Y^2$. The limiting last leg of the one-turn path is the latitudinal vector $q$, with $|q|=x$ and $d\cdot q=x^2$. Its triangle has oriented area vector $d\times q/2$. The limiting legs of the two-turn path are $(0,-X,0),(M,0,0),(0,0,Y)$ in order. Half the sum of the three ordered pairwise cross products gives the second area vector. Write $\theta_j=c_j\epsilon^2+o(\epsilon^2)$. Applying the curvature operator above to the two area vectors and taking norms gives
+
 $$
 4c_1^2=K_a^2x^2(S-x^2)+K_m^2M^2x^2,\qquad 4c_2^2=K_a^2X^2Y^2+K_m^2M^2S.
 $$
+
 The interval used for length matching admits a unique limiting last-leg length $x\simeq0.212702$. With $X=1$ and $M=Y=1/10$ as above, the coefficients are $c_1\simeq2.436433$ and $c_2\simeq1.215137$. Even after each instrument chooses its best orientation, the principal angles differ by $1.221296\ldots\,\epsilon^2+o(\epsilon^2)$. If an ideal spin interface applies the lifted loop to half of a Bell pair, the probability of returning to the initial state is $(1+\operatorname{tr}G_j)/4$, where $G_j$ is the loop rotation for path $j$. The two-turn return probability exceeds the one-turn value by $1.114912\ldots\,\epsilon^4+o(\epsilon^4)$. Each instrument can also measure the return overlaps of three orthogonal pointers in its own frame and sum them to obtain the same trace. [Area calculation, principal angles and probability coefficients](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337408588)
 
 ### How long is the physical frame retained? {#ou-body-holonomy-frame-memory}
