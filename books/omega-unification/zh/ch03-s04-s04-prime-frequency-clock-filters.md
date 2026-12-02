@@ -198,7 +198,7 @@ D&=2M_2(c)-4(m-c)^2 .
 \end{aligned}
 $$
 
-取 $h>1/2$、$s=1/2+h+ic$、$K_h(x)=h/(h^2+x^2)$。在 $s$ 与 $1-\bar s$ 处，$\xi$ 均非零。将这两处的归一化对数导数相减，常数相消。函数方程和共轭使左边成为 $2\operatorname{Re}(\xi'/\xi)(s)$，临界线上的每个零点给出 $2K_h(c-\gamma)$，按重数累加。令 $Q(c)=\operatorname{Re}(\xi'/\xi)(s)$，$B(c)$ 为窗外的核和，则 $U(c)=Q(c)-B(c)$ 恰含窗内两项。[冻结的归一化预解式及其非零前提](https://github.com/the-omega-institute/trureturing/blob/3fde6c617adadbaa35e53da626200a9a078273b0/D5/S3/Zeros/Resolvent/XiNormalizedResolvent.lean#L311)
+取 $h>1/2$、$s=1/2+h+ic$、$K_h(x)=h/(h^2+x^2)$。在 $s$ 与 $1-\bar s$ 处，$\xi$ 均非零。将这两处的归一化对数导数相减，常数相消。函数方程和共轭使左边成为 $2\operatorname{Re}(\xi'/\xi)(s)$，临界线上的每个零点给出 $2K_h(c-\gamma)$，按重数累加。令 $Q(c)=\operatorname{Re}(\xi'/\xi)(s)$，$B(c)$ 为窗外的核和，则 $U(c)=Q(c)-B(c)$ 恰含窗内两项。[冻结的归一化预解式及其非零前提](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
 
 在质心处，$U(m)=2h/(h^2+D/4)$。记亏量 $E_h(c)=2/h-U(c)$，则 $D=4h^2E_h(m)/U(m)\ge 2h^3E_h(m)$。两个偏移关于质心对称，故 $U'(m)=0$，而 $|K_h''|\le 2/h^3$。因此把探针放在 $c$ 上至多损失 $2|c-m|^2/h^3$ 的亏量下界。计数、质心围栏、总读数上界和窗外贡献下界就足以检验一个正间距。
 
