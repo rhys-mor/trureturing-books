@@ -141,6 +141,8 @@ $$
 
 费马的面积定理排除上述有理三角形，因而排除有理刻度下的外腿精确匹配。取 $p=5$ 时两路余弦仍相差 $25/2197$；当 $|p|$ 增大，差值的四阶系数趋于 $8$。[费马的有理直角三角形定理](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
 
+随机输入也能标定相对自旋。素数壳的四阶矩给出末端线保真度，带符号的次序差还能约束共同输入的朝向。[素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md) 推导了这些读数的分辨界。
+
 这个角差也有一个全程可按分数核对的算例。取三腿角的半角正切为 $(1/18,1/21,11/24)$，两外腿伸向同侧。取两腿角的半角正切为 $(1/3,3/14)$，两条路线的总角半角正切均为 $23/39$，端点内积均为 $748/1025$。在上文的 $i,j,k$ 坐标中，从两路共同的初始单位指针 $j$ 出发。两腿路线选取端点两侧的两个镜像折点时，与三腿路线的终端指针弦距平方分别为 $17056900/1895470369$ 和 $1764/48841$。两种镜像都能分辨。[有理顶点与逐腿输运](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [用闭合路径的球面面积核对弦距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
 
 这组读数还能反推出两转弯路线的哪段长度？固定一转弯参考的角长 $P,Q>0$、总角长 $L=P+Q<\pi$ 与端点余弦 $H=\cos P\cos Q$。用同一初始指针读两种镜像的较小端点夹角 $\delta=E_1-E_2$，其中 $E_1=2\arctan(\tan(P/2)\tan(Q/2))$。令 $c=\cos(L/2)$，$f=\sqrt{(1+H)/2}$，$x=f\cos((E_1-\delta)/2)$，$y=f\sin((E_1-\delta)/2)$。设三段角长为 $A,B,C$，外段同侧取 $\sigma=+1$、异侧取 $\sigma=-1$。旋量乘积给出 $\cos(B-L/2)=c+2g$，其中同侧取 $g=y$、异侧取 $g=x-c$。这给每种符号至多两个 $0<B<L$ 的根。对同侧根取 $d=2\arccos(x/\cos(B/2))$，对异侧根取 $d=2\arcsin(y/\sin(B/2))$。保留实数解 $0\le d<L-B$，两外段由 $(L-B\pm d)/2$ 配成一对。代回旋量坐标即可验证每个保留解都能实现。[四支重建与可行性条件](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317908150)
@@ -284,7 +286,7 @@ $$
 \Delta\tau=\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}.
 $$
 
-共同返回的时间与三个静止原生操作、制备和读出一起，在[完整前向计时公式](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-full-forward-time)中各计一次。用前述已知曲率算子 $L$ 及 $d=(M,-X,Y)$，在有向正交腰部标架中有 $L=\operatorname{diag}(K_a,K_m,K_m)$。选 $n=L^{-1}d/\|L^{-1}d\|$，再选已知正交单位 $v,w$ 满足 $v\times w=n$。前述有向面积展开于是给出
+共同返回的时间与三个静止原生操作、制备和读出一起，在[完整前向计时公式](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-full-forward-time)中各计一次。[光滑停稳的 Fermi–Walker 实现](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-stopped-fermi-walker)在有限速度和固有加速度上限下精确保留同一经典 $G_j$ 与完整等时；量子信道复用另需所述相干自旋接口。用前述已知曲率算子 $L$ 及 $d=(M,-X,Y)$，在有向正交腰部标架中有 $L=\operatorname{diag}(K_a,K_m,K_m)$。选 $n=L^{-1}d/\|L^{-1}d\|$，再选已知正交单位 $v,w$ 满足 $v\times w=n$。前述有向面积展开于是给出
 
 $$
 A_{v,w}(G_1)=o(\eta^2),\qquad
@@ -304,6 +306,8 @@ $$
 ### 区分等时路线需要多少次新鲜调用？ {#ou-body-holonomy-fresh-call-budget}
 
 在同一隐藏路线下独立重抽已构造的三槽复合，只需上述平均分离条件，就有精确的自适应判别下界。校准两备择后，最小固定置信度预算有阶 $a_T^{-6}\eta^{-4}$ 及精确渐近常数，固定几何分析轴也达到同阶。[定理与完整证明](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
+
+另一个观察接口只增加一个公开的总相位奇偶符号，在精确有限校准的加权 $\ell^1$ 域内给出无加性 Landau 余项的同一次前向三次信道。其固定可行 $T$ 的实际路线分离、新鲜调用下界与完整等时控制见[有限高度的精确旗标读数](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-finite-phase-parity)。
 
 ### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
 
