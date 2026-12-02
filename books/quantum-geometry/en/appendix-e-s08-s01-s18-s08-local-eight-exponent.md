@@ -82,11 +82,11 @@ $$
  (P,Q,S,T)=\bigl(m+b_m U,\ R_i(m-b_m U),\ -m+b_m V,\ R_i(-m-b_m V)\bigr).
 $$
 
-All four are unit quaternions. Give the spokes from vertex $0$ unit gain and place gains $QP^{-1},PS^{-1},ST^{-1}$ on the oriented rim edges $12,23,31$, respectively. Use the inverse gain on each reversed edge. The four face cosines are $P\cdot Q$, $S\cdot T$, $P\cdot S$, and $Q\cdot T$. The scalar equation makes the first two equal to $k$, and the last two both equal $-m^2+b_m^2d=k$. Each face angle is therefore exactly $e$ for every sufficiently small positive $\tau$, since face angles use $\arccos$ on $[0,\pi]$. Any rational $A,M,B$ satisfying the strict bounds below give a semialgebraic family by the root selection and normalizations above. [The axial shift and the exact face equation](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+All four are unit quaternions. Give the spokes from vertex $0$ unit gain and place gains $QP^{-1},PS^{-1},ST^{-1}$ on the oriented rim edges $12,23,31$, respectively. Use the inverse gain on each reversed edge. The private vertex potentials $x_2=yP_i^{-1}$ and $x_3=zS_i^{-1}$ give the five cosines defining $F_i(W)$. The four face cosines are $P\cdot Q$, $S\cdot T$, $P\cdot S$, and $Q\cdot T$. The scalar equation makes the first two equal to $k$, and the last two both equal $-m^2+b_m^2d=k$. Each face angle is therefore exactly $e$ for every sufficiently small positive $\tau$, since face angles use $\arccos$ on $[0,\pi]$. Any rational $A,M,B$ satisfying the strict bounds below give a semialgebraic family by the root selection and normalizations above. [The axial shift and the exact face equation](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
 
 ## The two private branches and the shared endpoint scale
 
-Near $W=1$, the four-terminal calculation gives the exact optimum $F_i=\max(F_{i,+},F_{i,-})$ from a weak branch $F_{i,+}$ and a strong branch $F_{i,-}$. Use its critical constants $\lambda,\beta,\kappa$. Divide its weak slope coefficient in $e_b-e$ by $2K_bH_b$ to obtain $\mu>0$, the weak slope coefficient in $\tau$, where $K_b=\cos(e_b/2)$ and $H_b=\sin(e_b/2)$. [Private branch calculation](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+Write $W=\exp X$ and $v=|X|$. Near $W=1$, the four-terminal calculation gives the exact optimum $F_i=\max(F_{i,+},F_{i,-})$ from a weak branch $F_{i,+}$ and a strong branch $F_{i,-}$. Use its critical constants $\lambda,\beta,\kappa$. Divide its weak slope coefficient in $e_b-e$ by $2K_bH_b$ to obtain $\mu>0$, the weak slope coefficient in $\tau$, where $K_b=\cos(e_b/2)$ and $H_b=\sin(e_b/2)$. [Private branch calculation](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
 
 In the actual page frame, the quadratic form is
 
@@ -114,7 +114,7 @@ $$
 
 The $O(\psi_i v)$ term includes the shift's $O(\psi_i)$ change in the weak slope. The expansions use orthonormal coordinates on each page and remain uniform as the frames rotate. At the pin the shifted pages have slack $\lambda\psi_i/2+o(\psi_i)$, and the terminal slacks are zero. The three groups thus have slack orders $2$, $8/3$, and $+\infty$. On a sufficiently small neighborhood, $|R_{i,+}|\le\lambda\psi_i/6+\eta v^2$ for any fixed $\eta>0$. Choose an ample rational $\chi>0$ so that the strong branch is at most $u+\lambda\psi_i-\Lambda(\tau)\mathbf a_i\cdot X+\chi v^2$, where $\Lambda(\tau)=\lambda+O(\tau)\ge\lambda/2$.
 
-On the closed cap put $t=X/v$ and $w=\tan(v/2)$. The replay covers $0\le w\le1/\sqrt8$ in six closed direction charts. On every box it finds a page whose limiting cap projection $c=\mathbf a_i^*\cdot t$ and three weighted two-column margins are all at least $10^{-14}$. Thus for each $0<v\le v_0$, some limiting private height is strictly below $u_b$. At $w=0$ the second margin reduces to
+On the closed cap put $w=\tan(v/2)$ and, for $v>0$, $t=X/v$. Each direction chart fixes one coordinate to $+1$ or $-1$, ranges the other two over $[-1,1]$, and normalizes the vector. The replay covers $0\le w\le1/\sqrt8$ in six closed direction charts. On every box it finds a page whose limiting cap projection $c=\mathbf a_i^*\cdot t$ and three weighted two-column margins are all at least $10^{-14}$. Thus for each $0<v\le v_0$, some limiting private height is strictly below $u_b$. At $w=0$ the second margin reduces to
 
 $$
  \frac{c}{\rho}\bigl(c^2+5p^2-q^2/\kappa\bigr)

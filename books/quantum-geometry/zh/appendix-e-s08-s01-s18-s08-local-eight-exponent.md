@@ -82,11 +82,11 @@ $$
  (P,Q,S,T)=\bigl(m+b_m U,\ R_i(m-b_m U),\ -m+b_m V,\ R_i(-m-b_m V)\bigr).
 $$
 
-四个中心都是单位四元数。从顶点 $0$ 出发的辐条增益为 $1$，沿有向边 $12,23,31$ 的增益分别为 $QP^{-1},PS^{-1},ST^{-1}$，反向边使用逆增益。四个面余弦为 $P\cdot Q$、$S\cdot T$、$P\cdot S$、$Q\cdot T$。前两个由标量方程等于 $k$，后两个都等于 $-m^2+b_m^2d=k$。面角用 $[0,\pi]$ 上的 $\arccos$ 定义，所以对每个充分小的正 $\tau$，每个面的缺陷都精确等于 $e$。任取满足下文严格界的有理 $A,M,B$，上述根选择与归一化便给出半代数族。[轴向位移与精确面方程](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+四个中心都是单位四元数。从顶点 $0$ 出发的辐条增益为 $1$，沿有向边 $12,23,31$ 的增益分别为 $QP^{-1},PS^{-1},ST^{-1}$，反向边使用逆增益。取私有顶点势 $x_2=yP_i^{-1}$、$x_3=zS_i^{-1}$，便得到定义 $F_i(W)$ 的五个余弦。四个面余弦为 $P\cdot Q$、$S\cdot T$、$P\cdot S$、$Q\cdot T$。前两个由标量方程等于 $k$，后两个都等于 $-m^2+b_m^2d=k$。面角用 $[0,\pi]$ 上的 $\arccos$ 定义，所以对每个充分小的正 $\tau$，每个面的缺陷都精确等于 $e$。任取满足下文严格界的有理 $A,M,B$，上述根选择与归一化便给出半代数族。[轴向位移与精确面方程](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
 
 ## 两条私有分支与共用端点的尺度
 
-在 $W=1$ 附近，四末组页的计算给出精确最优值 $F_i=\max(F_{i,+},F_{i,-})$，其中 $F_{i,+}$ 为弱分支，$F_{i,-}$ 为强分支。沿用该处的临界常数 $\lambda,\beta,\kappa$，再把关于 $e_b-e$ 的弱斜率系数除以 $2K_bH_b$，得到这里关于 $\tau$ 的系数 $\mu>0$，其中 $K_b=\cos(e_b/2)$、$H_b=\sin(e_b/2)$。[私有分支的计算](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+记 $W=\exp X$、$v=|X|$。在 $W=1$ 附近，四末组页的计算给出精确最优值 $F_i=\max(F_{i,+},F_{i,-})$，其中 $F_{i,+}$ 为弱分支，$F_{i,-}$ 为强分支。沿用该处的临界常数 $\lambda,\beta,\kappa$，再把关于 $e_b-e$ 的弱斜率系数除以 $2K_bH_b$，得到这里关于 $\tau$ 的系数 $\mu>0$，其中 $K_b=\cos(e_b/2)$、$H_b=\sin(e_b/2)$。[私有分支的计算](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
 
 在实际页标架中定义二次型
 
@@ -114,7 +114,7 @@ $$
 
 这里弱分支因位移产生的斜率误差为 $O(\psi_i)$，已计入 $O(\psi_i v)$。展开在各页的正交标架中进行，所以标架转动时估计仍一致。在固定端点，位移页的余量为 $\lambda\psi_i/2+o(\psi_i)$，末组余量为零。三组的余量阶依次为 $2$、$8/3$、$+\infty$。缩小邻域后，弱余项满足 $|R_{i,+}|\le \lambda\psi_i/6+\eta v^2$，其中 $\eta>0$ 可任取。取一个充分大的有理数 $\chi>0$，强分支相对 $u$ 的余量至多为 $\lambda\psi_i-\Lambda(\tau)\mathbf a_i\cdot X+\chi v^2$，其中 $\Lambda(\tau)=\lambda+O(\tau)\ge\lambda/2$。
 
-先看整张闭帽。令 $t=X/v$、$w=\tan(v/2)$。重放在六个闭方向图上覆盖 $0\le w\le1/\sqrt8$，逐盒找到一页，使其极限帽投影 $c=\mathbf a_i^*\cdot t$ 和三条加权双列界的余量都至少为 $10^{-14}$。每个 $0<v\le v_0$ 因而都有一页的极限私有高度严格小于 $u_b$。在 $w=0$，三条余量中的第二条化为
+先看整张闭帽。当 $v>0$ 时令 $t=X/v$，并记 $w=\tan(v/2)$。每张方向图把一个坐标固定为 $+1$ 或 $-1$，另两个遍历 $[-1,1]$，再将向量归一化。重放在六个闭方向图上覆盖 $0\le w\le1/\sqrt8$，逐盒找到一页，使其极限帽投影 $c=\mathbf a_i^*\cdot t$ 和三条加权双列界的余量都至少为 $10^{-14}$。每个 $0<v\le v_0$ 因而都有一页的极限私有高度严格小于 $u_b$。在 $w=0$，三条余量中的第二条化为
 
 $$
  \frac{c}{\rho}\bigl(c^2+5p^2-q^2/\kappa\bigr)
