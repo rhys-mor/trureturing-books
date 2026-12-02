@@ -302,6 +302,7 @@
       - [E.8.1.18 How fast can a finite book approach the pinned radius?](appendix-e-s08-s01-s17-critical-exponent.md)
         - [E.8.1.18.1 The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md)
         - [E.8.1.18.2 A heptagonal eight-page book attains the critical pinned radius](appendix-e-s08-s01-s18-s02-planar-heptagon.md)
+        - [E.8.1.18.3 Why quartic order requires at least nine pages](appendix-e-s08-s01-s18-s03-quartic-obstruction.md)
     - [E.8.2 Born weights, dynamics, and ensembles](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 Orbits, observers, and complex structure](appendix-e-s08-s03-orbits-and-structure.md)
 - [Appendix F Exclusion Balls, Face Polarity, and Spin-Factor Orientation Classification](appendix-f.md)

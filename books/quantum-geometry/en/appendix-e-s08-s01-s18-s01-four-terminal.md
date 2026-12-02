@@ -158,4 +158,4 @@ $$
  2p<4+b\le7 .
 $$
 
-Among arcs with exactly four terminal pages, only a common pair line can still give $p>13/4$. For eight-page books with $p>3$, the scale count allows two, three, or four terminal pages. The two- and three-terminal allocations remain open, and the optimized eight-page exponent $p_8$ is still bounded by $3\le p_8\le4$.
+Among arcs with exactly four terminal pages, only a common pair line can still give $p>13/4$. For eight-page books with $p>3$, the scale count allows two, three, or four terminal pages. Across all allocations, the cap constraints at the limiting shared endpoint give $3\le p_8<4$. The exact exponent remains open. [Why eight pages cannot attain quartic order](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
