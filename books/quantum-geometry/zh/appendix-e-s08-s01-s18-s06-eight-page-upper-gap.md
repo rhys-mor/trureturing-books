@@ -161,7 +161,7 @@ $$
 若 $n_*\cdot\lambda\ne0$，对每张中组页记 $d_i=\operatorname{ord}_\tau |I_i\cdot n|$，恒零时取 $+\infty$。任取不同的两张中组页 $i,j$，有
 
 $$
- \min(d_i,d_j)\le\min(a_i,a_j)-r_0. \tag{1}
+ \min(d_i,d_j)\le\min(a_i,a_j)-r_0. \qquad (1)
 $$
 
 为证此式，交换指标使 $a_i\le a_j$，并设 $d'=\min(d_i,d_j)$。若式 $(1)$ 不成立，则 $d'>a_i-r_0\ge0$。把 $n$ 投影到 $I_j$ 的实际赤道并归一化。改动为 $O(|I_j\cdot n|)$，所以所得方向在 $I_i$ 上的绝对投影仍为 $O(\tau^{d'})$，两投影恒零时仍为零。给此方向选符号，使第三张中组页所选分支的参照线性项非负。另取有理数 $y$ 满足

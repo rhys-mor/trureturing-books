@@ -161,7 +161,7 @@ The transverse middle pages gain weakly at exponent $1+x<\min(r_0,2x)$. Page $C$
 If $n_*\cdot\lambda\ne0$, let $d_i=\operatorname{ord}_\tau |I_i\cdot n|$ for each middle page, with order $+\infty$ for an identically zero projection. For every pair of distinct middle pages $i,j$,
 
 $$
- \min(d_i,d_j)\le\min(a_i,a_j)-r_0. \tag{1}
+ \min(d_i,d_j)\le\min(a_i,a_j)-r_0. \qquad (1)
 $$
 
 To prove this, relabel so $a_i\le a_j$, and set $d'=\min(d_i,d_j)$. If (1) fails, then $d'>a_i-r_0\ge0$. Project $n$ onto the actual equator of $I_j$ and normalize. The movement is $O(|I_j\cdot n|)$, so the new absolute projection on $I_i$ is still $O(\tau^{d'})$, or remains zero if both original projections vanish identically. Choose the sign to make the reference linear term on the third middle page's selected branch nonnegative. Take a separate rational $y$ with
