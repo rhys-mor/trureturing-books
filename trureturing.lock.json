@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "97ee7a9e55ad5a7e24f24212b091759ac14b6af6",
-  "pinned_at": "2026-12-02T13:53:28Z",
+  "commit": "856829aa1fd7065ff79300b7768a5ad7afc00f4f",
+  "pinned_at": "2026-12-02T14:34:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14283,6 +14283,19 @@
       "statement_id": "sha256:e913b8631b24f6bc394435428509f6453524d95ca83a4438061b69f117a62892",
       "line": 138,
       "signature": "theorem equal_share_gap (t : Tilt) (p : EqualPair) : Separation t p (gap t p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProjectionRange/ProjectionToleranceEnvelope.tolerance_envelope": {
+      "module": "D5/S3/Geometry/ProjectionRange/ProjectionToleranceEnvelope",
+      "name": "D5.S3.Geometry.ProjectionRange.ProjectionToleranceEnvelope.tolerance_envelope",
+      "kind": "theorem",
+      "statement_id": "sha256:f76d8b6251ae5deec7088a9b8a92933475b97b72f107c5fd4d08ef0d440e039b",
+      "line": 226,
+      "signature": "theorem tolerance_envelope (u : Setting) (p : Pair u) : Envelope u p (discrepancy u p)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31420,14 +31433,9 @@
       "module": "D5/S3/Weil/Analytic/NymanCompletionFactorError",
       "name": "D5.S3.Weil.Analytic.NymanCompletionFactorError.uniform_completion_factor_mellin_error",
       "kind": "theorem",
-      "statement_id": "sha256:c515fe1a9de51ec51e8b15b3029a96a3f519bac7532087cce0ac77a016429138",
+      "statement_id": "sha256:bc9ab2ab344cdc6e981fb5e8ab106a6be3832156f47f12191e0c63c27e97d7ec",
       "line": 346,
-      "signature": "theorem uniform_completion_factor_mellin_error : ∃ K : ℝ, 0 < K ∧ ∀ ε k : ℝ, 0 ≤ ε → ε ≤ 1 / 8 → 0 ≤ k → k ≤ 1 → MemLp (correction ε k) 2 mellinMeasure ∧ Real.sqrt (∫ t, ‖correction ε k t‖ ^ 2 ∂mellinMeasure) ≤ K * ε",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem uniform_completion_factor_mellin_error : ∃ K : ℝ, 0 < K ∧ ∀ ε k : ℝ, 0 ≤ ε → ε ≤ 1 / 8 → 0 ≤ k → k ≤ 1 → MemLp (correction ε k) 2 mellinMeasure ∧ Real.sqrt (∫ t, ‖correction ε k t‖ ^ 2 ∂mellinMeasure) ≤ K * ε"
     },
     "D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight": {
       "module": "D5/S3/Weil/Analytic/NymanContinuousRieszRate",
@@ -31436,6 +31444,32 @@
       "statement_id": "sha256:d8102056d5853b3670560bdfb8d46ac2b1eff3453d139704995a7ee934e40795",
       "line": 236,
       "signature": "theorem halfline_rate_continuous_weight {damping exponent : ℝ} (he : damping ≤ 1 / 4) (hb : 0 < exponent) (hbe : exponent < damping) : ∃ K : ℝ, 0 < K ∧ ∀ weight : ℝ, 0 ≤ weight → weight ≤ 1 → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * infinite damping x) 2 positiveMeasure ∧ ∀ cutoff : ℝ, 0 < cutoff → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * weighted damping cutoff x) 2 positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖((x ^ (weight * damping) : ℝ) : ℂ) * (infinite damping x - weighted damping cutoff x)‖ ^ 2) ≤ K * cutoff ^ (-2 * exponent)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.halfline_poisson_gap_uniform_little_o": {
+      "module": "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer",
+      "name": "D5.S3.Weil.Analytic.NymanHalflinePoissonTransfer.halfline_poisson_gap_uniform_little_o",
+      "kind": "theorem",
+      "statement_id": "sha256:5249c2ed85fd040aa6cca864180731c7cc36093194cb44b16347d2c8fbc33064",
+      "line": 847,
+      "signature": "theorem halfline_poisson_gap_uniform_little_o : TendstoUniformlyOn (fun e k => (halflineEnergy e k - poissonEnergy e k) / (e * Real.sqrt e)) (fun _ => 0) (𝓝[>] (0 : ℝ)) (Icc 0 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.weighted_nyman_halfline_first_order": {
+      "module": "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer",
+      "name": "D5.S3.Weil.Analytic.NymanHalflinePoissonTransfer.weighted_nyman_halfline_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:5249c2ed85fd040aa6cca864180731c7cc36093194cb44b16347d2c8fbc33064",
+      "line": 503,
+      "signature": "theorem weighted_nyman_halfline_first_order : TendstoUniformlyOn (fun e k => halflineEnergy e k / e) (fun k => (1 + k) * poissonCoefficient (k / (1 + k))) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
