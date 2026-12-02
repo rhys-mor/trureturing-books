@@ -51,6 +51,25 @@ The fixed-start normal clock has its own endpoint identity. We have $N_A\cdot N(
 
 `MODEL / ARGUED` If the schedule allows stops and instantaneous speed changes, insert a stationary wait of coordinate duration $w>0$ at arclength $s_0$ on each route, then resume the same symmetric moving schedule. The moving contributions still agree. During the wait $d\tau_i=n_i(s_0)\,dt$, with $n_1(s_0)=1+\varepsilon$ and $n_2(s_0)=1$. At their common arrival $(T+w,D)$ the first clock leads by exactly $\varepsilon w$.
 
+### Smooth traversal under an acceleration bound {#ou-induced-geodesic-smooth-traversal}
+
+`ARGUED` To bring both clocks smoothly to rest at every turn, collect $0,L,s_0,L-s_0$, every right-join arclength of either route, and their reflections about $L/2$. Sort the distinct values as $0=a_0<\cdots<a_m=L$. Set $h_j=a_{j+1}-a_j$ and $t_j=Ta_j/L$. Fix a smooth symmetric bump $\rho$ supported on $[0,1]$, positive on $(0,1)$ and of integral one. Its integral $\sigma(u)=\int_0^u\rho(v)\,dv$ increases strictly from zero to one, has all positive-order derivatives zero at both ends, and satisfies $\sigma(1-u)=1-\sigma(u)$. On $[t_j,t_{j+1}]$ use the same arclength on both routes,
+$$
+s(t)=a_j+h_j\,\sigma\!\left(\frac{t-t_j}{Th_j/L}\right),\qquad x_i(t)=\Gamma_i(s(t)).
+$$
+Reflected intervals have equal durations, so $s(T-t)=L-s(t)$ and $\dot s(T-t)=\dot s(t)$. Each geodesic leg is smooth up to its ends. By the chain rule every time derivative of positive order of $x_i$ in a local chart vanishes on approach to a partition time from either side. Thus both spatial paths are $C^\infty$ through every right turn.
+
+On each open interval $\Gamma_i$ is a unit-speed $g_B$-geodesic, so the spatial covariant acceleration of $x_i$ in coordinate time is $\nabla^{g_B}_t\dot x_i=\ddot s\,\Gamma_i'(s)$. It vanishes at partition times. On the full traversal,
+$$
+\|\dot s\|_\infty\le\frac{L\|\sigma'\|_\infty}{T},\qquad
+\|\nabla^{g_B}_t\dot x_i\|_{g_B}=|\ddot s|\le\frac{L^2\|\sigma''\|_\infty}{T^2\min_j h_j}.
+$$
+The finite partition has $\min_j h_j>0$. Given any cap $a_{\max}>0$, choose $T$ large enough that the speed bound is below $c$ and the acceleration bound is at most $a_{\max}$. Both worldlines are then timelike since $n_i\ge1$.
+
+In coordinate time the carried reading is $\tau_i(t)=\int_0^t\sqrt{n_i(s(v))^2-\dot s(v)^2/c^2}\,dv$, valid also at rest. Since $n_2(s(t))=n_1(s(T-t))$ and the speed is symmetric, $\dot\tau_2(t)=\dot\tau_1(T-t)$ and $\tau_1(T)=\tau_2(T)$. At $s=s_0$ the clocks are at rest and tick at $1+\varepsilon$ and $1$, respectively. At $T/2$ both reach $s=L/2$. Since $s_0+r<L/2$, only the first clock has crossed a lapse bump, so $\tau_1(T/2)>\tau_2(T/2)$.
+
+For the common wait, hold $s=s_0$ for $w>0$ and shift the rest of the schedule by $w$. All derivatives of positive order already vanish there, so the insertion is smooth and respects the cap. Time translation preserves the moving integrals. The wait adds $(1+\varepsilon)w$ and $w$, respectively, giving the first clock a lead of exactly $\varepsilon w$ at $(T+w,D)$.
+
 ## Common arcs and the information in a short first leg {#ou-induced-geodesic-short-leg-clock}
 
 A nonconstant acute normal arc and its inverse-Gauss image are geodesics of both metrics only for a waist arc or a pure meridian. For an oblique normal arc at normal unit speed, angular momentum $c=\cos^2\lambda\,\varphi'$ is constant. With $u=\cos\lambda$, the squared physical Clairaut constant would be
@@ -66,3 +85,35 @@ Fix a waist start. For a short endpoint let $z=\lambda^2$ and $w=\varphi^2$, whe
 For a prescribed oblique exit clock, the two short readings determine the absolute latitude $\lambda>0$ and angular distance $\varphi>0$. Let $C=\cos\lambda\cos\varphi$ and $\rho=\cos\lambda\sin\varphi$. Identify the horizontal waist plane with a rational orthonormal coordinate plane. Write $v_j$ for a rational vector along the forward horizontal tangent of arrival $j$, and $\sigma_j$ for its signed meridional speed divided by horizontal speed in the actual metric. The fixed exit clock gives a slope magnitude $\tau>0$ by rotation and waist reflection of the unique short geodesic. Define $V_j=|v_j|^2$, $d_j=-\tau\sigma_j\sqrt{V_j}\rho$ and $D_j=V_j\rho^2-d_j^2$. The exit with latitude sign $\epsilon_j$ needs a horizontal endpoint projection $w_j$ with $|w_j|=\rho$ and $v_j\cdot w_j=\epsilon_j d_j$. In the rational orthogonal basis $v_j,Jv_j$, with $J$ a quarter turn, the other dot product must square to $D_j$. Thus the exit exists in the double rational carrier exactly when $C,\sin\lambda,\cos\lambda,d_j$ are rational and $D_j$ is a rational square, including zero. In that case $(\epsilon_j d_j v_j\pm\sqrt{D_j}\,Jv_j)/V_j$ lists the possible projections. The guard congruence can be tested on these endpoint candidates. Over the reals the right join criterion reduces to $|\sigma_j|\tau\le1$.
 
 For example, take two short waist arrivals from double-rational normals with the same positive latitude and angular displacement $2\arctan q$, on orthogonal angular azimuths, with a small positive $q\in G\mathbb Z_{(G)}$. Their lengths and endpoint overlaps agree. A positive-latitude departure to that latitude and angular distance has initial derivative $d\lambda/d\varphi>1$. Indeed the geodesic in angular coordinates satisfies $\lambda''=RR'/\ell^2+2(R'/R)(\lambda')^2<0$ through its positive latitudes. Its physical slope is $\ell/R(0)$ times that derivative. Attempting to reuse this oblique clock for a right exit therefore gives $|\sigma_j|\tau>1$. A different, horizontal clock admits distinct menus of exits for these two arrivals. A horizontal leg along the second azimuth is right for the first arrival alone.
+
+## The interior overlap clock and the signed transport correction {#ou-physical-leg-interior-clock}
+
+`ARGUED` In the short angular section at the waist, use coordinates $(\lambda,\varphi)$ and the two metrics above. Compare the physical minimizing leg $P$ and the inverse-Gauss normal minor leg $Q$ from $(0,0)$ to $(tU,tV)$, with $U,V>0$ fixed. Use the same fraction $u$ of physical arclength on both paths. Their endpoint overlaps agree. The interior readings use $\tau(\lambda,\varphi)=-\log(\cos\lambda\cos\varphi)$, based at departure.
+
+For the metric $d^2 d\lambda^2+f(\lambda)^2 d\varphi^2$, put $a=-f(0)f''(0)/d^2$ and $b_1=-f''(0)/f(0)$. In the parameter of constant speed for that metric, the short geodesic is
+
+$$
+tu(U,V)+t^3(u-u^3)(aUV^2/6,-b_1U^2V/3)+O(t^5).
+$$
+
+The two geodesic equations give second derivatives $-a t^3 UV^2 u$ and $2b_1t^3U^2V u$ to cubic order. Integrating with the two fixed endpoints gives the displayed coefficients. The maps from endpoints to short geodesics are analytic, and joint sign reversal of the two coordinates makes the expansion odd in $t$. Put $r=R(0)$ and $\eta=r/\ell$. The coefficient pair $(a,b_1)$ is $(1,1)$ for $Q$ and $(\eta,\eta^{-1})$ for $P$.
+
+To compare at equal fractions of physical arclength, project their cubic difference onto the complement of $(U,V)$ for the physical waist metric $\operatorname{diag}(\ell^2,r^2)$. Indeed reparametrization alters only the cubic component along the leading chord. The physical constant speeds squared differ by $O(t^6)$ by stationarity of energy at the minimizing geodesic and $O(t^3)$ closeness in position and velocity. Their speed equation therefore sets the physical longitudinal component of the cubic velocity difference to zero. With $D=\ell^2U^2+r^2V^2$ and $\Delta=(1-\eta)UV(V^2/6-U^2/(3\eta))$, the projected cubic coefficient is $(\Delta/D)(-r^2V,\ell^2U)$. Consequently
+
+$$
+\tau_P(u)-\tau_Q(u)= t^4(u^2-u^4)(\ell^2-r^2)UV\,\Delta/D+O(t^6).
+$$
+
+The leading term follows from the quadratic part $(\lambda^2+\varphi^2)/2$ of the scalar clock. Equal absolute physical arclength has the same leading difference, since $|L_P-L_Q|=O(t^5)$ and the derivative of the clock in $u$ is $O(t^2)$. In an interior interval away from the ends, differentiation in physical arclength gives a leading difference of order $t^3(2u-4u^3)(\ell^2-r^2)UV\Delta/D^{3/2}$. These are endpoint-normal overlap clocks along a leg. The tangent half-angle quadratic clocks on the zero–π S arc use their own Brownian arclength preparation.
+
+Both normal images remain in a round $S^2$ in the fixed ambient angular section. The ambient perpendicular direction is parallel, and the active tangent plane transports by the round sphere connection because the physical and normal tangent hyperplanes agree. The oriented area of $P$ followed by the reversed $Q$ is $\mathcal A=\int_P\sin\lambda\,d\varphi-\int_Q\sin\lambda\,d\varphi$. In the continuous signed lift the relative angle is $\mathcal A/2$ in the positive curvature orientation. At fixed normalized azimuth $u$, the cubic latitude difference is $-t^3(u-u^3)\Delta/V$. Thus $\mathcal A=-t^4\Delta/4+O(t^6)$. The interior clock difference has leading term $-4(u^2-u^4)(\ell^2-r^2)UV\mathcal A/D$. The endpoint magnitudes and registered angular plane supply the calibration.
+
+An exact angle can also be computed. With endpoint $(\Lambda,\Phi)$ and physical angular momentum $p$, solve $\Phi=\ell\int_0^\Lambda p/[R(x)\sqrt{R(x)^2-p^2}]\,dx$ for its unique positive short-arc value. Substitution of $dR=-\ell\sin\lambda\,d\lambda$ gives the first area integral as $\arccos(p/r)-\arccos(p/R(\Lambda))$. For $Q$, the plane equation is $\tan\lambda=k\sin\varphi$, $k=\tan\Lambda/\sin\Phi$. Substituting $\cos\varphi$ gives its area integral as $\arcsin(k/\sqrt{1+k^2})-\arcsin(k\cos\Phi/\sqrt{1+k^2})$. These expressions determine the signed correction when the latitude sign and the oriented angular section are registered.
+
+`MODEL / ARGUED` Suppose this interior overlap is used as a calibrated right phase on a retained critical-line ordinate. At a fixed interior fraction with nonzero geometric coefficient, the phase delay has size $\delta\asymp t^4$. For a centered full Poisson ordinate law let $\Pr(|\Gamma|>T)\sim K\log(T)/T$. The signed phase comparison at unequal exposure has a real multiplier $\mathbb E\cos(\delta\Gamma)$. Its deficit is asymptotic to $(\pi K/2)\delta\log(1/\delta)$. With cutoff $|\Gamma|\le T$ and $T\to\infty$, the deficit is asymptotic to $(K/2)\delta^2T\log T$ when $\delta T\to0$, and to
+
+$$
+K\delta\log(1/\delta)\int_0^c\frac{1-\cos y}{y^2}\,dy
+$$
+
+when $\delta T\to c>0$. In the latter formula $c=\infty$ gives the full coefficient. The tail count gives the scaled measure $K y^{-2}\,dy$ away from zero. Near zero use $1-\cos y\le y^2/2$ and the truncated second moment $\mathbb E[\Gamma^2;|\Gamma|\le T]\sim K T\log T$, which follows by tail integration with endpoint subtraction. Large $y$ is bounded by the scaled tail. At a fixed cutoff the delay instead gives a deficit of order $t^8$. These readings need the signed marked phase on the same registered exposure. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
