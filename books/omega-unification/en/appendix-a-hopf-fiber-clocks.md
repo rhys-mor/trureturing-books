@@ -442,6 +442,22 @@ Rephasing a representative lift by $q\mapsto qe^{i\chi}$ adds $\chi_{\rm end}-\c
 
 `CERT` Now retain only the base vertices $(-3i+4k)/5,(4i+3k)/5,-k$ and join them cyclically by shortest great-circle arcs on the base. They traverse one entire great circle. Their successive pairwise dots are $0,-3/5,-4/5$ and their scalar triple product is zero. The three spin projectors have product trace $(1-3/5-4/5)/4=-1/10$, giving the normalized phase $-1$. For transport along the original projected spinor arcs, $-0.076759<\eta<-0.076757$ and $0.0766828<\operatorname{Im}W<0.0766830$. These bounds follow from $\arccos c=\pi/2-\arctan(c/\sqrt{1-c^2})$ and the alternating arctangent series. With coherent arms, unit contrast and dynamical phases removed, calibrate the reference phase to read $p=(1+\operatorname{Im}W)/2$. The two interpolations give port probabilities of approximately $0.53834146$ and $1/2$. The sharp absolute probability error for guaranteed separation is strictly below $\operatorname{Im}W/4\simeq0.01917073$. Changing the arcs between the stored vertices changes this loop reading.
 
+<a id="ou-fiber-hidden-loop-clock-budget"></a>
+
+**How long must an unrecorded loop be to erase the phase difference between the two interpolations?** `MODEL` The preceding interpolations have closed phases at circular distance $d=|\eta|\simeq0.07675827$. Reserve a time window at a recorded base vertex. A continuously steered arm may leave that vertex along a piecewise smooth curve and return to it, with the rest of the path fixed. Write $\ell$ for the added loop length on the unit base sphere. An orientation-preserving change of timing or extra samples on the same curve preserve the geometric phase. An additional return path shared by both arms also cancels from their relative phase.
+
+`ARGUED` For the standard Hopf connection, a loop producing principal phase magnitude $\theta\in[0,\pi]$ has length at least $L(\theta)=2\sqrt{\theta(2\pi-\theta)}$. This follows from the isoholonomic bound for a pure state, since unit Bloch-sphere length is twice Fubini–Study length. Take a small circle through the insertion point with polar radius $r$ chosen so that half its cap area is $\pi(1-\cos r)=\theta$. Its circumference $2\pi\sin r$ attains $L(\theta)$, and reversal selects the opposite phase. [Minimum length for a pure-state geometric phase](https://doi.org/10.1088/1402-4896/acf8a2)
+
+If only one interpolation admits an extra loop and the other is an exact reference, the first possible phase coincidence costs $L(d)\simeq1.38042688$. If each candidate independently admits an unknown loop of length at most $\ell$, both can reach the phase midpoint by moving through $d/2$. The critical budget is then $L(d/2)\simeq0.97912258$ per candidate. The triangle inequality on the phase circle gives the matching lower bound. For $\ell<L(d/2)$ the remaining separation is at least $d-2[\pi-\sqrt{\pi^2-\ell^2/4}]>0$. If base speed is at most $v$ and each candidate has a spare interval $\Delta t$ at the vertex, $v\Delta t<L(d/2)$ guarantees a positive separation. Attainment assumes steering that can execute the indicated circle.
+
+The logarithmic clock accumulated over cuts gives a different reading. The horizontal spinor lift of a base loop of length $\ell$ has length $\ell/2$. Mark $N$ equal arclength intervals on this same smooth lift, with endpoints $q_j$. Consecutive spinors have spherical distance at most $\ell/(2N)$. For $\ell/(2N)<\pi/2$ this gives
+$$
+0\le -K_0\sum_{j=0}^{N-1}\log(q_j\cdot q_{j+1})
+\le -N K_0\log\cos\!\left(\frac{\ell}{2N}\right)
+=\frac{K_0\ell^2}{8N}+O(N^{-3}).
+$$
+The circle producing phase $d$ thus has accumulated clock readings tending to zero under finer cuts. Using the time window to rule out this loop requires an independently calibrated speed bound. At each sampling resolution the interferometer transports along the original curve.
+
 <a id="ou-fiber-four-address-contrast"></a>
 
 **Can pooling native addresses hide a difference between equal-clock routes?** In the arithmetic proof of classical RH, the one-sided criterion selects a quadratic twist whose $L$-functions are nonzero throughout the rectangle containing a putative zero. This prevents the twisted terms from cancelling the log-derivative pole under examination. A related experimental choice is to retain a label on a probe whose response can change sign. The following calculation uses the bilateral gate model and a spin port along $+k$. [One-sided criterion, twist selection](https://github.com/the-omega-institute/trureturing/blob/16e7c342b89d321134d741b131168ac1dbf2b96b/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean#L43)
@@ -553,6 +569,26 @@ $$
 Expanding $\cos U$ removes the term containing $e^{2iU}$ upon averaging. Integrating $\Phi(t)e^{-2\pi i m t}$ on $[0,1]$ gives $\Pr(M=m)$. At the grid times $t=j/n$, $j=0,\ldots,n-1$, the analogous discrete average gives $\Pr(M\equiv m\bmod n)$, the exact ambiguity of the finite grid. Independently redrawing the initial phase at the two times would instead give zero correlation.
 
 If $M=\pm1$ is known, a single pair $X(0),Y(1/4)$ suffices because $Y(1/4)=MX(0)$. Exact readings determine the orientation except on a null set. If both absolute reading errors are at most $0\le\delta<1$, the product of their signs still gives the true orientation whenever $|\cos U|>\delta$. Even if all other records are misclassified, the error probability is at most $2\arcsin(\delta)/\pi$.
+
+<a id="ou-fiber-winding-orthogonal-references"></a>
+
+**If the starting phase favors some windings, can two orthogonal clock references still read oriented transport?** `MODEL` Let a path start at phase $U$ and reach $U+D$ after time $t$, allowing any joint law of $U,D$. Draw one reference angle $\beta$ for each pair of readings, independently of the path, and write $X_\beta(t)=\cos(\theta(t)-\beta)$. Use one group of paired records for $X_\beta(0)X_\beta(t)$ and an identically prepared group for $X_\beta(0)X_{\beta+\pi/2}(t)$. Combine their two population means as real and imaginary parts and multiply by two to obtain $V$. [Winding readout for uniform starts](#ou-fiber-winding-paired-clocks)
+
+`ARGUED` Expanding the cosine on each path and putting $m_2=\mathbb E e^{-2i\beta}$ gives
+
+$$
+V=\mathbb E e^{iD}+m_2\,\mathbb E e^{i(2U+D)}.
+$$
+
+The estimator thus gives $\mathbb E e^{iD}$ for every joint start and transport law exactly when $m_2=0$. The residual has magnitude at most $|m_2|$, attained by deterministic $U,D$. With two distinct reference settings, a weighted mean of their two unit complex numbers vanishes only if they are antipodal and have equal weights. In the original angle this means equiprobable settings $0,\pi/2$, with separation taken modulo $\pi$ and an arbitrary common offset, corresponding to references $P,Pi$. This choice permits arbitrary dependence between starting phase and winding.
+
+If the first setting has actual probability $p$ and their separation is $\pi/2+e$, and the terminal quadrature offset from each actual base setting is independently calibrated to $\pi/2$, the worst absolute population bias is exactly
+
+$$
+|m_2|=\sqrt{(2p-1)^2+4p(1-p)\sin^2e}.
+$$
+
+For an integer winding $M$ set $D=2\pi Mt$. If residue $r$ has probability $\pi_r$, Fourier orthogonality on $n$ equally spaced times gives bias $m_2\mathbb E[e^{2iU}\mathbf 1_{M\equiv r\pmod n}]$ in that bin, of magnitude at most $|m_2|\pi_r$. Orthogonality here concerns the two clock references. This estimator uses one base reference per pair and reads both ends of the same path. Drawing independent base references changes the correlation and requires its own calibration.
 
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
