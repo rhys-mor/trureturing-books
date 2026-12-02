@@ -1,6 +1,6 @@
 # C.7.3 三次曝光、有限谱窗与时钟共享
 
-[带符号泊松混合的短时延尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出相位均值 $F(t)$ 与损失 $D(t)=1-\Re F(t)$。临界线定位采用 [@thm-ou-ch03-imported-rh]。以下实验改变探测频带、曝光次数与零点纵标的抽样方式。
+[带符号泊松混合的短时延尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出相位均值 $F(t)$ 与损失 $D(t)=1-\Re F(t)$。记四个中心的概率为 $p_j$、共同宽度为 $a$、各自的全谱归一化因子为 $Z_j$，则系数 $A=\sum_j p_j a/Z_j$。正零点计数密度的光滑项为 $\log(x/(2\pi))/(2\pi)$。临界线定位采用 [@thm-ou-ch03-imported-rh]。以下实验改变探测频带、曝光次数与零点纵标的抽样方式。
 
 ## 弧段选取的零点高度 {#cutoff-arc-selected-heights}
 
@@ -8,7 +8,7 @@
 
 `ARGUED` 对完整的四中心泊松时钟，令 $J_0=\int_0^\infty G_\beta(x)\,dx/x^2$，$J_1=\int_0^\infty G_\beta(x)\log(x/(2\pi))\,dx/x^2$。[泊松制备的配对零点密度](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $\mathbb E G_\beta(t|\Gamma|)=(At/\pi)[J_0\log(1/t)+J_1]+O_\beta(t^2\log(1/t))$。积分只涉及 $\min(\beta,\pi-\beta)\le x\le\pi+\beta$。恰有一个起点能消去对数项。当 $\beta\le\pi/2$ 时，朝内出发的切向偏角始终较小或相等，故 $J_0>0$。此后，随着起点外移，朝内路线越过接点带来的正贡献严格减小，朝外路线提前停在端点带来的负贡献绝对值严格增大。两者在 $\beta/\pi\approx0.58922149$ 处抵消。此时 $G_\beta$ 先负后正，把对数写成 $\log(x/(3\beta-\pi))$ 不改变 $J_1$，而被积函数处处非负且在一段区间上为正。因此平均读数仍在线性阶区分两处起点。[积分推导、唯一性与区间核验](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271483542)
 
-在用 §38.18 的门构造的原生直角折线上，直达弧与两段正交弧的累计钟时相同。在接缝处多读一次，能测出什么？在下面的仪器模型中，三次观测共用同一个有符号零点纵坐标 $\Gamma$，其分布取自上文以书中冻结的经典 RH 为输入的泊松配备。记 $Z_t=e^{it\Gamma}$，取实内积 $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$。比较读数 $(1+\Re F(t-s))/2$ 非负，共同平移时间后保持不变，而且半正定，因为它就是 $(1,Z_t)/\sqrt2$ 的格拉姆核。这给出了 AXIOM-Ω 第二律中格拉姆正性条款的一个读数实例。
+在用 §38.18 的门构造的原生直角折线上，直达弧与两段正交弧的累计钟时相同。在接缝处多读一次，能测出什么？在下面的仪器模型中，三次观测共用同一个有符号零点纵坐标 $\Gamma$，其分布取自[四中心带符号泊松制备](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)，临界线位置由冻结定理 [@thm-ou-ch03-imported-rh] 给出。记 $Z_t=e^{it\Gamma}$，取实内积 $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$。比较读数 $(1+\Re F(t-s))/2$ 非负，共同平移时间后保持不变，而且半正定，因为它就是 $(1,Z_t)/\sqrt2$ 的格拉姆核。这给出了 AXIOM-Ω 第二律中格拉姆正性条款的一个读数实例。
 
 `MODEL` 在 $0,hu,h(u+v)$ 三个时刻读数，其中 $u,v>0$ 固定，$h\downarrow0$。原生等长双弧对应 $u=v=1$，此时 $h$ 是一段弧的钟时乘以标定的相位增益。记 $\rho$ 为 $Z_{hu}-Z_0$ 与 $Z_{h(u+v)}-Z_{hu}$ 的夹角余弦。由极化恒等式，
 $$
@@ -25,6 +25,14 @@ $$
 1-\rho_H=\frac{\mu_4}{8\mu_2}(u+v)^2h^2+O(h^4).
 $$
 更一般地，置 $Y_t=Z_{ht}-Z_0$。任取有限多个可正可负的时刻 $s,t$，全谱格拉姆矩阵元 $\langle Y_s,Y_t\rangle/[A hL]$ 趋于 $(|s|+|t|-|s-t|)/2$。固定频带后，矩阵元除以 $\mu_2h^2$ 则趋于 $st$。两式都来自 $D(hs)+D(ht)-D(h(t-s))$。这些量是指定仪器的二阶矩。若要解释为物理输运，还需要给出三次测量如何共用零点的测量规律。
+
+### 同一极限 Gram 矩阵下的相干前缀投影 {#ou-coherent-prefix-many-delays}
+
+取正时延并按各自的全谱范数归一化，上式给出相邻时延的相关。另一个具有同一极限 Gram 矩阵的实验把这些方向用作相干钟的前缀态。它在附录 D.9 中自由选取值域包含在频带内的正交投影，起点和各前缀的通过率取最小，再对投影优化。[两前缀的投影与带宽](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)
+
+若须同时保住更多前缀，两个输出维度能接纳多少制备？固定 $m\ge2$ 与正时延 $a_1<\cdots<a_m$，让所有前缀与同一个起点的保真度分别精确保持。 `ARGUED` 先令 $q\downarrow0$，再将带宽参数 $R$ 送到无穷，归一化残差的 Gram 矩阵趋于 $B_{ij}=\min(a_i,a_j)/\sqrt{a_i a_j}$。写 $d_i=\tfrac14\log(a_{i+1}/a_i)$，记 $\rho_j$ 为秩至多 $j$ 的投影在这两个极限下能取得的最优共同通过率。则 $\rho_2=(1+\sum_i\tanh d_i)^{-1}$，$\rho_m=1-(1+\sum_i\coth d_i)^{-1}$，而 $\rho_{m+1}=1$。例如时延取 $1,4,16$，从两个输出维度增至三个、四个，最优通过率依次为 $3/5,6/7,1$。
+
+原因在于起点占用了一个输出方向。其余方向的残差 Gram 矩阵 $C$ 满足 $0\preceq C\preceq B$，对角元都等于通过率 $r$。令 $c_i=\sqrt{a_i/a_{i+1}}$，则 $z^*B^{-1}z=|z_1|^2+\sum_i |z_{i+1}-c_i z_i|^2/(1-c_i^2)$。只余一个方向时，$C=rzz^*$ 且各 $|z_i|=1$，所有相位相同使这个二次型最小。若余下 $m-1$ 个方向，$C$ 有非零核。令 $H=\max_{|z_i|=1}z^*B^{-1}z$。任意正维复正定矩阵 $B$ 的[相位对偶公式](lean:D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.phase_duality)给出 $H=\max_{x\ne0}(\sum_i|x_i|)^2/(x^*Bx)$。极大相位 $z$ 使非零向量 $B^{-1}z$ 取等。若 $B$ 的对角元同为 $d$，[共同对角元的可行区间](lean:D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.defect_bound)给出全部取值。存在 $0\preceq C\preceq B$，其核非零、对角元均为 $r$，当且仅当 $0\le r\le d-1/H$。此处 $d=1$。逐位交替相位实现最大值，取 $B-C=(1-r)zz^*$ 即可取等。固定首尾时延时，在对数坐标上等距排列使这两种秩限制下的最优通过率都取最小值。[时延间隔、容量与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332407507)
 
 ## 分辨夹角所需的试验次数 {#cutoff-angle-trial-count}
 
@@ -62,7 +70,7 @@ $$
 K(x)=\frac2\pi\int_0^x\frac{1-\cos y}{y^2}\,dy .
 $$
 
-`ARGUED` 给定 $U=v$，配对核的尾项为 $2A/\gamma^2$。把正零点计数换成上文的光滑密度，令 $y=|t|v\gamma$。乘在 $\log(1/|t|)$ 前的积分上限趋于 $\lambda v$。计数误差经分部积分，除内部余项外只增加截止点处的 $O(H^{-2}\log H)$。这些估计在 $m\le v\le M$ 上一致，接收概率趋于 $1$。若 $H|t|\to\infty$，略去的质量为 $O(\log H/H)$，恢复完整尖点系数 $A/2$。全谱下与匀速钟的损失差为 $-(A/2)|t|\mathbb E[U\log U]+o(|t|)$，这是把上文的短时展开在 $v$ 上平均所得。
+`ARGUED` 给定 $U=v$，配对核的尾项为 $2A/\gamma^2$。把正零点计数换成其光滑密度项 $\log(\gamma/(2\pi))/(2\pi)$，令 $y=|t|v\gamma$。乘在 $\log(1/|t|)$ 前的积分上限趋于 $\lambda v$。计数误差经分部积分，除内部余项外只增加截止点处的 $O(H^{-2}\log H)$。这些估计在 $m\le v\le M$ 上一致，接收概率趋于 $1$。若 $H|t|\to\infty$，略去的质量为 $O(\log H/H)$，恢复完整尖点系数 $A/2$。全谱下与匀速钟的损失差为 $-(A/2)|t|\mathbb E[U\log U]+o(|t|)$，这是把上文的短时展开在 $v$ 上平均所得。
 
 `CERT` 取等概率速率 $U=3/4,5/4$。与匀速 $U=1$ 相比，$\lambda=\pi/2$ 时归一化主系数增加 $0.01984$ 至 $0.01985$，$\lambda=3\pi/2$ 时则减少 $0.01785$ 至 $0.01786$。这两个方向可由曲率直接读出。函数 $vK(\lambda v)$ 的二阶导数为 $2\sin(\lambda v)/(\pi v)$，在两个实验各自的整个速率区间上依次为正和负。
 
