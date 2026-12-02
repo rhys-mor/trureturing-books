@@ -1,6 +1,6 @@
 # E.8.1.18.3 Why quartic order requires at least nine pages {#sec-appe-round-k4-quartic-obstruction}
 
-Approach the critical angle $e_b$ from below and write $\delta=e_b-e$. The optimized eight-page radius deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$. If $p_8=4$, the pinned slacks force two pairs of opposite pages onto the same limiting line. Testing both poles of that line leaves two latitude circles that the remaining caps cannot cover. Hence $3\le p_8<4$. The explicit nine-page construction attains quartic order, making nine the minimum page count.
+Approach the critical angle $e_b$ from below and write $\delta=e_b-e$. The optimized eight-page radius deficit $r(e)-M_8(e)$ has leading term $a_8\delta^{p_8}$ with $a_8>0$. If $p_8=4$, the pinned slacks force two pairs of opposite pages onto the same limiting line. Testing both poles of that line leaves two latitude circles that the remaining caps cannot cover. Hence $3\le p_8<4$. The explicit nine-page construction attains quartic order, making nine the minimum page count.
 
 ## Which pages must share a line at quartic order?
 
