@@ -66,20 +66,20 @@ Let $T$ be a critical terminal page and let $I_T$ be its current reference axis.
 
 An explicit pair of unit private points gives a positive quadratic gain for the weak branch as well. Put $\ell=\sin(v/2)$ and $\gamma=\cos(v/2)$, and write $U=hI+jI'$ and $V=-hI+jI'$. Left multiply all centers and private points by $W^{-1/2}$. In this frame the pair means are $\gamma K-\ell HNU$ and $-\gamma K-\ell HNV$, and the half-differences are $\gamma HU-\ell KN$ and $\gamma HV+\ell KN$. Use the unit private points
 
-$
+$$
  y=\frac{j+hN+\ell jI}{\sqrt{1+j^2\ell^2}},\qquad
  z=\frac{-j+hN+\ell jI}{\sqrt{1+j^2\ell^2}} .
-$
+$$
 
 The identities $NU=hI'-jI$ and $NV=-hI'-jI$ give the same mean score $(\gamma Kj+\ell^2Hj^2)/\sqrt{1+j^2\ell^2}$ on each pair. The half-difference scores are $\ell Kh(\gamma-1)/\sqrt{1+j^2\ell^2}$ and its negative. Write $C_r(v)$ for any of the four center scores, with $1\le r\le4$. The scores satisfy
 
-$
+$$
  \begin{aligned}
  C_r(v)&=u_b+\frac{u_b h^2}{2}\ell^2+O(\ell^3),\\
  y\cdot z&=1-\frac{2j^2}{1+j^2\ell^2}
           =u_b+2j^4\ell^2+O(\ell^4).
  \end{aligned}
-$
+$$
 
 Apply the inverse rotation to obtain private points in the original frame. They approach the weak pinned pair. Restrict the private fit to a sufficiently small closed neighborhood of that pair. The pinned maximizer is isolated there, so the restricted maximizers converge to it and lie in the interior for small turns. Constraint independence and strict positivity of the multipliers then force all five scores to be equal, and the unique nearby stationary branch gives the restricted height. Since $\ell^2=v^2/4+O(v^4)$, the trial bounds the weak branch's $v^2$ coefficient below by $\min(u_b h^2/2,2j^4)/4>0$.
 
@@ -87,10 +87,10 @@ The quadratic coefficients of both smooth branches are even quadratic forms in $
 
 The actual directional derivatives differ by $O(\sqrt{s_T})$ from their signed reference values $\alpha_{\rm str} I_T\cdot t$ and $\alpha_{\rm weak} I_T\cdot t$. The bound $d+u\ge c'\tau-C\sqrt{s_T}$ and the estimate $\sqrt{s_T}=O(\tau^{p/2})=o(\tau)$ give $\alpha_{\rm str}\ge c>0$ and $\alpha_{\rm weak}\le-c\tau$ for small $\tau$. Use the strong branch when $I_T\cdot t\ge0$ and the weak branch otherwise. The reference linear term is then nonnegative, so in both neighborhoods the uniform Taylor bound is
 
-$
+$$
  F_T(\exp(vt))\ge u+c_1v^2-C_1(s_T+v\sqrt{s_T}+v^3),
  \qquad c_1>0 .
-$
+$$
 
 The branch choice uses the current reference axis and allows either sign of the direction as the axes drift.
 

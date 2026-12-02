@@ -66,20 +66,20 @@ $$
 
 弱分支也可用显式的单位私有点得到正的二次增益。令 $\ell=\sin(v/2)$、$\gamma=\cos(v/2)$，并写 $U=hI+jI'$、$V=-hI+jI'$。将四个中心和私有点统一左乘 $W^{-1/2}$。两对中心的均值为 $\gamma K-\ell HNU$、$-\gamma K-\ell HNV$，半差为 $\gamma HU-\ell KN$、$\gamma HV+\ell KN$。在这个坐标系中取
 
-$
+$$
  y=\frac{j+hN+\ell jI}{\sqrt{1+j^2\ell^2}},\qquad
  z=\frac{-j+hN+\ell jI}{\sqrt{1+j^2\ell^2}} .
-$
+$$
 
 由 $NU=hI'-jI$、$NV=-hI'-jI$，两点在各自中心均值上的得分同为 $(\gamma Kj+\ell^2Hj^2)/\sqrt{1+j^2\ell^2}$。半差得分分别为 $\ell Kh(\gamma-1)/\sqrt{1+j^2\ell^2}$ 及其相反数。用 $C_r(v)$ 表示四项中心得分中的任意一项，其中 $1\le r\le4$。各项得分满足
 
-$
+$$
  \begin{aligned}
  C_r(v)&=u_b+\frac{u_b h^2}{2}\ell^2+O(\ell^3),\\
  y\cdot z&=1-\frac{2j^2}{1+j^2\ell^2}
           =u_b+2j^4\ell^2+O(\ell^4).
  \end{aligned}
-$
+$$
 
 将这组私有点转回原坐标。它们趋于弱分支在固定端点的最优点对。把私有拟合限制在该点对的一个充分小的闭邻域中。固定端点时最优点对在此邻域内孤立，因此 $v\to0$ 时局部极大点趋于它，并留在邻域内部。由上节的约束独立性和严格正乘子，五项约束在这些极大点上都取等，局部最优高度就是弱分支高度。由于 $\ell^2=v^2/4+O(v^4)$，上述试探给出弱分支 $v^2$ 系数的正下界 $\min(u_b h^2/2,2j^4)/4$。
 
@@ -87,10 +87,10 @@ $
 
 两条分支在实际中心上的方向导数，分别与参照中心上的 $\alpha_{\rm str} I_T\cdot t$、$\alpha_{\rm weak} I_T\cdot t$ 相差 $O(\sqrt{s_T})$。由 $d+u\ge c'\tau-C\sqrt{s_T}$ 及 $\sqrt{s_T}=O(\tau^{p/2})=o(\tau)$，对充分小的 $\tau$ 有 $\alpha_{\rm str}\ge c>0$、$\alpha_{\rm weak}\le-c\tau$。当 $I_T\cdot t\ge0$ 时使用强分支，否则使用弱分支。这样参照一次项始终非负，两处邻域内都得到一致估计
 
-$
+$$
  F_T(\exp(vt))\ge u+c_1v^2-C_1(s_T+v\sqrt{s_T}+v^3),
  \qquad c_1>0 .
-$
+$$
 
 方向的符号可以随 $\tau$ 改变。这一估计使用的是当前参照轴，故无需约束它相对于极限轴的转动速率。
 
