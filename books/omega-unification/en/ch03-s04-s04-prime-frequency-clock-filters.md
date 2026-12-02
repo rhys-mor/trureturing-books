@@ -391,7 +391,7 @@ The odd probability $(1+d)/2$ uses only the third moment. The full count also us
 
 For product Haar phases, the signed moments for any one or two distinct axes vanish in both preparations, with $d_P=1/4$ and $d_Q=0$. The four cells are $(3,15,9,5)/32$ and $(4,12,12,4)/32$, so the likelihood ratio is constant within each parity class. The odd probabilities are $5/8,1/2$, and the all-pass probabilities are $5/32,1/8$. To obtain the Haar comparison from actual zeros, draw uniformly by multiplicity from $0<\gamma\le T$ and let $T\to\infty$. Unique factorization gives $ma+nb\ne0$ for every nonzero integer pair $(m,n)$, so the fixed-frequency Landau sum and Weyl's criterion give joint equidistribution. The fixed Gaussian window uses the weighted spectral mean at each frequency. [Fixed-frequency Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
 
-`CERT` In this Gaussian window the signed clicks on the first two axes have covariance $C-AB\approx0.0114640582745633$. Each cell below has absolute error less than $2\times10^{-18}$. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
+`CERT` In this Gaussian window the signed clicks on the first two axes have covariance $C-AB\approx0.0114640582745633$ under the shared preparation $P$ and zero covariance under the independent redraw preparation $Q$. Each cell below has absolute error less than $2\times10^{-18}$. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
 
 | Preparation | $K=0$ | $K=1$ | $K=2$ | $K=3$ |
 | --- | ---: | ---: | ---: | ---: |
