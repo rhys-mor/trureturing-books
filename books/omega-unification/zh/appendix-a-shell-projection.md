@@ -281,11 +281,7 @@ $$
 - <a id="sec-ou-appa-shell-flux-current-shell"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
 - <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)。四次响应的一致下界适用于该图上正定的无权磁拉普拉斯与有限正逆温。
 
-### 零点平方倒数权重下的四个味窗口 {#ou-ch12-residue-native-count}
-
-以概率 $\gamma^{-2}/S_2$ 抽取共同正零点纵坐标，其中 $S_2=\sum_{\gamma>0}\gamma^{-2}$ 按重数求和。在这个纵坐标上独立测量原生六三角形干涉仪 $1689$ 次，只接受恰有十次相消输出的试验。在标定的正 Yukawa 分支上，这一规则在均匀相位极限中达到四窗。按零点平方倒数抽样时，粲、奇异夸克跃迁模的均方根仍在各自窗口内，分别位于 $(0.04183023655,0.04183023809)$ 与 $(0.22501109523,0.22501110304)$。上夸克跃迁模的均方根位于 $(0.00372507350,0.00372509358)$，有符号 CP 均值位于 $(0.00003036430260,0.00003036459936)$，分别低于下端点 $0.003731$ 与 $0.00003079$。接受概率介于 $0.00055880589$ 与 $0.00055880826$ 之间。[均匀相位下的原生计数器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259) · [平方倒数权重的区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
-
-这四个读数可以用素数幂算出。取 $\omega=|\theta_{724}-\theta_{804}|$，使用临界线定理，在 Suzuki 公式中配对正负零点纵坐标，得到 $\mathbb E\cos(k\omega\gamma)=1-\Psi(k\omega)/(2S_2)$，其中 $S_2=\xi''(1/2)/(2\xi(1/2))$。对 $t\ge0$，$\Psi(t)$ 的素数幂项为 $-\sum_{n\le e^t}\Lambda(n)(t-\log n)/\sqrt n$，其余各项都是 $t$ 的显式函数。保留 $224$ 阶谐波只需计入不超过 $260813$ 的素数幂。计数权重与每个模平方近似式的乘积次数至多为 $1696$，精确的有限傅里叶求和可以给出余下三角级数的整体界。有符号 CP 读数的无限余项由解析带估计控制。壳层、接受计数和标定全部固定时，抽样规律的变化仍会改变可测读数。[Suzuki 定理 1.1 与式 (1.1)](https://doi.org/10.1112/jlms.12785) · [傅里叶与素数幂复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
+### 两种零点先验共用一个原生计数规则 {#ou-native-two-prior-count-rule}
 
 `MODEL` 每轮从先验抽取一个隐藏相位 $\theta$，并在整轮内固定。给定 $\theta$，原生六三角形干涉仪 的各次二元输出相互独立，相消概率为 $p(\theta)=(1-C\cos\theta)/2$，其中 $C=816/\sqrt{667443}$。记 $K$ 为相消次数。$H$ 是圆周上的均匀相位律，$X$ 则将上文按重数赋予权重 $\gamma^{-2}/S_2$ 的正零点纵坐标映到 $\theta=(\theta_{804}-\theta_{724})\gamma\bmod 2\pi$。味读数取在第 $11661$ 个正零点标定的正参考 Yukawa 矩阵。接受后的 $|V_{ub}|,|V_{cb}|,|V_{us}|$ 均方根目标依次为开区间 $(0.003731,0.003733)$、$(0.04182,0.04184)$、$(0.22500,0.22502)$，有符号 CP 均值目标为 $(0.00003079,0.00003081)$。计算时将前三个窗口的端点平方，与相应模方的条件均值比较。决策只使用记录的二元词和独立于试验的随机性，允许在最坏长度预算内提前停止。四窗是标定模型的目标，接受规则是实验设计的输入。 [原生二元探测器](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-six-triangle-count) · [正参考标定](appendix-a-native-ckm-clock-harmonics.md) · [四窗基准](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo)
 
@@ -315,7 +311,7 @@ $$
 
 `MODEL` 若共轭概率可随隐藏相位而变，在观测前用可测函数 $r(\theta)\in[0,1]$ 指定。先选定一条长度为 $4362$ 的仅依赖二元词与独立随机性的规则，要求它对每个 $P\in\operatorname{conv}(H,X)$ 及每个满足 $\int r\,dP\le q$ 的 $r$ 都保持四个开窗口。这个预算是所选基准先验 $P$ 下的观测前期望。 `CERT` 对规则取最优所得的预算上确界位于 $(4.40505228,4.41375032)\times10^{-10}$。设 $J(\theta)$ 是正提升的有符号 CP。下界证书对其见证表在整圈上控制 $WJ$，用 $2q\sup_\theta WJ$ 约束下侧 CP 裕量的损失。第 $20009$ 个正零点对应的值接近该表的最大值。上界证书取 $P=X$，该零点对应的相位原子质量超过 $1.327908\times10^{-7}$，足以将受检预算 $q=4.413750312621939\times10^{-10}$ 集中在那里。将 $X$ 的下侧 CP 裕量减去这次翻转造成的损失，连同 $H$ 的上侧 CP、下侧上夸克模方和 $X$ 的上侧上夸克模方三个标称裕量，取正系数线性组合。在全部 $4363$ 个计数似然上该组合均为负，因而排除了所有接受表。 [相位相关翻转的整圈界与全计数排除](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311059288)
 
-`ARGUED` 角误差还取决于扰动的坐标。令 $c=C\cos\theta$、$\varphi=\arccos(c)/3$。在 $ [-C,C]$ 上，映射 $c\mapsto\varphi$ 的最优 Lipschitz 常数为 $1/(3\sqrt{1-C^2})=6.8359263\ldots$。若相位距离取圆上的最短弧长，$\theta\mapsto\varphi$ 的最优常数为 $C/3=0.3329368\ldots$，导数在 $\theta=\pi/2$ 处达到该值。所有可能提升组成六段互不相交的圆弧，最近的角间距为 $2\arccos(C)/3=0.032520886\ldots$ 弧度。在连通参数域上选择连续提升，标定一点就确定了所属圆弧。 [角误差最优界与六段圆弧](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311126530)
+`ARGUED` 角误差还取决于扰动的坐标。令 $c=C\cos\theta$、$\varphi=\arccos(c)/3$。在 $[-C,C]$ 上，映射 $c\mapsto\varphi$ 的最优 Lipschitz 常数为 $1/(3\sqrt{1-C^2})=6.8359263\ldots$。若相位距离取圆上的最短弧长，$\theta\mapsto\varphi$ 的最优常数为 $C/3=0.3329368\ldots$，导数在 $\theta=\pi/2$ 处达到该值。所有可能提升组成六段互不相交的圆弧，最近的角间距为 $2\arccos(C)/3=0.032520886\ldots$ 弧度。在连通参数域上选择连续提升，标定一点就确定了所属圆弧。 [角误差最优界与六段圆弧](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311126530)
 
 `MODEL` 两种先验还给出可以区分的计数分布。设 $H,X$ 被选中的概率各半，观察整个试验以判断先验。 `CERT` 在 $4362$ 次观测共享同一相位时，最小误判率落在 $(0.25592380060,0.25592391030)$。 `ARGUED` 给定计数后，两种先验下同一计数的所有排列分别等概率。 `CERT` 总变差距离首次严格超过 $0.10,0.25,1/3,0.40,0.45$，依次需要 $6,279,725,1423,2556$ 次观测。 `ARGUED` 共享相位时，误判率随观测次数增加而趋于零。经验频率收敛到相消概率，该概率在 $X$ 下呈原子分布，在 $H$ 下呈无原子分布。 `ARGUED` 若每次观测独立重抽相位，两种计数均服从二项分布。 `CERT` 同样长度的最小误判率落在 $(0.03778640739412,0.03778640739413)$。 [计数似然与精确辨识门槛](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311927741)
 
@@ -324,6 +320,12 @@ $$
 `ARGUED` 若首个不同的余弦矩为第 $n$ 阶，差为 $\Delta\mu_n$，计数似然的低次项抵消，只余交替变号的二项式系数乘以第 $n$ 阶原始矩之差。由 Chebyshev 多项式的首项系数，深度 $n$ 的总变差距离为 $(C/2)^n|\Delta\mu_n|$，读出计数奇偶性即可达到。冻结的计数对比定理给出了这一代数步骤的有限版本，适用于低阶原始矩抵消的有限有符号权重。 [冻结的有限计数对比定理](https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/D5/S3/Estimation/DecisionRisk/BinomialCountMomentContrast.lean#L59)
 
 `ARGUED` 精确的 Gauss–Chebyshev 求积取 $2182$ 个等权相位 $(2j-1)\pi/4364$，$1\le j\le2182$，匹配均匀相位的词分布直至深度 $4363$。在深度 $4362$，这也是所需不同读出值的最小个数，因为在较小支撑上消失的平方多项式次数至多为 $4362$，而它在均匀相位的读出分布下有正期望。到深度 $4364$，首个不同的余弦矩之差的绝对值为 $1$，由前式得总变差距离为 $(C/2)^{4364}$。 `CERT` 该值约为 $1.11997\times10^{-1316}$。 [精确求积、支撑下界与数值区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312120771)
+
+### 零点平方倒数权重下的四个味窗口 {#ou-ch12-residue-native-count}
+
+以概率 $\gamma^{-2}/S_2$ 抽取共同正零点纵坐标，其中 $S_2=\sum_{\gamma>0}\gamma^{-2}$ 按重数求和。在这个纵坐标上独立测量原生六三角形干涉仪 $1689$ 次，只接受恰有十次相消输出的试验。在标定的正 Yukawa 分支上，这一规则在均匀相位极限中达到四窗。按零点平方倒数抽样时，粲、奇异夸克跃迁模的均方根仍在各自窗口内，分别位于 $(0.04183023655,0.04183023809)$ 与 $(0.22501109523,0.22501110304)$。上夸克跃迁模的均方根位于 $(0.00372507350,0.00372509358)$，有符号 CP 均值位于 $(0.00003036430260,0.00003036459936)$，分别低于下端点 $0.003731$ 与 $0.00003079$。接受概率介于 $0.00055880589$ 与 $0.00055880826$ 之间。[均匀相位下的原生计数器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259) · [平方倒数权重的区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
+
+这四个读数可以用素数幂算出。取 $\omega=|\theta_{724}-\theta_{804}|$，使用临界线定理，在 Suzuki 公式中配对正负零点纵坐标，得到 $\mathbb E\cos(k\omega\gamma)=1-\Psi(k\omega)/(2S_2)$，其中 $S_2=\xi''(1/2)/(2\xi(1/2))$。对 $t\ge0$，$\Psi(t)$ 的素数幂项为 $-\sum_{n\le e^t}\Lambda(n)(t-\log n)/\sqrt n$，其余各项都是 $t$ 的显式函数。保留 $224$ 阶谐波只需计入不超过 $260813$ 的素数幂。计数权重与每个模平方近似式的乘积次数至多为 $1696$，精确的有限傅里叶求和可以给出余下三角级数的整体界。有符号 CP 读数的无限余项由解析带估计控制。壳层、接受计数和标定全部固定时，抽样规律的变化仍会改变可测读数。[Suzuki 定理 1.1 与式 (1.1)](https://doi.org/10.1112/jlms.12785) · [傅里叶与素数幂复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
 
 ## 局部质量下的静态及全频交换 {#sec-ou-appa-local-mass-exchange}
 
